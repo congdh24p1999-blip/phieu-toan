@@ -254,10 +254,10 @@ function renderWS(){
   const les=wsSel();
   if(!les.length){
     const msg='<article class="sheet"><p style="text-align:center;margin:40px 0">Hãy chọn ít nhất một bài học ở cột bên trái để tạo phiếu.</p></article>';
-    $('#examOut').innerHTML=msg;$('#keyOut').innerHTML=msg;$('#lesHint').textContent='Chưa chọn bài nào.';$('#wsWarn').textContent='';
+    $('#examOut').innerHTML=msg;setQA(null);$('#keyOut').innerHTML=msg;$('#lesHint').textContent='Chưa chọn bài nào.';$('#wsWarn').textContent='';
     setModeLabels();return;
   }
-  const w=buildWS({grade:state.grade,lessons:les,n:state.wsn,kind:state.wsk,diff:state.diff,code:state.code,ext:state.ext});
+  const w=buildWS({grade:state.grade,lessons:les,n:state.wsn,kind:state.wsk,diff:state.diff,code:state.code,ext:state.ext});setQA(w.qa);
   $('#examOut').innerHTML=prettyMath(wsHTML(w));
   $('#keyOut').innerHTML=prettyMath(wsKeyHTML(w));
   const got=w.nlc.length+w.ds.length+w.tln.length+w.tl.length,tot=Object.values(w.pools).reduce((a,b)=>a+b,0);
@@ -293,6 +293,7 @@ function render(){
   ALLOW_EXT=!!state.ext;CUR_DIFF=state.diff;
   try{bp=bpOf(state.term,st);ex=buildExam(state.term,base,state.diff,st)}
   catch(e){st=STRUCTS.chuan;lastGoodStruct=st;bp=bpOf(state.term,st);ex=buildExam(state.term,base,state.diff,st)}
+  setQA(ex.qa);
   if(ex.bp)bp=ex.bp;   /* đề ôn thi vào 10 có thể thay hai câu tự luận bằng một bài hình 2 điểm */
   const vs=[...Array(state.nv).keys()].map(v=>makeVariant(ex,v));
   $('#examOut').innerHTML=prettyMath(vs.map((v,i)=>examHTML(v,bp,i)).join(''));
@@ -318,7 +319,7 @@ function termRadios(){
   $('#tnLbl').textContent=state.grade===9?'Ôn thi vào 10':'Ôn thi TN THPT';
 }
 function renderV10(){
-  const ex=buildV10(state.code,state.diff,state.struct),bp=v10BP();
+  const ex=buildV10(state.code,state.diff,state.struct),bp=v10BP();setQA(ex.qa);
   $('#examOut').innerHTML=prettyMath(v10HTML(ex));
   $('#keyOut').innerHTML=prettyMath(v10KeyHTML(ex));
   $('#mxOut').innerHTML=prettyMath(mxHTML(ex,{code:ex.code,nlc:[],ds:[],tln:[],tl:ex.tl},bp));
@@ -379,6 +380,12 @@ $('#ext').addEventListener('change',e=>{state.ext=e.target.checked;update()});
 const V10_STRUCT_NAME={chuan:'12 nhiều lựa chọn + 2 đúng/sai + 4 trả lời ngắn + 3 tự luận (như Khánh Hòa 2026)',tn:'Toàn trắc nghiệm: 12 + 4 đúng/sai + 6 trả lời ngắn (như Hải Phòng, Lào Cai 2026)',tn37:'12 nhiều lựa chọn (3 đ) + tự luận 7 đ (như Sơn La, Quảng Ninh, Phú Thọ 2026)',tn46:'16 nhiều lựa chọn (4 đ) + tự luận 6 đ (như Quảng Trị 2026)',ct:'20 nhiều lựa chọn (4 đ) + 2 đúng/sai + tự luận 4 đ (như Cần Thơ 2026)',mc40:'Toàn trắc nghiệm 40 câu nhiều lựa chọn, 90 phút (như Tuyên Quang 2026)',ls8:'8 nhiều lựa chọn (2 đ) + tự luận 8 đ (như Lạng Sơn, Ninh Bình, Thanh Hóa, Hà Tĩnh 2026)'};
 /* khung không thấy tỉnh nào dùng năm 2026: ẩn ở đề ôn thi vào 10 (vẫn tạo được bằng “Tự chọn số câu và điểm”) */
 function setMeta(t){const m=$('#meta');m.textContent=t;m.title=t}
+/* Dòng xác nhận tự kiểm dưới thanh tiêu đề: ghi đúng số câu đã qua kiểm tra của đề đang xem */
+function setQA(qa){const el=$('#qaNote');if(!el)return;if(!qa||!qa.n){el.textContent='';return}
+  const more=' <a href="can-cu.html#cach-tao" target="_blank" rel="noopener">Cách kiểm tra</a>';
+  if(qa.bad){el.className='qanote warn noprint';el.innerHTML=`<b>⚠ ${qa.bad}/${qa.n} câu chưa qua tự kiểm.</b> Thầy cô bấm “Đổi đề khác” hoặc báo lỗi đề này.${more}`;return}
+  el.className='qanote noprint';
+  el.innerHTML=`<b>✓ Đã tự kiểm tra ${qa.n}/${qa.n} câu:</b> số liệu hợp lệ, phương án không trùng${qa.deep?`; ${qa.deep} câu được tính lại đáp án bằng cách độc lập`:''}.${more}`}
 const V10_HIDE=new Set(['tn55']);
 /* nhãn ngắn trong ô Cấu trúc đề (vừa một dòng); chi tiết số câu, điểm hiện ở dòng gợi ý bên dưới */
 const STRUCT_SHORT={chuan:'Trắc nghiệm 7 đ + tự luận 3 đ',tn:'Kiểu thi tốt nghiệp THPT',tn46:'Trắc nghiệm 4 đ + tự luận 6 đ',tn55:'Trắc nghiệm 5 đ + tự luận 5 đ',tn37:'Trắc nghiệm 3 đ + tự luận 7 đ',ct:'Trắc nghiệm 6 đ + tự luận 4 đ',mc40:'Toàn trắc nghiệm, 40 câu',ls8:'Trắc nghiệm 2 đ + tự luận 8 đ'};

@@ -17,6 +17,7 @@ for(const term of (process.argv[4]||'gk1,ck1,11gk1,11ck1').split(',')){
     let ex;
     try{ex=buildExam(term,base,DF,ST)}catch(e){bad(term+' '+base+' build: '+e.stack.split('\n').slice(0,3).join(' | '));continue}
     n++;
+    if(!ex.qa||ex.qa.bad||ex.qa.n!==ex.nlc.length+ex.ds.length+ex.tln.length+ex.tl.length)bad(term+' '+base+' tự kiểm: '+JSON.stringify(ex.qa));
     const all=[...ex.nlc,...ex.ds,...ex.tln,...ex.tl];
     all.forEach(q=>{
       stat[q.id]=(stat[q.id]||0)+1;

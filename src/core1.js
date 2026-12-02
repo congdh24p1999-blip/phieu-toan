@@ -196,6 +196,24 @@ const tidyTxt=s=>s.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:p
   .split(/(<[^>]*>)/).map((q,j)=>j%2?q:q.replace(/(^|[^\d.,\w])(\d+)\.(\d{1,2})(?!\d|\.\d)/g,'$1$2,$3').replace(/(^|[^\d.,\w])0\.(\d+)(?!\d|\.\d)/g,'$10,$2')).join('')).join('');
 const fixMinus=s=>tidyTxt(fixMinus0(s));
 const deepFixMinus=o=>{if(typeof o==='string')return fixMinus(o);if(Array.isArray(o))return o.map(deepFixMinus);if(o&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype){for(const k in o)if(typeof o[k]!=='function')o[k]=deepFixMinus(o[k]);}return o};
+/* Tự kiểm một câu vừa sinh (chạy mỗi lần tạo đề, trên đúng câu sẽ in):
+   – không có chữ NaN, undefined, Infinity… trong đề, đáp án, lời giải;
+   – nhiều lựa chọn: đủ 4 phương án khác nhau, có đúng một đáp án; Đúng – Sai: 4 ý khác nhau, có cả ý đúng lẫn ý sai;
+     trả lời ngắn: đáp số là một số;
+   – hàm chk() của dạng câu (nếu có) phải trả về true. deep = true khi chk() tính lại đáp án bằng cách khác
+     (không tính các hàm chk() luôn trả về true). Trả về {bad: '' nếu đạt, deep}. */
+const QA_BAD=/NaN|undefined|Infinity|\[object/;
+function qaOf(kind,q){
+  let bad='',deep=false;
+  if(QA_BAD.test(JSON.stringify(q).replace(/<svg[\s\S]*?<\/svg>/g,'')))bad='số liệu';
+  else if(kind==='nlc'&&!(q.opts&&q.opts.length===4&&new Set(q.opts).size===4&&q.ans>=0&&q.ans<4))bad='phương án';
+  else if(kind==='ds'){const it=q.items||[],n=it.filter(i=>i.truth).length;if(!(it.length===4&&new Set(it.map(i=>i.text)).size===4&&n>=1&&n<=3))bad='ý đúng sai'}
+  else if(kind==='tln'&&!Number.isFinite(q.ans))bad='đáp số';
+  if(!bad&&q.chk){let ok;try{ok=q.chk()}catch(e){ok=false}if(ok!==true)bad='đáp án';else deep=!/^\(\)=>(true|!0)$/.test(String(q.chk).replace(/\s/g,''))}
+  return{bad,deep};
+}
+/* Tổng hợp kết quả tự kiểm của một đề/phiếu */
+const qaSum=qs=>({n:qs.length,deep:qs.filter(q=>q.qa&&q.qa.deep).length,bad:qs.filter(q=>!q.qa||q.qa.bad).length});
 function reg(kind,id,ch,lv,gen,extra){T[kind][id]=Object.assign({id,ch,lv,gen:r=>deepFixMinus(gen(r)),grp:id},extra||{})}
 const NLC=(id,ch,lv,gen,grp)=>reg('nlc',id,ch,lv,gen,grp?{grp}:null);
 

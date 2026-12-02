@@ -57,11 +57,13 @@ function buildWS(o){
       const t=c[r.int(0,c.length-1)];used.set(t.id,(used.get(t.id)||0)+1);pick.push(t);
     }
     for(const t of pick){
-      const rg=new RNG(`${S}|gen|${k}|${seq++}|${t.id}`);let q=t.gen(rg);
+      const sd=seq++;let rg,q,qa;
+      for(let a=0;a<25;a++){rg=new RNG(`${S}|gen|${k}|${sd}|${t.id}${a?'|qa'+a:''}`);q=t.gen(rg);qa=qaOf(k,q);if(!qa.bad)break}
+      q.qa=qa;
       if(RELABEL_RE.test(t.id)){const L=g===11?PT_LETTERS11:PT_LETTERS,sh=rg.int(0,L.length-1);if(sh)q=relabelDeep(q,sh,L)}
       q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.ext)q.ext=t.ext;q.les=t.les;out[k].push(q);
     }
     out[k].sort((a,b)=>LV_RANK[a.lv]-LV_RANK[b.lv]||Math.min(...a.les)-Math.min(...b.les));
   }
-  return{...out,grade:g,lessons:les,code:o.code,diff:o.diff,repeats,want,pools:Object.fromEntries(WS_KINDS.map(k=>[k,pools[k].length]))};
+  return{...out,qa:qaSum(WS_KINDS.flatMap(k=>out[k])),grade:g,lessons:les,code:o.code,diff:o.diff,repeats,want,pools:Object.fromEntries(WS_KINDS.map(k=>[k,pools[k].length]))};
 }

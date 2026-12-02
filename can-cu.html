@@ -165,7 +165,7 @@ ul.plain li{max-width:66ch}
       <ol class="steps">
         <li><p><b>Khung theo kì kiểm tra.</b> Mỗi vị trí câu được quy định chương, loại câu và mức độ.</p></li>
         <li><p><b>Số liệu sinh theo mã đề.</b> Cùng mã ra cùng một đề nên in lại lúc nào cũng được; mã hoán vị chỉ đảo thứ tự câu và phương án.</p></li>
-        <li><p><b>Mỗi câu tự kiểm.</b> Đáp án phải khớp lời giải; câu nhiều lựa chọn có 4 phương án khác nhau; câu Đúng – Sai có cả ý đúng lẫn ý sai.</p></li>
+        <li><p><b>Mỗi câu tự kiểm ngay khi tạo đề.</b> Số liệu hợp lệ; câu nhiều lựa chọn có 4 phương án khác nhau; câu Đúng – Sai có cả ý đúng lẫn ý sai. Khoảng một nửa số câu còn được tính lại đáp án bằng cách độc lập (ví dụ thay nghiệm vào phương trình); câu lí thuyết, nhận biết không có bước này. Câu không đạt được sinh lại với số liệu khác. Kết quả hiện ở dòng “Đã tự kiểm tra” ngay trên đề.</p></li>
         <li><p><b>Ma trận, bản đặc tả lập từ chính đề đang xem</b> nên luôn khớp với đề in ra.</p></li>
       </ol>
       <p style="margin-top:14px">Mỗi lần cập nhật, GitHub tự chạy bộ kiểm thử: dựng thử hàng nghìn đề ở mọi lớp, độ khó và sinh thử mỗi dạng câu 120 lần. Có lỗi thì trang không được cập nhật.</p>
@@ -250,6 +250,7 @@ ul.plain li{max-width:66ch}
       <h2 id="h-nhat-ky">Nhật ký cập nhật</h2>
       <div class="log">
         <div class="day"><time datetime="2026-12-02">02/12/2026</time><ul>
+          <li>Mỗi đề, phiếu hiện dòng “Đã tự kiểm tra … câu”, ghi đúng số câu đã qua kiểm tra và số câu được tính lại đáp án; câu không đạt tự được sinh lại.</li>
           <li>Lớp 11: thêm 30 dạng theo đề kiểm tra thật của 6 trường và Sở Lâm Đồng.</li>
           <li>Rà cách trình bày lời giải ở mọi lớp: số thập phân dùng dấu phẩy, bỏ hệ số 1 và “+ 0” thừa, “<i>a</i> + −<i>b</i>” viết thành “<i>a</i> − <i>b</i>”; sửa câu phương trình lượng giác cơ bản có hai họ nghiệm trùng nhau.</li>
         </ul></div>

@@ -311,10 +311,17 @@ function buildExam(term,base,diff,st){
   };
   let seq=0;
   const make=(kind,t)=>{
-    const rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${seq++}|${t.id}${S}`);
-    let q=t.gen(rg);
-    /* đề ôn thi tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
-    if(bp.tn&&kind==='tln')for(let k=0;k<40&&fmt(q.ans).length>4;k++)q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${kind}|${seq}|${t.id}|re${k}${S}`));
+    const sd=seq++;let rg,q,qa;
+    /* câu không qua tự kiểm (qaOf) thì sinh lại với số liệu khác; câu đạt ngay lần đầu giữ nguyên như trước */
+    for(let a=0;a<25;a++){
+      const X=a?'|qa'+a:'';
+      rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd}|${t.id}${X}${S}`);
+      q=t.gen(rg);
+      /* đề ôn thi tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
+      if(bp.tn&&kind==='tln')for(let k=0;k<40&&fmt(q.ans).length>4;k++)q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`));
+      qa=qaOf(kind,q);if(!qa.bad)break;
+    }
+    q.qa=qa;
     if(RELABEL_RE.test(t.id)){const L=G===11?PT_LETTERS11:PT_LETTERS,sh=rg.int(0,L.length-1);if(sh)q=relabelDeep(q,sh,L)}
     q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.role)q.role=t.role;if(t.ext)q.ext=t.ext;if(t.les)q.les=t.les;return q;
   };
@@ -354,7 +361,7 @@ function buildExam(term,base,diff,st){
     bp.tl.forEach((sl,i)=>{if(i===at){tlOut.push(g3);slots.push({role:'geo3'});tq.push(2)}if(!rm.includes(i)){tlOut.push(tl[i]);slots.push(sl);tq.push(1)}});
     bpx={...bp,tl:slots,tlQ:tq,g3:true};
   }
-  return{term,base,diff,grade:G,nlc,ds,tln,tl:tlOut,bp:bpx,sk:bp.sk};
+  return{term,base,diff,grade:G,nlc,ds,tln,tl:tlOut,bp:bpx,sk:bp.sk,qa:qaSum([...nlc,...ds,...tln,...tlOut])};
 }
 /* Hoán vị mã đề: đảo thứ tự câu và đáp án phần I, đảo thứ tự ý phần II. */
 function makeVariant(exam,v){

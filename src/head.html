@@ -146,6 +146,12 @@ body[data-mode=ws] .actions{grid-template-columns:auto repeat(2,minmax(0,1fr))}
 .sitefoot a:hover,.qzfoot a:hover{text-decoration:underline}
 .qzfoot{display:none;text-align:center;font-size:.82rem;color:var(--muted);margin:18px 0 8px}
 body[data-view=quiz] .qzfoot{display:block}
+.qanote{margin:2px 0 10px;font-size:.84rem;color:var(--muted);line-height:1.45}
+.qanote b{color:var(--accent);font-weight:600}
+.qanote.warn{color:#9a3412}
+.qanote.warn b{color:#9a3412}
+.qanote a{color:inherit}
+@media print{.qanote{display:none}}
 .stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0}
 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 .tab{font:inherit;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 16px;border-radius:999px;cursor:pointer}
@@ -621,6 +627,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
         <span class="meta" id="meta"></span>
         <button class="btn sm qzopen" id="qzShareBtn" type="button" aria-haspopup="dialog" title="Tạo đường dẫn và mã QR để học sinh làm bài hoặc luyện tập ngay trên điện thoại, máy tính">Cho học sinh làm online</button>
       </div>
+      <p class="qanote noprint" id="qaNote" aria-live="polite"></p>
       <div id="examOut"></div>
       <div id="keyOut"></div>
       <div id="mxOut"></div>

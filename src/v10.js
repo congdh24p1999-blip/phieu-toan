@@ -54,14 +54,14 @@ function buildV10(code,diff,key){
   V10LAYOUT[key].forEach((b,bi)=>{
     const items=b.items.map((ids,ii)=>{
       const id=v10Pick(ids,diff,new RNG(`v10|pick|${K}${code}|${diff}|${bi}|${ii}`),used);used.add(id);
-      const t=T.tl[id],q=t.gen(new RNG(`v10|gen|${K}${code}|${diff}|${bi}|${ii}|${id}`));
+      const t=T.tl[id];let q,qa;for(let a=0;a<25;a++){q=t.gen(new RNG(`v10|gen|${K}${code}|${diff}|${bi}|${ii}|${id}${a?'|qa'+a:''}`));qa=qaOf('tl',q);if(!qa.bad)break}q.qa=qa;
       q.id=id;q.ch=t.ch;q.lv=t.lv;if(t.role)q.role=t.role;if(t.les)q.les=t.les;
       q.lbl=`${V10_ROM[bi]}.${ii+1}`;q.no=++k;return q;
     });
     if(items.length===1)items[0].lbl=V10_ROM[bi];   /* bài chỉ có một ý: ghi “III” thay cho “III.1” */
     bai.push({t:b.t,items,pts:items.reduce((a,q)=>a+qPts(q),0)});
   });
-  return{code,diff,bai,tl:bai.flatMap(b=>b.items)};
+  const tl=bai.flatMap(b=>b.items);return{code,diff,bai,tl,qa:qaSum(tl)};
 }
 /* khung giả dùng chung với thẻ Ma trận */
 function v10BP(){
