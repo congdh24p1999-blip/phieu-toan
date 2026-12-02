@@ -99,6 +99,9 @@ ul.plain li{max-width:66ch}
 .day ul{margin:0;padding-left:1.1em;display:grid;gap:3px}
 @media (max-width:640px){.day{grid-template-columns:minmax(0,1fr)}}
 
+.src-list{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.src-list summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.src-list p{font-size:.88rem;color:var(--muted);margin:8px 0 0}
 .foot{margin-top:22px;color:var(--muted);font-size:.86rem;text-align:center}
 .foot a{font-weight:600}
 @media print{body{background:#fff;padding:0}.sheet{border:0;padding:0}.top .back,.toc{display:none}}
@@ -121,16 +124,13 @@ ul.plain li{max-width:66ch}
 
   <main class="sheet">
     <h1>Căn cứ và phương pháp</h1>
-    <p class="lead">Đề bám theo những văn bản nào, được tạo và kiểm tra ra sao, và những điều thầy cô cần tự rà soát trước khi dùng.</p>
+    <p class="lead">Đề bám theo văn bản nào, được tạo và kiểm tra ra sao, đã đối chiếu với những đề thật nào.</p>
     <nav class="toc" aria-label="Mục lục">
       <a href="#can-cu">Văn bản căn cứ</a>
-      <a href="#cach-tao">Cách tạo đề</a>
+      <a href="#cach-tao">Cách tạo và kiểm tra</a>
       <a href="#ngan-hang">Ngân hàng dạng câu</a>
-      <a href="#doi-chieu">Đối chiếu đề vào 10</a>
-      <a href="#doi-chieu-tn">Đối chiếu đề tốt nghiệp</a>
-      <a href="#lam-online">Làm bài online</a>
+      <a href="#doi-chieu">Đối chiếu đề thật</a>
       <a href="#gioi-han">Giới hạn</a>
-      <a href="#bao-loi">Báo lỗi</a>
       <a href="#nhat-ky">Nhật ký cập nhật</a>
     </nav>
 
@@ -138,54 +138,42 @@ ul.plain li{max-width:66ch}
       <h2 id="h-can-cu">Văn bản căn cứ</h2>
       <div class="docs">
         <div class="doc">
-          <div class="id"><b>Chương trình môn Toán 2018</b><span>Ban hành kèm Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018</span><a class="src" href="https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=146721" rel="noopener">Văn bản gốc (CSDL quốc gia về pháp luật)</a></div>
-          <div><p>Phạm vi kiến thức và yêu cầu cần đạt của từng lớp. Mỗi dạng câu được gắn với một bài học và một mức độ; câu vượt phạm vi của khối lớp được đánh dấu là câu mở rộng.</p></div>
+          <div class="id"><b>Chương trình môn Toán 2018</b><span>Thông tư 32/2018/TT-BGDĐT</span><a class="src" href="https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=146721" rel="noopener">Văn bản gốc</a></div>
+          <div><p>Phạm vi kiến thức và yêu cầu cần đạt của từng lớp. Mỗi dạng câu gắn với một bài học và một mức độ; câu vượt phạm vi được đánh dấu là câu mở rộng.</p></div>
         </div>
         <div class="doc">
-          <div class="id"><b>Thông tư 22/2021/TT-BGDĐT</b><span>Ngày 20/7/2021, hiệu lực từ 05/9/2021. Quy định đánh giá học sinh THCS, THPT</span><a class="src" href="https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/150073/22-2021-TT-BGDĐT.doc" rel="noopener">Văn bản gốc (CSDL quốc gia về pháp luật, tệp .doc)</a></div>
-          <div><p>Đề kiểm tra định kì được xây dựng dựa trên ma trận và bản đặc tả. Môn có trên 70 tiết mỗi năm làm bài trong 60 – 90 phút; trang để mặc định 90 phút và cho sửa.</p></div>
+          <div class="id"><b>Thông tư 22/2021/TT-BGDĐT</b><span>Đánh giá học sinh THCS, THPT</span><a class="src" href="https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/150073/22-2021-TT-BGDĐT.doc" rel="noopener">Văn bản gốc (.doc)</a></div>
+          <div><p>Đề định kì dựa trên ma trận và bản đặc tả, làm bài 60 – 90 phút (trang để mặc định 90 phút, sửa được).</p></div>
         </div>
         <div class="doc">
-          <div class="id"><b>Công văn 7991/BGDĐT-GDTrH</b><span>Ngày 17/12/2024. Thực hiện kiểm tra, đánh giá cấp THCS, THPT</span></div>
-          <div><p>Cấu trúc đề định kì: trắc nghiệm nhiều lựa chọn, Đúng – Sai (mỗi câu 4 ý), trả lời ngắn và tự luận. Ma trận tham khảo kèm công văn chia điểm khoảng 30% – 20% – 20% – 30% theo dạng câu và khoảng 40% Biết, 30% Hiểu, 30% Vận dụng.</p>
-          <p>Cấu trúc mặc định, mức độ khó Chuẩn và thẻ Ma trận (ma trận, bản đặc tả) của trang làm theo khung này. Sở, Phòng có hướng dẫn tỉ lệ khác thì chọn “Tự chọn cấu trúc”.</p>
-          <p class="muted">Công văn không thuộc cơ sở dữ liệu văn bản quy phạm pháp luật nên chưa tìm được bản đăng trên cổng của Bộ; bản đăng lại có thể xem tại <a href="https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/77086/da-co-cong-van-7991-huong-dan-kiem-tra-danh-gia-doi-voi-cap-thcs-thpt" rel="noopener">Thư viện Pháp luật</a>. Thầy cô nên dùng bản do Sở, Phòng chuyển về trường.</p></div>
+          <div class="id"><b>Công văn 7991/BGDĐT-GDTrH</b><span>Ngày 17/12/2024</span><a class="src" href="https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/77086/da-co-cong-van-7991-huong-dan-kiem-tra-danh-gia-doi-voi-cap-thcs-thpt" rel="noopener">Bản đăng lại</a></div>
+          <div><p>Đề gồm nhiều lựa chọn, Đúng – Sai, trả lời ngắn và tự luận; điểm khoảng 30 – 20 – 20 – 30, mức độ khoảng 40% Biết, 30% Hiểu, 30% Vận dụng. Cấu trúc mặc định và thẻ Ma trận làm theo khung này; Sở, Phòng có tỉ lệ khác thì chọn “Tự chọn cấu trúc”.</p></div>
         </div>
         <div class="doc">
-          <div class="id"><b>Thông tư 89/2026/TT-BGDĐT</b><span>Ngày 16/10/2026, hiệu lực từ 01/12/2026. Sửa đổi, bổ sung Thông tư 22/2021 và Thông tư 27/2020</span><a class="src" href="https://moet.gov.vn/van-ban/van-ban-quy-pham-phap-luat/thong-tu-sua-doi-bo-sung-mot-so-dieu-cua-quy-dinh-danh-gia-hoc-sinh-tieu-hoc-ban-hanh-kem-theo-thong-tu-so-27-2020-tt-bg.html?categoryId=101914860" rel="noopener">Văn bản gốc (Bộ GDĐT)</a><a class="src" href="https://xaydungchinhsach.chinhphu.vn/thong-tu-89-2026-tt-bgddt-sua-doi-bo-sung-quy-dinh-ve-danh-gia-hoc-sinh-cac-cap-hoc-119261020155918241.htm" rel="noopener">Tóm tắt (Cổng TTĐT Chính phủ)</a></div>
-          <div><p>Từ cuối học kì I năm học 2026 – 2027, bài kiểm tra định kì cuối học kì I, II của lớp 9 và lớp 12 ở những môn Sở GDĐT chọn làm theo đề chung do Sở cung cấp; các môn, khối lớp còn lại trường tự ra đề. Thông tư cũng cho phép kiểm tra trên máy tính khi đủ điều kiện.</p>
-          <p>Các nội dung sửa đổi được công bố không đổi cấu trúc đề, ma trận hay thời gian làm bài, nên trang giữ nguyên khung theo Công văn 7991. Với lớp 9, lớp 12 ở địa phương ra đề chung, đề của trang phù hợp để ôn tập trước kì kiểm tra; thầy cô nên đối chiếu hướng dẫn cấu trúc đề của Sở.</p></div>
+          <div class="id"><b>Thông tư 89/2026/TT-BGDĐT</b><span>Hiệu lực từ 01/12/2026</span><a class="src" href="https://moet.gov.vn/van-ban/van-ban-quy-pham-phap-luat/thong-tu-sua-doi-bo-sung-mot-so-dieu-cua-quy-dinh-danh-gia-hoc-sinh-tieu-hoc-ban-hanh-kem-theo-thong-tu-so-27-2020-tt-bg.html?categoryId=101914860" rel="noopener">Văn bản gốc</a></div>
+          <div><p>Lớp 9, lớp 12 có thể làm đề cuối kì chung của Sở ở các môn Sở chọn. Cấu trúc đề không đổi nên trang giữ khung theo Công văn 7991; ở địa phương ra đề chung, dùng đề của trang để ôn tập.</p></div>
         </div>
         <div class="doc">
-          <div class="id"><b>SGK Toán 6 – 12, bộ Kết nối tri thức với cuộc sống</b><span>NXB Giáo dục Việt Nam</span></div>
-          <div><p>Thứ tự chương, bài theo từng học kì; cách gọi tên, kí hiệu (góc, vectơ, căn thức, tổ hợp…) theo cách viết của sách.</p></div>
-        </div>
-        <div class="doc">
-          <div class="id"><b>Đề thi tốt nghiệp THPT môn Toán từ năm 2025</b><span>Đề chính thức năm 2025, năm 2026 lần 1 và đề thi lại năm 2026 (lần 2) của Bộ GDĐT</span></div>
-          <div><p>Đề ôn thi tốt nghiệp: 12 câu nhiều lựa chọn, 4 câu Đúng – Sai, 6 câu trả lời ngắn, không có tự luận; dạng câu đã đối chiếu với đề năm 2025 và 2026 (xem mục Đối chiếu đề tốt nghiệp).</p></div>
-        </div>
-        <div class="doc">
-          <div class="id"><b>Đề tuyển sinh vào lớp 10 các tỉnh</b><span>Tham khảo, không phải văn bản quy định</span></div>
-          <div><p>Đề ôn thi vào lớp 10 theo dạng bài phổ biến của nhiều tỉnh, đã đối chiếu với đề năm 2026 của 26 tỉnh, thành phố (xem mục Đối chiếu đề vào 10); không sao chép đề của tỉnh nào. Cấu trúc từng tỉnh mỗi năm có thể đổi, thầy cô nên đối chiếu thông báo của Sở.</p></div>
+          <div class="id"><b>SGK Toán 6 – 12, Kết nối tri thức với cuộc sống</b><span>NXB Giáo dục Việt Nam</span></div>
+          <div><p>Thứ tự chương, bài theo từng học kì và cách viết kí hiệu theo sách.</p></div>
         </div>
       </div>
     </section>
 
     <section id="cach-tao" aria-labelledby="h-cach-tao">
-      <h2 id="h-cach-tao">Cách tạo đề</h2>
+      <h2 id="h-cach-tao">Cách tạo và kiểm tra</h2>
       <ol class="steps">
-        <li><p><b>Chọn khung theo kì kiểm tra.</b> Mỗi kì của mỗi lớp có một khung quy định câu nào lấy ở chương nào, thuộc loại câu nào và ở mức độ nào.</p></li>
-        <li><p><b>Chọn dạng câu cho từng vị trí.</b> Dạng câu được chọn trong số các dạng khớp chương, mức độ và học kì; với các cấu trúc có sẵn, một đề không lặp lại cùng một dạng. Khi bấm “Đổi đề khác”, trang chọn mã đề ít trùng câu nhất với các đề đã tạo trước đó trên máy của thầy cô.</p></li>
-        <li><p><b>Sinh số liệu theo mã đề.</b> Số liệu, tên điểm, thứ tự phương án được sinh từ mã đề: cùng mã thì ra cùng một đề, nên in lại lúc nào cũng được. Các mã đề hoán vị giữ nguyên nội dung, chỉ đảo thứ tự câu và phương án.</p></li>
-        <li><p><b>Có điều kiện tự kiểm cho từng câu.</b> Mỗi dạng kèm một điều kiện kiểm tra đáp án khớp với lời giải. Ngoài ra, câu nhiều lựa chọn phải có 4 phương án khác nhau, câu Đúng – Sai luôn có cả ý đúng lẫn ý sai, đề ôn thi tốt nghiệp có đáp số trả lời ngắn ghi được trong 4 kí tự.</p></li>
-        <li><p><b>Lập ma trận và bản đặc tả từ chính đề vừa tạo.</b> Câu được đếm theo chương, bài, loại câu và mức độ, nên ma trận luôn khớp với đề đang in.</p></li>
+        <li><p><b>Khung theo kì kiểm tra.</b> Mỗi vị trí câu được quy định chương, loại câu và mức độ.</p></li>
+        <li><p><b>Số liệu sinh theo mã đề.</b> Cùng mã ra cùng một đề nên in lại lúc nào cũng được; mã hoán vị chỉ đảo thứ tự câu và phương án.</p></li>
+        <li><p><b>Mỗi câu tự kiểm.</b> Đáp án phải khớp lời giải; câu nhiều lựa chọn có 4 phương án khác nhau; câu Đúng – Sai có cả ý đúng lẫn ý sai.</p></li>
+        <li><p><b>Ma trận, bản đặc tả lập từ chính đề đang xem</b> nên luôn khớp với đề in ra.</p></li>
       </ol>
-      <p style="margin-top:14px">Mỗi lần cập nhật, trước khi đưa lên trang, bộ kiểm thử tạo hơn 13.000 đề trên mọi lớp, kì, cấu trúc và độ khó, đem từng câu đối chiếu với các điều kiện trên, kiểm tra tổng điểm, số câu, mã đề hoán vị và ma trận; cùng lúc thử hơn 350 cách chọn trên giao diện. Lỗi nào lọt qua bộ kiểm thử thì nhờ thầy cô báo lại.</p>
+      <p style="margin-top:14px">Mỗi lần cập nhật, GitHub tự chạy bộ kiểm thử: dựng thử hàng nghìn đề ở mọi lớp, độ khó và sinh thử mỗi dạng câu 120 lần. Có lỗi thì trang không được cập nhật.</p>
     </section>
 
     <section id="ngan-hang" aria-labelledby="h-ngan-hang">
       <h2 id="h-ngan-hang">Ngân hàng dạng câu</h2>
-      <p>Mỗi dạng câu là một mẫu có số liệu thay đổi, không phải một câu cố định. Số dạng hiện có:</p>
+      <p>Mỗi dạng là một mẫu có số liệu thay đổi, không phải một câu cố định.</p>
       <div class="tblwrap">
         <table>
           <thead><tr><th scope="col">Lớp</th><th scope="col">Nhiều lựa chọn</th><th scope="col">Đúng – Sai</th><th scope="col">Trả lời ngắn</th><th scope="col">Tự luận</th><th scope="col">Tổng</th></tr></thead>
@@ -202,33 +190,27 @@ ul.plain li{max-width:66ch}
           <tfoot><tr><td>Tổng</td><td>810</td><td>311</td><td>457</td><td>388</td><td>1.966</td></tr></tfoot>
         </table>
       </div>
-      <p class="muted">Đề ôn thi tốt nghiệp THPT dùng chung các dạng của lớp 10, 11, 12 cộng với 34 dạng riêng ở dòng cuối.</p>
+      <p class="muted">Đề ôn thi tốt nghiệp dùng chung các dạng của lớp 10, 11, 12 cộng với 34 dạng riêng ở dòng cuối.</p>
     </section>
 
     <section id="doi-chieu" aria-labelledby="h-doi-chieu">
-      <h2 id="h-doi-chieu">Đối chiếu với đề tuyển sinh vào lớp 10</h2>
-      <p>Tháng 11/2026, phần ôn thi vào lớp 10 được đối chiếu với 21 đề tuyển sinh vào lớp 10 môn Toán (không chuyên) năm học 2026 – 2027 của 21 tỉnh, thành phố. Mỗi đề được phân tích dạng bài, cách hỏi, mức độ và bối cảnh thực tế; không câu nào được chép vào ngân hàng.</p>
-      <p>Hình thức: 9 đề hoàn toàn tự luận, các đề còn lại có phần trắc nghiệm (8 – 20 câu) kèm tự luận; Khánh Hòa và Hải Phòng có thêm câu Đúng – Sai. Dạng bài lặp lại nhiều nhất trong 15 đề xem được đầy đủ phần tự luận:</p>
-      <div class="tblwrap">
-        <table class="wraptbl">
-          <thead><tr><th scope="col">Dạng bài</th><th scope="col">Số đề có</th></tr></thead>
-          <tbody>
-            <tr><td>Hình học phẳng nhiều ý với đường tròn (tứ giác nội tiếp, tiếp tuyến…)</td><td>15/15</td></tr>
-            <tr><td>Giải bài toán bằng cách lập phương trình, hệ phương trình (năng suất, chuyển động, mua hàng, tiền lãi…)</td><td>15/15</td></tr>
-            <tr><td>Rút gọn biểu thức chứa căn và câu hỏi tiếp theo</td><td>14/15</td></tr>
-            <tr><td>Định lí Viète: tính biểu thức của hai nghiệm, tìm tham số</td><td>13/15</td></tr>
-            <tr><td>Thống kê (bảng tần số ghép nhóm, biểu đồ) và xác suất (rút thẻ, lấy bóng, hai hộp)</td><td>13/15</td></tr>
-            <tr><td>Hình trụ, hình nón, hình cầu trong thực tế</td><td>12/15</td></tr>
-            <tr><td>Hàm số y = ax²: vẽ đồ thị, tìm hệ số, tìm điểm; parabol trong thực tế</td><td>7/15</td></tr>
-            <tr><td>Câu cuối vận dụng cao: tối ưu trong thực tế hoặc bất đẳng thức</td><td>7/15</td></tr>
-            <tr><td>Tỉ số lượng giác trong thực tế (thang, máy bay, hải đăng, tòa nhà…)</td><td>5/15</td></tr>
-          </tbody>
-        </table>
+      <h2 id="h-doi-chieu">Đối chiếu với đề thật</h2>
+      <p>Chỉ lấy dạng toán và cách hỏi; số liệu, lời văn do trang tự sinh, không chép câu nào của đề thật.</p>
+      <div class="docs">
+        <div class="doc">
+          <div class="id"><b>Kiểm tra định kì</b><span>Thêm 40 dạng còn thiếu (lớp 11: 30 dạng)</span></div>
+          <div><p>Đề năm học 2025 – 2026 của Sở Bắc Ninh (Toán 10), Đông Anh – Hà Nội (Toán 6), THCS Thái Thịnh (Toán 7), THCS Võ Trường Toản (Toán 8); đề Toán 11 của THCS &amp; THPT Lương Thế Vinh, THPT Hiệp Hoà số 2, Nguyễn Trân, số 1 Ngô Gia Tự, Trương Vĩnh Ký và Sở Lâm Đồng.</p></div>
+        </div>
+        <div class="doc">
+          <div class="id"><b>Tuyển sinh vào lớp 10</b><span>Thêm 46 dạng; khung đề theo từng kiểu đề tỉnh</span></div>
+          <div><p>Đề năm 2026 của 26 tỉnh, thành phố. Mỗi kiểu đề tỉnh có một khung chọn được ở mục Cấu trúc (bảng dưới).</p></div>
+        </div>
+        <div class="doc">
+          <div class="id"><b>Tốt nghiệp THPT</b><span>Thêm 12 dạng</span></div>
+          <div><p>Đề chính thức 2025, 2026 lần 1, 2026 lần 2 và đề khảo sát Sở Hải Phòng, Hà Tĩnh. Giải lại bằng các dạng của trang khớp đáp án Bộ công bố mã 0101 (12/12 câu, 16/16 ý, 6/6 câu). Chưa có các bài đếm đặc thù (bảng bậc thang, quân cờ, tô màu bảng).</p></div>
+        </div>
       </div>
-      <p>Từ kết quả này, ngân hàng được bổ sung 14 dạng tự luận còn thiếu: rút gọn rồi tìm <i>x</i> để biểu thức nhỏ hơn 1 hoặc nhận giá trị nguyên; vẽ đồ thị <i>y</i> = <i>ax</i>²; cổng hình parabol; Viète với căn thức; vay vốn hai ngân hàng; chia đều chi phí khi thêm người; múc nước đầy bể; ống cống bê tông; thả bi vào cốc nước; thang, máy bay, hải đăng, cây gãy; đọc bảng tần số ghép nhóm; rút thẻ từ một hộp và từ hai hộp; rào vườn có diện tích lớn nhất.</p>
-      <p class="muted">Đề được đọc từ bản đăng lại trên MathVN (đề gốc do các Sở GD&amp;ĐT công bố): <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01651198404.html" rel="noopener">Hà Nội</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-so-gd.html" rel="noopener">TP. Hồ Chí Minh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-lop-10-mon-toan-nam.html" rel="noopener">Đà Nẵng</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-nam.html" rel="noopener">Cần Thơ</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-thpt-mon_0246480661.html" rel="noopener">Hải Phòng</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-lop-10-thpt-mon-toan.html" rel="noopener">Huế</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0756639031.html" rel="noopener">Khánh Hòa</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_099177472.html" rel="noopener">Đồng Nai</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01486209329.html" rel="noopener">Tây Ninh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01008437075.html" rel="noopener">Đồng Tháp</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-mon-toan.html" rel="noopener">Gia Lai</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01033404735.html" rel="noopener">Đắk Lắk</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01332884833.html" rel="noopener">Hà Tĩnh</a>, <a href="https://www.math.vn/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0256586610.html" rel="noopener">Nghệ An</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-nam_02113217770.html" rel="noopener">Thanh Hóa</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan-so.html" rel="noopener">Quảng Trị</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-nam_02042696527.html" rel="noopener">Quảng Ninh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-lop-10-thpt-mon-toan_02003105603.html" rel="noopener">Ninh Bình</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-thpt-mon_0675626943.html" rel="noopener">Phú Thọ</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0827059279.html" rel="noopener">Bắc Ninh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0764075324.html" rel="noopener">Hưng Yên</a>. Với Cần Thơ, Khánh Hòa, Hải Phòng, Bắc Ninh, Hưng Yên, Đồng Tháp mới xem được phần trắc nghiệm.</p>
-      <h3 style="margin-top:18px">Chọn khung đề theo tỉnh</h3>
-      <p>Hình thức đề vào 10 năm 2026 của các tỉnh đã đọc được, và khung tương ứng ở mục Cấu trúc của đề ôn thi vào 10:</p>
+      <h3 style="margin-top:18px">Chọn khung đề vào 10 theo tỉnh</h3>
       <div class="tblwrap">
         <table class="wraptbl">
           <thead><tr><th scope="col">Hình thức đề năm 2026</th><th scope="col">Tỉnh, thành phố</th></tr></thead>
@@ -245,163 +227,50 @@ ul.plain li{max-width:66ch}
           </tbody>
         </table>
       </div>
-      <p class="muted">Điểm từng bài trong đề của trang làm tròn theo khối 1 điểm (bài hình phẳng 2 điểm) nên có thể lệch so với đề thật; số bài tự luận của các tỉnh trong cùng một nhóm cũng có thể chênh 1 – 2 bài. Khung 20 câu nhiều lựa chọn + tự luận 5 đ không thấy tỉnh nào dùng năm 2026 nên không hiện ở đề ôn thi vào 10. Thầy cô nên đối chiếu hướng dẫn cấu trúc đề của Sở trước khi dùng.</p>
-      <h3 style="margin-top:18px">Đợt đối chiếu thứ hai (26/11/2026)</h3>
-      <p>Đọc thêm 8 đề chính thức năm 2026: 5 tỉnh chưa có ở đợt đầu (Tuyên Quang, Lào Cai, Thái Nguyên, Lạng Sơn, Sơn La) và đọc trọn phần còn thiếu của Hải Phòng, Bắc Ninh, Đồng Tháp. Đề Điện Biên, Hưng Yên chưa tìm được bản đọc được nên chưa đối chiếu.</p>
-      <p>Hình thức đề rất khác nhau giữa các tỉnh: Tuyên Quang 40 câu nhiều lựa chọn (90 phút); Bắc Ninh, Đồng Tháp cũng hoàn toàn nhiều lựa chọn; Hải Phòng và Lào Cai theo khung 12 câu nhiều lựa chọn, 4 câu Đúng – Sai, 6 câu trả lời ngắn, không có tự luận; Sơn La 12 câu nhiều lựa chọn (3 điểm) và tự luận 7 điểm; Lạng Sơn 8 câu nhiều lựa chọn (2 điểm) và tự luận; Thái Nguyên hoàn toàn tự luận. Các khung này đều chọn được ở mục Cấu trúc, kể cả khung 40 câu nhiều lựa chọn như Tuyên Quang.</p>
-      <p>Ở các đề có phần nhiều lựa chọn dài, khoảng một phần năm số câu cuối là câu vận dụng (bài toán thực tế, nhiều bước). Vì vậy ngân hàng lớp 9 được thêm 13 dạng câu nhiều lựa chọn mức Vận dụng theo đúng kiểu đó: pha trộn theo tỉ lệ phần trăm; giá trước và sau khi giảm; nghiệm nguyên lớn nhất của bất phương trình; rút gọn biểu thức chứa căn về dạng cho trước; khinh khí cầu và hai góc nâng; tấm bìa khoét hình tròn; tiếp tuyến cắt nhau; tam giác có hai đỉnh trên parabol; đại lượng tỉ lệ với bình phương (lực gió, lực cản); biểu đồ tần số tương đối ghép nhóm; xác suất chọn số chia hết; bể cá hình cầu; viên bi trong ly hình nón. Khi đề ôn thi vào 10 có từ 16 câu nhiều lựa chọn, tỉ lệ Biết – Hiểu – Vận dụng của phần này là khoảng 50 – 40 – 10 (Cơ bản), 40 – 40 – 20 (Chuẩn), 30 – 40 – 30 (Nâng cao), các câu vận dụng xếp cuối phần như đề thật.</p>
-      <p>Với khung 12 câu nhiều lựa chọn, 4 câu Đúng – Sai, 6 câu trả lời ngắn (Hải Phòng, Lào Cai), các câu Đúng – Sai và trả lời ngắn được lấy theo đúng các mạch nội dung của hai đề này: Đúng – Sai về thống kê hoặc hàm số thực tế, biểu thức chứa căn, đường tròn, phương trình bậc hai; trả lời ngắn về hệ phương trình hoặc bất phương trình, hàm số y = ax² hoặc Viète, thống kê – xác suất, đường tròn, hình khối. Mức độ của hai phần này nâng lên Hiểu – Vận dụng như đề thật. Thêm 2 dạng Đúng – Sai (so sánh hai gói cước, biểu đồ hình quạt tròn) và 5 dạng trả lời ngắn (tam giác dưới cổng parabol, phần tô đậm giữa tam giác và đường tròn nội tiếp, biểu thức nghiệm dạng a + b√c, viên bi trong ly hình nón, rút thẻ từ hai túi). Cách giải được thử trên số liệu đề thật và khớp đáp án công bố: Hải Phòng câu III.3 (20,3), III.5 (309); Lào Cai câu III.1 (0,65), III.2 (11,6). Số liệu của trang luôn khác đề thật.</p>
-      <p>Khung mặc định của đề ôn thi vào 10 (12 câu nhiều lựa chọn, 2 câu Đúng – Sai, 4 câu trả lời ngắn, 3 câu tự luận) được đối chiếu lại với trọn đề Khánh Hòa 2026 và nay lấy đúng mạch nội dung của đề đó: Đúng – Sai về biểu đồ thống kê và phương trình bậc hai; trả lời ngắn về căn thức, bài toán thực tế bậc nhất (trả nợ dần), hình khối, diện tích hình tròn – hình quạt; tự luận gồm đồ thị hàm số y = ax² và hệ phương trình, giải bài toán bằng cách lập phương trình hoặc hệ phương trình, hình học với đường tròn. Thêm 3 dạng: biểu đồ cột theo quý (Đúng – Sai), trả nợ dần theo tháng, diện tích tấm gỗ sau khi cắt, khoét (trả lời ngắn). Các khung khác vẫn có tự luận rút gọn biểu thức chứa căn như đề Sơn La, Lạng Sơn, Thái Nguyên.</p>
-      <p>Khung 12 câu nhiều lựa chọn + tự luận 7 điểm lấy theo mạch nội dung đề Sơn La 2026: biểu thức chứa căn có ý tìm giá trị nhỏ nhất; phương trình bậc hai, hàm số y = ax²; giải bài toán bằng cách lập hệ phương trình hoặc phương trình; xác suất; hình khối trong thực tế; bài hình học ba ý. Thêm khung 8 câu nhiều lựa chọn + tự luận 8 điểm theo đề Lạng Sơn 2026: căn thức, parabol và hệ phương trình, bài toán chuyển động, thống kê – xác suất, tỉ số lượng giác trong thực tế, hình khối, bài hình học ba ý. Ở hai khung này, câu căn thức và câu lập phương trình được nâng lên mức Vận dụng như đề thật.</p>
-      <p>Đề 100% tự luận nay có hai khung, mỗi khung theo trọn một đề thật năm 2026. Kiểu Hà Nội (5 bài): thống kê – xác suất; biểu thức chứa căn; phương trình, hệ phương trình, bài toán thực tế và Viète; hình học gồm hình khối và bài hình phẳng ba ý; câu vận dụng cuối. Kiểu TP.HCM (8 bài): hàm số y = ax²; phương trình bậc hai và Viète; thống kê – xác suất; ba bài toán thực tế (lập phương trình, lập hệ phương trình, mô hình thực tế); hình khối; bài hình phẳng ba ý ở cuối. Thêm 3 dạng tự luận: mảnh đất và phần xây nhà (phương trình bậc hai), bình gồm thân hình trụ và nắp nửa hình cầu kèm chi phí sơn, tối ưu chi phí thuê xưởng và thưởng công nhân. Cách giải dạng mảnh đất thử trên số liệu đề TP.HCM cho kích thước 16 m × 25 m. Điểm từng bài làm tròn theo khối 1 điểm và 2 điểm nên có thể lệch tối đa 1 điểm so với đề thật (ví dụ bài hình phẳng 2 điểm, đề Hà Nội, TP.HCM là 3 điểm).</p>
-      <p>Ngân hàng được bổ sung 6 dạng tự luận còn thiếu: cuộn tờ giấy hình chữ nhật thành mặt xung quanh hình trụ; so sánh hai loại hộp bỏng ngô hình nón, hình trụ theo giá; thả viên bi vào ly hình nón, tính mực nước dâng; so sánh hai gói cước (hàm số bậc nhất, bất phương trình); pha trộn hai loại sữa hoặc nước muối theo tỉ lệ phần trăm; đọc biểu đồ hình quạt tròn rồi tính xác suất. Cách giải được thử lại trên số liệu của chính đề thật và khớp đáp án đã công bố: ly hình nón Lào Cai (mực nước dâng 0,65 cm), gói cước Hải Phòng (ngưỡng 50 GB), pha sữa Bắc Ninh (3 lít), tờ giấy Thái Nguyên (diện tích xung quanh 144 cm²).</p>
-      <p class="muted">Đề đợt hai đọc từ bản đăng lại có ảnh đề gốc trên <a href="https://hoatieu.vn/de-thi-tuyen-sinh-vao-lop-10-mon-toan-214551" rel="noopener">HoaTieu.vn</a> và hướng dẫn giải mã đề 1023 của Lào Cai trên <a href="https://baolaocai.vn/de-thi-va-dap-an-mon-toan-thi-vao-lop-10-tinh-lao-cai-nam-2026-post900511.html" rel="noopener">Báo Lào Cai</a>; danh mục đề theo tỉnh tham khảo từ <a href="https://thuvienphapluat.vn/hoi-dap-phap-luat/de-thi-va-dap-an-mon-toan-thi-lop-10-nam-2026-cua-tat-ca-34-tinh-thanh-ra-sao-138091903.html" rel="noopener">Thư viện Pháp luật</a>.</p>
-    </section>
-
-    <section id="doi-chieu-tn" aria-labelledby="h-doi-chieu-tn">
-      <h2 id="h-doi-chieu-tn">Đối chiếu với đề tốt nghiệp THPT</h2>
-      <p>Phần ôn thi tốt nghiệp được đối chiếu với nguyên văn ba đề chính thức: năm 2025 (mã 0101), năm 2026 lần 1 (mã 0101) và năm 2026 lần 2 (mã 0110; kì thi lại ngày 13 – 15/8/2026 tổ chức tại Trường THPT Chuyên Tuyên Quang), cùng đề khảo sát năm 2026 của Sở Hải Phòng, Sở Hà Tĩnh. Bộ GD&amp;ĐT không công bố đề minh họa năm 2026. Cấu trúc năm 2026 giữ nguyên năm 2025: 12 câu nhiều lựa chọn, 4 câu Đúng – Sai, 6 câu trả lời ngắn.</p>
-      <div class="tblwrap">
-        <table class="wraptbl">
-          <thead><tr><th scope="col">Câu trong đề thật</th><th scope="col">Trong ngân hàng</th></tr></thead>
-          <tbody>
-            <tr><td>Phần I cả ba đề: cấp số, đạo hàm, nguyên hàm, tích phân, mũ – lôgarit, phương trình lượng giác, <i>Oxyz</i>, vectơ, tiệm cận, giá trị lớn nhất, mẫu số liệu ghép nhóm, quan hệ vuông góc</td><td>Đã có</td></tr>
-            <tr><td>Khảo sát hàm bậc ba; xác suất có điều kiện (sàng lọc bệnh bằng AI, tin nhắn quảng cáo, học bổng); dư lượng thuốc; vật chuyển động trong <i>Oxyz</i></td><td>Đã có</td></tr>
-            <tr><td>Năng lượng lưu trữ của pin mặt trời (2026 lần 1, II.3); bơm nước, tốc độ bơm là parabol (2026 lần 2, II.2)</td><td>Thêm mới</td></tr>
-            <tr><td>Máy bay không người lái và vành đai bảo vệ hình tròn (2026 lần 1, II.4); trạm phát sóng và vùng phủ sóng hình cầu (2026 lần 2, II.3)</td><td>Thêm mới</td></tr>
-            <tr><td>Khoảng cách trong hình lập phương, hình chóp; tối ưu lợi nhuận; mật thư cấp số cộng; xếp sách; quy hoạch tuyến tính bán hàng; chân đế khoét chỏm cầu</td><td>Đã có</td></tr>
-            <tr><td>Hạt cườm hình elip có khoan lỗ (2026 lần 1, III.3); khối tròn xoay giữa đường tròn và elip (2026 lần 2, III.3)</td><td>Thêm mới</td></tr>
-            <tr><td>Bóng đèn trên đa giác đều 12 cạnh, mọi hình vuông có bóng đỏ (2026 lần 1, III.4)</td><td>Thêm mới</td></tr>
-            <tr><td>Hệ ba phương trình bậc nhất ba ẩn từ bảng bán hàng (2026 lần 1, III.5); chi phí thuê xe nhỏ nhất (2026 lần 2, III.2); tứ diện có các cặp cạnh đối bằng nhau (2026 lần 2, III.6)</td><td>Thêm mới</td></tr>
-            <tr><td>Đếm cách điền số vào bảng bậc thang (2026 lần 1, III.2); xếp quân cờ trên bảng 6 × 6, tô màu bảng 5 × 5 (2026 lần 2, III.1, III.4)</td><td>Chưa có (bài đếm đặc thù)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Đợt này thêm 12 dạng: 5 dạng Đúng – Sai (pin mặt trời, bơm nước, máy bay và vành đai, trạm phát sóng, thiết bị bay theo đường tròn) và 7 dạng trả lời ngắn (hạt cườm, khối giữa đường tròn và elip, đường hầm hình nửa elip, bóng đèn trên đa giác đều, hệ ba ẩn, chi phí thuê xe, tứ diện). Cách giải của các dạng mới được thử lại trên số liệu của chính đề thật và cho đúng đáp số (ví dụ câu bơm nước cho <i>a</i> + <i>b</i> = 29, câu bóng đèn cho 3190<i>P</i> = 1856, câu chi phí thuê xe cho 10<i>T</i> = 2090).</p>
-      <h3 style="margin-top:18px">Đối chiếu đáp án chính thức</h3>
-      <p><b>Năm 2026 lần 1, mã 0101.</b> So với bảng đáp án Bộ GD&amp;ĐT công bố (bản chép lại trên MathVN từ ảnh bảng đáp án 24 mã đề): Phần I khớp 12/12 câu, Phần II khớp 16/16 ý, Phần III khớp 6/6 câu (7,35; 1152; 5,91; 1856; 1275; 1990). Đây là bộ đáp số trang đã dùng để kiểm tra các dạng thêm mới.</p>
-      <p><b>Năm 2026 lần 2, mã 0110.</b> Bảng đáp án Bộ công bố chỉ đăng dưới dạng ảnh, chưa tìm được bản chữ đáng tin để so từng câu. Vì vậy Phần III được giải lại độc lập bằng máy, các bài đếm được vét cạn mọi trường hợp: 1,76; 2090; 1743; 3240; 1179; 8000.</p>
-      <p>Lần đối chiếu này phát hiện một lỗi: dạng chi phí thuê xe trước đây lấy nghiệm thực của bài quy hoạch tuyến tính (số xe không nguyên), nên trên số liệu đề thật cho 1680 thay vì 2090. Dạng này đã được sửa để số xe là số tự nhiên và lời giải chỉ rõ bước xét các điểm nguyên. Ngoài ra, bản hướng dẫn giải do AI soạn ghi thể tích câu III.3 là 1742,54, chưa làm tròn đến hàng đơn vị như đề yêu cầu (đáp số đúng là 1743).</p>
-      <p class="muted">Nguồn: bản PDF đề chính thức năm 2025, 2026 lần 1, 2026 lần 2 và hướng dẫn giải năm 2026 do thầy cô sử dụng trang cung cấp (lời giải trong các bản này một phần do AI soạn nên Xưởng đề Toán tự giải lại khi đối chiếu); đề khảo sát <a href="https://www.mathvn.com/2026/04/so-hai-phong-e-mon-toan-khao-sat-ky-thi.html" rel="noopener">Hải Phòng</a>, <a href="https://www.mathvn.com/2026/03/e-thi-thu-tot-nghiep-thpt-2026-mon-toan_31.html" rel="noopener">Hà Tĩnh</a> (MathVN); bảng đáp án mã 0101 trên <a href="https://www.mathvn.com/2026/06/ap-chinh-thuc-mon-toan-e-thi-tot-nghiep.html" rel="noopener">MathVN</a>; tin Bộ công bố đáp án kì thi lần 2 trên <a href="https://vov.vn/xa-hoi/dap-an-de-thi-tot-nghiep-thpt-lan-2-mon-toan-ngu-van-post1324467.vov" rel="noopener">VOV</a>; thông tin không có đề minh họa năm 2026 trên <a href="https://daibieunhandan.vn/bo-gd-dt-se-khong-cong-bo-de-minh-hoa-thi-tot-nghiep-thpt-nam-2026-10405989.html" rel="noopener">Đại biểu Nhân dân</a>.</p>
-    </section>
-
-    <section id="lam-online" aria-labelledby="h-lam-online">
-      <h2 id="h-lam-online">Làm bài online</h2>
-      <p>Ở trang tạo đề, bấm <b>Cho học sinh làm online</b> để lấy đường dẫn và mã QR của đúng đề hoặc phiếu đang xem (cùng lớp, kì, cấu trúc, độ khó, mã đề). Học sinh mở trên điện thoại hoặc máy tính, không cần tài khoản; bài đang làm tự lưu trên máy, tắt trang mở lại vẫn làm tiếp. Câu trả lời ngắn nhận cả dấu phẩy, dấu chấm và phân số.</p>
-      <ul class="plain">
-        <li><b>Làm bài kiểm tra.</b> Có hẹn giờ, hết giờ tự nộp. Nộp bài là có điểm, bảng điểm theo phần, các chương cần ôn lại và lời giải từng câu (nếu thầy cô cho xem). Có thể giao mỗi em một mã đề hoán vị khác nhau.</li>
-        <li><b>Luyện tập.</b> Không hẹn giờ. Làm câu nào bấm <i>Kiểm tra</i> câu đó để biết đúng sai và xem lời giải ngay; bấm <i>Làm câu khác cùng dạng</i> để có câu mới cùng dạng, số liệu khác.</li>
-      </ul>
-      <p style="margin-top:12px">Câu tự luận có hai cách. Mặc định, mỗi câu tự luận được thay bằng một câu trả lời ngắn cùng chương, mức độ gần nhất, giữ nguyên số điểm; nộp xong học sinh vẫn xem được đề tự luận gốc kèm hướng dẫn chấm. Cách thứ hai giữ nguyên câu tự luận: học sinh làm ra giấy, nộp xong mở hướng dẫn chấm và đánh dấu từng bước mình làm đúng, điểm tự cộng vào bài. Nếu thầy cô không cho xem lời giải, phần tự luận để thầy cô chấm trên bài giấy.</p>
-      <p>Học sinh cũng tự luyện được mà không cần đường dẫn của thầy cô: trang <a href="./?tuluyen=1">Tự luyện</a> (đường dẫn ngắn <a href="tu-luyen.html">tu-luyen.html</a>) cho các em chọn lớp, bài học hoặc đề kiểm tra, đề ôn thi vào 10, ôn thi tốt nghiệp, chọn mức độ và cách làm rồi luyện ngay. Trang ghi lại các bài em đã làm gần đây cùng điểm, chỉ trên máy của em.</p>
-      <p>Muốn nhận điểm, thầy cô tạo một bảng Google Sheet nhận kết quả theo <a href="huong-dan-thu-diem.html">hướng dẫn thu điểm</a> (bản có email ở <a href="thu-diem-email.html">trang nâng cao</a>) (khoảng 5 phút, miễn phí) rồi dán địa chỉ vào hộp chia sẻ. Mỗi lần học sinh nộp, một dòng gồm họ tên, lớp, điểm và bài làm từng câu được ghi thẳng vào bảng của thầy cô, và nếu dùng bản mã có email thì thầy cô nhận thêm email tổng hợp điểm. Xưởng đề Toán không lưu bản nào.</p>
-      <div class="warn">
-        <p>Đáp án được tính ngay trên trình duyệt nên học sinh rành máy tính có thể dò ra, và ai có đường dẫn cũng gửi được kết quả vào bảng điểm. Điểm tự luận là học sinh tự chấm. Phần này hợp với tự ôn, luyện tập, chưa thay được bài kiểm tra có giám sát.</p>
-      </div>
+      <p class="muted">Điểm từng bài làm tròn theo khối 1 điểm nên có thể lệch tối đa 1 điểm so với đề thật. Cấu trúc đề mỗi năm có thể đổi, thầy cô nên đối chiếu thông báo của Sở.</p>
+      <details class="src-list">
+        <summary>Nguồn các đề đã đọc</summary>
+        <p><b>Đề vào 10 năm 2026</b> (bản đăng lại đề của các Sở): <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01651198404.html" rel="noopener">Hà Nội</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-so-gd.html" rel="noopener">TP. Hồ Chí Minh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-lop-10-mon-toan-nam.html" rel="noopener">Đà Nẵng</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-nam.html" rel="noopener">Cần Thơ</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-thpt-mon_0246480661.html" rel="noopener">Hải Phòng</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-lop-10-thpt-mon-toan.html" rel="noopener">Huế</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0756639031.html" rel="noopener">Khánh Hòa</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_099177472.html" rel="noopener">Đồng Nai</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01486209329.html" rel="noopener">Tây Ninh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01008437075.html" rel="noopener">Đồng Tháp</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-mon-toan.html" rel="noopener">Gia Lai</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01033404735.html" rel="noopener">Đắk Lắk</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_01332884833.html" rel="noopener">Hà Tĩnh</a>, <a href="https://www.math.vn/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0256586610.html" rel="noopener">Nghệ An</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-nam_02113217770.html" rel="noopener">Thanh Hóa</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan-so.html" rel="noopener">Quảng Trị</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-lop-10-mon-toan-nam_02042696527.html" rel="noopener">Quảng Ninh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-lop-10-thpt-mon-toan_02003105603.html" rel="noopener">Ninh Bình</a>, <a href="https://www.mathvn.com/2026/08/e-thi-tuyen-sinh-vao-lop-10-thpt-mon_0675626943.html" rel="noopener">Phú Thọ</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0827059279.html" rel="noopener">Bắc Ninh</a>, <a href="https://www.mathvn.com/2026/09/e-thi-tuyen-sinh-vao-lop-10-mon-toan_0764075324.html" rel="noopener">Hưng Yên</a>; <a href="https://hoatieu.vn/de-thi-tuyen-sinh-vao-lop-10-mon-toan-214551" rel="noopener">HoaTieu.vn</a> và hướng dẫn giải mã đề 1023 của Lào Cai trên <a href="https://baolaocai.vn/de-thi-va-dap-an-mon-toan-thi-vao-lop-10-tinh-lao-cai-nam-2026-post900511.html" rel="noopener">Báo Lào Cai</a>; danh mục đề theo tỉnh tham khảo từ <a href="https://thuvienphapluat.vn/hoi-dap-phap-luat/de-thi-va-dap-an-mon-toan-thi-lop-10-nam-2026-cua-tat-ca-34-tinh-thanh-ra-sao-138091903.html" rel="noopener">Thư viện Pháp luật</a>.</p>
+        <p><b>Đề tốt nghiệp THPT:</b> bản PDF đề chính thức năm 2025, 2026 lần 1, 2026 lần 2 và hướng dẫn giải năm 2026 do thầy cô sử dụng trang cung cấp; đề khảo sát <a href="https://www.mathvn.com/2026/04/so-hai-phong-e-mon-toan-khao-sat-ky-thi.html" rel="noopener">Hải Phòng</a>, <a href="https://www.mathvn.com/2026/03/e-thi-thu-tot-nghiep-thpt-2026-mon-toan_31.html" rel="noopener">Hà Tĩnh</a> (MathVN); bảng đáp án mã 0101 trên <a href="https://www.mathvn.com/2026/06/ap-chinh-thuc-mon-toan-e-thi-tot-nghiep.html" rel="noopener">MathVN</a>; tin Bộ công bố đáp án kì thi lần 2 trên <a href="https://vov.vn/xa-hoi/dap-an-de-thi-tot-nghiep-thpt-lan-2-mon-toan-ngu-van-post1324467.vov" rel="noopener">VOV</a>; thông tin không có đề minh họa năm 2026 trên <a href="https://daibieunhandan.vn/bo-gd-dt-se-khong-cong-bo-de-minh-hoa-thi-tot-nghiep-thpt-nam-2026-10405989.html" rel="noopener">Đại biểu Nhân dân</a>.</p>
+        <p><b>Đề kiểm tra Toán 11:</b> <a href="https://news.vsis.net/dethi/tm-de-hoc-ky-1-toan-11-nam-2025-2026-truong-luong-the-vinh-ha-noi.pdf" rel="noopener">Lương Thế Vinh (HK I 2025 – 2026)</a>, <a href="https://cdn.lawnet.vn/uploads/giao-duc/VP/de-giua-hoc-ky-1-toan-11-nam-2024-2025-truong-thpt-hiep-hoa-2-bac-giang.pdf" rel="noopener">Hiệp Hoà số 2</a>, <a href="https://cdn.lawnet.vn/uploads/giao-duc/VP/de-giua-ki-1-toan-11-nam-2024-2025-truong-thpt-nguyen-tran-binh-dinh.pdf" rel="noopener">Nguyễn Trân</a>, <a href="https://thpt-ngogiatu-daklak.edu.vn/wp-content/uploads/2026/04/DeThi-1.pdf" rel="noopener">Ngô Gia Tự (GK II)</a>, <a href="https://thpt-ngogiatu-daklak.edu.vn/wp-content/uploads/2026/05/Toan-11-Dap-an-kiem-tra-cuoi-HKII-nam-hoc-2025-2026.pdf" rel="noopener">Ngô Gia Tự (CK II)</a>, <a href="https://cdn.thuvienphapluat.vn/uploads/phapluat/2022-2/NTTY/de-tham-khao-hk2-toan-11-knttvcs-nam-2023-2024-thpt-truong-vinh-ky-ben-tre.pdf" rel="noopener">Trương Vĩnh Ký</a>, <a href="https://minio.ftech.ai/fs-landing/so_gddt_lam_dong_f2a5551c70.pdf" rel="noopener">Sở Lâm Đồng</a>.</p>
+      </details>
     </section>
 
     <section id="gioi-han" aria-labelledby="h-gioi-han">
       <h2 id="h-gioi-han">Giới hạn cần biết</h2>
       <div class="warn">
         <p><b>Đề do thuật toán tạo, chưa qua thẩm định của tổ chuyên môn.</b> Thầy cô đọc lướt đề và đáp án trước khi in, nhất là câu tự luận và hình vẽ.</p>
-        <p>Cột “Yêu cầu cần đạt” trong bản đặc tả mới viết theo từng bài cho lớp 9. Các lớp khác ghi khái quát theo tên bài, thầy cô nên sửa lại trong file Word cho sát với kế hoạch dạy học của trường.</p>
-        <p>Tỉ lệ mức độ của từng đề dao động quanh 40 – 30 – 30 tuỳ dạng câu được chọn; con số chính xác của đề đang xem có ở thẻ Ma trận.</p>
+        <p>Tỉ lệ mức độ của từng đề dao động quanh 40 – 30 – 30; số chính xác của đề đang xem có ở thẻ Ma trận. Cột yêu cầu cần đạt viết chung theo bài, nên sửa lại trong file Word cho sát kế hoạch dạy học của trường.</p>
+        <p>Khi làm bài online, đáp án được tính ngay trên trình duyệt nên học sinh rành máy tính có thể dò ra. Phần này hợp với ôn luyện, chưa thay được bài kiểm tra có giám sát.</p>
       </div>
-    </section>
-
-    <section id="bao-loi" aria-labelledby="h-bao-loi">
-      <h2 id="h-bao-loi">Báo lỗi</h2>
-      <p>Gặp câu sai, đáp án sai hay hình vẽ lệch, bấm <b>Báo lỗi đề này</b> ở trang tạo đề. Lớp, kì, mã đề được điền sẵn vào phiếu, thầy cô chỉ cần ghi câu nào và sai ở đâu. Lỗi đã sửa được ghi vào nhật ký bên dưới.</p>
+      <p style="margin-top:12px">Gặp câu sai, bấm <b>Báo lỗi đề này</b> ở trang tạo đề (lớp, kì, mã đề được điền sẵn). Cách dùng chi tiết xem ở trang <a href="huong-dan.html">Hướng dẫn và hỏi đáp</a>.</p>
     </section>
 
     <section id="nhat-ky" aria-labelledby="h-nhat-ky">
       <h2 id="h-nhat-ky">Nhật ký cập nhật</h2>
       <div class="log">
         <div class="day"><time datetime="2026-12-02">02/12/2026</time><ul>
-          <li>Lớp 11: đối chiếu ngân hàng với đề kiểm tra thật của các trường – đề học kì I năm học 2025 – 2026 Trường THCS &amp; THPT Lương Thế Vinh (Hà Nội); đề giữa học kì I năm học 2024 – 2025 Trường THPT Hiệp Hoà số 2 (Bắc Giang) và Trường THPT Nguyễn Trân (Bình Định); đề giữa học kì II và đáp án cuối học kì II năm học 2025 – 2026 Trường THPT số 1 Ngô Gia Tự (Đắk Lắk); đề tham khảo cuối học kì II Trường THPT Trương Vĩnh Ký (Bến Tre); bộ đề tập huấn giữa học kì II Sở GD&amp;ĐT Lâm Đồng. Thêm 30 dạng có trong các đề đó mà ngân hàng còn thiếu: biến đổi tổng thành tích, phương trình sin <i>px</i> = sin <i>qx</i>, đếm thời điểm trong mô hình huyết áp, số hạng nguyên của dãy số, tháp xếp khối, tổng diện tích các hình vuông lồng nhau, bài toán “mua một nửa và được biếu thêm 1 quả”, tứ phân vị trong bài toán thực tế, thiết diện hình thoi, giới hạn chứa căn, góc nhị diện của máy tính xách tay, thể tích hình hộp khi biết diện tích ba mặt, chóp tứ giác đều, góc trong hình lập phương, chân đường cao khi <i>SA</i> = <i>SB</i> = <i>SC</i>, khấu hao ô tô, xác suất “ít nhất một”, “không cùng màu”, rút thẻ chia hết, lấy lần lượt không hoàn lại, đạo hàm của <i>x<sup>n</sup></i>sin <i>x</i>, tìm tham số từ tiếp tuyến, đạo hàm bằng giới hạn, Đúng – Sai về hàm phân thức và hình lập phương, tự luận <i>y</i> = <i>x</i> sin <i>x</i>. Số liệu đều sinh ngẫu nhiên, chỉ lấy dạng toán.</li>
-          <li>Rà cách trình bày lời giải ở mọi lớp: số thập phân viết dấu phẩy (trước đây vài phương án nhiễu và lời giải còn ghi “112.5°”, “0.08”); bỏ hệ số 1 thừa (“−1<i>x</i> = 4” → “−<i>x</i> = 4”); “<i>a</i> + −<i>b</i>” viết thành “<i>a</i> − <i>b</i>”, “−5 − −5” viết thành “−5 − (−5)”; bỏ các số hạng “+ 0” trong lời giải; dãy số Đúng – Sai không còn để chữ <i>p</i>, <i>q</i> chưa thay số; câu “tung độ bằng − lần hoành độ” (lớp 9) nay ghi rõ “bằng số đối của hoành độ”.</li>
-          <li>Sửa câu phương trình lượng giác cơ bản (lớp 11) khi góc là π/2: đáp án từng hiện “<i>x</i> = π/2 + <i>k</i>2π hoặc <i>x</i> = π/2 + <i>k</i>2π” (hai họ nghiệm trùng nhau).</li>
-          <li>Bảng số dạng câu ở mục Ngân hàng dạng câu nay tự cập nhật mỗi lần dựng trang (tổng hiện có 1.966 dạng).</li>
+          <li>Lớp 11: thêm 30 dạng theo đề kiểm tra thật của 6 trường và Sở Lâm Đồng.</li>
+          <li>Rà cách trình bày lời giải ở mọi lớp: số thập phân dùng dấu phẩy, bỏ hệ số 1 và “+ 0” thừa, “<i>a</i> + −<i>b</i>” viết thành “<i>a</i> − <i>b</i>”; sửa câu phương trình lượng giác cơ bản có hai họ nghiệm trùng nhau.</li>
         </ul></div>
         <div class="day"><time datetime="2026-11-27">27/11/2026</time><ul>
-          <li>Thêm trang <a href="huong-dan.html">Hướng dẫn và hỏi đáp</a>: tạo đề trong 1 phút, phiếu bài tập, cho học sinh làm bài trên điện thoại, tự luyện và 10 câu hỏi thường gặp. Mỗi lần cập nhật mã, GitHub tự dựng lại trang và chạy toàn bộ bộ kiểm tra; lần đầu chạy đã phát hiện và sửa một lỗi phương án nhiễu ở dạng tập hợp chữ số lớp 6.</li>
-          <li>Thêm trang <a href="gioi-thieu.html">Giới thiệu</a> (người thực hiện, cách giữ chất lượng câu hỏi, liên hệ góp ý), trang <a href="quyen-rieng-tu.html">Quyền riêng tư</a> (dữ liệu nào được lưu, lưu ở đâu, lưu ý cho thầy cô khi thu điểm theo Luật Bảo vệ dữ liệu cá nhân 2025) và trang báo không tìm thấy (404). Chân trang thống nhất ở mọi trang; học sinh làm bài cũng thấy liên kết Quyền riêng tư.</li>
-          <li>Đối chiếu các dạng bài thực tế mới với bài tập SGK Kết nối tri thức (Toán 10 Bài 6: bài 3.9, 3.11; Toán 7 Bài 15) và đề kiểm tra học kì I năm học 2025 – 2026 (Sở GD&amp;ĐT Bắc Ninh – Toán 10; xã Đông Anh, Hà Nội – Toán 6; THCS Thái Thịnh, Hà Nội – Toán 7) cùng đề học kì II Toán 8 THCS Võ Trường Toản (TP.HCM). Thêm 10 dạng theo các kiểu bài đó, lời văn và số liệu tự soạn: tiền điện bậc thang theo biểu giá tại Quyết định 1279/QĐ-BCT ngày 09/5/2025, giá vé rạp chiếu phim tối ưu doanh thu có giới hạn sức chứa, đường hầm xuyên núi (định lí côsin), khu đất hình thang cân trồng hoa, khối lượng cặp sách không quá 10% khối lượng cơ thể, đo chiều rộng hồ bằng định lí Thalès, bán hàng nhiều đợt (lập phương trình), ước lượng số lần xảy ra biến cố.</li>
-          <li>Lớp 10: thêm 8 câu tự luận vận dụng cao (đo chiều cao không đến được chân, bán kính đường tròn ngoại tiếp – nội tiếp, số đặc trưng và độ ổn định, tam thức có tham số, bài toán tối ưu lợi nhuận, xác suất khi xếp chỗ và lập số) cho ý cuối đề; trước đây lớp 10 chưa có câu vận dụng cao nào. Thêm 2 dạng cho Bài 7 (vectơ). Lớp 11: thêm 13 dạng cho Bài 8 (mẫu số liệu ghép nhóm), Bài 13 (hai mặt phẳng song song), Bài 14 (phép chiếu song song, trước đây chưa có dạng), Bài 17 (hàm số liên tục).</li>
-          <li>Lớp 8: thêm 24 dạng câu cho 10 bài còn ít dạng (đơn thức, cộng trừ và chia đa thức, hằng đẳng thức lập phương, hình thang cân, đường phân giác, phân loại dữ liệu, nhân chia phân thức, hình đồng dạng).</li>
-          <li>Lớp 7: thêm 37 dạng câu cho 15 bài còn ít dạng, trong đó có Bài 15 (các trường hợp bằng nhau của tam giác vuông) trước đây chưa có dạng nào; nay bài nào cũng có ít nhất 6 dạng.</li>
-          <li>Lớp 6: thêm 58 dạng câu cho 25 bài còn ít dạng (tập hợp, cách ghi số, thứ tự, quan hệ chia hết, số nguyên, các hình phẳng, tính đối xứng, số thập phân, điểm – đường thẳng – tia, góc, dữ liệu và biểu đồ, sự kiện); nay bài nào cũng có ít nhất 6 dạng, đủ nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận.</li>
-          <li>Bản đặc tả lớp 6, 7, 8, 10, 11, 12 có cột yêu cầu cần đạt viết theo từng bài (Biết – Hiểu – Vận dụng), dựa trên yêu cầu cần đạt của Chương trình môn Toán 2018 (Thông tư 32/2018/TT-BGDĐT), như lớp 9. Trước đây các lớp này chỉ ghi khái quát theo tên bài.</li>
-          <li>Nút “Báo lỗi đề này” nằm cùng hàng với “Cho học sinh làm online” như trang phiếu bài tập; dòng mô tả đề gọn hơn (mã đề liên tiếp ghi “101–104”), dài quá thì rút gọn bằng dấu “…”.</li>
-          <li>Sửa lỗi khung chọn đề bị kéo giãn, che mất nút “Đổi đề khác” và các nút hoán vị khi tên trường hoặc tên phòng giáo dục dài; tên dài nay tự rút gọn bằng dấu “…”.</li>
-          <li>Ô Cấu trúc đề dùng tên ngắn vừa một dòng (ví dụ “Trắc nghiệm 7 đ + tự luận 3 đ”), số câu và điểm từng phần ghi ngay bên dưới; gợi ý độ khó viết gọn theo NB, TH, VD, VDC; khung chọn đề không còn thanh cuộn ngang.</li>
-          <li>Rút gọn chữ ở bảng chọn đề: dòng so sánh với đề cũ chỉ hiện khi đã có đề để so (“Trùng 0/21 câu với 1 đề đã tạo”), khung ghi chú vàng bỏ phần lặp lại cấu trúc đề, ô lời giải đổi thành “Kèm lời giải – bỏ tích nếu chỉ cần bảng đáp án”.</li>
-          <li>Bỏ dòng ghi chú dưới mục Lớp (ví dụ “Lớp 6, học kì I và II”) và dưới mục Kì kiểm tra (ví dụ “Chương VI – IX”) cho gọn; phạm vi chương vẫn in trên đề.</li>
-          <li>Bỏ các ghi chú tên bộ sách trên giao diện và trên đề (phạm vi kiến thức, gợi ý chọn lớp, mô tả trang). Nội dung vẫn bám SGK Toán 6 – 12 hiện hành như ghi ở mục căn cứ.</li>
-          <li>Bảng điểm Google Sheet: thêm cột <b>Tự luận (GV chấm)</b> và <b>Tổng điểm (thang 10)</b> tự cộng, cột <b>Xem bài làm</b> mở lại toàn bộ bài của từng học sinh (đúng đề, đúng mã hoán vị, có đáp án và lời giải); bảng ghi theo tên cột nên thầy cô thêm cột riêng không bị lệch.</li>
-          <li>Hướng dẫn thu điểm làm lại dạng từng bước: mỗi màn hình một việc (6 bước), lỗi hay gặp ẩn sau nút “Tôi bị vướng ở bước này”; bản mã có email chuyển sang trang riêng thu-diem-email.html.</li>
-          <li>Thu điểm Google Sheet có hai bản mã: bản cơ bản (khuyên dùng, chỉ ghi điểm, xin ít quyền nhất) và bản có email. Hướng dẫn giải thích ngay cạnh màn hình cảnh báo của Google, kèm quy tắc an toàn: chỉ bấm “Nâng cao” khi chính mình vừa dán mã từ Xưởng đề Toán.</li>
-          <li>Hướng dẫn thu điểm: sửa tên menu thành “Tiện ích” theo giao diện Google Sheets hiện nay; thêm phần “Sau khi cài xong” (tạo mã QR mới, làm thử, xem điểm ở đâu, đọc cột bài làm, xử lý bài tự luận viết tay) và các lỗi hay gặp khi làm thử.</li>
-          <li>Nút “Lưu và gửi thử” trong hướng dẫn thu điểm giờ hỏi thẳng bảng tính và báo rõ thành công hay chưa, kèm cách sửa (mã Apps Script mới có hàm tự kiểm tra; bản cũ cần dán lại mã và triển khai phiên bản mới).</li>
-          <li>Viết lại trang hướng dẫn thu điểm Google Sheet cho người ít dùng máy tính: 6 bước, mỗi bước ghi rõ bấm vào đâu và sẽ thấy gì, có ô đánh dấu đã xong, ô dán địa chỉ kèm nút gửi thử để biết đã chạy được, và mục “Nếu gặp khó”.</li>
-          <li>Rà soát toàn bộ 173 dạng câu có hình vẽ: nhãn điểm và nhãn số đo (8 cm, 60°…) tự dời ra chỗ trống, không còn đè lên nét vẽ hay chồng lên nhau; hình hình học to hơn khoảng 20%, chữ nhãn lớn hơn, nét đứt rõ hơn. Hình tứ diện có thiết diện được vẽ lại và tô màu thiết diện; hình cầu vẽ bán kính chếch lên để nhãn không lẫn với đường xích đạo.</li>
-          <li>Luyện tập: tổng kết chỉ tính các câu đã bấm Kiểm tra, câu chưa làm không bị tính sai; thêm nút “Luyện tiếp” để làm tiếp lượt đang dở.</li>
-          <li>Học sinh báo được câu sai ngay khi xem lời giải (nút “Báo câu này sai”, điền sẵn đề, số câu, dạng câu; không gửi họ tên).</li>
-          <li>Trang tu-luyen.html có ảnh và mô tả riêng khi chia sẻ lên Facebook, Zalo; sửa ô tự chấm khó nhìn ở giao diện tối.</li>
+          <li>Thêm các trang Hướng dẫn và hỏi đáp, Giới thiệu, Quyền riêng tư; GitHub tự kiểm tra trước mỗi lần cập nhật.</li>
+          <li>Thêm dạng câu cho các bài còn ít dạng: lớp 6 (58), lớp 7 (37), lớp 8 (24), lớp 10 (8 câu vận dụng cao), 10 bài toán thực tế theo đề kiểm tra thật; bản đặc tả mọi lớp có yêu cầu cần đạt theo từng bài.</li>
+          <li>Thu điểm Google Sheet: hướng dẫn 6 bước, cột tổng điểm và xem lại bài làm; hình vẽ không còn nhãn đè nét; gọn giao diện chọn đề.</li>
         </ul></div>
         <div class="day"><time datetime="2026-11-26">26/11/2026</time><ul>
-          <li>Thu điểm Google Sheet có thêm email báo kết quả: mặc định mỗi ngày một email tổng hợp các bài nộp mới theo từng đề (số bài, điểm trung bình, danh sách học sinh); có thể chọn mỗi bài một email hoặc tắt.</li>
-          <li>Thêm trang Tự luyện cho học sinh (tự chọn lớp, bài học, đề ôn thi; có lịch sử làm bài trên máy). Đếm lượt dùng tính năng làm bài online bằng GoatCounter, không ghi họ tên, bài làm hay địa chỉ thu điểm.</li>
-          <li>Làm bài online: thêm chế độ luyện tập (kiểm tra từng câu, làm câu khác cùng dạng); tùy chọn giữ câu tự luận để học sinh làm ra giấy rồi tự chấm theo hướng dẫn chấm; thu điểm về Google Sheet của thầy cô; nút “Cho học sinh làm online” chuyển lên đầu khung xem đề.</li>
-          <li>Thêm làm bài online: thầy cô gửi đường dẫn hoặc mã QR, học sinh làm đề, phiếu ngay trên trang, nộp bài có điểm và lời giải; câu tự luận được thay bằng câu trả lời ngắn cùng chương.</li>
-          <li>Đối chiếu thêm 8 đề vào lớp 10 năm 2026 (Tuyên Quang, Lào Cai, Thái Nguyên, Lạng Sơn, Sơn La, Hải Phòng, Bắc Ninh, Đồng Tháp); thêm 6 dạng tự luận lớp 9.</li>
-          <li>Đề ôn thi vào 10: bảng chọn khung theo tỉnh (đọc hình thức đề 2026 của 27 tỉnh, thành phố); khung 16 + tự luận 6 đ theo đề Quảng Trị, khung 20 + 2 Đúng – Sai + tự luận 4 đ theo đề Cần Thơ.</li>
-          <li>Đề ôn thi vào 10, 100% tự luận: hai khung theo đề Hà Nội 2026 (5 bài) và TP.HCM 2026 (8 bài); thêm 3 dạng tự luận.</li>
-          <li>Đề ôn thi vào 10: khung 12 + tự luận 7 điểm theo mạch nội dung đề Sơn La 2026; thêm khung 8 + tự luận 8 điểm theo đề Lạng Sơn 2026.</li>
-          <li>Đề ôn thi vào 10, khung mặc định: theo đúng mạch nội dung đề Khánh Hòa 2026; thêm 1 dạng Đúng – Sai, 2 dạng trả lời ngắn. Mã đề cũ của khung mặc định sẽ ra đề khác trước.</li>
-          <li>Đề ôn thi vào 10, khung 12 + 4 + 6: Đúng – Sai và trả lời ngắn theo mạch nội dung đề Hải Phòng, Lào Cai, mức Hiểu – Vận dụng; thêm 2 dạng Đúng – Sai, 5 dạng trả lời ngắn.</li>
-          <li>Đề ôn thi vào 10: thêm khung 40 câu nhiều lựa chọn; thêm 13 dạng câu nhiều lựa chọn mức Vận dụng; phần nhiều lựa chọn dài có nhóm câu vận dụng ở cuối.</li>
-          <li>Gắn đường dẫn văn bản gốc cho Chương trình 2018, Thông tư 22/2021; thêm Thông tư 89/2026 (đề kiểm tra cuối kì chung của Sở cho lớp 9, lớp 12).</li>
-          <li>Đối chiếu đáp án chính thức đề tốt nghiệp năm 2026; sửa dạng chi phí thuê xe nhỏ nhất để số xe là số tự nhiên (trước đây cho đáp số theo nghiệm thực).</li>
-          <li>Đối chiếu phần ôn thi vào lớp 10 với 21 đề tuyển sinh năm 2026; thêm 14 dạng tự luận còn thiếu (xem mục Đối chiếu đề vào 10).</li>
-          <li>Đối chiếu phần ôn thi tốt nghiệp với nguyên văn đề chính thức năm 2025, 2026 lần 1 và lần 2; thêm 12 dạng Đúng – Sai và trả lời ngắn còn thiếu (xem mục Đối chiếu đề tốt nghiệp).</li>
+          <li>Thêm làm bài online (đường dẫn, mã QR), chế độ luyện tập, trang Tự luyện cho học sinh, thu điểm về Google Sheet.</li>
+          <li>Đối chiếu đề vào 10 năm 2026 của 26 tỉnh và đề tốt nghiệp THPT 2025, 2026; thêm các khung đề theo tỉnh và 58 dạng.</li>
         </ul></div>
         <div class="day"><time datetime="2026-11-25">25/11/2026</time><ul>
-          <li>Lớp 10: thêm 16 dạng câu Đúng – Sai mức Biết; mức Chuẩn nay đạt khoảng 40% Biết như các lớp khác.</li>
-          <li>Thêm thẻ Ma trận: ma trận và bản đặc tả theo mẫu Công văn 7991, in hoặc tải Word khổ ngang.</li>
-          <li>Lớp 9: yêu cầu cần đạt viết theo từng bài trong bản đặc tả.</li>
-          <li>Thêm đề ôn thi vào lớp 10: cấu trúc chung và kiểu đề các tỉnh, bài hình một hình ba ý (16 dạng).</li>
-          <li>Khung thiết lập gọn thành 3 bước; nút In và Word luôn hiện ở đáy. Bản in không còn ghi tên người soạn.</li>
-          <li>Thêm trang này và trang thống kê lượt dùng.</li>
-          <li>File Word: hình vẽ kèm bản SVG, trên Word 2019 và Microsoft 365 chuyển được thành hình vẽ sửa được (Convert to Shape); kí hiệu chỉnh hợp, tổ hợp ghi thành một công thức có chỉ số trên, dưới.</li>
+          <li>Thêm thẻ Ma trận (ma trận, bản đặc tả theo Công văn 7991, tải Word) và đề ôn thi vào lớp 10.</li>
         </ul></div>
-        <div class="day"><time datetime="2026-11-24">24/11/2026</time><ul>
-          <li>Thêm Toán 6 học kì I và II: đề giữa kì, cuối kì và phiếu bài tập Bài 1 – 43.</li>
-          <li>Lớp 9: mỗi bài có ít nhất 8 dạng câu, đủ 4 loại câu.</li>
-          <li>Mở phiếu báo lỗi đề; tự đổi dấu gạch nối thành dấu trừ trong công thức.</li>
-          <li>Sửa số thập phân hiện dư chữ số ở hai dạng câu lớp 7, lớp 9.</li>
-        </ul></div>
-        <div class="day"><time datetime="2026-11-21">21/11/2026</time><ul>
-          <li>Thêm Toán 9 học kì I và II, có hình vẽ cho các dạng hình học và đồ thị.</li>
-          <li>Thêm đề ôn thi tốt nghiệp THPT theo cấu trúc đề chính thức năm 2025 và phiếu ôn theo chuyên đề.</li>
-        </ul></div>
-        <div class="day"><time datetime="2026-11-20">20/11/2026</time><ul>
-          <li>Thêm Toán 10 học kì I và II: đề giữa kì, cuối kì và phiếu bài tập Bài 1 – 27.</li>
-        </ul></div>
-        <div class="day"><time datetime="2026-11-18">18/11/2026</time><ul>
-          <li>Thêm Toán 12 học kì I và II.</li>
-          <li>Thêm chế độ phiếu bài tập theo bài học SGK và tải file Word cho đề, đáp án.</li>
-        </ul></div>
-        <div class="day"><time datetime="2026-11-17">17/11/2026</time><ul>
-          <li>Thêm Toán 8 học kì II. Đối chiếu từng câu với bài học trong SGK lớp 7, 8, 11; tách riêng câu mở rộng.</li>
-          <li>Thêm hơn 60 dạng câu để các đề không lặp cùng một dạng.</li>
-        </ul></div>
-        <div class="day"><time datetime="2026-11-14">14/11/2026</time><ul>
-          <li>Thêm Toán 7 và Toán 11 (học kì I và II); chọn được cấu trúc đề.</li>
-        </ul></div>
-        <div class="day"><time datetime="2026-11-10">10/11/2026</time><ul>
-          <li>Ra mắt bộ tạo đề Toán 8 học kì I, có đáp án, hướng dẫn chấm, hoán vị mã đề và ba mức độ khó.</li>
-        </ul></div>
+        <div class="day"><time datetime="2026-11-24">24/11/2026</time><ul><li>Thêm Toán 6; mở phiếu báo lỗi.</li></ul></div>
+        <div class="day"><time datetime="2026-11-21">21/11/2026</time><ul><li>Thêm Toán 9 và đề ôn thi tốt nghiệp THPT.</li></ul></div>
+        <div class="day"><time datetime="2026-11-20">20/11/2026</time><ul><li>Thêm Toán 10.</li></ul></div>
+        <div class="day"><time datetime="2026-11-18">18/11/2026</time><ul><li>Thêm Toán 12, phiếu bài tập theo bài học và tải file Word.</li></ul></div>
+        <div class="day"><time datetime="2026-11-14">14/11/2026</time><ul><li>Thêm Toán 7, Toán 11 và Toán 8 học kì II; chọn được cấu trúc đề.</li></ul></div>
+        <div class="day"><time datetime="2026-11-10">10/11/2026</time><ul><li>Ra mắt bộ tạo đề Toán 8 học kì I, có đáp án, hướng dẫn chấm, hoán vị mã đề và ba mức độ khó.</li></ul></div>
       </div>
     </section>
   </main>
