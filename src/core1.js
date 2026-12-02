@@ -185,7 +185,16 @@ function distinctInts(r,n,lo,hi){const s=new Set();while(s.size<n)s.add(r.int(lo
 /* ================= Đăng ký mẫu câu ================= */
 const T={nlc:{},ds:{},tln:{},tl:{}};
 /* Đổi dấu gạch nối "-" đứng trước chữ số thành dấu trừ "−" trong phần chữ hiển thị (giữ nguyên thẻ HTML và hình SVG) */
-const fixMinus=s=>s.indexOf('-')<0?s:s.split(/(<svg[\s\S]*?<\/svg>|<[^>]*>)/).map((p,i)=>i%2?p:p.replace(/(^|[^\w.\-−&;])-(?=\d)/g,'$1−')).join('');
+const fixMinus0=s=>s.indexOf('-')<0?s:s.split(/(<svg[\s\S]*?<\/svg>|<[^>]*>)/).map((p,i)=>i%2?p:p.replace(/(^|[^\w.\-−&;])-(?=\d)/g,'$1−')).join('');
+/* Làm gọn cách viết trong phần chữ (không đụng hình SVG):
+   "a + −b" → "a − b"; "a − −3" → "a − (−3)"; hệ số 1 trước biến ("−1x" → "−x", "1x²" → "x²");
+   số thập phân viết dấu chấm ("112.5", "0.08") → dấu phẩy (giữ nguyên "4.071" là dấu phân cách hàng nghìn). */
+const tidyTxt=s=>s.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:p
+  .replace(/([^\s(;:=+−±]) \+ −(?=[\d(πα-ω√]|<span class="fr">|<i>)/g,'$1 − ')
+  .replace(/([^\s(;:=+−±]) − −(\d+(?:,\d+)?)(?![\d,.])/g,'$1 − (−$2)')
+  .replace(/(^|[\s(=+−·;:⟺⇒\[{]|<span>|<i>)1(?=<i>[a-zα-ω]<\/i>|[a-z](?![a-zA-Zà-ỹ]))/g,'$1')
+  .split(/(<[^>]*>)/).map((q,j)=>j%2?q:q.replace(/(^|[^\d.,\w])(\d+)\.(\d{1,2})(?!\d|\.\d)/g,'$1$2,$3').replace(/(^|[^\d.,\w])0\.(\d+)(?!\d|\.\d)/g,'$10,$2')).join('')).join('');
+const fixMinus=s=>tidyTxt(fixMinus0(s));
 const deepFixMinus=o=>{if(typeof o==='string')return fixMinus(o);if(Array.isArray(o))return o.map(deepFixMinus);if(o&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype){for(const k in o)if(typeof o[k]!=='function')o[k]=deepFixMinus(o[k]);}return o};
 function reg(kind,id,ch,lv,gen,extra){T[kind][id]=Object.assign({id,ch,lv,gen:r=>deepFixMinus(gen(r)),grp:id},extra||{})}
 const NLC=(id,ch,lv,gen,grp)=>reg('nlc',id,ch,lv,gen,grp?{grp}:null);

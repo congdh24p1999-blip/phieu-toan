@@ -48,7 +48,7 @@ N10b('k10-15-dom',6,'NB',[15],r=>{
 N10b('k10-15-val',6,'NB',[15],r=>{
   const k=r.int(-2,2),a=r.nz(-3,3),b=r.int(-5,5),c=r.nz(-2,3),d=r.int(-5,5),x0=r.pick([k-2,k-1,k,k+1,k+2]),up=x0>=k,v=up?a*x0+b:c*x0*x0+d;
   return mkNum(r,{stem:`Cho hàm số ${I('f')}(${I('x')}) = ${cases(`${xlin(a,b)} khi ${I('x')} ≥ ${sg(k)}`,`${xquad(c,0,d)} khi ${I('x')} < ${sg(k)}`)}. Giá trị của ${I('f')}(${sg(x0)}) bằng`,correct:v,ok:()=>true,cands:[up?c*x0*x0+d:a*x0+b,-v,v+1,a*x0-b],
-    sol:`Vì ${sg(x0)} ${up?'≥':'<'} ${sg(k)} nên f(${sg(x0)}) = ${pp10(up?`${sg(a)}·${sg(x0)} + ${sg(b)}`:`${sg(c)}·${sg(x0)}² + ${sg(d)}`)} = ${sg(v)}.`.replace('+ −','− '),chk:()=>true});
+    sol:`Vì ${sg(x0)} ${up?'≥':'<'} ${sg(k)} nên f(${sg(x0)}) = ${pp10(up?`${sg(a)}·${sg(x0)}${b?' + '+sg(b):''}`:`${sg(c)}·${sg(x0)}²${d?' + '+sg(d):''}`)} = ${sg(v)}.`.replace('+ −','− '),chk:()=>true});
 });
 N10b('k10-15-pt',6,'NB',[15],r=>{
   for(;;){const a=r.nz(-2,2),b=r.int(-4,4),c=r.int(-4,4),f=quadF(a,b,c),xs=distinctInts(r,4,-3,3),P=xs.map((x,i)=>[x,f(x)+(i?r.nz(-3,3):0)]);
@@ -122,8 +122,8 @@ N10b('k10-16-max',6,'TH',[16],r=>{
 });
 N10b('k10-16-find',6,'VD',[16],r=>{
   for(;;){const P=parab10(r,{as:[1,-1,2,-2,3]}),ask=r.int(0,1);if(P.h===0)continue;
-  return mkTxt(r,{stem:`Parabol ${I('y')} = ${I('a')}${I('x')}${sup(2)} + ${I('b')}${I('x')} ${P.c<0?MINUS:'+'} ${Math.abs(P.c)} có đỉnh ${I('I')}(${sg(P.h)}; ${sg(P.k)}) với ${I('h')} ≠ 0. Parabol đó là`.replace(` với ${I('h')} ≠ 0`,''),correct:qY(P.a,P.b,P.c),wrongs:uniqBy([qY(-P.a,-P.b,P.c),qY(P.a,-P.b,P.c),qY(2*P.a,P.b,P.c),qY(P.a,2*P.b,P.c),qY(P.a+1||2,P.b,P.c),qY(P.a,P.b+1,P.c),qY(P.a,P.b-1,P.c)],x=>x).filter(x=>x!==qY(P.a,P.b,P.c)),
-    sol:`Đỉnh I(${sg(P.h)}; ${sg(P.k)}): −b/(2a) = ${sg(P.h)} và a·${pp10('·'+sg(P.h)).slice(1)}² + b·${pp10('·'+sg(P.h)).slice(1)} ${P.c<0?MINUS:'+'} ${Math.abs(P.c)} = ${sg(P.k)} ⇒ b = ${sg(-2*P.h)}a, ${pp10(`${sg(-P.h*P.h)}a`)} ${P.c<0?MINUS:'+'} ${Math.abs(P.c)} = ${sg(P.k)} ⇒ a = ${sg(P.a)}, b = ${sg(P.b)}.`,chk:()=>P.h!==0&&ask>=0})}
+  return mkTxt(r,{stem:`Parabol ${I('y')} = ${I('a')}${I('x')}${sup(2)} + ${I('b')}${I('x')}${P.c?` ${P.c<0?MINUS:'+'} ${Math.abs(P.c)}`:''} có đỉnh ${I('I')}(${sg(P.h)}; ${sg(P.k)}) với ${I('h')} ≠ 0. Parabol đó là`.replace(` với ${I('h')} ≠ 0`,''),correct:qY(P.a,P.b,P.c),wrongs:uniqBy([qY(-P.a,-P.b,P.c),qY(P.a,-P.b,P.c),qY(2*P.a,P.b,P.c),qY(P.a,2*P.b,P.c),qY(P.a+1||2,P.b,P.c),qY(P.a,P.b+1,P.c),qY(P.a,P.b-1,P.c)],x=>x).filter(x=>x!==qY(P.a,P.b,P.c)),
+    sol:`Đỉnh I(${sg(P.h)}; ${sg(P.k)}): −b/(2a) = ${sg(P.h)} và a·${pp10('·'+sg(P.h)).slice(1)}² + b·${pp10('·'+sg(P.h)).slice(1)}${P.c?` ${P.c<0?MINUS:'+'} ${Math.abs(P.c)}`:''} = ${sg(P.k)} ⇒ b = ${sg(-2*P.h)}a, ${pp10(`${sg(-P.h*P.h)}a`)}${P.c?` ${P.c<0?MINUS:'+'} ${Math.abs(P.c)}`:''} = ${sg(P.k)} ⇒ a = ${sg(P.a)}, b = ${sg(P.b)}.`,chk:()=>P.h!==0&&ask>=0})}
 });
 DS10b('ds10-16-par',6,'TH',[16],r=>{
   for(;;){const P=parab10(r);if(P.h===0||P.c===0)continue;const up=P.a>0;

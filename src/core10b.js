@@ -58,7 +58,7 @@ N10('k10-5-tan',3,'VD',[5],r=>{
     const num=qadd(qmul(Q(a),t),Q(b)),den=qadd(qmul(Q(c),t),Q(d));if(den[0]===0||a*d===b*c)continue;const res=qdiv(num,den);
     const lin=(p,q)=>`${cfH(p)}sin α${q?` ${q<0?MINUS:'+'} ${Math.abs(q)===1?'':Math.abs(q)}cos α`:''}`;
     return mkF(r,{stem:`Cho góc α (0${DEG} < α < 180${DEG}, α ≠ 90${DEG}) có tan α = ${qh(t)}. Giá trị của biểu thức ${I('P')} = ${fr(lin(a,b),lin(c,d))} bằng`,correct:res,cands:[Q(-res[0],res[1]),qdiv(den,num),qadd(res,Q(1)),qdiv(Q(a+b),Q(c+d))].filter(x=>x[1]!==0&&Number.isFinite(x[0]/x[1])),
-      sol:`Chia cả tử và mẫu cho cos α ≠ 0: P = ${fr(`${cfH(a)}tan α ${b<0?MINUS:'+'} ${Math.abs(b)}`,`${cfH(c)}tan α ${d<0?MINUS:'+'} ${Math.abs(d)}`)} = ${qh(res)}.`,chk:()=>Number.isFinite(res[0]/res[1])})}
+      sol:`Chia cả tử và mẫu cho cos α ≠ 0: P = ${fr(`${cfH(a)}tan α${b?` ${b<0?MINUS:'+'} ${Math.abs(b)}`:''}`,`${cfH(c)}tan α${d?` ${d<0?MINUS:'+'} ${Math.abs(d)}`:''}`)} = ${qh(res)}.`,chk:()=>Number.isFinite(res[0]/res[1])})}
 });
 DS10('ds10-5-trig',3,'TH',[5],r=>{
   const [p,q,h]=r.pick(PYT10),obt=r.chance(.6),sv=Q(p,h),cv=Q(obt?-q:q,h),tq=Q(obt?-p:p,q),a=r.pick([120,135,150]);
@@ -345,7 +345,7 @@ N10('k10-11-dot',4,'NB',[11],r=>{
       sol:`${vc(I('a'))} · ${vc(I('b'))} = x·x' + y·y' = ${sg(u[0])}·${sg(v[0])} + ${sg(u[1])}·${sg(v[1])} = ${sg(d)}.`.replace(PR10,PRF10),chk:()=>true})}
   const a=r.int(1,6),b=r.int(1,6),A=r.pick([0,60,90,120,180]),d=a*b*Math.round(Math.cos(A*RAD10)*2)/2;
   return mkNum(r,{stem:`Cho hai vectơ ${vc(I('a'))}, ${vc(I('b'))} có |${vc(I('a'))}| = ${a}, |${vc(I('b'))}| = ${b} và góc giữa hai vectơ bằng ${A}${DEG}. Tích vô hướng ${vc(I('a'))} · ${vc(I('b'))} bằng`,correct:d,ok:()=>true,cands:[a*b,-a*b,a*b/2,-a*b/2,0,a+b].filter(x=>x!==d),
-    sol:`${vc(I('a'))} · ${vc(I('b'))} = |${vc(I('a'))}|·|${vc(I('b'))}|·cos ${A}° = ${a}·${b}·${tvH(Math.round(Math.cos(A*RAD10)*2)/2)} = ${sg(d)}.`,chk:()=>true});
+    sol:`${vc(I('a'))} · ${vc(I('b'))} = |${vc(I('a'))}|·|${vc(I('b'))}|·cos ${A}° = ${a}·${b}·${(z=>Math.round(Math.cos(A*RAD10)*2)<0?'('+z+')':z)(tvH(Math.round(Math.cos(A*RAD10)*2)/2))} = ${sg(d)}.`,chk:()=>true});
 });
 /* cặp vectơ nguyên tạo góc 0°, 45°, 90°, 135°, 180° */
 const angPair=(r,A)=>{for(;;){const a=r.int(-4,4),b=r.int(-4,4);if(!a&&!b)continue;const k=r.int(1,2);
@@ -430,5 +430,5 @@ TL10('tl10-11-coord',4,'VD','b',[10,11],r=>{
       {pts:.5,html:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho hai điểm ${PT('A',A)} và ${PT('B',B)}. Tính ${Vv('OA')} · ${Vv('OB')} và độ dài đoạn thẳng ${I('AB')}.`},
       {pts:.5,html:`Tìm toạ độ điểm ${I('M')} thuộc trục hoành sao cho tam giác ${I('MAB')} vuông tại ${I('M')}.`}],
       sol:[ptxt([[`${Vv('OA')} · ${Vv('OB')} = ${sg(A[0])}·${sg(B[0])} + ${sg(A[1])}·${sg(B[1])} = ${sg(A[0]*B[0]+A[1]*B[1])}.`.replace(PR10,PRF10),.25],[`AB = √(${(B[0]-A[0])**2} + ${(B[1]-A[1])**2}) = ${sqH((B[0]-A[0])**2+(B[1]-A[1])**2)}.`,.25]]),
-        ptxt([[`M(m; 0): ${Vv('MA')} = (${sg(A[0])} − m; ${sg(A[1])}), ${Vv('MB')} = (${sg(B[0])} − m; ${sg(B[1])}); ${Vv('MA')} · ${Vv('MB')} = 0 ⟺ m² ${b_<0?MINUS:'+'} ${Math.abs(b_)}m ${c_<0?MINUS:'+'} ${Math.abs(c_)} = 0.`.replace(' + 0m','').replace(` ${MINUS} 0m`,''),.25],[`m = ${sg(m1)}${m1!==m2?` hoặc m = ${sg(m2)}`:''}; vậy M(${sg(m1)}; 0)${m1!==m2?` hoặc M(${sg(m2)}; 0)`:''}.`,.25]])],chk:()=>[m1,m2].every(m=>(A[0]-m)*(B[0]-m)+A[1]*B[1]===0)}}
+        ptxt([[`M(m; 0): ${Vv('MA')} = (${sg(A[0])} − m; ${sg(A[1])}), ${Vv('MB')} = (${sg(B[0])} − m; ${sg(B[1])}); ${Vv('MA')} · ${Vv('MB')} = 0 ⟺ m² ${b_<0?MINUS:'+'} ${Math.abs(b_)}m ${c_<0?MINUS:'+'} ${Math.abs(c_)} = 0.`.replace(' + 0m','').replace(` ${MINUS} 0m`,'').replace(' + 0 = 0',' = 0'),.25],[`m = ${sg(m1)}${m1!==m2?` hoặc m = ${sg(m2)}`:''}; vậy M(${sg(m1)}; 0)${m1!==m2?` hoặc M(${sg(m2)}; 0)`:''}.`,.25]])],chk:()=>[m1,m2].every(m=>(A[0]-m)*(B[0]-m)+A[1]*B[1]===0)}}
 });

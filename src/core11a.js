@@ -206,7 +206,7 @@ N11('k1-range',1,'TH',r=>{
 });
 const eqFam=(q,per)=>q[0]===0?`${K}${per}`:`${radH(q)} + ${K}${per}`;
 N11('k1-eqbasic',1,'TH',r=>{
-  const fn=r.pick(['sin','cos','tan']),d=r.pick([3,4,6]),al=Q(r.pick([1,1,2,3,5].filter(n=>n<d&&!(fn==='tan'&&2*n===d))),d);
+  const fn=r.pick(['sin','cos','tan']),d=r.pick([3,4,6]),al=Q(r.pick([1,1,2,3,5].filter(n=>n<d&&2*n!==d)),d);
   const a=al,xs=I('x'),eq=`${fn} ${xs} = ${fn} ${radH(a)}`;
   let correct,wr,test;
   const P2='2π',P1='π';

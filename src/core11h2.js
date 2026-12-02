@@ -48,7 +48,7 @@ TLN11e('t11-9-slope',9,'TH',r=>{
 TLN11e('t11-9-yint',9,'TH',r=>{
   const cs=[r.nz(-2,2),r.int(-3,3),r.int(-4,4),r.int(-5,5)],x0=r.int(-2,2),k=pe(pd(cs),x0),y0=pe(cs,x0),m=y0-k*x0;
   return{kind:'tln',stem:`Tiếp tuyến của đồ thị hàm số ${I('y')} = ${polyH(cs)} tại điểm có hoành độ ${sg(x0)} cắt trục tung tại điểm có tung độ bằng bao nhiêu?`,ans:m,unit:'',
-    sol:`${YP}(${sg(x0)}) = ${sg(k)}, ${I('y')}(${sg(x0)}) = ${sg(y0)}. Tiếp tuyến: ${I('y')} = ${sg(k)}(${X9} ${x0<0?'+':MINUS} ${Math.abs(x0)}) ${PL(y0)} = ${xlin(k,m)}. Giao với trục tung (${X9} = 0): ${I('y')} = ${sg(m)}.`,chk:()=>Math.abs(numd(x=>pe(cs,x),x0)-k)<1e-3};
+    sol:`${YP}(${sg(x0)}) = ${sg(k)}, ${I('y')}(${sg(x0)}) = ${sg(y0)}. Tiếp tuyến: ${I('y')} = ${k===1?'':k===-1?MINUS:sg(k)}${x0===0?X9:`(${X9} ${x0<0?'+':MINUS} ${Math.abs(x0)})`}${y0?' '+PL(y0):''}${x0===0&&k!==0?'':` = ${xlin(k,m)}`}. Giao với trục tung (${X9} = 0): ${I('y')} = ${sg(m)}.`,chk:()=>Math.abs(numd(x=>pe(cs,x),x0)-k)<1e-3};
 },'dn');
 TLN11e('t11-9-roots',9,'TH',r=>{
   const [r1,r2]=r.shuffle([-3,-2,-1,1,2,3,4]).slice(0,2),cs=cub2(r1,r2);

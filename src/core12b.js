@@ -122,7 +122,7 @@ N12('k12-4-roots',1,'TH',[4],r=>{
   if(ask===1){m=r.pick([lo,hi]);n=2}
   if(ask===2){m=r.pick([lo-r.int(1,3),hi+r.int(1,3)]);n=1}
   if(ask===3){m=hi-lo>=2?r.int(lo+1,hi-1):hi+1;n=m>lo&&m<hi?3:1}
-  const k=r.pick([1,2]),eq=k===1?`${FX} = ${sg(m)}`:`2${FX} ${m*2<0?'+':MINUS} ${Math.abs(m*2)} = 0`;
+  const k=m===0?1:r.pick([1,2]),eq=k===1?`${FX} = ${sg(m)}`:`2${FX} ${m*2<0?'+':MINUS} ${Math.abs(m*2)} = 0`;
   return mkNum(r,{stem:`Cho hàm số ${YF} có bảng biến thiên như sau:${bbtCubic(C)}Số nghiệm thực của phương trình ${eq} là`,correct:n,ok:v=>v>=0,cands:[0,1,2,3,4].filter(v=>v!==n),
     sol:`${k===2?`Phương trình ⟺ f(x) = ${sg(m)}. `:''}Số nghiệm bằng số giao điểm của đồ thị y = f(x) với đường thẳng y = ${sg(m)}. Vì giá trị cực đại là ${sg(hi)}, giá trị cực tiểu là ${sg(lo)} nên ${n===3?`${sg(lo)} < ${sg(m)} < ${sg(hi)}: có 3 nghiệm`:n===2?`đường thẳng đi qua điểm cực trị: có 2 nghiệm`:'đường thẳng nằm ngoài khoảng giữa hai giá trị cực trị: có 1 nghiệm'}.`,
     chk:()=>{let c=0;const g=x=>C.f(x)-m;const xs=[];for(let i=-4000;i<=4000;i++)xs.push(i/400);let prev=g(xs[0]);for(let i=1;i<xs.length;i++){const v=g(xs[i]);if(v===0)c++;else if(prev!==0&&Math.sign(v)!==Math.sign(prev))c++;prev=v}

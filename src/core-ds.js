@@ -290,9 +290,9 @@ DS11('ds2-csn',2,'TH',r=>{
 DS11('ds2-seq',2,'VD',r=>{
   let p;do{p=r.nz(-6,6)}while(p===-3);const q=r.int(-5,9),u=n=>n*n+p*n+q,k=r.int(3,8),inc=p>-3;
   return mkDS(r,{stem:`Cho dãy số ${UN} với ${U(I('n'))} = ${xquad(1,p,q,'n')}. Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`${U(k)} = ${sg(u(k))}.`,f:`${U(k)} = ${sg(dsBump(r,u(k)))}.`,why:`Thay n = ${k}: ${k*k} ${p<0?MINUS:'+'} ${Math.abs(p)}·${k} ${q<0?MINUS:'+'} ${Math.abs(q)} = ${sg(u(k))}.`},
-    {t:`${U(I('n')+' + 1')} ${MINUS} ${U(I('n'))} = ${linH(2,1+p)}.`,f:`${U(I('n')+' + 1')} ${MINUS} ${U(I('n'))} = ${linH(2,p)}.`,why:`(n + 1)² + p(n + 1) + q − (n² + pn + q) = 2n + 1 + p = ${linH(2,1+p)}.`},
-    {t:`${UN} ${inc?'là':'không phải là'} dãy số tăng.`,f:`${UN} ${inc?'không phải là':'là'} dãy số tăng.`,why:`${U(I('n')+' + 1')} − ${U(I('n'))} = 2n + ${1+p} nhỏ nhất tại n = 1 là ${3+p} ${inc?'> 0':'≤ 0'}, nên dãy ${inc?'tăng':'không tăng'}.`},
+    {t:`${U(k)} = ${sg(u(k))}.`,f:`${U(k)} = ${sg(dsBump(r,u(k)))}.`,why:`Thay n = ${k}: ${k*k} ${p<0?MINUS:'+'} ${Math.abs(p)===1?'':Math.abs(p)+'·'}${k}${q?` ${q<0?MINUS:'+'} ${Math.abs(q)}`:''} = ${sg(u(k))}.`},
+    {t:`${U(I('n')+' + 1')} ${MINUS} ${U(I('n'))} = ${linH(2,1+p)}.`,f:`${U(I('n')+' + 1')} ${MINUS} ${U(I('n'))} = ${linH(2,p)}.`,why:`${U(I('n')+' + 1')} − ${U(I('n'))} = [(n + 1)² ${p<0?MINUS:'+'} ${Math.abs(p)===1?'':Math.abs(p)}(n + 1)] − (n² ${p<0?MINUS:'+'} ${Math.abs(p)===1?'':Math.abs(p)}n) = ${linH(2,1+p)}.`},
+    {t:`${UN} ${inc?'là':'không phải là'} dãy số tăng.`,f:`${UN} ${inc?'không phải là':'là'} dãy số tăng.`,why:`${U(I('n')+' + 1')} − ${U(I('n'))} = ${linH(2,1+p)} nhỏ nhất tại n = 1 là ${3+p} ${inc?'> 0':'≤ 0'}, nên dãy ${inc?'tăng':'không tăng'}.`},
     {t:`${UN} bị chặn dưới.`,f:`${UN} bị chặn trên.`,why:'Hệ số của n² dương nên u_n → +∞: dãy bị chặn dưới (bởi giá trị nhỏ nhất) nhưng không bị chặn trên.'}
   ],chk:()=>u(2)-u(1)===3+p&&u(1000)>u(10)&&(inc===(u(2)>u(1)))&&[...Array(30).keys()].every(i=>inc?u(i+2)>u(i+1):true)});
 });

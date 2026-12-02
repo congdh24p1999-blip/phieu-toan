@@ -22,7 +22,7 @@ const cub2=(r1,r2)=>[2,-3*(r1+r2),6*r1*r2,0];
 N11e('m11-9-def',9,'NB',r=>{
   const a=r.nz(-3,3),b=r.int(-5,5),c=r.int(-6,6),x0=r.int(-3,3),cs=[a,b,c],v=2*a*x0+b;
   return mkNum(r,{stem:`Cho hàm số ${FX} = ${polyH(cs)}. Đạo hàm ${fp(sg(x0))} (theo định nghĩa) bằng`,correct:v,ok:()=>true,cands:[pe(cs,x0),2*a*x0,v+a,b,-v],
-    sol:`Với ${X9} ≠ ${sg(x0)}: ${fr(`${I('f')}(${X9}) ${MINUS} ${I('f')}(${sg(x0)})`,xlin(1,-x0))} = ${a===1?'':coef(a)}(${X9} ${PL(x0)}) ${PL(b)}. Cho ${X9} → ${sg(x0)}: ${fp(sg(x0))} = ${2*a*x0 === 0 ? '0' : sg(2*a*x0)} ${PL(b)} = ${sg(v)}.`,chk:()=>Math.abs(numd(x=>pe(cs,x),x0)-v)<1e-4});
+    sol:`Với ${X9} ≠ ${sg(x0)}: ${fr(`${I('f')}(${X9}) ${MINUS} ${I('f')}(${sg(x0)})`,xlin(1,-x0))} = ${a===1?'':coef(a)}${x0===0?X9:`(${X9} ${PL(x0)})`}${b?' '+PL(b):''}. Cho ${X9} → ${sg(x0)}: ${fp(sg(x0))} = ${2*a*x0 === 0 ? (b?'0 '+PL(b)+' = ':'') : sg(2*a*x0)+(b?' '+PL(b):'')+' = '}${sg(v)}.`,chk:()=>Math.abs(numd(x=>pe(cs,x),x0)-v)<1e-4});
 });
 N11e('m11-9-slope',9,'TH',r=>{
   const cs=[r.nz(-2,2),r.int(-3,3),r.int(-4,4),r.int(-5,5)],x0=r.int(-2,3),v=pe(pd(cs),x0);

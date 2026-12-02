@@ -9,7 +9,7 @@ const xquad=(a,b,c,v='x')=>{let s=(a===1?'':a===-1?MINUS:sg(a))+I(v)+sup(2);if(b
 N11('k5-seq-rat',5,'NB',r=>{
   const a=r.nz(-6,6),b=r.nz(-5,5),c=r.int(1,5),d=r.nz(-5,5),L=Q(a,c);
   return mkF(r,{stem:`${LIMN} ${fr(xlin(a,b,'n'),xlin(c,d,'n'))} bằng`,correct:L,cands:[Q(b,d),Q(a+b,c+d),Q(0),Q(c,a),Q(a)],
-    sol:`Chia cả tử và mẫu cho n: ${LIMN} ${fr(`${sg(a)} + ${fr(sg(b),I('n'))}`,`${c} + ${fr(sg(d),I('n'))}`)} = ${qh(L)}.`,chk:()=>Math.abs((a*1e7+b)/(c*1e7+d)-qv(L))<1e-5});
+    sol:`Chia cả tử và mẫu cho n: ${LIMN} ${fr(`${sg(a)} ${b<0?MINUS:'+'} ${fr(Math.abs(b),I('n'))}`,`${c} ${d<0?MINUS:'+'} ${fr(Math.abs(d),I('n'))}`)} = ${qh(L)}.`,chk:()=>Math.abs((a*1e7+b)/(c*1e7+d)-qv(L))<1e-5});
 });
 N11('k5-seq-deg',5,'TH',r=>{
   const p=r.int(1,3),q=r.pick([p,p,p+1]),a=r.nz(-5,5),b=r.int(1,4),c=r.nz(-4,4),dd=r.nz(-4,4);
@@ -68,7 +68,7 @@ N11('k5-cont',5,'TH',r=>{
   }
   const p=r.nz(-3,3),q=r.int(-4,4),c=r.nz(-3,3),x0=r.int(-2,3),v=(p-c)*x0+q;
   return mkNum(r,{stem:`Cho hàm số ${I('f')}(${I('x')}) = ${cases(`${xlin(p,q)} khi ${I('x')} ≥ ${sg(x0)}`,`${xlin(c,0)} + ${I('m')} khi ${I('x')} < ${sg(x0)}`)}. Giá trị của ${I('m')} để hàm số liên tục trên ℝ là`,correct:v,ok:()=>true,cands:[p*x0+q,-v,v+c,q],
-    sol:`Hàm số liên tục tại mọi x ≠ ${sg(x0)}. Liên tục tại x = ${sg(x0)} ⟺ ${sg(c)}·(${sg(x0)}) + m = ${sg(p)}·(${sg(x0)}) ${PL(q)} ⟺ m = ${sg(v)}.`,chk:()=>c*x0+v===p*x0+q});
+    sol:`Hàm số liên tục tại mọi x ≠ ${sg(x0)}. Liên tục tại x = ${sg(x0)} ⟺ ${sg(c)}·(${sg(x0)}) + m = ${sg(p)}·(${sg(x0)})${q?' '+PL(q):''} ⟺ m = ${sg(v)}.`,chk:()=>c*x0+v===p*x0+q});
 });
 
 /* ----- Đúng/sai chương V ----- */
@@ -126,7 +126,7 @@ TL11('tl5-lim',5,'VD','b',r=>{
   return{kind:'tl',title:'Giới hạn',parts:[
     {pts:.5,html:`Tính ${LIMN} ${fr(xquad(a,b,c,'n'),xquad(d,e,f,'n'))}.`},
     {pts:.5,html:`Tính ${LIMX(sg(x0))} ${fr(xquad(1,B,C),xlin(1,-x0))}.`}],
-    sol:[ptxt([[`Chia cả tử và mẫu cho n²: ${LIMN} ${fr(`${sg(a)} + ${fr(sg(b),'n')} + ${fr(sg(c),'n²')}`,`${d} + ${fr(sg(e),'n')} + ${fr(sg(f),'n²')}`)}`,.25],[`= ${fr(sg(a),d)} = ${qh(L1)}.`,.25]]),
+    sol:[ptxt([[`Chia cả tử và mẫu cho n²: ${LIMN} ${fr(`${sg(a)}${[[b,'n'],[c,'n²']].map(([v,w])=>v?` ${v<0?MINUS:'+'} ${fr(Math.abs(v),w)}`:'').join('')}`,`${d}${[[e,'n'],[f,'n²']].map(([v,w])=>v?` ${v<0?MINUS:'+'} ${fr(Math.abs(v),w)}`:'').join('')}`)}`,.25],[`= ${d===1||qh(L1)===qh(Q(a,d))&&gcd(a,d)===1?qh(L1):`${fr(sg(a),d)} = ${qh(L1)}`}.`,.25]]),
       ptxt([[`${xquad(1,B,C)} = (${xlin(1,-x0)})(${xlin(1,-p)}), nên ${fr(xquad(1,B,C),xlin(1,-x0))} = ${xlin(1,-p)} với x ≠ ${sg(x0)}.`,.25],[`Vậy giới hạn bằng ${sg(x0)} ${p<0?'+':'−'} ${Math.abs(p)} = ${sg(v2)}.`,.25]])],
     chk:()=>{const N=1e6,x=x0+1e-7;return Math.abs((a*N*N+b*N+c)/(d*N*N+e*N+f)-qv(L1))<1e-4&&Math.abs((x*x+B*x+C)/(x-x0)-v2)<1e-5}};
 });

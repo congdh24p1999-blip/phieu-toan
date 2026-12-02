@@ -31,7 +31,7 @@ TL9b('tl9-18-graph',6,'TH','alg',[18],r=>{
   const g=graphSVG(x=>A*x*x,{x:[-2.7,2.7],y:A>0?[-.8,A*4+.8]:[A*4-.8,.8],marks:xs.filter(x=>x).map((x,i)=>[x,A*x*x]),w:190,h:190});
   let q,s1,s2;
   if(mode===0){const k=d===2?2*r.int(1,2):r.int(1,3),c=A*k*k;q=`Tìm các điểm thuộc (${I('P')}) có tung độ bằng ${sgf9(c)}.`;s1=`${axH([n,d])} = ${sgf9(c)} ⟺ x² = ${k*k} ⟺ x = ${k} hoặc x = −${k}.`;s2=`Các điểm cần tìm: (${k}; ${sgf9(c)}) và (−${k}; ${sgf9(c)}).`}
-  else{const t=d===2?2*r.nz(-2,2):r.nz(-3,3),m=A*t;q=`Tìm các điểm thuộc (${I('P')}) có tung độ bằng ${m===1?'':m===-1?MINUS:sgf9(m)} lần hoành độ.`;s1=`Điểm (x; y) thuộc (P) với y = ${sgf9(m)}x: ${sgf9(A)}x² = ${sgf9(m)}x ⟺ x(x − ${t<0?'('+sg(t)+')':t}) = 0 ⟺ x = 0 hoặc x = ${sg(t)}.`;s2=`Các điểm cần tìm: O(0; 0) và (${sg(t)}; ${sgf9(A*t*t)}).`}
+  else{const t=d===2?2*r.nz(-2,2):r.nz(-3,3),m=A*t;q=`Tìm các điểm thuộc (${I('P')}) có tung độ ${m===1?'bằng hoành độ':m===-1?'bằng số đối của hoành độ':`bằng ${sgf9(m)} lần hoành độ`}.`;s1=`Điểm (x; y) thuộc (P) với y = ${sgf9(m)}x: ${sgf9(A)}x² = ${sgf9(m)}x ⟺ x(x − ${t<0?'('+sg(t)+')':t}) = 0 ⟺ x = 0 hoặc x = ${sg(t)}.`;s2=`Các điểm cần tìm: O(0; 0) và (${sg(t)}; ${sgf9(A*t*t)}).`}
   return{kind:'tl',title:'Hàm số y = ax² (a ≠ 0)',parts:[{pts:.5,html:`Vẽ đồ thị (${I('P')}) của hàm số ${yax([n,d])}.`},{pts:.5,html:q}],
     sol:[ptxt([[`Bảng giá trị:<div class="figure">${tb}</div>`,.25],[`Đồ thị (P) là parabol đỉnh O, nhận Oy làm trục đối xứng, nằm phía ${A>0?'trên':'dưới'} trục hoành:<div class="figure">${g}</div>`,.25]]),ptxt([[s1,.25],[s2,.25]])],chk:()=>ys[2]===0};
 });
@@ -69,7 +69,7 @@ TL9('tl9-3-bank',1,'VD','real',[3],r=>{
       {pts:.5,html:`${txt} Gọi ${I('x')}, ${I('y')} (triệu đồng) lần lượt là ${who}. Lập hệ phương trình biểu thị các dữ kiện trên.`},
       {pts:.5,html:`Giải hệ phương trình và trả lời bài toán.`}],
       sol:[ptxt([[`Điều kiện 0 < x, y < ${T}. Tổng số tiền: x + y = ${T}.`,.25],[`Tổng tiền lãi: ${fr(r1,100)}x + ${fr(r2,100)}y = ${fmt(L)} ⟺ ${r1}x + ${r2}y = ${Lc}.`,.25]]),
-        ptxt([[`Từ x + y = ${T} ⇒ y = ${T} − x; thay vào: ${r1}x + ${r2}(${T} − x) = ${Lc} ⟺ ${sg(r1-r2)}x = ${sg(Lc-r2*T)} ⟺ x = ${u}.`,.25],[`y = ${v} (thoả mãn). Vậy ${who.replace('số vốn nhập loại hàng thứ nhất, loại hàng thứ hai','số vốn nhập hai loại hàng').replace('số tiền vay ở ngân hàng thứ nhất, ngân hàng thứ hai','số tiền vay ở hai ngân hàng')} lần lượt là ${u} triệu đồng và ${v} triệu đồng.`,.25]])],
+        ptxt([[`Từ x + y = ${T} ⇒ y = ${T} − x; thay vào: ${r1}x + ${r2}(${T} − x) = ${Lc} ⟺ ${r1-r2===1?'':`${sg(r1-r2)}x = ${sg(Lc-r2*T)} ⟺ `}x = ${u}.`,.25],[`y = ${v} (thoả mãn). Vậy ${who.replace('số vốn nhập loại hàng thứ nhất, loại hàng thứ hai','số vốn nhập hai loại hàng').replace('số tiền vay ở ngân hàng thứ nhất, ngân hàng thứ hai','số tiền vay ở hai ngân hàng')} lần lượt là ${u} triệu đồng và ${v} triệu đồng.`,.25]])],
       chk:()=>(r1-r2)*u===Lc-r2*T&&u+v===T}}
 });
 
