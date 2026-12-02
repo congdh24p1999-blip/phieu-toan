@@ -149,8 +149,19 @@ const STRUCTS={
   mc40:{name:'40 câu nhiều lựa chọn',n1:40,p1:.25,n2:0,n3:0,p3:.5,n4:0},
   ls8:{name:'Trắc nghiệm 2 đ + tự luận 8 đ (8 câu + 8 câu)',n1:8,p1:.25,n2:0,n3:0,p3:.5,n4:8}
 };
+/* Ma trận riêng của trường: mỗi câu gắn đúng một bài học (SGK Kết nối tri thức) và một mức độ, thứ tự câu như ma trận.
+   pbnt: Phụ lục III – Ma trận đề kiểm tra cuối học kì I Toán 9 năm học 2026 – 2027, Trường THCS P.Bắc NT
+   (C15, C16 mức Biết theo ô và cột điểm của ma trận: Biết 4 đ – Hiểu 3 đ – Vận dụng 3 đ). */
+const SCHOOL_MX={
+  pbnt:{term:'9ck1',name:'Trường THCS P.Bắc NT',
+    nlc:[[1,'NB'],[4,'NB'],[5,'NB'],[6,'NB'],[7,'NB'],[8,'NB'],[11,'NB'],[11,'NB'],[13,'NB'],[13,'NB'],[14,'NB'],[14,'NB']],
+    ds:[[8,'TH'],[14,'TH']],
+    tln:[[2,'NB'],[6,'NB'],[12,'VD'],[13,'VD']],
+    tl:[[5,'TH'],[3,'VD'],[13,'VD']]}
+};
+STRUCTS.pbnt={name:'Ma trận Trường THCS P.Bắc NT (Toán 9 cuối học kì I)',n1:12,p1:.25,n2:2,n3:4,p3:.5,n4:3,mx:'pbnt'};
 const STRUCT_ORDER=['chuan','tn','tn46','tn55','tn37','ct'];
-const structKey=s=>[s.n1,s.p1,s.n2,s.n3,s.p3,s.n4].join('-');
+const structKey=s=>[s.n1,s.p1,s.n2,s.n3,s.p3,s.n4].join('-')+(s.mx?'-'+s.mx:'');
 const structTotal=s=>Math.round((s.n1*s.p1+s.n2*4*PTS.dsItem+s.n3*s.p3+s.n4)*1000)/1000;
 const DEF_SK=structKey(STRUCTS.chuan);
 const fmtP=x=>String(Math.round(x*100)/100).replace('.',',');
@@ -212,6 +223,13 @@ function bpOf(term,st){
   const fx=base.fixed&&base.fixed[sk];
   if((sk===DEF_SK&&!fx)||base.tn)return base;
   const ck=term+'|'+sk;if(BP_CACHE[ck])return BP_CACHE[ck];
+  /* ma trận riêng của trường: chương của mỗi câu lấy theo bài học */
+  const M=s.mx&&SCHOOL_MX[s.mx];
+  if(M&&M.term===term){
+    const chOf=l=>{for(const k of ['nlc','ds','tln','tl'])for(const t of Object.values(T[k]))if((t.g||8)===base.grade&&(t.les||[]).includes(l))return t.ch;return base.chapters[0]};
+    return BP_CACHE[ck]={...base,nlc:M.nlc.map(x=>chOf(x[0])),ds:M.ds.map(x=>chOf(x[0])),tln:M.tln.map(x=>chOf(x[0])),
+      tl:M.tl.map(x=>({role:'any',chs:[chOf(x[0])],les:[x[0]]})),tlQ:Array(M.tl.length).fill(1),pn:s.p1,pt:s.p3,sk,struct:s,warn:[],mx:M,note:`Theo ma trận của ${M.name}.`};
+  }
   const w={};base.nlc.forEach(c=>w[c]=(w[c]||0)+1);
   const warn=[],lists={};
   [['nlc',s.n1],['ds',s.n2],['tln',s.n3]].forEach(([k,n])=>{
@@ -325,6 +343,12 @@ function buildExam(term,base,diff,st){
     if(RELABEL_RE.test(t.id)){const L=G===11?PT_LETTERS11:PT_LETTERS,sh=rg.int(0,L.length-1);if(sh)q=relabelDeep(q,sh,L)}
     q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.role)q.role=t.role;if(t.ext)q.ext=t.ext;if(t.les)q.les=t.les;return q;
   };
+  /* Ma trận riêng của trường: câu thứ i lấy dạng thuộc đúng bài và gần mức độ nhất của ô ma trận, giữ thứ tự câu */
+  if(bp.mx){
+    const go=(kind,[l,lv])=>{const q=make(kind,pickT(kind,t=>(t.les||[]).includes(l),lv));q.les=[l];return q};
+    const M=bp.mx,nlc=M.nlc.map(x=>go('nlc',x)),ds=M.ds.map(x=>go('ds',x)),tln=M.tln.map(x=>go('tln',x)),tl=M.tl.map(x=>go('tl',x));
+    return{term,base,diff,grade:G,nlc,ds,tln,tl,bp,sk:bp.sk,qa:qaSum([...nlc,...ds,...tln,...tl])};
+  }
   /* Ôn thi vào 10 với phần nhiều lựa chọn dài (từ 16 câu, như đề Tuyên Quang, Bắc Ninh, Đồng Tháp 2026):
      tỉ lệ Biết – Hiểu – Vận dụng khoảng 50–40–10 (Cơ bản), 40–40–20 (Chuẩn), 30–40–30 (Nâng cao);
      câu vận dụng rải đều các chương có dạng vận dụng và xếp cuối phần I như đề thật. */

@@ -299,13 +299,13 @@ function render(){
   $('#examOut').innerHTML=prettyMath(vs.map((v,i)=>examHTML(v,bp,i)).join(''));
   $('#keyOut').innerHTML=prettyMath(keyHTML(ex,vs,bp));
   $('#mxOut').innerHTML=prettyMath(mxHTML(ex,vs[0],bp));
-  $('#diffHint').textContent=bp.tn?DIFF_HINT_TN[state.diff]:(bp.grade===8?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
+  $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.tn?DIFF_HINT_TN[state.diff]:(bp.grade===8?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
   setHist(histNote(ex));
   {const cs=vs.map(v=>v.code),run=cs.length>2&&cs.every((c,i)=>+c===+cs[0]+i);setMeta(`${bp.short} · ${DIFFS[state.diff].name} · mã đề ${run?cs[0]+'–'+cs[cs.length-1]:cs.join(', ')}`)}
   document.title=`Đề ${bp.mon} ${bp.short} – mã ${vs[0].code}`;
   $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const sh=$('#structHint'),sw=$('#structWarn');
-  sh.textContent=(state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
+  sh.textContent=(bp.mx?`Ma trận cuối kì I của ${bp.mx.name}: câu C1 – C21 đúng bài, đúng mức độ. `:state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
   sw.textContent=err?`Chưa áp dụng: ${err} Đề vẫn dùng khung hợp lệ gần nhất.`:(bp.warn&&bp.warn.length?'Lưu ý: '+bp.warn.join('; ')+'.':'');
   $('#csBox').hidden=state.struct!=='custom'||!!bp.tn;
   /* Đề ôn thi tốt nghiệp luôn theo cấu trúc đề chính thức, không đổi cấu trúc */
@@ -398,13 +398,18 @@ function structParts(st){const a=[];
   if(st.n4)a.push(`${st.n4} tự luận ${pts(st.n4)} đ`);
   return a.map(x=>x.replace(/ /g,'\u00a0')).join(' · ')}   // mỗi phần không bị ngắt giữa chừng
 function isVao10(){return state.mode!=='ws'&&state.grade===9&&state.kind==='tn'}
+/* ma trận riêng của trường chỉ hiện ở đúng lớp, kì của ma trận đó (đề kiểm tra, không phải phiếu, không phải ôn vào 10) */
+const mxOpts=()=>state.mode==='ws'||isVao10()?[]:Object.keys(SCHOOL_MX).filter(k=>SCHOOL_MX[k].term===state.term);
 function structOpts(){
-  const v=isVao10();
+  const v=isVao10(),mo=mxOpts();
+  if(STRUCTS[state.struct]&&STRUCTS[state.struct].mx&&!mo.includes(state.struct))state.struct='chuan';
   if(!v&&(state.struct==='tl100'||state.struct==='tlhcm'||state.struct==='mc40'||state.struct==='ls8'))state.struct='chuan';
   if(v&&V10_HIDE.has(state.struct))state.struct='chuan';
-  const html=(v?'<option value="tl100">100% tự luận, 5 bài (Hà Nội)</option><option value="tlhcm">100% tự luận, 8 bài (TP.HCM)</option><option value="mc40">'+STRUCT_SHORT.mc40+'</option><option value="ls8">'+STRUCT_SHORT.ls8+'</option>':'')+STRUCT_ORDER.filter(k=>!(v&&V10_HIDE.has(k))).map(k=>`<option value="${k}">${esc(v&&V10_SHORT[k]||STRUCT_SHORT[k]||STRUCTS[k].name)}</option>`).join('')+'<option value="custom">Tự chọn số câu và điểm…</option>';
-  const el=$('#struct');if(el.dataset.v!==String(v)){el.innerHTML=html;el.dataset.v=String(v)}
+  const html=(v?'<option value="tl100">100% tự luận, 5 bài (Hà Nội)</option><option value="tlhcm">100% tự luận, 8 bài (TP.HCM)</option><option value="mc40">'+STRUCT_SHORT.mc40+'</option><option value="ls8">'+STRUCT_SHORT.ls8+'</option>':'')+STRUCT_ORDER.filter(k=>!(v&&V10_HIDE.has(k))).map(k=>`<option value="${k}">${esc(v&&V10_SHORT[k]||STRUCT_SHORT[k]||STRUCTS[k].name)}</option>`).join('')+mo.map(k=>`<option value="${k}">Ma trận ${esc(SCHOOL_MX[k].name)}</option>`).join('')+'<option value="custom">Tự chọn số câu và điểm…</option>';
+  const key=v+'|'+mo.join(',');
+  const el=$('#struct');if(el.dataset.v!==key){el.innerHTML=html;el.dataset.v=key}
   el.value=state.struct;
+  el.classList.toggle('mxsel',!!(STRUCTS[state.struct]&&STRUCTS[state.struct].mx));
 }
 structOpts();
 $('#struct').addEventListener('change',e=>{
