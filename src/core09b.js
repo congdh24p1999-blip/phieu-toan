@@ -269,7 +269,7 @@ TL9('tl9-14-chord',5,'VD','geo',[13,14,15],r=>{
     sol:[ptxt([[`Kẻ OH ⊥ AB thì H là trung điểm của AB, AH = ${half} cm.`,.25],[`OH = √(OA² − AH²) = √(${R*R} − ${half*half}) = ${d} (cm).`,.25]]),
       ptxt([[`Độ dài cung nhỏ CD: l = ${fr(`π·${R}·${n}`,180)} = ${piH(Q(R*n,180))} (cm).`,.25],[`Diện tích hình quạt: S = ${fr(`π·${R}²·${n}`,360)} = ${piH(Q(R*R*n,360))} (cm²).`,.25]])],chk:()=>R*R===half*half+d*d};
 });
-TL9('tl9-16-two',5,'VDC','geo',[16,17],r=>{
+TL9('tl9-16-two',5,'VD','geo',[16,17],r=>{
   const [p,q,h]=r.pick(PYT9),R=p,MA=q,OM=h,ME=OM-R;
   return{kind:'tl',title:'Tiếp tuyến và cát tuyến',parts:[
     {pts:.5,html:`Cho đường tròn (${I('O')}; ${R} cm) và điểm ${I('M')} với ${I('OM')} = ${OM} cm. Kẻ tiếp tuyến ${I('MA')} (${I('A')} là tiếp điểm); đoạn ${I('OM')} cắt đường tròn tại ${I('E')}. Tính ${I('MA')}, ${I('ME')}.`},

@@ -35,7 +35,7 @@ TL10x('tl10x-6-tower',3,'VDC','c',[5,6],r=>{
         ptxt([[`Tam giác ACH vuông tại H: CH = AC · sin ${a}°.`,.25],[`CH ≈ ${r1x(AC)} · sin ${a}° ≈ ${r1x(h)} (m).`,.25]])],chk:()=>h>0}}
 });
 const TRI60=[[3,8,7,60],[5,8,7,60],[7,15,13,60],[8,15,13,60],[5,21,19,60],[3,5,7,120],[7,8,13,120],[5,16,19,120]];
-TL10x('tl10x-6-radii',3,'VDC','c',[6],r=>{
+TL10x('tl10x-6-radii',3,'VD','c',[6],r=>{
   const [b0,c0,a0,A]=r.pick(TRI60),k=r.pick([1,1,2]),b=b0*k,c=c0*k,a=a0*k,p2=a+b+c;/* p = p2/2 */
   return{kind:'tl',title:'Giải tam giác',parts:[
     {pts:.5,html:`Cho tam giác ${I('ABC')} có ${I('AB')} = ${c}, ${I('AC')} = ${b} và ${ANG('BAC')} = ${A}${DEG}. Tính độ dài cạnh ${I('BC')} và diện tích tam giác ${I('ABC')}.`},
@@ -45,7 +45,7 @@ TL10x('tl10x-6-radii',3,'VDC','c',[6],r=>{
 });
 
 /* ===================== Chương V: Thống kê (vận dụng cao) ===================== */
-TL10x('tl10x-14-miss',5,'VDC','c',[13,14],r=>{
+TL10x('tl10x-14-miss',5,'VD','c',[13,14],r=>{
   for(;;){const n=r.int(6,8),m=r.int(5,9),xs=[...Array(n-1)].map(()=>m+r.int(-3,3)),x=n*m-xs.reduce((a,b)=>a+b,0);if(x<0||x>10||xs.includes(x)&&r.chance(.5))continue;
     const all=[...xs,x],ss=all.reduce((a,v)=>a+(v-m)**2,0),V=Q(ss,n),sd=Math.sqrt(ss/n);
     return{kind:'tl',title:'Số đặc trưng của mẫu số liệu',parts:[
@@ -54,7 +54,7 @@ TL10x('tl10x-14-miss',5,'VDC','c',[13,14],r=>{
       sol:[ptxt([[`Tổng các giá trị bằng ${n}·${m} = ${n*m}.`,.25],[`x = ${n*m} − (${xs.join(' + ')}) = ${x}.`,.25]]),
         ptxt([[`s² = ${fr(`(${all.map(v=>`(${v} − ${m})²`).slice(0,3).join(' + ')} + …)`,n)} = ${fr(ss,n)}${V[1]!==n?' = '+qh(V):''}.`,.25],[`s = √(${qh(V)}) ≈ ${fmt(Math.round(sd*100)/100)}.`,.25]])],chk:()=>true}}
 });
-TL10x('tl10x-14-stable',5,'VDC','c',[13,14],r=>{
+TL10x('tl10x-14-stable',5,'VD','c',[13,14],r=>{
   for(;;){const m=r.int(6,9),dA=r.shuffle([-1,0,1,0,-1,1]),dB=r.shuffle([-3,2,0,3,-2,0]),A=dA.map(v=>m+v),B=dB.map(v=>m+v);if(Math.max(...B)>10)continue;
     const vA=Q(dA.reduce((a,v)=>a+v*v,0),6),vB=Q(dB.reduce((a,v)=>a+v*v,0),6);
     return{kind:'tl',title:'So sánh độ ổn định',parts:[
@@ -65,7 +65,7 @@ TL10x('tl10x-14-stable',5,'VDC','c',[13,14],r=>{
 });
 
 /* ===================== Chương VI: Hàm số bậc hai, tam thức (vận dụng cao) ===================== */
-TL10x('tl10x-17-param',6,'VDC','c',[17],r=>{
+TL10x('tl10x-17-param',6,'VD','c',[17],r=>{
   for(;;){const a=r.int(-3,3),u=r.int(-4,3),v=u+r.int(2,6),b=2*a+u+v,c=a*a-u*v;if(b===0)continue;const m0=r.int(u+1,v-1),B=m0+a,C=b*m0+c;
     const X=I('x'),M=I('m'),f=`${X}${sup(2)} + 2(${M}${a?` ${a>0?'+':MINUS} ${Math.abs(a)}`:''})${X} ${b>0?'+':MINUS} ${Math.abs(b)===1?'':Math.abs(b)}${M}${c?` ${c>0?'+':MINUS} ${Math.abs(c)}`:''}`;
     const out=u-1<v+1?u-1:u-1,disc=B*B-C;
@@ -97,7 +97,7 @@ TL10x('tl10x-27-seat',9,'VDC','c',[26,27],r=>{
     sol:[ptxt([[`n(Ω) = ${2*n}! = ${nv(N)}. Xen kẽ: chọn vị trí bắt đầu là nam hay nữ (2 cách), xếp nam ${n}! cách, xếp nữ ${n}! cách: ${nv(alt)} cách.`,.25],[`P = ${fr(nv(alt),nv(N))} = ${qh(Q(alt,N))}.`,.25]]),
       ptxt([[`Coi An và Bình là một “khối”: xếp ${2*n-1} đối tượng có ${2*n-1}! cách, đổi chỗ trong khối 2 cách: ${nv(adj)} cách.`,.25],[`P = ${fr(nv(adj),nv(N))} = ${qh(Q(adj,N))}.`,.25]])],chk:()=>true};
 });
-TL10x('tl10x-27-digits',9,'VDC','c',[27],r=>{
+TL10x('tl10x-27-digits',9,'VD','c',[27],r=>{
   const n=r.int(5,7),ds=[...Array(n+1)].map((_,i)=>i),tot=cnt10(ds,3,true),ev=cnt10(ds,3,true,v=>v%2===0),f5=cnt10(ds,3,true,v=>v%5===0),E=[2,4,6].filter(e=>e<=n).length;
   return{kind:'tl',title:'Xác suất với các số tự nhiên',parts:[
     {pts:.5,html:`Gọi ${I('S')} là tập hợp các số tự nhiên có ba chữ số đôi một khác nhau được lập từ các chữ số ${ds.join(', ')}. Chọn ngẫu nhiên một số từ ${I('S')}. Tính xác suất để số được chọn là số chẵn.`},

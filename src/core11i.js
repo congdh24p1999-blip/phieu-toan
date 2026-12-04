@@ -53,7 +53,7 @@ N11c('m11-7-proj',7,'NB',r=>{
 });
 
 /* ----- Tự luận vận dụng cao ----- */
-TL11b('tl11-6-vdc',6,'VDC','a',r=>{
+TL11b('tl11-6-vdc',6,'VD','a',r=>{
   const x=I('x'),a=r.pick([2,3]);
   const [i0,j0]=r.shuffle([1,2,3,4]).slice(0,2),i=Math.min(i0,j0),j=Math.max(i0,j0);
   if(a**j>130)return T.tl['tl11-6-vdc'].gen(r);
@@ -76,7 +76,7 @@ TL11b('tl11-6-vdc',6,'VDC','a',r=>{
     chk:()=>{if(S%2!==0)return false;const ok=m=>{const D=S*S-4*m;return D>0&&m>0};return !ok(0)&&ok(M-0.5)&&!ok(M)&&Math.abs(a**(2*i)-S*a**i+P)<1e-9&&Math.abs(a**(2*j)-S*a**j+P)<1e-9}};
 });
 
-TL11d('tl11-8-vdc',8,'VDC','b',r=>{
+TL11d('tl11-8-vdc',8,'VD','b',r=>{
   const [p,q,s]=[r.int(5,9),r.int(5,9),r.int(5,9)],A=EV('A'),B=EV('B'),C=EV('C');
   const one=p*(10-q)*(10-s)+(10-p)*q*(10-s)+(10-p)*(10-q)*s,none=(10-p)*(10-q)*(10-s),atl=1000-none;
   return{kind:'tl',title:'Quy tắc nhân và quy tắc cộng xác suất (ba biến cố độc lập)',parts:[
@@ -88,7 +88,7 @@ TL11d('tl11-8-vdc',8,'VDC','b',r=>{
     chk:()=>{let tot=0,o=0,nn=0;for(let m=0;m<8;m++){const h=[m&1,m>>1&1,m>>2&1],w=(h[0]?p:10-p)*(h[1]?q:10-q)*(h[2]?s:10-s);tot+=w;if(h[0]+h[1]+h[2]===1)o+=w;if(!m)nn=w}return tot===1000&&o===one&&nn===none&&atl===1000-nn}};
 });
 
-TL11e('tl11-9-vdc',9,'VDC','b',r=>{
+TL11e('tl11-9-vdc',9,'VD','b',r=>{
   const a=r.pick([1,-1]),x0=r.int(-2,2),c=r.int(-3,6),d0=r.int(-3,3),b=-3*a*x0,cs=[a,b,c,d0],dd=pd(cs);
   const K=c-3*a*x0*x0,y0=pe(cs,x0),m=y0-K*x0,ext=a>0?'nhỏ nhất':'lớn nhất';
   return{kind:'tl',title:'Hệ số góc tiếp tuyến lớn nhất, nhỏ nhất',parts:[
