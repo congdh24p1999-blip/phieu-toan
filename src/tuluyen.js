@@ -64,6 +64,7 @@ function tuRender(){
     <div class="qzcard">
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp và nội dung rồi làm ngay trên điện thoại hoặc máy tính. Làm câu nào biết đúng sai câu đó, có lời giải từng câu. Không cần tài khoản.</p>
+      <p class="qznote">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
       <div class="tuf"><span class="tul">Em muốn luyện</span>${tuCards('what',whats,TU.what)}</div>
       ${body}

@@ -45,7 +45,7 @@ function qzBuild(P){
   const addTL=(q,i,pool,used,p)=>{if(keepTL)items.push({kind:'tl',q,pts:p,orig:q});else{items.push({kind:'tln',q:qzPick(pool,q,used,key,i),pts:p,orig:q});tlOrig.push(q)}};
   if(P.get('m')==='ws'){
     const les=(P.get('les')||'').split('.').map(Number).filter(Boolean);
-    const n=[10,15,20,30].includes(+P.get('n'))?+P.get('n'):10,wk=['mix','nlc','ds','tln','tl'].includes(P.get('wk'))?P.get('wk'):'mix';
+    const n=[5,10,15,20,30].includes(+P.get('n'))?+P.get('n'):10,wk=['mix','nlc','ds','tln','tl'].includes(P.get('wk'))?P.get('wk'):'mix';
     const w=buildWS({grade:g,lessons:les,n,kind:wk,diff,code,ext:ALLOW_EXT});
     push('nlc',w.nlc,1);push('ds',w.ds,1);push('tln',w.tln,1);
     const pool=Object.values(T.tln).filter(t=>(t.g||8)===g&&(!t.ext||ALLOW_EXT)&&(t.les||[]).some(l=>les.includes(l)));
@@ -54,6 +54,8 @@ function qzBuild(P){
     w.tl.forEach((q,i)=>addTL(q,i,pool2,used,1));
     chName=WS_CH_NAMES[g]||{};
     info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập Toán '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
+    const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
+    if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
     const kind=P.get('k')||'gk1',term=termOf(g,kind),s=P.get('s')||'chuan';
     if(g===9&&kind==='tn'&&V10LAYOUT[s]){
@@ -74,8 +76,9 @@ function qzBuild(P){
   }
   const practice=P.get('luyen')==='1',time=practice?0:Math.min(180,Math.max(0,+P.get('t')||0));
   const gm=(P.get('gs')||'').match(/^[\w-]{20,120}$/);
-  const tag=`${practice?'luyen':'kt'}-${g}-${P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
-  return{items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI};
+  const mdOk=/^\d{4}-\d\d-\d\d$/.test(P.get('md')||'')?P.get('md'):'';
+  const tag=`${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
+  return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI};
 }
 /* câu khác cùng dạng (chế độ luyện tập): sinh lại từ đúng dạng câu đó với hạt giống mới */
 function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
@@ -140,6 +143,7 @@ function qzHistPut(extra){
   try{const m=QZ.m,L=qzHist().filter(x=>x.k!==m.key);
     L.unshift(Object.assign({k:m.key,q:location.search,t:m.info.title,s:m.info.sub,c:m.info.code,p:m.practice?1:0,at:Date.now()},extra));
     localStorage.setItem('xdt-hist',JSON.stringify(L.slice(0,12)))}catch(e){}
+  if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
 function qzHistDone(){const S=qzScore();qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:r2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
 
@@ -242,8 +246,8 @@ function qzClock(){
 function qzStartView(){
   const m=QZ.m,saved=QZ.saved,n=m.items.length,tot=m.items.reduce((a,it)=>a+it.pts,0);
   document.title=`${m.practice?'Luyện tập':'Làm bài online'} – ${m.info.title} – mã ${m.info.code}`;
-  const counts=['nlc','ds','tln'].map(k=>[k,m.items.filter(it=>it.kind===k&&!it.orig).length]).filter(x=>x[1]);
-  const tl=m.items.filter(it=>it.orig&&it.kind!=='tl').length,tlg=m.items.filter(it=>it.kind==='tl').length;
+  const counts=['nlc','ds','tln'].map(k=>[k,m.items.filter(it=>it.kind===k&&(m.md||!it.orig)).length]).filter(x=>x[1]);
+  const tl=m.md?0:m.items.filter(it=>it.orig&&it.kind!=='tl').length,tlg=m.items.filter(it=>it.kind==='tl').length;
   const what=counts.map(([k,c])=>`${c} câu ${KIND_NAME[k].toLowerCase()}`);
   if(tl)what.push(`${tl} câu trả lời ngắn thay cho phần tự luận của đề in`);
   if(tlg)what.push(`${tlg} câu tự luận làm ra giấy${m.sol?', nộp xong tự chấm theo hướng dẫn chấm':''}`);
