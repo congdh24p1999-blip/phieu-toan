@@ -48,7 +48,7 @@ TL7b('tl7-7-div',7,'VDC','alg',r=>{
       ptxt([[`${A0} + ${mm} = (${xlin(1,-k)})(${polyH(qt)}) + ${R===0?'':`${sg(R)} + `}${mm}.`.replace('+ −','− '),.25],[`Đa thức chia hết cho ${xlin(1,-k)} khi số dư bằng 0: ${R===0?'':`${sg(R)} + `}${mm} = 0 ⟺ ${mm} = ${sg(-R)}.`,.25]])],
     chk:()=>[-2,0,1,3,5].every(x=>pe(A,x)===(x-k)*pe(qt,x)+R)};
 });
-TL7b('tl7-7-sum',7,'VDC','alg',r=>{
+TL7b('tl7-7-sum',7,'VD','alg',r=>{
   const c=r.pick([-6,-5,-4,-3,-2,2,3,4,5,6,7]),b=-1-c,P=[1,b,c],xx=I('x');
   return{kind:'tl',title:'Nghiệm của đa thức một biến',parts:[
     {pts:.5,html:`Cho đa thức ${I('P')}(${xx}) = ${polyH(P)}. Chứng tỏ ${xx} = 1 là một nghiệm của ${I('P')}(${xx}).`},

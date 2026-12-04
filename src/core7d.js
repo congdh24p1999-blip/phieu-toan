@@ -8,7 +8,7 @@ N7b('m7-7-find',7,'TH',r=>{
     chk:()=>[-2,0,1,3].every(x=>(plus?ev1(A,x)+ev1(B,x):ev1(A,x)-ev1(B,x))===ev1(C,x))});
 });
 /* SGK 7.43: a + b + c = 0 thì x = 1 là nghiệm của ax² + bx + c */
-TL7b('tl7-7-abc',7,'VDC','alg',r=>{
+TL7b('tl7-7-abc',7,'VD','alg',r=>{
   const p=r.int(1,4);let s;do{s=r.nz(-9,9)}while(s===p);/* nghiệm thứ hai s/p */
   const q=-(p+s),G=P1(s,q,p),t=Q(s,p),F=I('F'),Gx=`${I('G')}(${I('x')})`;
   const lin=`${p===1?'':p}${I('x')} ${s<0?'+':MINUS} ${Math.abs(s)}`;

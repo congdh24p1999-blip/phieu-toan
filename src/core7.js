@@ -504,7 +504,7 @@ TL7('tl7-par',3,'VD','geo',r=>{
           :ptxt([[`${ANGN('B',1)} = 180° − ${ANGN('B',2)} = ${al}° (kề bù); ${ANGN('A',1)} và ${ANGN('B',1)} ở vị trí đồng vị`,.25],[`Mà ${ANGN('A',1)} = ${ANGN('B',1)} = ${al}° nên a // b.`,.25]]),
       ptxt([[`${ANGN('B',3)} = ${ANGN('B',1)} = ${al}° (đối đỉnh)`,.25],[`${ANGN('B',4)} = 180° − ${al}° = ${180-al}° (kề bù với ${ANGN('B',3)})`,.25]])]};
 });
-TL7('tl7-zig',3,'VDC','geo',r=>{
+TL7('tl7-zig',3,'VD','geo',r=>{
   const al=r.int(5,14)*5,be=r.int(5,14)*5;
   return{kind:'tl',title:'Hai đường thẳng song song',note:GEO_NOTE,parts:[
     {pts:.5,html:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANG('xAO')} = ${al}°, ${ANG('yBO')} = ${be}°.${zigFig()}Qua ${I('O')} kẻ tia ${I('Oz')} song song với ${I('Ax')}. Chứng minh ${I('Oz')} // ${I('By')}.`},
@@ -528,7 +528,7 @@ TL7('tl7-cong1',4,'VD','geo',r=>{
     sol:[ptxt([[`Xét ${A}${B}${M} và ${A}${C}${M}: ${A}${B} = ${A}${C} (tam giác cân), ${M}${B} = ${M}${C} (${M} là trung điểm), ${A}${M} là cạnh chung`,.25],[`Do đó Δ${A}${B}${M} = Δ${A}${C}${M} (c.c.c)`,.25]]),
       ptxt([[`Suy ra ${ANG(A+M+B)} = ${ANG(A+M+C)} (hai góc tương ứng), mà hai góc này kề bù nên tổng bằng 180°`,.25],[`Vậy ${ANG(A+M+B)} = ${ANG(A+M+C)} = 90°, tức là ${A}${M} ⊥ ${B}${C}.`,.25]])]};
 });
-TL7('tl7-cong2',4,'VDC','geo',r=>{
+TL7('tl7-cong2',4,'VD','geo',r=>{
   const [A,B,M]=r.pick([['A','B','M'],['M','N','K'],['E','F','H']]);
   return{kind:'tl',title:'Tam giác bằng nhau',note:GEO_NOTE,parts:[
     {pts:.5,html:`Cho góc nhọn ${ANG('xOy')} có ${I('Ot')} là tia phân giác. Lấy điểm ${I(A)} trên tia ${I('Ox')}, điểm ${I(B)} trên tia ${I('Oy')} sao cho ${I('O'+A)} = ${I('O'+B)}; lấy điểm ${I(M)} trên tia ${I('Ot')} (${I(M)} khác ${I('O')}).<br>Chứng minh ${I('ΔO'+A+M)} = ${I('ΔO'+B+M)}.`},
