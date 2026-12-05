@@ -234,7 +234,7 @@ TL12b('tl12-15-sym',5,'VDC','c',[15],r=>{
         ptxt([[`A, B nằm cùng phía đối với (P). Với M ∈ (P): MA + MB = MA′ + MB ≥ A′B, dấu bằng khi M là giao điểm của đường thẳng A′B với (P).`,.25],[`Đường thẳng A′B: điểm A′ + s${vh('A′','B')} với ${vh('A′','B')} = ${tup(w)}; thay vào (P) được s = ${qh(s)}, M(${Mv.map(qh).join('; ')}). Giá trị nhỏ nhất A′B = ${sqH(vlen2(w))}.`,.25]])],
       chk:()=>{const m=Mv.map(qv);return Math.abs(vdot(n,m)+p[3])<1e-9&&Math.abs(Math.sqrt(vlen2(vsub(m,A)))+Math.sqrt(vlen2(vsub(m,B)))-MA)<1e-9}}}
 });
-TL12b('tl12-14-perp',5,'VDC','c',[14],r=>{
+TL12b('tl12-14-perp',5,'VD','c',[14],r=>{
   for(;;){const n=nz3(r),A=pt3s(r,4),B=vadd(A,nz3(r)),C=pt3(r),D0=r.int(-5,5),m0=cross(vsub(B,A),n);if(m0.every(x=>!x))continue;const m=normV(m0);if(m.some(x=>Math.abs(x)>9))continue;
     const q=planeMN(A,m),d=pdist(q,C);if(!d)continue;const dH=Number.isInteger(d)?String(d):fr(String(Math.abs(vdot(m,C)+q[3])),rt(vlen2(m)));
     return{kind:'tl',title:'Phương trình mặt phẳng',parts:[

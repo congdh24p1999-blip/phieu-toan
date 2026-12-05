@@ -11,7 +11,7 @@ TL('tl-geo-midq',4,'VDC','geo',r=>{
     sol:[ptxt([[`${I('MN')} là đường trung bình của tam giác ${I('ABC')} nên ${I('MN')} // ${I('AC')} và ${I('MN')} = ${fr('AC',2)}; tương tự ${I('QP')} // ${I('AC')} và ${I('QP')} = ${fr('AC',2)} (tam giác ${I('ACD')}).`,.25],[`Suy ra ${I('MN')} // ${I('QP')} và ${I('MN')} = ${I('QP')}, nên ${I('MNPQ')} là hình bình hành.`,.25]]),ptxt(solB)],
     chk:()=>p%2===0&&q%2===0};
 });
-TL('tl-geo-trapmid',4,'VDC','geo',r=>{
+TL('tl-geo-trapmid',4,'VD','geo',r=>{
   const a=r.int(2,9)*2,b=a+r.int(1,6)*2;
   return{kind:'tl',title:'Hình học',note:GEO_NOTE,parts:[
     {pts:.5,html:`Cho hình thang ${I('ABCD')} (${I('AB')} // ${I('CD')}) có ${I('AB')} = ${a} cm, ${I('CD')} = ${b} cm. Gọi ${I('M')}, ${I('I')}, ${I('N')} lần lượt là trung điểm của ${I('AD')}, ${I('BD')}, ${I('BC')}. Chứng minh ${I('MI')} // ${I('AB')} và ${I('IN')} // ${I('CD')}, từ đó suy ra ba điểm ${I('M')}, ${I('I')}, ${I('N')} thẳng hàng.`},
@@ -20,7 +20,7 @@ TL('tl-geo-trapmid',4,'VDC','geo',r=>{
       ptxt([[`${I('MI')} = ${fr('AB',2)} = ${a/2} cm; ${I('IN')} = ${fr('CD',2)} = ${b/2} cm.`,.25],[`${I('MN')} = ${I('MI')} + ${I('IN')} = ${a/2} + ${b/2} = ${(a+b)/2} cm.`,.25]])],
     chk:()=>a<b};
 });
-TL('tl-geo-pdpar',3,'VDC','geo',r=>{
+TL('tl-geo-pdpar',3,'VD','geo',r=>{
   const mode=r.pick(['bis','right']),b=r.int(3,10)*2,c=r.int(3,10)*2;
   const partB=mode==='bis'?`Biết ${I('AD')} là tia phân giác của góc ${I('BAC')}. Chứng minh tứ giác ${I('AEDF')} là hình thoi.`
     :`Biết tam giác ${I('ABC')} vuông tại ${I('A')}, ${I('AB')} = ${c} cm, ${I('AC')} = ${b} cm và ${I('D')} là trung điểm của ${I('BC')}. Chứng minh ${I('AEDF')} là hình chữ nhật và tính diện tích của nó.`;

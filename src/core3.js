@@ -265,13 +265,15 @@ const LV_NAME={NB:'Nhận biết',TH:'Thông hiểu',VD:'Vận dụng',VDC:'Vậ
 const DIFFS={
   co_ban:{name:'Cơ bản',nb:12,ds:{gk1:['TH','NB'],ck1:['TH','NB'],gk2:['NB','TH'],ck2:['TH','NB']},tln:{gk1:['TH','TH','TH','TH'],ck1:['TH','TH','TH','TH'],gk2:['NB','TH','TH','TH'],ck2:['TH','NB','TH','TH']},tl:['TH','VD','VD']},
   chuan:{name:'Chuẩn',nb:10,ds:{gk1:['TH','NB'],ck1:['TH','NB'],gk2:['NB','TH'],ck2:['TH','NB']},tln:{gk1:['VD','VD','NB','TH'],ck1:['VD','VD','TH','NB'],gk2:['NB','VD','TH','VD'],ck2:['VD','NB','VD','TH']},tl:['TH','VD','VDC']},
-  nang_cao:{name:'Nâng cao',nb:4,ds:{gk1:['TH','NB'],ck1:['TH','NB'],gk2:['NB','TH'],ck2:['TH','NB']},tln:{gk1:['VD','VD','VD','TH'],ck1:['VD','VD','TH','TH'],gk2:['TH','VD','VD','VD'],ck2:['VD','TH','VD','VD']},tl:['TH','VD','VDC']}
+  /* Nâng cao (sửa 12/2026 theo góp ý "đề nâng cao còn dễ"): phần I có 3 câu vận dụng (vd), đúng/sai đều ở mức vận dụng,
+     trả lời ngắn có 1 câu vận dụng cao, tự luận có 2 câu vận dụng cao. */
+  nang_cao:{name:'Nâng cao',nb:4,vd:3,ds:{gk1:['VD','VD'],ck1:['VD','VD'],gk2:['VD','VD'],ck2:['VD','VD']},tln:{gk1:['VD','VD','VD','VDC'],ck1:['VD','VD','VD','VDC'],gk2:['VD','VD','VD','VDC'],ck2:['VD','VD','VD','VDC']},tl:['VD','VDC','VDC']}
 };
 /* Độ khó cho lớp 11 (cấu trúc 12 + 3 + 4 + 3 tự luận 0,5 / 0,5 / 1,0). */
 const DIFFS11={
   co_ban:{name:'Cơ bản',nb:10,ds:['NB','TH'],tln:['TH','TH','TH','VD'],tl:['TH','TH','VD']},
   chuan:{name:'Chuẩn',nb:12,ds:['NB','TH'],tln:['TH','VD','TH','VD'],tl:['TH','VD','VDC']},
-  nang_cao:{name:'Nâng cao',nb:6,ds:['TH','VD'],tln:['VD','VD','VD','VD'],tl:['VD','VD','VDC']}
+  nang_cao:{name:'Nâng cao',nb:4,vd:3,ds:['VD','VD'],tln:['VD','VD','VD','VDC'],tl:['VD','VDC','VDC']}
 };
 /* Độ khó cho đề ôn thi tốt nghiệp: Phần I nhận biết – thông hiểu, Phần II tăng dần đến vận dụng, Phần III chủ yếu vận dụng (như đề 2025). */
 const DIFFS_TN={
@@ -354,10 +356,12 @@ function buildExam(term,base,diff,st){
      câu vận dụng rải đều các chương có dạng vận dụng và xếp cuối phần I như đề thật. */
   const mcVD=bp.v10&&bp.nlc.length>=16,MCV={co_ban:[.5,.1],chuan:[.4,.2],nang_cao:[.3,.3]}[diff]||[.4,.2];
   const nb=mcVD?Math.round(MCV[0]*bp.nlc.length):Math.min(bp.nlc.length,Math.round(D.nb*bp.nlc.length/12)),nl=nlcLevels(bp.nlc,nb);
-  if(mcVD){
+  /* số câu vận dụng ở phần I: đề ôn thi vào 10 phần I dài theo MCV; các đề khác theo D.vd (mức Nâng cao), tính trên 12 câu */
+  const nVD=mcVD?Math.round(bp.nlc.length*MCV[1]):Math.round((D.vd||0)*bp.nlc.length/12);
+  if(nVD>0){
     const vdG={};poolOf(bp,'nlc').filter(t=>t.lv==='VD').forEach(t=>(vdG[t.ch]=vdG[t.ch]||new Set()).add(t.grp));
     const byCh={};nl.forEach((l,i)=>{const c=bp.nlc[i];if(l==='TH'&&vdG[c])(byCh[c]=byCh[c]||[]).push(i)});
-    let left=Math.round(bp.nlc.length*MCV[1]);const take={};
+    let left=nVD;const take={};
     for(let rd=0;left>0&&rd<10;rd++)for(const c of Object.keys(byCh)){if(left<=0)break;const u=take[c]||0;if(u<byCh[c].length&&u<vdG[c].size){nl[byCh[c][byCh[c].length-1-u]]='VD';take[c]=u+1;left--}}
   }
   const byT=x=>Array.isArray(x)?x:x[term];
@@ -369,7 +373,13 @@ function buildExam(term,base,diff,st){
   const dsLv=bp.v10&&bp.ds.length>=4?lvProp({co_ban:['NB','TH','TH','VD'],chuan:['TH','TH','VD','VD'],nang_cao:['TH','VD','VD','VD']}[diff]||['TH','TH','VD','VD'],bp.ds.length):lvProp(byT(D.ds),bp.ds.length);
   const inCh=ch=>t=>Array.isArray(ch)?ch.includes(t.ch):t.ch===ch;
   const ds=bp.ds.map((ch,i)=>make('ds',pickT('ds',inCh(ch),dsLv[i],PF.ds&&PF.ds[i])));
-  const tlnLv=bp.v10&&bp.tln.length>=6?lvProp({co_ban:['TH','TH','TH','VD','VD','VD'],chuan:['TH','VD','TH','VD','VD','VD'],nang_cao:['VD','VD','VD','VD','VD','VD']}[diff]||['TH','VD','TH','VD','VD','VD'],bp.tln.length):lvProp(byT(D.tln),bp.tln.length);
+  const tlnLv=[...(bp.v10&&bp.tln.length>=6?lvProp({co_ban:['TH','TH','TH','VD','VD','VD'],chuan:['TH','VD','TH','VD','VD','VD'],nang_cao:['VD','VD','VD','VD','VD','VDC']}[diff]||['TH','VD','TH','VD','VD','VD'],bp.tln.length):lvProp(byT(D.tln),bp.tln.length))];
+  /* Nâng cao: câu trả lời ngắn vận dụng cao đặt ở vị trí có chương có dạng vận dụng cao (ưu tiên vị trí sau cùng) */
+  if(diff==='nang_cao'&&!bp.tn){
+    const has=i=>poolOf(bp,'tln').some(t=>inCh(bp.tln[i])(t)&&t.lv==='VDC');
+    tlnLv.forEach((l,i)=>{if(l!=='VDC'||has(i))return;
+      for(let j=tlnLv.length-1;j>=0;j--)if(tlnLv[j]!=='VDC'&&has(j)){tlnLv[j]='VDC';tlnLv[i]='VD';break}});
+  }
   const tln=bp.tln.map((ch,i)=>make('tln',pickT('tln',inCh(ch),tlnLv[i],PF.tln&&PF.tln[i])));
   const tl=bp.tl.map((sl,i)=>make('tl',pickT('tl',t=>t.role===sl.role&&(!sl.chs||sl.chs.includes(t.ch))&&(!sl.les||(t.les||[]).some(l=>sl.les.includes(l))),sl.lv&&sl.lv[diff]||lvTL(byT(D.tl),bp.tl.length)[i])));
   /* Ôn thi vào 10 có từ 4 câu tự luận: gộp hai câu 1 điểm (ưu tiên câu hình) thành một bài hình học

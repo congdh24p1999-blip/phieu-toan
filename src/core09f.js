@@ -204,7 +204,7 @@ TL9b('tl9-29-tan',9,'VD','geo',[29],r=>{
     sol:[ptxt([[`MA ⊥ OA, MB ⊥ OB (tính chất tiếp tuyến) nên ∠MAO = ∠MBO = 90°.`,.25],[`∠MAO + ∠MBO = 180° nên tứ giác MAOB nội tiếp (đường tròn đường kính MO).`,.25]]),
       ptxt([[`∠AOB = 180° − ∠AMB = ${180-a}°.`,.25],[`∠ACB là góc nội tiếp chắn cung nhỏ AB nên ∠ACB = ${fr(1,2)}∠AOB = ${(180-a)/2}°.`,.25]])],chk:()=>true};
 });
-TL9b('tl9-29-semi',9,'VDC','geo',[27,29],r=>{
+TL9b('tl9-29-semi',9,'VD','geo',[27,29],r=>{
   const [p,q,h]=r.pick(PYT9.slice(0,4)),k=r.int(1,2),AB=q*k,AD=p*k,BD=h*k,DC=Q(AD*AD,BD);
   return{kind:'tl',title:'Góc nội tiếp và hệ thức lượng',parts:[{pts:.5,html:`Cho đường tròn (${I('O')}) đường kính ${I('AB')} = ${AB} cm. Lấy điểm ${I('C')} thuộc đường tròn (${I('C')} khác ${I('A')}, ${I('B')}). Tiếp tuyến tại ${I('A')} của đường tròn cắt đường thẳng ${I('BC')} tại ${I('D')}. Chứng minh ${I('AC')} ⊥ ${I('BD')} và ${I('DA')}${sup(2)} = ${I('DC')}·${I('DB')}.`},{pts:.5,html:`Biết ${I('AD')} = ${AD} cm. Tính độ dài các đoạn ${I('DB')}, ${I('DC')} và ${I('AC')}.`}],
     sol:[ptxt([[`∠ACB là góc nội tiếp chắn nửa đường tròn nên ∠ACB = 90°, tức AC ⊥ BD.`,.25],[`DA ⊥ AB (tiếp tuyến) nên tam giác DAB vuông tại A có đường cao AC; theo hệ thức lượng: DA² = DC·DB.`,.25]]),
