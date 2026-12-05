@@ -434,7 +434,7 @@ function lvPts(exam){
 /* ---- Tránh trùng câu với các đề đã tạo trước ---- */
 const qText=q=>String(
   q.kind==='tl'?q.parts.map(p=>p.html).join('|')
-  :(q.stem||'')+(q.opts?'#'+q.opts.slice().sort().join('#'):'')+(q.items?'#'+q.items.map(i=>i.t).sort().join('#'):'')
+  :(q.stem||'')+(q.opts?'#'+q.opts.slice().sort().join('#'):'')+(q.items?'#'+q.items.map(i=>i.text||i.t).sort().join('#'):'')
 ).replace(/<[^>]+>/g,'');
 /* Dấu vân tay của đề: mỗi câu = mã dạng + mã băm nội dung (số liệu cụ thể). */
 function examFP(ex){
