@@ -345,7 +345,7 @@ TL7b('tl7-7-real',7,'VD','real',r=>{
       ptxt([[`Chu vi: ${ev1(C,x0)} m`,.25],[`Diện tích: ${ev1(S,x0)} m²`,.25]])],
     chk:()=>ev1(S,x0)===(2*x0+p)*(x0+q)&&ev1(C,x0)===2*(3*x0+p+q)};
 });
-TL7b('tl7-7-noroot',7,'VDC','alg',r=>{
+TL7b('tl7-7-noroot',7,'VD','alg',r=>{
   const p=r.nz(-6,6),q=r.int(1,9),P=Pl.from([{c:1,ex:2,ey:0},{c:2*p,ex:1,ey:0},{c:p*p+q,ex:0,ey:0}]);
   return{kind:'tl',title:'Nghiệm của đa thức một biến',parts:[
     {pts:.5,html:`Cho đa thức ${I('P')}(${I('x')}) = ${ph(P)}. Viết ${I('P')}(${I('x')}) dưới dạng ${par(Pl.add(Pl.m(1,1,0),Pl.C(p)))}${sup(2)} + ${q}.`},

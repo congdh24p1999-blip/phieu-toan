@@ -166,7 +166,7 @@ DS10('ds10-2-venn',1,'TH',[2],r=>{
     {t:`Có ${a-both} người chỉ đến Hội An.`,f:`Có ${a} người chỉ đến Hội An.`,why:`${a} − ${both} = ${a-both}.`},
     {t:`Có ${b-both} người chỉ đến Huế.`,f:`Có ${b-both+1} người chỉ đến Huế.`,why:`${b} − ${both} = ${b-both}.`}],chk:()=>true});
 });
-TLN10('t10-2-venn',1,'VD',[2],r=>{
+TLN10('t10-2-venn',1,'TH',[2],r=>{
   const both=r.int(10,200),a=both+r.int(50,400),b=both+r.int(50,400),tot=a+b-both;
   return{kind:'tln',stem:`Trong ${tot} khách du lịch được phỏng vấn ở vịnh Hạ Long, có ${a} khách đã đến thăm động Thiên Cung, ${b} khách đã đến đảo Titop; mỗi khách đều đã đến ít nhất một trong hai địa điểm trên. Hỏi có bao nhiêu khách vừa đến động Thiên Cung vừa đến đảo Titop?`,ans:both,unit:'',
     sol:`n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${a} + ${b} − ${tot} = ${both}.`,chk:()=>true};
@@ -357,7 +357,7 @@ TL10('tl10-4-sys',2,'TH','b',[4],r=>{
       sol:[ptxt([[`Miền nghiệm là tứ giác (phần không bị gạch) với các đỉnh ${S.V.map(([x,y])=>`(${x}; ${y})`).join(', ')}.`,.25],[`Thay M vào các bất phương trình: M ${inn?'thoả mãn tất cả nên thuộc':'không thoả mãn nên không thuộc'} miền nghiệm.`,.25]]),
         ptxt([[`F tại các đỉnh: ${vals.map(sg).join('; ')}.`,.25],[`Giá trị nhỏ nhất của F là ${sg(m)}, đạt tại (${S.V[vals.indexOf(m)].join('; ')}).`,.25]])],chk:()=>true}}
 });
-TL10('tl10-2-venn',1,'VD','a',[2],r=>{
+TL10('tl10-2-venn',1,'TH','a',[2],r=>{
   const both=r.int(5,15),a=both+r.int(5,15),b=both+r.int(5,15),none=r.int(2,8),tot=a+b-both+none,p=r.int(-3,1),q=p+r.int(3,6),c=r.int(p+1,q-1),d=q+r.int(1,4);
   return{kind:'tl',title:'Tập hợp và ứng dụng',parts:[
     {pts:.5,html:`Lớp 10C có ${tot} học sinh, trong đó có ${a} bạn thích môn Văn, ${b} bạn thích môn Toán và ${none} bạn không thích môn nào trong hai môn đó. Hỏi có bao nhiêu bạn thích cả hai môn? Bao nhiêu bạn chỉ thích môn Toán?`},

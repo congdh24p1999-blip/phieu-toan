@@ -173,10 +173,10 @@ function histNote(ex){
 }
 
 /* NB: nhận biết, TH: thông hiểu, VD: vận dụng, VDC: vận dụng cao (cách viết tắt quen thuộc với giáo viên) */
-const DIFF_HINT7={co_ban:'NB\u00a032–35% · TH\u00a040–50% · VD\u00a015–25% · không có VDC',chuan:'Theo CV 7991: NB\u00a040% · TH\u00a030% · VD\u00a030% (gồm 10% VDC)',nang_cao:'NB\u00a010% · TH\u00a012–25% · VD\u00a040–55% · VDC\u00a025%'};
+const DIFF_HINT7={co_ban:'NB\u00a033–50% · TH\u00a035–53% · VD\u00a015–25% · không có VDC',chuan:'Theo CV 7991: NB\u00a033–40% · TH\u00a030–38% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–23% · VD\u00a043–53% · VDC\u00a025%'};
 const DIFF_HINT_TN={co_ban:'Dễ hơn đề thật, nhiều câu NB và TH.',chuan:'Sát đề thật; câu cuối Phần III là xác suất VDC.',nang_cao:'Khó hơn đề thật; 2 câu cuối Phần III là xác suất VDC.'};
-const DIFF_HINT11={co_ban:'NB\u00a035% · TH\u00a035–50% · VD\u00a015–30% · không có VDC',chuan:'Gần CV 7991: NB\u00a040% (lớp 10: 30%) · TH\u00a030% · VD\u00a030% (tối đa 10% VDC)',nang_cao:'NB\u00a010% · TH\u00a012–43% · VD\u00a023–53% · VDC\u00a025%'};
-const DIFF_HINT={co_ban:'NB\u00a040% · TH\u00a035% · VD\u00a025% · không có VDC',chuan:'Theo CV 7991: NB\u00a040% · TH\u00a030% · VD\u00a030% (gồm 10% VDC)',nang_cao:'NB\u00a010% · TH\u00a012–32% · VD\u00a032–53% · VDC\u00a025%'};
+const DIFF_HINT11={co_ban:'NB\u00a027–45% · TH\u00a030–58% · VD\u00a015–25% · không có VDC',chuan:'Gần CV 7991: NB\u00a027–40% · TH\u00a030–43% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–27% · VD\u00a038–53% · VDC\u00a025%'};
+const DIFF_HINT={co_ban:'NB\u00a040–45% · TH\u00a035–40% · VD\u00a020% · không có VDC',chuan:'Theo CV 7991: NB\u00a038–40% · TH\u00a030–33% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–23% · VD\u00a043–53% · VDC\u00a025%'};
 
 /* ================= Phiếu bài tập theo bài học ================= */
 function wsSel(){/* các bài đang chọn của lớp hiện tại (hợp lệ) */

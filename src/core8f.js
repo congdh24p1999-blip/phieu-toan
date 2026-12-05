@@ -1,5 +1,5 @@
 /* ===== Bổ sung tự luận hình học lớp 8 học kì I (tứ giác, đường trung bình) và vận dụng cao chương VII ===== */
-TL('tl-geo-midq',4,'VDC','geo',r=>{
+TL('tl-geo-midq',4,'VD','geo',r=>{
   const mode=r.pick(['perp','eq']),p=r.int(3,12)*2,q=r.int(3,12)*2;
   const partB=mode==='perp'?`Biết ${I('AC')} ⊥ ${I('BD')}, ${I('AC')} = ${p} cm, ${I('BD')} = ${q} cm. Chứng minh ${I('MNPQ')} là hình chữ nhật và tính diện tích của nó.`
     :`Biết ${I('AC')} = ${I('BD')} = ${p} cm. Chứng minh ${I('MNPQ')} là hình thoi và tính chu vi của nó.`;

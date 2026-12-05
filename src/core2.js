@@ -2,7 +2,9 @@
 /* ================= Phần II: Trắc nghiệm đúng/sai ================= */
 function mkDS(r,o){
   let tr;
-  for(;;){tr=o.items.map(()=>r.chance(.5));const n=tr.filter(Boolean).length;if(n>=1&&n<=3)break}
+  /* ý có câu "sai" trùng hệt câu "đúng" (số liệu ngẫu nhiên rơi vào trường hợp đặc biệt) thì luôn để là ý đúng, tránh ghi sai đáp án */
+  const same=o.items.map(it=>it.t===it.f);
+  for(let k=0;;k++){tr=o.items.map((_,i)=>r.chance(.5)||same[i]);const n=tr.filter(Boolean).length;if(n>=1&&n<=3||k>200)break}
   return{kind:'ds',stem:o.stem,items:o.items.map((it,i)=>({text:tr[i]?it.t:it.f,truth:tr[i],why:it.why})),chk:o.chk};
 }
 const DS=(id,ch,lv,gen)=>reg('ds',id,ch,lv,gen);
@@ -27,7 +29,7 @@ DS('ds-alg1',2,'TH',r=>{
     chk:()=>[-2,0,3].every(x=>Pl.ev(P,x,0)===Math.pow(x+p,2)-(x-q)*(x+q))
   });
 });
-DS('ds-alg2',2,'VD',r=>{
+DS('ds-alg2',2,'TH',r=>{
   const u=r.int(1,4),v=r.pick([2,3]),w0=r.int(1,3),t0=v*w0-u;
   const C=Pl.sub(Pl.pow(lin(1,u),2),Pl.m(v*v,0,2));
   const F1=Pl.sub(lin(1,u),Pl.m(v,0,1)),F2=Pl.add(lin(1,u),Pl.m(v,0,1));

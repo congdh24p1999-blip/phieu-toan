@@ -170,7 +170,7 @@ TL9b('tl9-26-box2',8,'VD','stat',[25,26],r=>{
 });
 
 /* ---------- Tối ưu trong thực tế (câu cuối các đề Hà Nội, Quảng Ninh, Thanh Hóa, Ninh Bình) ---------- */
-TL9('tl9-6-fence',2,'VDC','real',[5],r=>{
+TL9('tl9-6-fence',2,'VD','real',[5],r=>{
   const L=r.pick([20,24,32,40,48,60,80]),x0=L/4,S=L*L/8;
   return{kind:'tl',title:'Bài toán tối ưu trong thực tế',parts:[
     {pts:.5,html:`Bác An có ${L} m lưới thép để rào một mảnh vườn hình chữ nhật; một cạnh của mảnh vườn tựa vào bức tường có sẵn nên không cần rào. Gọi ${I('x')} (m) là độ dài mỗi cạnh vuông góc với bức tường. Biểu diễn diện tích ${I('S')} của mảnh vườn theo ${I('x')} và tìm điều kiện của ${I('x')}.`},

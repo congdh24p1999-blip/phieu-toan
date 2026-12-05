@@ -110,7 +110,7 @@ TLN6('t6-15-quick',3,'VD',[15],r=>{
   const n=r.int(10,50),v=-n;/* 1 − 2 + 3 − 4 + … − 2n = −n */
   return{kind:'tln',stem:`Tính tổng ${I('S')} = 1 ${MINUS} 2 + 3 ${MINUS} 4 + … + ${2*n-1} ${MINUS} ${2*n}.`,ans:v,unit:'',sol:`Nhóm từng cặp: (1 − 2) + (3 − 4) + … + (${2*n-1} − ${2*n}) có ${n} cặp, mỗi cặp bằng −1. S = ${sg(v)}.`,chk:()=>true};
 });
-TLN6('t6-17-x',3,'VD',[14,17],r=>{
+TLN6('t6-17-x',3,'TH',[14,17],r=>{
   const t=r.chance(.5);
   if(t){const a=r.int(2,9),x=r.nz(-15,15),b=r.nz(-30,30),c=a*x+b;return{kind:'tln',stem:`Tìm số nguyên ${I('x')}, biết ${a}${I('x')} + ${pz(b)} = ${sg(c)}.`,ans:x,unit:'',sol:`${a}x = ${sg(c)} − ${pz(b)} = ${sg(c-b)} ⇒ x = ${sg(x)}.`,chk:()=>true}}
   let lo=r.int(-9,-2),hi=r.int(2,12);if(hi===-lo)hi++;const S=(lo+hi)*(hi-lo+1)/2;
