@@ -23,7 +23,7 @@ DS10i('ds10j-13-freq','TH',[13],r=>{
     if(ns.filter(v=>v===mx).length>1||!isInt(mu*100))continue;const mo=xs[ns.indexOf(mx)],q=quart10(data);
     return mkDS(r,{stem:`Thời gian (đơn vị: phút) đi từ nhà đến trường của một số học sinh được cho trong bảng sau:<br>${freqTab(xs,ns,'Thời gian','Số học sinh')}Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`Mẫu số liệu có ${N} giá trị.`,f:`Mẫu số liệu có ${N+1} giá trị.`,why:`N = ${ns.join(' + ')} = ${N}.`},
-      {t:`Số trung bình của mẫu số liệu bằng ${fmt(mu)}.`,f:`Số trung bình của mẫu số liệu bằng ${fmt(r2(mean10(xs)))}.`.replace(`${fmt(r2(mean10(xs)))}.`,`${fmt(r2(mean10(xs))===fmt(mu)?mu+1:r2(mean10(xs)))}.`),why:`x̄ = ${fr(xs.map((x,i)=>`${x}·${ns[i]}`).join(' + '),N)} = ${fmt(mu)}.`},
+      {t:`Số trung bình của mẫu số liệu bằng ${fmt(mu)}.`,f:`Số trung bình của mẫu số liệu bằng ${fmt(r2(mean10(xs))===r2(mu)?r2(mu)+1:r2(mean10(xs)))}.`,why:`x̄ = ${fr(xs.map((x,i)=>`${x}·${ns[i]}`).join(' + '),N)} = ${fmt(mu)}.`},
       {t:`Mốt của mẫu số liệu bằng ${mo}.`,f:`Mốt của mẫu số liệu bằng ${mx}.`,why:`Giá trị có tần số lớn nhất (${mx}) là ${mo}.`},
       {t:`Trung vị của mẫu số liệu bằng ${fmt(m)}, tứ phân vị thứ nhất bằng ${fmt(q[0])}.`,f:`Trung vị của mẫu số liệu bằng ${fmt(m)}, tứ phân vị thứ nhất bằng ${fmt(q[0]===m?q[0]-1:m)}.`.replace(`${fmt(m)}.`,`${fmt(q[0]===m?q[0]-1:m)}.`),why:`Sắp xếp N = ${N} giá trị, trung vị là ${fmt(m)}; Q₁ là trung vị nửa dưới: ${fmt(q[0])}.`}],chk:()=>mx!==mo||true})}
 });

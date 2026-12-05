@@ -511,7 +511,7 @@ NCq('ds','ds8nc-12-pgram',8,1,3,'VD',[12],r=>{
   return mkDS(r,{stem:`Cho hình bình hành ${I('ABCD')} có ${I('AB')} = ${a} cm, ${I('AD')} = ${b} cm và ${ANG('BAD')} = ${A}${DEG}. Tia phân giác của góc ${I('A')} cắt cạnh ${I('CD')} tại ${I('E')}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${ANG('BCD')} = ${A}${DEG} và ${ANG('ABC')} = ${180-A}${DEG}.`,f:`${ANG('BCD')} = ${180-A}${DEG} và ${ANG('ABC')} = ${A}${DEG}.`,why:`Hai góc đối của hình bình hành bằng nhau, hai góc kề một cạnh bù nhau.`},
     {t:`Tam giác ${I('ADE')} cân tại ${I('D')}.`,f:`Tam giác ${I('ADE')} cân tại ${I('A')}.`,why:`${ANG('DEA')} = ${ANG('EAB')} (so le trong) = ${ANG('DAE')}.`},
-    {t:`${I('CE')} = ${a-b} cm.`,f:`${I('CE')} = ${b} cm.`,why:`${I('DE')} = ${I('AD')} = ${b} cm nên ${I('CE')} = ${a} − ${b} = ${a-b} cm.`},
+    {t:`${I('CE')} = ${a-b} cm.`,f:`${I('CE')} = ${a-b===b?a:b} cm.`,why:`${I('DE')} = ${I('AD')} = ${b} cm nên ${I('CE')} = ${a} − ${b} = ${a-b} cm.`},
     {t:`Chu vi hình bình hành bằng ${2*(a+b)} cm.`,f:`Chu vi hình bình hành bằng ${a+b} cm.`,why:`2(${a} + ${b}) = ${2*(a+b)}.`}],chk:()=>a>b});
 });
 NCq('ds','ds8nc-20-data',8,1,5,'VD',[19,20],r=>{
