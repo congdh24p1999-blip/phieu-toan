@@ -206,7 +206,7 @@ const ncL=(...a)=>a.reduce((x,y)=>x*y/gcd(x,y));
 const ncA=(n,k)=>{let v=1;for(let i=0;i<k;i++)v*=n-i;return v};
 
 /* Lớp 10, Bài 4: bài toán tối ưu (hệ bất phương trình bậc nhất hai ẩn) */
-NCq('tl','tl10nc-4-lp',10,1,2,'VDC',[4],r=>{
+NCq('tl','tl10nc-4-lp',10,1,2,'VD',[4],r=>{
   for(;;){const a1=r.int(1,3),a2=r.int(1,4),b1=r.int(1,4),b2=r.int(1,3),x0=r.int(2,8),y0=r.int(2,8),p1=r.pick([2,3,4,5]),p2=r.pick([2,3,4,5,6]);
     const MA=a1*x0+a2*y0,MB=b1*x0+b2*y0;if(a1*b2===a2*b1)continue;
     const xA=MA/a1,xB=MB/b1,yA=MA/a2,yB=MB/b2;if(!((xA<xB&&yA>yB)||(xA>xB&&yA<yB)))continue;
@@ -255,7 +255,7 @@ NCq('tl','tl10nc-24-digit',10,2,8,'VDC',[23,24],r=>{
 },{role:'a'});
 
 /* Lớp 11, Bài 6: cấp số cộng – tìm n nhỏ nhất để tổng vượt ngưỡng */
-NCq('tl','tl11nc-6-csc',11,1,2,'VDC',[5,6],r=>{
+NCq('tl','tl11nc-6-csc',11,1,2,'VD',[5,6],r=>{
   for(;;){const u1=r.int(-20,5),d=r.int(2,6),p=r.int(2,4),q=r.int(6,10),X=r.pick([300,400,500,600,800,1000]);
     const S=n=>n*u1+n*(n-1)*d/2;let n=1;while(S(n)<=X)n++;if(n>60)continue;
     const disc=(2*u1-d)**2+8*d*X,root=(-(2*u1-d)+Math.sqrt(disc))/(2*d);if(Math.abs(root-Math.round(root))<0.02)continue;
@@ -310,7 +310,7 @@ NCq('tl','tl6nc-31-shop',6,2,7,'VDC',[31],r=>{
       chk:()=>Math.abs(P*(100-a)*(100-b)/10000-C*(100+c)/100)<1e-9}}
 },{role:'real'});
 /* Bài 31: pha loãng nước muối */
-NCq('tln','t6nc-31-salt',6,2,7,'VDC',[31],r=>{
+NCq('tln','t6nc-31-salt',6,2,7,'VD',[31],r=>{
   for(;;){const p=r.pick([4,5,6,8,10]),q=r.pick([1,2,3,4,5]),M=r.pick([20,30,40,50,60,80,100]);if(q>=p)continue;const add=M*(p-q)/q;if(!Number.isInteger(add))continue;
     return{kind:'tln',stem:`Nước biển chứa ${p}% muối (theo khối lượng). Cần đổ thêm bao nhiêu ki-lô-gam nước lọc vào ${M} kg nước biển để được loại nước chứa ${q}% muối?`,ans:add,unit:'kg',
       sol:`Lượng muối: ${M} · ${p}% = ${fmt(M*p/100)} (kg), không đổi khi thêm nước. Khối lượng nước muối mới: ${fmt(M*p/100)} : ${q}% = ${fmt(M*p/q)} (kg). Cần thêm ${fmt(M*p/q)} − ${M} = ${add} (kg) nước lọc.`,chk:()=>Math.abs(M*p/100/(M+add)-q/100)<1e-12}}
@@ -328,7 +328,7 @@ NCq('tl','tl7nc-23-team',7,2,6,'VDC',[21,23],r=>{
       chk:()=>a*x===b*y&&b*y===c*z&&x-y===k}}
 },{role:'real'});
 /* Bài 21: dãy tỉ số bằng nhau kết hợp tích */
-NCq('tln','t7nc-21-xy',7,2,6,'VDC',[20,21],r=>{
+NCq('tln','t7nc-21-xy',7,2,6,'VD',[20,21],r=>{
   for(;;){const a=r.int(2,7),b=r.int(2,9),t=r.int(2,6);if(gcd(a,b)!==1)continue;const K=a*b*t*t;
     return{kind:'tln',stem:`Cho hai số dương ${I('x')}, ${I('y')} thoả mãn ${fr(I('x'),a)} = ${fr(I('y'),b)} và ${I('x')}${I('y')} = ${K}. Tính ${I('x')} + ${I('y')}.`,ans:(a+b)*t,unit:'',
       sol:`Đặt ${fr(I('x'),a)} = ${fr(I('y'),b)} = ${I('k')} (${I('k')} > 0) thì ${I('x')} = ${a}${I('k')}, ${I('y')} = ${b}${I('k')}. ${I('x')}${I('y')} = ${a*b}${I('k')}${sup(2)} = ${K} ⟹ ${I('k')}${sup(2)} = ${t*t} ⟹ ${I('k')} = ${t}. Vậy ${I('x')} = ${a*t}, ${I('y')} = ${b*t}, ${I('x')} + ${I('y')} = ${(a+b)*t}.`,chk:()=>a*t*b*t===K}}
@@ -355,7 +355,7 @@ NCq('tln','t7nc-7-abs',7,1,2,'VDC',[7],r=>{
 
 /* ============================ LỚP 8 ============================ */
 /* Bài 6: giá trị nhỏ nhất bằng hằng đẳng thức */
-NCq('tln','t8nc-6-min',8,1,2,'VDC',[6],r=>{
+NCq('tln','t8nc-6-min',8,1,2,'VD',[6],r=>{
   for(;;){const a=r.nz(-5,5),b=r.nz(-5,5),c=r.int(-10,40),mn=c-a*a-b*b,ask=r.chance(.5);if(Math.abs(mn)>30)continue;
     const ex=`${I('x')}${sup(2)} + ${I('y')}${sup(2)} ${a>0?MINUS:'+'} ${Math.abs(2*a)}${I('x')} ${b>0?'+':MINUS} ${Math.abs(2*b)}${I('y')}${c?` ${c<0?MINUS:'+'} ${Math.abs(c)}`:''}`;
     return{kind:'tln',stem:`Cho biểu thức ${I('A')} = ${ex}. ${ask?`Tìm giá trị nhỏ nhất của ${I('A')}.`:`Biết ${I('A')} đạt giá trị nhỏ nhất tại ${I('x')} = ${I('x')}${sub(0)}, ${I('y')} = ${I('y')}${sub(0)}. Tính ${I('x')}${sub(0)} + ${I('y')}${sub(0)}.`}`,ans:ask?mn:a-b,unit:'',
@@ -363,7 +363,7 @@ NCq('tln','t8nc-6-min',8,1,2,'VDC',[6],r=>{
       chk:()=>{const A=(x,y)=>x*x+y*y-2*a*x+2*b*y+c;return A(a,-b)===mn&&A(a+1,-b)>mn&&A(a,-b+1)>mn}}}
 });
 /* Bài 3, 4: đa thức trong bài toán thực tế (mảnh vườn có lối đi) */
-NCq('tl','tl8nc-4-garden',8,1,1,'VDC',[3,4],r=>{
+NCq('tl','tl8nc-4-garden',8,1,1,'VD',[3,4],r=>{
   for(;;){const a=r.int(3,9),b=r.int(3,9),w=1,x=r.int(4,15),P=2*(3*x+a+b);
     const A2=2,B1=2*(b-2*w)+(a-2*w),C0=(a-2*w)*(b-2*w),S=A2*x*x+B1*x+C0,Tot=(2*x+a)*(x+b);
     return{kind:'tl',title:'Đa thức trong thực tế',parts:[
@@ -374,7 +374,7 @@ NCq('tl','tl8nc-4-garden',8,1,1,'VDC',[3,4],r=>{
       chk:()=>S===(2*x+a-2)*(x+b-2)&&Tot-S===2*(2*x+a)+2*(x+b)-4}}
 },{role:'real'});
 /* Bài 11: hình thang cân trong thực tế (kẻ đường cao, tam giác vuông cân) */
-NCq('tl','tl8nc-11-trap',8,1,3,'VDC',[10,11],r=>{
+NCq('tl','tl8nc-11-trap',8,1,3,'VD',[10,11],r=>{
   for(;;){const a=r.int(4,20)*2,h=r.int(3,12),b=a+2*h,price=r.pick([20,25,30,40,50]),S=(a+b)*h/2;
     return{kind:'tl',title:'Hình thang cân trong thực tế',parts:[
       {pts:.5,html:`Một mảnh đất có dạng hình thang cân ${I('ABCD')} (${I('AB')} ∥ ${I('CD')}) với đáy nhỏ ${I('AB')} = ${a} m, đáy lớn ${I('CD')} = ${b} m và ${ANG('ADC')} = 45${DEG}. Kẻ ${I('AH')} ⊥ ${I('CD')}, ${I('BK')} ⊥ ${I('CD')} (${I('H')}, ${I('K')} thuộc ${I('CD')}). Chứng minh ${I('DH')} = ${I('CK')} và tính chiều cao ${I('AH')} của mảnh đất.`},
@@ -448,12 +448,12 @@ NCq('nlc','k7nc-21-eq',7,2,6,'VD',[21],r=>{
       sol:`${a}${I('x')} = ${b}${I('y')} = ${c}${I('z')} ⟹ ${fr(I('x'),u)} = ${fr(I('y'),v)} = ${fr(I('z'),w)} = ${fr(`${I('x')} + ${I('y')} ${MINUS} ${I('z')}`,`${u} + ${v} ${MINUS} ${w}`)} = ${fr(K,u+v-w)} = ${s}. Vậy ${I('x')} = ${u*s}.`,chk:()=>a*u*s===c*w*s})}
 });
 /* ---- Lớp 8 ---- */
-NCq('nlc','k8nc-4-solve',8,1,1,'VD',[4],r=>{
+NCq('nlc','k8nc-4-solve',8,1,1,'TH',[4],r=>{
   for(;;){const a=r.nz(-6,6),k=r.int(2,5),x=r.nz(-6,6),b=-k*a*x;/* kx(x − a) − kx² = b ⟺ −kax = b */
     return mkNum(r,{stem:`Giá trị của ${I('x')} thoả mãn ${k}${I('x')}(${I('x')} ${a<0?'+':MINUS} ${Math.abs(a)}) ${MINUS} ${k}${I('x')}${sup(2)} = ${sg(b)} là`,correct:x,cands:[-x,x+1,x-1,b/k,2*x].filter(v=>isInt(v)),ok:()=>true,
       sol:`${k}${I('x')}${sup(2)} ${a<0?'+':MINUS} ${Math.abs(k*a)}${I('x')} ${MINUS} ${k}${I('x')}${sup(2)} = ${sg(b)} ⟺ ${sg(-k*a)}${I('x')} = ${sg(b)} ⟺ ${I('x')} = ${sg(x)}.`,chk:()=>k*x*(x-a)-k*x*x===b})}
 });
-NCq('nlc','k8nc-10-ratio',8,1,3,'VD',[10],r=>{
+NCq('nlc','k8nc-10-ratio',8,1,3,'TH',[10],r=>{
   for(;;){const R=r.pick([[1,2,3,4],[2,3,3,4],[3,4,5,6],[1,3,5,3],[2,3,4,6],[4,5,4,5].map(x=>x)]),s=R.reduce((a,b)=>a+b,0);if(360%s)continue;const k=360/s,ang=R.map(x=>x*k),mx=Math.max(...ang);if(new Set(R).size<3)continue;
     return mkNum(r,{stem:`Tứ giác ${I('ABCD')} có ${ANG('A')} : ${ANG('B')} : ${ANG('C')} : ${ANG('D')} = ${R.join(' : ')}. Số đo góc lớn nhất của tứ giác là`,correct:mx,cands:[180*Math.max(...R)/s,mx-k,mx+k,Math.min(...ang),360/Math.max(...R)].filter(v=>isInt(v)&&v>0&&v<360),f:v=>v+DEG,
       sol:`Tổng bốn góc bằng 360${DEG}; mỗi phần ứng với 360${DEG} : ${s} = ${k}${DEG}. Góc lớn nhất: ${Math.max(...R)}·${k}${DEG} = ${mx}${DEG}.`,chk:()=>ang.reduce((a,b)=>a+b,0)===360})}

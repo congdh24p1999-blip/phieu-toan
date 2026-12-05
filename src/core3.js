@@ -271,7 +271,8 @@ const DIFFS={
 };
 /* Độ khó cho lớp 11 (cấu trúc 12 + 3 + 4 + 3 tự luận 0,5 / 0,5 / 1,0). */
 const DIFFS11={
-  co_ban:{name:'Cơ bản',nb:10,ds:['NB','TH'],tln:['TH','TH','TH','VD'],tl:['TH','TH','VD']},
+  /* Cơ bản (sửa 12/2026): phần I toàn nhận biết, trả lời ngắn có 2 câu nhận biết, để dễ hơn mức Chuẩn. */
+  co_ban:{name:'Cơ bản',nb:12,ds:['NB','TH'],tln:['NB','TH','NB','VD'],tl:['TH','TH','VD']},
   chuan:{name:'Chuẩn',nb:12,ds:['NB','TH'],tln:['TH','VD','TH','VD'],tl:['TH','VD','VDC']},
   nang_cao:{name:'Nâng cao',nb:4,vd:3,ds:['VD','VD'],tln:['VD','VD','VD','VDC'],tl:['VD','VDC','VDC']}
 };
@@ -374,11 +375,13 @@ function buildExam(term,base,diff,st){
   const inCh=ch=>t=>Array.isArray(ch)?ch.includes(t.ch):t.ch===ch;
   const ds=bp.ds.map((ch,i)=>make('ds',pickT('ds',inCh(ch),dsLv[i],PF.ds&&PF.ds[i])));
   const tlnLv=[...(bp.v10&&bp.tln.length>=6?lvProp({co_ban:['TH','TH','TH','VD','VD','VD'],chuan:['TH','VD','TH','VD','VD','VD'],nang_cao:['VD','VD','VD','VD','VD','VDC']}[diff]||['TH','VD','TH','VD','VD','VD'],bp.tln.length):lvProp(byT(D.tln),bp.tln.length))];
-  /* Nâng cao: câu trả lời ngắn vận dụng cao đặt ở vị trí có chương có dạng vận dụng cao (ưu tiên vị trí sau cùng) */
+  /* Nâng cao: câu trả lời ngắn vận dụng cao đặt ở một vị trí có chương có dạng vận dụng cao, chọn ngẫu nhiên theo mã đề
+     (trước 12/2026 luôn ở vị trí sau cùng có dạng VDC, nên mọi mã đề ra cùng một dạng) */
   if(diff==='nang_cao'&&!bp.tn){
-    const has=i=>poolOf(bp,'tln').some(t=>inCh(bp.tln[i])(t)&&t.lv==='VDC');
-    tlnLv.forEach((l,i)=>{if(l!=='VDC'||has(i))return;
-      for(let j=tlnLv.length-1;j>=0;j--)if(tlnLv[j]!=='VDC'&&has(j)){tlnLv[j]='VDC';tlnLv[i]='VD';break}});
+    const has=i=>poolOf(bp,'tln').some(t=>inCh(bp.tln[i])(t)&&t.lv==='VDC'),rv=new RNG(`tlnVDC|${term}|${base}${S}`);
+    tlnLv.forEach((l,i)=>{if(l!=='VDC')return;
+      const cand=tlnLv.map((x,j)=>j).filter(j=>(j===i||tlnLv[j]!=='VDC')&&has(j));if(!cand.length)return;
+      const j=cand[rv.int(0,cand.length-1)];if(j!==i){tlnLv[j]='VDC';tlnLv[i]='VD'}});
   }
   const tln=bp.tln.map((ch,i)=>make('tln',pickT('tln',inCh(ch),tlnLv[i],PF.tln&&PF.tln[i])));
   const tl=bp.tl.map((sl,i)=>make('tl',pickT('tl',t=>t.role===sl.role&&(!sl.chs||sl.chs.includes(t.ch))&&(!sl.les||(t.les||[]).some(l=>sl.les.includes(l))),sl.lv&&sl.lv[diff]||lvTL(byT(D.tl),bp.tl.length)[i])));

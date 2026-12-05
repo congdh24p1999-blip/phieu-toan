@@ -26,7 +26,7 @@ TLN10x('t10x-7-count',4,'TH',[7],r=>{
 });
 
 /* ===================== Chương III: Hệ thức lượng (vận dụng cao) ===================== */
-TL10x('tl10x-6-tower',3,'VDC','c',[5,6],r=>{
+TL10x('tl10x-6-tower',3,'VD','c',[5,6],r=>{
   for(;;){const d=r.int(4,12)*5,a=r.int(25,40),b=a+r.int(12,25);if(b>=80)continue;const h=d*Math.sin(a*RAD10)*Math.sin(b*RAD10)/Math.sin((b-a)*RAD10),AC=d*Math.sin(b*RAD10)/Math.sin((b-a)*RAD10);
     return{kind:'tl',title:'Đo chiều cao không đến được chân',parts:[
       {pts:.5,html:`Để đo chiều cao ${I('CH')} của một ngọn tháp (${I('H')} là chân tháp, không đến được), người ta chọn hai điểm ${I('A')}, ${I('B')} thẳng hàng với ${I('H')} trên mặt đất (${I('B')} nằm giữa ${I('A')} và ${I('H')}) với ${I('AB')} = ${d} m. Từ ${I('A')} và ${I('B')} nhìn đỉnh tháp ${I('C')} dưới các góc nâng lần lượt ${a}${DEG} và ${b}${DEG}. Tính ${I('AC')} (làm tròn đến hàng phần mười của mét).`},

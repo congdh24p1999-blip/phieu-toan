@@ -240,7 +240,7 @@ TL12('tl12-5-real',1,'VD','b',[5],r=>{
       ptxt([[`Gọi x (cm) là cạnh hình vuông cắt bỏ (0 < x < ${a/2}); V(x) = x(${a} − 2x)²; V′(x) = (${a} − 2x)(${a} − 6x).`,.25],[`V′(x) = 0 ⟺ x = ${m} (nhận). Lập bảng biến thiên được V<sub>max</sub> = V(${m}) = ${V} cm³.`,.25]])],
     chk:()=>m*(a-2*m)**2===V};
 });
-TL12('tl12-5-rev',1,'VDC','b',[5],r=>{
+TL12('tl12-5-rev',1,'VD','b',[5],r=>{
   for(;;){const P0=r.pick([30,40,50,60]),N0=r.pick([200,300,400,500]),s=r.pick([1,2]),k=r.pick([20,25,40,50]),c0=r.pick([10,15,20]);
     /* lợi nhuận L(x) = (P0 − s x − c0)(N0 + k x) */
     const num=k*(P0-c0)-s*N0,den=2*s*k;if(num<=0||num%den)continue;const x=num/den,p=P0-s*x;if(p<=c0||x<1)continue;

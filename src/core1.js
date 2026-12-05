@@ -423,7 +423,7 @@ NLC('c2-quick',2,'TH',r=>{
     chk:()=>ans===x*x-y*y
   });
 });
-NLC('c2-value',2,'VD',r=>{
+NLC('c2-value',2,'TH',r=>{
   const mode=r.int(1,3);
   if(mode===1){
     const a=r.int(2,9),d=r.pick([10,20,50,100]),t=a+d,ans=d*d;

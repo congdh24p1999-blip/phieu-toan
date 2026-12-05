@@ -29,7 +29,7 @@ DS('ds-alg1',2,'TH',r=>{
     chk:()=>[-2,0,3].every(x=>Pl.ev(P,x,0)===Math.pow(x+p,2)-(x-q)*(x+q))
   });
 });
-DS('ds-alg2',2,'VD',r=>{
+DS('ds-alg2',2,'TH',r=>{
   const u=r.int(1,4),v=r.pick([2,3]),w0=r.int(1,3),t0=v*w0-u;
   const C=Pl.sub(Pl.pow(lin(1,u),2),Pl.m(v*v,0,2));
   const F1=Pl.sub(lin(1,u),Pl.m(v,0,1)),F2=Pl.add(lin(1,u),Pl.m(v,0,1));

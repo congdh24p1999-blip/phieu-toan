@@ -23,7 +23,7 @@ TLN('tln-c1-deg',1,'TH',r=>{
     sol:`Hai hạng tử ${termsHTML([{c,ex:top[0],ey:top[1]}])} và ${termsHTML([{c:-c,ex:top[0],ey:top[1]}])} triệt tiêu nhau. Thu gọn: ${I('P')} = ${ph(P)}, có bậc ${deg}.`,
     chk:()=>Math.max(...Object.keys(P).map(k=>k.split(',').map(Number).reduce((a,b)=>a+b)))===deg};
 });
-TLN('tln-c1-div',1,'VD',r=>{
+TLN('tln-c1-div',1,'TH',r=>{
   const shapes=r.shuffle([[2,0],[1,0],[0,1],[1,1],[0,0]]).slice(0,3),Q=Pl.from(shapes.map(([ex,ey])=>({c:r.nz(-4,4),ex,ey})));
   const m={c:r.pick([2,3,-2,-3,4]),ex:2,ey:1},P=Pl.mul(Q,Pl.from([m])),x0=r.nz(-2,3),y0=r.nz(-2,2),v=Pl.ev(Q,x0,y0);
   return{kind:'tln',stem:`Gọi ${I('Q')} là thương của phép chia ${par(P)} : ${termsHTML([m])}. Tính giá trị của ${I('Q')} tại ${I('x')} = ${sg(x0)}, ${I('y')} = ${sg(y0)}.`,ans:v,unit:'',
@@ -108,7 +108,7 @@ TLN('tln-c3-ratio',3,'VD',r=>{
     return{kind:'tln',stem:`Cho tứ giác ${I('ABCD')} có số đo các góc ${I('A')}, ${I('B')}, ${I('C')}, ${I('D')} tỉ lệ với ${q.join('; ')}. Tính số đo góc lớn nhất của tứ giác (đơn vị: độ).`,ans:mx,unit:'°',
       sol:`Đặt ∠A = ${q[0]===1?'':q[0]}k, ∠B = ${q[1]===1?'':q[1]}k, ∠C = ${q[2]}k, ∠D = ${q[3]}k. Ta có ${s}k = 360° nên k = ${k}°. Góc lớn nhất là ${Math.max(...q)}·${k}° = ${mx}°.`}}
 });
-TLN('tln-c3-perim',3,'VD',r=>{
+TLN('tln-c3-perim',3,'TH',r=>{
   const b=r.int(4,20),d=r.int(2,10),a=b+d,f=r.int(0,1);
   return f?{kind:'tln',stem:`Cho hình bình hành ${I('ABCD')} có chu vi ${2*(a+b)} cm và ${I('AB')} ${MINUS} ${I('AD')} = ${d} cm. Tính độ dài cạnh ${I('AB')} (đơn vị: cm).`,ans:a,unit:'cm',
       sol:`AB + AD = ${a+b} và AB − AD = ${d} nên AB = (${a+b} + ${d}) : 2 = ${a} cm.`}

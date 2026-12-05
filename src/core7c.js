@@ -1,5 +1,5 @@
 /* ===== Bổ sung tự luận vận dụng cao lớp 7 ===== */
-TL7('tl7-3-bis',3,'VDC','geo',r=>{
+TL7('tl7-3-bis',3,'VD','geo',r=>{
   const al=r.int(5,30)*4,be=180-al;
   return{kind:'tl',title:'Hai đường thẳng song song',note:GEO_NOTE,parts:[
     {pts:.5,html:`Cho hai đường thẳng song song ${I('a')} và ${I('b')}. Một đường thẳng ${I('c')} cắt ${I('a')} tại ${I('A')}, cắt ${I('b')} tại ${I('B')}. Trên ${I('a')} lấy tia ${I('Ax')}, trên ${I('b')} lấy tia ${I('By')} nằm cùng phía đối với đường thẳng ${I('c')}, biết ${ANG('xAB')} = ${al}°. Tính số đo ${ANG('yBA')}.`},
@@ -8,7 +8,7 @@ TL7('tl7-3-bis',3,'VDC','geo',r=>{
       ptxt([[`${I('d')} // ${I('a')} và ${I('a')} // ${I('b')} nên ${I('d')} // ${I('b')}. Theo tính chất so le trong: góc giữa ${I('CA')} và ${I('d')} bằng ${ANG('xAC')} = ${al/2}°, góc giữa ${I('CB')} và ${I('d')} bằng ${ANG('yBC')} = ${be/2}°.`,.25],[`${ANG('ACB')} = ${al/2}° + ${be/2}° = 90°.`,.25]])],
     chk:()=>al+be===180&&al/2+be/2===90};
 });
-TL7('tl7-3-conv',3,'VDC','geo',r=>{
+TL7('tl7-3-conv',3,'VD','geo',r=>{
   const al=r.int(5,14)*5,be=r.int(5,14)*5;
   return{kind:'tl',title:'Dấu hiệu nhận biết hai đường thẳng song song',note:GEO_NOTE,parts:[
     {pts:.5,html:`Cho hình vẽ, biết ${ANG('xAO')} = ${al}°, ${ANG('yBO')} = ${be}° và ${ANG('AOB')} = ${al+be}°.${zigFig()}Vẽ tia ${I('Oz')} nằm trong ${ANG('AOB')} sao cho ${ANG('AOz')} = ${al}°. Chứng minh ${I('Oz')} // ${I('Ax')}.`},
@@ -35,7 +35,7 @@ TL7('tl7-4-isos',4,'VDC','geo',r=>{
       ptxt([[`Từ câu a) có ${ANG('ADB')} = ${ANG('AEC')}.`,.25],[`Hai tam giác vuông ${I('HBD')} và ${I('KCE')} có cạnh huyền ${I('BD')} = ${I('CE')} và góc nhọn ${ANG('HDB')} = ${ANG('KEC')} nên bằng nhau (cạnh huyền – góc nhọn). Suy ra ${I('BH')} = ${I('CK')}.`,.25]])],
     chk:()=>B<90};
 });
-TL7b('tl7-7-div',7,'VDC','alg',r=>{
+TL7b('tl7-7-div',7,'VD','alg',r=>{
   const s=r.int(-4,4),p=r.int(-6,6),k=r.nz(-3,3),A=[1,-s,p,0];
   const qt=[1,k-s,k*k-s*k+p],R=k*k*k-s*k*k+p*k;
   const xx=I('x'),mm=I('m');

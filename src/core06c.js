@@ -312,7 +312,7 @@ TL6b('tl6-31-mix',7,'VD','num',[28,31],r=>{
   return{kind:'tl',title:'Phân số, số thập phân và phần trăm',parts:[{pts:.5,html:`Viết ${fr(a,b)} dưới dạng số thập phân và dưới dạng phần trăm. So sánh ${fr(a,b)} với ${dec6(d)}.`},{pts:.5,html:`Tính ${p}% của ${fr(a,b)} rồi viết kết quả dưới dạng số thập phân.`}],
     sol:[ptxt([[`${fr(a,b)} = ${dec6(a/b)} = ${fmt(a/b*100)}%.`,.25],[`${dec6(a/b)} ${a/b>d?'>':a/b<d?'<':'='} ${dec6(d)} nên ${fr(a,b)} ${a/b>d?'>':a/b<d?'<':'='} ${dec6(d)}.`,.25]]),ptxt([[`${p}%·${fr(a,b)} = ${fr(p,100)}·${fr(a,b)} = ${qh(Q(p*a,100*b))}`,.25],[`= ${String(Math.round(p*a/(100*b)*10000)/10000).replace('.',',')}.`,.25]])],chk:()=>true}}
 });
-TL6b('tl6-31-vdc',7,'VDC','num',[31],r=>{
+TL6b('tl6-31-vdc',7,'VD','num',[31],r=>{
   const p=r.pick([10,20,25]),q=r.pick([10,20,25]);
   return{kind:'tl',title:'Tỉ số phần trăm (nâng cao)',parts:[{pts:.5,html:`Giá một món hàng tăng ${p}%, sau đó lại giảm ${q}%. So với giá ban đầu, giá mới tăng hay giảm bao nhiêu phần trăm?`},{pts:.5,html:`Một hình chữ nhật có chiều dài tăng ${p}% và chiều rộng giảm ${q}%. Diện tích hình chữ nhật tăng hay giảm bao nhiêu phần trăm?`}],
     sol:[ptxt([[`Gọi giá ban đầu là 100%. Sau khi tăng: ${100+p}%; sau khi giảm: ${100+p}%·${100-q}% = ${fmt((100+p)*(100-q)/100)}%.`,.25],[`Giá mới ${(100+p)*(100-q)/100>100?'tăng':(100+p)*(100-q)/100<100?'giảm':'không đổi so với giá ban đầu'}${(100+p)*(100-q)/100===100?'':` ${fmt(Math.abs((100+p)*(100-q)/100-100))}% so với giá ban đầu`}.`,.25]]),
