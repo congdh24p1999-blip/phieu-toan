@@ -395,7 +395,7 @@ NCq('nlc','k6nc-4-odd',6,1,1,'VD',[4,5],r=>{
 });
 NCq('nlc','k6nc-6-pow',6,1,1,'VD',[6],r=>{
   const a=r.pick([2,3]),k=r.int(2,6),d=r.pick([1,2]),c=a**d-1;
-  return mkNum(r,{stem:`Số tự nhiên ${I('x')} thoả mãn ${a}${sup(`${I('x')} + ${d}`)} ${MINUS} ${a}${sup(I('x'))} = ${c}·${a}${sup(k)} là`,correct:k,cands:[k+d,k-d,k+1,k-1,k+2].filter(v=>v>=0),ok:v=>v>=0,
+  return mkNum(r,{stem:`Số tự nhiên ${I('x')} thoả mãn ${a}${sup(`${I('x')} + ${d}`)} ${MINUS} ${a}${sup(I('x'))} = ${c===1?'':c+'·'}${a}${sup(k)} là`,correct:k,cands:[k+d,k-d,k+1,k-1,k+2].filter(v=>v>=0),ok:v=>v>=0,
     sol:`${a}${sup(`${I('x')} + ${d}`)} ${MINUS} ${a}${sup(I('x'))} = ${a}${sup(I('x'))}(${a}${sup(d)} ${MINUS} 1) = ${c}·${a}${sup(I('x'))} = ${c}·${a}${sup(k)} ⟹ ${I('x')} = ${k}.`,chk:()=>a**(k+d)-a**k===c*a**k});
 });
 NCq('nlc','k6nc-10-ndiv',6,1,2,'VD',[10,11],r=>{
