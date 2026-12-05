@@ -45,6 +45,7 @@ Cần Node.js (≥ 18) và Python 3.
 | `core-nc2.js` | Đề Nâng cao lớp 8 học kì I (12/2026): 35 dạng vận dụng, vận dụng cao (nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận) trong phạm vi chương I – V. Ghép sau `core-nc.js`. |
 | `core-nc3.js` | Đề Nâng cao lớp 10 – 12 (12/2026): 4 dạng đúng/sai vận dụng lớp 10 học kì I; câu tự luận vận dụng cao lớp 10 (quy hoạch tuyến tính, giải tam giác, tập hợp điểm, giá trị bất thường, tiếp tuyến, tổ hợp), lớp 11 (bóng nảy, cấp số cộng – nhân, cấp số nhân lùi vô hạn), lớp 12 (số nghiệm theo tham số, bài toán đặt ống tối ưu). |
 | `core-nc4.js` | Đề Nâng cao lớp 6, 7, 8 (học kì II), 9 (12/2026): câu tự luận thực tế và hình học vận dụng cao, câu trả lời ngắn vận dụng cao cho các vị trí trước chỉ có 0 – 1 dạng. |
+| `core-nc5.js` | Đề Nâng cao, đợt 5 (12/2026): 61 dạng vận dụng, vận dụng cao lớp 6 – 12 cho các vị trí câu khó mà 100 mã đề vẫn ra cùng một bài, và cho các câu đúng/sai, nhiều lựa chọn trước phải lùi về mức thông hiểu (lớp 10 tập hợp, chi phí nhỏ nhất, giải tam giác, nhị thức Newton; lớp 11 lượng giác, cấp số, mẫu ghép nhóm, giới hạn, mũ – lôgarit, hình lập phương, góc nhị diện; lớp 12 tiệm cận, toạ độ, tích phân, ra-đa, Bayes…). Ghép sau `core-nc4.js`. |
 | `core9ext.js` | Danh sách câu mở rộng (ngoài SGK) và ghi chú |
 | `core9les.js` | Đối chiếu mỗi dạng câu với bài học SGK Kết nối tri thức |
 | `docx.js` | Xuất file Word (.docx): chuyển trang đề/đáp án sang Word, công thức thành công thức Word, hình vẽ thành ảnh |
