@@ -55,7 +55,7 @@ TLN7x('t7h-1-temp',1,'VD',[1],r=>{
     sol:`Cao nhất ${dec(mx,1)} °C, thấp nhất ${dec(mn,1)} °C. Hiệu: ${dec(mx,1)} − (${dec(mn,1)}) = ${dec(d,1)} (°C).`,chk:()=>Math.abs(d-(mx-mn))<1e-9&&String(d).length<=4};
 });
 TL7x('tl7h-1-cmp',1,'TH','alg',[1],r=>{
-  for(;;){const a=r.int(2,9),b=a+r.int(1,5),c=r.int(2,9),d=c-r.int(1,c-1),e=r.int(1,9),f=r.pick([3,7,9,11]);if(gcd(a,b)!==1||gcd(c,d)!==1||gcd(e,f)!==1)continue;
+  for(;;){const a=r.int(2,9),b=a+r.int(1,5),c=r.int(3,9),d=c-r.int(1,c-2),e=r.int(1,9),f=r.pick([3,7,9,11]);if(gcd(a,b)!==1||gcd(c,d)!==1||gcd(e,f)!==1)continue;
     return{kind:'tl',title:'Số hữu tỉ',parts:[{pts:.5,html:`So sánh hai số hữu tỉ ${fr(a,b)} và ${fr(c,d)} (gợi ý: so sánh mỗi số với 1).`},{pts:.5,html:`Tìm số đối của các số hữu tỉ ${fr(MINUS+e,f)}; ${dec(-a/2,1)}; ${fr(c,d)} và sắp xếp ba số đối đó theo thứ tự tăng dần.`}],
       sol:[ptxt([[`${fr(a,b)} < 1 vì tử nhỏ hơn mẫu (cùng dương); ${fr(c,d)} > 1 vì tử lớn hơn mẫu.`,.25],[`Vậy ${fr(a,b)} < 1 < ${fr(c,d)}.`,.25]]),
         ptxt([[`Các số đối: ${fr(e,f)}; ${dec(a/2,1)}; ${MINUS}${fr(c,d)}.`,.25],[`Thứ tự tăng dần: ${[[e/f,fr(e,f)],[a/2,dec(a/2,1)],[-c/d,MINUS+fr(c,d)]].sort((x,y)=>x[0]-y[0]).map(x=>x[1]).join('; ')}.`,.25]])],chk:()=>a/b<1&&c/d>1}}
@@ -99,13 +99,18 @@ N7x('m7h-5-fin',2,'NB',[5],r=>{
   return mkTxt(r,{stem:`Phân số nào sau đây viết được dưới dạng số thập phân ${t?'hữu hạn':'vô hạn tuần hoàn'}?`,correct:fr(c[0],c[1]),wrongs:W.map(x=>fr(x[0],x[1])),
     sol:'Phân số tối giản với mẫu dương viết được dưới dạng số thập phân hữu hạn khi mẫu chỉ có ước nguyên tố 2 và 5; nếu mẫu có ước nguyên tố khác 2 và 5 thì viết được dưới dạng số thập phân vô hạn tuần hoàn.',chk:()=>finiteDec(Q(c[0],c[1]))===t});
 });
-N7x('m7h-5-frac',2,'TH',[5],r=>{
-  const k=r.int(1,8),t=r.chance(.5);
-  if(t)return mkTxt(r,{stem:`Số thập phân vô hạn tuần hoàn 0,(${k}) viết dưới dạng phân số là`,correct:qh(Q(k,9)),wrongs:[qh(Q(k,10)),qh(Q(1,k)),qh(Q(k,99)),qh(Q(k,100))],
-    sol:`0,(1) = ${fr(1,9)} nên 0,(${k}) = ${k}·${fr(1,9)} = ${qh(Q(k,9))}.`,chk:()=>Math.abs(k/9-qv(Q(k,9)))<1e-12});
-  const m=r.int(10,98);if(m%11===0)return T.nlc['m7h-5-frac'].gen(r);
-  return mkTxt(r,{stem:`Số thập phân vô hạn tuần hoàn 0,(${m}) viết dưới dạng phân số là`,correct:qh(Q(m,99)),wrongs:[qh(Q(m,100)),qh(Q(m,90)),qh(Q(m,9)).replace(/^/,''),qh(Q(m,999))],
-    sol:`0,(01) = ${fr(1,99)} nên 0,(${m}) = ${m}·${fr(1,99)} = ${qh(Q(m,99))}.`,chk:()=>true});
+/* Viết gọn số thập phân (p/q, 0 < p < q) bằng phép chia dài: trả về chuỗi dạng 0,3(18) */
+const rep7=(p,q)=>{const seen=new Map(),ds=[];let rm=p%q,ip=Math.floor(p/q);
+  while(rm&&!seen.has(rm)){seen.set(rm,ds.length);rm*=10;ds.push(Math.floor(rm/q));rm%=q}
+  if(!rm)return{s:`${ip},${ds.join('')}`,fin:true};const k=seen.get(rm);
+  return{s:`${ip},${ds.slice(0,k).join('')}(${ds.slice(k).join('')})`,pre:ds.slice(0,k),per:ds.slice(k),ip,fin:false}};
+N7x('m7h-5-write',2,'TH',[5],r=>{
+  for(;;){const q=r.pick([3,6,9,11,12,15,22,30,33,36,37,44,45,55]),p=r.int(1,q-1);if(gcd(p,q)!==1)continue;const R=rep7(p,q);if(R.fin)continue;
+    const raw=[...R.pre,...R.per],per=R.per.join(''),pre=R.pre.join('');
+    const W=[`${R.ip},(${raw.join('')})`,`${R.ip},${raw.join('')}`,pre?`${R.ip},${pre}${per}(${per})`:`${R.ip},${per[0]}(${per.slice(1)||per})`,`${R.ip},${raw.join('')}(${per[per.length-1]})`].filter(w=>w!==R.s);
+    if(new Set(W).size<3)continue;
+    return mkTxt(r,{stem:`Viết phân số ${fr(p,q)} dưới dạng số thập phân (viết gọn bằng chu kì), ta được`,correct:R.s,wrongs:[...new Set(W)],
+      sol:`Đặt phép chia ${p} : ${q} = ${R.ip},${raw.join('')}${per}… Nhóm chữ số ${per} lặp lại mãi nên ${fr(p,q)} = ${R.s}.`,chk:()=>true})}
 });
 N7x('m7h-5-cmp',2,'TH',[5],r=>{
   const k=r.int(1,8),d=String(k),TR=[`0,(${d}) > 0,${d}${d}`,`0,(${d}) > 0,${d}`,`0,(${d}) < 0,${d}${d}${k+1}`,`0,(${d}) = ${qh(Q(k,9)).replace(/<[^>]+>/g,'')==='1'?'1':''}`].slice(0,3);
@@ -132,9 +137,11 @@ TLN7x('t7h-5-round',2,'TH',[5],r=>{
   return{kind:'tln',stem:`Làm tròn số ${n?n+' + ':''}${fr(a,b)}${n?` = ${n}${s.slice(1)}`:` = ${s}`} đến hàng ${k===1?'phần mười':'phần trăm'}.`,ans:v,unit:'',
     sol:`${n}${s.slice(1)} = ${dec(n+a/b,4)}… ≈ ${dec(v,k)}.`,chk:()=>String(v).length<=4};
 });
-TLN7x('t7h-5-mul',2,'TH',[5],r=>{
-  for(;;){const k=r.int(1,8),m=r.int(2,30);if((k*m)%9)continue;const v=k*m/9;
-    return{kind:'tln',stem:`Tính 0,(${k}) · ${m}.`,ans:v,unit:'',sol:`0,(${k}) = ${qh(Q(k,9))}, nên 0,(${k})·${m} = ${qh(Q(k,9))}·${m} = ${v}.`,chk:()=>v*9===k*m}}
+TLN7x('t7h-5-digit',2,'TH',[5],r=>{
+  for(;;){const a=r.int(0,9),per=[r.int(1,9),r.int(0,9),r.int(0,9)].slice(0,r.int(2,3)),n=r.int(5,20),ip=r.int(1,9);if(per.every(d=>d===per[0]))continue;
+    const L=per.length,d=per[(n-2)%L];
+    return{kind:'tln',stem:`Tìm chữ số thập phân thứ ${n} của số ${ip},${a}(${per.join('')}).`,ans:d,unit:'',
+      sol:`${ip},${a}(${per.join('')}) = ${ip},${a}${per.join('')}${per.join('')}${per.join('')}…; sau chữ số ${a} là chu kì ${per.join('')} gồm ${L} chữ số. Chữ số thứ ${n} là chữ số thứ ${(n-2)%L+1} của chu kì: ${d}.`,chk:()=>n>=2}}
 });
 TL7x('tl7h-5-dec',2,'TH','alg',[5],r=>{
   const f=r.pick([[3,8],[7,20],[9,25],[11,40],[13,50],[7,16]]),[a,b,s]=r.pick(REPS),fv=f[0]/f[1],k=r.int(1,2);
@@ -288,9 +295,9 @@ TL7x('tl7h-11-write',3,'TH','geo',[11],r=>{
 
 /* ===================== Bài 12: Tổng các góc trong một tam giác ===================== */
 N7x('m7h-12-ratio',4,'TH',[12],r=>{
-  for(;;){const p=r.int(1,6),q=r.int(1,6),s=r.int(1,6),S=p+q+s;if(180%S||new Set([p,q,s]).size<3)continue;const u=180/S,mx=Math.max(p,q,s)*u;
-    return mkNum(r,{stem:`Ba góc của tam giác ${I('ABC')} tỉ lệ với ${p}; ${q}; ${s}. Số đo góc lớn nhất của tam giác là`,correct:mx,f:x=>x+'°',cands:[Math.min(p,q,s)*u,90,mx+10,180-mx].filter(x=>x>0&&x<180),ok:x=>x>0&&x<180,step:5,
-      sol:`${ANG('A')} : ${ANG('B')} : ${ANG('C')} = ${p} : ${q} : ${s} và tổng ba góc bằng 180°, nên mỗi phần bằng 180° : ${S} = ${u}°. Góc lớn nhất: ${Math.max(p,q,s)}·${u}° = ${mx}°.`,chk:()=>(p+q+s)*u===180})}
+  for(;;){const p=r.int(2,5),q=r.int(2,6),S=1+p+q;if(p===q||180%S)continue;const u=180/S,mx=Math.max(p,q)*u;
+    return mkNum(r,{stem:`Tam giác ${I('ABC')} có ${ANG('A')} = ${p}${ANG('C')} và ${ANG('B')} = ${q}${ANG('C')}. Số đo góc lớn nhất của tam giác là`,correct:mx,f:x=>x+'°',cands:[u,Math.min(p,q)*u,90,180-mx].filter(x=>x>0&&x<180),ok:x=>x>0&&x<180,step:5,
+      sol:`${ANG('A')} + ${ANG('B')} + ${ANG('C')} = 180° nên ${p}${ANG('C')} + ${q}${ANG('C')} + ${ANG('C')} = 180°, tức ${S}${ANG('C')} = 180°, ${ANG('C')} = ${u}°. Góc lớn nhất: ${Math.max(p,q)}·${u}° = ${mx}°.`,chk:()=>S*u===180})}
 });
 TLN7x('t7h-12-right',4,'TH',[12],r=>{
   const k=r.pick([2,4,5,9,14,17]),s=90/(k+1),t=r.chance(.5);
