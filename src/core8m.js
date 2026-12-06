@@ -452,7 +452,7 @@ DS8x('ds8m-18-survey',5,'TH',[18],r=>{
     {t:'Thời gian tự học mỗi ngày là dữ liệu định lượng.',f:'Thời gian tự học mỗi ngày là dữ liệu định tính.',why:'Dữ liệu được biểu diễn bằng số (phút).'},
     {t:'Mai thu thập dữ liệu bằng cách lập phiếu hỏi.',f:'Mai thu thập dữ liệu từ nguồn có sẵn trên internet.',why:'Mai phát phiếu hỏi cho các bạn.'},
     {t:'Dữ liệu Mai thu được chưa đại diện cho học sinh cả khối 8.',f:'Dữ liệu Mai thu được đại diện cho học sinh cả khối 8.',why:'Mai chỉ hỏi các bạn lớp 8A, không hỏi các lớp khác trong khối.'},
-    {t:`Nếu có bạn ghi thời gian tự học là ${r.pick([1500,2000,1800])} phút mỗi ngày thì đó là dữ liệu không hợp lí.`,f:`Nếu có bạn ghi thời gian tự học là ${r.pick([1500,2000,1800])} phút mỗi ngày thì đó vẫn là dữ liệu hợp lí.`,why:'Một ngày chỉ có 1 440 phút.'}],chk:()=>true});
+    {t:`Nếu có bạn ghi thời gian tự học là ${r.pick([1500,2000,1800])} phút mỗi ngày thì đó là dữ liệu không hợp lí.`,f:`Nếu có bạn ghi thời gian tự học là ${r.pick([1500,2000,1800])} phút mỗi ngày thì đó vẫn là dữ liệu hợp lí.`,why:'Một ngày chỉ có 1.440 phút.'}],chk:()=>true});
 });
 DS8x('ds8m-18-table',5,'TH',[18],r=>{
   const MV=['Đi bộ','Xe đạp','Xe buýt','Bố mẹ đưa đón'],ok=r.chance(.5);let p;
@@ -466,8 +466,8 @@ DS8x('ds8m-18-table',5,'TH',[18],r=>{
 });
 TLN8x('t8m-18-cont',5,'TH',[18],r=>{
   const xs=r.shuffle([...r.shuffle(D8.dt).slice(0,r.int(1,2)),...r.shuffle(D8.rr).slice(0,r.int(1,3)),...r.shuffle(D8.lt).slice(0,r.int(1,3))]),t=r.chance(.5),K=t?D8.lt:D8.rr,v=xs.filter(x=>K.includes(x)).length;
-  return{kind:'tln',stem:`Cho các dữ liệu sau: ${xs.map((x,i)=>`(${i+1}) ${x.charAt(0).toLowerCase()+x.slice(1)}`).join('; ')}. Có bao nhiêu dữ liệu là dữ liệu định lượng ${t?'liên tục':'rời rạc'}?`,ans:v,unit:'',
-    sol:`Dữ liệu định lượng ${t?'liên tục (số đo, có thể nhận mọi giá trị trong một khoảng)':'rời rạc (số đếm được)'}: ${xs.filter(x=>K.includes(x)).map(x=>x.toLowerCase()).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
+  return{kind:'tln',stem:`Cho các dữ liệu sau: ${xs.map((x,i)=>`(${i+1}) ${x.charAt(0).toLowerCase()+x.slice(1)}`).join('; ')}. Có bao nhiêu dữ liệu là số liệu ${t?'liên tục':'rời rạc'}?`,ans:v,unit:'',
+    sol:`Số liệu ${t?'liên tục (số đo, có thể nhận giá trị tuỳ ý trong một khoảng)':'rời rạc (không phải số liệu liên tục, thường là số đếm)'}: ${xs.filter(x=>K.includes(x)).map(x=>x.toLowerCase()).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
 });
 TLN8x('t8m-18-badcount',5,'TH',[18],r=>{
   const n=r.int(8,10),k=r.int(1,3),bad=r.shuffle([4,450,0,600,500,3]).slice(0,k),v=r.shuffle([...Array.from({length:n-k},()=>r.int(35,62)),...bad]);

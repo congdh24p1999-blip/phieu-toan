@@ -317,10 +317,10 @@ N8x('m8n-37-scale',9,'TH',[37],r=>{
     return mkNum(r,{stem:`Một mô hình toà nhà được làm theo tỉ lệ 1 : ${n} (mô hình đồng dạng với toà nhà thật). Toà nhà thật cao ${h} m. Chiều cao của mô hình là`,correct:v,f:x=>`${fmt(x)} cm`,cands:[h*n/100,v*10,v/10,h/n*1000].filter(x=>x>0&&Number.isInteger(x*10)),ok:x=>x>0,
       sol:`${h} m = ${h*100} cm. Chiều cao mô hình: ${h*100} : ${n} = ${fmt(v)} (cm).`,chk:()=>Math.abs(v*n-h*100)<1e-9})}
 });
-N8x('m8n-37-area',9,'TH',[37],r=>{
-  const k=r.pick([2,3,4,5]),S=r.int(3,20),t=r.chance(.5);
-  return mkNum(r,{stem:t?`Hình ${I('H′')} đồng dạng với hình ${I('H')} theo tỉ số ${k}. Biết diện tích hình ${I('H')} là ${S} cm², diện tích hình ${I('H′')} là`:`Hình ${I('H′')} đồng dạng với hình ${I('H')} theo tỉ số ${k}. Biết diện tích hình ${I('H′')} là ${S*k*k} cm², diện tích hình ${I('H')} là`,correct:t?S*k*k:S,f:x=>`${fmt(x)} cm²`,cands:t?[S*k,S*2*k,S*k*k*k]:[S*k,S*k*k*k/k/k*2,S*k*k/2].filter(Number.isInteger),ok:x=>x>0,
-    sol:`Các kích thước tương ứng gấp ${k} lần nên diện tích gấp ${k}² = ${k*k} lần: ${t?`${S}·${k*k} = ${S*k*k}`:`${S*k*k} : ${k*k} = ${S}`} (cm²).`,chk:()=>true});
+N8x('m8n-37-perim',9,'TH',[37],r=>{
+  const k=r.pick([2,3,4,5]),a=r.int(2,9),b=r.int(2,9),c=r.int(Math.abs(a-b)+1,a+b-1),P=a+b+c,t=r.chance(.5);
+  return mkNum(r,{stem:t?`Tam giác ${I('A′B′C′')} đồng dạng với tam giác ${I('ABC')} theo tỉ số ${k}. Biết ${I('AB')} = ${a} cm, ${I('BC')} = ${b} cm, ${I('CA')} = ${c} cm. Chu vi tam giác ${I('A′B′C′')} là`:`Tam giác ${I('A′B′C′')} đồng dạng với tam giác ${I('ABC')} theo tỉ số ${k}. Biết ${I('A′B′')} = ${k*a} cm, ${I('B′C′')} = ${k*b} cm, ${I('C′A′')} = ${k*c} cm. Chu vi tam giác ${I('ABC')} là`,correct:t?k*P:P,f:x=>`${fmt(x)} cm`,cands:t?[P,k*k*P,P+k,k*P+k]:[k*P,P*k*k,P+k,2*P],ok:x=>x>0,
+    sol:t?`Mỗi cạnh của tam giác ${I('A′B′C′')} bằng ${k} lần cạnh tương ứng: ${k*a} + ${k*b} + ${k*c} = ${k*P} (cm).`:`Mỗi cạnh của tam giác ${I('ABC')} bằng ${fr(1,k)} cạnh tương ứng: ${a} + ${b} + ${c} = ${P} (cm).`,chk:()=>true});
 });
 N8x('m8n-37-which',9,'NB',[37],r=>{
   const TR=['Hai tam giác đều','Hai hình vuông','Hai hình tròn','Hai lục giác đều'],FA=['Hai hình chữ nhật','Hai hình thoi','Hai tam giác cân','Hai hình bình hành','Hai hình thang cân'];
@@ -341,20 +341,20 @@ TLN8x('t8n-37-model',9,'TH',[37],r=>{
 });
 DS8x('ds8n-37-homo',9,'TH',[37],r=>{
   const k=r.pick([2,3]),a=r.int(2,8),S=r.int(3,12);
-  return mkDS(r,{stem:`Tam giác ${I('A′B′C′')} là hình đồng dạng phối cảnh của tam giác ${I('ABC')} với tâm ${I('O')}, tỉ số ${k}. Biết ${I('OA')} = ${a} cm và diện tích tam giác ${I('ABC')} là ${S} cm². Xét tính đúng sai của các khẳng định sau:`,items:[
+  return mkDS(r,{stem:`Tam giác ${I('A′B′C′')} là hình đồng dạng phối cảnh của tam giác ${I('ABC')} với tâm ${I('O')}, tỉ số ${k}. Biết ${I('OA')} = ${a} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('OA′')} = ${k*a} cm.`,f:`${I('OA′')} = ${a+k} cm.`,why:`OA′ = ${k}·OA = ${k*a} (cm).`},
     {t:`${I('A′B′')} = ${k}${I('AB')}.`,f:`${I('AB')} = ${k}${I('A′B′')}.`,why:'Mỗi đoạn thẳng của hình mới bằng k lần đoạn tương ứng.'},
     {t:`${ANG('B′A′C′')} = ${ANG('BAC')}.`,f:`${ANG('B′A′C′')} = ${k}${ANG('BAC')}.`,why:'Phép đồng dạng phối cảnh giữ nguyên số đo góc.'},
-    {t:`Diện tích tam giác ${I('A′B′C′')} là ${S*k*k} cm².`,f:`Diện tích tam giác ${I('A′B′C′')} là ${S*k} cm².`,why:`Diện tích gấp ${k}² = ${k*k} lần: ${S*k*k} cm².`}],chk:()=>true});
+    {t:`Nếu ${I('BC')} = ${S} cm thì ${I('B′C′')} = ${S*k} cm.`,f:`Nếu ${I('BC')} = ${S} cm thì ${I('B′C′')} = ${S+k} cm.`,why:`B′C′ = ${k}·BC = ${S*k} (cm).`}],chk:()=>true});
 });
 TL8x('tl8n-37-map',9,'TH','real',[37],r=>{
   for(;;){const n=r.pick([1000,2000,5000,10000]),a=r.int(2,12),b=r.int(2,12),A=a*n/100,B=b*n/100,S=A*B;if(a===b||S>1e7)continue;
     return{kind:'tl',title:'Hình đồng dạng trong thực tiễn',parts:[{pts:.5,html:`Trên bản đồ tỉ lệ 1 : ${nv(n)}, một khu đất hình chữ nhật có kích thước ${a} cm × ${b} cm. Tính các kích thước thật của khu đất (đơn vị: m).`},{pts:.5,html:`Tính diện tích thật của khu đất và cho biết diện tích thật gấp bao nhiêu lần diện tích trên bản đồ.`}],
       sol:[ptxt([[`Chiều thứ nhất: ${a}·${nv(n)} = ${nv(a*n)} (cm) = ${nv(A)} m.`,.25],[`Chiều thứ hai: ${b}·${nv(n)} = ${nv(b*n)} (cm) = ${nv(B)} m.`,.25]]),
-        ptxt([[`Diện tích thật: ${nv(A)}·${nv(B)} = ${nv(S)} (m²).`,.25],[`Khu đất thật đồng dạng với hình trên bản đồ theo tỉ số ${nv(n)} nên diện tích gấp ${nv(n)}² = ${nv(n*n)} lần.`,.25]])],chk:()=>true}}
+        ptxt([[`Diện tích thật: ${nv(A)}·${nv(B)} = ${nv(S)} (m²).`,.25],[`Diện tích trên bản đồ: ${a}·${b} = ${a*b} (cm²); diện tích thật: ${nv(a*n)}·${nv(b*n)} (cm²), gấp ${nv(n)}·${nv(n)} = ${nv(n*n)} lần.`,.25]])],chk:()=>true}}
 });
-TLN8x('t8n-37-area2',9,'VD',[37],r=>{
-  const k=r.pick([2,3,4,5]),S=r.int(2,30),t=r.chance(.5);
-  return t?{kind:'tln',stem:`Hai hình đồng dạng có tỉ số diện tích bằng ${k*k}. Biết một cạnh của hình nhỏ dài ${S} cm, tính độ dài cạnh tương ứng của hình lớn (đơn vị: cm).`,ans:S*k,unit:'cm',sol:`Tỉ số diện tích bằng bình phương tỉ số đồng dạng nên tỉ số đồng dạng là ${k}. Cạnh tương ứng: ${S}·${k} = ${S*k} (cm).`,chk:()=>true}
-    :{kind:'tln',stem:`Một bức ảnh được phóng to thành bức ảnh đồng dạng có diện tích gấp ${k*k} lần. Biết chiều rộng bức ảnh ban đầu là ${S} cm, tính chiều rộng bức ảnh sau khi phóng to (đơn vị: cm).`,ans:S*k,unit:'cm',sol:`Diện tích gấp ${k*k} = ${k}² lần nên tỉ số đồng dạng là ${k}; chiều rộng mới: ${S}·${k} = ${S*k} (cm).`,chk:()=>true};
+TLN8x('t8n-37-photo',9,'VD',[37],r=>{
+  for(;;){const k=r.pick([2,3,4,5]),a=r.int(4,15),b=r.int(4,15),t=r.chance(.5);if(a>=b)continue;
+  return t?{kind:'tln',stem:`Một bức ảnh hình chữ nhật kích thước ${a} cm × ${b} cm được phóng to thành bức ảnh đồng dạng với nó, chiều rộng bức ảnh mới là ${k*a} cm. Tính chiều dài bức ảnh mới (đơn vị: cm).`,ans:k*b,unit:'cm',sol:`Tỉ số đồng dạng: ${k*a} : ${a} = ${k}. Chiều dài mới: ${b}·${k} = ${k*b} (cm).`,chk:()=>true}
+    :{kind:'tln',stem:`Hình chữ nhật ${I('A′B′C′D′')} đồng dạng với hình chữ nhật ${I('ABCD')} có ${I('AB')} = ${b} cm, ${I('BC')} = ${a} cm. Biết ${I('A′B′')} = ${k*b} cm, tính chu vi hình chữ nhật ${I('A′B′C′D′')} (đơn vị: cm).`,ans:2*k*(a+b),unit:'cm',sol:`Tỉ số đồng dạng: ${k*b} : ${b} = ${k}; ${I('B′C′')} = ${k*a} cm. Chu vi: 2·(${k*b} + ${k*a}) = ${2*k*(a+b)} (cm).`,chk:()=>true}}
 });
