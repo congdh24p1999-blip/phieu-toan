@@ -48,10 +48,7 @@ const LES_FIX={
   12:{'ds12n5-3-frac':[3],'k12n5-8-pt':[8],'t12k-7-radar':[8],'k12-9-theory':[10],'tl12k-9-two':[10],'ds12-12-basic':[12],'ds12n5-13-par':[13],
      'ds12n5-17-ab':[17],'ds12n5-15-proj':[15],'tl12n5-16-radar':[17],'tl12n5-19-club':[19]}
 };
-/* Bài còn giữ dạng cũ: nếu bỏ hết các dạng vượt phạm vi khỏi các bài này thì phiếu 1 bài lặp dạng trên 15%
-   (đo 10 và 15 câu, 3 mức, mã 101–110). Các dạng trên vẫn gắn với những bài này cho đến khi có đủ dạng thay thế. */
-const LES_KEEP={6:[5,11,14,15,18,19,21,23,25,29,32,33,34,36,38,39,42],7:[2,6,9,13,14,15,31],8:[3,7,12,13,14,15,34,38],
-  9:[5,8,14,25,31],10:[13],11:[10,11,22,23,26,28,31],12:[9]};
-for(const g in LES_FIX)for(const id in LES_FIX[g]){let hit=0;const ks=LES_KEEP[g]||[];
-  for(const k in T){const t=T[k][id];if(t&&(t.g||8)===+g){t.les=[...new Set([...LES_FIX[g][id],...(t.les||[]).filter(l=>ks.includes(l))])].sort((a,b)=>a-b);hit=1}}
+/* Các bài mất dạng sau khi chuyển đã được bù bằng dạng mới trong core-les.js (phiếu 1 bài lặp ≤ 12%). */
+for(const g in LES_FIX)for(const id in LES_FIX[g]){let hit=0;
+  for(const k in T){const t=T[k][id];if(t&&(t.g||8)===+g){t.les=[...LES_FIX[g][id]];hit=1}}
   if(!hit&&typeof console!=='undefined')console.warn('LES_FIX: không thấy dạng',g,id)}
