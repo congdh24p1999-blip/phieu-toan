@@ -27,7 +27,7 @@ jobs:
         with: { node-version: 22 }
       - name: Cài esbuild (nén mã) và Playwright (thử giao diện)
         run: |
-          npm install --no-save esbuild@0.28.2 playwright@1.65.2
+          npm install --no-save esbuild@0.28.2 playwright@1.65.2 acorn@8.19.0
           npx playwright install --with-deps chromium
       - name: Dựng trang từ src/
         run: cd src && ./build.sh
@@ -38,6 +38,8 @@ jobs:
           node test.js 300 chuan
           node test.js 300 nang_cao
           node test.js 200 chuan 9ck1 pbnt
+      - name: Kiểm tra bản tách theo lớp sinh đề, phiếu giống bản một file
+        run: node tools/kiem-tra-tach.js
       - name: Kiểm tra câu mở rộng
         run: cd src && node exttest.js
       - name: Kiểm tra từng dạng câu
@@ -54,6 +56,7 @@ jobs:
         run: |
           mkdir -p _site
           cp *.html *.png *.svg *.xml _site/ 2>/dev/null || true
+          cp -r lop _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }

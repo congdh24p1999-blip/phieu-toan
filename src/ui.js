@@ -310,8 +310,15 @@ function setModeLabels(){
   $('#wordExam').setAttribute('aria-label',ws?'Tải Word phiếu':'Tải Word đề thi');
 }
 
+/* dạng câu của mỗi lớp nằm ở file lop/<lớp>.js: đổi sang lớp chưa tải thì tải xong mới vẽ */
+function lopWait(){const g=state.grade;if(typeof lopHas!=='function'||lopHas(g))return false;
+  const msg=t=>{$('#examOut').innerHTML=`<p class="lopload">${t}</p>`;$('#keyOut').innerHTML='';$('#mxOut').innerHTML='';if(state.mode==='ws')$('#lesBox').innerHTML=''};
+  msg(`Đang tải dữ liệu lớp ${g}…`);
+  lopLoad(g).then(()=>{if(state.grade===g)render()},()=>{if(state.grade===g)msg(`Không tải được dữ liệu lớp ${g}. Thầy cô kiểm tra kết nối mạng rồi tải lại trang.`)});
+  return true}
 function render(){
   setModeLabels();
+  if(lopWait())return;
   structOpts();
   if(state.mode==='ws'){renderLessonBox();renderWS();return}
   if(isV10()){renderV10();return}
@@ -447,6 +454,7 @@ $('#struct').addEventListener('change',e=>{
 ['n1','n2','n3','n4'].forEach(k=>$('#cs_'+k).addEventListener('input',e=>{state.cs[k]=e.target.value===''?NaN:+e.target.value;update()}));
 ['p1','p3'].forEach(k=>$('#cs_'+k).addEventListener('change',e=>{state.cs[k]=+e.target.value;update()}));
 $('#newBtn').addEventListener('click',()=>{
+  if(typeof lopHas==='function'&&!lopHas(state.grade))return;
   if(state.mode==='ws'||isV10()){let c=String(100+Math.floor(Math.random()*880));if(c===state.code)c=String(100+(+c-100+1)%880);state.code=c;syncInputs();update();return}
   const b=pickFreshCode(state.term,state.diff,loadHist(),150,Math.random,curStruct());
   let c=b?b.c:String(100+Math.floor(Math.random()*880));

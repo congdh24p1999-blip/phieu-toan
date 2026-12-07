@@ -6,10 +6,12 @@
 
 ```bash
 cd src
-./build.sh        # tạo core.js, ../index.html và page.js, kiểm tra cú pháp
+./build.sh        # tạo core.js, ../index.html, ../lop/*.js và page.js, kiểm tra cú pháp
 ```
 
-Cần Node.js (≥ 18) và Python 3.
+Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-save acorn esbuild`).
+
+**Tách theo lớp (12/2026).** Trang không chứa sẵn mọi dạng câu: `../tools/tach-lop.js` đọc `core.js`, đưa các lệnh đăng kí dạng của từng lớp sang `../lop/<lớp>.js` (6…12, `tn` = ôn thi tốt nghiệp), phần còn lại thành `core-chung.js` nằm trong `index.html`. Lúc mở trang, đoạn `lop-nap.js` tải sẵn lớp đang chọn (theo lựa chọn lần trước hoặc đường dẫn `?lam=1&g=…`, `?tuluyen=1`, `?moingay=…`); đổi lớp thì trang tải thêm (lớp 12 tải kèm 10, 11, `tn`). Các vòng lặp chỉnh dạng sau đăng kí (`core9les.js`, `core9ext.js`, `les-fix.js`, đầu `core-les.js`) không chạy trên trang mà kết quả của chúng được ghi thành bảng sửa ở cuối mỗi file lớp. Vì vậy dạng mới cứ viết như cũ trong `core*.js`; `node ../tools/kiem-tra-tach.js` kiểm tra đề, phiếu của bản tách giống hệt bản một file (`core.js`, các bộ kiểm tra khác vẫn dùng file này). Thư mục `../lop/` phải được commit cùng `index.html`.
 
 ## Các file nguồn
 
@@ -70,6 +72,7 @@ node exttest.js                   # câu mở rộng bật/tắt
 node rep.js 'gk1|ck1'             # vị trí câu nào chỉ có 1 dạng (đề nào cũng giống)
 node show.js tl:tl8-9-perp        # xem nhanh một câu (kind:id)
 node lst.js '^m7-'                # liệt kê các dạng
+node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
 node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)
 node test.js 150 chuan 12tn tn    # kiểm tra đề ôn thi tốt nghiệp (luôn dùng cấu trúc 12 + 4 + 6)
 node hyph.js '12'                 # tìm dấu trừ ASCII "-" lọt vào nội dung

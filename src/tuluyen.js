@@ -47,6 +47,8 @@ function tuHistHTML(){
 }
 function tuRender(){
   const g=TU.g,root=document.getElementById('qz');
+  if(typeof lopHas==='function'&&!lopHas(g)){root.innerHTML=`<div class="qzwrap"><div class="qzcard"><p>Đang tải dữ liệu lớp ${g}…</p></div></div>`;
+    lopLoad(g).then(()=>{if(TU.g===g)tuRender()},()=>{if(TU.g===g)root.innerHTML=`<div class="qzwrap"><div class="qzcard"><p>Không tải được dữ liệu lớp ${g}. Em kiểm tra kết nối mạng rồi tải lại trang nhé.</p></div></div>`});return}
   const whats=[['bai','Theo bài học','Chọn một hay vài bài trong SGK, luyện từ dễ đến khó.'],['kt','Đề kiểm tra trên lớp','Đề giữa kì, cuối kì theo đúng chương trình.']];
   if(g===9)whats.push(['tn','Ôn thi vào lớp 10','Đề ôn theo hình thức đề tuyển sinh các tỉnh năm 2026.']);
   if(g===12)whats.push(['tn','Ôn thi tốt nghiệp THPT','Đề theo cấu trúc đề thi tốt nghiệp chính thức.']);

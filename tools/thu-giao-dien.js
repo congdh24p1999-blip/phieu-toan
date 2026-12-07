@@ -12,7 +12,9 @@ const {chromium,devices}=pw;
 const PAGE='file://'+path.resolve(__dirname,'../index.html'),OUT=path.resolve(__dirname,'../src/out');fs.mkdirSync(OUT,{recursive:true});
 const fails=[];const fail=m=>{fails.push(m);console.log('  LỖI',m)};
 const warn=m=>console.log('  CẢNH BÁO',m);
-const setRadio=(pg,name,v)=>pg.evaluate(([n,v])=>{const e=document.querySelector(`input[name=${n}][value="${v}"]`);if(!e||e.disabled)return false;e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}));return true},[name,v]);
+/* đổi lớp thì trang tải file lop/<lớp>.js: chờ tải xong (tối đa 15 giây) */
+const setRadio=async(pg,name,v)=>{const ok=await pg.evaluate(([n,v])=>{const e=document.querySelector(`input[name=${n}][value="${v}"]`);if(!e||e.disabled)return false;e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}));return true},[name,v]);
+  if(ok&&name==='grade')await pg.waitForFunction(g=>typeof lopHas!=='function'||lopHas(g)&&!document.querySelector('.lopload'),v,{timeout:15000});return ok};
 const nQ=pg=>pg.evaluate(()=>document.querySelectorAll('#examOut .q').length);
 async function word(pg,id,label){
   const [d]=await Promise.all([pg.waitForEvent('download',{timeout:60000}),pg.click('#'+id)]);
