@@ -53,6 +53,7 @@ Cần Node.js (≥ 18) và Python 3.
 | `core9les.js` | Đối chiếu mỗi dạng câu với bài học SGK Kết nối tri thức |
 | `les-fix.js` | Chỉnh bài học cho dạng gắn nhiều bài (12/2026): phiếu 1 bài chỉ lấy dạng làm được với kiến thức đến bài đó. `LES_FIX` ghi bài đúng của từng dạng (303 dạng lớp 6–12). Ghép ngay sau `core9les.js`. |
 | `core-les.js` | 153 dạng bù cho 46 bài mất dạng sau khi chạy `les-fix.js` (lớp 6: 40, 7: 10, 8: 37, 9: 21, 10: 1, 11: 42, 12: 2), mỗi dạng gắn đúng một bài và chỉ dùng kiến thức đến bài đó. Ghép ngay sau `les-fix.js`. 07/12/2026: 42 dạng lớp 11 đã đối chiếu với bản quét SGK Toán 11 (text ở thư mục dự án `sgk-ocr/lop11/`), sửa 6 dạng; `m11l-11-box` thay bằng `m11l-11-pyr`, `m11l-23-proj` đổi thành `m11l-24-proj` (gắn Bài 24). |
+| `core-les2.js` | 192 dạng cho 64 bài chỉ có 12 dạng (lớp 6: 66, 7: 51, 8: 24, 9: 24, 10: 6, 11: 12, 12: 9; id `*6m-*`, `*7m-*`, `*8p-*`, `*9p-*`, `*10p-*`, `*11q-*`, `*12q-*`), mỗi bài thêm 3 dạng để phiếu 15 câu không lặp dạng. Mỗi dạng gắn đúng một bài, chỉ dùng kiến thức đến bài đó. Ghép ngay sau `core-les.js`. |
 | `docx.js` | Xuất file Word (.docx): chuyển trang đề/đáp án sang Word, công thức thành công thức Word, hình vẽ thành ảnh |
 | `core9ws.js` | Phiếu bài tập: chọn dạng câu theo bài học, chia loại câu, hạn chế lặp (ghép sau `core3.js`) |
 | `core3.js` | Cấu trúc đề, ma trận, mức độ, cách chọn dạng câu — **phải đứng cuối** |
