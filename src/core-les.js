@@ -371,9 +371,9 @@ LX('nlc',11,10,'m11l-10-planes','TH',r=>{const n=r.int(4,7),v=n*(n-1)*(n-2)/6;
   return mkNum(r,{stem:`Trong không gian cho ${n} điểm, trong đó không có bốn điểm nào cùng nằm trên một mặt phẳng. Có bao nhiêu mặt phẳng đi qua đúng ba trong ${n} điểm đó?`,correct:v,cands:[n*(n-1)*(n-2),lxC2(n),n,v+n],
     sol:`Ba điểm không thẳng hàng xác định duy nhất một mặt phẳng, và không có bốn điểm nào đồng phẳng nên mỗi bộ ba điểm cho một mặt phẳng khác nhau. Số mặt phẳng là số bộ ba điểm: ${n}·${n-1}·${n-2} : 6 = ${v}.`,chk:()=>true})});
 /* Bài 11: Hai đường thẳng song song */
-LX('nlc',11,11,'m11l-11-box','NB',r=>{const [l,par,sk]=r.pick([['AB',['CD','A′B′','C′D′'],['B′C′','A′D′','CC′','DD′','A′C′']],['AD',['BC','A′D′','B′C′'],['A′B′','C′D′','BB′','CC′','B′D′']],['AA′',['BB′','CC′','DD′'],['BC','CD','B′C′','C′D′','BD']]]);
-  return mkTxt(r,{stem:`Cho hình hộp ${I('ABCD.A′B′C′D′')}. Đường thẳng nào sau đây song song với đường thẳng ${I(l)}?`,correct:I(r.pick(par)),wrongs:lxPick(r,sk,3).map(I),
-    sol:`Các mặt của hình hộp là hình bình hành nên ${I(l)} song song với ${par.map(I).join(', ')}. Các đường thẳng còn lại chéo nhau hoặc cắt ${I(l)}.`,chk:()=>true})});
+LX('nlc',11,11,'m11l-11-pyr','NB',r=>{const [l,par,sk]=r.pick([['AB',['CD','MN','PQ'],['SC','BC','AD','NP','MQ','AC']],['BC',['AD','NP','MQ'],['SA','AB','CD','MN','PQ','BD']],['MN',['AB','CD','PQ'],['SC','BC','NP','MQ','SD','AD']],['NP',['BC','AD','MQ'],['SA','AB','MN','PQ','CD','SB']]]);
+  return mkTxt(r,{stem:`Cho hình chóp ${I('S.ABCD')} có đáy ${I('ABCD')} là hình bình hành. Gọi ${I('M')}, ${I('N')}, ${I('P')}, ${I('Q')} lần lượt là trung điểm của ${I('SA')}, ${I('SB')}, ${I('SC')}, ${I('SD')}. Đường thẳng nào sau đây song song với đường thẳng ${I(l)}?`,correct:I(r.pick(par)),wrongs:lxPick(r,sk,3).map(I),
+    sol:`MN, NP, PQ, QM là đường trung bình của các tam giác SAB, SBC, SCD, SDA nên MN ∥ AB, NP ∥ BC, PQ ∥ CD, QM ∥ DA; lại có AB ∥ CD, BC ∥ AD. Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau, nên ${I(l)} song song với ${par.map(I).join(', ')}. Các đường thẳng còn lại cắt hoặc chéo với ${I(l)}.`,chk:()=>true})});
 LX('tln',11,11,'t11l-11-cent','TH',r=>{const k=r.int(2,9),cd=3*k;
   return{kind:'tln',stem:`Cho tứ diện ${I('ABCD')} có ${I('CD')} = ${cd} cm. Gọi ${I('G')}${sub(1)}, ${I('G')}${sub(2)} lần lượt là trọng tâm của các tam giác ${I('ABC')} và ${I('ABD')}. Tính độ dài đoạn thẳng ${I('G')}${sub(1)}${I('G')}${sub(2)} (đơn vị: cm).`,ans:k,unit:'cm',
     sol:`Gọi M là trung điểm AB. Khi đó G1 ∈ MC, G2 ∈ MD và MG1/MC = MG2/MD = 1/3. Trong tam giác MCD, theo định lí Thalès đảo, G1G2 ∥ CD và G1G2 = CD/3 = ${cd} : 3 = ${k} (cm).`,chk:()=>true}});
@@ -395,7 +395,7 @@ LX('ds',11,22,'ds11l-22-cube','TH',r=>mkDS(r,{stem:`Cho hình lập phương ${I
   {t:`Góc giữa hai đường thẳng ${I('AC')} và ${I('B′D′')} bằng 90°.`,f:`Góc giữa hai đường thẳng ${I('AC')} và ${I('B′D′')} bằng 45°.`,why:'B′D′ ∥ BD và AC ⊥ BD (hai đường chéo hình vuông) nên góc bằng 90°.'},
   {t:`Góc giữa hai đường thẳng ${I('AD′')} và ${I('BC')} bằng 45°.`,f:`Góc giữa hai đường thẳng ${I('AD′')} và ${I('BC')} bằng 90°.`,why:'BC ∥ AD nên góc cần tìm bằng góc D′AD = 45° (AD′ là đường chéo hình vuông ADD′A′).'},
   {t:`Góc giữa hai đường thẳng ${I('AB′')} và ${I('BC′')} bằng 60°.`,f:`Góc giữa hai đường thẳng ${I('AB′')} và ${I('BC′')} bằng 90°.`,why:'AB′ ∥ DC′ nên góc cần tìm bằng góc giữa DC′ và BC′. Tam giác BDC′ có ba cạnh là đường chéo của ba hình vuông bằng nhau nên là tam giác đều; góc bằng 60°.'}],chk:()=>true}));
-/* Bài 23: Đường thẳng vuông góc với mặt phẳng */
+/* Bài 23: Đường thẳng vuông góc với mặt phẳng (m11l-24-proj gắn Bài 24: hình chiếu vuông góc) */
 LX('nlc',11,23,'m11l-23-cond','NB',r=>mkTxt(r,{stem:`Đường thẳng ${I('d')} vuông góc với mặt phẳng ${PL7('P')} nếu`,correct:`${I('d')} vuông góc với hai đường thẳng cắt nhau cùng nằm trong ${PL7('P')}`,
   wrongs:[`${I('d')} vuông góc với một đường thẳng nằm trong ${PL7('P')}`,`${I('d')} vuông góc với hai đường thẳng song song cùng nằm trong ${PL7('P')}`,`${I('d')} cắt ${PL7('P')}`],
   sol:'Điều kiện: một đường thẳng vuông góc với hai đường thẳng cắt nhau cùng thuộc một mặt phẳng thì vuông góc với mặt phẳng đó.',chk:()=>true}));
@@ -406,7 +406,7 @@ LX('nlc',11,23,'m11l-23-sqpl','TH',r=>{const [l,pl,why]=r.pick([['BC','SAB','BC 
 LX('nlc',11,23,'m11l-23-oabc','NB',r=>{const [l,pl]=r.pick([['OA','OBC'],['OB','OAC'],['OC','OAB']]);
   return mkTxt(r,{stem:`Cho tứ diện ${I('OABC')} có ${I('OA')}, ${I('OB')}, ${I('OC')} đôi một vuông góc. Đường thẳng ${I(l)} vuông góc với mặt phẳng nào sau đây?`,correct:PL7(pl),wrongs:['OAB','OBC','OAC','ABC'].filter(x=>x!==pl).map(PL7),
     sol:`${I(l)} vuông góc với hai đường thẳng cắt nhau ${pl.slice(0,2)}, O${pl[2]} nằm trong ${PL7(pl)} nên ${I(l)} ⊥ ${PL7(pl)}.`,chk:()=>true})});
-LX('nlc',11,23,'m11l-23-proj','NB',r=>{const [obj,img,kind]=r.pick([['điểm S','điểm A',0],['đường thẳng SB','đường thẳng AB',1],['đường thẳng SC','đường thẳng AC',1],['tam giác SBC','tam giác ABC',2]]);
+LX('nlc',11,24,'m11l-24-proj','NB',r=>{const [obj,img,kind]=r.pick([['điểm S','điểm A',0],['đường thẳng SB','đường thẳng AB',1],['đường thẳng SC','đường thẳng AC',1],['tam giác SBC','tam giác ABC',2]]);
   const W=kind===0?['điểm B','điểm C','trung điểm của BC']:kind===1?['đường thẳng BC','đường thẳng SA',obj.includes('SB')?'đường thẳng AC':'đường thẳng AB']:['tam giác SAB','tam giác SAC','đoạn thẳng BC'];
   return mkTxt(r,{stem:`Cho hình chóp ${I('S.ABC')} có ${I('SA')} ⊥ ${PL7('ABC')}. Hình chiếu vuông góc của ${obj} trên mặt phẳng ${PL7('ABC')} là`,correct:img,wrongs:[...new Set(W)].filter(x=>x!==img).slice(0,3),
     sol:`Vì SA ⊥ (ABC) nên hình chiếu vuông góc của S trên (ABC) là A; các điểm A, B, C thuộc (ABC) có hình chiếu là chính nó. Do đó hình chiếu của ${obj} là ${img}.`,chk:()=>true})});
@@ -420,7 +420,7 @@ LX('nlc',11,23,'m11l-23-rel','TH',r=>{const S=[[`Hai đường thẳng phân bi�
   return mkTxt(r,{stem:'Khẳng định nào sau đây đúng?',correct:S[k][0],wrongs:S.filter((_,i)=>i!==k).map(s=>s[1]),sol:`Theo tính chất liên hệ giữa quan hệ song song và quan hệ vuông góc: ${S[k][0]} Các khẳng định còn lại sai (các đường thẳng, mặt phẳng có thể cắt nhau hoặc chéo nhau).`,chk:()=>true})});
 LX('nlc',11,23,'m11l-23-three','TH',r=>{const rh=r.chance(.5);
   return mkTxt(r,{stem:`Cho hình chóp ${I('S.ABCD')} có đáy ${I('ABCD')} là ${rh?'hình thoi':'hình vuông'} tâm ${I('O')}, ${I('SA')} ⊥ ${PL7('ABCD')}. Khẳng định nào sau đây đúng?`,correct:`${I('SO')} ⊥ ${I('BD')}`,wrongs:[`${I('SO')} ⊥ ${I('AC')}`,`${I('SB')} ⊥ ${I('AC')}`,`${I('SC')} ⊥ ${I('AB')}`],
-    sol:`AO là hình chiếu của SO trên (ABCD) và BD ⊥ AO (hai đường chéo ${rh?'hình thoi':'hình vuông'} vuông góc). Theo định lí ba đường vuông góc, BD ⊥ SO.`,chk:()=>true})});
+    sol:`BD ⊥ AC (hai đường chéo ${rh?'hình thoi':'hình vuông'} vuông góc) và BD ⊥ SA (vì SA ⊥ (ABCD)) nên BD ⊥ (SAC). SO ⊂ (SAC) nên SO ⊥ BD.`,chk:()=>true})});
 LX('tln',11,23,'t11l-23-oabc','TH',r=>{const a=r.int(1,6),b=r.int(1,6),c=r.int(1,6),v=Math.round(Math.sqrt(a*a+b*b)*100+Math.sqrt(b*b+c*c)*100+Math.sqrt(a*a+c*c)*100)/100;
   return{kind:'tln',stem:`Cho tứ diện ${I('OABC')} có ${I('OA')}, ${I('OB')}, ${I('OC')} đôi một vuông góc và ${I('OA')} = ${a}, ${I('OB')} = ${b}, ${I('OC')} = ${c}. Tính chu vi tam giác ${I('ABC')} (làm tròn kết quả đến hàng phần trăm).`,ans:Math.round((Math.sqrt(a*a+b*b)+Math.sqrt(b*b+c*c)+Math.sqrt(a*a+c*c))*100)/100,unit:'',
     sol:`Các tam giác OAB, OBC, OCA vuông tại O nên AB = √${a*a+b*b}, BC = √${b*b+c*c}, CA = √${a*a+c*c}. Chu vi ≈ ${fmt(Math.round((Math.sqrt(a*a+b*b)+Math.sqrt(b*b+c*c)+Math.sqrt(a*a+c*c))*100)/100)}.`,chk:()=>v>0}});
@@ -445,19 +445,19 @@ LX('nlc',11,26,'m11l-26-cube','NB',r=>{const a=r.int(2,9),[q,ans,why]=r.pick([[`
 LX('tln',11,28,'t11l-28-num','TH',r=>{const [p,q]=r.pick([[3,5],[4,6],[2,5],[3,4],[4,5],[2,7]]),N=r.int(20,60);let c=0;for(let i=1;i<=N;i++)if(i%p===0||i%q===0)c++;
   const L=p*q/gcd(p,q);
   return{kind:'tln',stem:`Chọn ngẫu nhiên một số nguyên dương không vượt quá ${N}. Gọi ${I('A')}: “số được chọn chia hết cho ${p}”, ${I('B')}: “số được chọn chia hết cho ${q}”. Biến cố ${I('A')} ∪ ${I('B')} có bao nhiêu kết quả thuận lợi?`,ans:c,unit:'',
-    sol:`A có ${Math.floor(N/p)} kết quả, B có ${Math.floor(N/q)} kết quả, A ∩ B (chia hết cho ${L}) có ${Math.floor(N/L)} kết quả. Số kết quả thuận lợi cho A ∪ B: ${Math.floor(N/p)} + ${Math.floor(N/q)} ${MINUS} ${Math.floor(N/L)} = ${c}.`,chk:()=>c===Math.floor(N/p)+Math.floor(N/q)-Math.floor(N/L)}});
+    sol:`A có ${Math.floor(N/p)} kết quả, B có ${Math.floor(N/q)} kết quả, A ∩ B (chia hết cho ${L}) có ${Math.floor(N/L)} kết quả. Các số thuộc A ∩ B được đếm hai lần nên số kết quả thuận lợi cho A ∪ B là ${Math.floor(N/p)} + ${Math.floor(N/q)} ${MINUS} ${Math.floor(N/L)} = ${c}.`,chk:()=>c===Math.floor(N/p)+Math.floor(N/q)-Math.floor(N/L)}});
 LX('ds',11,28,'ds11l-28-dice','TH',r=>{const k=r.int(3,5),A=[2,4,6],B=[1,2,3,4,5,6].filter(x=>x>=k),U=[...new Set([...A,...B])].sort(),N=A.filter(x=>B.includes(x)),o=[1,3,5].filter(x=>!B.includes(x));
   const S=a=>`{${a.join('; ')}}`;
   return mkDS(r,{stem:`Gieo một con xúc xắc cân đối và đồng chất. Gọi ${I('A')}: “số chấm xuất hiện là số chẵn”, ${I('B')}: “số chấm xuất hiện không nhỏ hơn ${k}”. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('A')} ∪ ${I('B')} = ${S(U)}.`,f:`${I('A')} ∪ ${I('B')} = ${S(N)}.`,why:`A = ${S(A)}, B = ${S(B)} nên A ∪ B = ${S(U)}.`},
     {t:`${I('A')} ∩ ${I('B')} = ${S(N)}.`,f:`${I('A')} ∩ ${I('B')} = ${S([...N,k%2?k:k+1].filter((x,i,a)=>a.indexOf(x)===i).sort())}.`,why:`A ∩ B gồm các số chẵn không nhỏ hơn ${k}: ${S(N)}.`},
-    {t:`Hai biến cố ${I('A')} và ${I('B')} không xung khắc.`,f:`Hai biến cố ${I('A')} và ${I('B')} xung khắc.`,why:`A ∩ B = ${S(N)} ≠ ∅ nên A và B không xung khắc.`},
+    {t:`${I('A')} ∩ ${I('B')} là biến cố “số chấm xuất hiện là số chẵn và không nhỏ hơn ${k}”.`,f:`${I('A')} ∩ ${I('B')} là biến cố “số chấm xuất hiện là số chẵn hoặc không nhỏ hơn ${k}”.`,why:`Biến cố giao A ∩ B xảy ra khi cả A và B đều xảy ra; “A hoặc B xảy ra” là biến cố hợp A ∪ B.`},
     {t:`Biến cố “số chấm xuất hiện là số lẻ nhỏ hơn ${k}” có ${o.length} kết quả thuận lợi.`,f:`Biến cố “số chấm xuất hiện là số lẻ nhỏ hơn ${k}” có ${o.length+1} kết quả thuận lợi.`,why:`Đó là biến cố giao của Ā và B̄, gồm ${S(o)}.`}],chk:()=>true})});
 /* Bài 31: Định nghĩa và ý nghĩa của đạo hàm (chỉ dùng định nghĩa, chưa dùng quy tắc tính đạo hàm) */
 const lxF=cs=>`${FX} = ${polyH(cs)}`,lxPe=(cs,x)=>cs.reduce((s,c)=>s*x+c,0);
 const lxSt=(a,b)=>`${I('s')}(${I('t')}) = ${polyH([a,b,0],'t')}`;
 LX('nlc',11,31,'m11l-31-dy','NB',r=>{const x0=r.int(1,5),dx=r.pick([0.1,0.2,0.5,1,2]),R=v=>Math.round(v*1e4)/1e4,v=R(2*x0*dx+dx*dx);
-  return mkNum(r,{stem:`Cho hàm số ${lxY} = ${lxX}${sup(2)}. Số gia ${I('Δy')} của hàm số tại ${I('x')}${sub(0)} = ${x0} ứng với số gia ${I('Δx')} = ${fmt(dx)} là`,correct:v,cands:[R(2*x0*dx),R(dx*dx),R((x0+dx)**2),R(v+1)],f:fmt,
+  return mkNum(r,{stem:`Cho hàm số ${lxY} = ${lxX}${sup(2)}. Khi ${I('x')} thay đổi từ ${I('x')}${sub(0)} = ${x0} đến ${I('x')}${sub(0)} + ${I('Δx')} với ${I('Δx')} = ${fmt(dx)} thì ${I('y')} thay đổi một lượng ${I('Δy')} = ${I('f')}(${I('x')}${sub(0)} + ${I('Δx')}) ${MINUS} ${I('f')}(${I('x')}${sub(0)}). Giá trị của ${I('Δy')} là`,correct:v,cands:[R(2*x0*dx),R(dx*dx),R((x0+dx)**2),R(v+1)],f:fmt,
     sol:`Δy = f(${x0} + ${fmt(dx)}) ${MINUS} f(${x0}) = ${fmt(R(x0+dx))}² ${MINUS} ${x0}² = ${fmt(R((x0+dx)**2))} ${MINUS} ${x0*x0} = ${fmt(v)}.`,chk:()=>Math.abs(v-((x0+dx)**2-x0*x0))<1e-9})});
 LX('tln',11,31,'t11l-31-avg','TH',r=>{const a=r.int(1,5),b=r.int(0,8),t1=r.int(0,4),t2=t1+r.int(1,4),v=a*(t1+t2)+b,s=t=>a*t*t+b*t;
   return{kind:'tln',stem:`Một vật chuyển động có quãng đường ${lxSt(a,b)} (mét), với ${I('t')} tính bằng giây. Tính vận tốc trung bình của vật trong khoảng thời gian từ ${I('t')} = ${t1} đến ${I('t')} = ${t2} (đơn vị: m/s).`,ans:v,unit:'m/s',
