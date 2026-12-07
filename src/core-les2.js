@@ -248,7 +248,7 @@ const l7R=r=>{for(;;){const d=r.pick([2,3,4,5,6,8,9,10]),n=r.nz(-9,9);const q=Q(
 LX('nlc',7,2,'m7m-2-div','TH',r=>{const a=l7R(r),b=l7R(r),v=qdiv(a,b);
   return mkTxt(r,{stem:`Kết quả của phép tính ${l7Q(a)} : ${l7P(b)} là`,correct:qh(v),wrongs:[qh(qmul(a,b)),qh(Q(-v[0],v[1])),qh(qdiv(b,a)),qh(qadd(v,[1,1]))].filter(w=>w!==qh(v)),sol:`${l7Q(a)} : ${l7P(b)} = ${l7Q(a)}·${l7P(Q(b[1],b[0]))} = ${qh(v)}.`,chk:()=>true})});
 LX('nlc',7,2,'m7m-2-sum','TH',r=>{const a=l7R(r),b=l7R(r),c=l7R(r),v=qadd(qsub(a,b),c);
-  return mkTxt(r,{stem:`Giá trị của biểu thức ${l7Q(a)} ${MINUS} ${l7P(b)} + ${l7P(c)} là`,correct:qh(v),wrongs:[qh(qadd(qadd(a,b),c)),qh(qsub(qsub(a,b),c)),qh(Q(-v[0],v[1])),qh(qadd(v,[1,2]))].filter(w=>w!==qh(v)),sol:`= ${qh(qsub(a,b))} + ${l7P(c)} = ${qh(v)}.`,chk:()=>true})});
+  return mkTxt(r,{stem:`Giá trị của biểu thức ${l7Q(a)} ${MINUS} ${l7P(b)} + ${l7P(c)} là`,correct:qh(v),wrongs:[qh(qadd(qadd(a,b),c)),qh(qsub(qsub(a,b),c)),qh(Q(-v[0],v[1])),qh(qadd(v,[1,2])),qh(qsub(v,[1,2])),qh(qadd(v,[1,1]))].filter(w=>w!==qh(v)),sol:`= ${qh(qsub(a,b))} + ${l7P(c)} = ${qh(v)}.`,chk:()=>true})});
 LX('ds',7,2,'ds7m-2-ops','TH',r=>{const a=l7R(r),b=l7R(r);if(!qsub(a,b)[0])return T.ds['ds7m-2-ops'].gen(r);const s=qadd(a,b),d=qsub(a,b),p=qmul(a,b),q=qdiv(a,b),bad=x=>qh(qadd(x,[1,1]));
   return mkDS(r,{stem:`Cho ${I('x')} = ${l7Q(a)} và ${I('y')} = ${l7Q(b)}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('x')} + ${I('y')} = ${qh(s)}.`,f:`${I('x')} + ${I('y')} = ${bad(s)}.`,why:`${l7Q(a)} + ${l7P(b)} = ${qh(s)}.`},
@@ -259,7 +259,7 @@ LX('ds',7,2,'ds7m-2-ops','TH',r=>{const a=l7R(r),b=l7R(r);if(!qsub(a,b)[0])retur
 LX('nlc',7,4,'m7m-4-x','TH',r=>{const a=l7R(r),x=l7R(r),b=qadd(x,a);
   return mkTxt(r,{stem:`Giá trị của ${I('x')} thoả mãn ${I('x')} + ${l7P(a)} = ${l7Q(b)} là`,correct:qh(x),wrongs:[...new Set([qh(qadd(b,a)),qh(Q(-x[0],x[1])),qh(qadd(x,[1,1])),qh(qsub(x,[1,1])),qh(qmul(x,[2,1]))])].filter(w=>w!==qh(x)),sol:`Chuyển vế: ${I('x')} = ${l7Q(b)} ${MINUS} ${l7P(a)} = ${qh(x)}.`,chk:()=>true})});
 LX('nlc',7,4,'m7m-4-order','TH',r=>{const a=r.int(2,9),b=l7R(r),c=r.pick([2,3,4]),d=l7R(r);const v=qadd(Q(a),qmul(b,qdiv([c,1],[1,1]))),w=qsub(v,d);
-  return mkTxt(r,{stem:`Giá trị của biểu thức ${a} + ${l7P(b)}·${c} ${MINUS} ${l7P(d)} là`,correct:qh(w),wrongs:[qh(qsub(qmul(qadd(Q(a),b),[c,1]),d)),qh(qadd(v,d)),qh(Q(-w[0],w[1])),qh(qadd(w,[1,1]))].filter(z=>z!==qh(w)),sol:`Nhân trước, cộng trừ sau: ${a} + ${qh(qmul(b,[c,1]))} ${MINUS} ${l7P(d)} = ${qh(w)}.`,chk:()=>true})});
+  return mkTxt(r,{stem:`Giá trị của biểu thức ${a} + ${l7P(b)}·${c} ${MINUS} ${l7P(d)} là`,correct:qh(w),wrongs:[qh(qsub(qmul(qadd(Q(a),b),[c,1]),d)),qh(qadd(v,d)),qh(Q(-w[0],w[1])),qh(qadd(w,[1,1])),qh(qsub(w,[1,1])),qh(qadd(w,[1,2]))].filter(z=>z!==qh(w)),sol:`Nhân trước, cộng trừ sau: ${a} + ${qh(qmul(b,[c,1]))} ${MINUS} ${l7P(d)} = ${qh(w)}.`,chk:()=>true})});
 LX('ds',7,4,'ds7m-4-move','TH',r=>{const a=l7R(r),b=l7R(r),x=qsub(b,a),c=l7R(r),y=qadd(b,c);
   return mkDS(r,{stem:`Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Nếu ${I('x')} + ${l7P(a)} = ${l7Q(b)} thì ${I('x')} = ${l7Q(b)} ${MINUS} ${l7P(a)}.`,f:`Nếu ${I('x')} + ${l7P(a)} = ${l7Q(b)} thì ${I('x')} = ${l7Q(b)} + ${l7P(a)}.`,why:`Chuyển một số hạng sang vế kia thì đổi dấu số hạng đó.`},
