@@ -3,7 +3,7 @@
    – trang mở không lỗi JavaScript;
    – đề kiểm tra: mọi lớp × mọi kì có đề, đáp án, ma trận; tải Word đề, đáp án, ma trận;
    – phiếu bài tập: mọi bài học của lớp 6 – 12 tạo được phiếu 10 câu; tải Word phiếu và đáp án;
-   – in A4: phiếu 10 câu một bài vừa 1 trang (lớp 6 – 9, phiếu không có hình);
+   – in A4: một số phiếu 10 câu một bài vừa 1 trang (wsPrintFit thu chữ khi cần);
    – điện thoại (390 px): không tràn ngang, nút và link bấm được cao từ 44 px.
    Chạy: node tools/thu-giao-dien.js   (sau src/build.sh). Ảnh, file Word lưu ở src/out/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs');
@@ -46,14 +46,14 @@ async function word(pg,id,label){
   await setRadio(pg,'grade',8);await pg.waitForTimeout(150);
   await word(pg,'wordExam','phiếu lớp 8');await word(pg,'wordKey','đáp án phiếu lớp 8');
 
-  console.log('In A4: phiếu 10 câu một bài');
-  for(const [g,l] of [[6,1],[7,1],[8,1],[9,1]]){
+  console.log('In A4: phiếu 10 câu một bài (các phiếu này phải vừa 1 trang)');
+  for(const [g,l] of [[6,1],[6,6],[8,1],[8,6]]){
     await setRadio(pg,'grade',g);await pg.waitForTimeout(150);
     await pg.evaluate(l=>{document.querySelectorAll('#lesBox input').forEach(e=>{const want=e.value===String(l);if(e.checked!==want){e.checked=want;e.dispatchEvent(new Event('change',{bubbles:true}))}})},l);
     await pg.click('#tabExam');await pg.emulateMedia({media:'print'});
     const f=path.join(OUT,`phieu-${g}-${l}.pdf`);await pg.pdf({path:f,format:'A4'});await pg.emulateMedia({media:'screen'});
     const pages=(fs.readFileSync(f).toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;
-    console.log('  lớp',g,'bài',l,pages,'trang');if(pages>1)warn(`phiếu 10 câu lớp ${g} bài ${l} in ra ${pages} trang`);
+    console.log('  lớp',g,'bài',l,pages,'trang');if(pages>1)fail(`phiếu 10 câu lớp ${g} bài ${l} in ra ${pages} trang`);
   }
   await pg.screenshot({path:path.join(OUT,'thu-giao-dien.png')});
 
@@ -62,10 +62,10 @@ async function word(pg,id,label){
   for(const mode of ['exam','ws']){
     await m.goto(PAGE);await m.waitForTimeout(400);await setRadio(m,'mode',mode);await m.waitForTimeout(300);
     const r=await m.evaluate(()=>{const over=document.documentElement.scrollWidth>innerWidth+1;
-      const small=[...document.querySelectorAll('a[href],button,.seg label,label.chk,summary')].filter(e=>{if(e.closest('.sheet,#examOut,#keyOut,#mxOut'))return false;const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(e).visibility!=='hidden'&&b.height<43.5}).map(e=>(e.innerText||e.getAttribute('aria-label')||e.id).trim().slice(0,25)+' '+Math.round(e.getBoundingClientRect().height)+'px');
+      const small=[...document.querySelectorAll('a[href],button,.seg label,.lesbox label,label.switch,summary')].filter(e=>{if(e.closest('.sheet,#examOut,#keyOut,#mxOut,p'))return false;/* link giữa câu chữ được miễn (WCAG 2.5.8) */const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(e).visibility!=='hidden'&&b.height<43.5}).map(e=>(e.innerText||e.getAttribute('aria-label')||e.id).trim().slice(0,25)+' '+Math.round(e.getBoundingClientRect().height)+'px');
       return{over,small}});
     if(r.over)fail(`điện thoại (${mode}): tràn ngang`);
-    if(r.small.length)warn(`điện thoại (${mode}): ${r.small.length} nút/link thấp hơn 44 px: ${r.small.slice(0,8).join('; ')}`);
+    if(r.small.length)fail(`điện thoại (${mode}): ${r.small.length} nút/link thấp hơn 44 px: ${r.small.slice(0,8).join('; ')}`);
     await m.screenshot({path:path.join(OUT,`dien-thoai-${mode}.png`)});
   }
   if(errs.length)fail('lỗi JavaScript: '+[...new Set(errs)].slice(0,5).join(' | '));
