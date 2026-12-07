@@ -143,13 +143,13 @@ DS7('ds7-pow',1,'TH',r=>{
 });
 DS7('ds7-abs',1,'NB',r=>{
   let x,y;do{x=Q(-r.int(1,9),r.pick([2,3,4,5,7]));y=Q(r.int(1,9),r.pick([2,3,4,5,7]))}while(Math.abs(qv(x))===Math.abs(qv(y)));
-  const bigX=Math.abs(qv(x))>Math.abs(qv(y)),nx=Q(-x[0],x[1]);
+  const bigX=Math.abs(qv(x))>Math.abs(qv(y)),nx=Q(-x[0],x[1]),ny=Q(-y[0],y[1]);
   return mkDS(r,{stem:`Cho hai số hữu tỉ ${I('x')} = ${qh(x)} và ${I('y')} = ${qh(y)}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Số đối của ${I('x')} là ${qh(nx)}.`,f:`Số đối của ${I('x')} là ${qh(x)}.`,why:`Số đối của ${qh(x)} là ${qh(nx)}.`},
-    {t:`${I('x')} + ${I('y')} = ${qh(qadd(x,y))}.`,f:`${I('x')} + ${I('y')} = ${qh(qadd(nx,y))}.`,why:`${I('x')} + ${I('y')} = ${qh(x)} + ${qh(y)} = ${qh(qadd(x,y))}.`},
+    {t:`${I('x')} ${bigX?'&lt;':'>'} ${qh(ny)}.`,f:`${I('x')} ${bigX?'>':'&lt;'} ${qh(ny)}.`,why:`Số đối của ${I('y')} là ${qh(ny)}. Hai số âm ${qh(x)} và ${qh(ny)}: so sánh ${qh(nx)} với ${qh(y)} (bỏ dấu trừ) rồi đổi chiều, được ${qh(x)} ${bigX?'&lt;':'>'} ${qh(ny)}.`},
     {t:`${I('x')} &lt; ${I('y')}.`,f:`${I('x')} > ${I('y')}.`,why:`${I('x')} là số âm, ${I('y')} là số dương nên ${I('x')} &lt; ${I('y')}.`},
     {t:`Trên trục số, điểm biểu diễn số ${I('x')} nằm bên trái gốc ${I('O')}.`,f:`Trên trục số, điểm biểu diễn số ${I('x')} nằm bên phải gốc ${I('O')}.`,why:`${I('x')} &lt; 0 nên điểm biểu diễn ${I('x')} nằm bên trái gốc ${I('O')}.`}
-  ],chk:()=>qv(x)<0&&qv(y)>0&&qv(qadd(x,y))!==qv(qadd(nx,y))});
+  ],chk:()=>qv(x)<0&&qv(y)>0&&(bigX?qv(x)<qv(ny):qv(x)>qv(ny))});
 });
 /* Chương II: Số thực */
 const SQR_IRR=[2,3,5,6,7,10,11,12,13,15],SQR_RAT=[4,9,16,25,36,49];
