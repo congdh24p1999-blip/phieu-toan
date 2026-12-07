@@ -392,7 +392,7 @@ TLNP9('t9p-23-vote','NB',[23],r=>{
 NP9('k9p-23-rain','TH',[23],r=>{
   const n=r.pick([20,25,30,40,50]);
   for(;;){const a=r.int(3,n-4),b=r.int(2,n-a-2),c=n-a-b;if(c<1)continue;const p=(b+c)/n;if(!isInt(p*100))continue;
-    return mkNum(r,{stem:`Theo dõi thời tiết tại một điểm du lịch trong ${n} ngày, người ta thu được bảng sau:<div class="figure">${tableHTML(['Thời tiết','Không mưa','Mưa nhỏ','Mưa to'],[['Số ngày',a,b,c]])}</div>Ước lượng xác suất để một ngày có mưa ở điểm du lịch này là`,correct:p,cands:[a/n,b/n,c/n,1-c/n],ok:x=>x>0&&x<1,step:1/n,f:v=>dP9(r2(v)),
+    return mkNum(r,{stem:`Theo dõi thời tiết tại một điểm du lịch trong ${n} ngày, người ta thu được bảng sau:<div class="figure">${tableHTML(['Thời tiết','Không mưa','Mưa nhỏ','Mưa to'],[['Số ngày',a,b,c]])}</div>Ước lượng xác suất để một ngày có mưa ở điểm du lịch này là`,correct:r2(p),cands:[a/n,b/n,c/n,1-c/n].map(r2),ok:x=>x>0&&x<1,step:1/n,f:v=>dP9(r2(v)),
       sol:`Số ngày có mưa: ${b} + ${c} = ${b+c}; xác suất ≈ ${fr(b+c,n)} ≈ ${dP9(r2(p))}.`,chk:()=>isInt(p*100)})}
 });
 

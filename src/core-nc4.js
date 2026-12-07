@@ -151,7 +151,7 @@ NCq('tln','t7n4-1-int',7,1,1,'VDC',[2],r=>{
   for(;;){const a=r.int(2,5),c=r.int(-3,3),k=r.pick([6,8,10,12,15,18,20]),b=a*c+k*(r.chance(.5)?1:-1);if(b===0)continue;
     const D=ncDivs(Math.abs(b-a*c)),N=2*D.length,dn=c===0?I('n'):`${I('n')} ${c<0?MINUS:'+'} ${Math.abs(c)}`;
     return{kind:'tln',stem:`Có bao nhiêu số nguyên ${I('n')} để ${fr(`${a}${I('n')} ${b<0?MINUS:'+'} ${Math.abs(b)}`,`${I('n')} ${c<0?MINUS:'+'} ${Math.abs(c)}`).replace(` ${MINUS} 0<`,'<').replace(` + 0<`,'<')} là số nguyên?`,ans:(N),
-      sol:`${fr(`${a}${I('n')} ${b<0?MINUS:'+'} ${Math.abs(b)}`,dn)} = ${a} + ${fr(sg(b-a*c),dn)}; cần ${dn} là ước của ${sg(b-a*c)}. ${sg(b-a*c)} có ${D.length} ước dương nên có ${N} ước nguyên, tương ứng ${N} giá trị của ${I('n')}.`,
+      sol:`${fr(`${a}${I('n')} ${b<0?MINUS:'+'} ${Math.abs(b)}`,dn)} = ${a} ${b-a*c<0?MINUS:'+'} ${fr(Math.abs(b-a*c),dn)}; cần ${dn} là ước của ${sg(b-a*c)}. ${sg(b-a*c)} có ${D.length} ước dương nên có ${N} ước nguyên, tương ứng ${N} giá trị của ${I('n')}.`,
       chk:()=>{let m=0;for(let n=-200;n<=200;n++){if(n+c===0)continue;if((a*n+b)%(n+c)===0)m++}return m===N}}}
 });
 NCq('tln','t7n4-33-prime',7,2,9,'VDC',[32,33],r=>{

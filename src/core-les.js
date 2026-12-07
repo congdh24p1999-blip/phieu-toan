@@ -90,7 +90,7 @@ LX('tln',6,23,'t6l-23-x','TH',r=>{const b=r.int(2,9),d=r.int(2,6),a=r.nz(-9,9),c
   return{kind:'tln',stem:`Tìm số nguyên x, biết ${fr(sg(a),b)} = ${fr(I('x'),b*d)}.`,ans:c,unit:'',sol:`${sg(a)}·${b*d} = ${b}·x nên x = ${sg(c)}.`,chk:()=>a*b*d===b*c}});
 /* Bài 25: Phép cộng, phép trừ phân số */
 LX('tln',6,25,'t6l-25-x','TH',r=>{for(;;){const p=Q(r.nz(-9,9),r.pick([2,3,4,6])),q=Q(r.nz(-9,9),r.pick([2,4,8])),x=qadd(p,q);if(x[1]>4)continue;
-  return{kind:'tln',stem:`Tìm x, biết x ${MINUS} ${qh(p)} = ${qh(q)} (viết kết quả dưới dạng số thập phân).`,ans:x[0]/x[1],unit:'',sol:`x = ${qh(q)} + ${qh(p)} = ${qh(x)} = ${fmt(x[0]/x[1])}.`,chk:()=>true}}});
+  return{kind:'tln',stem:`Tìm x, biết x ${MINUS} ${p[0]<0?`(${qh(p)})`:qh(p)} = ${qh(q)} (viết kết quả dưới dạng số thập phân).`,ans:x[0]/x[1],unit:'',sol:`x = ${qh(q)} + ${qh(p)} = ${qh(x)} = ${fmt(x[0]/x[1])}.`,chk:()=>true}}});
 /* Bài 29: Tính toán với số thập phân */
 LX('tln',6,29,'t6l-29-shop','TH',r=>{const a=r.int(2,5),p=r.int(105,395)/10,b=r.int(2,6),q=r.int(15,95)/10,v=Math.round((a*p+b*q)*10)/10;
   return{kind:'tln',stem:`Mẹ mua ${a} kg thịt, giá ${fmt(p)} nghìn đồng/kg (đã giảm giá) và ${b} kg rau, giá ${fmt(q)} nghìn đồng/kg. Mẹ phải trả bao nhiêu nghìn đồng?`,ans:v,unit:'nghìn đồng',sol:`${a}·${fmt(p)} + ${b}·${fmt(q)} = ${fmt(Math.round(a*p*10)/10)} + ${fmt(Math.round(b*q*10)/10)} = ${fmt(v)} (nghìn đồng).`,chk:()=>true}});

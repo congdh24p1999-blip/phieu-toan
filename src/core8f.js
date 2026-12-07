@@ -71,6 +71,6 @@ TL8('tl8-7-vdc3',7,'VDC','alg',r=>{
     {pts:.5,html:`Cho phương trình ${eq} (${mm} là tham số). Giải phương trình khi ${mm} = ${sg(m0)}.`},
     {pts:.5,html:`Tìm tất cả các giá trị nguyên của ${mm} để phương trình có nghiệm duy nhất và nghiệm đó là số nguyên.`}],
     sol:[ptxt([[`Với ${mm} = ${sg(m0)}: ${sg(m0-p)}${X8} = ${sg(m0+q)}.`,.25],[`${Fx(Q(m0+q,m0-p))}.`,.25]]),
-      ptxt([[`Phương trình có nghiệm duy nhất khi ${mm} ≠ ${sg(p)}, khi đó ${X8} = ${fr(`${mm} ${sT(q)}`,`${mm} ${sT(-p)}`)} = 1 + ${fr(sg(s),`${mm} ${sT(-p)}`)}.`,.25],[`${X8} nguyên ⟺ ${mm} ${sT(-p)} là ước của ${sg(s)} ⟺ ${mm} ∈ {${SETS(ms)}}.`,.25]])],
+      ptxt([[`Phương trình có nghiệm duy nhất khi ${mm} ≠ ${sg(p)}, khi đó ${X8} = ${fr(`${mm} ${sT(q)}`,`${mm} ${sT(-p)}`)} = 1 ${s<0?MINUS:'+'} ${fr(Math.abs(s),`${mm} ${sT(-p)}`)}.`,.25],[`${X8} nguyên ⟺ ${mm} ${sT(-p)} là ước của ${sg(s)} ⟺ ${mm} ∈ {${SETS(ms)}}.`,.25]])],
     chk:()=>ms.every(m=>m!==p&&Number.isInteger((m+q)/(m-p)))&&m0!==p};
 });
