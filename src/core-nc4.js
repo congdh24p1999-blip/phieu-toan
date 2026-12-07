@@ -147,7 +147,7 @@ NCq('tln','t7n4-26-poly',7,2,7,'VDC',[25,26],r=>{
       sol:`${I('c')} = ${I('P')}(0) = ${sg(c)}; ${I('a')} + ${I('b')} + ${I('c')} = ${sg(P(1))}, ${I('a')} ${MINUS} ${I('b')} + ${I('c')} = ${sg(P(-1))} ⟹ ${I('a')} = ${sg(a)}, ${I('b')} = ${sg(b)}. ${I('P')}(${sg(t)}) = ${sg(P(t))}.`,
       chk:()=>(P(1)+P(-1)-2*P(0))/2===a&&(P(1)-P(-1))/2===b}}
 });
-NCq('tln','t7n4-1-int',7,1,1,'VDC',[1,2],r=>{
+NCq('tln','t7n4-1-int',7,1,1,'VDC',[2],r=>{
   for(;;){const a=r.int(2,5),c=r.int(-3,3),k=r.pick([6,8,10,12,15,18,20]),b=a*c+k*(r.chance(.5)?1:-1);if(b===0)continue;
     const D=ncDivs(Math.abs(b-a*c)),N=2*D.length,dn=c===0?I('n'):`${I('n')} ${c<0?MINUS:'+'} ${Math.abs(c)}`;
     return{kind:'tln',stem:`Có bao nhiêu số nguyên ${I('n')} để ${fr(`${a}${I('n')} ${b<0?MINUS:'+'} ${Math.abs(b)}`,`${I('n')} ${c<0?MINUS:'+'} ${Math.abs(c)}`).replace(` ${MINUS} 0<`,'<').replace(` + 0<`,'<')} là số nguyên?`,ans:(N),

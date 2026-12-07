@@ -8,6 +8,17 @@ const pw7=(q,n)=>{let p=Q(1);for(let i=0;i<n;i++)p=qmul(p,q);return p};
 const pqh7=q=>q[0]<0||q[1]>1?`(${qh(q)})`:qh(q);
 
 /* ===================== Bài 1: Tập hợp các số hữu tỉ ===================== */
+/* Theo tình huống mở đầu Bài 1 (SGK trang 5): chỉ số WHtR = vòng bụng : chiều cao, so với bảng ngưỡng */
+const WHTR7=[[0.42,'Gầy'],[0.52,'Tốt'],[0.57,'Hơi béo'],[0.63,'Thừa cân'],[Infinity,'Béo phì']];
+N7x('m7h-1-whtr',1,'TH',[1],r=>{
+  const want=r.int(0,4);
+  for(;;){const h=r.int(150,185),w=r.int(60,118),v=w/h;
+    if(WHTR7.some(([b])=>Math.abs(v-b)<0.006))continue;
+    const i=WHTR7.findIndex(([b])=>v<=b);if(i!==want)continue;const ok=WHTR7[i][1],ap=fmt(Math.round(v*1000)/1000);
+    return mkTxt(r,{stem:`Chỉ số WHtR của một người đàn ông trưởng thành bằng tỉ số giữa số đo vòng bụng và số đo chiều cao. Theo bảng: Gầy (WHtR ≤ 0,42); Tốt (0,42 &lt; WHtR ≤ 0,52); Hơi béo (0,52 &lt; WHtR ≤ 0,57); Thừa cân (0,57 &lt; WHtR ≤ 0,63); Béo phì (WHtR > 0,63). Ông Bình cao ${h} cm, vòng bụng ${w} cm. Theo chỉ số WHtR, ông Bình thuộc nhóm`,
+      correct:ok,wrongs:r.shuffle(WHTR7.map(x=>x[1]).filter(x=>x!==ok)).slice(0,3),
+      sol:`WHtR = ${fr(w,h)} ≈ ${ap}. So sánh với các ngưỡng trong bảng: ${i?fmt(WHTR7[i-1][0])+' &lt; ':''}${ap}${i<4?' ≤ '+fmt(WHTR7[i][0]):''}, nên ông Bình thuộc nhóm ${ok}.`,chk:()=>i>=0})}
+});
 N7x('m7h-1-belong',1,'NB',[1],r=>{
   const a=r.int(1,9),b=r.pick([2,3,4,5,7]),n=r.int(2,9),t=r.chance(.6);if(gcd(a,b)!==1)return T.nlc['m7h-1-belong'].gen(r);
   const TR=[`${MINUS}${fr(a,b)} ∈ ℚ`,`${MINUS}${n} ∈ ℚ`,`0 ∈ ℚ`,`${fr(a,b)} ∉ ℤ`,`${n} ∈ ℤ`],FA=[`${MINUS}${fr(a,b)} ∈ ℤ`,`${MINUS}${n} ∉ ℚ`,`0 ∉ ℚ`,`${fr(a,b)} ∈ ℕ`,`${MINUS}${n} ∈ ℕ`];
@@ -49,7 +60,7 @@ TLN7x('t7h-1-count',1,'TH',[1],r=>{
     return{kind:'tln',stem:`Có bao nhiêu số nguyên ${I('x')} để số hữu tỉ ${fr(I('x'),b)} thoả mãn ${sg(p[0])} < ${fr(I('x'),b)} < ${fr(c,d)}?`,ans:cnt,unit:'',
       sol:`Nhân với ${b} > 0: ${sg(lo)} < x < ${fmt(hi)}; các số nguyên x từ ${sg(lo+1)} đến ${sg(Math.ceil(hi)-1)}: có ${cnt} số.`,chk:()=>cnt===Math.ceil(hi)-1-lo}}
 });
-TLN7x('t7h-1-temp',1,'VD',[1],r=>{
+TLN7x('t7h-1-temp',1,'VD',[2],r=>{
   const C=['Hà Nội','Sa Pa','Mộc Châu','Moscow','Seoul'],v=[r.int(5,15)*10+r.int(0,9),-r.int(1,8)*10-r.int(0,9),r.int(10,40),-r.int(50,150),r.int(-30,30)].map(x=>x/10),mx=Math.max(...v),mn=Math.min(...v),d=Math.round((mx-mn)*10)/10;
   return{kind:'tln',stem:`Nhiệt độ lúc 6 giờ sáng của một số nơi trong cùng một ngày: ${C.map((c,i)=>`${c}: ${dec(v[i],1)} °C`).join('; ')}. Nhiệt độ cao nhất hơn nhiệt độ thấp nhất bao nhiêu độ C?`,ans:d,unit:'°C',
     sol:`Cao nhất ${dec(mx,1)} °C, thấp nhất ${dec(mn,1)} °C. Hiệu: ${dec(mx,1)} − (${dec(mn,1)}) = ${dec(d,1)} (°C).`,chk:()=>Math.abs(d-(mx-mn))<1e-9&&String(d).length<=4};

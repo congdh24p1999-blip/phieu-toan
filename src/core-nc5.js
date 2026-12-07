@@ -94,7 +94,7 @@ NCq('ds','ds7n5-12-bis',7,1,4,'VD',[12],r=>{
       {t:`${ANG('BDC')} = ${bdc}${DEG}.`,f:`${ANG('BDC')} = ${adc}${DEG}.`,why:`${ANG('BDC')} = 180${DEG} ${MINUS} ${ANG('ADC')} = ${bdc}${DEG}.`}],chk:()=>adc+bdc===180})}
 });
 /* Bài 20, 21: dãy tỉ số bằng nhau với một tổ hợp tuyến tính */
-NCq('ds','ds7n5-21-chain',7,2,6,'VD',[20,21],r=>{
+NCq('ds','ds7n5-21-chain',7,2,6,'VD',[21],r=>{
   for(;;){const a=r.int(2,7),b=r.int(2,8),c=r.int(2,9),k=r.nz(-6,8),s=a-b+c;if(s===0||a===b||b===c||a===c)continue;
     const x=a*k,y=b*k,z=c*k,M=x-y+z;
     return mkDS(r,{stem:`Cho ba số ${I('x')}, ${I('y')}, ${I('z')} thoả mãn ${fr(I('x'),a)} = ${fr(I('y'),b)} = ${fr(I('z'),c)} và ${I('x')} ${MINUS} ${I('y')} + ${I('z')} = ${sg(M)}. Xét tính đúng sai của các khẳng định sau:`,items:[
@@ -140,7 +140,7 @@ NCq('nlc','m7n5-37-tank',7,2,10,'VD',[36,37],r=>{
 
 /* ============================ LỚP 8 (học kì II) ============================ */
 /* Bài 21 – 23: rút gọn phân thức, giá trị nguyên */
-NCq('ds','ds8n5-23-frac',8,2,6,'VD',[21,22,23],r=>{
+NCq('ds','ds8n5-23-frac',8,2,6,'VD',[23],r=>{
   const a=r.int(1,4),v=r.pick([1,2,3,4,5,6].filter(x=>x!==a)),Pv=Q(4*a*v,v*v-a*a);
   let n=0;const xs=[];for(let x=-60;x<=60;x++){if(x===a||x===-a)continue;if((4*a*x)%(x*x-a*a)===0){n++;xs.push(x)}}
   const X=I('x'),X2=`${X}${sup(2)}`;
