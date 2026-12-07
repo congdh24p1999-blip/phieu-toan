@@ -89,7 +89,7 @@ LX('ds',6,21,'ds6l-21-axis','NB',r=>mkDS(r,{stem:'Xét tính đúng sai của c�
 LX('tln',6,23,'t6l-23-x','TH',r=>{const b=r.int(2,9),d=r.int(2,6),a=r.nz(-9,9),c=a*d;
   return{kind:'tln',stem:`Tìm số nguyên x, biết ${fr(sg(a),b)} = ${fr(I('x'),b*d)}.`,ans:c,unit:'',sol:`${sg(a)}·${b*d} = ${b}·x nên x = ${sg(c)}.`,chk:()=>a*b*d===b*c}});
 /* Bài 25: Phép cộng, phép trừ phân số */
-LX('tln',6,25,'t6l-25-x','TH',r=>{for(;;){const p=Q(r.nz(-9,9),r.pick([2,3,4,6])),q=Q(r.nz(-9,9),r.pick([2,4,8])),x=qadd(p,q);if(x[1]>4)continue;
+LX('tln',6,25,'t6l-25-x','TH',r=>{for(;;){const p=Q(r.nz(-9,9),r.pick([2,3,4,6])),q=Q(r.nz(-9,9),r.pick([2,4,8])),x=qadd(p,q);if(![1,2,4].includes(Math.abs(x[1])))continue;
   return{kind:'tln',stem:`Tìm x, biết x ${MINUS} ${p[0]<0?`(${qh(p)})`:qh(p)} = ${qh(q)} (viết kết quả dưới dạng số thập phân).`,ans:x[0]/x[1],unit:'',sol:`x = ${qh(q)} + ${qh(p)} = ${qh(x)} = ${fmt(x[0]/x[1])}.`,chk:()=>true}}});
 /* Bài 29: Tính toán với số thập phân */
 LX('tln',6,29,'t6l-29-shop','TH',r=>{const a=r.int(2,5),p=r.int(105,395)/10,b=r.int(2,6),q=r.int(15,95)/10,v=Math.round((a*p+b*q)*10)/10;
@@ -315,12 +315,12 @@ LX('tln',9,25,'t9l-25-noret','TH',r=>{const n=r.int(4,9);
   return{kind:'tln',stem:`Một hộp có ${n} tấm thẻ đánh số từ 1 đến ${n}. Rút lần lượt hai tấm thẻ (không trả lại) và ghi số theo thứ tự rút. Không gian mẫu có bao nhiêu phần tử?`,ans:n*(n-1),unit:'',sol:`Lần đầu ${n} cách, lần sau ${n-1} cách: ${n}·${n-1} = ${n*(n-1)}.`,chk:()=>true}});
 LX('tln',9,25,'t9l-25-ret','TH',r=>{const n=r.int(3,9);
   return{kind:'tln',stem:`Một hộp có ${n} quả bóng đánh số từ 1 đến ${n}. Lấy ngẫu nhiên một quả, ghi số rồi trả lại hộp, sau đó lấy tiếp một quả và ghi số. Không gian mẫu có bao nhiêu phần tử?`,ans:n*n,unit:'',sol:`Mỗi lần có ${n} kết quả: ${n}·${n} = ${n*n}.`,chk:()=>true}});
-LX('tln',9,25,'t9l-25-pair','TH',r=>{const n=r.int(5,10);
+LX('tln',9,25,'t9l-25-pair','TH',r=>{const n=r.int(4,7);
   return{kind:'tln',stem:`Lớp có ${n} bạn đăng kí tham gia câu lạc bộ cờ vua. Cô giáo chọn ngẫu nhiên 2 bạn đi thi đấu. Không gian mẫu có bao nhiêu phần tử?`,ans:lxC2(n),unit:'',sol:`Số cặp 2 bạn: ${n}·${n-1} : 2 = ${lxC2(n)}.`,chk:()=>true}});
 LX('tln',9,25,'t9l-25-two','TH',r=>{const a=r.int(2,5),b=r.int(2,6);
   return{kind:'tln',stem:`Túi thứ nhất có ${a} tấm thẻ đánh số 1 đến ${a}, túi thứ hai có ${b} tấm thẻ đánh số 1 đến ${b}. Lấy ngẫu nhiên từ mỗi túi một tấm thẻ. Không gian mẫu có bao nhiêu phần tử?`,ans:a*b,unit:'',sol:`Mỗi kết quả là cặp (i; j): ${a}·${b} = ${a*b}.`,chk:()=>true}});
 LX('tln',9,25,'t9l-25-row','TH',r=>{const t=r.chance(.5);
-  return{kind:'tln',stem:t?'Xếp ngẫu nhiên ba bạn An, Bình, Chi thành một hàng ngang. Không gian mẫu có bao nhiêu phần tử?':'Xếp ngẫu nhiên bốn bạn An, Bình, Chi, Dũng thành một hàng ngang. Không gian mẫu có bao nhiêu phần tử?',ans:t?6:24,unit:'',sol:t?'3·2·1 = 6.':'4·3·2·1 = 24.',chk:()=>true}});
+  return{kind:'tln',stem:t?'Xếp ngẫu nhiên ba bạn An, Bình, Chi thành một hàng ngang. Không gian mẫu có bao nhiêu phần tử?':'Xếp ngẫu nhiên ba bạn Mai, Việt, Lan ngồi trên một chiếc ghế dài. Không gian mẫu có bao nhiêu phần tử?',ans:6,unit:'',sol:t?'Liệt kê: ABC, ACB, BAC, BCA, CAB, CBA (A: An, B: Bình, C: Chi), có 6 phần tử.':'Liệt kê: MVL, MLV, VML, VLM, LMV, LVM, có 6 phần tử.',chk:()=>true}});
 LX('ds',9,25,'ds9l-25-omega','NB',r=>mkDS(r,{stem:'Gieo một đồng xu (S: sấp, N: ngửa) và một con xúc xắc. Xét tính đúng sai của các khẳng định sau:',items:[
   {t:'Đây là một phép thử ngẫu nhiên.',f:'Đây không phải là phép thử ngẫu nhiên.',why:'Không biết trước kết quả.'},
   {t:'Không gian mẫu có 12 phần tử.',f:'Không gian mẫu có 8 phần tử.',why:'2·6 = 12.'},
