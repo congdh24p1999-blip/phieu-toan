@@ -6,12 +6,15 @@ name: Kiểm tra trước khi xuất bản
 on:
   push:
     branches: [main]
+  # Pull request vào main: chỉ chạy kiểm tra, không xuất bản.
+  pull_request:
+    branches: [main]
   workflow_dispatch: {}
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: { group: kiem-tra, cancel-in-progress: true }
+concurrency: { group: 'kiem-tra-${{ github.event_name }}-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   kiem-tra:
     runs-on: ubuntu-latest
@@ -43,6 +46,7 @@ jobs:
         run: node tools/thu-giao-dien.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
+        if: github.event_name != 'pull_request'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: echo "mode=$(gh api repos/${{ github.repository }}/pages --jq .build_type 2>/dev/null || echo none)" >> "$GITHUB_OUTPUT"
       - name: Gom các file của trang
