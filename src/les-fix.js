@@ -20,7 +20,8 @@ const LES_FIX={
      'm7n5-26-coef':[27],'tl7-7-noroot':[27],'tl7-7-sum':[27],'tl7n4-28-poly':[28],'tl7n5-28-root':[28],'tl7-7-muldiv':[28],'tl7-8-dice':[30],
      'ds7-9-stat':[34],'ds7n5-33-side':[34],'ds7n5-32-obl':[32],'tl7-9-right':[32],'t7n4-33-prime':[33],'m7-9-concur':[35],'m7-9-def':[35],'ds7x-35-conc':[35],'ds7i-35-iso':[35],
      'm7-10-def':[37],'ds7-10-stat':[37]},
-  8:{'ds-poly-op':[4],'tln-c1-garden':[4],'tl-garden':[4],'tl8nc-4-garden':[4],'k8n2-9-roots':[9],'ds8n2-8-sym':[8],'tln-c2-sumprod':[8],'tln-c2-root':[9],
+  8:{'m8-9-area':[36],'t8-9-area':[36],/* 12/2026: tỉ số diện tích hai tam giác đồng dạng là bài tập 9.27 của Bài 36 */
+     'ds-poly-op':[4],'tln-c1-garden':[4],'tl-garden':[4],'tl8nc-4-garden':[4],'k8n2-9-roots':[9],'ds8n2-8-sym':[8],'tln-c2-sumprod':[8],'tln-c2-root':[9],
      'c2-cubes':[8],'k8n2-8-cube':[8],'ds-cube':[8],'ds8m-78-hdt':[8],'t8m-78-diff':[8],'tl8m-78-simpl':[8],'tl8n2-14-tile':[14],'tl-quad-real':[12],'tl8nc-11-trap':[11],
      'c3-stmt-true':[14],'c3-stmt-false':[14],'t8n2-15-pgram':[15],'tl-geo-pdpar':[13],'tl-geo-isos':[13],'tl8n2-12-third':[16],'ds8n2-13-rect':[14],'tl-geo-rhombus':[14],'tl-geo-rhombus2':[14],
      'tl8n2-17-sq':[17],'t8n2-17-de':[17],'tl8x-17-bis':[17],'tl8-6-min':[23],'ds8-6-ops':[24],'tl8-6-expr':[24],'tl8n4-26-boat':[26],
