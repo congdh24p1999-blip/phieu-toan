@@ -51,6 +51,7 @@ Cần Node.js (≥ 18) và Python 3.
 | `core-nc5.js` | Đề Nâng cao, đợt 5 (12/2026): 61 dạng vận dụng, vận dụng cao lớp 6 – 12 cho các vị trí câu khó mà 100 mã đề vẫn ra cùng một bài, và cho các câu đúng/sai, nhiều lựa chọn trước phải lùi về mức thông hiểu (lớp 10 tập hợp, chi phí nhỏ nhất, giải tam giác, nhị thức Newton; lớp 11 lượng giác, cấp số, mẫu ghép nhóm, giới hạn, mũ – lôgarit, hình lập phương, góc nhị diện; lớp 12 tiệm cận, toạ độ, tích phân, ra-đa, Bayes…). Ghép sau `core-nc4.js`. |
 | `core9ext.js` | Danh sách câu mở rộng (ngoài SGK) và ghi chú |
 | `core9les.js` | Đối chiếu mỗi dạng câu với bài học SGK Kết nối tri thức |
+| `les-fix.js` | Chỉnh bài học cho dạng gắn nhiều bài (12/2026): phiếu 1 bài chỉ lấy dạng làm được với kiến thức đến bài đó. `LES_FIX` ghi bài đúng của từng dạng; `LES_KEEP` là các bài tạm giữ dạng cũ vì nếu bỏ thì phiếu lặp trên 15% (cần thêm dạng thay thế rồi mới xoá khỏi danh sách). Ghép ngay sau `core9les.js`. |
 | `docx.js` | Xuất file Word (.docx): chuyển trang đề/đáp án sang Word, công thức thành công thức Word, hình vẽ thành ảnh |
 | `core9ws.js` | Phiếu bài tập: chọn dạng câu theo bài học, chia loại câu, hạn chế lặp (ghép sau `core3.js`) |
 | `core3.js` | Cấu trúc đề, ma trận, mức độ, cách chọn dạng câu — **phải đứng cuối** |
