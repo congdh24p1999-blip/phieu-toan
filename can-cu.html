@@ -168,7 +168,7 @@ ul.plain li{max-width:66ch}
         <li><p><b>Mỗi câu tự kiểm ngay khi tạo đề.</b> Số liệu hợp lệ; câu nhiều lựa chọn có 4 phương án khác nhau; câu Đúng – Sai có cả ý đúng lẫn ý sai. Khoảng một nửa số câu còn được tính lại đáp án bằng cách độc lập (ví dụ thay nghiệm vào phương trình); câu lí thuyết, nhận biết không có bước này. Câu không đạt được sinh lại với số liệu khác. Kết quả hiện ở dòng “Đã tự kiểm tra” ngay trên đề.</p></li>
         <li><p><b>Ma trận, bản đặc tả lập từ chính đề đang xem</b> nên luôn khớp với đề in ra.</p></li>
       </ol>
-      <p style="margin-top:14px">Mỗi lần cập nhật, GitHub tự chạy bộ kiểm thử: dựng thử hàng nghìn đề ở mọi lớp, độ khó và sinh thử mỗi dạng câu 120 lần. Có lỗi thì trang không được cập nhật.</p>
+      <p style="margin-top:14px">Mỗi lần cập nhật, GitHub tự chạy bộ kiểm thử: dựng thử hàng nghìn đề ở mọi lớp, độ khó và sinh thử mỗi dạng câu 500 lần. Có lỗi thì trang không được cập nhật.</p>
     </section>
 
     <section id="ngan-hang" aria-labelledby="h-ngan-hang">
@@ -178,16 +178,16 @@ ul.plain li{max-width:66ch}
         <table>
           <thead><tr><th scope="col">Lớp</th><th scope="col">Nhiều lựa chọn</th><th scope="col">Đúng – Sai</th><th scope="col">Trả lời ngắn</th><th scope="col">Tự luận</th><th scope="col">Tổng</th></tr></thead>
           <tbody>
-            <tr><td>Lớp 6</td><td>211</td><td>93</td><td>140</td><td>89</td><td>533</td></tr>
-            <tr><td>Lớp 7</td><td>189</td><td>82</td><td>119</td><td>88</td><td>478</td></tr>
-            <tr><td>Lớp 8</td><td>209</td><td>69</td><td>148</td><td>95</td><td>521</td></tr>
-            <tr><td>Lớp 9</td><td>159</td><td>69</td><td>116</td><td>108</td><td>452</td></tr>
-            <tr><td>Lớp 10</td><td>169</td><td>75</td><td>100</td><td>81</td><td>425</td></tr>
-            <tr><td>Lớp 11</td><td>226</td><td>64</td><td>130</td><td>73</td><td>493</td></tr>
-            <tr><td>Lớp 12</td><td>133</td><td>41</td><td>79</td><td>48</td><td>301</td></tr>
+            <tr><td>Lớp 6</td><td>223</td><td>106</td><td>159</td><td>111</td><td>599</td></tr>
+            <tr><td>Lớp 7</td><td>201</td><td>95</td><td>132</td><td>101</td><td>529</td></tr>
+            <tr><td>Lớp 8</td><td>219</td><td>76</td><td>152</td><td>98</td><td>545</td></tr>
+            <tr><td>Lớp 9</td><td>165</td><td>76</td><td>122</td><td>113</td><td>476</td></tr>
+            <tr><td>Lớp 10</td><td>169</td><td>76</td><td>102</td><td>84</td><td>431</td></tr>
+            <tr><td>Lớp 11</td><td>226</td><td>68</td><td>133</td><td>78</td><td>505</td></tr>
+            <tr><td>Lớp 12</td><td>136</td><td>43</td><td>81</td><td>50</td><td>310</td></tr>
             <tr><td>Riêng cho ôn thi TN THPT</td><td>0</td><td>9</td><td>25</td><td>0</td><td>34</td></tr>
           </tbody>
-          <tfoot><tr><td>Tổng</td><td>1.296</td><td>502</td><td>857</td><td>582</td><td>3.237</td></tr></tfoot>
+          <tfoot><tr><td>Tổng</td><td>1.339</td><td>549</td><td>906</td><td>635</td><td>3.429</td></tr></tfoot>
         </table>
       </div>
       <p class="muted">Đề ôn thi tốt nghiệp dùng chung các dạng của lớp 10, 11, 12 cộng với 34 dạng riêng ở dòng cuối.</p>
@@ -250,6 +250,9 @@ ul.plain li{max-width:66ch}
       <h2 id="h-nhat-ky">Nhật ký cập nhật</h2>
       <div class="log">
         <div class="day"><time datetime="2026-12-07">07/12/2026</time><ul>
+          <li>Trang mở nhanh hơn: dạng câu của mỗi lớp nằm ở một file riêng, trang chỉ tải lớp đang chọn (lớp 12 tải kèm lớp 10, 11 cho đề ôn thi tốt nghiệp). Dung lượng tải khi mở trang giảm từ khoảng 900 KB xuống khoảng 270 KB (lớp 12 khoảng 500 KB). Đề, phiếu sinh ra giữ nguyên như trước với cùng mã đề.</li>
+          <li>Thêm 192 dạng cho 64 bài trước đây chỉ có 12 dạng (lớp 6: 66, lớp 7: 51, lớp 8: 24, lớp 9: 24, lớp 10: 6, lớp 11: 12, lớp 12: 9), mỗi bài thêm 3 dạng, mỗi dạng gắn đúng một bài và chỉ dùng kiến thức đến bài đó: phiếu 15 câu của các bài này không còn lặp dạng. Số bài còn lặp dạng ở phiếu 15 câu giảm từ 132 xuống 68.</li>
+          <li>Phiếu bài tập in A4 gọn hơn: lời dặn mỗi phần viết cùng dòng với tên phần; nếu thu chữ (nhỏ nhất 10,5pt) mà bớt được một trang thì tự thu; chỗ trống còn lại ở trang cuối thành dòng chấm để học sinh làm bài tự luận. Trên điện thoại, máy tính bảng, mọi nút, link, ô chọn bài cao ít nhất 44 px cho dễ bấm.</li>
           <li>Rà soát một lượt, sửa 9 lỗi nhỏ: lớp 9 câu ước lượng xác suất ngày mưa đôi khi có hai phương án giống nhau; lớp 6 câu đúng/sai mua vở không còn ra “mua thêm được nhiều nhất 0 quyển”; lớp 6 câu tìm x ghi x − (−3/2) có ngoặc thay vì x − −3/2; lời giải viết gọn 1 − 2/(m − 1) thay cho 1 + (−2)/(m − 1) (lớp 7, 8, 12), không còn “x² − 0x + 0” (lớp 10 phương trình chứa căn), không còn số 36,666667 (lớp 10 bất phương trình hai ẩn), rút gọn phân số số áo (lớp 8).</li>
           <li>Đối chiếu 42 dạng lớp 11 vừa thêm (Bài 10, 11, 22, 23, 26, 28, 31) với bản quét SGK Toán 11 Kết nối tri thức và sửa 6 dạng: Bài 11 không dùng hình hộp (Bài 13 mới học), thay bằng hình chóp đáy hình bình hành và trung điểm các cạnh bên như Bài tập 4.10, 4.11; câu hình chiếu vuông góc chuyển từ Bài 23 sang Bài 24; câu SO ⊥ BD ở Bài 23 chứng minh qua BD ⊥ (SAC) như Ví dụ 6, không dùng định lí ba đường vuông góc (Bài 24); Bài 28 bỏ ý “xung khắc” (Bài 29 mới định nghĩa), thay bằng ý phân biệt biến cố giao, biến cố hợp; Bài 31 nêu rõ Δy trong đề vì “số gia” chỉ có ở mục Em có biết. Các bài lớp 11 vẫn lặp dạng không quá 12%.</li>
           <li>Thêm 153 dạng cho 46 bài bị bớt dạng khi chuyển các dạng trên về đúng bài (lớp 6: 40, lớp 7: 10, lớp 8: 37, lớp 9: 21, lớp 10: 1, lớp 11: 42, lớp 12: 2), mỗi dạng chỉ dùng kiến thức đến bài đó: ví dụ lớp 9 Bài 25 (mô tả không gian mẫu, đếm kết quả, chưa tính xác suất), lớp 11 Bài 23 (điều kiện, tính chất đường thẳng vuông góc với mặt phẳng, mặt phẳng trung trực), lớp 11 Bài 31 (đạo hàm theo định nghĩa, tiếp tuyến, vận tốc và cường độ dòng điện tức thời). Phiếu 1 bài của mọi bài lớp 6 – 12 lặp dạng tối đa 12%.</li>

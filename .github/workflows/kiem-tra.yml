@@ -6,12 +6,15 @@ name: Kiểm tra trước khi xuất bản
 on:
   push:
     branches: [main]
+  # Pull request vào main: chỉ chạy kiểm tra, không xuất bản.
+  pull_request:
+    branches: [main]
   workflow_dispatch: {}
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: { group: kiem-tra, cancel-in-progress: true }
+concurrency: { group: 'kiem-tra-${{ github.event_name }}-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   kiem-tra:
     runs-on: ubuntu-latest
@@ -22,8 +25,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Cài esbuild (nén mã)
-        run: npm install --no-save esbuild@0.28.2
+      - name: Cài esbuild (nén mã) và Playwright (thử giao diện)
+        run: |
+          npm install --no-save esbuild@0.28.2 playwright@1.65.2 acorn@8.19.0
+          npx playwright install --with-deps chromium
       - name: Dựng trang từ src/
         run: cd src && ./build.sh
       - name: Kiểm tra đề (ba mức độ)
@@ -33,12 +38,17 @@ jobs:
           node test.js 300 chuan
           node test.js 300 nang_cao
           node test.js 200 chuan 9ck1 pbnt
+      - name: Kiểm tra bản tách theo lớp sinh đề, phiếu giống bản một file
+        run: node tools/kiem-tra-tach.js
       - name: Kiểm tra câu mở rộng
         run: cd src && node exttest.js
       - name: Kiểm tra từng dạng câu
-        run: node tools/kiem-tra-mau.js 120
+        run: node tools/kiem-tra-mau.js 500
+      - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
+        run: node tools/thu-giao-dien.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
+        if: github.event_name != 'pull_request'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: echo "mode=$(gh api repos/${{ github.repository }}/pages --jq .build_type 2>/dev/null || echo none)" >> "$GITHUB_OUTPUT"
       - name: Gom các file của trang
@@ -46,6 +56,7 @@ jobs:
         run: |
           mkdir -p _site
           cp *.html *.png *.svg *.xml _site/ 2>/dev/null || true
+          cp -r lop _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }

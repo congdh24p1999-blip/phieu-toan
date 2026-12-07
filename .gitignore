@@ -5,3 +5,6 @@ src/core_prev.js
 src/out/
 src/figs.html
 __pycache__/
+node_modules/
+src/core-chung.js
+src/lop-nap.js

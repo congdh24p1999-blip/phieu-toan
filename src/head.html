@@ -204,6 +204,14 @@ body[data-view=quiz] .qzfoot{display:block}
 .ys{list-style:none;margin:3px 0 0;padding:0 0 0 14px}
 .ys li{margin:2px 0}
 .tl-part{margin:3px 0 3px 14px}
+/* chỗ làm bài tự luận trên phiếu (chỉ khi in, xem wsPrintFit) và bản sao ẩn để đo khổ in */
+.wsp{display:none}
+/* phiếu bài tập gọn hơn đề: lời dặn của mỗi phần viết cùng dòng với tên phần */
+.sheet.ws .part{margin:8px 0 3px}.sheet.ws .part small{display:inline;margin-left:.35em}.sheet.ws .q{margin:4px 0 7px}.sheet.ws .nameline{margin:6px 0 2px}
+.printsim{position:absolute;left:-10000px;top:0;visibility:hidden;width:182mm}
+.printsim .sheet{max-width:none;width:182mm;margin:0;padding:0;border:0;box-shadow:none;font-size:var(--fs,12pt);line-height:var(--lh,1.38)}
+.printsim .sheet.ws .endmark{margin:6px 0 0}.printsim .sheet.ws .brandline{margin-top:2px}
+.printsim .opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .figure{text-align:center;margin:5px 0}
 .chart{max-width:100%;height:auto;font-family:"Times New Roman","Liberation Serif",serif}
 .dt{border-collapse:collapse;margin:5px auto;font-size:.95em}
@@ -462,6 +470,9 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .layout{display:block}
   .app{max-width:none;display:block}
   .sheet{max-width:none;width:auto;margin:0;padding:0;border:0;box-shadow:none;font-size:12pt}
+  .sheet.ws{font-size:var(--fs,12pt);line-height:var(--lh,1.38)}
+  .sheet.ws .endmark{margin:6px 0 0}.sheet.ws .brandline{margin-top:2px}
+  .wsp{display:block;margin:4px 0 0 14px;background-image:radial-gradient(circle,#666 .7px,transparent .9px);background-size:5px 1.6em;background-position:0 calc(1.6em - 3px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet.pb{break-before:page;page-break-before:always}
   .sheet.pb:first-child{break-before:auto;page-break-before:auto}
   body[data-print=exam] #keyOut,body[data-print=exam] #mxOut,body[data-print=key] #mxOut{display:none!important}
@@ -474,6 +485,22 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .mxt tr{break-inside:avoid}
   .mxpb{break-before:page}
   #examOut .sheet.pb:first-child,#keyOut .sheet.pb:first-child{break-before:auto}
+}
+/* Màn hình cảm ứng (điện thoại, máy tính bảng): nút, link, ô chọn cao tối thiểu 44 px cho dễ bấm.
+   Link nằm giữa câu chữ (.qanote) giữ nguyên dòng, chỉ nới vùng bấm bằng ::after. */
+@media (pointer:coarse){
+  .toplink,.sitefoot nav a,.foot a,.buglink{display:inline-flex;align-items:center;min-height:44px}
+  .toplinks{gap:0 18px}
+  .sitefoot nav{row-gap:0}
+  .seg label{display:flex;align-items:center;justify-content:center;min-height:44px}
+  .btn.sm,.codebox .btn.sm,.tab,.linkbtn{min-height:44px}
+  .linkbtn{display:inline-flex;align-items:center}
+  .lesbox label{min-height:44px;align-items:center;padding:4px 0 4px 4px}
+  .lesbox label input{margin-top:0}
+  .lesbox summary,.more>summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
+  .switch{min-height:44px;align-items:center}
+  .qanote a{position:relative}
+  .qanote a::after{content:"";position:absolute;inset:-14px -6px}
 }
 </style>
 </head>

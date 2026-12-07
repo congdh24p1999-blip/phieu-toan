@@ -6,9 +6,12 @@ const require = createRequire(import.meta.url);
 let esbuild;
 for (const p of ['esbuild', '/opt/npm-tools/node_modules/esbuild']) { try { esbuild = require(p); break; } catch {} }
 if (!esbuild) { console.error('Không tìm thấy esbuild – giữ nguyên bản chưa nén'); process.exit(0); }
-const f = process.argv[2], html = readFileSync(f, 'utf8');
-const m = html.match(/<script>\n([\s\S]*)<\/script>/);
-const out = esbuild.transformSync(m[1], { minify: true, legalComments: 'none', charset: 'utf8', target: 'es2020',
-  banner: '/*! © 2026 Xưởng đề Toán – bảo lưu mọi quyền. Không sao chép, phát hành lại khi chưa được đồng ý. */' });
-writeFileSync(f, html.replace(m[0], '<script>\n' + out.code + '</script>'));
-console.log('nén JS:', m[1].length, '→', out.code.length, 'kí tự');
+const f = process.argv[2];let html = readFileSync(f, 'utf8'),a = 0,b = 0,first = true;
+/* trang có vài khối <script> (phần chung, đoạn tải lớp, giao diện): nén từng khối */
+html = html.replace(/<script>\n([\s\S]*?)<\/script>/g, (all, js) => {
+  const out = esbuild.transformSync(js, { minify: true, legalComments: 'none', charset: 'utf8', target: 'es2020',
+    banner: first ? '/*! © 2026 Xưởng đề Toán – bảo lưu mọi quyền. Không sao chép, phát hành lại khi chưa được đồng ý. */' : '' });
+  first = false;a += js.length;b += out.code.length;return '<script>\n' + out.code + '</script>';
+});
+writeFileSync(f, html);
+console.log('nén JS:', a, '→', b, 'kí tự');

@@ -6,10 +6,12 @@
 
 ```bash
 cd src
-./build.sh        # tạo core.js, ../index.html và page.js, kiểm tra cú pháp
+./build.sh        # tạo core.js, ../index.html, ../lop/*.js và page.js, kiểm tra cú pháp
 ```
 
-Cần Node.js (≥ 18) và Python 3.
+Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-save acorn esbuild`).
+
+**Tách theo lớp (12/2026).** Trang không chứa sẵn mọi dạng câu: `../tools/tach-lop.js` đọc `core.js`, đưa các lệnh đăng kí dạng của từng lớp sang `../lop/<lớp>.js` (6…12, `tn` = ôn thi tốt nghiệp), phần còn lại thành `core-chung.js` nằm trong `index.html`. Lúc mở trang, đoạn `lop-nap.js` tải sẵn lớp đang chọn (theo lựa chọn lần trước hoặc đường dẫn `?lam=1&g=…`, `?tuluyen=1`, `?moingay=…`); đổi lớp thì trang tải thêm (lớp 12 tải kèm 10, 11, `tn`). Các vòng lặp chỉnh dạng sau đăng kí (`core9les.js`, `core9ext.js`, `les-fix.js`, đầu `core-les.js`) không chạy trên trang mà kết quả của chúng được ghi thành bảng sửa ở cuối mỗi file lớp. Vì vậy dạng mới cứ viết như cũ trong `core*.js`; `node ../tools/kiem-tra-tach.js` kiểm tra đề, phiếu của bản tách giống hệt bản một file (`core.js`, các bộ kiểm tra khác vẫn dùng file này). Thư mục `../lop/` phải được commit cùng `index.html`.
 
 ## Các file nguồn
 
@@ -53,6 +55,7 @@ Cần Node.js (≥ 18) và Python 3.
 | `core9les.js` | Đối chiếu mỗi dạng câu với bài học SGK Kết nối tri thức |
 | `les-fix.js` | Chỉnh bài học cho dạng gắn nhiều bài (12/2026): phiếu 1 bài chỉ lấy dạng làm được với kiến thức đến bài đó. `LES_FIX` ghi bài đúng của từng dạng (303 dạng lớp 6–12). Ghép ngay sau `core9les.js`. |
 | `core-les.js` | 153 dạng bù cho 46 bài mất dạng sau khi chạy `les-fix.js` (lớp 6: 40, 7: 10, 8: 37, 9: 21, 10: 1, 11: 42, 12: 2), mỗi dạng gắn đúng một bài và chỉ dùng kiến thức đến bài đó. Ghép ngay sau `les-fix.js`. 07/12/2026: 42 dạng lớp 11 đã đối chiếu với bản quét SGK Toán 11 (text ở thư mục dự án `sgk-ocr/lop11/`), sửa 6 dạng; `m11l-11-box` thay bằng `m11l-11-pyr`, `m11l-23-proj` đổi thành `m11l-24-proj` (gắn Bài 24). |
+| `core-les2.js` | 192 dạng cho 64 bài chỉ có 12 dạng (lớp 6: 66, 7: 51, 8: 24, 9: 24, 10: 6, 11: 12, 12: 9; id `*6m-*`, `*7m-*`, `*8p-*`, `*9p-*`, `*10p-*`, `*11q-*`, `*12q-*`), mỗi bài thêm 3 dạng để phiếu 15 câu không lặp dạng. Mỗi dạng gắn đúng một bài, chỉ dùng kiến thức đến bài đó. Ghép ngay sau `core-les.js`. |
 | `docx.js` | Xuất file Word (.docx): chuyển trang đề/đáp án sang Word, công thức thành công thức Word, hình vẽ thành ảnh |
 | `core9ws.js` | Phiếu bài tập: chọn dạng câu theo bài học, chia loại câu, hạn chế lặp (ghép sau `core3.js`) |
 | `core3.js` | Cấu trúc đề, ma trận, mức độ, cách chọn dạng câu — **phải đứng cuối** |
@@ -62,20 +65,15 @@ Mỗi dạng câu đăng kí bằng `reg(kind, id, ch, lv, gen, extra)` (qua cá
 ## Kiểm tra trước khi đẩy lên
 
 ```bash
-node sweep.js '.'                 # sinh 3000 lần mỗi dạng, kiểm tra đáp án, phương án trùng, kí tự lỗi
+node sweep.js '.' [N]             # sinh N lần mỗi dạng (mặc định 3000), kiểm tra đáp án, phương án trùng, kí tự lỗi; thoát mã 1 nếu có lỗi
 node sweep.js 'tl8-9'             # chỉ các dạng có id khớp
 node test.js 300 chuan gk2,ck2    # sinh đề theo cấu trúc, kiểm tra ma trận, mức độ
 node exttest.js                   # câu mở rộng bật/tắt
 node rep.js 'gk1|ck1'             # vị trí câu nào chỉ có 1 dạng (đề nào cũng giống)
 node show.js tl:tl8-9-perp        # xem nhanh một câu (kind:id)
 node lst.js '^m7-'                # liệt kê các dạng
-python3 ui3.py && python3 uiext.py   # thử giao diện bằng Playwright (ảnh lưu ở out/)
-python3 pr8.py                    # in thử PDF A4 (lưu ở out/)
-python3 wordtest.py 8 ck2 101 2    # tải thử file Word đề và đáp án (lớp, kì, mã đề, số mã đề)
-python3 wstest.py                 # thử chế độ phiếu bài tập: mọi bài học đều tạo được phiếu, tải Word
-python3 ui12.py                   # thử lớp 12 qua giao diện (đề, đáp án, ma trận)
-python3 ui10.py                   # thử lớp 10 (cả hai học kì) qua giao diện
-python3 uitn.py                   # thử đề ôn thi tốt nghiệp THPT qua giao diện
+node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
+node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)
 node test.js 150 chuan 12tn tn    # kiểm tra đề ôn thi tốt nghiệp (luôn dùng cấu trúc 12 + 4 + 6)
 node hyph.js '12'                 # tìm dấu trừ ASCII "-" lọt vào nội dung
 node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo độ khó

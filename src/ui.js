@@ -259,6 +259,7 @@ function renderWS(){
   }
   const w=buildWS({grade:state.grade,lessons:les,n:state.wsn,kind:state.wsk,diff:state.diff,code:state.code,ext:state.ext});setQA(w.qa);
   $('#examOut').innerHTML=prettyMath(wsHTML(w));
+  wsPrintFit();
   $('#keyOut').innerHTML=prettyMath(wsKeyHTML(w));
   const got=w.nlc.length+w.ds.length+w.tln.length+w.tl.length,tot=Object.values(w.pools).reduce((a,b)=>a+b,0);
   $('#lesHint').textContent=`Đang chọn ${les.length} mục: ${les.map(lesLb).join(', ')}. Có ${tot} dạng câu.`;
@@ -273,6 +274,32 @@ function renderWS(){
   $('#tagline').textContent='Tạo phiếu bài tập Toán theo từng bài học trong SGK, có đáp án và lời giải. Mỗi mã phiếu là một phiếu khác.';
   $('#noteTxt').textContent='Phiếu do máy tạo, thầy cô đọc lướt trước khi phát cho học sinh.';setHist('');
 }
+/* Phiếu bài tập in A4 (vùng in 182 × 271 mm): nếu thu chữ từ 12pt xuống tối thiểu 10,5pt mà bớt được
+   một trang thì thu; khoảng trống còn lại ở trang cuối chia cho các câu tự luận làm chỗ làm bài (dòng chấm).
+   Đo trên một bản sao ẩn có cùng khổ và kiểu chữ khi in. */
+const WS_PAGE_H=271/25.4*96-12;
+function wsPrintFit(){
+  const sh=document.querySelector('#examOut .sheet.ws');if(!sh)return;
+  sh.style.removeProperty('--fs');sh.querySelectorAll('.wsp').forEach(e=>e.remove());
+  const box=document.createElement('div');box.className='printsim';const sim=sh.cloneNode(true);box.appendChild(sim);document.body.appendChild(box);
+  try{
+    const kids=[...sim.children];
+    /* chiều cao mỗi khối = khoảng cách giữa hai đầu khối liền nhau (đã tính lề gộp) */
+    const paginate=()=>{const T=kids.map(c=>c.getBoundingClientRect().top),E=sim.getBoundingClientRect().bottom;
+      const hOf=c=>{const i=kids.indexOf(c);return (i+1<kids.length?T[i+1]:E)-T[i]};
+      let p=1,y=0,last=[];
+      for(let i=0;i<kids.length;i++){let h=hOf(kids[i]),u=[i];
+        if(kids[i].classList.contains('part')&&kids[i+1]){h+=hOf(kids[i+1]);u.push(i+1);i++}/* tiêu đề phần đi liền câu đầu */
+        if(y+h>WS_PAGE_H&&y>0){p++;y=h;last=u}else{y+=h;last.push(...u)}}
+      return{p,y,last}};
+    let best=paginate(),fs=12;
+    for(const f of [11.5,11,10.5]){sim.style.setProperty('--fs',f+'pt');sim.style.setProperty('--lh',f<11.5?1.3:1.34);const r=paginate();if(r.p<best.p){best=r;fs=f;break}}
+    if(fs!==12){sh.style.setProperty('--fs',fs+'pt');sh.style.setProperty('--lh',fs<11.5?1.3:1.34)}else{sim.style.removeProperty('--fs');sim.style.removeProperty('--lh')}
+    const lineH=fs*96/72*1.6,tl=best.last.map(i=>kids[i]).filter(k=>k.classList.contains('q')&&k.querySelector('.tl-part'));
+    if(tl.length){const free=WS_PAGE_H-best.y-24,n=Math.min(10,Math.floor(free/tl.length/lineH));
+      if(n>=2){const real=[...sh.children];for(const k of tl){const q=real[kids.indexOf(k)];const d=document.createElement('div');d.className='wsp';d.style.height=(n*lineH).toFixed(1)+'px';q.appendChild(d)}}}
+  }finally{box.remove()}
+}
 function setModeLabels(){
   const ws=state.mode==='ws';document.body.dataset.mode=state.mode;
   $('#codeLbl').textContent=ws?'Mã phiếu':'Mã đề';
@@ -283,8 +310,15 @@ function setModeLabels(){
   $('#wordExam').setAttribute('aria-label',ws?'Tải Word phiếu':'Tải Word đề thi');
 }
 
+/* dạng câu của mỗi lớp nằm ở file lop/<lớp>.js: đổi sang lớp chưa tải thì tải xong mới vẽ */
+function lopWait(){const g=state.grade;if(typeof lopHas!=='function'||lopHas(g))return false;
+  const msg=t=>{$('#examOut').innerHTML=`<p class="lopload">${t}</p>`;$('#keyOut').innerHTML='';$('#mxOut').innerHTML='';if(state.mode==='ws')$('#lesBox').innerHTML=''};
+  msg(`Đang tải dữ liệu lớp ${g}…`);
+  lopLoad(g).then(()=>{if(state.grade===g)render()},()=>{if(state.grade===g)msg(`Không tải được dữ liệu lớp ${g}. Thầy cô kiểm tra kết nối mạng rồi tải lại trang.`)});
+  return true}
 function render(){
   setModeLabels();
+  if(lopWait())return;
   structOpts();
   if(state.mode==='ws'){renderLessonBox();renderWS();return}
   if(isV10()){renderV10();return}
@@ -420,6 +454,7 @@ $('#struct').addEventListener('change',e=>{
 ['n1','n2','n3','n4'].forEach(k=>$('#cs_'+k).addEventListener('input',e=>{state.cs[k]=e.target.value===''?NaN:+e.target.value;update()}));
 ['p1','p3'].forEach(k=>$('#cs_'+k).addEventListener('change',e=>{state.cs[k]=+e.target.value;update()}));
 $('#newBtn').addEventListener('click',()=>{
+  if(typeof lopHas==='function'&&!lopHas(state.grade))return;
   if(state.mode==='ws'||isV10()){let c=String(100+Math.floor(Math.random()*880));if(c===state.code)c=String(100+(+c-100+1)%880);state.code=c;syncInputs();update();return}
   const b=pickFreshCode(state.term,state.diff,loadHist(),150,Math.random,curStruct());
   let c=b?b.c:String(100+Math.floor(Math.random()*880));
@@ -433,6 +468,7 @@ $('#tabExam').addEventListener('click',()=>setTab('exam'));
 $('#tabKey').addEventListener('click',()=>setTab('key'));
 $('#tabMx').addEventListener('click',()=>setTab('mx'));
 function doPrint(what){
+  if(state.mode==='ws')wsPrintFit();
   if(state.mode!=='ws')try{recordHist(buildExam(state.term,state.code,state.diff,curStruct()))}catch(e){}
   document.body.dataset.print=what;
   const back=()=>{document.body.dataset.print=state.tab;window.removeEventListener('afterprint',back)};
