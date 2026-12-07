@@ -128,7 +128,7 @@ DS10i('ds10i-3-real','TH',[3],r=>{
     return mkDS(r,{stem:`Một rạp chiếu phim bán vé xem phim với giá ${p} nghìn đồng/vé cho học sinh và ${q} nghìn đồng/vé cho người lớn. Một nhóm cần mua ${I('x')} vé học sinh và ${I('y')} vé người lớn với tổng số tiền không quá ${fth10(M)} nghìn đồng. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`Điều kiện về số tiền là ${p}${I('x')} + ${q}${I('y')} ≤ ${fth10(M)}.`,f:`Điều kiện về số tiền là ${p}${I('x')} + ${q}${I('y')} ≥ ${fth10(M)}.`,why:`Tổng tiền ${p}x + ${q}y không quá ${M} nghìn đồng.`},
       {t:`Nhóm có thể mua ${x1} vé học sinh và ${y1} vé người lớn.`,f:`Nhóm có thể mua ${x2} vé học sinh và ${y1} vé người lớn.`,why:`${p}·${x1} + ${q}·${y1} = ${p*x1+q*y1} ≤ ${M}; còn ${p}·${x2} + ${q}·${y1} = ${p*x2+q*y1} &gt; ${M}.`},
-      {t:`Nếu chỉ mua vé người lớn thì mua được nhiều nhất ${Math.floor(M/q)} vé.`,f:`Nếu chỉ mua vé người lớn thì mua được nhiều nhất ${Math.floor(M/q)+1} vé.`,why:`${q}y ≤ ${M} ⇔ y ≤ ${dec10(M/q)}.`},
+      {t:`Nếu chỉ mua vé người lớn thì mua được nhiều nhất ${Math.floor(M/q)} vé.`,f:`Nếu chỉ mua vé người lớn thì mua được nhiều nhất ${Math.floor(M/q)+1} vé.`,why:`${q}y ≤ ${M} ⇔ y ≤ ${M%q?fr(M/gcd(M,q),q/gcd(M,q)):M/q}${M%q?` ≈ ${dec10(Math.round(M/q*100)/100)}`:''}.`},
       {t:`Miền nghiệm của bất phương trình ${p}${I('x')} + ${q}${I('y')} ≤ ${fth10(M)} chứa gốc toạ độ.`,f:`Miền nghiệm của bất phương trình ${p}${I('x')} + ${q}${I('y')} ≤ ${fth10(M)} không chứa gốc toạ độ.`,why:`Thay (0; 0): 0 ≤ ${M} đúng.`}],chk:()=>p*x2+q*y1>M})}
 });
 TL10i('tl10i-3-diet','TH','b',[3],r=>{

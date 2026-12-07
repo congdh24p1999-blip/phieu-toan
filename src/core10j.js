@@ -407,7 +407,7 @@ DS10i('ds10j-18-quad','TH',[18],r=>{
   for(;;){const E=sqQ10(r);if(E.ok.length!==1)continue;const bad=[E.x1,E.x2].find(x=>x<E.c);
     return mkDS(r,{stem:`Cho phương trình ${sqQH(E)} (1). Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`Mọi nghiệm của (1) đều thoả mãn ${I('x')} ≥ ${sg(E.c)}.`,f:`Mọi nghiệm của (1) đều thoả mãn ${I('x')} ≤ ${sg(E.c)}.`,why:`Vế trái không âm nên ${xlin(1,-E.c)} ≥ 0.`},
-      {t:`Bình phương hai vế của (1) và rút gọn ta được ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0.`,f:`Bình phương hai vế của (1) và rút gọn ta được ${xquad(1,E.x1+E.x2,-E.x1*E.x2||1)} = 0.`,why:`2x² ${pm(sg(E.p))}x + ${E.q} = x² ${pm(sg(2*E.c))}x + ${E.c*E.c}.`.replace(/\+ −/g,'− ').replace('+ 0x','').replace('− 0x','')},
+      {t:`Bình phương hai vế của (1) và rút gọn ta được ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0.`,f:`Bình phương hai vế của (1) và rút gọn ta được ${xquad(1,E.x1+E.x2,-E.x1*E.x2||1)} = 0.`,why:`${xquad(2,E.p,E.q)} = ${xquad(1,-2*E.c,E.c*E.c)}.`},
       {t:`${I('x')} = ${sg(bad)} không là nghiệm của (1).`,f:`${I('x')} = ${sg(bad)} là một nghiệm của (1).`,why:`${sg(bad)} &lt; ${sg(E.c)}.`},
       {t:`Tập nghiệm của (1) là {${sg(E.ok[0])}}.`,f:`Tập nghiệm của (1) là {${[E.x1,E.x2].sort((u,v)=>u-v).map(sg).join('; ')}}.`,why:`Chỉ x = ${sg(E.ok[0])} thoả mãn điều kiện.`}],chk:()=>2*E.ok[0]**2+E.p*E.ok[0]+E.q===(E.ok[0]-E.c)**2})}
 });

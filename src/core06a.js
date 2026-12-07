@@ -175,7 +175,7 @@ DS6('ds6-7-expr',1,'TH',[7],r=>{
 });
 DS6('ds6-4-real',1,'VD',[4,5],r=>{
   const p1=r.int(3,9)*1000,n1=r.int(3,8),p2=r.int(12,30)*1000,n2=r.int(2,4),M=r.pick([100000,200000,500000]),T_=p1*n1+p2*n2;if(T_>=M)return T.ds['ds6-4-real'].gen(r);
-  const k=Math.floor((M-T_)/p1);
+  const k=Math.floor((M-T_)/p1);if(k<1)return T.ds['ds6-4-real'].gen(r);
   return mkDS(r,{stem:`Bạn Mai mua ${n1} quyển vở, mỗi quyển giá ${nv(p1)} đồng, và ${n2} hộp bút, mỗi hộp giá ${nv(p2)} đồng. Mai đưa người bán ${nv(M)} đồng. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Tiền mua vở là ${nv(p1*n1)} đồng.`,f:`Tiền mua vở là ${nv(p1+n1*1000)} đồng.`,why:`${n1}·${nv(p1)} = ${nv(p1*n1)}.`},
     {t:`Tổng số tiền Mai phải trả là ${nv(T_)} đồng.`,f:`Tổng số tiền Mai phải trả là ${nv(T_+p2)} đồng.`,why:`${nv(p1*n1)} + ${nv(p2*n2)} = ${nv(T_)}.`},

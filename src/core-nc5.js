@@ -428,7 +428,7 @@ NCq('ds','ds12n5-3-frac',12,1,1,'VD',[1,3],r=>{
       {t:`Đồ thị hàm số có tiệm cận đứng ${X} = ${sg(-c)} và tiệm cận ngang ${I('y')} = ${sg(a)}.`,f:`Đồ thị hàm số có tiệm cận đứng ${X} = ${sg(c)} và tiệm cận ngang ${I('y')} = ${sg(a)}.`,why:`Mẫu bằng 0 khi ${X} = ${sg(-c)}; lim ${I('y')} = ${sg(a)} khi ${X} → ±∞.`},
       {t:`Hàm số ${D>0?'đồng':'nghịch'} biến trên từng khoảng (${MINUS}∞; ${sg(-c)}) và (${sg(-c)}; +∞).`,f:`Hàm số ${D>0?'nghịch':'đồng'} biến trên từng khoảng (${MINUS}∞; ${sg(-c)}) và (${sg(-c)}; +∞).`,why:`${I('y')}′ = ${fr(sg(D),`(${xlin(1,c)})${sup(2)}`)} ${D>0?'&gt;':'&lt;'} 0.`},
       {t:`Giao điểm của hai đường tiệm cận là ${I('I')}(${sg(-c)}; ${sg(a)}).`,f:`Giao điểm của hai đường tiệm cận là ${I('I')}(${sg(a)}; ${sg(-c)}).`,why:`Tiệm cận đứng ${X} = ${sg(-c)}, tiệm cận ngang ${I('y')} = ${sg(a)}.`},
-      {t:`Đồ thị có đúng ${n} điểm có hoành độ và tung độ đều là số nguyên.`,f:`Đồ thị có đúng ${n/2} điểm có hoành độ và tung độ đều là số nguyên.`,why:`${I('y')} = ${sg(a)} + ${fr(sg(e),xlin(1,c))}; ${I('y')} nguyên ⟺ ${xlin(1,c)} là ước của ${sg(e)}, có ${n} ước nguyên.`}],
+      {t:`Đồ thị có đúng ${n} điểm có hoành độ và tung độ đều là số nguyên.`,f:`Đồ thị có đúng ${n/2} điểm có hoành độ và tung độ đều là số nguyên.`,why:`${I('y')} = ${sg(a)} ${e<0?MINUS:'+'} ${fr(Math.abs(e),xlin(1,c))}; ${I('y')} nguyên ⟺ ${xlin(1,c)} là ước của ${sg(e)}, có ${n} ước nguyên.`}],
       chk:()=>{let k=0;for(let x=-200;x<=200;x++){if(x===-c)continue;if((a*x+b)%(x+c)===0)k++}return k===n}})}
 });
 /* Bài 7, 8: điểm trên trục cách đều, đỉnh hình bình hành */
