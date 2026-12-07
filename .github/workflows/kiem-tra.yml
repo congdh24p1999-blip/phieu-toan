@@ -22,8 +22,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Cài esbuild (nén mã)
-        run: npm install --no-save esbuild@0.28.2
+      - name: Cài esbuild (nén mã) và Playwright (thử giao diện)
+        run: |
+          npm install --no-save esbuild@0.28.2 playwright@1.65.2
+          npx playwright install --with-deps chromium
       - name: Dựng trang từ src/
         run: cd src && ./build.sh
       - name: Kiểm tra đề (ba mức độ)
@@ -36,7 +38,9 @@ jobs:
       - name: Kiểm tra câu mở rộng
         run: cd src && node exttest.js
       - name: Kiểm tra từng dạng câu
-        run: node tools/kiem-tra-mau.js 120
+        run: node tools/kiem-tra-mau.js 500
+      - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
+        run: node tools/thu-giao-dien.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
         env: { GH_TOKEN: '${{ github.token }}' }

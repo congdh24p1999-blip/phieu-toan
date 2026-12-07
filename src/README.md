@@ -62,20 +62,14 @@ Mỗi dạng câu đăng kí bằng `reg(kind, id, ch, lv, gen, extra)` (qua cá
 ## Kiểm tra trước khi đẩy lên
 
 ```bash
-node sweep.js '.'                 # sinh 3000 lần mỗi dạng, kiểm tra đáp án, phương án trùng, kí tự lỗi
+node sweep.js '.' [N]             # sinh N lần mỗi dạng (mặc định 3000), kiểm tra đáp án, phương án trùng, kí tự lỗi; thoát mã 1 nếu có lỗi
 node sweep.js 'tl8-9'             # chỉ các dạng có id khớp
 node test.js 300 chuan gk2,ck2    # sinh đề theo cấu trúc, kiểm tra ma trận, mức độ
 node exttest.js                   # câu mở rộng bật/tắt
 node rep.js 'gk1|ck1'             # vị trí câu nào chỉ có 1 dạng (đề nào cũng giống)
 node show.js tl:tl8-9-perp        # xem nhanh một câu (kind:id)
 node lst.js '^m7-'                # liệt kê các dạng
-python3 ui3.py && python3 uiext.py   # thử giao diện bằng Playwright (ảnh lưu ở out/)
-python3 pr8.py                    # in thử PDF A4 (lưu ở out/)
-python3 wordtest.py 8 ck2 101 2    # tải thử file Word đề và đáp án (lớp, kì, mã đề, số mã đề)
-python3 wstest.py                 # thử chế độ phiếu bài tập: mọi bài học đều tạo được phiếu, tải Word
-python3 ui12.py                   # thử lớp 12 qua giao diện (đề, đáp án, ma trận)
-python3 ui10.py                   # thử lớp 10 (cả hai học kì) qua giao diện
-python3 uitn.py                   # thử đề ôn thi tốt nghiệp THPT qua giao diện
+node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)
 node test.js 150 chuan 12tn tn    # kiểm tra đề ôn thi tốt nghiệp (luôn dùng cấu trúc 12 + 4 + 6)
 node hyph.js '12'                 # tìm dấu trừ ASCII "-" lọt vào nội dung
 node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo độ khó
