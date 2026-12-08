@@ -44,23 +44,30 @@ const from30 = addDays(today, -29) < SINCE ? SINCE : addDays(today, -29);
 const utc = (day, h) => new Date(Date.parse(day + 'T00:00:00Z') - 7 * 3600e3 + h * 3600e3).toISOString().replace(/\.\d+Z$/, 'Z');
 const rng = (start, end = today) => ({ start: utc(start, 0), end: utc(end, 24) > new Date().toISOString() ? new Date().toISOString().replace(/\.\d+Z$/, 'Z') : utc(end, 24) });
 
-const tot30 = await api('/stats/total', rng(addDays(today, -29)));
 const totAll = await api('/stats/total', rng(SINCE));
-const days = [];
-for (let d = addDays(today, -29); d <= today; d = addDays(d, 1)) {
-  const s = (tot30.stats || []).find(x => x.day === d);
-  if (d >= SINCE) days.push({ day: d, n: s ? s.daily : 0 });
-}
-const sumFrom = from => days.filter(x => x.day >= from).reduce((a, x) => a + x.n, 0);
 
-/* Trang và sự kiện (In đề, Word…) trong toàn bộ thời gian */
+/* Trang và sự kiện (In đề, Word…) trong toàn bộ thời gian, kèm số theo ngày (group=day) */
 const hits = [];
 let more = true, guard = 0, exclude = [];
 while (more && guard++ < 10) {
-  const r = await api('/stats/hits', { ...rng(SINCE), limit: 100, ...(exclude.length ? { exclude_paths: exclude } : {}) });
-  for (const h of r.hits || []) { hits.push({ path: h.path, title: h.title, event: !!h.event, n: h.count }); exclude.push(h.path_id); }
+  const r = await api('/stats/hits', { ...rng(SINCE), limit: 100, group: 'day', ...(exclude.length ? { exclude_paths: exclude } : {}) });
+  for (const h of r.hits || []) { hits.push({ path: h.path, title: h.title, event: !!h.event, n: h.count, stats: h.stats || [] }); exclude.push(h.path_id); }
   more = r.more;
 }
+/* Lượt xem theo ngày chỉ tính lượt mở trang. Số "total" của /stats/total gộp cả sự kiện
+   (bấm in, tải Word, bắt đầu hay nộp bài…), nên trước đây số lượt xem bị cộng thêm các thao tác này. */
+const perDay = {};
+for (const h of hits) if (!h.event) for (const s of h.stats) perDay[s.day] = (perDay[s.day] || 0) + (s.daily || 0);
+const hasDaily = hits.some(h => !h.event && h.stats.length);
+const tot30 = hasDaily ? null : await api('/stats/total', rng(addDays(today, -29)));  // dự phòng nếu API không trả số theo ngày
+const days = [];
+for (let d = addDays(today, -29); d <= today; d = addDays(d, 1)) {
+  const s = tot30 && (tot30.stats || []).find(x => x.day === d);
+  if (d >= SINCE) days.push({ day: d, n: tot30 ? (s ? s.daily : 0) : (perDay[d] || 0) });
+}
+const sumFrom = from => days.filter(x => x.day >= from).reduce((a, x) => a + x.n, 0);
+for (const h of hits) delete h.stats;
+
 /* Một mục lỗi (ví dụ GoatCounter đổi tên mục) không làm hỏng cả lần cập nhật */
 const top = async (page, limit = 12) => {
   try { return ((await api('/stats/' + page, { ...rng(SINCE), limit })).stats || []).map(s => ({ name: s.name || s.id || '(không rõ)', n: s.count })); }
@@ -70,7 +77,7 @@ const top = async (page, limit = 12) => {
 const out = {
   site: SITE, since: SINCE, updated: new Date().toISOString(),
   today: sumFrom(today), d7: sumFrom(addDays(today, -6)), d30: sumFrom(from30),
-  all: totAll.total ?? 0, events: totAll.total_events ?? 0,
+  all: (totAll.total ?? 0) - (totAll.total_events ?? 0), events: totAll.total_events ?? 0,
   days,
   pages: hits.filter(h => !h.event).slice(0, 20),
   actions: hits.filter(h => h.event),
