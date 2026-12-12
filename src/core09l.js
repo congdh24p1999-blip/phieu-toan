@@ -27,12 +27,14 @@ function hist9SVG(g,pc){
 }
 
 /* ---------- Ch. I: pha trộn theo tỉ lệ phần trăm (Bắc Ninh) ---------- */
+/* tỉ lệ có 3 chữ số thập phân: viết đủ (fmt làm tròn 2,625% thành 2,63% làm đáp số không còn đúng) */
+const f3v9=v=>String(Math.round(v*1000)/1000).replace('.',',');
 N9('n9-v-mix',1,'VD',[3],r=>{
   for(;;){const a=r.int(3,8),p1=r.pick([2,3,4]),p2=p1+r.pick([1,2,3]),y=r.int(1,8),p=(p1*a+p2*y)/(a+y);if(y===a||!isInt(p*1000)||isInt(p))continue;
     const sc=r.int(0,1),what=sc?'nước muối':'sữa',tp=sc?'muối':'chất béo';
-    return mkNum(r,{stem:`Bạn An có hai thùng ${what}: thùng thứ nhất có ${a} lít, tỉ lệ ${tp} là ${p1}%; thùng thứ hai có tỉ lệ ${tp} là ${p2}%. An đổ toàn bộ thùng thứ nhất và một lượng ${what} lấy từ thùng thứ hai vào một bình thì được hỗn hợp có tỉ lệ ${tp} là ${fmt(p)}%. Số lít ${what} An đã lấy từ thùng thứ hai là`,
+    return mkNum(r,{stem:`Bạn An có hai thùng ${what}: thùng thứ nhất có ${a} lít, tỉ lệ ${tp} là ${p1}%; thùng thứ hai có tỉ lệ ${tp} là ${p2}%. An đổ toàn bộ thùng thứ nhất và một lượng ${what} lấy từ thùng thứ hai vào một bình thì được hỗn hợp có tỉ lệ ${tp} là ${f3v9(p)}%. Số lít ${what} An đã lấy từ thùng thứ hai là`,
       correct:y,cands:[a,y+1,y-1,y+2,a+y],f:v=>fmt(v)+' lít',ok:v=>v>0,
-      sol:`Gọi y (lít) là lượng lấy từ thùng thứ hai: ${p1}%·${a} + ${p2}%·y = ${fmt(p)}%·(${a} + y) ⟺ ${fmt(p2-p)}y = ${fmt(Math.round((p-p1)*a*1000)/1000)} ⟺ y = ${y}.`,chk:()=>Math.abs(p1*a+p2*y-p*(a+y))<1e-9})}
+      sol:`Gọi y (lít) là lượng lấy từ thùng thứ hai: ${p1}%·${a} + ${p2}%·y = ${f3v9(p)}%·(${a} + y) ⟺ ${f3v9(p2-p)}y = ${f3v9((p-p1)*a)} ⟺ y = ${y}.`,chk:()=>Math.abs(p1*a+p2*y-p*(a+y))<1e-9})}
 });
 
 /* ---------- Ch. I: giá dự định và giá sau khi giảm (Lào Cai) ---------- */

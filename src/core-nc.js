@@ -193,11 +193,12 @@ NCq('tln','t12nc-13-gate',12,2,4,'VDC',[13],r=>{
       chk:()=>{let s=0;const n=2000,dx=W/n;for(let i=0;i<n;i++){const x=-W/2+(i+.5)*dx;s+=(H-4*H/(W*W)*x*x)*dx}return Math.abs(s-Sg)<1e-3}}}
 });
 /* Bài 11, 12: biết tốc độ thay đổi nhiệt độ, tìm nhiệt độ cao nhất trong ngày (nguyên hàm + xét dấu) */
+/* 12/2026: hệ số k = 0,025 trước đây hiện thành 0,03 (fmt làm tròn 2 chữ số) nên đáp số không khớp đề */
 NCq('tln','t12nc-12-temp',12,2,4,'VDC',[11,12],r=>{
   for(;;){const p=r.int(2,5),q=r.int(3*p+1,18),k=r.pick([0.02,0.025,0.03,0.04,0.05]),T0=r.int(18,26);
     const F=t=>k*(-(t**3)/3+(p+q)*t*t/2-p*q*t),Tq=T0+F(q),Tmax=Math.max(T0,Tq,T0+F(24)),ans=ncR1(Tmax);if(Tq-T0<1||Tq>45||Tmax!==Tq)continue;
-    return{kind:'tln',stem:`Nhiệt độ ${I('T')} (°C) ở một địa phương trong một ngày thay đổi với tốc độ ${I('T′')}(${I('t')}) = ${fmt(k)}(${I('t')} ${MINUS} ${p})(${q} ${MINUS} ${I('t')}) (°C/giờ), trong đó ${I('t')} là thời gian tính bằng giờ kể từ 0 giờ, 0 ≤ ${I('t')} ≤ 24. Lúc 0 giờ nhiệt độ là ${T0} °C. Tính nhiệt độ cao nhất trong ngày (làm tròn kết quả đến hàng phần mười).`,ans,unit:'°C',
-      sol:`${I('T′')}(${I('t')}) < 0 trên (0; ${p}), > 0 trên (${p}; ${q}), < 0 trên (${q}; 24) nên nhiệt độ lớn nhất là ${I('T')}(0) hoặc ${I('T')}(${q}). ${I('T')}(${I('t')}) = ${T0} + ${fmt(k)}(${MINUS}${fr(`${I('t')}${sup(3)}`,3)} + ${fr(p+q,2)}${I('t')}${sup(2)} ${MINUS} ${p*q}${I('t')}). ${I('T')}(${q}) = ${T0} + ${fmt(k)}·${fr(`${q}${sup(2)}(${q} ${MINUS} 3·${p})`,6)} ≈ ${fmt(ans)} > ${T0}. Nhiệt độ cao nhất khoảng ${fmt(ans)} °C (lúc ${q} giờ).`,
+    return{kind:'tln',stem:`Nhiệt độ ${I('T')} (°C) ở một địa phương trong một ngày thay đổi với tốc độ ${I('T′')}(${I('t')}) = ${String(k).replace('.',',')}(${I('t')} ${MINUS} ${p})(${q} ${MINUS} ${I('t')}) (°C/giờ), trong đó ${I('t')} là thời gian tính bằng giờ kể từ 0 giờ, 0 ≤ ${I('t')} ≤ 24. Lúc 0 giờ nhiệt độ là ${T0} °C. Tính nhiệt độ cao nhất trong ngày (làm tròn kết quả đến hàng phần mười).`,ans,unit:'°C',
+      sol:`${I('T′')}(${I('t')}) < 0 trên (0; ${p}), > 0 trên (${p}; ${q}), < 0 trên (${q}; 24) nên nhiệt độ lớn nhất là ${I('T')}(0) hoặc ${I('T')}(${q}). ${I('T')}(${I('t')}) = ${T0} + ${String(k).replace('.',',')}(${MINUS}${fr(`${I('t')}${sup(3)}`,3)} + ${fr(p+q,2)}${I('t')}${sup(2)} ${MINUS} ${p*q}${I('t')}). ${I('T')}(${q}) = ${T0} + ${String(k).replace('.',',')}·${fr(`${q}${sup(2)}(${q} ${MINUS} 3·${p})`,6)} ≈ ${fmt(ans)} > ${T0}. Nhiệt độ cao nhất khoảng ${fmt(ans)} °C (lúc ${q} giờ).`,
       chk:()=>Math.abs(Tq-(T0+k*q*q*(q-3*p)/6))<1e-9}}
 });
 

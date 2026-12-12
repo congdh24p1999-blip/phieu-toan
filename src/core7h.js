@@ -115,10 +115,16 @@ const rep7=(p,q)=>{const seen=new Map(),ds=[];let rm=p%q,ip=Math.floor(p/q);
   while(rm&&!seen.has(rm)){seen.set(rm,ds.length);rm*=10;ds.push(Math.floor(rm/q));rm%=q}
   if(!rm)return{s:`${ip},${ds.join('')}`,fin:true};const k=seen.get(rm);
   return{s:`${ip},${ds.slice(0,k).join('')}(${ds.slice(k).join('')})`,pre:ds.slice(0,k),per:ds.slice(k),ip,fin:false}};
+/* Giá trị đúng của chuỗi số thập phân "a,bc(de)" dưới dạng phân số [tử, mẫu] (để so sánh với p/q) */
+const repVal7=w=>{const m=w.match(/^(\d+),(\d*)(?:\((\d+)\))?$/);const ip=+m[1],b=m[2]||'',c=m[3]||'';
+  if(!c)return[ip*10**b.length+(+b||0),10**b.length];
+  const den=10**b.length*(10**c.length-1),num=ip*den+(+b||0)*(10**c.length-1)+(+c);return[num,den]};
 N7x('m7h-5-write',2,'TH',[5],r=>{
   for(;;){const q=r.pick([3,6,9,11,12,15,22,30,33,36,37,44,45,55]),p=r.int(1,q-1);if(gcd(p,q)!==1)continue;const R=rep7(p,q);if(R.fin)continue;
     const raw=[...R.pre,...R.per],per=R.per.join(''),pre=R.pre.join('');
-    const W=[`${R.ip},(${raw.join('')})`,`${R.ip},${raw.join('')}`,pre?`${R.ip},${pre}${per}(${per})`:`${R.ip},${per[0]}(${per.slice(1)||per})`,`${R.ip},${raw.join('')}(${per[per.length-1]})`].filter(w=>w!==R.s);
+    /* phương án nhiễu không được có cùng giá trị với p/q (vd 0,83(3) = 0,8(3) = 5/6 là hai phương án đúng) */
+    const W=[`${R.ip},(${raw.join('')})`,`${R.ip},${raw.join('')}`,pre?`${R.ip},${pre}${per}(${per})`:`${R.ip},${per[0]}(${per.slice(1)||per})`,`${R.ip},${raw.join('')}(${per[per.length-1]})`,
+      pre?`${R.ip},(${per})`:`${R.ip},${per}${per[0]}`,`${R.ip},${raw.join('')}${per}`].filter(w=>w!==R.s&&!(repVal7(w)[0]*q===repVal7(w)[1]*p));
     if(new Set(W).size<3)continue;
     return mkTxt(r,{stem:`Viết phân số ${fr(p,q)} dưới dạng số thập phân (viết gọn bằng chu kì), ta được`,correct:R.s,wrongs:[...new Set(W)],
       sol:`Đặt phép chia ${p} : ${q} = ${R.ip},${raw.join('')}${per}… Nhóm chữ số ${per} lặp lại mãi nên ${fr(p,q)} = ${R.s}.`,chk:()=>true})}

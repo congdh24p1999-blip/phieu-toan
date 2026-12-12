@@ -141,11 +141,12 @@ N11n('m11y-6-sym',6,'VD',[18],r=>{
   return mkNum(r,{stem:`Cho số thực ${X11} thoả mãn ${b}${sup(X11)} + ${b}${sup(MINUS+X11)} = ${c}. Giá trị của biểu thức ${a}${sup(X11)} + ${a}${sup(MINUS+X11)} bằng`,correct:m,cands:[m-1,m+1,c-2,m*m,2*m],
     sol:`Đặt t = ${a}${sup('x')} + ${a}${sup('−x')} > 0. Khi đó t² = ${b}${sup('x')} + 2 + ${b}${sup('−x')} = ${c} + 2 = ${m*m}, nên t = ${m}.`,chk:()=>{const t=Math.sqrt(c+2);return near(t,m)}});
 });
+/* 12/2026: q = 0,905 trước đây hiện thành 0,91 (fmt làm tròn) nên đáp số lệch đề */
 TLN11n('t11y-6-depr',6,'VD',[21],r=>{
   for(;;){const P0=r.pick([500,600,750,800,900,1000]),q=r.pick([0.88,0.9,0.905,0.92,0.85]),P1=r.pick([200,250,300,350,400]);if(P1>=P0*0.7)continue;
     const L=Math.log(P1/P0)/Math.log(q),t=Math.ceil(L-1e-12);if(Math.abs(L-Math.round(L))<1e-6||t<3||t>30)continue;
-    return{kind:'tln',stem:`Giá trị còn lại của một chiếc ô tô sau ${I('t')} năm sử dụng được ước tính bởi ${I('P')}(${I('t')}) = ${P0}·(${fmt(q)})${sup(I('t'))} (triệu đồng). Sau ít nhất bao nhiêu năm thì giá trị của chiếc ô tô không vượt quá ${P1} triệu đồng?`,ans:t,unit:'năm',
-      sol:`P(t) ≤ ${P1} ⟺ (${fmt(q)})${sup('t')} ≤ ${fr(P1,P0)} ⟺ t ≥ log${sub(fmt(q))}${fr(P1,P0)} ≈ ${fmt(Math.round(L*100)/100)} (đổi chiều vì cơ số nhỏ hơn 1). Số năm nguyên nhỏ nhất là ${t}.`,
+    return{kind:'tln',stem:`Giá trị còn lại của một chiếc ô tô sau ${I('t')} năm sử dụng được ước tính bởi ${I('P')}(${I('t')}) = ${P0}·(${String(q).replace('.',',')})${sup(I('t'))} (triệu đồng). Sau ít nhất bao nhiêu năm thì giá trị của chiếc ô tô không vượt quá ${P1} triệu đồng?`,ans:t,unit:'năm',
+      sol:`P(t) ≤ ${P1} ⟺ (${String(q).replace('.',',')})${sup('t')} ≤ ${fr(P1,P0)} ⟺ t ≥ log${sub(fmt(q))}${fr(P1,P0)} ≈ ${fmt(Math.round(L*100)/100)} (đổi chiều vì cơ số nhỏ hơn 1). Số năm nguyên nhỏ nhất là ${t}.`,
       chk:()=>P0*Math.pow(q,t)<=P1&&P0*Math.pow(q,t-1)>P1}}
 });
 

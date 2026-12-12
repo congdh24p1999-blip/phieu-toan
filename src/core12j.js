@@ -7,12 +7,13 @@
 /* Phần II – mô hình thực tế với tích phân: công suất tấm pin mặt trời (đề 2026 có bối cảnh lưu trữ điện mặt trời) */
 DST('tn-ds-solar',102,'VD',r=>{
   const a=r.pick([.05,.1,.15,.2,.25]),d=r.int(2,4),T=r.int(8,11),u=T-6,Pm=36*a,E=288*a,c=a*(36-d*d),ET=a*(6*u*u-u*u*u/3);
-  const F=v=>fmt(Math.round(v*1000)/1000);
+  const F=v=>fmt(Math.round(v*1000)/1000),AX=v=>Math.abs(Math.round(v*100)/100-v)>1e-9?'xấp xỉ':'là';
   return mkDS(r,{stem:`Công suất phát điện của một hệ thống pin mặt trời trong một ngày nắng được mô hình hoá bởi ${I('P')}(${I('t')}) = ${fmt(a)}(${I('t')} ${MINUS} 6)(18 ${MINUS} ${I('t')}) (kW), với ${I('t')} là thời điểm trong ngày tính theo giờ, 6 ≤ ${I('t')} ≤ 18. Điện năng (kWh) tạo ra từ thời điểm ${I('t')}${sub(1)} đến thời điểm ${I('t')}${sub(2)} bằng tích phân của ${I('P')}(${I('t')}) trên đoạn [${I('t')}${sub(1)}; ${I('t')}${sub(2)}]. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Công suất lớn nhất của hệ thống là ${F(Pm)} kW, đạt lúc 12 giờ.`,f:`Công suất lớn nhất của hệ thống là ${F(Pm)} kW, đạt lúc 11 giờ.`,why:`P(t) = ${fmt(a)}(−t² + 24t − 108); P′(t) = ${fmt(a)}(−2t + 24) = 0 ⟺ t = 12; P(12) = ${fmt(a)}·6·6 = ${F(Pm)}.`},
     {t:`Điện năng tạo ra trong cả ngày (từ 6 giờ đến 18 giờ) là ${F(E)} kWh.`,f:`Điện năng tạo ra trong cả ngày (từ 6 giờ đến 18 giờ) là ${F(Pm*12)} kWh.`,why:`Đặt u = t − 6: ∫₀¹² ${fmt(a)}u(12 − u) du = ${fmt(a)}(6u² − u³/3)|₀¹² = ${fmt(a)}·288 = ${F(E)}.`},
     {t:`Thời gian công suất lớn hơn ${F(c)} kW kéo dài ${2*d} giờ.`,f:`Thời gian công suất lớn hơn ${F(c)} kW kéo dài ${2*d+2} giờ.`,why:`P(t) > ${F(c)} ⟺ (t − 6)(18 − t) > ${36-d*d} ⟺ (t − 12)² < ${d*d} ⟺ ${12-d} < t < ${12+d}.`},
-    {t:`Điện năng tạo ra từ 6 giờ đến ${T} giờ là ${F(ET)} kWh.`,f:`Điện năng tạo ra từ 6 giờ đến ${T} giờ là ${F(a*u*(12-u)*u/2)} kWh.`,why:`∫₀^${u} ${fmt(a)}(12u − u²) du = ${fmt(a)}(6·${u}² − ${u}³/3) = ${F(ET)}.`}],chk:()=>Math.abs(ET-a*u*(12-u)*u/2)>1e-6&&Math.abs(Pm*12-E)>1e-6});
+    /* ET thường không viết gọn được (vd 0,2·64/3 = 4,2666…): ghi “xấp xỉ” thay vì “là 4,27” */
+    {t:`Điện năng tạo ra từ 6 giờ đến ${T} giờ ${AX(ET)} ${F(ET)} kWh.`,f:`Điện năng tạo ra từ 6 giờ đến ${T} giờ ${AX(a*u*(12-u)*u/2)} ${F(a*u*(12-u)*u/2)} kWh.`,why:`∫₀^${u} ${fmt(a)}(12u − u²) du = ${fmt(a)}(6·${u}² − ${u}³/3) ${Math.abs(Math.round(ET*100)/100-ET)>1e-9?'≈':'='} ${F(ET)}.`}],chk:()=>Math.abs(ET-a*u*(12-u)*u/2)>1e-6&&Math.abs(Pm*12-E)>1e-6});
 });
 
 /* Phần II – Oxyz: thiết bị bay theo đường tròn, khoảng cách nhỏ nhất, lớn nhất tới một điểm (đề 2026) */

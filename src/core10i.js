@@ -465,12 +465,13 @@ TL10i('tl10i-11-work','VD','c',[11],r=>{
 /* ======================= Bài 12: Số gần đúng và sai số ======================= */
 const hang10=u=>({1:'đơn vị',10:'chục',100:'trăm',1000:'nghìn',10000:'chục nghìn',100000:'trăm nghìn',1000000:'triệu',0.1:'phần mười',0.01:'phần trăm',0.001:'phần nghìn',0.0001:'phần chục nghìn'})[+u.toPrecision(3)]||fmt(u);
 const dRound10=(v,d)=>{/* quy tròn a theo độ chính xác d: đến hàng lớn hơn một đơn vị so với hàng của d */const e=Math.floor(Math.log10(d)+1e-9)+1,u=10**e;return{u,val:Math.round(v/u)*u}};
+/* 12/2026: viết a bằng dec10 (fmt làm tròn 3,142 thành 3,14 nên đề ghi 3,14 mà lời giải tính với 3,142) */
 DS10i('ds10i-12-pi','TH',[12],r=>{
   const P=r.pick([[3.14,0.002],[3.1,0.05],[3.142,0.0005]]),[a,d]=P,ea=Math.abs(Math.PI-a);
-  return mkDS(r,{stem:`Lấy ${fmt(a)} làm giá trị gần đúng của số π (biết 3,1415 &lt; π &lt; 3,1416). Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`Sai số tuyệt đối Δ = |π ${MINUS} ${fmt(a)}| không vượt quá ${dec10(d)}.`,f:`Sai số tuyệt đối Δ = |π ${MINUS} ${fmt(a)}| lớn hơn ${dec10(d)}.`,why:`Δ ≈ ${dec10(r2(ea*10000)/10000)} ≤ ${dec10(d)}.`},
-    {t:`Có thể viết π = ${fmt(a)} ± ${dec10(d)}.`,f:`Có thể viết π = ${fmt(a)} ± ${dec10(d/10)}.`,why:`Δ ≤ ${dec10(d)} nhưng Δ &gt; ${dec10(d/10)}.`},
-    {t:`Sai số tương đối của ${fmt(a)} không vượt quá ${dec10(r2(d/a*100*1000)/1000)}%.`,f:`Sai số tương đối của ${fmt(a)} không vượt quá ${dec10(r2(d/a*100*1000)/10000)}%.`,why:`δ ≤ ${fr(dec10(d),fmt(a))} ≈ ${dec10(r2(d/a*100*1000)/1000)}%.`},
+  return mkDS(r,{stem:`Lấy ${dec10(a)} làm giá trị gần đúng của số π (biết 3,1415 &lt; π &lt; 3,1416). Xét tính đúng sai của các khẳng định sau:`,items:[
+    {t:`Sai số tuyệt đối Δ = |π ${MINUS} ${dec10(a)}| không vượt quá ${dec10(d)}.`,f:`Sai số tuyệt đối Δ = |π ${MINUS} ${dec10(a)}| lớn hơn ${dec10(d)}.`,why:`Δ ≈ ${dec10(r2(ea*10000)/10000)} ≤ ${dec10(d)}.`},
+    {t:`Có thể viết π = ${dec10(a)} ± ${dec10(d)}.`,f:`Có thể viết π = ${dec10(a)} ± ${dec10(d/10)}.`,why:`Δ ≤ ${dec10(d)} nhưng Δ &gt; ${dec10(d/10)}.`},
+    {t:`Sai số tương đối của ${dec10(a)} không vượt quá ${dec10(r2(d/a*100*1000)/1000)}%.`,f:`Sai số tương đối của ${dec10(a)} không vượt quá ${dec10(r2(d/a*100*1000)/10000)}%.`,why:`δ ≤ ${fr(dec10(d),dec10(a))} ≈ ${dec10(r2(d/a*100*1000)/1000)}%.`},
     {t:`Số quy tròn của π đến hàng phần trăm là 3,14.`,f:`Số quy tròn của π đến hàng phần trăm là 3,15.`,why:`π ≈ 3,1415…, chữ số hàng phần nghìn là 1 &lt; 5.`}],chk:()=>ea<=d&&ea>d/10});
 });
 N10i('k10i-12-interval','TH',[12],r=>{
@@ -554,11 +555,12 @@ TLN10i('t10i-12-scale','NB',[12],r=>{
   return{kind:'tln',stem:t?`Khi cân một bao gạo bằng một cân treo có vạch chia ${fmt(s)} kg thì độ chính xác ${I('d')} của phép cân là bao nhiêu kilôgam?`:`Đo chiều dài một chiếc bàn bằng thước có vạch chia ${fmt(s)} cm. Độ chính xác ${I('d')} của phép đo là bao nhiêu xentimét?`,ans:s/2,unit:t?'kg':'cm',
     sol:`Khi đọc kết quả, ta lấy vạch chia gần nhất nên sai số không vượt quá nửa khoảng chia: d = ${fmt(s)} : 2 = ${fmt(s/2)}.`,chk:()=>true};
 });
+/* 12/2026: viết a bằng dec10 (fmt làm tròn 1,732 thành 1,73, đề và đáp án lệch nhau) */
 N10i('k10i-12-errbound','TH',[12],r=>{
   for(;;){const n=r.pick([2,3,5,6,7,10]),k=r.pick([2,3]),v=Math.sqrt(n),a=Math.trunc(v*10**k)/10**k,e=v-a,u=10**-(k+1),j=Math.floor(e/u);if(e/u-j<0.05||j>=9)continue;
     const iv=x=>`${dec10(x*u)} &lt; Δ &lt; ${dec10((x+1)*u)}`;
-    return mkTxt(r,{stem:`Lấy ${fmt(a)} làm giá trị gần đúng của ${rt(n)} (biết ${rt(n)} = ${v.toFixed(6).replace('.',',')}…). Sai số tuyệt đối Δ của số gần đúng này thoả mãn`,correct:iv(j),wrongs:[iv(j+1),j?iv(j-1):iv(j+2),`${dec10(j*u/10)} &lt; Δ &lt; ${dec10((j+1)*u/10)}`],
-      sol:`Δ = |${rt(n)} − ${fmt(a)}| = ${e.toFixed(6).replace('.',',')}… nên ${iv(j)}.`,chk:()=>e>j*u&&e<(j+1)*u})}
+    return mkTxt(r,{stem:`Lấy ${dec10(a)} làm giá trị gần đúng của ${rt(n)} (biết ${rt(n)} = ${v.toFixed(6).replace('.',',')}…). Sai số tuyệt đối Δ của số gần đúng này thoả mãn`,correct:iv(j),wrongs:[iv(j+1),j?iv(j-1):iv(j+2),`${dec10(j*u/10)} &lt; Δ &lt; ${dec10((j+1)*u/10)}`],
+      sol:`Δ = |${rt(n)} − ${dec10(a)}| = ${e.toFixed(6).replace('.',',')}… nên ${iv(j)}.`,chk:()=>e>j*u&&e<(j+1)*u})}
 });
 DS10i('ds10i-12-meas','TH',[12],r=>{
   const a=r.int(1000,9999)/10,d=r.pick([0.1,0.2,0.5]),rel=d/a*100;

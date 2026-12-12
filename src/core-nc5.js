@@ -30,7 +30,7 @@ NCq('nlc','k6n5-11-gift',6,1,2,'VD',[11],r=>{
 NCq('nlc','k6n5-31-map',6,2,7,'VD',[31],r=>{
   for(;;){const k=r.pick([200000,250000,500000,1000000]),x=r.int(4,30)/2,v=r.pick([30,36,40,45,48,50,60]);
     const km=x*k/100000,min=km/v*60;if(!isInt(min)||!isInt(km*10)||min<20||min>300)continue;
-    const hm=m=>m>=60?`${Math.floor(m/60)} giờ${m%60?' '+(m%60)+' phút':''}`:`${m} phút`;
+    const hm=m=>(m=Math.round(m),m>=60?`${Math.floor(m/60)} giờ${m%60?' '+(m%60)+' phút':''}`:`${m} phút`); /* làm tròn phút: min/2 từng in ra “5.000000000000014 phút” */
     return mkTxt(r,{stem:`Trên bản đồ tỉ lệ 1 : ${fmtBig(k)}, quãng đường từ nhà Lan đến thành phố dài ${fmt(x)} cm. Một ô tô đi quãng đường đó với vận tốc trung bình ${v} km/h thì mất bao lâu?`,correct:hm(min),
       wrongs:[hm(min*10),hm(Math.round(min/10)||1),hm(min+30),hm(min/2),hm(min*2)].filter(s=>s!==hm(min)),
       sol:`Quãng đường thực tế: ${fmt(x)}·${fmtBig(k)} = ${fmtBig(x*k)} (cm) = ${fmt(km)} km. Thời gian: ${fmt(km)} : ${v} = ${fmt(min/60)} giờ = ${hm(min)}.`,chk:()=>near(min,x*k/100000/v*60)})}

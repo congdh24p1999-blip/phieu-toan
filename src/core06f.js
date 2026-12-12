@@ -176,7 +176,7 @@ TL6x('tl6f-4-x',1,'TH','alg',[4],r=>{
 /* ===================== Bài 6: Luỹ thừa với số mũ tự nhiên ===================== */
 N6x('m6f-6-write',1,'NB',[6],r=>{
   const a=r.int(2,12),n=r.int(3,6),L=I('a');const t=r.chance(.3),b=t?L:a;
-  return mkTxt(r,{stem:`Tích ${Array(n).fill(b).join(' · ')} viết dưới dạng một luỹ thừa là`,correct:pw6(b,n),wrongs:[pw6(n,b===L?'a':a),`${b}·${n}`,pw6(b,n+1),pw6(b,n-1)],
+  return mkTxt(r,{stem:`Tích ${Array(n).fill(b).join(' · ')} viết dưới dạng một luỹ thừa là`,correct:pw6(b,n),wrongs:[...(b!==L&&a**n===n**a?[]:[pw6(n,b===L?'a':a)]),`${b}·${n}`,pw6(b,n+1),pw6(b,n-1)], /* 2·2·2·2: 4² cũng bằng 2⁴ nên không dùng làm phương án nhiễu */
     sol:`Tích của ${n} thừa số bằng nhau, mỗi thừa số bằng ${b}: ${pw6(b,n)}.`,chk:()=>true});
 });
 N6x('m6f-6-ten',1,'NB',[6],r=>{
@@ -192,7 +192,7 @@ TLN6x('t6f-6-two',1,'TH',[6],r=>{
 N6x('m6f-6-expand',1,'TH',[6],r=>{
   for(;;){const n=r.int(101,9909),s=String(n).split('').map(Number);if(s.filter(x=>x===0).length<1)continue;const k=s.length;
     const term=(d,p)=>p===0?String(d):`${d}·${pw6(10,p)}`,parts=s.map((d,i)=>[d,k-1-i]).filter(([d])=>d);
-    const ok=parts.map(([d,p])=>term(d,p)).join(' + '),w1=parts.map(([d,p])=>term(d,p+1)).join(' + '),w2=s.map((d,i)=>term(d,k-1-i)).join(' + '),w3=parts.map(([d,p])=>p===0?String(d):`${d}·10·${p}`).join(' + ');
+    const ok=parts.map(([d,p])=>term(d,p)).join(' + '),w1=parts.map(([d,p])=>term(d,p+1)).join(' + '),w2=parts.map(([d,p])=>term(d,p?p-1:0)).join(' + ') /* trước 12/2026 là cách viết có thêm “+ 0” — cùng giá trị, cũng đúng */,w3=parts.map(([d,p])=>p===0?String(d):`${d}·10·${p}`).join(' + ');
     return mkTxt(r,{stem:`Số ${nv(n)} được viết thành tổng giá trị các chữ số bằng cách dùng luỹ thừa của 10 là`,correct:ok,wrongs:[w1,w3,w2].filter(x=>x!==ok),
       sol:`${nv(n)} = ${ok}.`,chk:()=>true})}
 });

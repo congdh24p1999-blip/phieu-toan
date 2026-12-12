@@ -85,7 +85,7 @@ function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
 function qzRegen(it,seed){
   const t=T[it.kind]&&T[it.kind][it.q.id];if(!t)return null;
   let q=t.gen(new RNG(seed));
-  if(QZ.m.tn4&&it.kind==='tln')for(let k=0;k<40&&fmt(q.ans).length>4;k++)q=t.gen(new RNG(seed+'|re'+k));
+  if(QZ.m.tn4&&it.kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(seed+'|re'+k));
   q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.les)q.les=t.les;return q;
 }
 function qzApplyReps(){
@@ -338,7 +338,7 @@ function qzAnsTxt(it,a){
 function qzKeyTxt(it){
   if(it.kind==='nlc')return`${LET[it.q.ans]}`;
   if(it.kind==='ds')return it.q.items.map((x,j)=>`${'abcd'[j]}) ${x.truth?'Đ':'S'}`).join(' ');
-  return fmt(it.q.ans)+UNIT_TXT(it.q.unit);
+  return fmtAns(it.q.ans)+UNIT_TXT(it.q.unit);
 }
 function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100?`Chủ đề ${c-100}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
 function qzScoreBoxHTML(){

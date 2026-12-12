@@ -75,7 +75,9 @@ DS10i('ds10j-15-lin','TH',[15],r=>{
     {t:`${I('f')}(${sg(x0)}) = ${sg(y0)}.`,f:`${I('f')}(${sg(x0)}) = ${sg(y0+a)}.`,why:`f(${sg(x0)}) = ${a}·(${sg(x0)}) + ${b} = ${sg(y0)}.`},
     {t:`Hàm số ${I('f')} ${a>0?'đồng':'nghịch'} biến trên ${RR}.`,f:`Hàm số ${I('f')} ${a>0?'nghịch':'đồng'} biến trên ${RR}.`,why:`Hệ số của x là ${a} ${a>0?'&gt; 0':'&lt; 0'}.`},
     {t:`Tập xác định của hàm số ${I('g')} là ${RR} \\ {${c}}.`,f:`Tập xác định của hàm số ${I('g')} là (${c}; +∞).`,why:`g xác định khi x − ${c} ≠ 0.`},
-    {t:`Điểm (${sg(x0)}; ${sg(y0)}) thuộc đồ thị hàm số ${I('f')}.`,f:`Điểm (${sg(y0)}; ${sg(x0)}) thuộc đồ thị hàm số ${I('f')}.`,why:`f(${sg(x0)}) = ${sg(y0)}${a*y0+b!==x0?`; còn f(${sg(y0)}) = ${sg(a*y0+b)} ≠ ${sg(x0)}`:''}.`}],chk:()=>a*y0+b!==x0||y0===x0?true:true});
+    /* điểm đổi chỗ (y0; x0) có thể vẫn thuộc đồ thị (vd f(x) = −x + 2, điểm (3; −1) và (−1; 3)): khi đó lấy điểm (x0; y0 + 1) làm ý sai */
+    (a*y0+b!==x0?{t:`Điểm (${sg(x0)}; ${sg(y0)}) thuộc đồ thị hàm số ${I('f')}.`,f:`Điểm (${sg(y0)}; ${sg(x0)}) thuộc đồ thị hàm số ${I('f')}.`,why:`f(${sg(x0)}) = ${sg(y0)}; còn f(${sg(y0)}) = ${sg(a*y0+b)} ≠ ${sg(x0)}.`}
+      :{t:`Điểm (${sg(x0)}; ${sg(y0)}) thuộc đồ thị hàm số ${I('f')}.`,f:`Điểm (${sg(x0)}; ${sg(y0+1)}) thuộc đồ thị hàm số ${I('f')}.`,why:`f(${sg(x0)}) = ${sg(y0)} ≠ ${sg(y0+1)}.`})],chk:()=>true});
 });
 TL10i('tl10j-15-dom','TH','a',[15],r=>{
   for(;;){const p=r.int(-4,3),q=p+r.int(1,5),a=r.int(1,6),b=r.int(-5,5);if(a===b)continue;

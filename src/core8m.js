@@ -400,7 +400,7 @@ TL8x('tl8m-11-diag',3,'VD','geo',[11],r=>{
 /* ===================== Bài 17: Tính chất đường phân giác của tam giác ===================== */
 N8x('m8m-17-ratio',4,'NB',[17],r=>{
   for(;;){const b=r.int(3,15),c=r.int(3,15),a=r.int(Math.abs(b-c)+1,b+c-1);if(b===c||a===b||a===c)continue;
-    return mkTxt(r,{stem:`Cho tam giác ${I('ABC')} có ${I('AB')} = ${c} cm, ${I('AC')} = ${b} cm, ${I('BC')} = ${a} cm. Đường phân giác của ${ANG('BAC')} cắt ${I('BC')} tại ${I('D')}. Tỉ số ${fr(I('DB'),I('DC'))} bằng`,correct:fr(c,b),wrongs:[fr(b,c),fr(c,a),fr(b,a),fr(a,b+c)],
+    return mkTxt(r,{stem:`Cho tam giác ${I('ABC')} có ${I('AB')} = ${c} cm, ${I('AC')} = ${b} cm, ${I('BC')} = ${a} cm. Đường phân giác của ${ANG('BAC')} cắt ${I('BC')} tại ${I('D')}. Tỉ số ${fr(I('DB'),I('DC'))} bằng`,correct:fr(c,b),wrongs:[[b,c],[c,a],[b,a],[a,b+c]].filter(([x,y])=>x*b!==c*y).map(([x,y])=>fr(x,y)), /* bỏ phương án cùng giá trị với c/b (vd 6/4 = 9/6) */
       sol:`Theo tính chất đường phân giác: ${fr('DB','DC')} = ${fr('AB','AC')} = ${fr(c,b)}.`,chk:()=>true})}
 });
 N8x('m8m-17-len',4,'TH',[17],r=>{

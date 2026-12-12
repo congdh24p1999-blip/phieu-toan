@@ -133,19 +133,21 @@ N7('m7-2-order',2,'TH',r=>{
 });
 
 /* ---------- Chương III: Góc và đường thẳng song song ---------- */
-/* Hình: hai đường thẳng a // b bị cắt bởi c tại A, B; các góc đánh số 1–4 ngược chiều kim đồng hồ từ góc trên-phải. */
+/* Hình: hai đường thẳng a // b bị cắt bởi c tại A, B; các góc đánh số 1–4 ngược chiều kim đồng hồ từ góc trên-phải.
+   o.al = số đo ∠A1 (= ∠B1) để vẽ đường thẳng c đúng độ nghiêng: góc nhọn hay tù trên hình khớp với số liệu của đề
+   (trước 12/2026 hình luôn vẽ ∠A1 ≈ 58°, nên khi đề cho ∠A1 tù thì hình trái với số liệu). Không truyền al: vẽ như cũ. */
 function parFig(o={}){
-  const W=250,H=170,ya=55,yb=125,ax=150,bx=ax-(yb-ya)*0.62,ux=0.62,uy=1,ul=Math.hypot(ux,uy);
-  const u=[ux/ul,-uy/ul],P=[[ax,ya],[bx,yb]];
+  const al=Math.min(150,Math.max(30,o.al||58.2)),ra=al*Math.PI/180;
+  const W=250,H=170,ya=55,yb=125,t=(yb-ya)/Math.sin(ra),cx=Math.cos(ra);
+  const ax=W/2+cx*t/2,bx=W/2-cx*t/2,u=[cx,-Math.sin(ra)],P=[[ax,ya],[bx,yb]];
   let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Hình vẽ hai đường thẳng song song">`;
   s+=`<line x1="15" y1="${ya}" x2="${W-15}" y2="${ya}" stroke="#000" stroke-width="1.2"/><line x1="15" y1="${yb}" x2="${W-15}" y2="${yb}" stroke="#000" stroke-width="1.2"/>`;
-  const t0=[bx-u[0]*-40,yb-u[1]*-40],t1=[ax+u[0]*40,ya+u[1]*40];
   s+=`<line x1="${(bx-u[0]*40).toFixed(1)}" y1="${(yb-u[1]*40).toFixed(1)}" x2="${(ax+u[0]*40).toFixed(1)}" y2="${(ya+u[1]*40).toFixed(1)}" stroke="#000" stroke-width="1.2"/>`;
   s+=`<text x="${W-12}" y="${ya-5}" font-size="12" font-style="italic" text-anchor="end">a</text><text x="${W-12}" y="${yb-5}" font-size="12" font-style="italic" text-anchor="end">b</text>`;
-  s+=`<text x="${(ax+u[0]*40+6).toFixed(1)}" y="${(ya+u[1]*40+4).toFixed(1)}" font-size="12" font-style="italic">c</text>`;
+  s+=`<text x="${(ax+u[0]*40+(cx<0?-12:6)).toFixed(1)}" y="${(ya+u[1]*40+4).toFixed(1)}" font-size="12" font-style="italic">c</text>`;
   const bis=[[1+u[0],u[1]],[u[0]-1,u[1]],[-1-u[0],-u[1]],[1-u[0],-u[1]]].map(v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]});
   ['A','B'].forEach((n,k)=>{const [x,y]=P[k];
-    s+=`<circle cx="${x}" cy="${y}" r="2" fill="#000"/><text x="${x-32}" y="${y-5}" font-size="12" font-style="italic">${n}</text>`;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y}" r="2" fill="#000"/><text x="${(x+(cx<0?26:-32)).toFixed(1)}" y="${y-5}" font-size="12" font-style="italic">${n}</text>`;
     bis.forEach((b,i)=>{s+=`<text x="${(x+b[0]*15).toFixed(1)}" y="${(y+b[1]*15+4).toFixed(1)}" font-size="10" text-anchor="middle">${i+1}</text>`});
   });
   return `<div class="figure">${s}</svg></div>`;
@@ -179,7 +181,7 @@ N7('m7-3-pg',3,'NB',r=>{
 });
 N7('m7-3-par',3,'TH',r=>{
   const al=r.pick([30,35,40,45,50,55,60,65,70,75,80,100,105,110,115,120,125,130,135,140,145,150]),i=r.int(1,4),j=r.int(1,4),given=angAt(i,al),ask=angAt(j,al);
-  return mkNum(r,{stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',i)} = ${given}°.${parFig()}Số đo của ${ANGN('B',j)} là`,correct:ask,f:v=>v+'°',cands:[180-ask,90,ask/2,ask+10],ok:c=>c>0&&c<180,
+  return mkNum(r,{stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',i)} = ${given}°.${parFig({al})}Số đo của ${ANGN('B',j)} là`,correct:ask,f:v=>v+'°',cands:[180-ask,90,ask/2,ask+10],ok:c=>c>0&&c<180,
     sol:`Vì a // b nên các cặp góc đồng vị bằng nhau: ${ANGN('B',i)} = ${ANGN('A',i)} = ${given}°. ${i===j?'':`${ANGN('B',j)} ${i%2===j%2?'đối đỉnh':'kề bù'} với ${ANGN('B',i)} nên ${ANGN('B',j)} = ${ask}°.`}`});
 });
 N7('m7-3-pair',3,'NB',r=>{
@@ -327,7 +329,7 @@ DS7('ds7-par',3,'TH',r=>{
   const al=r.pick([30,35,40,45,50,55,60,65,70,75,80,100,105,110,115,120,125,130,135,140,145,150]),i=r.int(1,4),given=angAt(i,al);
   const it=(P,j,why)=>{const v=angAt(j,al);return{t:`${ANGN(P,j)} = ${v}°`,f:`${ANGN(P,j)} = ${180-v===v?v+10:180-v}°`,why}};
   const j1=((i)%4)+1,j2=((i+1)%4)+1;
-  return mkDS(r,{stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',i)} = ${given}°. Xét tính đúng sai của các khẳng định sau:${parFig()}`,items:[
+  return mkDS(r,{stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',i)} = ${given}°. Xét tính đúng sai của các khẳng định sau:${parFig({al})}`,items:[
     it('B',i,`${ANGN('B',i)} và ${ANGN('A',i)} là hai góc đồng vị nên bằng nhau.`),
     it('A',j2,`${ANGN('A',j2)} và ${ANGN('A',i)} là hai góc đối đỉnh nên bằng nhau.`),
     it('A',j1,`${ANGN('A',j1)} kề bù với ${ANGN('A',i)} nên bằng 180° − ${given}°.`),
@@ -348,10 +350,10 @@ DS7('ds7-tri',4,'TH',r=>{
 DS7('ds7-cong',4,'NB',r=>{
   const [P,M]=r.pick([['ABC','DEF'],['ABC','MNP'],['MNP','HIK']]);let x=r.int(3,9),y=r.int(4,11),z=r.int(Math.abs(x-y)+1,x+y-1);
   while(x===y||y===z||x===z){x=r.int(3,9);y=r.int(4,11);z=r.int(Math.abs(x-y)+1,x+y-1)}
-  const ang=r.int(8,22)*5;
-  return mkDS(r,{stem:`Cho ${I('Δ'+P)} = ${I('Δ'+M)}, biết ${I(P[0]+P[1])} = ${x} cm, ${I(P[1]+P[2])} = ${y} cm, ${I(P[0]+P[2])} = ${z} cm và ${ANG(P[1])} = ${ang}°. Xét tính đúng sai của các khẳng định sau:`,items:[
+  /* không cho thêm số đo góc: ba cạnh đã xác định các góc, một số đo góc tuỳ ý (vd MN = 8, NP = 7, MP = 11 với ∠N = 65°) mâu thuẫn với ba cạnh */
+  return mkDS(r,{stem:`Cho ${I('Δ'+P)} = ${I('Δ'+M)}, biết ${I(P[0]+P[1])} = ${x} cm, ${I(P[1]+P[2])} = ${y} cm, ${I(P[0]+P[2])} = ${z} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I(M[0]+M[1])} = ${x} cm`,f:`${I(M[0]+M[1])} = ${y} cm`,why:`${M[0]+M[1]} tương ứng với ${P[0]+P[1]}.`},
-    {t:`${ANG(M[1])} = ${ang}°`,f:`${ANG(M[0])} = ${ang}°`,why:`${ANG(M[1])} tương ứng với ${ANG(P[1])}.`},
+    {t:`${ANG(M[1])} = ${ANG(P[1])}`,f:`${ANG(M[0])} = ${ANG(P[1])}`,why:`${ANG(M[1])} tương ứng với ${ANG(P[1])}; ${ANG(M[0])} tương ứng với ${ANG(P[0])}, mà hai góc này đối diện hai cạnh khác nhau nên không bằng nhau.`},
     {t:`Chu vi tam giác ${I(M)} bằng ${x+y+z} cm`,f:`Chu vi tam giác ${I(M)} bằng ${x+y+z+2} cm`,why:`Chu vi = ${x} + ${y} + ${z} = ${x+y+z} cm.`},
     {t:`${I(M[0]+M[2])} = ${z} cm`,f:`${I(M[0]+M[2])} = ${y} cm`,why:`${M[0]+M[2]} tương ứng với ${P[0]+P[2]}.`}
   ],chk:()=>x!==y&&y!==z&&x+y+z+2!==x+y+z});
@@ -403,7 +405,7 @@ TLN7('t7-3-zig',3,'VD',r=>{
 });
 TLN7('t7-3-pair',3,'TH',r=>{
   const al=r.pick([30,35,40,45,50,55,60,65,70,75,80,100,105,110,115,120,125,130,135,140,145,150]),i=r.int(1,4),j=r.int(1,4),k=r.int(1,4);
-  return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',i)} = ${angAt(i,al)}°.${parFig()}Tính tổng ${ANGN('B',j)} + ${ANGN('A',k)} (đơn vị: độ).`,ans:angAt(j,al)+angAt(k,al),unit:'',
+  return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',i)} = ${angAt(i,al)}°.${parFig({al})}Tính tổng ${ANGN('B',j)} + ${ANGN('A',k)} (đơn vị: độ).`,ans:angAt(j,al)+angAt(k,al),unit:'',
     sol:`Từ ${ANGN('A',i)} = ${angAt(i,al)}° suy ra các góc 1, 3 (tại A và B) bằng ${al}°, các góc 2, 4 bằng ${180-al}°. Vậy tổng = ${angAt(j,al)}° + ${angAt(k,al)}° = ${angAt(j,al)+angAt(k,al)}°.`};
 });
 TLN7('t7-3-pg',3,'TH',r=>{
@@ -498,7 +500,7 @@ TL7('tl7-data',5,'VD','real',r=>{
 TL7('tl7-par',3,'VD','geo',r=>{
   const al=r.pick([30,35,40,45,50,55,60,65,70,75,80,100,105,110,115,120,125,130,135,140,145,150]),t=r.int(0,1);
   return{kind:'tl',title:'Hai đường thẳng song song',note:GEO_NOTE,parts:[
-    {pts:.5,html:`Cho hình vẽ, đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}. Biết ${t?`${ANGN('A',3)} = ${al}° và ${ANGN('B',1)} = ${al}°`:`${ANGN('A',1)} = ${al}° và ${ANGN('B',2)} = ${180-al}°`}.${parFig()}Chứng minh ${I('a')} // ${I('b')}.`},
+    {pts:.5,html:`Cho hình vẽ, đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}. Biết ${t?`${ANGN('A',3)} = ${al}° và ${ANGN('B',1)} = ${al}°`:`${ANGN('A',1)} = ${al}° và ${ANGN('B',2)} = ${180-al}°`}.${parFig({al})}Chứng minh ${I('a')} // ${I('b')}.`},
     {pts:.5,html:`Tính số đo các góc ${ANGN('B',3)} và ${ANGN('B',4)}.`}],
     sol:[t?ptxt([[`${ANGN('A',3)} và ${ANGN('B',1)} ở vị trí so le trong`,.25],[`Mà ${ANGN('A',3)} = ${ANGN('B',1)} = ${al}° nên a // b (dấu hiệu nhận biết).`,.25]])
           :ptxt([[`${ANGN('B',1)} = 180° − ${ANGN('B',2)} = ${al}° (kề bù); ${ANGN('A',1)} và ${ANGN('B',1)} ở vị trí đồng vị`,.25],[`Mà ${ANGN('A',1)} = ${ANGN('B',1)} = ${al}° nên a // b.`,.25]]),

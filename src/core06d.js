@@ -203,12 +203,14 @@ DS6b('ds6-41-dbar',9,'VD',[41],r=>{
       {t:`Số học sinh ${S1>S2?'nam':'nữ'} của khối nhiều hơn số học sinh ${S1>S2?'nữ':'nam'}.`,f:`Số học sinh ${S1>S2?'nữ':'nam'} của khối nhiều hơn số học sinh ${S1>S2?'nam':'nữ'}.`,why:`Nam ${S1}, nữ ${S2}.`},
       {t:`Lớp ${cats[i]} có số học sinh ${v1[i]>v2[i]?'nam':'nữ'} nhiều hơn ${v1[i]>v2[i]?'nữ':'nam'} là ${Math.abs(v1[i]-v2[i])} bạn.`,f:`Lớp ${cats[i]} có số học sinh ${v1[i]>v2[i]?'nữ':'nam'} nhiều hơn ${v1[i]>v2[i]?'nam':'nữ'} là ${Math.abs(v1[i]-v2[i])} bạn.`,why:`Nam ${v1[i]}, nữ ${v2[i]}.`}],chk:()=>true})}
 });
+/* số thập phân viết đủ chữ số (fmt chỉ giữ 2 chữ số: 81 : 200 = 0,405 từng hiện thành 0,41 trong một ý “đúng”) */
+const dv6=v=>String(Math.round(v*1e6)/1e6).replace('.',',');
 DS6b('ds6-43-coin',9,'VD',[42,43],r=>{
   const n=r.pick([50,200]),k=r.pick([...Array(n)].map((_,i)=>i).filter(v=>v>=n*.35&&v<=n*.65&&2*v!==n&&isInt(1000*v/n)&&isInt(400*v/n))),N=r.pick([400,1000]);
   return mkDS(r,{stem:`Bạn An tung một đồng xu ${n} lần và ghi lại được ${k} lần xuất hiện mặt sấp. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Mỗi lần tung có hai kết quả có thể xảy ra.`,f:`Mỗi lần tung có ba kết quả có thể xảy ra.`,why:'Mặt sấp hoặc mặt ngửa.'},
     {t:`Xác suất thực nghiệm của sự kiện “Xuất hiện mặt sấp” là ${qh(Q(k,n))}.`,f:`Xác suất thực nghiệm của sự kiện “Xuất hiện mặt sấp” là ${qh(Q(k,100))}.`,why:`${fr(k,n)}.`},
-    {t:`Xác suất thực nghiệm của sự kiện “Xuất hiện mặt ngửa” là ${fmt((n-k)/n)}.`,f:`Xác suất thực nghiệm của sự kiện “Xuất hiện mặt ngửa” là ${fmt(k/n)}.`,why:`${n-k} : ${n} = ${fmt((n-k)/n)}.`},
+    {t:`Xác suất thực nghiệm của sự kiện “Xuất hiện mặt ngửa” là ${dv6((n-k)/n)}.`,f:`Xác suất thực nghiệm của sự kiện “Xuất hiện mặt ngửa” là ${dv6(k/n)}.`,why:`${n-k} : ${n} = ${dv6((n-k)/n)}.`},
     {t:`Nếu tung ${N} lần, có thể dự đoán số lần xuất hiện mặt sấp khoảng ${N*k/n} lần.`,f:`Nếu tung ${N} lần, có thể dự đoán số lần xuất hiện mặt sấp khoảng ${N*k/n+N/10} lần.`,why:`${N}·${fr(k,n)} = ${N*k/n}.`}],chk:()=>n!==100&&2*k!==n&&isInt(N*k/n)&&Math.abs((n-k)/n-k/n)>.005});
 });
 /* ---------- Trả lời ngắn chương IX ---------- */

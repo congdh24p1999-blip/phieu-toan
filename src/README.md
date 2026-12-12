@@ -65,6 +65,8 @@ Mỗi dạng câu đăng kí bằng `reg(kind, id, ch, lv, gen, extra)` (qua cá
 
 ## Kiểm tra trước khi đẩy lên
 
+Lưu ý: `fmt(n)` làm tròn 2 chữ số thập phân. Số có từ 3 chữ số thập phân trở lên (xác suất 0,405; hệ số 0,025; 3,142) mà đưa vào đề, phương án đúng hay ý Đúng bằng `fmt` thì sẽ bị ghi sai (0,41; 0,03; 3,14). Dùng hàm hiện đủ chữ số (ví dụ `fmtAns` trong `core1.js`) hoặc ghi "xấp xỉ"; `kiem-tra-dap-an.js` bắt lỗi này.
+
 ```bash
 node sweep.js '.' [N]             # sinh N lần mỗi dạng (mặc định 3000), kiểm tra đáp án, phương án trùng, kí tự lỗi; thoát mã 1 nếu có lỗi
 node sweep.js 'tl8-9'             # chỉ các dạng có id khớp
@@ -74,6 +76,7 @@ node rep.js 'gk1|ck1'             # vị trí câu nào chỉ có 1 dạng (đ�
 node show.js tl:tl8-9-perp        # xem nhanh một câu (kind:id)
 node lst.js '^m7-'                # liệt kê các dạng
 node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
+node ../tools/kiem-tra-dap-an.js 150 [lớp]  # đáp án trắc nghiệm: phương án nhiễu trùng giá trị đáp án, cùng đề mà khác đáp án, số làm tròn 2 chữ số bị ghi như số đúng, số thập phân kiểu máy (5.625, 0,30000000000000004)
 node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)
 node test.js 150 chuan 12tn tn    # kiểm tra đề ôn thi tốt nghiệp (luôn dùng cấu trúc 12 + 4 + 6)
 node hyph.js '12'                 # tìm dấu trừ ASCII "-" lọt vào nội dung

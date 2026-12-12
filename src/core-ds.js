@@ -189,7 +189,7 @@ DS7('ds7-angle',3,'NB',r=>{
 });
 const BANK7_3=[
   ['Hai góc đối đỉnh thì bằng nhau.','Hai góc kề bù thì bằng nhau.','Hai góc đối đỉnh thì bằng nhau; hai góc kề bù thì có tổng bằng 180° chứ không nhất thiết bằng nhau.'],
-  ['Hai đường thẳng cùng vuông góc với một đường thẳng thứ ba thì song song với nhau.','Hai đường thẳng cùng vuông góc với một đường thẳng thứ ba thì vuông góc với nhau.','Hai đường thẳng cùng vuông góc với đường thẳng thứ ba thì song song với nhau.'],
+  ['Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau.','Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì vuông góc với nhau.','Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau.'],
   ['Qua một điểm nằm ngoài một đường thẳng, có một và chỉ một đường thẳng song song với đường thẳng đó.','Qua một điểm nằm ngoài một đường thẳng, có hai đường thẳng song song với đường thẳng đó.','Đó là tiên đề Euclid: có duy nhất một đường thẳng song song.'],
   ['Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau.','Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc trong cùng phía bằng nhau.','Với hai đường thẳng song song, các góc so le trong bằng nhau còn các góc trong cùng phía bù nhau.'],
   ['Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau.','Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì cắt nhau.','Tính chất bắc cầu của quan hệ song song.'],
