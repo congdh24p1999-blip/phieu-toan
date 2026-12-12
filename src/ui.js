@@ -103,7 +103,7 @@ function keyHTML(base,vs,bp){
     h+=`<section class="kblock"><h3>Mã đề ${esc(v.code)}</h3>`;
     if(P.nN)h+=`<div class="ksmall"><b>Phần ${P.rom.nlc}</b> (${pts(P.p1)} đ, mỗi câu ${pts(bp.pn)} đ)</div><table class="kt"><tr class="hi"><th>Câu</th>${v.nlc.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><th>ĐA</th>${v.nlc.map(q=>`<td><b>${LET[q.ans]}</b></td>`).join('')}</tr></table>`;
     if(P.nD)h+=`<div class="ksmall"><b>Phần ${P.rom.ds}</b> (${pts(P.p2)} đ). Mỗi câu: đúng 1 ý được 0,1 đ; 2 ý được 0,25 đ; 3 ý được 0,5 đ; cả 4 ý được 1,0 đ.</div><table class="kt"><tr class="hi"><th>Câu</th><th>a)</th><th>b)</th><th>c)</th><th>d)</th></tr>${v.ds.map((q,i)=>`<tr><th>${P.s2+i}</th>${q.items.map(it=>`<td><b>${it.truth?'Đúng':'Sai'}</b></td>`).join('')}</tr>`).join('')}</table>`;
-    if(P.nT)h+=`<div class="ksmall"><b>Phần ${P.rom.tln}</b> (${pts(P.p3)} đ, mỗi câu ${pts(bp.pt)} đ)</div><table class="kt"><tr class="hi"><th>Câu</th>${v.tln.map((_,i)=>`<th>${P.s3+i}</th>`).join('')}</tr><tr><th>ĐA</th>${v.tln.map(q=>`<td><b>${fmt(q.ans)}${UNIT_TXT(q.unit)}</b></td>`).join('')}</tr></table>`;
+    if(P.nT)h+=`<div class="ksmall"><b>Phần ${P.rom.tln}</b> (${pts(P.p3)} đ, mỗi câu ${pts(bp.pt)} đ)</div><table class="kt"><tr class="hi"><th>Câu</th>${v.tln.map((_,i)=>`<th>${P.s3+i}</th>`).join('')}</tr><tr><th>ĐA</th>${v.tln.map(q=>`<td><b>${fmtAns(q.ans)}${UNIT_TXT(q.unit)}</b></td>`).join('')}</tr></table>`;
     h+='</section>';
   });
   const v0=vs[0];
@@ -126,7 +126,7 @@ function keyHTML(base,vs,bp){
       h+=`<div class="lg"><div class="qs"><b>Câu ${P.s2+i}.</b> ${q.stem}</div>${q.items.map((it,j)=>`<div class="why small"><b>${'abcd'[j]}) ${it.truth?'Đúng':'Sai'}.</b> ${it.why}</div>`).join('')}</div>`;
     });
     v0.tln.forEach((q,i)=>{
-      h+=`<div class="lg"><div class="qs"><b>Câu ${P.s3+i}.</b> ${q.stem} <b>Đáp án: ${fmt(q.ans)}${UNIT_TXT(q.unit)}</b></div><div class="why small">${q.sol}</div></div>`;
+      h+=`<div class="lg"><div class="qs"><b>Câu ${P.s3+i}.</b> ${q.stem} <b>Đáp án: ${fmtAns(q.ans)}${UNIT_TXT(q.unit)}</b></div><div class="why small">${q.sol}</div></div>`;
     });
     h+='</section>';
   }
@@ -232,7 +232,7 @@ function wsKeyHTML(w){
   let h=`<article class="sheet key"><div class="kh"><h2>Đáp án phiếu bài tập</h2><p><b>Toán ${g}</b> · ${esc(wsTitleLes(g,w.lessons))} · Mã phiếu ${esc(w.code)}</p></div>`;
   if(w.nlc.length)h+=`<div class="ksmall"><b>Trắc nghiệm nhiều phương án</b></div><table class="kt"><tr class="hi"><th>Câu</th>${w.nlc.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><th>ĐA</th>${w.nlc.map(q=>`<td><b>${LET[q.ans]}</b></td>`).join('')}</tr></table>`;
   if(w.ds.length)h+=`<div class="ksmall"><b>Trắc nghiệm đúng sai</b></div><table class="kt"><tr class="hi"><th>Câu</th><th>a)</th><th>b)</th><th>c)</th><th>d)</th></tr>${w.ds.map((q,i)=>`<tr><th>${s2+i}</th>${q.items.map(it=>`<td><b>${it.truth?'Đ':'S'}</b></td>`).join('')}</tr>`).join('')}</table>`;
-  if(w.tln.length)h+=`<div class="ksmall"><b>Trả lời ngắn</b></div><table class="kt"><tr class="hi"><th>Câu</th>${w.tln.map((_,i)=>`<th>${s3+i}</th>`).join('')}</tr><tr><th>ĐA</th>${w.tln.map(q=>`<td><b>${fmt(q.ans)}${UNIT_TXT(q.unit)}</b></td>`).join('')}</tr></table>`;
+  if(w.tln.length)h+=`<div class="ksmall"><b>Trả lời ngắn</b></div><table class="kt"><tr class="hi"><th>Câu</th>${w.tln.map((_,i)=>`<th>${s3+i}</th>`).join('')}</tr><tr><th>ĐA</th>${w.tln.map(q=>`<td><b>${fmtAns(q.ans)}${UNIT_TXT(q.unit)}</b></td>`).join('')}</tr></table>`;
   const exts=[...w.nlc.map((q,i)=>[i+1,q]),...w.ds.map((q,i)=>[s2+i,q]),...w.tln.map((q,i)=>[s3+i,q]),...w.tl.map((q,i)=>[s4+i,q])].filter(([,q])=>q.ext);
   if(exts.length)h+=`<p class="ksmall"><b>Lưu ý câu mở rộng:</b> ${exts.map(([n,q])=>`Câu ${n} – ${q.ext}`).join('; ')}.</p>`;
   if(w.tl.length){h+=`<section class="ksec"><h3>Hướng dẫn giải phần tự luận</h3>`;
@@ -242,7 +242,7 @@ function wsKeyHTML(w){
     h+=`<section class="ksec"><h3>Lời giải chi tiết phần trắc nghiệm</h3>`;
     w.nlc.forEach((q,i)=>{h+=`<div class="lg"><div class="qs"><b>Câu ${i+1}.</b> <b>Đáp án ${LET[q.ans]}:</b> ${q.opts[q.ans]}</div><div class="why small">${q.sol}</div></div>`});
     w.ds.forEach((q,i)=>{h+=`<div class="lg"><div class="qs"><b>Câu ${s2+i}.</b></div>${q.items.map((it,j)=>`<div class="why small"><b>${'abcd'[j]}) ${it.truth?'Đúng':'Sai'}.</b> ${it.why}</div>`).join('')}</div>`});
-    w.tln.forEach((q,i)=>{h+=`<div class="lg"><div class="qs"><b>Câu ${s3+i}.</b> <b>Đáp án: ${fmt(q.ans)}${UNIT_TXT(q.unit)}</b></div><div class="why small">${q.sol}</div></div>`});
+    w.tln.forEach((q,i)=>{h+=`<div class="lg"><div class="qs"><b>Câu ${s3+i}.</b> <b>Đáp án: ${fmtAns(q.ans)}${UNIT_TXT(q.unit)}</b></div><div class="why small">${q.sol}</div></div>`});
     h+='</section>'}
   /* phân bố theo bài và mức độ */
   const all=[...w.nlc,...w.ds,...w.tln,...w.tl],byL={},lv={NB:0,TH:0,VD:0,VDC:0};

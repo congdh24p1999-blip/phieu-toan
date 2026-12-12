@@ -71,10 +71,10 @@ TLN7('t7-3-perp',3,'VD',r=>{
 });
 TLN7('t7-3-same',3,'VD',r=>{
   const k=r.pick([2,3,4,5]),f=r.int(0,1),x=180/(k+1),y=180-x;
-  if(f===0)return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANGN('A',4)} và ${ANGN('B',1)} là hai góc trong cùng phía, ${ANGN('A',4)} = ${k}${ANGN('B',1)}. Tính số đo ${ANGN('A',4)} (đơn vị: độ).${parFig()}`,ans:y,unit:'',
+  if(f===0)return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANGN('A',4)} và ${ANGN('B',1)} là hai góc trong cùng phía, ${ANGN('A',4)} = ${k}${ANGN('B',1)}. Tính số đo ${ANGN('A',4)} (đơn vị: độ).${parFig({al:x})}`,ans:y,unit:'',
     sol:`Hai góc trong cùng phía bù nhau: ${ANGN('A',4)} + ${ANGN('B',1)} = 180°, mà ${ANGN('A',4)} = ${k}${ANGN('B',1)} nên ${k+1}${ANGN('B',1)} = 180°, ${ANGN('B',1)} = ${x}°, ${ANGN('A',4)} = ${y}°.`,chk:()=>Number.isInteger(x)};
   const d=2*r.int(10,40),A=(180+d)/2;
-  return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',4)} ${MINUS} ${ANGN('B',1)} = ${d}°, trong đó ${ANGN('A',4)}, ${ANGN('B',1)} là hai góc trong cùng phía. Tính số đo ${ANGN('A',4)} (đơn vị: độ).${parFig()}`,ans:A,unit:'',
+  return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')} và ${ANGN('A',4)} ${MINUS} ${ANGN('B',1)} = ${d}°, trong đó ${ANGN('A',4)}, ${ANGN('B',1)} là hai góc trong cùng phía. Tính số đo ${ANGN('A',4)} (đơn vị: độ).${parFig({al:180-A})}`,ans:A,unit:'',
     sol:`${ANGN('A',4)} + ${ANGN('B',1)} = 180° và ${ANGN('A',4)} − ${ANGN('B',1)} = ${d}° nên ${ANGN('A',4)} = (180° + ${d}°) : 2 = ${A}°.`};
 });
 DS7('ds7-3-perp',3,'TH',r=>{

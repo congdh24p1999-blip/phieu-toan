@@ -117,7 +117,9 @@ N6('k6-10-prime',2,'NB',[10],r=>{
 });
 N6('k6-10-fact',2,'TH',[10],r=>{
   for(;;){const n=r.pick([2,2,3,3,5,7]) ** r.int(1,3)*r.pick([3,5,7,11])*r.pick([1,2,3]);if(n<20||n>600||fac6(n).length<2)continue;const F=fac6(n),H=facH(n);
-    const W=[F.map(([p,e])=>e>1?`${p}·${e}`:String(p)).join('·'),F.map(([p,e])=>e>1?pw6(p,e+1):pw6(p,2)).join('·'),F.map(([p])=>String(p)).join('·'),facH(n*2),facH(n*3),F.map(([p,e])=>String(p*e)).join('·')].filter(x=>x!==H);
+    /* 2·2 = 2²: nếu tích các “p·e” vẫn bằng n thì phương án đó lại là một cách phân tích đúng → không dùng */
+    const pe=F.reduce((s,[p,e])=>s*(e>1?p*e:p),1)===n?[]:[F.map(([p,e])=>e>1?`${p}·${e}`:String(p)).join('·')];
+    const W=[...pe,F.map(([p,e])=>e>1?pw6(p,e+1):pw6(p,2)).join('·'),F.map(([p])=>String(p)).join('·'),facH(n*2),facH(n*3),F.map(([p,e])=>String(p*e)).join('·')].filter(x=>x!==H);
     return mkTxt(r,{stem:`Phân tích số ${n} ra thừa số nguyên tố, ta được`,correct:H,wrongs:W,sol:`${n} = ${H}.`,chk:()=>F.reduce((s,[p,e])=>s*p**e,1)===n})}
 });
 /* ===================== Bài 11 – 12: ƯCLN, BCNN ===================== */

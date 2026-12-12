@@ -714,8 +714,10 @@ N7b('m7-10-boxfind',10,'TH',r=>{
 });
 N7b('m7-10-unit',10,'TH',r=>{
   const a=r.pick([2,2.5,3,4]),b=r.pick([1,1.5,2]),h=r.pick([1,1.2,1.5]),V=Math.round(a*b*h*1000);
-  return mkNum(r,{stem:`Một bể nước hình hộp chữ nhật có chiều dài ${fmt(a)} m, chiều rộng ${fmt(b)} m, chiều cao ${fmt(h)} m. Bể chứa được nhiều nhất bao nhiêu lít nước? (1 m³ = 1000 lít)`,correct:V,f:v=>v+' lít',cands:[V/1000,V*10,Math.round(a*b*h),V+1000],
-    sol:`V = ${fmt(a)}·${fmt(b)}·${fmt(h)} = ${fmt(a*b*h)} (m³) = ${V} lít.`,chk:()=>Math.abs(a*b*h*1000-V)<1e-6});
+  /* số lít viết theo kiểu Việt Nam: dấu phẩy thập phân, không dấu chấm (trước đây phương án 5.625 lít đọc thành 5625 lít, trùng đáp án) */
+  const dv=v=>String(Math.round(v*1e6)/1e6).replace('.',',');
+  return mkNum(r,{stem:`Một bể nước hình hộp chữ nhật có chiều dài ${fmt(a)} m, chiều rộng ${fmt(b)} m, chiều cao ${fmt(h)} m. Bể chứa được nhiều nhất bao nhiêu lít nước? (1 m³ = 1000 lít)`,correct:V,f:v=>dv(v)+' lít',cands:[V/1000,V*10,Math.round(a*b*h),V+1000],
+    sol:`V = ${fmt(a)}·${fmt(b)}·${fmt(h)} = ${dv(a*b*h)} (m³) = ${V} lít.`,chk:()=>Math.abs(a*b*h*1000-V)<1e-6});
 });
 const SOL10_T=['Hình hộp chữ nhật có 6 mặt, 8 đỉnh, 12 cạnh','Hình lập phương có 6 mặt là các hình vuông bằng nhau','Hình lăng trụ đứng tam giác có hai mặt đáy là hai tam giác bằng nhau và các mặt bên là các hình chữ nhật','Hình lăng trụ đứng tứ giác có 6 mặt','Thể tích hình hộp chữ nhật bằng tích ba kích thước của nó','Thể tích hình lăng trụ đứng bằng diện tích đáy nhân với chiều cao'];
 const SOL10_F=['Hình lập phương có 8 mặt','Hình lăng trụ đứng tam giác có 6 mặt','Diện tích xung quanh của hình lăng trụ đứng bằng diện tích đáy nhân với chiều cao','Thể tích hình lăng trụ đứng bằng chu vi đáy nhân với chiều cao','Hình hộp chữ nhật có 10 cạnh'];

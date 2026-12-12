@@ -339,7 +339,7 @@ function buildExam(term,base,diff,st){
       rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd}|${t.id}${X}${S}`);
       q=t.gen(rg);
       /* đề ôn thi tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
-      if(bp.tn&&kind==='tln')for(let k=0;k<40&&fmt(q.ans).length>4;k++)q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`));
+      if(bp.tn&&kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`));
       qa=qaOf(kind,q);if(!qa.bad)break;
     }
     q.qa=qa;

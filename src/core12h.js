@@ -144,24 +144,26 @@ N12b('k12-19-boxes',6,'TH',[19],r=>{
   return mkP(r,{stem:`Có hai chuồng thỏ. Chuồng I có ${b1} con thỏ đen và ${w1} con thỏ trắng; chuồng II có ${b2} con thỏ đen và ${w2} con thỏ trắng. Lấy ngẫu nhiên một con thỏ từ chuồng II cho vào chuồng I, sau đó lấy ngẫu nhiên một con thỏ từ chuồng I. Xác suất để con thỏ lấy ra lần sau là thỏ trắng bằng`,correct:v,hf:qfr,cands:[Q(w1,b1+w1),Q(w1+1,n1),Q(w1+w2,b1+w1+b2+w2)],
     sol:`Gọi A: “con thỏ chuyển sang là thỏ trắng”, P(A) = ${fr(w2,n2)}. P(B | A) = ${fr(w1+1,n1)}, P(B | ${Ab}) = ${fr(w1,n1)}. P(B) = ${fr(w2,n2)}·${fr(w1+1,n1)} + ${fr(b2,n2)}·${fr(w1,n1)} = ${qfr(v)}.`,chk:()=>true});
 });
+/* f4: viết đủ tới 4 chữ số thập phân (P(B) = 0,0484 trước đây hiện 0,05 trong ý “đúng”) */
+const f4h12=v=>String(Math.round(v*1e4)/1e4).replace('.',',');
 DS12b('ds12-19-test',6,'VD',[19],r=>{
   const prev=r.pick([0.01,0.02,0.05,0.1]),sens=r.pick([0.9,0.95,0.98]),spec=r.pick([0.9,0.95,0.97]);
   const pB=prev*sens+(1-prev)*(1-spec),post=prev*sens/pB,p4=Math.round(pB*1e4)/1e4,q2=Math.round(post*100)/100;
-  return mkDS(r,{stem:`Tỉ lệ người mắc một bệnh trong cộng đồng là ${fmt(prev*100)}%. Một xét nghiệm cho kết quả dương tính với xác suất ${fmt(sens)} nếu người đó mắc bệnh, và cho kết quả âm tính với xác suất ${fmt(spec)} nếu người đó không mắc bệnh. Chọn ngẫu nhiên một người để xét nghiệm. Gọi ${I('A')}: “Người đó mắc bệnh”, ${I('B')}: “Xét nghiệm dương tính”. Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`${PA(Ab)} = ${fmt(1-prev)}.`,f:`${PA(Ab)} = ${fmt(prev)}.`,why:`P(${Ab}) = 1 − ${fmt(prev)}.`},
-    {t:`${PAB(I('B'),Ab)} = ${fmt(Math.round((1-spec)*100)/100)}.`,f:`${PAB(I('B'),Ab)} = ${fmt(spec)}.`,why:`Không mắc bệnh thì âm tính với xác suất ${fmt(spec)} nên dương tính với xác suất ${fmt(Math.round((1-spec)*100)/100)}.`},
-    {t:`${PA(I('B'))} = ${fmt(p4)}.`,f:`${PA(I('B'))} = ${fmt(Math.round(prev*sens*1e4)/1e4)}.`,why:`P(B) = ${fmt(prev)}·${fmt(sens)} + ${fmt(1-prev)}·${fmt(Math.round((1-spec)*100)/100)} = ${fmt(p4)}.`},
-    {t:`Xác suất người đó mắc bệnh khi xét nghiệm dương tính xấp xỉ ${fmt(q2)}.`,f:`Xác suất người đó mắc bệnh khi xét nghiệm dương tính xấp xỉ ${fmt(sens)}.`,why:`P(A | B) = ${fr(`${fmt(prev)}·${fmt(sens)}`,fmt(p4))} ≈ ${fmt(q2)}.`}],
-    chk:()=>Math.abs(pB-p4)<1e-9&&q2!==sens&&fmt(Math.round(prev*sens*1e4)/1e4)!==fmt(p4)});
+  return mkDS(r,{stem:`Tỉ lệ người mắc một bệnh trong cộng đồng là ${f4h12(prev*100)}%. Một xét nghiệm cho kết quả dương tính với xác suất ${f4h12(sens)} nếu người đó mắc bệnh, và cho kết quả âm tính với xác suất ${f4h12(spec)} nếu người đó không mắc bệnh. Chọn ngẫu nhiên một người để xét nghiệm. Gọi ${I('A')}: “Người đó mắc bệnh”, ${I('B')}: “Xét nghiệm dương tính”. Xét tính đúng sai của các khẳng định sau:`,items:[
+    {t:`${PA(Ab)} = ${f4h12(1-prev)}.`,f:`${PA(Ab)} = ${f4h12(prev)}.`,why:`P(${Ab}) = 1 − ${f4h12(prev)}.`},
+    {t:`${PAB(I('B'),Ab)} = ${f4h12(Math.round((1-spec)*100)/100)}.`,f:`${PAB(I('B'),Ab)} = ${f4h12(spec)}.`,why:`Không mắc bệnh thì âm tính với xác suất ${f4h12(spec)} nên dương tính với xác suất ${f4h12(Math.round((1-spec)*100)/100)}.`},
+    {t:`${PA(I('B'))} = ${f4h12(p4)}.`,f:`${PA(I('B'))} = ${f4h12(Math.round(prev*sens*1e4)/1e4)}.`,why:`P(B) = ${f4h12(prev)}·${f4h12(sens)} + ${f4h12(1-prev)}·${f4h12(Math.round((1-spec)*100)/100)} = ${f4h12(p4)}.`},
+    {t:`Xác suất người đó mắc bệnh khi xét nghiệm dương tính xấp xỉ ${f4h12(q2)}.`,f:`Xác suất người đó mắc bệnh khi xét nghiệm dương tính xấp xỉ ${f4h12(sens)}.`,why:`P(A | B) = ${fr(`${f4h12(prev)}·${f4h12(sens)}`,f4h12(p4))} ≈ ${f4h12(q2)}.`}],
+    chk:()=>Math.abs(pB-p4)<1e-9&&q2!==sens&&f4h12(Math.round(prev*sens*1e4)/1e4)!==f4h12(p4)});
 });
 DS12b('ds12-19-factory',6,'TH',[19],r=>{
   const a=r.pick([0.4,0.5,0.6,0.7]),d1=r.pick([0.01,0.02,0.03]),d2=r.pick([0.02,0.04,0.05]),pB=a*d1+(1-a)*d2,p4=Math.round(pB*1e4)/1e4,post=a*d1/pB,q2=Math.round(post*100)/100;
   if(d1===d2)return T.ds['ds12-19-factory'].gen(r);
-  return mkDS(r,{stem:`Một nhà máy có hai dây chuyền I và II sản xuất cùng một loại linh kiện; dây chuyền I sản xuất ${fmt(a*100)}% tổng số linh kiện. Tỉ lệ phế phẩm của dây chuyền I và II lần lượt là ${fmt(d1*100)}% và ${fmt(d2*100)}%. Chọn ngẫu nhiên một linh kiện của nhà máy. Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`Xác suất linh kiện đó do dây chuyền II sản xuất là ${fmt(Math.round((1-a)*100)/100)}.`,f:`Xác suất linh kiện đó do dây chuyền II sản xuất là ${fmt(a)}.`,why:`1 − ${fmt(a)}.`},
-    {t:`Xác suất linh kiện đó là phế phẩm, biết nó do dây chuyền I sản xuất, là ${fmt(d1)}.`,f:`Xác suất linh kiện đó là phế phẩm, biết nó do dây chuyền I sản xuất, là ${fmt(Math.round(a*d1*1e4)/1e4)}.`,why:`Theo tỉ lệ phế phẩm của dây chuyền I.`},
-    {t:`Xác suất linh kiện đó là phế phẩm bằng ${fmt(p4)}.`,f:`Xác suất linh kiện đó là phế phẩm bằng ${fmt(Math.round((d1+d2)/2*1e4)/1e4===p4?p4+0.01:Math.round((d1+d2)/2*1e4)/1e4)}.`,why:`Công thức xác suất toàn phần: ${fmt(a)}·${fmt(d1)} + ${fmt(Math.round((1-a)*100)/100)}·${fmt(d2)} = ${fmt(p4)}.`},
-    {t:`Biết linh kiện đó là phế phẩm, xác suất nó do dây chuyền I sản xuất xấp xỉ ${fmt(q2)}.`,f:`Biết linh kiện đó là phế phẩm, xác suất nó do dây chuyền I sản xuất xấp xỉ ${fmt(a)}.`,why:`Công thức Bayes: ${fr(`${fmt(a)}·${fmt(d1)}`,fmt(p4))} ≈ ${fmt(q2)}.`}],
+  return mkDS(r,{stem:`Một nhà máy có hai dây chuyền I và II sản xuất cùng một loại linh kiện; dây chuyền I sản xuất ${f4h12(a*100)}% tổng số linh kiện. Tỉ lệ phế phẩm của dây chuyền I và II lần lượt là ${f4h12(d1*100)}% và ${f4h12(d2*100)}%. Chọn ngẫu nhiên một linh kiện của nhà máy. Xét tính đúng sai của các khẳng định sau:`,items:[
+    {t:`Xác suất linh kiện đó do dây chuyền II sản xuất là ${f4h12(Math.round((1-a)*100)/100)}.`,f:`Xác suất linh kiện đó do dây chuyền II sản xuất là ${f4h12(a)}.`,why:`1 − ${f4h12(a)}.`},
+    {t:`Xác suất linh kiện đó là phế phẩm, biết nó do dây chuyền I sản xuất, là ${f4h12(d1)}.`,f:`Xác suất linh kiện đó là phế phẩm, biết nó do dây chuyền I sản xuất, là ${f4h12(Math.round(a*d1*1e4)/1e4)}.`,why:`Theo tỉ lệ phế phẩm của dây chuyền I.`},
+    {t:`Xác suất linh kiện đó là phế phẩm bằng ${f4h12(p4)}.`,f:`Xác suất linh kiện đó là phế phẩm bằng ${f4h12(Math.round((d1+d2)/2*1e4)/1e4===p4?p4+0.01:Math.round((d1+d2)/2*1e4)/1e4)}.`,why:`Công thức xác suất toàn phần: ${f4h12(a)}·${f4h12(d1)} + ${f4h12(Math.round((1-a)*100)/100)}·${f4h12(d2)} = ${f4h12(p4)}.`},
+    {t:`Biết linh kiện đó là phế phẩm, xác suất nó do dây chuyền I sản xuất xấp xỉ ${f4h12(q2)}.`,f:`Biết linh kiện đó là phế phẩm, xác suất nó do dây chuyền I sản xuất xấp xỉ ${f4h12(a)}.`,why:`Công thức Bayes: ${fr(`${f4h12(a)}·${f4h12(d1)}`,f4h12(p4))} ≈ ${f4h12(q2)}.`}],
     chk:()=>q2!==a&&Math.round(a*d1*1e4)/1e4!==d1});
 });
 TLN12b('t12-19-total',6,'VD',[19],r=>{

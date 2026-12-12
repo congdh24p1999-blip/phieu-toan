@@ -324,12 +324,13 @@ LX('tl',7,13,'tl7m-13-ccc','TH',r=>{const a=r.int(3,9),b=r.int(3,9),A=r.int(40,1
 LX('tl',7,13,'tl7m-13-mid','VD',r=>{const B=r.int(35,75);
   return lxTL('Tam giác bằng nhau (c.c.c)',[`Cho tam giác ABC có AB = AC, M là trung điểm của BC. Chứng minh ΔABM = ΔACM.`,`Biết ∠B = ${B}°. Tính ∠AMB và ∠BAM.`],
     [[`AB = AC, BM = CM, AM chung`,`nên ΔABM = ΔACM (c.c.c).`],[`∠AMB = ∠AMC mà hai góc kề bù nên ∠AMB = 90°.`,`∠BAM = 90° − ${B}° = ${90-B}°.`]],()=>true)});
-LX('ds',7,13,'ds7m-13-corr','NB',r=>{const a=r.int(3,9),b=r.int(3,9),c=r.int(Math.abs(a-b)+1,a+b-1),A=r.int(40,100);
-  return mkDS(r,{stem:`Cho ΔABC = ΔMNP, AB = ${a} cm, BC = ${b} cm, CA = ${c} cm, ∠A = ${A}°. Xét tính đúng sai của các khẳng định sau:`,items:[
+/* 12/2026: ba cạnh khác nhau (trước đây AB = BC thì ý “∠N = ∠A” có thể đúng) và bỏ số đo ∠A tuỳ ý vì mâu thuẫn với ba cạnh đã cho */
+LX('ds',7,13,'ds7m-13-corr','NB',r=>{const a=r.int(3,9),b=r.int(3,9),c=r.int(Math.abs(a-b)+1,a+b-1);if(a===b||b===c||a===c)return T.ds['ds7m-13-corr'].gen(r);
+  return mkDS(r,{stem:`Cho ΔABC = ΔMNP, AB = ${a} cm, BC = ${b} cm, CA = ${c} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`MN = ${a} cm.`,f:`MN = ${b} cm.`,why:`MN tương ứng với AB.`},
     {t:`NP = ${b} cm.`,f:`NP = ${c} cm.`,why:`NP tương ứng với BC.`},
-    {t:`∠M = ${A}°.`,f:`∠N = ${A}°.`,why:`∠M tương ứng với ∠A.`},
-    {t:`Chu vi tam giác MNP bằng ${a+b+c} cm.`,f:`Chu vi tam giác MNP bằng ${a+b+c+2} cm.`,why:`Hai tam giác bằng nhau có chu vi bằng nhau: ${a} + ${b} + ${c} = ${a+b+c}.`}],chk:()=>a!==b&&b!==c&&a!==c?true:true})});
+    {t:`∠M = ∠A.`,f:`∠N = ∠A.`,why:`∠M tương ứng với ∠A, còn ∠N tương ứng với ∠B; ∠A và ∠B đối diện hai cạnh khác nhau (BC ≠ CA) nên ∠N ≠ ∠A.`},
+    {t:`Chu vi tam giác MNP bằng ${a+b+c} cm.`,f:`Chu vi tam giác MNP bằng ${a+b+c+2} cm.`,why:`Hai tam giác bằng nhau có chu vi bằng nhau: ${a} + ${b} + ${c} = ${a+b+c}.`}],chk:()=>a!==b&&b!==c&&a!==c})});
 /* Bài 14: Trường hợp bằng nhau c.g.c và g.c.g */
 LX('tln',7,14,'t7m-14-cgc','TH',r=>{const a=r.int(3,15),b=r.int(3,15),c=r.int(Math.abs(a-b)+1,a+b-1);
   return{kind:'tln',stem:`Cho hai tam giác ABC và DEF có AB = DE = ${a} cm, ∠B = ∠E, BC = EF = ${b} cm. Biết AC = ${c} cm, tính DF (đơn vị: cm).`,ans:c,unit:'cm',sol:`ΔABC = ΔDEF (c.g.c) nên DF = AC = ${c} cm.`,chk:()=>true}});

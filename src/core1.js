@@ -21,6 +21,8 @@ function fmt(n){
   const t=Math.round(n*100)/100;
   return sg(t).replace('.',',');
 }
+/* Đáp số trả lời ngắn trên bảng đáp án: giữ đủ chữ số (fmt làm tròn 2 chữ số: −0,125 từng hiện thành −0,12; 0,015 thành 0,02) */
+function fmtAns(n){if(typeof n!=='number'||!Number.isFinite(n))return String(n);if(Math.abs(Math.round(n*100)/100-n)<1e-9)return fmt(n);return sg(Math.round(n*1e6)/1e6).replace('.',',')}
 const I=s=>`<i>${s}</i>`;
 const sup=s=>`<sup>${s}</sup>`;
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
