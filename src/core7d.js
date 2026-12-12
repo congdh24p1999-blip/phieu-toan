@@ -41,7 +41,7 @@ TL7b('tl7-6-inv',6,'VD','real',r=>{
 N7b('m7-8-wheel',8,'TH',r=>{
   const n=r.pick([6,8,10,12]),f=r.pick([['ghi số lẻ',v=>v%2===1],['ghi số chẵn',v=>v%2===0],['ghi số chia hết cho 3',v=>v%3===0],['ghi số lớn hơn 4',v=>v>4],['ghi số nhỏ hơn 3',v=>v<3]]),c=[...Array(n)].map((_,i)=>i+1).filter(f[1]).length;
   return mkF(r,{stem:`Một tấm bìa hình tròn được chia thành ${n} hình quạt bằng nhau, ghi các số 1; 2; …; ${n}, gắn vào trục quay có mũi tên cố định ở tâm. Quay tấm bìa một lần. Xác suất để mũi tên chỉ vào hình quạt ${f[0]} là`,correct:Q(c,n),cands:[Q(1,n),Q(n-c,n),Q(c,n+1),Q(c+1,n),Q(c,n-1)].filter(q=>!qeq(q,Q(c,n))),
-    sol:`Có ${n} kết quả đồng khả năng; có ${c} hình quạt ${f[0]}. Xác suất là ${fr(c,n)} = ${qh(Q(c,n))}.`});
+    sol:`Có ${n} kết quả đồng khả năng; có ${c} hình quạt ${f[0]}. Xác suất là ${frq(c,n)}.`});
 });
 /* SGK 9.36: góc tù, DE < BC */
 TL7b('tl7-9-obt',9,'VDC','geo',r=>{

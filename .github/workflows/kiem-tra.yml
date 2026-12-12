@@ -46,6 +46,8 @@ jobs:
         run: node tools/kiem-tra-mau.js 500
       - name: Kiểm tra đáp án trắc nghiệm (phương án trùng giá trị, làm tròn, nhất quán)
         run: node tools/kiem-tra-dap-an.js 150
+      - name: Kiểm tra độ hợp lí của đề (trình bày, tam giác tồn tại)
+        run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào

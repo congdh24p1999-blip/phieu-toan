@@ -239,7 +239,7 @@ DS7('ds7-line',5,'TH',r=>{
     {t:`Số liệu cao nhất ứng với ${S.cats[im]}.`,f:`Số liệu cao nhất ứng với ${other}.`,why:`Điểm cao nhất của đường gấp khúc ứng với ${S.cats[im]} (${mx} ${S.unit}).`},
     {t:`Hiệu giữa số liệu lớn nhất và nhỏ nhất là ${mx-mn} ${S.unit}.`,f:`Hiệu giữa số liệu lớn nhất và nhỏ nhất là ${dsBump(r,mx-mn,1)} ${S.unit}.`,why:`${mx} − ${mn} = ${mx-mn} (${S.unit}).`},
     {t:`Từ ${S.cats[w]} đến ${S.cats[w+1]}, số liệu ${up?'tăng':'giảm'}.`,f:`Từ ${S.cats[w]} đến ${S.cats[w+1]}, số liệu ${up?'giảm':'tăng'}.`,why:`Số liệu đổi từ ${vals[w]} sang ${vals[w+1]} nên ${up?'tăng':'giảm'}.`},
-    {t:`Tổng các số liệu trong biểu đồ bằng ${sum} ${S.unit}.`,f:`Tổng các số liệu trong biểu đồ bằng ${dsBump(r,sum,1)} ${S.unit}.`,why:`${vals.join(' + ')} = ${sum}.`}
+    S.add?{t:`Tổng các số liệu trong biểu đồ bằng ${sum} ${S.unit}.`,f:`Tổng các số liệu trong biểu đồ bằng ${dsBump(r,sum,1)} ${S.unit}.`,why:`${vals.join(' + ')} = ${sum}.`}:{t:`Số liệu thấp nhất là ${mn} ${S.unit}.`,f:`Số liệu thấp nhất là ${mn===vals[0]?vals[1]:vals[0]} ${S.unit}.`,why:`Điểm thấp nhất của đường gấp khúc ghi ${mn} ${S.unit}.`}
   ],chk:()=>new Set(vals).size===n&&vals.reduce((a,b)=>a+b,0)===sum&&vals[w+1]!==vals[w]});
 });
 

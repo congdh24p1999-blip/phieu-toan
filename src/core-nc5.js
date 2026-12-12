@@ -46,7 +46,7 @@ NCq('nlc','k6n5-31-move',6,2,7,'VD',[31],r=>{
 /* ============================ LỚP 7 ============================ */
 /* Bài 2, 4: tìm x trong đẳng thức số hữu tỉ */
 NCq('ds','ds7n5-4-solve',7,1,1,'VD',[2,4],r=>{
-  for(;;){const q=r.pick([2,3,4,5,6]),p=r.nz(-9,9);if(gcd(p,q)!==1)continue;const a1=r.nz(-5,5),b1=r.pick([2,3,4,5]),c1=r.int(1,7),d1=r.pick([2,3,4,6]);if(gcd(Math.abs(a1),b1)!==1)continue;
+  for(;;){const q=r.pick([2,3,4,5,6]),p=r.nz(-9,9);if(gcd(p,q)!==1)continue;const a1=r.nz(-5,5),b1=r.pick([2,3,4,5]),c1=r.int(1,7),d1=r.pick([2,3,4,6]);if(gcd(Math.abs(a1),b1)!==1||c1%d1===0)continue;
     const x=Q(p,q),e=Q(a1*p*d1-c1*q*b1,b1*q*d1),n=Math.floor(p/q);
     return mkDS(r,{stem:`Cho số hữu tỉ ${I('x')} thoả mãn ${qh(Q(a1,b1))}·${I('x')} ${MINUS} ${fr(c1,d1)} = ${qh(e)}. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`${I('x')} = ${qh(x)}.`,f:`${I('x')} = ${qh(Q(-p,q))}.`,why:`${qh(Q(a1,b1))}·${I('x')} = ${qh(e)} + ${fr(c1,d1)} = ${qh(Q(a1*p,b1*q))} nên ${I('x')} = ${qh(x)}.`},
@@ -111,7 +111,7 @@ NCq('tl','tl7n5-28-root',7,2,7,'VDC',[25,28],r=>{
       {pts:.5,html:`Cho đa thức ${I('P')}(${I('x')}) = ${P}. Tìm ${I('a')}, ${I('b')} biết ${I('x')} = ${sg(p)} là một nghiệm của ${I('P')}(${I('x')}) và ${I('P')}(${sg(q)}) = ${sg(V)}.`},
       {pts:.5,html:`Với ${I('a')}, ${I('b')} vừa tìm được, chia ${I('P')}(${I('x')}) cho ${xlin(1,-p)}, từ đó tìm nghiệm còn lại của ${I('P')}(${I('x')}) và cho biết có bao nhiêu số nguyên ${I('x')} để ${I('P')}(${I('x')}) &lt; 0.`}],
       sol:[ptxt([[`${I('P')}(${sg(p)}) = 0 ⟹ ${p*p} + ${sgp(p)}${I('a')} + ${I('b')} = 0; ${I('P')}(${sg(q)}) = ${sg(V)} ⟹ ${q*q} + ${sgp(q)}${I('a')} + ${I('b')} = ${sg(V)}.`,.25],[`Trừ vế theo vế: (${sg(q)} ${MINUS} ${sgp(p)})${I('a')} = ${sg(V-q*q+p*p)} ⟹ ${I('a')} = ${sg(a)}, ${I('b')} = ${sg(b)}.`,.25]]),
-        ptxt([[`${I('P')}(${I('x')}) = ${ph(Pl.from([{c:1,ex:2,ey:0},{c:a,ex:1,ey:0},{c:b,ex:0,ey:0}]))} = (${xlin(1,-p)})(${xlin(1,-s)}), nên nghiệm còn lại là ${I('x')} = ${sg(s)}.`,.25],[`${I('P')}(${I('x')}) &lt; 0 khi hai thừa số trái dấu, tức là ${Math.min(p,s)} &lt; ${I('x')} &lt; ${Math.max(p,s)}: có ${n} số nguyên.`,.25]])],
+        ptxt([[`${I('P')}(${I('x')}) = ${ph(Pl.from([{c:1,ex:2,ey:0},{c:a,ex:1,ey:0},{c:b,ex:0,ey:0}]))} = ${p===0||s===0?`${I('x')}(${xlin(1,-(p||s))})`:`(${xlin(1,-p)})(${xlin(1,-s)})`}, nên nghiệm còn lại là ${I('x')} = ${sg(s)}.`,.25],[`${I('P')}(${I('x')}) &lt; 0 khi hai thừa số trái dấu, tức là ${sg(Math.min(p,s))} &lt; ${I('x')} &lt; ${sg(Math.max(p,s))}: có ${n} số nguyên.`,.25]])],
       chk:()=>{let c=0;for(let x=-20;x<=20;x++)if(x*x+a*x+b<0)c++;return c===n&&p*p+a*p+b===0&&q*q+a*q+b===V}}}
 },{role:'alg'});
 /* Bài 25, 26: tổng các hệ số của đa thức (giá trị tại x = 1) */
@@ -123,7 +123,8 @@ NCq('nlc','m7n5-26-coef',7,2,7,'VD',[25,26,27],r=>{
 });
 /* Bài 31 – 34: bất đẳng thức tam giác, quan hệ góc – cạnh, trọng tâm */
 NCq('ds','ds7n5-33-side',7,2,9,'VD',[31,33,34],r=>{
-  for(;;){const p=r.int(3,12),q=r.int(2,11);if(p===q)continue;const lo=Math.abs(p-q),hi=p+q,n=hi-lo-1,k=r.int(2,6);
+  for(;;){const p=r.int(3,12),q=r.int(2,11);if(p===q)continue;const lo=Math.abs(p-q),hi=p+q,n=hi-lo-1,k=r.int(1,6);
+    /* trung tuyến AM luôn thoả |AB − AC| < 2·AM < AB + AC, nếu không thì không có tam giác nào như vậy */if(6*k>=p+q||6*k<=lo)continue;
     return mkDS(r,{stem:`Cho tam giác ${I('ABC')} có ${I('AB')} = ${p} cm, ${I('AC')} = ${q} cm, độ dài ${I('BC')} là một số nguyên (cm). Gọi ${I('AM')} là đường trung tuyến, ${I('G')} là trọng tâm của tam giác. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`${lo} &lt; ${I('BC')} &lt; ${hi}.`,f:`${lo} ≤ ${I('BC')} ≤ ${hi}.`,why:`Bất đẳng thức tam giác: |${I('AB')} ${MINUS} ${I('AC')}| &lt; ${I('BC')} &lt; ${I('AB')} + ${I('AC')}.`},
       {t:`${I('BC')} có thể nhận ${n} giá trị.`,f:`${I('BC')} có thể nhận ${n+2} giá trị.`,why:`Các số nguyên từ ${lo+1} đến ${hi-1}: có ${n} số.`},
@@ -508,11 +509,11 @@ NCq('tl','tl12n5-19-club',12,2,6,'VDC',[18,19],r=>{
 /* Lớp 7, bài 32: đường vuông góc và đường xiên */
 NCq('ds','ds7n5-32-obl',7,2,9,'VD',[31,32],r=>{
   const [[h,b,AB],[h2,c,AC]]=r.pick([[[12,5,13],[12,9,15]],[[12,9,15],[12,16,20]],[[8,6,10],[8,15,17]],[[24,7,25],[24,10,26]],[[12,5,13],[12,16,20]]]),k=r.pick([1,2]);
-  return mkDS(r,{stem:`Từ điểm ${I('A')} nằm ngoài đường thẳng ${I('d')}, kẻ ${I('AH')} vuông góc với ${I('d')} tại ${I('H')} và hai đường xiên ${I('AB')}, ${I('AC')} (${I('B')}, ${I('C')} thuộc ${I('d')}, nằm khác phía đối với ${I('H')}) với ${I('AH')} = ${h*k} cm, ${I('HB')} = ${b*k} cm, ${I('HC')} = ${c*k} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
+  return mkDS(r,{stem:`Từ điểm ${I('A')} nằm ngoài đường thẳng ${I('d')}, kẻ ${I('AH')} vuông góc với ${I('d')} tại ${I('H')} và hai đường xiên ${I('AB')}, ${I('AC')} (${I('B')}, ${I('C')} thuộc ${I('d')}, nằm khác phía đối với ${I('H')}) với ${I('AH')} = ${h*k} cm, ${I('HB')} = ${b*k} cm, ${I('HC')} = ${c*k} cm, ${I('AB')} = ${AB*k} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('AB')} &lt; ${I('AC')}.`,f:`${I('AB')} &gt; ${I('AC')}.`,why:`Hình chiếu ${I('HB')} &lt; ${I('HC')} nên đường xiên ${I('AB')} &lt; ${I('AC')}.`},
-    {t:`${I('AB')} = ${AB*k} cm.`,f:`${I('AB')} = ${(h+b)*k} cm.`,why:`Định lí Pythagore trong tam giác ${I('AHB')}: ${I('AB')}${sup(2)} = ${(h*k)**2} + ${(b*k)**2} = ${(AB*k)**2}.`},
+    /* không dùng định lí Pythagore (lớp 8) */{t:`${I('AC')} &gt; ${AB*k} cm.`,f:`${I('AC')} &lt; ${AB*k} cm.`,why:`${I('AC')} &gt; ${I('AB')} = ${AB*k} cm (đường xiên có hình chiếu lớn hơn thì lớn hơn).`},
     {t:`${ANG('ABC')} &gt; ${ANG('ACB')}.`,f:`${ANG('ABC')} &lt; ${ANG('ACB')}.`,why:`Trong tam giác ${I('ABC')}: ${I('AC')} &gt; ${I('AB')} nên góc đối diện ${ANG('B')} lớn hơn ${ANG('C')}.`},
-    {t:`Chu vi tam giác ${I('ABC')} bằng ${(AB+AC+b+c)*k} cm.`,f:`Chu vi tam giác ${I('ABC')} bằng ${(AB+AC+c-b)*k} cm.`,why:`${I('BC')} = ${I('HB')} + ${I('HC')} = ${(b+c)*k}; ${I('AC')} = ${AC*k}.`}],chk:()=>h===h2&&h*h+b*b===AB*AB&&h*h+c*c===AC*AC&&b<c});
+    {t:`Chu vi tam giác ${I('AHB')} bằng ${(AB+h+b)*k} cm.`,f:`Chu vi tam giác ${I('AHB')} bằng ${(AB+h+b+2)*k} cm.`,why:`${AB*k} + ${h*k} + ${b*k} = ${(AB+h+b)*k} (cm).`}],chk:()=>h===h2&&h*h+b*b===AB*AB&&h*h+c*c===AC*AC&&b<c});
 });
 /* Lớp 8, bài 35, 36: tam giác vuông và đường cao, các cặp tam giác đồng dạng */
 NCq('ds','ds8n5-36-alt',8,2,9,'VD',[35,36],r=>{

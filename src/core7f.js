@@ -30,7 +30,7 @@ DS7b('ds7-7-div',7,'VD',r=>{
     const lin=`${I('x')} ${a<0?'+':MINUS} ${Math.abs(a)}`;
     return mkDS(r,{stem:`Cho đa thức ${I('P')}(${I('x')}) = ${polyH(P)}. Xét tính đúng sai của các khẳng định sau khi chia ${I('P')}(${I('x')}) cho ${lin}:`,items:[
       {t:`Thương của phép chia là ${polyH(q)}.`,f:`Thương của phép chia là ${polyH([q[0],q[1]+1,q[2]])}.`,why:`Thực hiện phép chia: ${I('P')}(${I('x')}) = (${lin})(${polyH(q)})${rem?` ${rem<0?MINUS:'+'} ${Math.abs(rem)}`:''}.`},
-      {t:`Dư của phép chia là ${sg(rem)}.`,f:`Dư của phép chia là ${sg(rem+2)}.`,why:`Dư bằng ${I('P')}(${sg(a)}) = ${sg(pe(P,a))}.`},
+      {t:`Dư của phép chia là ${sg(rem)}.`,f:`Dư của phép chia là ${sg(rem+2)}.`,why:`Từ phép chia: ${I('P')}(${I('x')}) = (${lin})(${polyH(q)}) ${rem<0?MINUS:'+'} ${Math.abs(rem)}, dư là ${sg(rem)} (thay ${I('x')} = ${sg(a)} để kiểm tra: ${I('P')}(${sg(a)}) = ${sg(pe(P,a))}).`},
       {t:`${I('P')}(${I('x')}) ${rem===0?'chia hết':'không chia hết'} cho ${lin}.`,f:`${I('P')}(${I('x')}) ${rem===0?'không chia hết':'chia hết'} cho ${lin}.`,why:rem===0?`Dư bằng 0.`:`Dư khác 0.`},
       {t:`Đa thức ${I('P')}(${I('x')}) ${m<0?MINUS:'+'} ${Math.abs(m)||0} chia hết cho ${lin}.`.replace(' + 0',''),f:`Đa thức ${I('P')}(${I('x')}) ${m<0?'+':MINUS} ${Math.abs(m)} chia hết cho ${lin}.`,why:`Cộng thêm ${sg(m)} vào ${I('P')}(${I('x')}) thì dư bằng ${sg(rem)} ${m<0?MINUS:'+'} ${Math.abs(m)} = 0.`}
     ],chk:()=>pe(P,a)===rem&&[-2,1,4].every(x=>pe(P,x)===(x-a)*pe(q,x)+rem)&&rem!==0})}

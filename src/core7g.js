@@ -22,7 +22,7 @@ TL7x('tl7x-1-order',1,'TH','alg',[1],r=>{
     const xs=[p,q,Q(D,10),e];const vals=xs.map(qv6);if(new Set(vals).size<4||p[1]===1||q[1]===1||e[1]===1||Math.abs(qv6(p)-qv6(q))<1e-9)continue;
     const big=qv6(p)>qv6(q),ord=xs.map((x,i)=>[x,i]).sort((a,b)=>qv6(a[0])-qv6(b[0]));const show=(x,i)=>i===2?dec6(dd):qh(x);
     return{kind:'tl',title:'So sánh số hữu tỉ',parts:[{pts:.5,html:`So sánh hai số hữu tỉ ${qh(p)} và ${qh(q)}.`},{pts:.5,html:`Sắp xếp các số hữu tỉ sau theo thứ tự tăng dần: ${xs.map(show).join('; ')}.`}],
-      sol:[ptxt([[`Quy đồng: ${qh(p)} = ${frN(p[0]*q[1],p[1]*q[1])}; ${qh(q)} = ${frN(q[0]*p[1],p[1]*q[1])}.`,.25],[`Vì ${p[0]*q[1]} ${big?'>':'<'} ${q[0]*p[1]} nên ${qh(p)} ${big?'>':'<'} ${qh(q)}.`,.25]]),
+      sol:[ptxt([[`Quy đồng: ${qh(p)} = ${frN(p[0]*q[1],p[1]*q[1])}; ${qh(q)} = ${frN(q[0]*p[1],p[1]*q[1])}.`,.25],[`Vì ${sg(p[0]*q[1])} ${big?'>':'<'} ${sg(q[0]*p[1])} nên ${qh(p)} ${big?'>':'<'} ${qh(q)}.`,.25]]),
         ptxt([[`Số âm nhỏ hơn 0, số dương lớn hơn 0; so sánh các số cùng dấu bằng cách đưa về cùng dạng.`,.25],[`Thứ tự tăng dần: ${ord.map(([x,i])=>show(x,i)).join('; ')}.`,.25]])],chk:()=>true}}
 });
 
@@ -42,10 +42,10 @@ TLN7x('t7x-5-digit',2,'TH',[5],r=>{
 
 /* ===================== Bài 8, 9, 11: Góc, song song, định lí ===================== */
 DS7x('ds7x-9-sign',3,'NB',[9],r=>mkDS(r,{stem:`Đường thẳng ${I('c')} cắt hai đường thẳng phân biệt ${I('a')} và ${I('b')}. Xét tính đúng sai của các khẳng định sau:`,items:[
-  {t:`Nếu có một cặp góc so le trong bằng nhau thì ${I('a')} ∥ ${I('b')}.`,f:`Nếu có một cặp góc so le trong bù nhau thì ${I('a')} ∥ ${I('b')}.`,why:'Dấu hiệu nhận biết: cặp góc so le trong bằng nhau.'},
-  {t:`Nếu có một cặp góc đồng vị bằng nhau thì ${I('a')} ∥ ${I('b')}.`,f:`Nếu có một cặp góc đồng vị bù nhau (khác 90°) thì ${I('a')} ∥ ${I('b')}.`,why:'Dấu hiệu nhận biết: cặp góc đồng vị bằng nhau.'},
-  {t:`Nếu ${I('a')} ⊥ ${I('c')} và ${I('b')} ⊥ ${I('c')} thì ${I('a')} ∥ ${I('b')}.`,f:`Nếu ${I('a')} ⊥ ${I('c')} và ${I('b')} ⊥ ${I('c')} thì ${I('a')} ⊥ ${I('b')}.`,why:'Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song.'},
-  {t:`Nếu ${I('a')} ∥ ${I('b')} thì mọi cặp góc so le trong đều bằng nhau.`,f:`Chỉ cần ${I('c')} cắt cả ${I('a')} và ${I('b')} là ${I('a')} ∥ ${I('b')}.`,why:'Hai đường thẳng cùng cắt một đường thẳng chưa chắc song song.'}],chk:()=>true}));
+  {t:`Nếu có một cặp góc so le trong bằng nhau thì ${I('a')} ∥ ${I('b')}.`,f:`Nếu có một cặp góc so le trong bù nhau thì ${I('a')} ∥ ${I('b')}.`,why:'Dấu hiệu nhận biết: cặp góc so le trong bằng nhau.',whyF:'Dấu hiệu nhận biết cần một cặp góc so le trong bằng nhau; hai góc bù nhau mà khác 90° thì không bằng nhau.'},
+  {t:`Nếu có một cặp góc đồng vị bằng nhau thì ${I('a')} ∥ ${I('b')}.`,f:`Nếu có một cặp góc đồng vị bù nhau (khác 90°) thì ${I('a')} ∥ ${I('b')}.`,why:'Dấu hiệu nhận biết: cặp góc đồng vị bằng nhau.',whyF:'Dấu hiệu nhận biết cần một cặp góc đồng vị bằng nhau; hai góc bù nhau khác 90° thì không bằng nhau.'},
+  {t:`Nếu ${I('a')} ⊥ ${I('c')} và ${I('b')} ⊥ ${I('c')} thì ${I('a')} ∥ ${I('b')}.`,f:`Nếu ${I('a')} ⊥ ${I('c')} và ${I('b')} ⊥ ${I('c')} thì ${I('a')} ⊥ ${I('b')}.`,why:'Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song.',whyF:'Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau, không vuông góc với nhau.'},
+  {t:`Nếu có một cặp góc so le trong bằng nhau thì ${I('a')} và ${I('b')} không có điểm chung.`,f:`Chỉ cần ${I('c')} cắt cả ${I('a')} và ${I('b')} là ${I('a')} ∥ ${I('b')}.`,why:'Khi đó a ∥ b, mà hai đường thẳng song song thì không có điểm chung.',whyF:'Hai đường thẳng cùng cắt một đường thẳng chưa chắc song song.'}],chk:()=>true}));
 N7x('m7x-9-which',3,'TH',[9],r=>{
   for(;;){const x=r.int(7,17)*5;if(x===90)continue;
     return mkTxt(r,{stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')}. Trường hợp nào sau đây cho biết ${I('a')} ∥ ${I('b')}?`,correct:`Một cặp góc so le trong có số đo ${x}° và ${x}°`,wrongs:[`Một cặp góc so le trong có số đo ${x}° và ${180-x}°`,`Một cặp góc đồng vị có số đo ${x}° và ${180-x}°`,`Một cặp góc trong cùng phía có số đo ${x}° và ${x}°`],
@@ -95,10 +95,10 @@ TL7x('tl7x-11-proof',3,'TH','geo',[8,11],r=>{
 
 /* ===================== Bài 14, 15: Các trường hợp bằng nhau ===================== */
 DS7x('ds7x-14-case',4,'NB',[14],r=>mkDS(r,{stem:`Cho hai tam giác ${I('ABC')} và ${I('DEF')}. Xét tính đúng sai của các khẳng định sau:`,items:[
-  {t:`Nếu ${I('AB')} = ${I('DE')}, ${ANG('A')} = ${ANG('D')}, ${I('AC')} = ${I('DF')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.g.c).`,f:`Nếu ${I('AB')} = ${I('DE')}, ${I('BC')} = ${I('EF')}, ${ANG('A')} = ${ANG('D')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.g.c).`,why:'Trường hợp c.g.c đòi hỏi góc xen giữa hai cạnh; góc A không xen giữa AB và BC.'},
-  {t:`Nếu ${ANG('B')} = ${ANG('E')}, ${I('BC')} = ${I('EF')}, ${ANG('C')} = ${ANG('F')} thì ${I('ΔABC')} = ${I('ΔDEF')} (g.c.g).`,f:`Nếu ${ANG('A')} = ${ANG('D')}, ${ANG('B')} = ${ANG('E')}, ${ANG('C')} = ${ANG('F')} thì ${I('ΔABC')} = ${I('ΔDEF')}.`,why:'Ba góc bằng nhau chưa đủ để hai tam giác bằng nhau (có thể khác kích thước).'},
+  {t:`Nếu ${I('AB')} = ${I('DE')}, ${ANG('A')} = ${ANG('D')}, ${I('AC')} = ${I('DF')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.g.c).`,f:`Nếu ${I('AB')} = ${I('DE')}, ${I('BC')} = ${I('EF')}, ${ANG('A')} = ${ANG('D')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.g.c).`,why:'Hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia (c.g.c).',whyF:'Trường hợp c.g.c đòi hỏi góc xen giữa hai cạnh; góc A không xen giữa AB và BC.'},
+  {t:`Nếu ${ANG('B')} = ${ANG('E')}, ${I('BC')} = ${I('EF')}, ${ANG('C')} = ${ANG('F')} thì ${I('ΔABC')} = ${I('ΔDEF')} (g.c.g).`,f:`Nếu ${ANG('A')} = ${ANG('D')}, ${ANG('B')} = ${ANG('E')}, ${ANG('C')} = ${ANG('F')} thì ${I('ΔABC')} = ${I('ΔDEF')}.`,why:'Một cạnh và hai góc kề cạnh đó bằng nhau (g.c.g).',whyF:'Ba góc bằng nhau chưa đủ để hai tam giác bằng nhau (có thể khác kích thước).'},
   {t:`Nếu ${I('ΔABC')} = ${I('ΔDEF')} thì ${I('BC')} = ${I('EF')}.`,f:`Nếu ${I('ΔABC')} = ${I('ΔDEF')} thì ${I('BC')} = ${I('DF')}.`,why:'Các cạnh tương ứng bằng nhau: BC tương ứng với EF.'},
-  {t:`Nếu ${I('AB')} = ${I('DE')}, ${I('BC')} = ${I('EF')}, ${I('CA')} = ${I('FD')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.c.c).`,f:`Nếu ${I('AB')} = ${I('DE')}, ${I('BC')} = ${I('EF')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.c.c).`,why:'Trường hợp c.c.c cần đủ ba cặp cạnh bằng nhau.'}],chk:()=>true}));
+  {t:`Nếu ${I('AB')} = ${I('DE')}, ${I('BC')} = ${I('EF')}, ${I('CA')} = ${I('FD')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.c.c).`,f:`Nếu ${I('AB')} = ${I('DE')}, ${I('BC')} = ${I('EF')} thì ${I('ΔABC')} = ${I('ΔDEF')} (c.c.c).`,why:'Ba cạnh của tam giác này bằng ba cạnh của tam giác kia (c.c.c).',whyF:'Trường hợp c.c.c cần đủ ba cặp cạnh bằng nhau.'}],chk:()=>true}));
 const RC7=[['cạnh huyền – cạnh góc vuông',`${I('BC')} = ${I('EF')}, ${I('AB')} = ${I('DE')}`],['hai cạnh góc vuông',`${I('AB')} = ${I('DE')}, ${I('AC')} = ${I('DF')}`],['cạnh góc vuông – góc nhọn kề',`${I('AB')} = ${I('DE')}, ${ANG('B')} = ${ANG('E')}`],['cạnh huyền – góc nhọn',`${I('BC')} = ${I('EF')}, ${ANG('B')} = ${ANG('E')}`]];
 N7x('m7x-15-case',4,'NB',[15],r=>{
   const i=r.int(0,3);
@@ -152,7 +152,7 @@ TLN7x('t7x-17-count',5,'TH',[17],r=>{
   const NUM=['Chiều cao (cm) của học sinh lớp 7A','Số anh chị em ruột của mỗi bạn','Thời gian (phút) đi từ nhà đến trường','Điểm kiểm tra môn Toán','Số quyển sách đọc trong tháng','Cân nặng (kg) của học sinh'],TXT=['Màu sắc yêu thích','Tên các loài cây trong vườn trường','Phương tiện đến trường','Xếp loại học lực (Tốt, Khá, Đạt, Chưa đạt)','Môn học yêu thích','Nơi sinh của học sinh'];
   const k=r.int(2,4),xs=r.shuffle([...r.shuffle(NUM).slice(0,k),...r.shuffle(TXT).slice(0,6-k)]);
   return{kind:'tln',stem:`Cho các loại dữ liệu sau: ${xs.map((x,i)=>`(${i+1}) ${x.charAt(0).toLowerCase()+x.slice(1)}`).join('; ')}. Có bao nhiêu loại dữ liệu là số liệu?`,ans:k,unit:'',
-    sol:`Số liệu là dữ liệu được biểu diễn bằng số: ${xs.filter(x=>NUM.includes(x)).map(x=>x.toLowerCase()).join('; ')} – có ${k} loại. Xếp loại học lực tuy có thứ bậc nhưng không phải số liệu.`,chk:()=>true};
+    sol:`Số liệu là dữ liệu được biểu diễn bằng số: ${xs.filter(x=>NUM.includes(x)).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')} – có ${k} loại.${xs.some(x=>/^Xếp loại/.test(x))?' Xếp loại học lực tuy có thứ bậc nhưng không phải số liệu.':''}`,chk:()=>true};
 });
 const LINE7=[{what:'Nhiệt độ trung bình (°C) ở một địa phương trong các tháng',cats:['T1','T2','T3','T4','T5','T6'],lo:14,hi:32,unit:'°C'},{what:'Số khách tham quan (trăm người) của một bảo tàng trong các năm',cats:['2020','2021','2022','2023','2024','2025'],lo:10,hi:60,unit:'trăm người'},{what:'Lượng mưa (mm) trong các tháng',cats:['T5','T6','T7','T8','T9','T10'],lo:40,hi:300,unit:'mm'}];
 N7x('m7x-19-rise',5,'TH',[19],r=>{
@@ -188,7 +188,7 @@ DS7x('ds7x-24-expr',7,'NB',[24],r=>{
 TLN7x('t7x-24-val',7,'TH',[24],r=>{
   for(;;){const x=r.nz(-4,4),y=r.nz(-4,4),a=r.int(2,5),b=r.int(1,4),v=a*x*x-b*x*y+y;if(Math.abs(v)>999)continue;
     return{kind:'tln',stem:`Tính giá trị của biểu thức ${a}${I('x')}${sup(2)} ${MINUS} ${b===1?'':b}${I('x')}${I('y')} + ${I('y')} tại ${I('x')} = ${sg(x)}, ${I('y')} = ${sg(y)}.`,ans:v,unit:'',
-      sol:`${a}·(${sg(x)})² − ${b}·(${sg(x)})·(${sg(y)}) + (${sg(y)}) = ${a*x*x} ${-b*x*y>=0?'+':'−'} ${Math.abs(b*x*y)} ${y>=0?'+':'−'} ${Math.abs(y)} = ${sg(v)}.`,chk:()=>true}}
+      sol:`${a}·(${sg(x)})² − ${b}·(${sg(x)})·(${sg(y)}) + ${y<0?`(${sg(y)})`:y} = ${a*x*x} ${-b*x*y>=0?'+':'−'} ${Math.abs(b*x*y)} ${y>=0?'+':'−'} ${Math.abs(y)} = ${sg(v)}.`,chk:()=>true}}
 });
 TL7x('tl7x-24-box',7,'TH','alg',[24],r=>{
   const x=r.int(3,9),y=r.int(2,6),z=r.int(2,8);
@@ -199,7 +199,7 @@ TLN7x('t7x-26-coef',7,'TH',[26],r=>{
   const P=[r.nz(-5,5),r.nz(-6,6),r.nz(-6,6),r.int(-9,9)],Qc=[r.nz(-5,5),r.nz(-6,6),r.nz(-6,6),r.int(-9,9)],t=r.chance(.5),R=P.map((c,i)=>t?c+Qc[i]:c-Qc[i]),k=r.int(1,2),v=R[3-k];
   if(v===0)return{kind:'tln',stem:`Cho ${I('P')}(${I('x')}) = ${poly7(P)} và ${I('Q')}(${I('x')}) = ${poly7(Qc)}. Tính giá trị của ${I('P')}(${I('x')}) ${t?'+':MINUS} ${I('Q')}(${I('x')}) tại ${I('x')} = 1.`,ans:R.reduce((a,b)=>a+b,0),unit:'',sol:`${I('P')}(x) ${t?'+':'−'} ${I('Q')}(x) = ${poly7(R)}; tại x = 1 có giá trị ${R.reduce((a,b)=>a+b,0)}.`,chk:()=>true};
   return{kind:'tln',stem:`Cho ${I('P')}(${I('x')}) = ${poly7(P)} và ${I('Q')}(${I('x')}) = ${poly7(Qc)}. Tìm hệ số của ${I('x')}${k>1?sup(k):''} trong đa thức ${I('P')}(${I('x')}) ${t?'+':MINUS} ${I('Q')}(${I('x')}).`,ans:v,unit:'',
-    sol:`Hệ số của x${k>1?sup(k):''}: ${sg(P[3-k])} ${t?'+':'−'} (${sg(Qc[3-k])}) = ${sg(v)}. Cụ thể ${I('P')}(x) ${t?'+':'−'} ${I('Q')}(x) = ${poly7(R)}.`,chk:()=>true};
+    sol:`Hệ số của x${k>1?sup(k):''}: ${sg(P[3-k])} ${t?'+':'−'} ${Qc[3-k]<0?`(${sg(Qc[3-k])})`:Qc[3-k]} = ${sg(v)}. Cụ thể ${I('P')}(x) ${t?'+':'−'} ${I('Q')}(x) = ${poly7(R)}.`,chk:()=>true};
 });
 N7x('m7x-28-mono',7,'TH',[28],r=>{
   const k=r.int(2,4),a=k*r.nz(-4,4),b=k*r.nz(-4,4),c=k*r.nz(-4,4),m=r.int(1,2),dv=`${k}${I('x')}${m>1?sup(m):''}`;

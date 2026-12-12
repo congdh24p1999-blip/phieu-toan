@@ -5,7 +5,7 @@ function mkDS(r,o){
   /* ý có câu "sai" trùng hệt câu "đúng" (số liệu ngẫu nhiên rơi vào trường hợp đặc biệt) thì luôn để là ý đúng, tránh ghi sai đáp án */
   const same=o.items.map(it=>it.t===it.f);
   for(let k=0;;k++){tr=o.items.map((_,i)=>r.chance(.5)||same[i]);const n=tr.filter(Boolean).length;if(n>=1&&n<=3||k>200)break}
-  return{kind:'ds',stem:o.stem,items:o.items.map((it,i)=>({text:tr[i]?it.t:it.f,truth:tr[i],why:it.why})),chk:o.chk};
+  return{kind:'ds',stem:o.stem,items:o.items.map((it,i)=>({text:tr[i]?it.t:it.f,truth:tr[i],why:tr[i]?it.why:(it.whyF||it.why)})),chk:o.chk};
 }
 const DS=(id,ch,lv,gen)=>reg('ds',id,ch,lv,gen);
 const x2=Pl.m(1,2,0);

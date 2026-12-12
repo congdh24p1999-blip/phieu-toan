@@ -8,7 +8,8 @@ const N7=(id,ch,lv,gen)=>reg('nlc',id,ch,lv,gen,{g:7});
 const DS7=(id,ch,lv,gen)=>reg('ds',id,ch,lv,gen,{g:7});
 const TLN7=(id,ch,lv,gen)=>reg('tln',id,ch,lv,gen,{g:7});
 const TL7=(id,ch,lv,role,gen)=>reg('tl',id,ch,lv,gen,{role,g:7});
-const qp=q=>q[0]<0?`(${qh(q)})`:qh(q);              /* số hữu tỉ, thêm ngoặc nếu âm */
+const qp=q=>q[0]<0?`(${qh(q)})`:qh(q);
+const frq=(n,d)=>{const q=Q(n,d),a=fr(n,d),b=qh(q);return a===b?a:`${a} = ${b}`};  /* phân số rồi dạng tối giản, bỏ “= …” khi đã tối giản */              /* số hữu tỉ, thêm ngoặc nếu âm */
 const pr7=q=>`(${qh(q)})`;
 const rq=(r,dens=[2,3,4,5,6,7,8,9])=>{for(;;){const q=Q(r.nz(-9,9),r.pick(dens));if(q[1]>1)return q}};
 const finiteDec=q=>{let d=q[1];while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1};
@@ -128,7 +129,7 @@ N7('m7-2-order',2,'TH',r=>{
     const asc=r.shuffle(items).sort((a,b)=>a[1]-b[1]),H=a=>a.map(z=>z[0]).join('; ');
     const wr=[H([asc[1],asc[0],asc[2],asc[3]]),H([asc[0],asc[2],asc[1],asc[3]]),H([...asc].reverse()),H([asc[0],asc[1],asc[3],asc[2]])];
     return mkTxt(r,{stem:`Các số ${H(r.shuffle(items))} được sắp xếp theo thứ tự tăng dần là`,correct:H(asc),wrongs:wr,
-      sol:`Đổi ra số thập phân: ${items.map(z=>z[0]+' ≈ '+dec(z[1],3)).join('; ')}. Thứ tự tăng dần: ${H(asc)}.`});
+      sol:`Đổi ra số thập phân: ${items.filter(z=>Math.abs(z[1]*1000-Math.round(z[1]*1000))>1e-9).map(z=>z[0]+' ≈ '+dec(z[1],3)).join('; ')}. Thứ tự tăng dần: ${H(asc)}.`});
   }
 });
 
@@ -282,8 +283,9 @@ function lineSVG(cats,vals,o={}){
   if(o.unit)s+=`<text x="${ml}" y="9" font-size="9" font-style="italic">${o.unit}</text>`;
   return s+'</svg>';
 }
-const LINE_SETS=[{what:'Lượng mưa (mm) tại một địa phương trong các tháng',cats:['T6','T7','T8','T9','T10'],lo:40,hi:250,unit:'mm'},
-  {what:'Số sách thư viện cho mượn trong các tuần',cats:['Tuần 1','Tuần 2','Tuần 3','Tuần 4','Tuần 5'],lo:20,hi:90,unit:'quyển'},
+/* add:1 = số liệu cộng được (tổng có nghĩa); nhiệt độ không cộng, không tính phần trăm tăng */
+const LINE_SETS=[{what:'Lượng mưa (mm) tại một địa phương trong các tháng',cats:['T6','T7','T8','T9','T10'],lo:40,hi:250,unit:'mm',add:1},
+  {what:'Số sách thư viện cho mượn trong các tuần',cats:['Tuần 1','Tuần 2','Tuần 3','Tuần 4','Tuần 5'],lo:20,hi:90,unit:'quyển',add:1},
   {what:'Nhiệt độ trung bình (°C) trong các ngày',cats:['T2','T3','T4','T5','T6','T7'],lo:18,hi:35,unit:'°C'}];
 N7('m7-5-type',5,'NB',r=>{
   const QN=['Chiều cao (cm) của các bạn trong lớp','Số anh chị em ruột của mỗi học sinh','Cân nặng (kg) của học sinh lớp 7A','Số điểm kiểm tra môn Toán','Thời gian (phút) đi từ nhà đến trường'];
@@ -344,7 +346,7 @@ DS7('ds7-tri',4,'TH',r=>{
     {t:`${ANG(N[2])} = ${c}°`,f:`${ANG(N[2])} = ${c+10}°`,why:`${ANG(N[2])} = 180° − ${a}° − ${b}° = ${c}°.`},
     {t:`Góc ngoài tại đỉnh ${I(N[2])} bằng ${a+b}°`,f:`Góc ngoài tại đỉnh ${I(N[2])} bằng ${c}°`,why:`Góc ngoài tại ${N[2]} = ${ANG(N[0])} + ${ANG(N[1])} = ${a+b}°.`},
     {t:`Tam giác ${I(N)} là tam giác ${kind}`,f:`Tam giác ${I(N)} là tam giác ${kind==='nhọn'?'tù':'nhọn'}`,why:`Góc lớn nhất bằng ${Math.max(a,b,c)}°.`},
-    {t:iso?`Tam giác ${I(N)} cân tại ${I(N[0])}`:`Tam giác ${I(N)} không phải tam giác cân`,f:iso?`Tam giác ${I(N)} không phải tam giác cân`:`Tam giác ${I(N)} cân tại ${I(N[0])}`,why:iso?`${ANG(N[1])} = ${ANG(N[2])} = ${b}° nên tam giác cân tại ${N[0]}.`:`Ba góc ${a}°, ${b}°, ${c}° đôi một khác nhau nên tam giác không cân.`}
+    /* tam giác cân học ở Bài 16, không hỏi ở đây */{t:`Góc ngoài tại đỉnh ${I(N[0])} bằng ${b+c}°`,f:`Góc ngoài tại đỉnh ${I(N[0])} bằng ${b+c+10}°`,why:`Góc ngoài tại ${N[0]} = ${ANG(N[1])} + ${ANG(N[2])} = ${b}° + ${c}° = ${b+c}°.`}
   ],chk:()=>a+b+c===180&&(iso||new Set([a,b,c]).size===3)});
 });
 DS7('ds7-cong',4,'NB',r=>{
@@ -353,7 +355,7 @@ DS7('ds7-cong',4,'NB',r=>{
   /* không cho thêm số đo góc: ba cạnh đã xác định các góc, một số đo góc tuỳ ý (vd MN = 8, NP = 7, MP = 11 với ∠N = 65°) mâu thuẫn với ba cạnh */
   return mkDS(r,{stem:`Cho ${I('Δ'+P)} = ${I('Δ'+M)}, biết ${I(P[0]+P[1])} = ${x} cm, ${I(P[1]+P[2])} = ${y} cm, ${I(P[0]+P[2])} = ${z} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I(M[0]+M[1])} = ${x} cm`,f:`${I(M[0]+M[1])} = ${y} cm`,why:`${M[0]+M[1]} tương ứng với ${P[0]+P[1]}.`},
-    {t:`${ANG(M[1])} = ${ANG(P[1])}`,f:`${ANG(M[0])} = ${ANG(P[1])}`,why:`${ANG(M[1])} tương ứng với ${ANG(P[1])}; ${ANG(M[0])} tương ứng với ${ANG(P[0])}, mà hai góc này đối diện hai cạnh khác nhau nên không bằng nhau.`},
+    {t:`${ANG(M[1])} = ${ANG(P[1])}`,f:`Góc tương ứng với ${ANG(P[1])} là ${ANG(M[0])}`,why:`${ANG(M[1])} tương ứng với ${ANG(P[1])} nên hai góc này bằng nhau.`,whyF:`Theo thứ tự đỉnh trong kí hiệu, góc tương ứng với ${ANG(P[1])} là ${ANG(M[1])}; ${ANG(M[0])} tương ứng với ${ANG(P[0])}.`},
     {t:`Chu vi tam giác ${I(M)} bằng ${x+y+z} cm`,f:`Chu vi tam giác ${I(M)} bằng ${x+y+z+2} cm`,why:`Chu vi = ${x} + ${y} + ${z} = ${x+y+z} cm.`},
     {t:`${I(M[0]+M[2])} = ${z} cm`,f:`${I(M[0]+M[2])} = ${y} cm`,why:`${M[0]+M[2]} tương ứng với ${P[0]+P[2]}.`}
   ],chk:()=>x!==y&&y!==z&&x+y+z+2!==x+y+z});
@@ -390,17 +392,19 @@ TLN7('t7-2-sqrt',2,'TH',r=>{
   const a=r.int(2,12),b=r.int(2,9),c=r.nz(-9,9),v=a-2*b+Math.abs(c);
   return{kind:'tln',stem:`Tính giá trị của biểu thức ${rt(a*a)} ${MINUS} 2${rt(b*b)} + |${sg(c)}|.`,ans:v,unit:'',sol:`= ${a} − 2·${b} + ${Math.abs(c)} = ${sg(v)}.`};
 });
-function zigFig(){
+/* hình chữ "Z gãy": vẽ đúng theo số đo ∠xAO = al°, ∠yBO = be° (O cách mỗi đường 40 đơn vị) */
+function zigFig(al=40,be=30){
+  const ox=178,xa=Math.round(ox-40/Math.tan(al*Math.PI/180)),xb=Math.round(ox-40/Math.tan(be*Math.PI/180));
   const s=`<svg class="chart" viewBox="0 0 250 150" width="250" height="150" role="img" aria-label="Hình vẽ"><line x1="15" y1="35" x2="235" y2="35" stroke="#000" stroke-width="1.2"/><line x1="15" y1="115" x2="235" y2="115" stroke="#000" stroke-width="1.2"/>
-<line x1="60" y1="35" x2="170" y2="75" stroke="#000" stroke-width="1.2"/><line x1="80" y1="115" x2="170" y2="75" stroke="#000" stroke-width="1.2"/>
-<circle cx="60" cy="35" r="2" fill="#000"/><circle cx="80" cy="115" r="2" fill="#000"/><circle cx="170" cy="75" r="2" fill="#000"/>
-<text x="55" y="28" font-size="12" font-style="italic">A</text><text x="75" y="131" font-size="12" font-style="italic">B</text><text x="176" y="79" font-size="12" font-style="italic">O</text>
+<line x1="${xa}" y1="35" x2="${ox}" y2="75" stroke="#000" stroke-width="1.2"/><line x1="${xb}" y1="115" x2="${ox}" y2="75" stroke="#000" stroke-width="1.2"/>
+<circle cx="${xa}" cy="35" r="2" fill="#000"/><circle cx="${xb}" cy="115" r="2" fill="#000"/><circle cx="${ox}" cy="75" r="2" fill="#000"/>
+<text x="${xa-5}" y="28" font-size="12" font-style="italic">A</text><text x="${xb-5}" y="131" font-size="12" font-style="italic">B</text><text x="${ox+6}" y="79" font-size="12" font-style="italic">O</text>
 <text x="228" y="30" font-size="12" font-style="italic">x</text><text x="228" y="110" font-size="12" font-style="italic">y</text><text x="15" y="30" font-size="12" font-style="italic">a</text><text x="15" y="110" font-size="12" font-style="italic">b</text></svg>`;
   return `<div class="figure">${s}</div>`;
 }
 TLN7('t7-3-zig',3,'VD',r=>{
   const al=r.int(5,14)*5,be=r.int(5,14)*5;
-  return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANG('xAO')} = ${al}° và ${ANG('yBO')} = ${be}°.${zigFig()}Tính số đo ${ANG('AOB')} (đơn vị: độ).`,ans:al+be,unit:'',
+  return{kind:'tln',stem:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANG('xAO')} = ${al}° và ${ANG('yBO')} = ${be}°.${zigFig(al,be)}Tính số đo ${ANG('AOB')} (đơn vị: độ).`,ans:al+be,unit:'',
     sol:`Qua O kẻ đường thẳng Oz // a (khi đó Oz // b). Ta có ${ANG('AOz')} = ${ANG('xAO')} = ${al}° và ${ANG('BOz')} = ${ANG('yBO')} = ${be}° (so le trong). Vậy ${ANG('AOB')} = ${al}° + ${be}° = ${al+be}°.`};
 });
 TLN7('t7-3-pair',3,'TH',r=>{
@@ -429,8 +433,11 @@ TLN7('t7-4-ext',4,'VD',r=>{
     sol:`Góc ngoài tại ${N[2]}: ${ANG(N[0])} + ${ANG(N[1])} = ${e}°. Kết hợp ${ANG(N[0])} − ${ANG(N[1])} = ${d}° được ${ANG(N[0])} = (${e}° + ${d}°) : 2 = ${a}°.`,chk:()=>(e+d)/2===a};
 });
 TLN7('t7-5-pie',5,'TH',r=>{
-  const set=r.pick(CAT_SETS),pcts=pctSet(r),N=r.pick([40,80,120,200,400]),k=r.int(0,3),j=(k+r.int(1,3))%4,items=set.names.map((n,i)=>({name:n,pct:pcts[i]}));
-  return{kind:'tln',stem:`Biểu đồ hình quạt tròn dưới đây biểu diễn kết quả khảo sát ${set.what} của ${N} học sinh.<div class="figure">${pieSVG(items)}</div>Số học sinh chọn “${set.names[k]}” nhiều hơn số học sinh chọn “${set.names[j]}” bao nhiêu bạn? (Nếu ít hơn thì ghi số âm.)`,ans:N*(pcts[k]-pcts[j])/100,unit:'',
+  const set=r.pick(CAT_SETS),pcts=pctSet(r),N=r.pick([40,80,120,200,400]),k0=r.int(0,3),j0=(k0+r.int(1,3))%4,items=set.names.map((n,i)=>({name:n,pct:pcts[i]}));
+  if(pcts[k0]===pcts[j0])return T.tln['t7-5-pie'].gen(r);
+  /* luôn hỏi lựa chọn nhiều hơn so với lựa chọn ít hơn, không dùng đáp án âm */
+  const [k,j]=pcts[k0]>pcts[j0]?[k0,j0]:[j0,k0];
+  return{kind:'tln',stem:`Biểu đồ hình quạt tròn dưới đây biểu diễn kết quả khảo sát ${set.what} của ${N} học sinh.<div class="figure">${pieSVG(items)}</div>Số học sinh chọn “${set.names[k]}” nhiều hơn số học sinh chọn “${set.names[j]}” bao nhiêu bạn?`,ans:N*(pcts[k]-pcts[j])/100,unit:'',
     sol:`${N}·${pcts[k]}% − ${N}·${pcts[j]}% = ${N*pcts[k]/100} − ${N*pcts[j]/100} = ${N*(pcts[k]-pcts[j])/100}.`};
 });
 
@@ -509,7 +516,7 @@ TL7('tl7-par',3,'VD','geo',r=>{
 TL7('tl7-zig',3,'VD','geo',r=>{
   const al=r.int(5,14)*5,be=r.int(5,14)*5;
   return{kind:'tl',title:'Hai đường thẳng song song',note:GEO_NOTE,parts:[
-    {pts:.5,html:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANG('xAO')} = ${al}°, ${ANG('yBO')} = ${be}°.${zigFig()}Qua ${I('O')} kẻ tia ${I('Oz')} song song với ${I('Ax')}. Chứng minh ${I('Oz')} // ${I('By')}.`},
+    {pts:.5,html:`Cho hình vẽ, biết ${I('a')} // ${I('b')}, ${ANG('xAO')} = ${al}°, ${ANG('yBO')} = ${be}°.${zigFig(al,be)}Qua ${I('O')} kẻ tia ${I('Oz')} song song với ${I('Ax')}. Chứng minh ${I('Oz')} // ${I('By')}.`},
     {pts:.5,html:`Tính số đo ${ANG('AOB')}.`}],
     sol:[ptxt([[`Oz // Ax mà Ax nằm trên a nên Oz // a.`,.25],[`a // b nên Oz // b, tức là Oz // By (tiên đề Euclid).`,.25]]),
       ptxt([[`${ANG('AOz')} = ${ANG('xAO')} = ${al}° và ${ANG('BOz')} = ${ANG('yBO')} = ${be}° (các cặp góc so le trong).`,.25],[`${ANG('AOB')} = ${ANG('AOz')} + ${ANG('BOz')} = ${al+be}°.`,.25]])]};

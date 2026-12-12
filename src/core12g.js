@@ -347,7 +347,7 @@ N12b('k12-17-which',5,'TH',[17],r=>{
 N12b('k12-17-pos',5,'TH',[17],r=>{
   const I0=pt3s(r,4),R0=r.int(2,5),{v,l}=pyq(r),M=vadd(I0,v),ins=l<R0?'nằm trong':l===R0?'nằm trên':'nằm ngoài';
   return mkTxt(r,{stem:`Trong không gian ${I('Oxyz')}, một thiết bị phát sóng đặt tại vị trí ${I('A')}${tup(I0)}; vùng phủ sóng là khối cầu tâm ${I('A')} bán kính ${R0}. Vị trí ${I('M')}${tup(M)} so với mặt cầu biên của vùng phủ sóng thì`,correct:`${I('M')} ${ins} mặt cầu`,wrongs:['nằm trong','nằm trên','nằm ngoài'].filter(x=>x!==ins).map(x=>`${I('M')} ${x} mặt cầu`).concat([`không xác định được`]),
-    sol:`AM = ${rt(vlen2(v))} = ${l} ${l<R0?'<':l===R0?'=':'>'} ${R0} nên M ${ins} mặt cầu${l<=R0?' (M thuộc vùng phủ sóng)':' (M không thuộc vùng phủ sóng)'}.`,chk:()=>true});
+    sol:`AM = ${rt(vlen2(v))} = ${l}, R = ${R0}, AM ${l<R0?'<':l===R0?'=':'>'} R nên M ${ins} mặt cầu${l<=R0?' (M thuộc vùng phủ sóng)':' (M không thuộc vùng phủ sóng)'}.`,chk:()=>true});
 },V2);
 DS12b('ds12-17-sph',5,'TH',[17],r=>{
   for(;;){const I0=pt3s(r,4),R0=r.int(2,5),d=vlen2(I0)-R0*R0,{n,l}=nPy(r),k=r.pick([R0,R0+1,R0-1]),D=k*l*r.sign()-vdot(n,I0);if(Math.abs(D)>40||!d)continue;const p=n.concat([D]);if(!I0.some(x=>x))continue;

@@ -271,8 +271,9 @@ LX('tl',7,6,'tl7m-6-sqrt','TH',r=>{const a=r.int(4,20),b=r.int(2,15),c=r.pick([0
   return lxTL('Căn bậc hai số học',[`Tính: √${a*a}; √${fmt(c)}; ${MINUS}√${b*b}.`,`Tính giá trị biểu thức A = √${a*a} + 2·√${b*b} ${MINUS} √${fmt(c)}.`],
     [[`√${a*a} = ${a}; √${fmt(c)} = ${fmt(Math.sqrt(c))};`,`${MINUS}√${b*b} = ${MINUS}${b}.`],[`A = ${a} + 2·${b} ${MINUS} ${fmt(Math.sqrt(c))}`,`= ${fmt(a+2*b-Math.sqrt(c))}.`]],()=>true)});
 LX('tl',7,6,'tl7m-6-irr','TH',r=>{const xs=r.shuffle([[`√${r.pick([2,3,5,7,10,11])}`,1],[`√${r.pick([16,25,36,49])}`,0],[`${fmt(r.int(11,99)/10)}`,0],[`${r.pick(['0,(3)','0,1(6)','1,(27)'])}`,0],[`π`,1]]);
-  return lxTL('Số vô tỉ',[`Trong các số ${xs.map(x=>x[0]).join('; ')}, số nào là số vô tỉ?`,`Dùng máy tính cầm tay, tính rồi làm tròn đến hàng phần trăm: √${r.pick([2,3,5])}·√${r.pick([2,3,5,7])} … (viết kết quả gần đúng).`.replace(/: √(\d+)·√(\d+) …/,(m,u,v)=>`: √${u} + √${v}`)],
-    [[`Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.`,`Các số vô tỉ: ${xs.filter(x=>x[1]).map(x=>x[0]).join('; ')}.`],[`Bấm máy tính,`,`làm tròn kết quả đến hàng phần trăm.`]],()=>true)});
+  const u=r.pick([2,3,5]),v=r.pick([3,5,7].filter(z=>z!==u)),val=Math.sqrt(u)+Math.sqrt(v);
+  return lxTL('Số vô tỉ',[`Trong các số ${xs.map(x=>x[0]).join('; ')}, số nào là số vô tỉ?`,`Dùng máy tính cầm tay, tính rồi làm tròn đến hàng phần trăm: √${u} + √${v}.`],
+    [[`Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.`,`Các số vô tỉ: ${xs.filter(x=>x[1]).map(x=>x[0]).join('; ')}.`],[`√${u} + √${v} = ${String(val).slice(0,8).replace('.',',')}…`,`≈ ${dec(Math.round(val*100)/100,2)}.`]],()=>true)});
 LX('tln',7,6,'t7m-6-side','TH',r=>{const a=r.int(3,30),S=a*a;
   return{kind:'tln',stem:`Một mảnh vườn hình vuông có diện tích ${S} m². Tính độ dài cạnh của mảnh vườn (đơn vị: m).`,ans:a,unit:'m',sol:`Cạnh = √${S} = ${a} (m).`,chk:()=>true}});
 /* Bài 7: Tập hợp các số thực */
@@ -297,12 +298,12 @@ LX('tln',7,8,'t7m-8-bis','TH',r=>{const a=2*r.int(10,85),t=r.chance(.5);
 LX('nlc',7,8,'m7m-8-adjbis','VD',r=>{const a=r.int(20,160);if(a===90)return T.nlc['m7m-8-adjbis'].gen(r);const v=(180-a)/2;
   return mkNum(r,{stem:`Cho hai góc kề bù ∠xOy và ∠yOz, ∠xOy = ${a}°. Gọi Ot là tia phân giác của ∠yOz. Số đo ∠yOt là`,correct:v,cands:[a/2,180-a,90-a/2+(a%4?0:10),v+10],ok:x=>x>0&&Number.isFinite(x),f:x=>fmt(x)+'°',sol:`∠yOz = 180° − ${a}° = ${180-a}°; ∠yOt = ${180-a}° : 2 = ${fmt(v)}°.`,chk:()=>true})});
 /* Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết */
-LX('tln',7,9,'t7m-9-same','TH',r=>{const a=r.int(30,150);if(a===90)return T.tln['t7m-9-same'].gen(r);
+/* dùng tính chất của hai đường thẳng song song (Bài 10) */LX('tln',7,10,'t7m-9-same','TH',r=>{const a=r.int(30,150);if(a===90)return T.tln['t7m-9-same'].gen(r);
   return{kind:'tln',stem:`Đường thẳng c cắt hai đường thẳng a, b lần lượt tại A, B. Biết ∠A₁ = ${a}° và a ∥ b. Tính số đo góc B₂ là góc trong cùng phía với ∠A₁ (đơn vị: độ).`,ans:180-a,unit:'°',sol:`a ∥ b nên hai góc trong cùng phía bù nhau: ∠B₂ = 180° − ${a}° = ${180-a}°.`,chk:()=>true}});
 LX('tl',7,9,'tl7m-9-sign','TH',r=>{const a=r.int(30,150),t=r.chance(.5),b=t?a:a+r.pick([-6,-4,4,6]);
   return lxTL('Dấu hiệu nhận biết hai đường thẳng song song',[`Đường thẳng c cắt hai đường thẳng a, b lần lượt tại A, B; ∠A₁ và ∠B₁ ở vị trí đồng vị, ∠A₁ = ${a}°, ∠B₁ = ${b}°. Hai đường thẳng a, b có song song không?`,`Kẻ đường thẳng d đi qua A và vuông góc với c. Tính góc tạo bởi d và a.`],
     [[t?`∠A₁ = ∠B₁ = ${a}° (cặp góc đồng vị bằng nhau)`:`∠A₁ ≠ ∠B₁ (${a}° ≠ ${b}°) nên cặp góc đồng vị không bằng nhau`,t?`nên a ∥ b.`:`do đó a và b không song song.`],[`d ⊥ c nên góc giữa d và c bằng 90°.`,`Góc tạo bởi d và a bằng ${Math.abs(90-a)}°${a>90?` (hoặc ${180-Math.abs(90-a)}°)`:` (hoặc ${180-Math.abs(90-a)}°)`}.`]],()=>true)});
-LX('ds',7,9,'ds7m-9-alt','TH',r=>{const a=r.int(35,145);if(a===90)return T.ds['ds7m-9-alt'].gen(r);
+LX('ds',7,10,'ds7m-9-alt','TH',r=>{const a=r.int(35,145);if(a===90)return T.ds['ds7m-9-alt'].gen(r);
   return mkDS(r,{stem:`Đường thẳng c cắt hai đường thẳng song song a, b lần lượt tại A, B. Biết góc A₁ = ${a}°; ∠A₁, ∠B₃ so le trong; ∠A₁, ∠B₁ đồng vị; ∠A₁, ∠B₂ trong cùng phía. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`∠B₃ = ${a}°.`,f:`∠B₃ = ${180-a}°.`,why:`Hai góc so le trong bằng nhau.`},
     {t:`∠B₁ = ${a}°.`,f:`∠B₁ = ${180-a}°.`,why:`Hai góc đồng vị bằng nhau.`},
@@ -329,7 +330,7 @@ LX('ds',7,13,'ds7m-13-corr','NB',r=>{const a=r.int(3,9),b=r.int(3,9),c=r.int(Mat
   return mkDS(r,{stem:`Cho ΔABC = ΔMNP, AB = ${a} cm, BC = ${b} cm, CA = ${c} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`MN = ${a} cm.`,f:`MN = ${b} cm.`,why:`MN tương ứng với AB.`},
     {t:`NP = ${b} cm.`,f:`NP = ${c} cm.`,why:`NP tương ứng với BC.`},
-    {t:`∠M = ∠A.`,f:`∠N = ∠A.`,why:`∠M tương ứng với ∠A, còn ∠N tương ứng với ∠B; ∠A và ∠B đối diện hai cạnh khác nhau (BC ≠ CA) nên ∠N ≠ ∠A.`},
+    {t:`∠M = ∠A.`,f:`Góc tương ứng với ∠A là ∠N.`,why:`∠M tương ứng với ∠A nên ∠M = ∠A.`,whyF:`Theo thứ tự đỉnh trong kí hiệu ΔABC = ΔMNP, góc tương ứng với ∠A là ∠M; ∠N tương ứng với ∠B.`},
     {t:`Chu vi tam giác MNP bằng ${a+b+c} cm.`,f:`Chu vi tam giác MNP bằng ${a+b+c+2} cm.`,why:`Hai tam giác bằng nhau có chu vi bằng nhau: ${a} + ${b} + ${c} = ${a+b+c}.`}],chk:()=>a!==b&&b!==c&&a!==c})});
 /* Bài 14: Trường hợp bằng nhau c.g.c và g.c.g */
 LX('tln',7,14,'t7m-14-cgc','TH',r=>{const a=r.int(3,15),b=r.int(3,15),c=r.int(Math.abs(a-b)+1,a+b-1);
@@ -363,10 +364,10 @@ LX('ds',7,18,'ds7m-18-read','TH',r=>{const set=r.pick(CAT_SETS),p=pctSet(r),N=r.
     {t:`Số học sinh không chọn “${set.names[k]}” chiếm ${100-p[k]}%.`,f:`Số học sinh không chọn “${set.names[k]}” chiếm ${p[k]}%.`,why:`100% − ${p[k]}% = ${100-p[k]}%.`},
     {t:`Mỗi bạn chỉ được chọn một lựa chọn thì dữ liệu biểu diễn được bằng biểu đồ hình quạt tròn.`,f:`Biểu đồ hình quạt tròn dùng để biểu diễn sự thay đổi của một đại lượng theo thời gian.`,why:`Biểu đồ hình quạt tròn biểu diễn tỉ lệ các phần trong tổng thể.`}],chk:()=>100-p[k]!==p[k]})});
 /* Bài 20: Tỉ lệ thức */
-LX('tl',7,20,'tl7m-20-x','TH',r=>{const a=r.int(2,9),b=r.int(2,12),k=r.int(2,6),c=a*k,x=b*k;const d=r.int(2,9),e=r.int(2,9),m=r.int(2,5);
+LX('tl',7,20,'tl7m-20-x','TH',r=>{const a=r.int(2,9),b=r.int(2,12),k=r.int(2,6),c=a*k,x=b*k;const d=r.int(2,9),e=r.int(2,9),m=r.int(2,5);if(d===e)return T.tl['tl7m-20-x'].gen(r);
   return lxTL('Tìm số hạng chưa biết của tỉ lệ thức',[`Tìm ${I('x')}, biết ${fr(I('x'),b)} = ${fr(c,a)}.`,`Tìm ${I('y')}, biết ${d}·${I('y')} : ${e*m} = ${d} : ${e}… viết lại thành tỉ lệ thức ${fr(I('y'),e*m)} = ${fr(1,e)}.`.replace(/, biết .*$/,`, biết ${fr(I('y'),e*m)} = ${fr(d,e)}.`)],
     [[`${I('x')} = ${fr(b+'·'+c,a)}`,`= ${x}.`],[`${I('y')} = ${fr(e*m+'·'+d,e)}`,`= ${m*d}.`]],()=>true)});
-LX('tl',7,20,'tl7m-20-make','TH',r=>{const a=r.int(2,9),d=r.int(2,9),k=r.int(2,5),b=a*k,c=d*k;if(a===d)return T.tl['tl7m-20-make'].gen(r);
+LX('tl',7,20,'tl7m-20-make','TH',r=>{const a=r.int(2,9),d=r.int(2,9),k=r.int(2,5),b=a*k,c=d*k;/* a = d hoặc b = d hoặc a = c thì chỉ lập được ít hơn bốn tỉ lệ thức khác nhau */if(a===d||b===d||a===c)return T.tl['tl7m-20-make'].gen(r);
   return lxTL('Lập tỉ lệ thức',[`Từ đẳng thức ${a}·${c} = ${b}·${d}, hãy lập một tỉ lệ thức.`,`Viết thêm ba tỉ lệ thức khác từ đẳng thức trên.`],
     [[`Vì ${a}·${c} = ${b}·${d} nên`,`${fr(a,b)} = ${fr(d,c)}.`],[`${fr(a,d)} = ${fr(b,c)};`,`${fr(c,b)} = ${fr(d,a)}; ${fr(c,d)} = ${fr(b,a)}.`]],()=>a*c===b*d)});
 LX('ds',7,20,'ds7m-20-prop','TH',r=>{const a=r.int(2,9),k=r.int(2,5),b=a*k,d=r.int(2,9),c=d*k;if(a===d||a===c||b===d)return T.ds['ds7m-20-prop'].gen(r);
@@ -377,7 +378,7 @@ LX('ds',7,20,'ds7m-20-prop','TH',r=>{const a=r.int(2,9),k=r.int(2,5),b=a*k,d=r.i
     {t:`Giá trị của tỉ số ${fr(a,b)} bằng ${fr(1,k)}.`,f:`Giá trị của tỉ số ${fr(a,b)} bằng ${k}.`,why:`${a} : ${b} = ${fr(1,k)}.`}],chk:()=>a*c===b*d})});
 /* Bài 21: Tính chất của dãy tỉ số bằng nhau */
 LX('nlc',7,21,'m7m-21-sum','TH',r=>{const a=r.int(2,7),b=r.int(2,7),k=r.nz(-6,8),s=(a+b)*k;if(a===b)return T.nlc['m7m-21-sum'].gen(r);
-  return mkNum(r,{stem:`Cho ${fr(I('x'),a)} = ${fr(I('y'),b)} và ${I('x')} + ${I('y')} = ${sg(s)}. Giá trị của ${I('x')} là`,correct:a*k,cands:[b*k,k,s/2,-a*k],ok:()=>true,f:sg,sol:`${fr(I('x'),a)} = ${fr(I('y'),b)} = ${fr(I('x')+' + '+I('y'),a+'+'+b)} = ${fr(sg(s),a+b)} = ${sg(k)} nên ${I('x')} = ${sg(a*k)}.`,chk:()=>true})});
+  return mkNum(r,{stem:`Cho ${fr(I('x'),a)} = ${fr(I('y'),b)} và ${I('x')} + ${I('y')} = ${sg(s)}. Giá trị của ${I('x')} là`,correct:a*k,cands:[b*k,k,s/2,-a*k],ok:()=>true,f:sg,sol:`${fr(I('x'),a)} = ${fr(I('y'),b)} = ${fr(I('x')+' + '+I('y'),a+' + '+b)} = ${fr(sg(s),a+b)} = ${sg(k)} nên ${I('x')} = ${sg(a*k)}.`,chk:()=>true})});
 LX('nlc',7,21,'m7m-21-diff','TH',r=>{const a=r.int(2,9),b=r.int(2,9),k=r.int(2,9);if(a<=b)return T.nlc['m7m-21-diff'].gen(r);const dd=(a-b)*k;
   return mkNum(r,{stem:`Cho ${fr(I('x'),a)} = ${fr(I('y'),b)} và ${I('x')} ${MINUS} ${I('y')} = ${dd}. Giá trị của ${I('y')} là`,correct:b*k,cands:[a*k,k,dd,b*k+k],sol:`${fr(I('x'),a)} = ${fr(I('y'),b)} = ${fr(I('x')+' − '+I('y'),a+' − '+b)} = ${fr(dd,a-b)} = ${k} nên ${I('y')} = ${b*k}.`,chk:()=>true})});
 LX('ds',7,21,'ds7m-21-three','TH',r=>{const a=r.int(2,5),b=r.int(2,6),c=r.int(2,7),k=r.int(2,8),S=(a+b+c)*k;if(new Set([a,b,c]).size<3)return T.ds['ds7m-21-three'].gen(r);
@@ -412,7 +413,7 @@ LX('ds',7,31,'ds7m-31-cmp','TH',r=>{const a=r.int(3,9),b=r.int(3,9),c=r.int(Math
 /* Bài 32: Quan hệ giữa đường vuông góc và đường xiên */
 LX('tln',7,32,'t7m-32-near','TH',r=>{const d=r.int(3,12),xs=[d+r.int(1,5),d+r.int(6,10),d+r.int(11,15)];
   return{kind:'tln',stem:`Từ điểm A nằm ngoài đường thẳng d, kẻ AH vuông góc với d (H ∈ d) và các đường xiên AB, AC, AD với AB = ${xs[1]} cm, AC = ${xs[0]} cm, AD = ${xs[2]} cm. Biết AH là đoạn ngắn nhất trong các đoạn trên và AH = ${d} cm. Đoạn xiên ngắn nhất dài bao nhiêu xentimét?`,ans:xs[0],unit:'cm',sol:`Trong các đường xiên AB, AC, AD, ngắn nhất là AC = ${xs[0]} cm (và đường vuông góc AH ngắn hơn mọi đường xiên).`,chk:()=>true}});
-LX('tln',7,32,'t7m-32-count','TH',r=>{const d=r.int(2,9),xs=[...Array(6)].map(()=>r.int(d-3,d+6));const ok=xs.filter(x=>x>d).length;
+LX('tln',7,32,'t7m-32-count','TH',r=>{const d=r.int(3,9),xs=r.shuffle([...Array(10)].map((_,i)=>d-3+i)).slice(0,6);const ok=xs.filter(x=>x>d).length;
   return{kind:'tln',stem:`Từ điểm A nằm ngoài đường thẳng d kẻ đường vuông góc AH (H ∈ d), AH = ${d} cm. Trong các số ${xs.join('; ')}, có bao nhiêu số có thể là độ dài (cm) của một đường xiên kẻ từ A đến d?`,ans:ok,unit:'',sol:`Đường xiên dài hơn đường vuông góc nên phải lớn hơn ${d}. Các số thoả mãn: ${xs.filter(x=>x>d).join('; ')||'không có'}. Có ${ok} số.`,chk:()=>true}});
 LX('ds',7,32,'ds7m-32-rule','NB',r=>{const d=r.int(3,9),b=d+r.int(2,6);
   return mkDS(r,{stem:`Từ điểm A nằm ngoài đường thẳng d, kẻ AH ⊥ d (H ∈ d) và đường xiên AB (B ∈ d, B khác H), AH = ${d} cm. Xét tính đúng sai của các khẳng định sau:`,items:[

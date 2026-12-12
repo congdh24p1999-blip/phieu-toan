@@ -121,7 +121,7 @@ DS11d('ds11-8-die',8,'TH',r=>{
       {t:`${PP(`${EV('A')} ${IN_} ${EV('B')}`)} = ${qh(pI)}`,f:`${PP(`${EV('A')} ${IN_} ${EV('B')}`)} = ${qh(alt(In.length))}`,why:`${EV('A')} ${IN_} ${EV('B')} = ${setH(In)}.`},
       {t:`${PP(`${EV('A')} ${UN_} ${EV('B')}`)} = ${qh(pU)}`,f:`${PP(`${EV('A')} ${UN_} ${EV('B')}`)} = ${qh(alt(U.length))}`,why:`${EV('A')} ${UN_} ${EV('B')} = ${setH(U)}.`},
       {t:indep?`${EV('A')} và ${EV('B')} là hai biến cố độc lập`:`${EV('A')} và ${EV('B')} không độc lập`,f:indep?`${EV('A')} và ${EV('B')} là hai biến cố xung khắc`:`${EV('A')} và ${EV('B')} là hai biến cố độc lập`,
-        why:`${PP(EV('A'))}·${PP(EV('B'))} = ${qh(qmul(pA,pB))} ${indep?'=':'≠'} ${qh(pI)} = ${PP(`${EV('A')} ${IN_} ${EV('B')}`)}${indep?', nên độc lập; hai biến cố có kết quả chung nên không xung khắc':', nên không độc lập'}.`}
+        why:`${PP(EV('A'))}·${PP(EV('B'))} = ${qh(qmul(pA,pB))} và ${PP(`${EV('A')} ${IN_} ${EV('B')}`)} = ${qh(pI)}${indep?', nên độc lập; hai biến cố có kết quả chung nên không xung khắc':', nên không độc lập'}.`}
     ];
     return mkDS(r,{stem:`Gieo một con xúc xắc cân đối, đồng chất. Gọi ${EV('A')}: “${e1[0]}”, ${EV('B')}: “${e2[0]}”. Xét tính đúng sai của các khẳng định sau:`,items,chk:()=>!qeq(alt(A.length),pA)&&!qeq(alt(In.length),pI)&&!qeq(alt(U.length),pU)});
   }

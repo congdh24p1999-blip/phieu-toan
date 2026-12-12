@@ -56,7 +56,7 @@ Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-
 | `les-fix.js` | Chỉnh bài học cho dạng gắn nhiều bài (12/2026): phiếu 1 bài chỉ lấy dạng làm được với kiến thức đến bài đó. `LES_FIX` ghi bài đúng của từng dạng (303 dạng lớp 6–12). Từ 07/12/2026 còn chuyển `m8-9-area`, `t8-9-area` (tỉ số diện tích tam giác đồng dạng) sang lớp 8 Bài 36. Ghép ngay sau `core9les.js`. |
 | `core-les.js` | 153 dạng bù cho 46 bài mất dạng sau khi chạy `les-fix.js` (lớp 6: 40, 7: 10, 8: 37, 9: 21, 10: 1, 11: 42, 12: 2), mỗi dạng gắn đúng một bài và chỉ dùng kiến thức đến bài đó. Ghép ngay sau `les-fix.js`. 07/12/2026: 42 dạng lớp 11 đã đối chiếu với bản quét SGK Toán 11 (text ở thư mục dự án `sgk-ocr/lop11/`), sửa 6 dạng; `m11l-11-box` thay bằng `m11l-11-pyr`, `m11l-23-proj` đổi thành `m11l-24-proj` (gắn Bài 24). |
 | `core-les2.js` | 192 dạng cho 64 bài chỉ có 12 dạng (lớp 6: 66, 7: 51, 8: 24, 9: 24, 10: 6, 11: 12, 12: 9; id `*6m-*`, `*7m-*`, `*8p-*`, `*9p-*`, `*10p-*`, `*11q-*`, `*12q-*`), mỗi bài thêm 3 dạng để phiếu 15 câu không lặp dạng. Mỗi dạng gắn đúng một bài, chỉ dùng kiến thức đến bài đó. Ghép ngay sau `core-les.js`. |
-| `core-les3.js` | 102 dạng cho 68 bài còn 13–14 dạng (lớp 6: 30, 7: 20, 8: 16, 9: 9, 10: 8, 11: 17, 12: 2; id `*6r-*`, `*7r-*`, `*8r-*`, `*9r-*`, `*10r-*`, `*11r-*`, `*12r-*`), để mọi bài lớp 6–12 có ít nhất 15 dạng và phiếu 15 câu không lặp dạng. Mỗi dạng gắn đúng một bài, chỉ dùng kiến thức đến bài đó. Ghép ngay sau `core-les2.js`. |
+| `core-les3.js` | 105 dạng cho 68 bài còn 13–14 dạng (lớp 6: 30, 7: 23, 8: 16, 9: 9, 10: 8, 11: 17, 12: 2; id `*6r-*`, `*7r-*`, `*8r-*`, `*9r-*`, `*10r-*`, `*11r-*`, `*12r-*`), để mọi bài lớp 6–12 có ít nhất 15 dạng và phiếu 15 câu không lặp dạng. Mỗi dạng gắn đúng một bài, chỉ dùng kiến thức đến bài đó. Ghép ngay sau `core-les2.js`. Ba dạng lớp 7 Bài 9 (`m7r-9-count`, `t7r-9-supp`, `tl7r-9-sign`) thêm 12/2026 thay cho ba dạng chuyển sang Bài 10 vì dùng tính chất hai đường thẳng song song. |
 | `docx.js` | Xuất file Word (.docx): chuyển trang đề/đáp án sang Word, công thức thành công thức Word, hình vẽ thành ảnh |
 | `core9ws.js` | Phiếu bài tập: chọn dạng câu theo bài học, chia loại câu, hạn chế lặp (ghép sau `core3.js`) |
 | `core3.js` | Cấu trúc đề, ma trận, mức độ, cách chọn dạng câu — **phải đứng cuối** |
@@ -77,6 +77,7 @@ node show.js tl:tl8-9-perp        # xem nhanh một câu (kind:id)
 node lst.js '^m7-'                # liệt kê các dạng
 node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
 node ../tools/kiem-tra-dap-an.js 150 [lớp]  # đáp án trắc nghiệm: phương án nhiễu trùng giá trị đáp án, cùng đề mà khác đáp án, số làm tròn 2 chữ số bị ghi như số đúng, số thập phân kiểu máy (5.625, 0,30000000000000004)
+node ../tools/kiem-tra-hop-ly.js 40 [lớp]   # độ hợp lí: “x = 16 = 16”, dấu trừ “-”, “4/4”, “1x”, “lớp 7a”, “+ (5)”, “(x)(x + 1)”, tam giác không tồn tại; lỗi cũ lớp chưa rà ghi trong CHO_SUA
 node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)
 node test.js 150 chuan 12tn tn    # kiểm tra đề ôn thi tốt nghiệp (luôn dùng cấu trúc 12 + 4 + 6)
 node hyph.js '12'                 # tìm dấu trừ ASCII "-" lọt vào nội dung

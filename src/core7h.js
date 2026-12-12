@@ -32,7 +32,7 @@ N7x('m7h-1-axis',1,'TH',[1],r=>{
       sol:`${qh(q)} = ${fmt(Math.round(a/b*100)/100)}${Number.isInteger(a/b*100)?'':'…'}, nên ${sg(lo)} < ${qh(q)} < ${sg(lo+1)}.`,chk:()=>lo<a/b&&a/b<lo+1})}
 });
 N7x('m7h-1-neg',1,'NB',[1],r=>{
-  const p=()=>[r.int(1,9),r.pick([2,3,4,5,7,8])],t=r.chance(.5);
+  const p=()=>{for(;;){const a=r.int(1,9),b=r.pick([2,3,4,5,7,8]);if(a%b)return[a,b]}},t=r.chance(.5);
   const neg=[([a,b])=>`${fr(MINUS+a,b)}`,([a,b])=>`${fr(a,MINUS+b)}`],pos=[([a,b])=>`${fr(MINUS+a,MINUS+b)}`,([a,b])=>fr(a,b)];
   const ok=r.pick(t?neg:pos)(p());
   const W2=t?[pos[0](p()),pos[1](p()),'0']:[neg[0](p()),neg[1](p()),'0'];
@@ -43,22 +43,22 @@ N7x('m7h-1-max',1,'TH',[1],r=>{
   for(;;){const xs=[Q(r.nz(-9,9),r.pick([3,4,5,6,7])),Q(r.nz(-9,9),r.pick([2,3,4,8])),Q(r.int(-30,30),10),Q(r.nz(-5,5),1)];const v=xs.map(qv);if(new Set(v).size<4||xs.slice(0,2).some(q=>q[1]===1))continue;
     const t=r.chance(.5),k=v.indexOf(t?Math.max(...v):Math.min(...v)),sh=(q,i)=>i===2?dec(qv(q),1):qh(q);
     return mkTxt(r,{stem:`Số ${t?'lớn':'nhỏ'} nhất trong các số ${xs.map(sh).join('; ')} là`,correct:sh(xs[k],k),wrongs:xs.map(sh).filter((_,i)=>i!==k),
-      sol:`Đưa về số thập phân (gần đúng): ${xs.map((q,i)=>`${sh(q,i)} ≈ ${fmt(Math.round(qv(q)*100)/100)}`).join('; ')}. Số ${t?'lớn':'nhỏ'} nhất là ${sh(xs[k],k)}.`,chk:()=>true})}
+      sol:`Đưa về số thập phân: ${xs.map((q,i)=>`${sh(q,i)} ${Math.abs(qv(q)*100-Math.round(qv(q)*100))<1e-9?'=':'≈'} ${fmt(Math.round(qv(q)*100)/100)}`).join('; ')}. Số ${t?'lớn':'nhỏ'} nhất là ${sh(xs[k],k)}.`,chk:()=>true})}
 });
 DS7x('ds7h-1-q',1,'TH',[1],r=>{
-  for(;;){const a=r.int(1,8),b=r.pick([3,5,7,9]),k=r.int(2,4),c=r.int(1,8),d=r.pick([4,6,10]);if(gcd(a,b)!==1||a*d===c*b)continue;
+  for(;;){const a=r.int(1,8),b=r.pick([3,5,7,9]),k=r.int(2,4),c=r.int(1,8),d=r.pick([4,6,10]);if(gcd(a,b)!==1||a*d===c*b||c%d===0)continue;
     const big=a*d>c*b;
     return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau:',items:[
-      {t:`${fr(MINUS+a,b)} = ${fr(MINUS+a*k,b*k)}.`,f:`${fr(MINUS+a,b)} = ${fr(a*k,MINUS+b*k*k)}.`,why:`Nhân cả tử và mẫu với ${k}.`},
+      {t:`${fr(MINUS+a,b)} = ${fr(MINUS+a*k,b*k)}.`,f:`${fr(MINUS+a,b)} = ${fr(a*k,MINUS+b*k*k)}.`,why:`Nhân cả tử và mẫu với ${k}.`,whyF:`${fr(a*k,MINUS+b*k*k)} = ${fr(MINUS+a,b*k)} ≠ ${fr(MINUS+a,b)}.`},
       {t:`${fr(a,b)} ${big?'>':'<'} ${fr(c,d)}.`,f:`${fr(a,b)} ${big?'<':'>'} ${fr(c,d)}.`,why:`Quy đồng: ${fr(a*d,b*d)} và ${fr(c*b,b*d)}.`},
-      {t:`Số đối của ${fr(MINUS+a,b)} là ${fr(a,b)}.`,f:`Số đối của ${fr(MINUS+a,b)} là ${fr(b,a)}.`,why:'Hai số đối nhau có tổng bằng 0.'},
+      {t:`Số đối của ${fr(MINUS+a,b)} là ${fr(a,b)}.`,f:`Số đối của ${fr(MINUS+a,b)} là ${fr(b,a)}.`,why:'Hai số đối nhau có tổng bằng 0.',whyF:`Số đối của ${fr(MINUS+a,b)} là ${fr(a,b)} (tổng hai số bằng 0); ${fr(b,a)} là số nghịch đảo của ${fr(a,b)}.`},
       {t:`Số ${dec(c/2,1)} là số hữu tỉ.`,f:`Số ${dec(c/2,1)} không phải là số hữu tỉ.`,why:`${dec(c/2,1)} = ${fr(c*5,10)} viết được dưới dạng phân số.`}],chk:()=>true})}
 });
 TLN7x('t7h-1-count',1,'TH',[1],r=>{
-  for(;;){const b=r.pick([4,5,6,8,9,10,12]),p=Q(-r.int(1,3),1),c=r.int(1,5),d=r.pick([2,3,4]);if(c>=d)continue;
+  for(;;){const b=r.pick([4,5,6,8,9,10,12]),p=Q(-r.int(1,3),1),c=r.int(1,5),d=r.pick([2,3,4]);if(c>=d||gcd(c,d)!==1)continue;
     const lo=p[0]*b,hi=c*b/d,cnt=[...Array(500).keys()].map(i=>i-250).filter(x=>x>lo&&x<hi).length;
     return{kind:'tln',stem:`Có bao nhiêu số nguyên ${I('x')} để số hữu tỉ ${fr(I('x'),b)} thoả mãn ${sg(p[0])} < ${fr(I('x'),b)} < ${fr(c,d)}?`,ans:cnt,unit:'',
-      sol:`Nhân với ${b} > 0: ${sg(lo)} < x < ${fmt(hi)}; các số nguyên x từ ${sg(lo+1)} đến ${sg(Math.ceil(hi)-1)}: có ${cnt} số.`,chk:()=>cnt===Math.ceil(hi)-1-lo}}
+      sol:`Nhân với ${b} > 0: ${sg(lo)} < x < ${Number.isInteger(hi)?hi:fr(c*b/gcd(c*b,d),d/gcd(c*b,d))}${Number.isInteger(hi)?'':`, mà ${Math.floor(hi)} < ${fr(c*b/gcd(c*b,d),d/gcd(c*b,d))} < ${Math.floor(hi)+1}`}; các số nguyên x từ ${sg(lo+1)} đến ${sg(Math.ceil(hi)-1)}: có ${cnt} số.`,chk:()=>cnt===Math.ceil(hi)-1-lo}}
 });
 TLN7x('t7h-1-temp',1,'VD',[2],r=>{
   const C=['Hà Nội','Sa Pa','Mộc Châu','Moscow','Seoul'],v=[r.int(5,15)*10+r.int(0,9),-r.int(1,8)*10-r.int(0,9),r.int(10,40),-r.int(50,150),r.int(-30,30)].map(x=>x/10),mx=Math.max(...v),mn=Math.min(...v),d=Math.round((mx-mn)*10)/10;
@@ -90,7 +90,7 @@ TLN7x('t7h-3-findn',1,'TH',[3],r=>{
     sol:`${qh(v)} = ${pqh7(q)}${sup(n)} nên n = ${n}.`,chk:()=>qeq(pw7(q,n),v)};
 });
 DS7x('ds7h-3-rules',1,'TH',[3],r=>{
-  const q=Q(r.nz(-4,4),r.pick([3,5,7])),m=r.int(2,5),n=r.int(2,4),B=pqh7(q),a=r.int(2,5);
+  const q=Q(r.pick([1,2,4,-1,-2,-4]),r.pick([3,5,7])),m=r.int(2,5),n=r.int(2,4),B=pqh7(q),a=r.int(2,5);
   return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau:',items:[
     {t:`${B}${sup(m)} · ${B}${sup(n)} = ${B}${sup(m+n)}.`,f:`${B}${sup(m)} · ${B}${sup(n)} = ${B}${sup(m*n)}.`,why:'Nhân hai luỹ thừa cùng cơ số: giữ nguyên cơ số, cộng các số mũ.'},
     {t:`[${B}${sup(m)}]${sup(n)} = ${B}${sup(m*n)}.`,f:`[${B}${sup(m)}]${sup(n)} = ${B}${sup(m+n)}.`,why:'Luỹ thừa của luỹ thừa: nhân các số mũ.'},
@@ -177,7 +177,7 @@ N7x('m7h-6-val',2,'NB',[6],r=>{
 N7x('m7h-6-irr',2,'TH',[6],r=>{
   const ns=[2,3,5,6,7,8,10,11,12,13,15],sq=r.int(2,9),t=r.chance(.5),ir=`√${r.pick(ns)}`,RA=[`√${sq*sq}`,`0,(${r.int(1,8)})`,fr(MINUS+r.int(1,7),r.pick([3,9,11])),dec(r.int(11,99)/10,1),`${MINUS}√${(sq+1)**2}`];
   return mkTxt(r,{stem:`Số nào sau đây là số ${t?'vô tỉ':'hữu tỉ'}?`,correct:t?ir:r.pick(RA),wrongs:t?r.shuffle(RA):[`√${r.pick(ns)}`,`${MINUS}√${r.pick([2,3,5,7])}`,`√${r.pick([10,11,13,14])}`,'π'],
-    sol:`Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn, như √a với a là số tự nhiên không chính phương, hay π. Các số √${sq*sq} = ${sq}, số thập phân vô hạn tuần hoàn, phân số đều là số hữu tỉ.`,chk:()=>true});
+    sol:`Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn, như √a với a là số tự nhiên không chính phương, hay π. Các số √${sq*sq} = ${sq}, ${MINUS}√${(sq+1)**2} = ${MINUS}${sq+1}, số thập phân hữu hạn, số thập phân vô hạn tuần hoàn, phân số đều là số hữu tỉ.`,chk:()=>true});
 });
 TLN7x('t7h-6-side',2,'TH',[6],r=>{
   const t=r.chance(.5);
@@ -233,20 +233,19 @@ N7x('m7h-9-need',3,'TH',[9],r=>{
 });
 N7x('m7h-9-perp',3,'NB',[9],r=>{
   const t=r.chance(.5);
-  return mkTxt(r,{stem:t?`Hai đường thẳng phân biệt ${I('a')}, ${I('b')} cùng vuông góc với đường thẳng ${I('c')}. Khi đó`:`Hai đường thẳng phân biệt ${I('a')}, ${I('b')} cùng song song với đường thẳng ${I('c')}. Khi đó`,correct:`${I('a')} ∥ ${I('b')}`,wrongs:[`${I('a')} ⊥ ${I('b')}`,`${I('a')} cắt ${I('b')}`,t?`${I('a')} ∥ ${I('c')}`:`${I('a')} ⊥ ${I('c')}`],
-    sol:t?'Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.':'Hai đường thẳng phân biệt cùng song song với một đường thẳng thì song song với nhau.',chk:()=>true});
+  return mkTxt(r,{stem:t?`Hai đường thẳng phân biệt ${I('a')}, ${I('b')} cùng vuông góc với đường thẳng ${I('c')}. Khi đó`:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} và trong các góc tạo thành có một cặp góc so le trong bằng nhau. Khi đó`,correct:`${I('a')} ∥ ${I('b')}`,wrongs:[`${I('a')} ⊥ ${I('b')}`,`${I('a')} cắt ${I('b')}`,t?`${I('a')} ∥ ${I('c')}`:`${I('a')} ⊥ ${I('c')}`],
+    sol:t?'Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.':'Nếu đường thẳng c cắt hai đường thẳng a, b và trong các góc tạo thành có một cặp góc so le trong bằng nhau thì a ∥ b.',chk:()=>true});
 });
 TLN7x('t7h-9-x',3,'TH',[9],r=>{
-  for(;;){const x=r.int(10,40),p=r.int(1,30),q=x+p,t=r.chance(.5);const A=2*x+p,B=3*x-q+p;/* so le: 2x + p = 3x − (x − ...) */
-    if(t){const a1=2*x+p,b1=3*x-(x-p);/* 3x − x + p = 2x + p? */}
-    const s=r.int(2,5),u=r.int(5,40),w=(s-1)*x+u;/* (s)x − ? */
-    const L=`${s}${I('x')} ${MINUS} ${w-u+u-u+ (s*x - (x+u)) === w-u ? 0:0}`;
-    const left=`${I('x')} + ${u}`,right=`${s}${I('x')} ${MINUS} ${s*x-x-u}`;if(s*x-x-u<=0||x+u>=180)continue;
-    if(t)return{kind:'tln',stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')}. Một cặp góc so le trong có số đo là (${left})° và (${right})°. Tìm ${I('x')} để ${I('a')} ∥ ${I('b')}.`,ans:x,unit:'',
-      sol:`a ∥ b khi cặp góc so le trong bằng nhau: x + ${u} = ${s}x − ${s*x-x-u}, ${s-1===1?'':s-1}x = ${s*x-x}, x = ${x}.`,chk:()=>x+u===s*x-(s*x-x-u)};
-    const v=180-(x+u);if(v<=0||s*x-x-u<0)continue;const rr=`${I('x')} + ${180-2*x-u}`;if(180-2*x-u<=0)continue;
-    return{kind:'tln',stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')}. Một cặp góc trong cùng phía có số đo là (${left})° và (${rr})°. Tìm ${I('x')} để ${I('a')} ∥ ${I('b')}.`,ans:x,unit:'',
-      sol:`a ∥ b khi cặp góc trong cùng phía bù nhau: (x + ${u}) + (x + ${180-2*x-u}) = 180, 2x = ${2*x}, x = ${x}.`,chk:()=>x+u+x+180-2*x-u===180}
+  for(;;){const x=r.int(10,40),s=r.int(2,5),u=r.int(5,40),t=r.chance(.5);if(x+u>=180)continue;
+    const left=`${I('x')} + ${u}`;
+    if(t){const k=s*x-x-u;if(k<=0)continue;
+      return{kind:'tln',stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')}. Một cặp góc so le trong có số đo là (${left})° và (${s}${I('x')} ${MINUS} ${k})°. Tìm ${I('x')} để ${I('a')} ∥ ${I('b')}.`,ans:x,unit:'',
+        sol:`a ∥ b khi cặp góc so le trong bằng nhau: x + ${u} = ${s}x ${MINUS} ${k}, suy ra ${s===2?`x = ${x}`:`${s-1}x = ${u+k}, x = ${x}`}.`,chk:()=>x+u===s*x-k}}
+    /* trong cùng phía: (x + u) + (s·x − k) = 180, góc thứ hai phải chứa x với hệ số khác 0 để phương trình có đúng một nghiệm */
+    const k=(s+1)*x+u-180,w=s*x-k;if(k<=0||w<=0||w>=180)continue;
+    return{kind:'tln',stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')}. Một cặp góc trong cùng phía có số đo là (${left})° và (${s}${I('x')} ${MINUS} ${k})°. Tìm ${I('x')} để ${I('a')} ∥ ${I('b')}.`,ans:x,unit:'',
+      sol:`a ∥ b khi cặp góc trong cùng phía bù nhau: (x + ${u}) + (${s}x ${MINUS} ${k}) = 180, suy ra ${s+1}x = ${180-u+k}, x = ${x}.`,chk:()=>x+u+s*x-k===180}
   }
 });
 DS7x('ds7h-9-pair',3,'TH',[9],r=>{
@@ -254,7 +253,7 @@ DS7x('ds7h-9-pair',3,'TH',[9],r=>{
   return mkDS(r,{stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}. Biết ${ANG('A')}<sub>1</sub> = ${ANG('B')}<sub>1</sub> = ${a}°, trong đó ${ANG('A')}<sub>1</sub> và ${ANG('B')}<sub>1</sub> là một cặp góc đồng vị; ${ANG('A')}<sub>2</sub> kề bù với ${ANG('A')}<sub>1</sub>. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('a')} ∥ ${I('b')}.`,f:`${I('a')} cắt ${I('b')}.`,why:'Có một cặp góc đồng vị bằng nhau.'},
     {t:`${ANG('A')}<sub>2</sub> = ${180-a}°.`,f:`${ANG('A')}<sub>2</sub> = ${a}°.`,why:'Hai góc kề bù có tổng 180°.'},
-    {t:`Nếu đường thẳng ${I('d')} vuông góc với ${I('a')} thì ${I('d')} cũng vuông góc với ${I('b')}.`,f:`Nếu đường thẳng ${I('d')} vuông góc với ${I('a')} thì ${I('d')} song song với ${I('b')}.`,why:'a ∥ b nên đường thẳng vuông góc với a cũng vuông góc với b.'},
+    {t:`${ANG('A')}<sub>2</sub> + ${ANG('B')}<sub>1</sub> = 180°.`,f:`${ANG('A')}<sub>2</sub> = ${ANG('B')}<sub>1</sub>.`,why:`${ANG('A')}<sub>2</sub> + ${ANG('B')}<sub>1</sub> = ${180-a}° + ${a}° = 180°.`,whyF:`${ANG('A')}<sub>2</sub> = ${180-a}° còn ${ANG('B')}<sub>1</sub> = ${a}°.`},
     {t:`Nếu thay ${ANG('B')}<sub>1</sub> = ${a+10}° thì ${I('a')} và ${I('b')} cắt nhau.`,f:`Nếu thay ${ANG('B')}<sub>1</sub> = ${a+10}° thì ${I('a')} vẫn song song với ${I('b')}.`,why:'Qua A chỉ có một đường thẳng song song với b, đó là đường thẳng tạo với c góc đồng vị bằng ∠B₁.'}],chk:()=>true});
 });
 TL7x('tl7h-9-prove',3,'TH','geo',[9],r=>{
@@ -461,7 +460,7 @@ TLN7x('t7h-16-ang',4,'TH',[16],r=>{
   if(t){const B=r.int(8,17)*5;return{kind:'tln',stem:`Tam giác ${I('ABC')} cân tại ${I('A')} có ${ANG('B')} = ${B}°. Tính số đo ${ANG('A')} (đơn vị: độ).`,ans:180-2*B,unit:'°',sol:`${ANG('C')} = ${ANG('B')} = ${B}°, ${ANG('A')} = 180° − 2·${B}° = ${180-2*B}°.`,chk:()=>true}}
   const A=r.int(10,80)*2;return{kind:'tln',stem:`Tam giác ${I('ABC')} cân tại ${I('A')} có ${ANG('A')} = ${A}°. Tính số đo ${ANG('B')} (đơn vị: độ).`,ans:(180-A)/2,unit:'°',sol:`${ANG('B')} = ${ANG('C')} = (180° − ${A}°) : 2 = ${(180-A)/2}°.`,chk:()=>true};
 });
-TLN7x('t7h-16-perim',4,'VD',[16],r=>{
+TLN7x('t7h-16-perim',9,'VD',[33],r=>{
   for(;;){const a=r.int(2,10),b=r.int(2,25);if(2*a>b&&2*b>a||a===b)continue;const big=Math.max(a,b),sm=Math.min(a,b);if(2*sm>big)continue;
     return{kind:'tln',stem:`Một tam giác cân có độ dài hai cạnh là ${a} cm và ${b} cm. Tính chu vi tam giác đó (đơn vị: cm).`,ans:2*big+sm,unit:'cm',
       sol:`Nếu hai cạnh bên dài ${sm} cm thì ${sm} + ${sm} = ${2*sm} ≤ ${big}, không thoả mãn bất đẳng thức tam giác. Vậy hai cạnh bên dài ${big} cm, cạnh đáy ${sm} cm; chu vi ${2*big+sm} cm.`,chk:()=>2*sm<=big}}
@@ -509,7 +508,7 @@ DS7x('ds7h-17-survey',5,'TH',[17],r=>{
 TLN7x('t7h-17-count',5,'TH',[17],r=>{
   const xs=r.shuffle([...r.shuffle(D8.dt).slice(0,r.int(1,3)),...r.shuffle(D8.rr).slice(0,r.int(1,2)),...r.shuffle(D8.lt).slice(0,r.int(1,2))]),t=r.chance(.5),v=xs.filter(x=>t?!D8.dt.includes(x):D8.dt.includes(x)).length;
   return{kind:'tln',stem:`Cho các dữ liệu sau: ${xs.map((x,i)=>`(${i+1}) ${x.charAt(0).toLowerCase()+x.slice(1)}`).join('; ')}. Có bao nhiêu dữ liệu ${t?'là số (số liệu)':'không là số'}?`,ans:v,unit:'',
-    sol:`Dữ liệu ${t?'là số':'không là số'}: ${xs.filter(x=>t?!D8.dt.includes(x):D8.dt.includes(x)).map(x=>x.toLowerCase()).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
+    sol:`Dữ liệu ${t?'là số':'không là số'}: ${xs.filter(x=>t?!D8.dt.includes(x):D8.dt.includes(x)).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
 });
 TLN7x('t7h-17-bad',5,'TH',[17],r=>{
   const n=r.int(8,10),k=r.int(1,3),bad=r.shuffle([11,12,15,-1,-3,20]).slice(0,k),v=r.shuffle([...Array.from({length:n-k},()=>r.int(3,10)),...bad]);
@@ -575,7 +574,7 @@ TL7x('tl7h-18-table',5,'VD','stat',[18],r=>{
 });
 
 /* ===================== Bài 19: Biểu đồ đoạn thẳng ===================== */
-const ln7=r=>{const S=r.pick(LINE_SETS);return{S,v:distinctInts(r,S.cats.length,S.lo,S.hi)}};
+const ln7=(r,add)=>{const S=r.pick(LINE_SETS.filter(x=>!add||x.add));return{S,v:distinctInts(r,S.cats.length,S.lo,S.hi)}};
 const lnFig7=(S,v)=>`${S.what} được cho trong biểu đồ đoạn thẳng sau.<div class="figure">${lineSVG(S.cats,v,{unit:S.unit})}</div>`;
 N7x('m7h-19-min',5,'NB',[19],r=>{
   const {S,v}=ln7(r),k=v.indexOf(Math.min(...v));
@@ -583,14 +582,14 @@ N7x('m7h-19-min',5,'NB',[19],r=>{
 });
 N7x('m7h-19-rise',5,'TH',[19],r=>{
   for(;;){const {S,v}=ln7(r),d=v.slice(1).map((x,i)=>x-v[i]),mx=Math.max(...d);if(mx<=0||d.filter(x=>x===mx).length>1)continue;const i=d.indexOf(mx),L=(j)=>`Từ ${S.cats[j]} đến ${S.cats[j+1]}`;
-    return mkTxt(r,{stem:`${lnFig7(S,v)}Số liệu tăng nhiều nhất trong khoảng thời gian nào?`,correct:L(i),wrongs:d.map((_,j)=>j).filter(j=>j!==i).map(L),sol:`Mức thay đổi giữa hai thời điểm liên tiếp: ${d.map((x,j)=>`${S.cats[j]}→${S.cats[j+1]}: ${x>0?'+':''}${sg(x)}`).join('; ')}. Tăng nhiều nhất là ${L(i).toLowerCase()} (+${mx}).`,chk:()=>true})}
+    return mkTxt(r,{stem:`${lnFig7(S,v)}Số liệu tăng nhiều nhất trong khoảng thời gian nào?`,correct:L(i),wrongs:d.map((_,j)=>j).filter(j=>j!==i).map(L),sol:`Mức thay đổi giữa hai thời điểm liên tiếp: ${d.map((x,j)=>`${S.cats[j]}→${S.cats[j+1]}: ${x>0?'+':''}${sg(x)}`).join('; ')}. Tăng nhiều nhất là từ ${S.cats[i]} đến ${S.cats[i+1]} (+${mx}).`,chk:()=>true})}
 });
 TLN7x('t7h-19-diff',5,'TH',[19],r=>{
   const {S,v}=ln7(r),i=r.int(0,S.cats.length-2),j=r.int(i+1,S.cats.length-1);
   return{kind:'tln',stem:`${lnFig7(S,v)}Số liệu tại ${S.cats[j]} ${v[j]>=v[i]?'nhiều':'ít'} hơn số liệu tại ${S.cats[i]} bao nhiêu (đơn vị: ${S.unit})?`,ans:Math.abs(v[j]-v[i]),unit:S.unit,sol:`|${v[j]} − ${v[i]}| = ${Math.abs(v[j]-v[i])} (${S.unit}).`,chk:()=>true};
 });
 TLN7x('t7h-19-sum',5,'TH',[19],r=>{
-  const {S,v}=ln7(r),t=r.chance(.5),s=v.reduce((a,b)=>a+b,0);
+  const {S,v}=ln7(r,1),t=r.chance(.5),s=v.reduce((a,b)=>a+b,0);
   if(t||s%v.length)return{kind:'tln',stem:`${lnFig7(S,v)}Tính tổng các số liệu được biểu diễn trên biểu đồ (đơn vị: ${S.unit}).`,ans:s,unit:S.unit,sol:`${v.join(' + ')} = ${s} (${S.unit}).`,chk:()=>true};
   return{kind:'tln',stem:`${lnFig7(S,v)}Tính trung bình cộng của các số liệu được biểu diễn trên biểu đồ (đơn vị: ${S.unit}).`,ans:s/v.length,unit:S.unit,sol:`(${v.join(' + ')}) : ${v.length} = ${s/v.length} (${S.unit}).`,chk:()=>true};
 });
@@ -607,12 +606,12 @@ DS7x('ds7h-19-read',5,'TH',[19],r=>{
       {t:`Số liệu tại ${S.cats[1]} là ${v[1]} ${S.unit}.`,f:`Số liệu tại ${S.cats[1]} là ${v[2]} ${S.unit}.`,why:'Đọc giá trị ghi trên điểm tương ứng.'}],chk:()=>true})}
 });
 TL7x('tl7h-19-line',5,'VD','stat',[19],r=>{
-  const {S,v}=ln7(r),mx=Math.max(...v),mn=Math.min(...v),d=v.slice(1).map((x,i)=>x-v[i]),up=d.filter(x=>x>0).length,s=v.reduce((a,b)=>a+b,0);
+  const {S,v}=ln7(r,1),mx=Math.max(...v),mn=Math.min(...v),d=v.slice(1).map((x,i)=>x-v[i]),up=d.filter(x=>x>0).length,s=v.reduce((a,b)=>a+b,0);
   return{kind:'tl',title:'Biểu đồ đoạn thẳng',parts:[{pts:.5,html:`${lnFig7(S,v)}Lập bảng thống kê biểu diễn dữ liệu trên biểu đồ và tính tổng các số liệu.`},{pts:.5,html:'Nhận xét: số liệu cao nhất, thấp nhất ở thời điểm nào? Có bao nhiêu lần số liệu tăng so với thời điểm liền trước?'}],
     sol:[ptxt([[S.cats.map((c,i)=>`${c}: ${v[i]}`).join('; ')+` (${S.unit}).`,.25],[`Tổng: ${s} ${S.unit}.`,.25]]),ptxt([[`Cao nhất ${mx} ${S.unit} tại ${S.cats[v.indexOf(mx)]}; thấp nhất ${mn} ${S.unit} tại ${S.cats[v.indexOf(mn)]}.`,.25],[`Có ${up} lần số liệu tăng so với thời điểm liền trước.`,.25]])],chk:()=>true};
 });
 N7x('m7h-19-pct',5,'VD',[19],r=>{
-  for(;;){const {S,v}=ln7(r),i=r.int(0,S.cats.length-2),j=i+1,p=(v[j]-v[i])/v[i]*100;if(!Number.isInteger(p)||p<=0||p>150)continue;
+  for(;;){const {S,v}=ln7(r,1),i=r.int(0,S.cats.length-2),j=i+1,p=(v[j]-v[i])/v[i]*100;if(!Number.isInteger(p)||p<=0||p>150)continue;
     return mkNum(r,{stem:`${lnFig7(S,v)}Số liệu tại ${S.cats[j]} tăng bao nhiêu phần trăm so với ${S.cats[i]}?`,correct:p,f:x=>x+'%',cands:[v[j]-v[i],Math.round((v[j]-v[i])/v[j]*100),p+10,100+p].filter(x=>x>0&&x!==p),ok:x=>x>0,
       sol:`(${v[j]} − ${v[i]}) : ${v[i]} = ${fmt((v[j]-v[i])/v[i])} = ${p}%.`,chk:()=>true})}
 });

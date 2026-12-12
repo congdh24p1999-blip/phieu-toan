@@ -79,7 +79,7 @@ DS11('ds5-piece',5,'TH',r=>{
   return mkDS(r,{stem:`Cho hàm số ${fH}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('f')}(${sg(x1)}) = ${sg(fx1)}`,f:`${I('f')}(${sg(x1)}) = ${sg(fx1+r.nz(-2,2))}`,why:`Với x ≠ ${sg(a)}, f(x) = ${xlin(1,-p)}; f(${sg(x1)}) = ${sg(fx1)}.`},
     {t:`${LIMX(sg(a))} ${I('f')}(${I('x')}) = ${sg(v)}`,f:`${LIMX(sg(a))} ${I('f')}(${I('x')}) = ${sg(a+p===v?v+1:a+p)}`,why:`${LIMX(sg(a))} f(x) = ${LIMX(sg(a))} (${xlin(1,-p)}) = ${sg(v)}.`},
-    {t:cont?`Hàm số liên tục tại ${I('x')} = ${sg(a)}`:`Hàm số không liên tục tại ${I('x')} = ${sg(a)}`,f:cont?`Hàm số không liên tục tại ${I('x')} = ${sg(a)}`:`Hàm số liên tục tại ${I('x')} = ${sg(a)}`,why:`f(${sg(a)}) = ${sg(m)} ${cont?'=':'≠'} ${sg(v)} = ${LIMX(sg(a))} f(x).`},
+    {t:cont?`Hàm số liên tục tại ${I('x')} = ${sg(a)}`:`Hàm số không liên tục tại ${I('x')} = ${sg(a)}`,f:cont?`Hàm số không liên tục tại ${I('x')} = ${sg(a)}`:`Hàm số liên tục tại ${I('x')} = ${sg(a)}`,why:`f(${sg(a)}) = ${sg(m)} và ${LIMX(sg(a))} f(x) = ${sg(v)}, nên f(${sg(a)}) ${cont?'=':'≠'} ${LIMX(sg(a))} f(x).`},
     {t:`Hàm số liên tục trên khoảng (${sg(a)}; +∞)`,f:`Hàm số không liên tục trên khoảng (${sg(a)}; +∞)`,why:`Trên (${sg(a)}; +∞), f(x) = ${xlin(1,-p)} là hàm đa thức nên liên tục.`}
   ],chk:()=>{const x=a+1e-7;return Math.abs((x*x+b*x+c)/(x-a)-v)<1e-5&&x1!==a}});
 });
