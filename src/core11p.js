@@ -276,8 +276,8 @@ DS11n('ds11p-5-rec',2,'TH',[5],r=>{
   return mkDS(r,{stem:`Cho dãy số ${UN} xác định bởi ${U(1)} = ${sg(u1)} và ${U(I('n')+' + 1')} = 2${UNn} ${k<0?'+':MINUS} ${Math.abs(k)} với ${I('n')} ≥ 1. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${U(2)} = ${sg(u(2))}.`,f:`${U(2)} = ${sg(u(2)+r.pick([-2,2]))}.`,why:`u₂ = 2·(${sg(u1)}) ${k<0?'+':'−'} ${Math.abs(k)} = ${sg(u(2))}.`},
     {t:`${U(4)} = ${sg(u(4))}.`,f:`${U(4)} = ${sg(2*u(4))}.`,why:`u₃ = ${sg(u(3))}, u₄ = ${sg(u(4))}.`},
-    {t:`Dãy số ${UN} là dãy số ${inc?'tăng':'giảm'}.`,f:`Dãy số ${UN} là dãy số ${inc?'giảm':'tăng'}.`,why:`Đặt v<sub>n</sub> = u<sub>n</sub> − ${k<0?`(${sg(k)})`:k} thì v<sub>n+1</sub> = 2v<sub>n</sub>, v₁ = ${sg(u1-k)} ${inc?'&gt;':'&lt;'} 0; u<sub>n+1</sub> − u<sub>n</sub> = v<sub>n</sub> ${inc?'&gt;':'&lt;'} 0.`},
-    {t:`${UNn} = ${sg(u1-k)}·2${sup(I('n')+' − 1')} ${k<0?MINUS:'+'} ${Math.abs(k)} với mọi ${I('n')} ≥ 1.`,f:`${UNn} = ${sg(u1-k)}·2${sup(I('n'))} ${k<0?MINUS:'+'} ${Math.abs(k)} với mọi ${I('n')} ≥ 1.`,why:`v<sub>n</sub> = v₁·2<sup>n−1</sup> nên u<sub>n</sub> = ${sg(u1-k)}·2<sup>n−1</sup> + ${k<0?`(${sg(k)})`:k}.`}],
+    {t:`Dãy số ${UN} là dãy số ${inc?'tăng':'giảm'}.`,f:`Dãy số ${UN} là dãy số ${inc?'giảm':'tăng'}.`,why:`Đặt v<sub>n</sub> = u<sub>n</sub> ${k<0?'+':'−'} ${Math.abs(k)} thì v<sub>n+1</sub> = 2v<sub>n</sub>, v₁ = ${sg(u1-k)} ${inc?'&gt;':'&lt;'} 0; u<sub>n+1</sub> − u<sub>n</sub> = v<sub>n</sub> ${inc?'&gt;':'&lt;'} 0.`},
+    {t:`${UNn} = ${sg(u1-k)}·2${sup(I('n')+' − 1')} ${k<0?MINUS:'+'} ${Math.abs(k)} với mọi ${I('n')} ≥ 1.`,f:`${UNn} = ${sg(u1-k)}·2${sup(I('n'))} ${k<0?MINUS:'+'} ${Math.abs(k)} với mọi ${I('n')} ≥ 1.`,why:`v<sub>n</sub> = v₁·2<sup>n−1</sup> nên u<sub>n</sub> = ${sg(u1-k)}·2<sup>n−1</sup> ${k<0?'−':'+'} ${Math.abs(k)}.`}],
     chk:()=>{let x=u1;for(let n=1;n<6;n++){if(x!==u(n))return false;x=2*x-k}return (u(3)>u(2))===inc}});
 });
 TL11n('tl11p-5-mono',2,'TH',[5],r=>{
@@ -414,7 +414,7 @@ TLN11n('t11p-15-drug',5,'VD',[15],r=>{
       chk:()=>{let s=0;for(let i=0;i<(ask?k:400);i++)s=s*q+d;return near(s,v,1e-6)}}}
 });
 TLN11n('t11p-15-alt',5,'TH',[15],r=>{
-  const a=r.int(1,9),q=r.pick([2,3,4,5]),sgn=r.chance(.6)?-1:1,S=Q(a*q,q-sgn),ans=r2(qv(S));
+  const q=r.pick([2,3,4,5]),a=r.pick([1,2,3,4,5,6,7,8,9].filter(x=>x%q)),sgn=r.chance(.6)?-1:1,S=Q(a*q,q-sgn),ans=r2(qv(S));
   const t=(i)=>i===0?String(a):`${fr(a,q**i)}`;
   return{kind:'tln',stem:`Tính tổng ${I('S')} = ${t(0)} ${sgn<0?MINUS:'+'} ${t(1)} + ${t(2)} ${sgn<0?MINUS:'+'} ${t(3)} + … ${sgn<0?`+ (${MINUS}1)${sup(I('n')+' − 1')}`:'+'}${fr(a,q+sup(I('n')+' − 1'))} + …${Number.isInteger(qv(S))?'':' (làm tròn kết quả đến hàng phần trăm)'}.`,ans,unit:'',
     sol:`S là tổng của cấp số nhân lùi vô hạn với u₁ = ${a}, công bội ${sgn<0?MINUS:''}${fr(1,q)} (|q| &lt; 1): S = ${fr(a,`1 ${sgn<0?'+':'−'} ${fr(1,q)}`)} = ${qh(S)}${Number.isInteger(qv(S))?'':` ≈ ${fmt(ans)}`}.`,

@@ -392,12 +392,12 @@ TLN6x('t6f-13-sum',3,'TH',[13],r=>{
     sol:`Các phần tử: ${xs.map(sg).join('; ')}. Tổng: ${sg(s)}.`,chk:()=>true};
 });
 DS6x('ds6f-13-set',3,'TH',[13],r=>{
-  const a=r.int(-5,-1),b=r.int(Math.max(2,-a),6),xs=[...Array(b-a-1).keys()].map(i=>i+a+1);
+  const a=r.int(-5,-2),b=r.int(Math.max(2,-a),6),xs=[...Array(b-a-1).keys()].map(i=>i+a+1);
   return mkDS(r,{stem:`Cho tập hợp ${I('A')} = {${I('x')} ∈ ℤ | ${sg(a)} < ${I('x')} < ${b}}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('A')} = ${set6(xs).replace(/-/g,MINUS)}.`,f:`${I('A')} = ${set6([a,...xs]).replace(/-/g,MINUS)}.`,why:`Các số nguyên lớn hơn ${sg(a)} và nhỏ hơn ${b}.`},
     {t:`${I('A')} có ${xs.length} phần tử.`,f:`${I('A')} có ${xs.length+2} phần tử.`,why:`Đếm các phần tử của A.`},
     {t:`Số nhỏ nhất của ${I('A')} là ${sg(a+1)}.`,f:`Số nhỏ nhất của ${I('A')} là ${sg(a)}.`,why:`${sg(a)} không thuộc A.`},
-    {t:`Số đối của mỗi phần tử âm của ${I('A')} cũng thuộc ${I('A')}.`,f:`${sg(b)} ∈ ${I('A')}.`,why:`${b} không thuộc A; các số âm từ ${sg(a+1)} đến −1 có số đối từ 1 đến ${-a-1} < ${b}.`}],chk:()=>-a-1<b});
+    {t:`Số đối của mỗi phần tử âm của ${I('A')} cũng thuộc ${I('A')}.`,f:`${sg(b)} ∈ ${I('A')}.`,why:`Các phần tử âm của A là ${xs.filter(x=>x<0).map(sg).join('; ')}; số đối của chúng là ${xs.filter(x=>x<0).map(x=>-x).join('; ')}, đều nhỏ hơn ${b} nên thuộc A.`,whyF:`A chỉ gồm các số nguyên nhỏ hơn ${b} nên ${b} ∉ A.`}],chk:()=>-a-1<b});
 });
 TL6x('tl6f-13-order',3,'TH','alg',[13],r=>{
   const xs=distinctInts(r,7,-30,30),s=[...xs].sort((a,b)=>a-b);

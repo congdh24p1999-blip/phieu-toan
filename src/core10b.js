@@ -384,7 +384,7 @@ DS10('ds10-11-dot',4,'TH',[11],r=>{
 });
 TLN10('t10-10-para',4,'TH',[10],r=>{
   const a=r.nz(-5,5),b=r.nz(-5,5),t=r.nz(-3,3),m=t*a,c=t*b,perp=r.chance(.5);
-  if(perp){for(;;){const p=r.nz(-5,5),q=r.nz(-5,5),s=r.int(-5,5);if((q*s)%p)continue;const mm=-q*s/p;
+  if(perp){for(;;){const p=r.nz(-5,5),q=r.nz(-5,5),s=r.nz(-5,5);if((q*s)%p)continue;const mm=-q*s/p;
     return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho ${vc(I('u'))} = ${cV([p,q])} và ${vc(I('v'))} = (${I('m')}; ${sg(s)}). Tìm ${I('m')} để ${vc(I('u'))} vuông góc với ${vc(I('v'))}.`,ans:mm,unit:'',sol:`${vc(I('u'))} · ${vc(I('v'))} = ${sg(p)}m + ${sg(q*s)} = 0 ⟺ m = ${sg(mm)}.`.replace('+ '+MINUS,MINUS+' '),chk:()=>p*mm+q*s===0}}}
   return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho ${vc(I('u'))} = ${cV([a,b])} và ${vc(I('v'))} = (${I('m')}; ${sg(c)}). Tìm ${I('m')} để hai vectơ ${vc(I('u'))} và ${vc(I('v'))} cùng phương.`,ans:m,unit:'',sol:`Cùng phương ⟺ ${sg(a)}·${sg(c)} − ${sg(b)}·m = 0 ⟺ m = ${sg(m)}.`.replace(PR10,PRF10),chk:()=>a*c===b*m};
 });

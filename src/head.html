@@ -160,6 +160,9 @@ body[data-view=quiz] .qzfoot{display:block}
 .meta{color:var(--muted);font-size:.85rem}
 .buglink{margin-left:auto;font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
 .buglink:hover{text-decoration:underline}
+.qbug{float:right;margin-left:8px;font-family:var(--font-body);font-size:.75rem;font-weight:400;color:#6b7480;text-decoration:underline;text-underline-offset:2px;opacity:0;transition:opacity .15s}
+.q:hover .qbug,.qbug:focus{opacity:1}.qbug:hover{color:#b3261e}
+@media (hover:none){.qbug{opacity:.75}}
 .footsep{margin-left:0}
 .bugtoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,620px);background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .bugtoast.on{opacity:1}

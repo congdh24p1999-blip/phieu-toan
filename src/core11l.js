@@ -83,7 +83,7 @@ DS11('ds5-par',5,'VD',r=>{
   const fx=`${I('f')}(${I('x')})`;
   return mkDS(r,{stem:`Cho hàm số ${fx} = ${xquad(1,a,0)} khi ${I('x')} ≤ ${sg(x0)} và ${fx} = 2${I('x')} + ${I('m')} khi ${I('x')} &gt; ${sg(x0)} (${I('m')} là tham số). Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${fx} liên tục trên khoảng (${sg(x0)}; +∞) với mọi ${I('m')}.`,f:`${fx} gián đoạn tại mọi điểm thuộc khoảng (${sg(x0)}; +∞) khi ${I('m')} = 0.`,why:`Trên (${sg(x0)}; +∞), ${fx} = 2x + m là hàm đa thức nên liên tục.`},
-    {t:`lim${sub(`${I('x')}→${sg(x0)}${sup(MINUS)}`)} ${fx} = ${sg(L)}.`,f:`lim${sub(`${I('x')}→${sg(x0)}${sup(MINUS)}`)} ${fx} = ${sg(L+1)}.`,why:`lim${sub(`x→${sg(x0)}⁻`)} (${xquad(1,a,0)}) = ${sg(x0)}${sup(2)} ${a<0?'−':'+'} ${Math.abs(a)}·(${sg(x0)}) = ${sg(L)}.`},
+    {t:`lim${sub(`${I('x')}→${sg(x0)}${sup(MINUS)}`)} ${fx} = ${sg(L)}.`,f:`lim${sub(`${I('x')}→${sg(x0)}${sup(MINUS)}`)} ${fx} = ${sg(L+1)}.`,why:`lim${sub(`x→${sg(x0)}⁻`)} (${xquad(1,a,0)}) = ${x0<0?`(${sg(x0)})`:x0}${sup(2)} ${a<0?'−':'+'} ${Math.abs(a)===1?'':Math.abs(a)+'·'}${x0<0?`(${sg(x0)})`:x0} = ${sg(L)}.`},
     {t:`${fx} liên tục tại ${I('x')} = ${sg(x0)} khi ${I('m')} = ${sg(m)}.`,f:`${fx} liên tục tại ${I('x')} = ${sg(x0)} khi ${I('m')} = ${sg(m+1)}.`,why:`Cần lim${sub('x→'+sg(x0)+'⁺')} (2x + m) = ${sg(2*x0)} + m = ${sg(L)}, tức m = ${sg(m)}.`},
     {t:`Với ${I('m')} = ${sg(m+2)}, hàm số gián đoạn tại ${I('x')} = ${sg(x0)}.`,f:`Với ${I('m')} = ${sg(m+2)}, hàm số liên tục trên ℝ.`,why:`Khi m ≠ ${sg(m)}, giới hạn phải ${sg(2*x0+m+2)} khác ${I('f')}(${sg(x0)}) = ${sg(L)}.`}
   ],chk:()=>2*x0+m===L});

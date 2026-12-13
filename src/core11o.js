@@ -182,7 +182,7 @@ N11n('k11z-13-section',4,'TH',[13],r=>{
     sol:`(α) ∥ ${C[2].replace(/[{}]/g,'')} nên (α) cắt các mặt bên theo các giao tuyến song song với các cạnh đáy tương ứng (qua trung điểm các cạnh bên). Thiết diện có các cạnh song song và bằng nửa các cạnh đáy, nên là một ${C[3]}.`,chk:()=>true});
 });
 TLN11n('t11z-13-sim',4,'TH',[13],r=>{
-  for(;;){const p=r.int(1,4),q=r.int(1,5),x=r.int(4,20);if(gcd(p,q)!==1)continue;const v=x*p/(p+q);if(!Number.isInteger(v*10))continue;
+  for(;;){const p=r.int(1,4),q=r.int(1,5),x=r.int(4,20);if(gcd(p,q)!==1||p===q)continue;const v=x*p/(p+q);if(!Number.isInteger(v*10))continue;
     return{kind:'tln',stem:`Cho tứ diện ${I('SABC')} có ${I('AB')} = ${x} cm. Mặt phẳng (α) song song với (${I('ABC')}) cắt các cạnh ${I('SA')}, ${I('SB')}, ${I('SC')} lần lượt tại ${I('A′')}, ${I('B′')}, ${I('C′')} sao cho ${fr(I('SA′'),I('A′A'))} = ${fr(p,q)}. Tính độ dài ${I('A′B′')} (đơn vị: cm).`,ans:v,unit:'cm',
       sol:`(α) ∥ (ABC) nên A′B′ ∥ AB, suy ra ${fr('A′B′','AB')} = ${fr('SA′','SA')} = ${fr(p,p+q)}. Vậy A′B′ = ${fr(p,p+q)}·${x} = ${fmt(v)} (cm).`,chk:()=>near(v/x,p/(p+q))}}
 });

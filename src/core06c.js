@@ -20,7 +20,7 @@ const qhx=q=>q[1]===1?sg(q[0]):qh(q);
 /* ===================== Bài 23: Phân số bằng nhau ===================== */
 N6b('k6-23-eq',6,'NB',[23],r=>{
   const [a,b]=fq6(r,{neg:true}),k=r.int(2,6);
-  return mkTxt(r,{stem:`Phân số nào sau đây bằng phân số ${frN(a,b)}?`,correct:frN(a*k,b*k),wrongs:[frN(a+k,b+k),frN(a*k,b+k),frN(Math.sign(a)*b*k,Math.abs(a)*k),frN(-a*k,b*k),frN(a*k,b*(k+1))],
+  return mkTxt(r,{stem:`Phân số nào sau đây bằng phân số ${frN(a,b)}?`,correct:frN(a*k,b*k),wrongs:[[a+k,b+k],[a*k,b+k],[Math.sign(a)*b*k,Math.abs(a)*k],[-a*k,b*k],[a*k,b*(k+1)]].filter(([x,y])=>Math.abs(x)!==Math.abs(y)).map(([x,y])=>frN(x,y)),
     sol:`Nhân cả tử và mẫu của ${frN(a,b)} với ${k}: ${frN(a,b)} = ${frN(a*k,b*k)}.`,chk:()=>Math.abs(a)!==b});
 });
 N6b('k6-23-simp',6,'TH',[23],r=>{
@@ -41,7 +41,7 @@ N6b('k6-24-cmp',6,'NB',[24],r=>{
 N6b('k6-24-mixed',6,'TH',[24],r=>{
   let n=r.int(2,6),[a,b]=fq6(r,{ds:[3,4,5,6,7,8,9]});if(b===2*a)[a,b]=[1,3];const t=r.chance(.5),N=n*b+a;
   if(t)return mkF(r,{stem:`Hỗn số ${mix6(n,a,b)} được viết dưới dạng phân số là`,correct:Q(N,b),cands:[Q(n*a+b,b),Q(n+a,b),Q(N,n*b),Q(n*b-a,b)],sol:`${mix6(n,a,b)} = ${fr(`${n}·${b} + ${a}`,b)} = ${fr(N,b)}.`,chk:()=>true});
-  return mkTxt(r,{stem:`Phân số ${fr(N,b)} được viết dưới dạng hỗn số là`,correct:mix6(n,a,b),wrongs:[mix6(n+1,a,b),mix6(n,b-a,b),mix6(a,n,b),mix6(n-1||n+2,a,b)],sol:`${N} : ${b} = ${n} (dư ${a}) nên ${fr(N,b)} = ${mix6(n,a,b)}.`,chk:()=>b-a!==a});
+  return mkTxt(r,{stem:`Phân số ${fr(N,b)} được viết dưới dạng hỗn số là`,correct:mix6(n,a,b),wrongs:[mix6(n+1,a,b),mix6(n,b-a,b),mix6(n,a,b+1),mix6(n-1||n+2,a,b)],sol:`${N} : ${b} = ${n} (dư ${a}) nên ${fr(N,b)} = ${mix6(n,a,b)}.`,chk:()=>b-a!==a});
 });
 /* ===================== Bài 25 – 26: Các phép tính với phân số ===================== */
 N6b('k6-25-add',6,'TH',[25],r=>{

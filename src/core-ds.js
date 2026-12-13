@@ -158,12 +158,12 @@ DS7('ds7-sqrt',2,'TH',r=>{
   const a=r.int(2,9);let b;do{b=r.int(2,9)}while(b===a);
   const pool=[...r.shuffle(SQR_IRR).slice(0,3).map(n=>({h:rt(n),irr:true})),{h:'π',irr:true},...r.shuffle(SQR_RAT).slice(0,2).map(n=>({h:rt(n),irr:false})),{h:'0,25',irr:false},{h:fr(1,3),irr:false},{h:'3,14',irr:false}];
   const lst=r.shuffle(pool).slice(0,5),c=lst.filter(z=>z.irr).length;let c2;do{c2=r.int(0,5)}while(c2===c);
-  const less=p<k*k;
+  const less=p<k*k,nIrr=n=>n?`có ${n} số vô tỉ`:'không có số vô tỉ nào';
   return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau:',items:[
     {t:`${rt(m*m)} = ${m}.`,f:`${rt(m*m)} = ${MINUS}${m}.`,why:`Căn bậc hai số học của ${m*m} là ${m}.`},
     {t:`${rt(p)} ${less?'<':'>'} ${k}.`,f:`${rt(p)} ${less?'>':'<'} ${k}.`,why:`${k} = ${rt(k*k)} và ${p} ${less?'<':'>'} ${k*k} nên ${rt(p)} ${less?'<':'>'} ${k}.`},
     {t:`${rt(a)}·${rt(b)} = ${rt(a*b)}.`,f:`${rt(a)}·${rt(b)} = ${rt(a+b)}.`,why:`${rt(I('a'))}·${rt(I('b'))} = ${rt(`${I('a')}${I('b')}`)} với ${I('a')}, ${I('b')} ≥ 0 nên ${rt(a)}·${rt(b)} = ${rt(a*b)}.`},
-    {t:`Trong các số ${lst.map(z=>z.h).join('; ')} có ${c} số vô tỉ.`,f:`Trong các số ${lst.map(z=>z.h).join('; ')} có ${c2} số vô tỉ.`,why:`Số vô tỉ là số thập phân vô hạn không tuần hoàn (căn của số không chính phương, π…). Có ${c} số vô tỉ.`}
+    {t:`Trong các số ${lst.map(z=>z.h).join('; ')} ${nIrr(c)}.`,f:`Trong các số ${lst.map(z=>z.h).join('; ')} ${nIrr(c2)}.`,why:`Số vô tỉ là số thập phân vô hạn không tuần hoàn (căn của số không chính phương, π…). ${c?`Có ${c} số vô tỉ.`:`Không có số vô tỉ nào.`}`}
   ],chk:()=>p!==k*k&&a!==b&&c!==c2&&!Number.isInteger(Math.sqrt(p))});
 });
 const ROUND_NAME=['đơn vị','phần mười','phần trăm','phần nghìn'];

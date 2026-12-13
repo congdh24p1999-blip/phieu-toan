@@ -73,7 +73,7 @@ TLN11n('t11y-3-pulse',1,'VD',[3,4],r=>{
     for(let k=0;b*(1+4*k)/(2*a)<=T+eps;k++)n++;
     if(n<2)continue;
     return{kind:'tln',stem:`Huyết áp (đơn vị: mmHg) của một người tại thời điểm ${I('t')} giây được mô hình hoá bởi ${I('P')}(${I('t')}) = ${P0} + ${A} sin(${arg}). Trong khoảng thời gian 0 ≤ ${I('t')} ≤ ${T}, có bao nhiêu thời điểm huyết áp đạt giá trị lớn nhất (${P0+A} mmHg)?`,ans:n,unit:'',
-      sol:`P(t) = ${P0+A} ⟺ sin(${arg}) = 1 ⟺ ${arg} = ${fr('π',2)} + ${K}2π ⟺ t = ${fr(b,2*a)} + ${fr(`${2*b}${K}`,a)}. Điều kiện 0 ≤ t ≤ ${T} cho k ∈ {0; …; ${n-1}}: có ${n} thời điểm.`,
+      sol:`P(t) = ${P0+A} ⟺ sin(${arg}) = 1 ⟺ ${arg} = ${fr('π',2)} + ${K}2π ⟺ t = ${fr(b,2*a)} + ${((g)=>a/g===1?`${2*b/g}${K}`:fr(`${2*b/g}${K}`,a/g))(gcd(2*b,a))}. Điều kiện 0 ≤ t ≤ ${T} cho k ∈ {0; …; ${n-1}}: có ${n} thời điểm.`,
       chk:()=>{let c=0;for(let k=0;k<500;k++){const t=(Math.PI/2+2*k*Math.PI)/w;if(t<=T+eps)c++}return c===n}}}
 });
 

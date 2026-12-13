@@ -191,13 +191,26 @@ const fixMinus0=s=>s.indexOf('-')<0?s:s.split(/(<svg[\s\S]*?<\/svg>|<[^>]*>)/).m
 /* Làm gọn cách viết trong phần chữ (không đụng hình SVG):
    "a + −b" → "a − b"; "a − −3" → "a − (−3)"; hệ số 1 trước biến ("−1x" → "−x", "1x²" → "x²");
    số thập phân viết dấu chấm ("112.5", "0.08") → dấu phẩy (giữ nguyên "4.071" là dấu phân cách hàng nghìn). */
+/* Thêm 12/2026 (rà lớp 6, 8–12): "x − 0", "x + 0" → "x"; "(x)(x − 5)", "3(x)" → "x(x − 5)", "3x"; "+ (12)", "− (5)" → "+ 12", "− 5";
+   hệ số 1 trước ngoặc "1(y − 2)" → "(y − 2)". Biến bọc ngoặc chỉ bỏ ngoặc khi không đứng sau tên hàm (f(x), P(x) giữ nguyên). */
+const V1=L=>`(?:<i>[a-z]</i>|(?<![\\wà-ỹÀ-Ỹ′])[${L}](?![\\wà-ỹÀ-Ỹ]))`; /* chữ thường không nghiêng: chỉ x, y, m, t (bỏ ngoặc thì chỉ x, y vì "(m)" là đơn vị mét) */
+const RE_ZERO=new RegExp(`(${V1('xytm')}) [+−] 0(?![\\d,\\wà-ỹ(]|\\.\\d|<i>|<sup)`,'g'),RE_PV=new RegExp(`(^|[\\s(=·\\d)+−]|<span>)\\((${V1('xy')})\\)`,'g');
+/* "x² + 0" → "x²" (mọi chỗ). Riêng lời giải (sol, why, whyF): sau biến (x, y, t, chữ nghiêng, chỉ số) "x − (−3)" → "x + 3", "u<sub>n</sub> + (−2)" → "u<sub>n</sub> − 2";
+   đề bài giữ nguyên vì lớp 6–7 cố ý luyện "6x + (−14) = 34". */
+const RE_VNEG=/(<\/i>|<\/sub>|(?<![\wà-ỹÀ-Ỹ′])[xyt]) ([+−]) \(−(\d+(?:,\d+)?)\)(?![\d²³]|<sup|\^)/g;
+const RE_ZERO2=/((?:<i>[a-z]<\/i>|(?<![\wà-ỹÀ-Ỹ′])[xyt])(?:<sup>[^<]*<\/sup>|[²³])) [+−] 0(?![\d,\wà-ỹ(]|\.\d|<i>|<sup)/g;
 const tidyTxt=s=>s.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:p
+  .replace(/([+−] |\d·)\((\d+(?:,\d+)?)\)(?!\s*[\^²³]|<sup)/g,'$1$2')
+  .replace(RE_ZERO,'$1').replace(RE_PV,'$1$2').replace(RE_PV,'$1$2')
+  .replace(/(^|[\s=+−(])1\(/g,'$1(')
   .replace(/([^\s(;:=+−±]) \+ −(?=[\d(πα-ω√]|<span class="fr">|<i>)/g,'$1 − ')
   .replace(/([^\s(;:=+−±]) − −(\d+(?:,\d+)?)(?![\d,.])/g,'$1 − (−$2)')
+  .replace(RE_ZERO2,'$1')
   .replace(/(^|[\s(=+−·;:⟺⇒\[{]|<span>|<i>)1(?=<i>[a-zα-ω]<\/i>|[a-z](?![a-zA-Zà-ỹ]))/g,'$1')
   .split(/(<[^>]*>)/).map((q,j)=>j%2?q:q.replace(/(^|[^\d.,\w])(\d+)\.(\d{1,2})(?!\d|\.\d)/g,'$1$2,$3').replace(/(^|[^\d.,\w])0\.(\d+)(?!\d|\.\d)/g,'$10,$2')).join('')).join('');
 const fixMinus=s=>tidyTxt(fixMinus0(s));
-const deepFixMinus=o=>{if(typeof o==='string')return fixMinus(o);if(Array.isArray(o))return o.map(deepFixMinus);if(o&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype){for(const k in o)if(typeof o[k]!=='function')o[k]=deepFixMinus(o[k]);}return o};
+const SOL_KEYS=new Set(['sol','why','whyF']),solTidy=s=>s.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:p.replace(RE_VNEG,(m,v,op,n)=>`${v} ${op==='+'?'−':'+'} ${n}`)).join('');
+const deepFixMinus=(o,key)=>{if(typeof o==='string'){const t=fixMinus(o);return SOL_KEYS.has(key)?solTidy(t):t}if(Array.isArray(o))return o.map(x=>deepFixMinus(x,key));if(o&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype){for(const k in o)if(typeof o[k]!=='function')o[k]=deepFixMinus(o[k],k);}return o};
 /* Tự kiểm một câu vừa sinh (chạy mỗi lần tạo đề, trên đúng câu sẽ in):
    – không có chữ NaN, undefined, Infinity… trong đề, đáp án, lời giải;
    – nhiều lựa chọn: đủ 4 phương án khác nhau, có đúng một đáp án; Đúng – Sai: 4 ý khác nhau, có cả ý đúng lẫn ý sai;

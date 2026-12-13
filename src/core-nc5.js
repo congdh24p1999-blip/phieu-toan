@@ -447,7 +447,7 @@ NCq('ds','ds12n5-13-par',12,2,4,'VD',[11,12,13],r=>{
   let p,L,q;do{p=r.int(-3,2);L=r.int(1,5);q=p+L}while(p===0||q===0||p+q===0);const S=p+q,P=p*q,X=I('x');
   const f=`${X}${sup(2)}${S?` ${S<0?'+':MINUS} ${Math.abs(S)===1?'':Math.abs(S)}${X}`:''}${P?` ${P<0?MINUS:'+'} ${Math.abs(P)}`:''}`;
   const I0=Q(2*q**3-3*S*q*q+6*P*q,6),If=Q(2*q**3+3*S*q*q+6*P*q,6);
-  const Fh=`${fr(`${X}${sup(3)}`,3)}${S?` ${S<0?'+':MINUS} ${fr(`${Math.abs(S)}${X}${sup(2)}`,2)}`:''}${P?` ${P<0?MINUS:'+'} ${Math.abs(P)===1?'':Math.abs(P)}${X}`:''}`;
+  const Fh=`${fr(`${X}${sup(3)}`,3)}${S?` ${S<0?'+':MINUS} ${S%2?fr(`${Math.abs(S)}${X}${sup(2)}`,2):`${Math.abs(S)===2?'':Math.abs(S)/2}${X}${sup(2)}`}`:''}${P?` ${P<0?MINUS:'+'} ${Math.abs(P)===1?'':Math.abs(P)}${X}`:''}`;
   const Fw=`${fr(`${X}${sup(3)}`,3)}${S?` ${S<0?'+':MINUS} ${Math.abs(S)===1?'':Math.abs(S)}${X}${sup(2)}`:''}${P?` ${P<0?MINUS:'+'} ${Math.abs(P)===1?'':Math.abs(P)}${X}`:''}`;
   return mkDS(r,{stem:`Cho hàm số ${I('f')}(${X}) = ${f}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('F')}(${X}) = ${Fh} là một nguyên hàm của ${I('f')}(${X}).`,f:`${I('F')}(${X}) = ${Fw} là một nguyên hàm của ${I('f')}(${X}).`,why:`${I('F')}′(${X}) phải bằng ${I('f')}(${X}).`},
@@ -471,11 +471,11 @@ NCq('ds','ds12n5-17-ab',12,2,5,'VD',[14,15,17],r=>{
 /* Bài 12: quãng đường từ vận tốc, thời điểm dừng */
 NCq('tl','tl12n5-12-stop',12,2,4,'VDC',[12],r=>{
   const k=r.pick([1,2,3]),n=r.pick([6,9,12]),m=k*n,T=r.int(2,n-2),S=Q(-2*k*T**3+3*m*T*T,6),Tot=Q(k*n**3,6),vm=Q(m*m,4*k),tm=Q(n,2);
-  const t=I('t');
+  const t=I('t'),mf=(c,d,x)=>{const g=gcd(c,d),h=`${c/g===1?'':c/g}${x}`;return d/g===1?h:fr(h,d/g)};
   return{kind:'tl',title:'Ứng dụng tích phân: quãng đường',parts:[
     {pts:.5,html:`Một vật chuyển động với vận tốc ${I('v')}(${t}) = ${MINUS}${k===1?'':k}${t}${sup(2)} + ${m}${t} (m/s), trong đó ${t} (giây) là thời gian kể từ lúc bắt đầu chuyển động, cho đến khi vật dừng lại. Tính quãng đường vật đi được trong ${T} giây đầu tiên.`},
     {pts:.5,html:`Tính vận tốc lớn nhất của vật và tổng quãng đường vật đi được từ lúc bắt đầu chuyển động đến khi dừng lại.`}],
-    sol:[ptxt([[`${I('s')} = ${ig(0,T,`(${MINUS}${k===1?'':k}${t}${sup(2)} + ${m}${t})${DT}`)} = (${MINUS}${fr(`${k===1?'':k}${t}${sup(3)}`,3)} + ${fr(`${m}${t}${sup(2)}`,2)})|<sub>0</sub><sup>${T}</sup>.`,.25],[`${I('s')} = ${qh(S)} (m).`,.25]]),
+    sol:[ptxt([[`${I('s')} = ${ig(0,T,`(${MINUS}${k===1?'':k}${t}${sup(2)} + ${m}${t})${DT}`)} = (${MINUS}${mf(k,3,t+sup(3))} + ${mf(m,2,t+sup(2))})|<sub>0</sub><sup>${T}</sup>.`,.25],[`${I('s')} = ${qh(S)} (m).`,.25]]),
       ptxt([[`${I('v')}′(${t}) = ${MINUS}${2*k}${t} + ${m} = 0 ⟺ ${t} = ${qh(tm)}; ${I('v')} lớn nhất bằng ${I('v')}(${qh(tm)}) = ${qh(vm)} (m/s).`,.25],[`Vật dừng khi ${I('v')}(${t}) = 0, ${t} &gt; 0 ⟺ ${t} = ${n}. Tổng quãng đường ${ig(0,n,`${I('v')}(${t})${DT}`)} = ${qh(Tot)} (m).`,.25]])],
     chk:()=>{const F=x=>-k*x**3/3+m*x*x/2;return near(F(T),S[0]/S[1])&&near(F(n),Tot[0]/Tot[1])&&near(-k*(n/2)**2+m*n/2,vm[0]/vm[1])}}
 },{role:'b'});
@@ -572,7 +572,7 @@ NCq('ds','ds11n5-23-cube',11,2,7,'VD',[22,23,24],r=>{
     {t:`${I('BD')} ⊥ (${I('ACC′A′')}).`,f:`${I('BD')} ⊥ (${I('ABB′A′')}).`,why:`${I('BD')} ⊥ ${I('AC')} và ${I('BD')} ⊥ ${I('AA′')}.`},
     {t:`Góc giữa đường thẳng ${I('AB′')} và mặt phẳng (${I('ABCD')}) bằng 45${DEG}.`,f:`Góc giữa đường thẳng ${I('AB′')} và mặt phẳng (${I('ABCD')}) bằng 60${DEG}.`,why:`Hình chiếu của ${I('AB′')} là ${I('AB')}, tam giác ${I('ABB′')} vuông cân.`},
     {t:`Góc giữa hai đường thẳng ${I('AC')} và ${I('B′D′')} bằng 90${DEG}.`,f:`Góc giữa hai đường thẳng ${I('AC')} và ${I('B′D′')} bằng 45${DEG}.`,why:`${I('B′D′')} // ${I('BD')} ⊥ ${I('AC')}.`},
-    {t:`${I('A′C')} ⊥ ${I('BD')}.`,f:`${I('A′C')} // (${I('ABCD')}).`,why:`${I('BD')} ⊥ (${I('ACC′A′')}) chứa ${I('A′C')}.`},
+    {t:`${I('A′C')} ⊥ ${I('BD')}.`,f:`${I('A′C')} // (${I('ABCD')}).`,why:`${I('BD')} ⊥ (${I('ACC′A′')}) chứa ${I('A′C')}.`,whyF:`${I('A′C')} cắt mặt phẳng (${I('ABCD')}) tại ${I('C')} nên không song song với (${I('ABCD')}).`},
     {t:`Góc giữa hai đường thẳng ${I('A′D')} và ${I('BC′')} bằng 90${DEG}.`,f:`Góc giữa hai đường thẳng ${I('A′D')} và ${I('BC′')} bằng 0${DEG}.`,why:`${I('BC′')} // ${I('AD′')} và ${I('AD′')} ⊥ ${I('A′D')} (hai đường chéo của hình vuông ${I('ADD′A′')}).`}];
   const pk=r.shuffle(pool).slice(0,4);
   return mkDS(r,{stem:`Cho hình lập phương ${P} có cạnh bằng ${I('a')}. Xét tính đúng sai của các khẳng định sau:`,items:pk,chk:()=>true});

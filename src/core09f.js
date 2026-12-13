@@ -176,7 +176,7 @@ TLN9b('t9-32-ball',10,'TH',[32],r=>{
   return{kind:'tln',stem:`Một quả bóng hình cầu có đường kính ${d} cm. Tính ${t?'diện tích bề mặt (đơn vị: cm²':'thể tích (đơn vị: cm³'}, làm tròn kết quả đến hàng phần mười) của quả bóng.`,ans:v,unit:t?'cm²':'cm³',sol:t?`S = 4πR² = π·${d}² ≈ ${fmt(v)} (cm²).`:`V = ${fr(4,3)}πR³ = ${fr(1,6)}π·${d}³ ≈ ${fmt(v)} (cm³).`,chk:()=>v<10000};
 });
 TLN9b('t9-31-cone',10,'VD',[31],r=>{
-  const [p,q,h]=r.pick(PYT9.slice(0,4)),k=r.pick([1,2,3]),R=p*k,H=q*k,L=h*k,v=rd9a(Math.PI*R*L);
+  const [R,H,L]=r.pick([[16,12,20],[20,15,25],[24,18,30],[24,10,26],[24,7,25],[15,8,17],[21,20,29]]),v=rd9a(Math.PI*R*L); /* nón lá thật: đường kính vành 30–50 cm */
   return{kind:'tln',stem:`Một chiếc nón lá có dạng hình nón với đường kính vành nón ${2*R} cm và chiều cao ${H} cm. ${fig9Cone(R,H,{r:' ',h:H+' cm'})}Tính diện tích lá cần dùng để phủ mặt xung quanh chiếc nón (đơn vị: cm², làm tròn kết quả đến hàng phần mười; bỏ qua phần chồng mép).`,ans:v,unit:'cm²',
     sol:`r = ${R}, l = √(${R}² + ${H}²) = ${L}; S_xq = πrl = ${piH([R*L,1])} ≈ ${fmt(v)} (cm²).`,chk:()=>L*L===R*R+H*H&&v<10000};
 });

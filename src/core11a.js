@@ -234,7 +234,7 @@ N11('k1-nsol',1,'TH',r=>{
   const cnt=solveTrig(fn,m[0][0]/m[0][1],iv.lo,iv.hi).length;
   return mkNum(r,{stem:`Số nghiệm của phương trình ${fn} ${I('x')} = ${m[1]} trên ${iv.t} là`,correct:cnt,ok:c=>c>=0,f:v=>String(v),
     cands:[0,1,2,3,4],
-    sol:`Giải phương trình ${fn} x = ${m[1]} rồi chọn các nghiệm thuộc ${iv.t}: có ${cnt} nghiệm.`,
+    sol:`Giải phương trình ${fn} x = ${m[1]} rồi chọn các nghiệm thuộc ${iv.t}: ${cnt?`có ${cnt} nghiệm`:'không có nghiệm nào'}.`,
     chk:()=>{let c=0,prev=null;const f=x=>TRIG[fn](x)-m[0][0]/m[0][1];const N=20000;for(let i=0;i<=N;i++){const x=iv.lo+(iv.hi-iv.lo)*i/N,y=f(x);if(Math.abs(y)<1e-12){c++;prev=0;continue}if(prev!==null&&prev!==0&&prev*y<0)c++;prev=y}
       /* nghiệm kép (tiếp xúc) không đổi dấu: đếm bằng cực trị */
       return c===cnt||Math.abs(m[0][0]/m[0][1])===1}});

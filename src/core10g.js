@@ -91,7 +91,7 @@ DS10b('ds10-15-nb-func',6,'NB',[15],r=>{
   const m=r.nz(-4,4),n=r.nz(-6,6),q=r.nz(-5,5),x0=r.nz(-3,3),up=m>0;
   return mkDS(r,{stem:`Cho hai hàm số ${I('f')}(${I('x')}) = ${xlin(m,n)} và ${I('g')}(${I('x')}) = ${fr(1,xlin(1,-q))}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('f')}(${sg(x0)}) = ${sg(m*x0+n)}.`,f:`${I('f')}(${sg(x0)}) = ${sg(m*x0+n+(x0>0?1:-1))}.`,why:`f(${sg(x0)}) = ${sg(m)}·${x0<0?'('+sg(x0)+')':x0} + ${n<0?'('+sg(n)+')':n} = ${sg(m*x0+n)}.`},
-    {t:`Tập xác định của hàm số ${I('g')} là ${RR} \\ {${sg(q)}}.`,f:`Tập xác định của hàm số ${I('g')} là ${RR} \\ {${sg(-q)}}.`,why:`g xác định khi x − ${q<0?'('+sg(q)+')':q} ≠ 0, tức x ≠ ${sg(q)}.`},
+    {t:`Tập xác định của hàm số ${I('g')} là ${RR} \\ {${sg(q)}}.`,f:`Tập xác định của hàm số ${I('g')} là ${RR} \\ {${sg(-q)}}.`,why:`g xác định khi ${xlin(1,-q)} ≠ 0, tức x ≠ ${sg(q)}.`},
     {t:`Hàm số ${I('f')} ${up?'đồng biến':'nghịch biến'} trên ${RR}.`,f:`Hàm số ${I('f')} ${up?'nghịch biến':'đồng biến'} trên ${RR}.`,why:`Hệ số của x bằng ${sg(m)} ${up?'> 0':'< 0'}.`},
     {t:`Đồ thị của hàm số ${I('f')} cắt trục tung tại điểm (0; ${sg(n)}).`,f:`Đồ thị của hàm số ${I('f')} cắt trục tung tại điểm (${sg(n)}; 0).`,why:`x = 0 ⇒ y = ${sg(n)}.`}],chk:()=>m*x0+n!==m*x0+n+(x0>0?1:-1)});
 });
@@ -128,7 +128,7 @@ DS10b('ds10-21-nb-cir',7,'NB',[21],r=>{
     return mkDS(r,{stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho đường tròn (${I('C')}): ${cirH(a,b,R2)}. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`(${I('C')}) có tâm ${I('I')}(${sg(a)}; ${sg(b)}).`,f:`(${I('C')}) có tâm ${I('I')}(${sg(-a)}; ${sg(-b)}).`,why:'Đường tròn (x − a)² + (y − b)² = R² có tâm I(a; b).'},
       {t:`(${I('C')}) có bán kính ${I('R')} = ${R}.`,f:`(${I('C')}) có bán kính ${I('R')} = ${R2}.`,why:`R² = ${R2} nên R = ${R}.`},
-      {t:`Điểm ${PT('M',M)} thuộc (${I('C')}).`,f:`Điểm ${PT('M',[M[0],M[1]+1])} thuộc (${I('C')}).`,why:`IM = ${R} = R.`},
+      {t:`Điểm ${PT('M',M)} thuộc (${I('C')}).`,f:`Điểm ${PT('M',[M[0],M[1]+1])} thuộc (${I('C')}).`,why:`IM = ${R} = R.`,whyF:`IM² = ${R2}${' + 1'} = ${R2+1} ≠ ${R2} = R² nên M không thuộc (C).`},
       {t:`Gốc toạ độ ${I('O')} nằm ${inO?'bên trong':'bên ngoài'} (${I('C')}).`,f:`Gốc toạ độ ${I('O')} nằm ${inO?'bên ngoài':'bên trong'} (${I('C')}).`,why:`OI² = ${a*a+b*b} ${inO?'<':'>'} ${R2} = R².`}],chk:()=>(M[0]-a)**2+(M[1]-b)**2===R2})}
 });
 

@@ -543,7 +543,7 @@ TLN10i('t10i-9-par','VD',[9],r=>{
       sol:`${vc(I('v'))} = k${vc(I('u'))} ⇔ m = ${sg(p)}k và ${sg(s)} = ${sg(q)}k ⇒ k = ${qh(Q(s,q))}, m = ${sg(m)}.`,chk:()=>m*q===p*s}}
 });
 TL10i('tl10i-9-mid','TH','b',[9],r=>{
-  const k=r.pick([2,3]);
+  const k=r.pick([2,4]);
   return{kind:'tl',title:'Tích của một vectơ với một số',parts:[
     {pts:.5,html:`Cho đoạn thẳng ${I('AB')} có trung điểm ${I('I')}. Chứng minh rằng với mọi điểm ${I('M')} ta có ${Vv('MA')} + ${Vv('MB')} = 2${Vv('MI')}.`},
     {pts:.5,html:`Cho tam giác ${I('ABC')} có trọng tâm ${I('G')}. Gọi ${I('K')} là điểm thoả mãn ${Vv('KA')} + ${Vv('KB')} + ${Vv('KC')} = ${k}${Vv('AB')}. Chứng minh rằng ${Vv('GK')} = ${fr(k,3)}${Vv('BA')}.`}],

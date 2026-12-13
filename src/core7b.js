@@ -25,7 +25,7 @@ N7b('m7-6-ratio',6,'NB',r=>{
   }
 });
 N7b('m7-6-findx',6,'TH',r=>{
-  const a=r.nz(-12,12),b=r.nz(-12,12),c=r.nz(-9,9),x=Q(a*b,c);
+  const a=r.nz(-12,12),b=r.nz(-12,12),c=r.nz(-9,9),x=Q(a*b,c);if(Math.abs(b)===Math.abs(c))return T.nlc['m7-6-findx'].gen(r);
   return mkF(r,{stem:`Giá trị của ${I('x')} trong tỉ lệ thức ${fr(I('x'),sg(a))} = ${fr(sg(b),sg(c))} là`,correct:x,cands:[Q(a*c,b),Q(b*c,a),Q(-a*b,c),Q(a+b,c)],
     sol:`Từ ${fr('x',sg(a))} = ${fr(sg(b),sg(c))} suy ra x · ${qp(Q(c))} = ${sg(a)} · ${qp(Q(b))}, nên x = ${qh(x)}.`,chk:()=>qeq(qmul(x,Q(c)),Q(a*b))});
 });

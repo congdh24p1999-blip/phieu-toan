@@ -19,7 +19,7 @@ N12('k12-3-vert',1,'NB',[3],r=>{
   const cor=ask?xEq(qh(R.x0)):yEq(qh(R.y0));
   const W=ask?[xEq(qh(Q(R.d,R.c))),yEq(qh(R.y0)),xEq(qh(R.y0)),xEq(qh(Q(-R.b,R.a)))]:[yEq(qh(Q(-R.y0[0],R.y0[1]))),xEq(qh(R.x0)),yEq(qh(Q(R.b,R.d||1))),xEq(qh(R.y0))];
   return mkTxt(r,{stem:`Tiệm cận ${ask?'đứng':'ngang'} của đồ thị hàm số ${I('y')} = ${R.html} là đường thẳng`,correct:cor,wrongs:W.filter(w=>w!==cor).concat([ask?xEq('1'):yEq('1'),ask?xEq('0'):yEq('0'),ask?xEq(MINUS+'1'):yEq(MINUS+'1'),ask?xEq('2'):yEq('2')]),
-    sol:ask?`${lim(I('x'),`(${qh(R.x0)})${sup('+')}`)} y = ±∞ nên tiệm cận đứng là ${xEq(qh(R.x0))}.`:`${lim(I('x'),'±∞')} y = ${fr(sg(R.a),R.c)} = ${qh(R.y0)} nên tiệm cận ngang là ${yEq(qh(R.y0))}.`,
+    sol:ask?`${lim(I('x'),`(${qh(R.x0)})${sup('+')}`)} y = ±∞ nên tiệm cận đứng là ${xEq(qh(R.x0))}.`:`${lim(I('x'),'±∞')} y = ${fr(sg(R.a),R.c)===qh(R.y0)?'':fr(sg(R.a),R.c)+' = '}${qh(R.y0)} nên tiệm cận ngang là ${yEq(qh(R.y0))}.`,
     chk:()=>ask?Math.abs(R.f(qv(R.x0)+1e-7))>1e5:Math.abs(R.f(1e9)-qv(R.y0))<1e-6});
 });
 N12('k12-3-lim',1,'NB',[3],r=>{
@@ -98,7 +98,7 @@ N12('k12-4-which',1,'TH',[4],r=>{
     chk:()=>pev(C.cs,0)===C.d&&pev(pder(C.cs),C.p)===0&&pev(pder(C.cs),C.q)===0&&(pev(neg,C.p)!==C.fp||pev(neg,C.q)!==C.fq)});
 });
 N12('k12-4-sign',1,'TH',[4],r=>{
-  const C=cubGraph(r),V=viewOf([[C.p,C.fp],[C.q,C.fq]],1.6,1.3);
+  const C=cubGraph(r,{ok:z=>Math.abs(z.d)>=2}), /* |d| ≥ 2 để nhìn rõ giao điểm với trục tung ở trên hay dưới O */V=viewOf([[C.p,C.fp],[C.q,C.fq]],1.6,1.3);
   const S=(a,d)=>`${I('a')} ${a>0?'>':'<'} 0, ${I('d')} ${d>0?'>':'<'} 0`;
   return mkTxt(r,{stem:`Cho hàm số ${I('y')} = ${I('a')}${I('x')}${sup(3)} + ${I('b')}${I('x')}${sup(2)} + ${I('c')}${I('x')} + ${I('d')} có đồ thị là đường cong trong hình bên.${graphSVG(C.f,{...V})}Khẳng định nào sau đây đúng?`,
     correct:S(C.a,C.d),wrongs:[S(-C.a,C.d),S(C.a,-C.d),S(-C.a,-C.d)],
@@ -141,12 +141,12 @@ N12('k12-4-oy',1,'NB',[4],r=>{
 });
 DS12('ds12-4-graph',1,'TH',[4],r=>{
   const C=cubGraph(r,{ok:z=>Math.abs(z.fp-z.fq)>=2}),V=viewOf([[C.p,C.fp],[C.q,C.fq]],1.6,1.3),lo=C.yCT,hi=C.yCD;
-  const m=r.int(lo+1,hi-1),zc=C.fp*C.fq<0?3:1;
+  const m=r.int(lo+1,hi-1),zc=C.fp*C.fq<0?3:1,m2=m===0?lo-1:0,zc2=m===0?1:zc; /* m = 0 thì ý d nói về f(x) = m2 khác để không trùng ý c */
   return mkDS(r,{stem:`Cho hàm số ${I('y')} = ${FX} có đồ thị là đường cong trong hình bên.${graphSVG(C.f,{...V,marks:[[C.p,C.fp],[C.q,C.fq]]})}Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Hàm số đạt cực tiểu tại ${I('x')} = ${sg(C.xCT)}.`,f:`Hàm số đạt cực tiểu tại ${I('x')} = ${sg(C.xCD)}.`,why:`Điểm thấp nhất cục bộ của đồ thị có hoành độ ${sg(C.xCT)}.`},
     {t:`${FPX} ${C.a>0?'<':'>'} 0 với mọi ${I('x')} ∈ ${ivO(C.p,C.q)}.`,f:`${FPX} ${C.a>0?'>':'<'} 0 với mọi ${I('x')} ∈ ${ivO(C.p,C.q)}.`,why:`Trên ${ivO(C.p,C.q)} đồ thị đi ${C.a>0?'xuống':'lên'}.`},
     {t:`Phương trình ${FX} = ${sg(m)} có 3 nghiệm phân biệt.`,f:`Phương trình ${FX} = ${sg(m)} có 2 nghiệm phân biệt.`,why:`Đường thẳng y = ${sg(m)} nằm giữa y<sub>CT</sub> = ${sg(lo)} và y<sub>CĐ</sub> = ${sg(hi)} nên cắt đồ thị tại 3 điểm.`},
-    {t:`Phương trình ${FX} = 0 có ${zc} nghiệm thực.`,f:`Phương trình ${FX} = 0 có ${zc===3?1:3} nghiệm thực.`,why:`Đồ thị cắt trục hoành tại ${zc} điểm.`}],
+    {t:`Phương trình ${FX} = ${sg(m2)} có ${zc2} nghiệm thực.`,f:`Phương trình ${FX} = ${sg(m2)} có ${zc2===3?1:3} nghiệm thực.`,why:m2?`Đường thẳng y = ${sg(m2)} nằm dưới y<sub>CT</sub> = ${sg(lo)} nên cắt đồ thị tại 1 điểm.`:`Đồ thị cắt trục hoành tại ${zc} điểm.`}],
     chk:()=>m>lo&&m<hi&&(zc===1||zc===3)});
 });
 TLN12('t12-4-m',1,'VD',[4],r=>{

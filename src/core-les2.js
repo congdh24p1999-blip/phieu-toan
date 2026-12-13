@@ -94,7 +94,7 @@ LX('tln',6,23,'t6m-23-num','TH',r=>{const p=r.int(1,9),q=r.int(2,12);if(gcd(p,q)
 /* Bài 24: So sánh phân số. Hỗn số dương */
 LX('tln',6,24,'t6m-24-mixsum','TH',r=>{const b=r.int(3,11),a=r.int(1,6),c=r.int(1,b-1);if(gcd(c,b)!==1)return T.tln['t6m-24-mixsum'].gen(r);const n=a*b+c;
   return{kind:'tln',stem:`Viết phân số ${fr(n,b)} dưới dạng hỗn số ${I('a')}${fr(I('b'),b)} (với ${I('b')} &lt; ${b}). Tính ${I('a')} + ${I('b')}.`,ans:a+c,unit:'',sol:`${n} : ${b} = ${a} (dư ${c}) nên ${fr(n,b)} = ${a}${fr(c,b)}; ${I('a')} + ${I('b')} = ${a} + ${c} = ${a+c}.`,chk:()=>n===a*b+c}});
-LX('tln',6,24,'t6m-24-between','VD',r=>{const b=r.pick([2,3,4,5]),a=r.int(-15,-1),d=r.pick([2,3,4,5]),c=r.int(1,15);const lo=Math.floor(a/b)+1,hi=Math.ceil(c/d)-1,v=hi-lo+1;if(v<2)return T.tln['t6m-24-between'].gen(r);
+LX('tln',6,24,'t6m-24-between','VD',r=>{const b=r.pick([2,3,4,5]),a=r.int(-15,-1),d=r.pick([2,3,4,5]),c=r.int(1,15);const lo=Math.floor(a/b)+1,hi=Math.ceil(c/d)-1,v=hi-lo+1;if(v<2||c%d===0||a%b===0)return T.tln['t6m-24-between'].gen(r);
   return{kind:'tln',stem:`Có bao nhiêu số nguyên ${I('x')} thoả mãn ${frN(a,b)} &lt; ${I('x')} &lt; ${fr(c,d)}?`,ans:v,unit:'',sol:`${frN(a,b)} ≈ ${l2Dec(a/b)}, ${fr(c,d)} ≈ ${l2Dec(c/d)}; các số nguyên ${I('x')} từ ${sg(lo)} đến ${sg(hi)}: có ${v} số.`,chk:()=>{let k=0;for(let x=-50;x<=50;x++)if(x*b>a&&x*d<c)k++;return k===v}}});
 LX('ds',6,24,'ds6m-24-cmp','TH',r=>{const a=r.int(2,8),b=a+r.int(1,5),c=r.int(2,8),d=c+r.int(1,5);if(a*d===b*c)return T.ds['ds6m-24-cmp'].gen(r);const big=a*d>b*c;
   return mkDS(r,{stem:`Cho hai phân số ${fr(a,b)} và ${fr(c,d)}. Xét tính đúng sai của các khẳng định sau:`,items:[
@@ -103,11 +103,11 @@ LX('ds',6,24,'ds6m-24-cmp','TH',r=>{const a=r.int(2,8),b=a+r.int(1,5),c=r.int(2,
     {t:`${fr(a,b)} &lt; 1.`,f:`${fr(a,b)} > 1.`,why:`Tử ${a} nhỏ hơn mẫu ${b}.`},
     {t:`${fr(b,a)} > ${fr(a,b)}.`,f:`${fr(b,a)} &lt; ${fr(a,b)}.`,why:`${fr(b,a)} > 1 > ${fr(a,b)}.`}],chk:()=>true})});
 /* Bài 25: Phép cộng và phép trừ phân số */
-LX('nlc',6,25,'m6m-25-sub','TH',r=>{const b=r.pick([3,4,5,6,8]),d=r.pick([2,3,4,6,9]);if(b===d)return T.nlc['m6m-25-sub'].gen(r);const a=r.int(1,2*b),c=r.int(1,2*d);const v=Q(a*d-c*b,b*d);if(v[0]===0)return T.nlc['m6m-25-sub'].gen(r);
+LX('nlc',6,25,'m6m-25-sub','TH',r=>{const b=r.pick([3,4,5,6,8]),d=r.pick([2,3,4,6,9]);if(b===d)return T.nlc['m6m-25-sub'].gen(r);const a=r.int(1,2*b),c=r.int(1,2*d);const v=Q(a*d-c*b,b*d);if(v[0]===0||a%b===0||c%d===0)return T.nlc['m6m-25-sub'].gen(r);
   const ws=[qh(Q(a-c,b-d||1)),qh(Q(a*d+c*b,b*d)),qh(Q(c*b-a*d,b*d)),qh(Q(a-c,b*d))].filter(w=>w!==qh(v));
   return mkTxt(r,{stem:`Kết quả của phép tính ${fr(a,b)} ${MINUS} ${fr(c,d)} là`,correct:qh(v),wrongs:ws,sol:`${fr(a,b)} ${MINUS} ${fr(c,d)} = ${fr(a*d,b*d)} ${MINUS} ${fr(c*b,b*d)} = ${qh(v)}.`,chk:()=>true})});
 LX('tl',6,25,'tl6m-25-x','TH',r=>{const b=r.pick([3,4,5,6]),d=r.pick([2,4,6,8]),a=r.int(1,5),c=r.int(1,7),f=r.int(1,6),g=r.pick([2,3,5]);
-  const x1=Q(c*b-a*d,b*d),x2=Q(a*g-f*b,b*g);if(!x1[0]||!x2[0])return T.tl['tl6m-25-x'].gen(r);
+  const x1=Q(c*b-a*d,b*d),x2=Q(a*g-f*b,b*g);if(!x1[0]||!x2[0]||f%g===0||a%b===0||c%d===0)return T.tl['tl6m-25-x'].gen(r);
   return lxTL('Tìm x',[`Tìm ${I('x')}, biết ${I('x')} + ${fr(a,b)} = ${fr(c,d)}.`,`Tìm ${I('x')}, biết ${fr(a,b)} ${MINUS} ${I('x')} = ${fr(f,g)}.`],
     [[`${I('x')} = ${fr(c,d)} ${MINUS} ${fr(a,b)}`,`${I('x')} = ${qh(x1)}.`],[`${I('x')} = ${fr(a,b)} ${MINUS} ${fr(f,g)}`,`${I('x')} = ${qh(x2)}.`]],()=>true)});
 LX('tl',6,25,'tl6m-25-work','VD',r=>{for(;;){const b=r.pick([3,4,5,6]),d=r.pick([4,6,8,10,12]),a=r.int(1,b-1),c=r.int(1,d-1);const s=Q(a*d+c*b,b*d);if(s[0]>=s[1]||b===d)continue;const rem=Q(s[1]-s[0],s[1]);
@@ -481,7 +481,7 @@ LX('nlc',8,15,'m8p-15-rev','TH',r=>{const p=r.int(1,4),q=r.int(2,5),k=r.int(1,3)
 LX('nlc',8,15,'m8p-15-whole','TH',r=>{const p=r.int(1,4),q=r.int(p+1,7),k=r.int(2,4),m=r.int(2,5),AD=p*k,AB=q*k,AE=p*m,AC=q*m;
   return mkNum(r,{stem:`Cho tam giác ${I('ABC')}, điểm ${I('D')} thuộc cạnh ${I('AB')}, điểm ${I('E')} thuộc cạnh ${I('AC')} sao cho ${I('DE')} ∥ ${I('BC')}. Biết ${I('AD')} = ${AD} cm, ${I('AB')} = ${AB} cm, ${I('AE')} = ${AE} cm. Độ dài ${I('AC')} là`,correct:AC,cands:[AC-AE,AE*AD/AB,AB*AD/AE,AC+AE],ok:x=>x>0&&Number.isInteger(x),f:x=>l2N(x)+' cm',
     sol:`Theo định lí Thalès: ${fr('AD','AB')} = ${fr('AE','AC')} nên ${I('AC')} = ${fr(AE+'·'+AB,AD)} = ${AC} (cm).`,chk:()=>AD*AC===AB*AE})});
-LX('ds',8,15,'ds8p-15-ratio','TH',r=>{const p=r.int(1,4),q=r.int(1,5),s=p+q,k=r.int(1,4),AC=s*k,BC=s*r.int(1,4),AN=p*k,MN=BC*p/s;if(p===q||k*s<4)return T.ds['ds8p-15-ratio'].gen(r);
+LX('ds',8,15,'ds8p-15-ratio','TH',r=>{const p=r.int(1,4),q=r.int(1,5),s=p+q,k=r.int(1,4),AC=s*k,BC=s*r.int(1,4),AN=p*k,MN=BC*p/s;if(p===q||k*s<4||(p%2===0&&q%2===0))return T.ds['ds8p-15-ratio'].gen(r);
   return mkDS(r,{stem:`Cho tam giác ${I('ABC')} có ${I('AC')} = ${AC} cm, ${I('BC')} = ${BC} cm. Điểm ${I('M')} thuộc cạnh ${I('AB')} sao cho ${I('AM')} : ${I('MB')} = ${p} : ${q}. Đường thẳng qua ${I('M')} song song với ${I('BC')} cắt ${I('AC')} tại ${I('N')}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${fr('AN','AC')} = ${fr(p,s)}.`,f:`${fr('AN','AC')} = ${fr(p,q)}.`,why:`${fr('AN','AC')} = ${fr('AM','AB')} = ${fr(p,p+'+'+q)} = ${fr(p,s)}.`},
     {t:`${I('AN')} = ${AN} cm.`,f:`${I('AN')} = ${AC-AN} cm.`,why:`${I('AN')} = ${fr(p,s)}·${AC} = ${AN} (cm).`},
@@ -690,7 +690,7 @@ LX('ds',11,10,'ds11q-10-ax','NB',r=>mkDS(r,{stem:'Xét tính đúng sai của c�
 LX('tln',11,10,'t11q-10-pyr','TH',r=>{const n=r.int(3,12),w=r.pick(['mặt','đỉnh']),ans=n+1;
   return{kind:'tln',stem:`Một hình chóp có tổng số cạnh bằng ${2*n}. Hình chóp đó có bao nhiêu ${w}?`,ans,unit:'',
     sol:`Hình chóp có đáy là ${I('n')}-giác có ${I('n')} cạnh đáy và ${I('n')} cạnh bên: 2${I('n')} = ${2*n}, ${I('n')} = ${n}. Số ${w} là ${I('n')} + 1 = ${ans}.`,chk:()=>true}});
-LX('tl',11,10,'tl11q-10-tet','VD',r=>{const p=r.int(1,4),q=r.int(1,4);if(p===q)return T.tl['tl11q-10-tet'].gen(r);
+LX('tl',11,10,'tl11q-10-tet','VD',r=>{const p=r.int(1,4),q=r.int(1,4);if(p===q||(p%2===0&&q%2===0))return T.tl['tl11q-10-tet'].gen(r);
   return lxTL('Giao tuyến, giao điểm',[`Cho tứ diện ${I('ABCD')}. Gọi ${I('M')} là trung điểm của ${I('AB')}, ${I('N')} là điểm trên cạnh ${I('AC')} sao cho ${I('AN')} : ${I('NC')} = ${p} : ${q}. Tìm giao điểm của đường thẳng ${I('BC')} với mặt phẳng (${I('DMN')}).`,`Tìm giao tuyến của hai mặt phẳng (${I('DMN')}) và (${I('BCD')}).`],
     [[`Trong (${I('ABC')}): ${fr('AM','MB')} = 1 ≠ ${fr(p,q)} = ${fr('AN','NC')} nên ${I('MN')} không song song với ${I('BC')}; gọi ${I('E')} = ${I('MN')} ∩ ${I('BC')}.`,`${I('E')} ∈ ${I('MN')} ⊂ (${I('DMN')}) nên ${I('E')} là giao điểm của ${I('BC')} và (${I('DMN')}).`],[`${I('D')} và ${I('E')} là hai điểm chung của (${I('DMN')}) và (${I('BCD')}).`,`Giao tuyến là đường thẳng ${I('DE')}.`]],()=>p!==q)});
 /* Lớp 11 – Bài 11: Hai đường thẳng song song */
@@ -700,7 +700,7 @@ LX('ds',11,11,'ds11q-11-mid','TH',r=>{const a=r.int(4,20),b=r.int(4,20);if(a===b
     {t:`${I('MQ')} ∥ ${I('BD')}.`,f:`${I('MQ')} ∥ ${I('AC')}.`,why:`${I('MQ')} là đường trung bình của tam giác ${I('ABD')}.`},
     {t:`${I('MN')} = ${l2N(a/2)} cm.`,f:`${I('MN')} = ${l2N(b/2)} cm.`,why:`${I('MN')} = ${fr('AC',2)} = ${l2N(a/2)} cm.`},
     {t:`Chu vi tứ giác ${I('MNPQ')} bằng ${a+b} cm.`,f:`Chu vi tứ giác ${I('MNPQ')} bằng ${2*(a+b)} cm.`,why:`${I('MNPQ')} là hình bình hành với hai cạnh ${l2N(a/2)} cm và ${l2N(b/2)} cm.`}],chk:()=>true})});
-LX('tln',11,11,'t11q-11-sec','VD',r=>{const ad=r.int(3,15)*2,p=r.int(1,3),q=r.int(1,3),s=p+q,v=ad*p/s;if(!Number.isInteger(v*2))return T.tln['t11q-11-sec'].gen(r);
+LX('tln',11,11,'t11q-11-sec','VD',r=>{const ad=r.int(3,15)*2,p=r.int(1,3),q=r.int(1,3),s=p+q,v=ad*p/s;if(!Number.isInteger(v*2)||(p===q&&p>1))return T.tln['t11q-11-sec'].gen(r);
   return{kind:'tln',stem:`Cho hình chóp ${I('S.ABCD')} có đáy ${I('ABCD')} là hình bình hành, ${I('AD')} = ${ad} cm. Gọi ${I('M')} là điểm trên cạnh ${I('SA')} sao cho ${I('SM')} : ${I('MA')} = ${p} : ${q}. Mặt phẳng (${I('MBC')}) cắt cạnh ${I('SD')} tại ${I('N')}. Tính độ dài ${I('MN')} (đơn vị: cm).`,ans:v,unit:'cm',
     sol:`${I('BC')} ∥ ${I('AD')} nên giao tuyến của (${I('MBC')}) và (${I('SAD')}) là đường thẳng qua ${I('M')} song song với ${I('AD')}, cắt ${I('SD')} tại ${I('N')}. Trong tam giác ${I('SAD')}: ${fr('MN','AD')} = ${fr('SM','SA')} = ${fr(p,s)} nên ${I('MN')} = ${l2N(v)} cm.`,chk:()=>true}});
 LX('tl',11,11,'tl11q-11-trap','VD',r=>{const cd=r.int(2,8),k=r.int(2,3),ab=k*cd;

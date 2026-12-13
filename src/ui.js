@@ -72,23 +72,23 @@ function examHTML(v,bp,idx){
   if(P.nN)h+=`<div class="part">PHẦN ${P.rom.nlc}. Câu trắc nghiệm nhiều phương án lựa chọn. (${pts(P.p1)} điểm)<small>Thí sinh trả lời từ câu 1 đến câu ${P.nN}. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</small></div>`;
   v.nlc.forEach(q=>{
     n++;
-    h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="opts ${optClass(q.opts)}">${q.opts.map((o,i)=>`<div><b>${LET[i]}.</b> ${o}</div>`).join('')}</div></div>`;
+    h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="opts ${optClass(q.opts)}">${q.opts.map((o,i)=>`<div><b>${LET[i]}.</b> ${o}</div>`).join('')}</div></div>`;
   });
   if(P.nD)h+=`<div class="part">PHẦN ${P.rom.ds}. Câu trắc nghiệm đúng sai. (${pts(P.p2)} điểm)<small>Thí sinh trả lời từ câu ${P.s2} đến câu ${P.s2+P.nD-1}. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</small></div>`;
   v.ds.forEach(q=>{
     n++;
-    h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><ol class="ys">${q.items.map((it,i)=>`<li><b>${'abcd'[i]})</b> ${it.text}</li>`).join('')}</ol></div>`;
+    h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><ol class="ys">${q.items.map((it,i)=>`<li><b>${'abcd'[i]})</b> ${it.text}</li>`).join('')}</ol></div>`;
   });
   if(P.nT)h+=`<div class="part">PHẦN ${P.rom.tln}. Câu trắc nghiệm trả lời ngắn. (${pts(P.p3)} điểm)<small>Thí sinh trả lời từ câu ${P.s3} đến câu ${P.s3+P.nT-1}. Chỉ ghi kết quả, không cần trình bày lời giải.</small></div>`;
   v.tln.forEach(q=>{
     n++;
-    h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div></div>`;
+    h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div></div>`;
   });
   if(P.nL)h+=`<div class="part">PHẦN ${P.rom.tl}. Tự luận. (${pts(P.p4)} điểm)<small>Thí sinh trình bày lời giải từ câu ${P.s4} đến câu ${P.s4+P.nL-1}.</small></div>`;
   v.tl.forEach(q=>{
     n++;
     const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
-    h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> (${pts(q.parts.reduce((a,p)=>a+p.pts,0))} điểm)${sp?' '+sp[0]:''}</div>`;
+    h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> (${pts(q.parts.reduce((a,p)=>a+p.pts,0))} điểm)${sp?' '+sp[0]:''}</div>`;
     q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;h+=q.parts.length>1?`<div class="tl-part"><b>${'abc'[j]})</b> ${ph} <i>(${pts(p.pts)} điểm)</i></div>`:`<div class="tl-part">${ph}</div>`});
     h+='</div>';
   });
@@ -213,15 +213,15 @@ function wsHTML(w){
   <div class="nameline"><span>Họ và tên: ${dots(18)}</span><span>Lớp: ${dots(6)}</span><span>Ngày: ${dots(6)}</span></div>`;
   const R=['I','II','III','IV'];let r=0;
   if(w.nlc.length){h+=`<div class="part">${R[r++]}. Trắc nghiệm nhiều phương án lựa chọn<small>Khoanh tròn chữ cái đứng trước phương án đúng.</small></div>`;
-    w.nlc.forEach(q=>{n++;h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="opts ${optClass(q.opts)}">${q.opts.map((o,i)=>`<div><b>${LET[i]}.</b> ${o}</div>`).join('')}</div></div>`})}
+    w.nlc.forEach(q=>{n++;h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="opts ${optClass(q.opts)}">${q.opts.map((o,i)=>`<div><b>${LET[i]}.</b> ${o}</div>`).join('')}</div></div>`})}
   if(w.ds.length){h+=`<div class="part">${R[r++]}. Trắc nghiệm đúng sai<small>Ghi Đ (đúng) hoặc S (sai) vào cuối mỗi ý a), b), c), d).</small></div>`;
-    w.ds.forEach(q=>{n++;h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><ol class="ys">${q.items.map((it,i)=>`<li><b>${'abcd'[i]})</b> ${it.text} …</li>`).join('')}</ol></div>`})}
+    w.ds.forEach(q=>{n++;h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><ol class="ys">${q.items.map((it,i)=>`<li><b>${'abcd'[i]})</b> ${it.text} …</li>`).join('')}</ol></div>`})}
   if(w.tln.length){h+=`<div class="part">${R[r++]}. Trả lời ngắn<small>Ghi kết quả vào chỗ trống.</small></div>`;
-    w.tln.forEach(q=>{n++;h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="ansline">Đáp số: ${dots(14)}</div></div>`})}
+    w.tln.forEach(q=>{n++;h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="ansline">Đáp số: ${dots(14)}</div></div>`})}
   if(w.tl.length){h+=`<div class="part">${R[r++]}. Tự luận<small>Trình bày lời giải.</small></div>`;
     w.tl.forEach(q=>{n++;
       const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
-      h+=`<div class="q"><div class="qs"><b>Câu ${n}.</b>${sp?' '+sp[0]:''}</div>`;
+      h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b>${sp?' '+sp[0]:''}</div>`;
       q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;h+=q.parts.length>1?`<div class="tl-part"><b>${'abc'[j]})</b> ${ph}</div>`:`<div class="tl-part">${ph}</div>`});
       h+='</div>'})}
   h+=`<div class="endmark">— HẾT —</div><div class="brandline">Xưởng đề Toán · Phiếu ${esc(w.code)}</div></article>`;
