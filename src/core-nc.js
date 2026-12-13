@@ -436,7 +436,7 @@ NCq('nlc','k7nc-3-sq',7,1,1,'VD',[3,4],r=>{
 NCq('nlc','k7nc-7-abs',7,1,2,'VD',[7],r=>{
   const a=r.int(-6,6),b=r.int(2,9);
   return mkNum(r,{stem:`Có bao nhiêu số nguyên ${I('x')} thoả mãn |${I('x')} ${a<0?'+':MINUS} ${Math.abs(a)}| ≤ ${b}?`.replace(` ${MINUS} 0|`,'|'),correct:2*b+1,cands:[2*b,b+1,2*b-1,b,2*b+2],
-    sol:`|${I('x')} ${MINUS} (${sg(a)})| ≤ ${b} ⟺ ${sg(a-b)} ≤ ${I('x')} ≤ ${sg(a+b)}: có ${2*b+1} số nguyên.`,chk:()=>{let c=0;for(let x=-40;x<=40;x++)if(Math.abs(x-a)<=b)c++;return c===2*b+1}});
+    sol:`${a===0?`|${I('x')}| ≤ ${b} ⟺ ${MINUS}${b} ≤ ${I('x')} ≤ ${b}`:`|${I('x')} ${a<0?'+':MINUS} ${Math.abs(a)}| ≤ ${b} ⟺ ${MINUS}${b} ≤ ${I('x')} ${a<0?'+':MINUS} ${Math.abs(a)} ≤ ${b} ⟺ ${sg(a-b)} ≤ ${I('x')} ≤ ${sg(a+b)}`}: có ${2*b+1} số nguyên.`,chk:()=>{let c=0;for(let x=-40;x<=40;x++)if(Math.abs(x-a)<=b)c++;return c===2*b+1}});
 });
 NCq('nlc','k7nc-23-inv',7,2,6,'VD',[23],r=>{
   for(;;){const [a,b,c]=r.pick([[2,3,4],[3,4,6],[2,3,6],[2,4,5],[3,5,6]]),L=ncL(a,b,c),u=L/a,v=L/b,w=L/c,s=r.int(2,12),N=(u+v+w)*s;if(N>400)continue;
@@ -483,12 +483,12 @@ NCq('ds','ds7nc-3-pow',7,1,1,'VD',[3],r=>{
     {t:`(${MINUS}${fr(1,2)})${sup(2*m)} · 2${sup(2*m)} = 1.`,f:`(${MINUS}${fr(1,2)})${sup(2*m)} · 2${sup(2*m)} = ${MINUS}1.`,why:`(${MINUS}${fr(1,2)}·2)${sup(2*m)} = (${MINUS}1)${sup(2*m)} = 1 (số mũ chẵn).`},
     {t:`(${fr(1,2)})${sup(2*k)} < (${fr(1,3)})${sup(k)}.`,f:`(${fr(1,2)})${sup(2*k)} > (${fr(1,3)})${sup(k)}.`,why:`(${fr(1,2)})${sup(2*k)} = (${fr(1,4)})${sup(k)} < (${fr(1,3)})${sup(k)}.`}],chk:()=>8<9&&1/4<1/3});
 });
-NCq('ds','ds7nc-10-par',7,1,3,'VD',[9,10],r=>{
+NCq('ds','ds7nc-10-par',7,1,3,'VD',[10],r=>{
   let a;do{a=r.int(35,145)}while(a===90);
   return mkDS(r,{stem:`Cho hai đường thẳng song song ${I('a')} và ${I('b')}. Đường thẳng ${I('c')} cắt ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}; hai góc trong cùng phía tại ${I('A')} và ${I('B')} là ${ANG('xAB')} và ${ANG('yBA')} với ${ANG('xAB')} = ${a}${DEG}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${ANG('yBA')} = ${180-a}${DEG}.`,f:`${ANG('yBA')} = ${a}${DEG}.`,why:`Hai góc trong cùng phía bù nhau: 180${DEG} − ${a}${DEG} = ${180-a}${DEG}.`},
     {t:`Góc so le trong với ${ANG('xAB')} có số đo ${a}${DEG}.`,f:`Góc so le trong với ${ANG('xAB')} có số đo ${180-a}${DEG}.`,why:`Hai góc so le trong bằng nhau.`},
-    {t:`Hai tia phân giác của ${ANG('xAB')} và ${ANG('yBA')} cắt nhau tạo thành góc 90${DEG}.`,f:`Hai tia phân giác của ${ANG('xAB')} và ${ANG('yBA')} cắt nhau tạo thành góc ${a}${DEG}.`,why:`Tổng hai nửa góc bằng ${fr(`${a}${DEG} + ${180-a}${DEG}`,2)} = 90${DEG} nên góc còn lại của tam giác bằng 90${DEG}.`},
+    {t:`Góc kề bù với ${ANG('yBA')} có số đo ${a}${DEG}.`,f:`Góc kề bù với ${ANG('yBA')} có số đo ${180-a}${DEG}.`,why:`Góc kề bù với ${ANG('yBA')} bằng 180${DEG} − ${180-a}${DEG} = ${a}${DEG}.`},
     {t:`Đường thẳng vuông góc với ${I('a')} tại ${I('A')} cũng vuông góc với ${I('b')}.`,f:`Đường thẳng vuông góc với ${I('a')} tại ${I('A')} song song với ${I('b')}.`,why:`Một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường còn lại.`}],chk:()=>true});
 });
 NCq('ds','ds7nc-16-iso',7,1,4,'VD',[14,16],r=>{

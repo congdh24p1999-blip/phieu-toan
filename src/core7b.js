@@ -64,7 +64,7 @@ N7b('m7-6-kind',6,'NB',r=>{
 N7b('m7-6-thuan-calc',6,'TH',r=>{
   const a=r.int(3,9),b=r.int(10,20),u=r.pick([5,8,12,15,18,25,30,40]),S=[['vải','mét'],['gạo','kg'],['cam','kg']],[w,un]=r.pick(S);
   return mkNum(r,{stem:`Mua ${a} ${un} ${w} hết ${a*u} nghìn đồng. Với cùng loại ${w}, mua ${b} ${un} hết bao nhiêu nghìn đồng?`,correct:b*u,cands:[a*u+b-a,a*b,b*u+u,u*(b-a)],ok:c=>c>0,
-    sol:`Số tiền tỉ lệ thuận với khối lượng: giá 1 ${un} là ${a*u} : ${a} = ${u} (nghìn đồng); ${b} ${un} có giá ${b}·${u} = ${b*u} (nghìn đồng).`});
+    sol:`Số tiền tỉ lệ thuận với số ${un} ${w} mua: giá 1 ${un} là ${a*u} : ${a} = ${u} (nghìn đồng); ${b} ${un} có giá ${b}·${u} = ${b*u} (nghìn đồng).`});
 });
 N7b('m7-6-nghich-calc',6,'TH',r=>{
   for(;;){
@@ -117,7 +117,7 @@ DS7b('ds7-6-nghich',6,'TH',r=>{
   ],chk:()=>A%d===0&&A*d!==A/d});
 });
 TLN7b('t7-6-x',6,'TH',r=>{
-  for(;;){const q=r.int(2,9),s=r.int(2,9),rr=r.int(2,12),p=r.nz(-9,9);if(q===s||(q*rr)%s)continue;const x=q*rr/s-p;
+  for(;;){const q=r.int(2,9),s=r.int(2,9),rr=r.int(2,12),p=r.nz(-9,9);if(q===s||(q*rr)%s||gcd(rr,s)!==1)continue;const x=q*rr/s-p;
     return{kind:'tln',stem:`Tìm ${I('x')}, biết ${fr(`${I('x')} ${p<0?MINUS:'+'} ${Math.abs(p)}`,q)} = ${fr(rr,s)}.`,ans:x,unit:'',
       sol:`x ${p<0?'−':'+'} ${Math.abs(p)} = ${q}·${rr} : ${s} = ${q*rr/s}, suy ra x = ${sg(x)}.`,chk:()=>(x+p)*s===q*rr};}
 });
@@ -134,7 +134,7 @@ TLN7b('t7-6-nghich',6,'TH',r=>{
 TLN7b('t7-6-thuan',6,'TH',r=>{
   const u=r.pick([3,4,5]),a=50*r.int(1,3),c=50*r.int(4,8);
   return{kind:'tln',stem:`Một xe máy đi ${a} km tiêu thụ ${a/50*u} lít xăng. Hỏi xe đó đi ${c} km (với mức tiêu thụ không đổi) thì tiêu thụ bao nhiêu lít xăng? (đơn vị: lít)`,ans:c/50*u,unit:'',
-    sol:`Lượng xăng tỉ lệ thuận với quãng đường: ${a/50*u} : ${a} = ${u} : 50 nên ${c} km cần ${c}·${u} : 50 = ${c/50*u} lít.`};
+    sol:`Lượng xăng tỉ lệ thuận với quãng đường. Gọi x (lít) là lượng xăng cần cho ${c} km, ta có ${fr('x',c)} = ${fr(a/50*u,a)}, suy ra x = ${c}·${a/50*u} : ${a} = ${c/50*u} (lít).`};
 });
 TLN7b('t7-6-three',6,'VD',r=>{
   const rs=pickN(r,[3,4,5,6,7,8,9],3).sort((p,q)=>p-q),k=r.int(2,9),S=rs.reduce((a,b)=>a+b,0)*k;
@@ -142,12 +142,12 @@ TLN7b('t7-6-three',6,'VD',r=>{
     sol:`${fr('x',rs[0])} = ${fr('y',rs[1])} = ${fr('z',rs[2])} = ${fr(S,rs.reduce((a,b)=>a+b,0))} = ${k}. Lớp đông nhất hơn lớp ít nhất ${rs[2]}·${k} − ${rs[0]}·${k} = ${(rs[2]-rs[0])*k} học sinh.`};
 });
 TL7b('tl7-6-prop',6,'TH','alg',r=>{
-  const a=r.nz(-9,9),x=r.nz(-15,15),f=Q(x,a),m=r.int(2,4),b=f[0]*m,c=f[1]*m;
+  const a=r.nz(-9,9),x=r.nz(-15,15),f=Q(x,a),m=r.int(2,4),b=f[0]*m,c=f[1]*m;if(f[1]===1)return T.tl['tl7-6-prop'].gen(r);
   let p=r.int(2,7),q=r.int(2,7);while(p===q)q=r.int(2,7);const k=r.int(2,8),S=(p+q)*k;
   return{kind:'tl',title:'Tỉ lệ thức',parts:[
     {pts:.5,html:`Tìm ${I('x')}, biết ${fr(I('x'),sg(a))} = ${fr(sg(b),sg(c))}.`},
     {pts:.5,html:`Tìm hai số ${I('x')}, ${I('y')}, biết ${fr(I('x'),p)} = ${fr(I('y'),q)} và ${I('x')} + ${I('y')} = ${S}.`}],
-    sol:[ptxt([[`x · ${sg(c)} = ${sg(a)} · ${sg(b)} (tích chéo)`,.25],[`x = ${qh(Q(a*b,c))}`,.25]]),
+    sol:[ptxt([[`x · ${c<0?`(${sg(c)})`:c} = ${sg(a)} · ${b<0?`(${sg(b)})`:b} (tích chéo)`,.25],[`x = ${qh(Q(a*b,c))}`,.25]]),
       ptxt([[`${fr('x',p)} = ${fr('y',q)} = ${fr('x + y',`${p} + ${q}`)} = ${fr(S,p+q)} = ${k}`,.25],[`x = ${p}·${k} = ${p*k}; y = ${q}·${k} = ${q*k}`,.25]])],
     chk:()=>x*c===a*b&&b*a!==0};
 });
@@ -238,7 +238,7 @@ N7b('m7-7-root',7,'TH',r=>{
   let r1=r.nz(-6,6),r2=r.nz(-6,6);while(r1===r2)r2=r.nz(-6,6);
   const P=Pl.mul(lin(1,-r1),lin(1,-r2));
   return mkNum(r,{stem:`Số nào sau đây là nghiệm của đa thức ${I('P')}(${I('x')}) = ${ph(P)}?`,correct:r1,f:sg,ok:c=>c!==r1&&c!==r2,cands:[-r1,r1+r2,r1*r2,-r2===r1?r1+1:-r2].filter(c=>c!==r2),
-    sol:`Ta có P(x) = (x ${r1<0?'+':'−'} ${Math.abs(r1)})(x ${r2<0?'+':'−'} ${Math.abs(r2)}) nên P(${sg(r1)}) = 0. Vậy ${sg(r1)} là nghiệm của P(x).`,chk:()=>ev1(P,r1)===0&&ev1(P,r2)===0});
+    sol:`Thay x = ${sg(r1)}: P(${sg(r1)}) = ${qp(Q(r1))}${sup(2)} ${r1+r2>0?'−':'+'} ${Math.abs(r1+r2)}·${qp(Q(r1))} ${r1*r2<0?'−':'+'} ${Math.abs(r1*r2)} = 0. Vậy ${sg(r1)} là nghiệm của P(x).`,chk:()=>ev1(P,r1)===0&&ev1(P,r2)===0});
 });
 N7b('m7-7-expr',7,'NB',r=>{
   let a=r.int(2,9),b=r.int(2,9);while(b===a)b=r.int(2,9);const k=r.int(2,9);
@@ -282,8 +282,8 @@ DS7b('ds7-7-root',7,'VD',r=>{
   return mkDS(r,{stem:`Cho đa thức ${I('P')}(${I('x')}) = ${ph(P)}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('x')} = ${a} là nghiệm của ${I('P')}(${I('x')})`,f:`${I('x')} = ${-a} là nghiệm của ${I('P')}(${I('x')})`,why:`P(${a}) = ${ev1(P,a)}; P(${-a}) = ${ev1(P,-a)} ≠ 0.`},
     {t:`${I('x')} = ${-b} là nghiệm của ${I('P')}(${I('x')})`,f:`${I('x')} = ${b} là nghiệm của ${I('P')}(${I('x')})`,why:`P(${-b}) = ${ev1(P,-b)}; P(${b}) = ${ev1(P,b)} ≠ 0.`},
-    {t:`${I('P')}(0) = ${sg(-a*b)}`,f:`${I('P')}(0) = ${a*b}`,why:`P(0) = (0 − ${a})(0 + ${b}) = ${sg(-a*b)}.`},
-    {t:`${I('P')}(${x0}) = ${b*(a+2*b)}`,f:`${I('P')}(${x0}) = ${b*(a+2*b)+b}`,why:`P(${x0}) = (${x0} − ${a})(${x0} + ${b}) = ${b}·${a+2*b} = ${b*(a+2*b)}.`}
+    {t:`${I('P')}(0) = ${sg(-a*b)}`,f:`${I('P')}(0) = ${a*b}`,why:`P(0) bằng hệ số tự do của P(x), tức là ${sg(-a*b)}.`},
+    {t:`${I('P')}(${x0}) = ${b*(a+2*b)}`,f:`${I('P')}(${x0}) = ${b*(a+2*b)+b}`,why:`P(${x0}) = ${x0}${sup(2)} ${b-a<0?'−':'+'} ${Math.abs(b-a)}·${x0} − ${a*b} = ${b*(a+2*b)}.`}
   ],chk:()=>ev1(P,a)===0&&ev1(P,-b)===0&&ev1(P,-a)!==0&&ev1(P,b)!==0});
 });
 TLN7b('t7-7-eval',7,'TH',r=>{
@@ -298,7 +298,7 @@ TLN7b('t7-7-root',7,'VD',r=>{
 TLN7b('t7-7-sumcoef',7,'VD',r=>{
   const P=P1(rcoef(r),rcoef(r),rcoef(r)),A=lin(r.nz(-4,4),r.nz(-6,6)),v=ev1(P,1)*ev1(A,1);
   return{kind:'tln',stem:`Cho ${I('P')}(${I('x')}) = ${ph(P)} và ${I('A')}(${I('x')}) = ${ph(A)}. Sau khi thực hiện phép nhân ${I('P')}(${I('x')})·${I('A')}(${I('x')}) và thu gọn, tính tổng các hệ số của đa thức tích.`,ans:v,unit:'',
-    sol:`Tổng các hệ số của một đa thức bằng giá trị của đa thức tại x = 1: P(1)·A(1) = ${sg(ev1(P,1))}·${sg(ev1(A,1))} = ${sg(v)}.`};
+    sol:`Tổng các hệ số của một đa thức bằng giá trị của đa thức tại x = 1: P(1)·A(1) = ${sg(ev1(P,1))}·${ev1(A,1)<0?`(${sg(ev1(A,1))})`:ev1(A,1)} = ${sg(v)}.`};
 });
 TLN7b('t7-7-div',7,'TH',r=>{
   const p=r.nz(-6,6),c=r.nz(-4,4),d=r.nz(-6,6),A=Pl.mul(lin(1,p),lin(c,d)),x0=r.pick([-2,-1,1,2,3]);
@@ -328,21 +328,21 @@ TL7b('tl7-7-muldiv',7,'VD','alg',r=>{
 });
 TL7b('tl7-7-root',7,'VD','alg',r=>{
   let r1=r.nz(-6,6),r2=r.nz(-6,6);while(r1===r2)r2=r.nz(-6,6);
-  const P=Pl.mul(lin(1,-r1),lin(1,-r2)),v=ev1(P,r1);
+  const P=Pl.mul(lin(1,-r1),lin(1,-r2)),v=ev1(P,r1);let w=-r2;if(w===r1||w===r2)w=r2+1;if(w===r1)w=r2+2;
   return{kind:'tl',title:'Nghiệm của đa thức một biến',parts:[
     {pts:.5,html:`Cho đa thức ${I('P')}(${I('x')}) = ${ph(P)}. Chứng tỏ ${I('x')} = ${sg(r1)} là một nghiệm của ${I('P')}(${I('x')}).`},
-    {pts:.5,html:`Tìm tất cả các nghiệm của ${I('P')}(${I('x')}).`}],
+    {pts:.5,html:`Trong hai số ${sg(r2)} và ${sg(w)}, số nào là nghiệm của ${I('P')}(${I('x')})? Vì sao?`}],
     sol:[ptxt([[`P(${sg(r1)}) = ${qp(Q(r1))}${sup(2)} ${r1+r2>0?'−':'+'} ${Math.abs(r1+r2)}·${qp(Q(r1))} ${r1*r2<0?'−':'+'} ${Math.abs(r1*r2)}`,.25],[`= ${sg(v)}, nên x = ${sg(r1)} là nghiệm.`,.25]]),
-      ptxt([[`Phân tích: P(x) = (x ${r1<0?'+':'−'} ${Math.abs(r1)})(x ${r2<0?'+':'−'} ${Math.abs(r2)})`,.25],[`P(x) = 0 ⟺ x = ${sg(r1)} hoặc x = ${sg(r2)}`,.25]])],
-    chk:()=>v===0&&ev1(P,r2)===0};
+      ptxt([[`P(${sg(r2)}) = 0 nên ${sg(r2)} là nghiệm của P(x)`,.25],[`P(${sg(w)}) = ${sg(ev1(P,w))} ≠ 0 nên ${sg(w)} không là nghiệm`,.25]])],
+    chk:()=>v===0&&ev1(P,r2)===0&&ev1(P,w)!==0};
 });
 TL7b('tl7-7-real',7,'VD','real',r=>{
   const p=r.int(1,5),q=r.int(1,4),x0=r.int(2,6),W=Pl.from([{c:2,ex:1,ey:0},{c:p,ex:0,ey:0}]),Hh=lin(1,q),S=Pl.mul(W,Hh),C=Pl.mul(Pl.C(2),Pl.add(W,Hh));
   return{kind:'tl',title:'Biểu thức đại số trong thực tế',parts:[
-    {pts:.5,html:`Một mảnh vườn hình chữ nhật có chiều dài ${par(W)} m và chiều rộng ${par(Hh)} m (với ${I('x')} > 0). Viết biểu thức biểu thị chu vi và diện tích mảnh vườn (thu gọn).`},
+    {pts:.5,html:`Một mảnh vườn hình chữ nhật có chiều dài ${par(W)} m và chiều rộng ${par(Hh)} m (với ${I('x')} > 0). Viết biểu thức biểu thị chu vi (thu gọn) và diện tích mảnh vườn.`},
     {pts:.5,html:`Với ${I('x')} = ${x0}, tính chu vi và diện tích mảnh vườn đó.`}],
-    sol:[ptxt([[`Chu vi: 2·[${ph(W)} + ${ph(Hh)}] = ${ph(C)} (m)`,.25],[`Diện tích: ${par(W)}${par(Hh)} = ${ph(S)} (m²)`,.25]]),
-      ptxt([[`Chu vi: ${ev1(C,x0)} m`,.25],[`Diện tích: ${ev1(S,x0)} m²`,.25]])],
+    sol:[ptxt([[`Chu vi: 2·[${ph(W)} + ${ph(Hh)}] = ${ph(C)} (m)`,.25],[`Diện tích: ${par(W)}·${par(Hh)} (m²)`,.25]]),
+      ptxt([[`Chu vi: ${ev1(C,x0)} m`,.25],[`Diện tích: ${ev1(W,x0)}·${ev1(Hh,x0)} = ${ev1(S,x0)} (m²)`,.25]])],
     chk:()=>ev1(S,x0)===(2*x0+p)*(x0+q)&&ev1(C,x0)===2*(3*x0+p+q)};
 });
 TL7b('tl7-7-noroot',7,'VD','alg',r=>{
@@ -387,7 +387,7 @@ N7b('m7-8-prob',8,'TH',r=>{
 N7b('m7-8-probnum',8,'TH',r=>{
   const n=r.pick([10,20,25,30,40,50]),ev=r.pick(CARD_EV)(r,n),L=cardList(n,ev.f);
   return mkF(r,{stem:`Một hộp chứa ${n} tấm thẻ giống nhau, được đánh số 1, 2, 3, …, ${n}. Rút ngẫu nhiên một thẻ. Xác suất để số ghi trên thẻ ${ev.h} là`,correct:Q(L.length,n),cands:[Q(n-L.length,n),Q(L.length,n+1),Q(1,n),Q(L.length+1,n)],
-    sol:`Có ${n} kết quả có thể, ${L.length} kết quả thuận lợi (${L.join('; ')}). Xác suất: ${fr(L.length,n)} = ${qh(Q(L.length,n))}.`,chk:()=>L.length>0});
+    sol:`Có ${n} kết quả có thể, ${L.length} kết quả thuận lợi (${L.join('; ')}). Xác suất: ${frq(L.length,n)}.`,chk:()=>L.length>0});
 });
 const PROB_T=['Xác suất của biến cố chắc chắn bằng 1','Xác suất của biến cố không thể bằng 0','Xác suất của một biến cố bất kì luôn lớn hơn hoặc bằng 0 và nhỏ hơn hoặc bằng 1','Khi các kết quả có thể là đồng khả năng, xác suất của biến cố A bằng số kết quả thuận lợi cho A chia cho tổng số kết quả có thể'];
 const PROB_F=['Xác suất của biến cố ngẫu nhiên có thể bằng 2','Xác suất của biến cố chắc chắn bằng 0','Xác suất của biến cố không thể bằng 1','Xác suất của một biến cố có thể là số âm'];
@@ -399,7 +399,7 @@ const DICE_EV=[['là số lẻ',n=>n%2===1],['là số nguyên tố',isPrime],['
 N7b('m7-8-dice',8,'TH',r=>{
   const [h,f]=r.pick(DICE_EV),L=cardList(6,f);
   return mkF(r,{stem:`Gieo một con xúc xắc sáu mặt cân đối. Xác suất để số chấm xuất hiện trên con xúc xắc ${h} là`,correct:Q(L.length,6),cands:[Q(L.length,5),Q(1,6),Q(6-L.length,6),Q(L.length+1,6)],
-    sol:`Có 6 kết quả có thể; các kết quả thuận lợi là ${L.join('; ')} (${L.length} kết quả). Xác suất là ${fr(L.length,6)} = ${qh(Q(L.length,6))}.`});
+    sol:`Có 6 kết quả có thể; các kết quả thuận lợi là ${L.join('; ')} (${L.length} kết quả). Xác suất là ${frq(L.length,6)}.`});
 });
 N7b('m7-8-coin',8,'TH',r=>{
   const n=r.int(2,3),outs=[...Array(2**n).keys()].map(i=>[...Array(n)].map((_,j)=>(i>>j)&1)),E=[['đúng một lần xuất hiện mặt sấp',o=>o.reduce((a,b)=>a+b,0)===1],['cả hai lần đều là mặt sấp',o=>o.every(x=>x)&&n===2],['có ít nhất một lần xuất hiện mặt sấp',o=>o.some(x=>x)],['đúng hai lần xuất hiện mặt sấp',o=>o.reduce((a,b)=>a+b,0)===2],['không có lần nào xuất hiện mặt sấp',o=>!o.some(x=>x)]].filter(z=>(n===3||z[0]!=='đúng hai lần xuất hiện mặt sấp')&&(n===2||z[0]!=='cả hai lần đều là mặt sấp'));
@@ -416,9 +416,9 @@ DS7b('ds7-8-box',8,'TH',r=>{
   let a=r.int(2,8),b=r.int(2,8);const c=r.int(1,Math.min(6,a+b-1)),N=a+b+c;
   return mkDS(r,{stem:`Một hộp có ${a} viên bi đỏ, ${b} viên bi xanh và ${c} viên bi vàng (cùng kích thước, khối lượng). Lấy ngẫu nhiên một viên bi. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Có ${N} kết quả có thể xảy ra`,f:`Có 3 kết quả có thể xảy ra`,why:`Mỗi viên bi là một kết quả: ${a} + ${b} + ${c} = ${N} kết quả.`},
-    {t:`Xác suất lấy được bi đỏ là ${qh(Q(a,N))}`,f:`Xác suất lấy được bi đỏ là ${qh(Q(a,N-a))}`,why:`Có ${a} kết quả thuận lợi trên ${N} kết quả có thể: ${fr(a,N)} = ${qh(Q(a,N))}.`},
+    {t:`Xác suất lấy được bi đỏ là ${qh(Q(a,N))}`,f:`Xác suất lấy được bi đỏ là ${qh(Q(a,N-a))}`,why:`Có ${a} kết quả thuận lợi trên ${N} kết quả có thể: ${frq(a,N)}.`},
     {t:`Biến cố “Lấy được viên bi trắng” là biến cố không thể`,f:`Biến cố “Lấy được viên bi trắng” là biến cố chắc chắn`,why:`Trong hộp không có bi trắng nên biến cố này không bao giờ xảy ra.`},
-    {t:`Xác suất lấy được viên bi không phải màu vàng là ${qh(Q(N-c,N))}`,f:`Xác suất lấy được viên bi không phải màu vàng là ${qh(Q(c,N))}`,why:`Có ${a} + ${b} = ${N-c} bi không phải màu vàng nên xác suất là ${fr(N-c,N)} = ${qh(Q(N-c,N))}.`}
+    {t:`Xác suất lấy được viên bi không phải màu vàng là ${qh(Q(N-c,N))}`,f:`Xác suất lấy được viên bi không phải màu vàng là ${qh(Q(c,N))}`,why:`Có ${a} + ${b} = ${N-c} bi không phải màu vàng nên xác suất là ${frq(N-c,N)}.`}
   ],chk:()=>!qeq(Q(a,N),Q(a,N-a))&&!qeq(Q(N-c,N),Q(c,N))});
 });
 DS7b('ds7-8-exp',8,'VD',r=>{
@@ -457,7 +457,7 @@ TL7b('tl7-8-prob',8,'TH','real',r=>{
     {pts:.5,html:`Một hộp có ${a} quả cầu đỏ, ${b} quả cầu xanh và ${c} quả cầu vàng, các quả cầu có kích thước và khối lượng như nhau. Lấy ngẫu nhiên một quả cầu từ hộp. Có bao nhiêu kết quả có thể xảy ra? Các kết quả đó có đồng khả năng không?`},
     {pts:.5,html:`Tính xác suất của biến cố A: “Lấy được quả cầu màu ${c1[0]}” và biến cố B: “Lấy được quả cầu không phải màu ${c2[0]}”.`}],
     sol:[ptxt([[`Có ${a} + ${b} + ${c} = ${N} kết quả có thể.`,.25],[`Các quả cầu cùng kích thước, khối lượng nên các kết quả là đồng khả năng.`,.25]]),
-      ptxt([[`P(A) = ${fr(c1[1],N)} = ${qh(Q(c1[1],N))}`,.25],[`Có ${N-c2[1]} quả không phải màu ${c2[0]}: P(B) = ${fr(N-c2[1],N)} = ${qh(Q(N-c2[1],N))}`,.25]])]};
+      ptxt([[`P(A) = ${frq(c1[1],N)}`,.25],[`Có ${N-c2[1]} quả không phải màu ${c2[0]}: P(B) = ${frq(N-c2[1],N)}`,.25]])]};
 });
 TL7b('tl7-8-dice',8,'VD','real',r=>{
   const [h1,f1]=r.pick(DICE_EV.filter(z=>z[0]!=='lớn hơn 4')),[h2,f2]=[ 'lớn hơn 4',n=>n>4],L1=cardList(6,f1),L2=cardList(6,f2);
@@ -465,7 +465,7 @@ TL7b('tl7-8-dice',8,'VD','real',r=>{
     {pts:.5,html:`Gieo một con xúc xắc sáu mặt cân đối. Liệt kê các kết quả có thể xảy ra và các kết quả thuận lợi cho biến cố A: “Số chấm xuất hiện ${h1}”.`},
     {pts:.5,html:`Tính xác suất của biến cố A và của biến cố B: “Số chấm xuất hiện ${h2}”. Biến cố nào có xác suất lớn hơn?`}],
     sol:[ptxt([[`Các kết quả có thể: 1; 2; 3; 4; 5; 6 (6 kết quả, đồng khả năng).`,.25],[`Kết quả thuận lợi cho A: ${L1.join('; ')} (${L1.length} kết quả).`,.25]]),
-      ptxt([[`P(A) = ${fr(L1.length,6)} = ${qh(Q(L1.length,6))}; P(B) = ${fr(L2.length,6)} = ${qh(Q(L2.length,6))}`,.25],[`${L1.length===L2.length?'Hai biến cố có xác suất bằng nhau.':L1.length>L2.length?'Biến cố A có xác suất lớn hơn.':'Biến cố B có xác suất lớn hơn.'}`,.25]])],
+      ptxt([[`P(A) = ${frq(L1.length,6)}; P(B) = ${frq(L2.length,6)}`,.25],[`${L1.length===L2.length?'Hai biến cố có xác suất bằng nhau.':L1.length>L2.length?'Biến cố A có xác suất lớn hơn.':'Biến cố B có xác suất lớn hơn.'}`,.25]])],
     chk:()=>L1.length>0};
 });
 TL7b('tl7-8-exp',8,'VD','real',r=>{
@@ -524,8 +524,8 @@ N7b('m7-9-concur',9,'NB',r=>{
 N7b('m7-9-centroid',9,'TH',r=>{
   const m=r.int(1,8),L=r.pick(TRI_NAMES),A=L[0],B=L[1],C=L[2],M=r.pick(['M','N','I','K'].filter(z=>!L.includes(z))),t=r.int(0,3);
   const S=[
-    {g:`${I(A+M)} = ${3*m} cm`,q:`${I('AG'.replace('A',A))}`,a:2*m,s:`AG = ${fr(2,3)}·${A+M} = ${fr(2,3)}·${3*m} = ${2*m} (cm).`},
-    {g:`${I(A+M)} = ${3*m} cm`,q:`${I('GM'.replace('M',M))}`,a:m,s:`GM = ${fr(1,3)}·${A+M} = ${fr(1,3)}·${3*m} = ${m} (cm).`},
+    {g:`${I(A+M)} = ${3*m} cm`,q:`${I('AG'.replace('A',A))}`,a:2*m,s:`${A}G = ${fr(2,3)}·${A+M} = ${fr(2,3)}·${3*m} = ${2*m} (cm).`},
+    {g:`${I(A+M)} = ${3*m} cm`,q:`${I('GM'.replace('M',M))}`,a:m,s:`G${M} = ${fr(1,3)}·${A+M} = ${fr(1,3)}·${3*m} = ${m} (cm).`},
     {g:`${I('G'+M)} = ${m} cm`,q:`${I(A+M)}`,a:3*m,s:`${A+M} = 3·G${M} = 3·${m} = ${3*m} (cm).`},
     {g:`${I(A+'G')} = ${2*m} cm`,q:`${I('G'+M)}`,a:m,s:`G${M} = ${A}G : 2 = ${2*m} : 2 = ${m} (cm).`}][t];
   return mkNum(r,{stem:`Cho tam giác ${I(L)} có ${I(A+M)} là đường trung tuyến (${I(M)} thuộc ${I(B+C)}), ${I('G')} là trọng tâm. Biết ${S.g}. Độ dài ${S.q} là`,correct:S.a,f:v=>v+' cm',cands:[S.a*2,S.a*3,S.a+m,Math.max(1,S.a-m)],
@@ -564,7 +564,7 @@ DS7b('ds7-9-ang',9,'TH',r=>{
 });
 DS7b('ds7-9-ineq',9,'TH',r=>{
   const okT=()=>{const a=r.int(3,9),b=r.int(a,10);return[a,b,r.int(b-a+1,a+b-1)]},badT=()=>{const a=r.int(2,9),b=r.int(a,10);return r.shuffle([a,b,a+b+r.int(0,3)])};
-  const mk=()=>{const t=okT(),f=badT();return{t:`Ba đoạn thẳng có độ dài ${triStr(t)} là ba cạnh của một tam giác`,f:`Ba đoạn thẳng có độ dài ${triStr(f)} là ba cạnh của một tam giác`,why:`Tam giác tồn tại khi tổng hai cạnh bất kì lớn hơn cạnh còn lại. Bộ ${triStr(t)} thỏa mãn; bộ ${triStr(f)} không thỏa vì ${Math.min(f[0]+f[1],f[0]+f[2],f[1]+f[2])} ≤ ${Math.max(...f)} .`.replace(/ \./,'.')}};
+  const mk=()=>{const t=okT(),f=badT();return{t:`Ba đoạn thẳng có độ dài ${triStr(t)} là ba cạnh của một tam giác`,f:`Ba đoạn thẳng có độ dài ${triStr(f)} là ba cạnh của một tam giác`,why:`${[...t].sort((a,b)=>a-b).slice(0,2).join(' + ')} = ${[...t].sort((a,b)=>a-b).slice(0,2).reduce((a,b)=>a+b)} > ${Math.max(...t)} nên tổng hai cạnh bất kì lớn hơn cạnh còn lại.`,whyF:`${[...f].sort((a,b)=>a-b).slice(0,2).join(' + ')} = ${Math.min(f[0]+f[1],f[0]+f[2],f[1]+f[2])} ≤ ${Math.max(...f)} nên không thỏa mãn bất đẳng thức tam giác.`}};
   let it;do{it=[mk(),mk(),mk(),mk()]}while(new Set(it.flatMap(i=>[i.t,i.f])).size<8);
   return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau:',items:it,chk:()=>new Set(it.flatMap(i=>[i.t,i.f])).size===8});
 });
@@ -658,11 +658,11 @@ function boxSVG(a,b,c){          /* hình hộp chữ nhật ABCD.A'B'C'D' */
   s+=BXL(80,140,`${a} cm`)+BXL(168,118,`${b} cm`,'font-style="normal"')+BXL(2,98,`${c} cm`);
   return `<div class="figure">${s}</svg></div>`;
 }
-function prismSVG(a,h){          /* lăng trụ đứng tam giác ABC.A'B'C' */
+function prismSVG(a,h,u='cm'){          /* lăng trụ đứng tam giác ABC.A'B'C' */
   const P={A:[30,125],B:[150,125],C:[105,100],A1:[30,55],B1:[150,55],C1:[105,30]},L=(p,q,d)=>`<line x1="${P[p][0]}" y1="${P[p][1]}" x2="${P[q][0]}" y2="${P[q][1]}" stroke="#000" stroke-width="1.2"${d?' stroke-dasharray="4 3"':''}/>`;
   let s=`<svg class="chart" viewBox="0 0 250 150" width="250" height="150" role="img" aria-label="Hình lăng trụ đứng tam giác">`;
   [['A','B'],['B','C'],['A','A1'],['B','B1'],['C','C1'],['A1','B1'],['B1','C1'],['C1','A1']].forEach(z=>s+=L(z[0],z[1]));
-  s+=L('A','C',1)+BXL(18,132,'A')+BXL(152,138,'B')+BXL(108,112,'C')+BXL(14,52,"A'")+BXL(152,52,"B'")+BXL(108,26,"C'")+BXL(80,140,`${a} cm`)+BXL(2,92,`${h} cm`);
+  s+=L('A','C',1)+BXL(18,132,'A')+BXL(152,138,'B')+BXL(108,112,'C')+BXL(14,52,"A'")+BXL(152,52,"B'")+BXL(108,26,"C'")+BXL(80,140,`${a} ${u}`)+BXL(2,92,`${h} ${u}`);
   return `<div class="figure">${s}</svg></div>`;
 }
 const SOLID=[['hình hộp chữ nhật',6,8,12,4],['hình lập phương',6,8,12,4],['hình lăng trụ đứng tam giác',5,6,9,3],['hình lăng trụ đứng tứ giác',6,8,12,4]];
@@ -775,7 +775,7 @@ TL7b('tl7-10-box',10,'TH','real',r=>{
 TL7b('tl7-10-prism',10,'VD','real',r=>{
   const [p,q,s]=r.pick(TRI10),h=r.int(4,12);
   return{kind:'tl',title:'Hình lăng trụ đứng',parts:[
-    {pts:.5,html:`Một chiếc lều có dạng hình lăng trụ đứng với đáy là tam giác vuông có các cạnh ${p} dm, ${q} dm, ${s} dm (cạnh huyền ${s} dm) và chiều cao lăng trụ (chiều dài lều) là ${h} dm.${prismSVG(p,h)}Tính thể tích không khí chứa trong lều.`},
+    {pts:.5,html:`Một chiếc lều có dạng hình lăng trụ đứng với đáy là tam giác vuông có các cạnh ${p} dm, ${q} dm, ${s} dm (cạnh huyền ${s} dm) và chiều cao lăng trụ (chiều dài lều) là ${h} dm.${prismSVG(p,h,'dm')}Tính thể tích không khí chứa trong lều.`},
     {pts:.5,html:`Tính diện tích vải cần dùng để làm lều (gồm ba mặt bên và hai mặt đáy).`}],
     sol:[ptxt([[`Diện tích đáy: ${p}·${q} : 2 = ${p*q/2} (dm²)`,.25],[`V = ${p*q/2}·${h} = ${p*q*h/2} (dm³)`,.25]]),
       ptxt([[`S_xq = (${p} + ${q} + ${s})·${h} = ${(p+q+s)*h} (dm²)`,.25],[`S_tp = ${(p+q+s)*h} + 2·${p*q/2} = ${(p+q+s)*h+p*q} (dm²)`,.25]])],
@@ -791,15 +791,43 @@ TL7b('tl7-10-cube',10,'VD','real',r=>{
 });
 
 /* ---------- Đúng/sai mức nhận biết: phát biểu lí thuyết ---------- */
+const DS_FIX={
+ 'Nếu a/b = c/d thì a·b = c·d':'Sai. Từ a/b = c/d suy ra a·d = b·c (tích trung tỉ bằng tích ngoại tỉ), không phải a·b = c·d.',
+ 'Nếu a/b = c/d thì a + b = c + d':'Sai. Chẳng hạn 1/2 = 2/4 nhưng 1 + 2 ≠ 2 + 4.',
+ 'Nếu y tỉ lệ nghịch với x thì tỉ số y/x luôn không đổi':'Sai. y tỉ lệ nghịch với x thì tích x·y không đổi; tỉ số y/x không đổi là tính chất của tỉ lệ thuận.',
+ 'Nếu y tỉ lệ thuận với x thì tích x·y luôn không đổi':'Sai. y tỉ lệ thuận với x thì tỉ số y/x không đổi; tích x·y không đổi là tính chất của tỉ lệ nghịch.',
+ 'Hai đại lượng tỉ lệ nghịch thì khi đại lượng này tăng, đại lượng kia cũng tăng':'Sai. Với hai đại lượng tỉ lệ nghịch (hệ số dương), đại lượng này tăng bao nhiêu lần thì đại lượng kia giảm bấy nhiêu lần.',
+ 'Nếu y tỉ lệ thuận với x thì khi x tăng 2 lần, y giảm 2 lần':'Sai. y = kx nên khi x tăng 2 lần thì y cũng tăng 2 lần.',
+ 'Trong một tam giác, cạnh đối diện với góc nhỏ hơn thì lớn hơn':'Sai. Trong một tam giác, cạnh đối diện với góc nhỏ hơn thì nhỏ hơn.',
+ 'Trong tam giác vuông, một cạnh góc vuông là cạnh lớn nhất':'Sai. Góc vuông là góc lớn nhất nên cạnh huyền là cạnh lớn nhất.',
+ 'Trong hai đường xiên kẻ từ một điểm đến một đường thẳng, đường xiên nào có hình chiếu lớn hơn thì nhỏ hơn':'Sai. Đường xiên nào có hình chiếu lớn hơn thì lớn hơn.',
+ 'Trong một tam giác, độ dài một cạnh có thể lớn hơn tổng độ dài hai cạnh còn lại':'Sai. Theo bất đẳng thức tam giác, mỗi cạnh luôn nhỏ hơn tổng hai cạnh còn lại.',
+ 'Đoạn vuông góc kẻ từ một điểm đến một đường thẳng là đoạn dài nhất':'Sai. Đoạn vuông góc là đoạn ngắn nhất trong các đoạn kẻ từ điểm đó đến đường thẳng.',
+ 'Giao điểm ba đường phân giác của một tam giác cách đều ba đỉnh của tam giác':'Sai. Giao điểm ba đường phân giác cách đều ba cạnh; điểm cách đều ba đỉnh là giao điểm ba đường trung trực.',
+ 'Giao điểm ba đường trung trực của một tam giác cách đều ba cạnh của tam giác':'Sai. Giao điểm ba đường trung trực cách đều ba đỉnh; điểm cách đều ba cạnh là giao điểm ba đường phân giác.',
+ 'Trọng tâm của tam giác cách mỗi đỉnh một khoảng bằng một phần ba độ dài đường trung tuyến đi qua đỉnh đó':'Sai. Khoảng cách đó bằng hai phần ba độ dài đường trung tuyến.',
+ 'Ba đường trung tuyến của một tam giác không đồng quy':'Sai. Ba đường trung tuyến của một tam giác cùng đi qua một điểm (trọng tâm).',
+ 'Trực tâm của một tam giác luôn nằm bên trong tam giác':'Sai. Trực tâm của tam giác tù nằm bên ngoài tam giác, của tam giác vuông trùng với đỉnh góc vuông.',
+ 'Đường trung tuyến của tam giác là đoạn thẳng kẻ từ một đỉnh vuông góc với cạnh đối diện':'Sai. Đó là đường cao; đường trung tuyến nối một đỉnh với trung điểm cạnh đối diện.',
+ 'Đường cao của tam giác là đoạn thẳng nối một đỉnh với trung điểm của cạnh đối diện':'Sai. Đó là đường trung tuyến; đường cao là đoạn vuông góc kẻ từ một đỉnh đến đường thẳng chứa cạnh đối diện.',
+ 'Đường trung trực của một đoạn thẳng là đường thẳng đi qua một đầu mút và vuông góc với đoạn thẳng':'Sai. Đường trung trực vuông góc với đoạn thẳng tại trung điểm của nó.',
+ 'Mỗi tam giác chỉ có đúng một đường trung tuyến':'Sai. Mỗi tam giác có ba đường trung tuyến.',
+ 'Hình lập phương có 8 mặt':'Sai. Hình lập phương có 6 mặt (và 8 đỉnh).',
+ 'Hình lăng trụ đứng tam giác có 6 mặt':'Sai. Hình lăng trụ đứng tam giác có 5 mặt: 2 mặt đáy và 3 mặt bên.',
+ 'Diện tích xung quanh của hình lăng trụ đứng bằng diện tích đáy nhân với chiều cao':'Sai. Diện tích xung quanh bằng chu vi đáy nhân với chiều cao; diện tích đáy nhân chiều cao là thể tích.',
+ 'Thể tích hình lăng trụ đứng bằng chu vi đáy nhân với chiều cao':'Sai. Thể tích bằng diện tích đáy nhân với chiều cao; chu vi đáy nhân chiều cao là diện tích xung quanh.',
+ 'Hình hộp chữ nhật có 10 cạnh':'Sai. Hình hộp chữ nhật có 12 cạnh.'};
+const dsFixKind=x=>{const m=x.match(/^(.*) là hai đại lượng tỉ lệ (thuận|nghịch)$/);if(!m)return '';const ok=m[2]==='thuận'?'nghịch':'thuận';return `Sai. ${m[1].charAt(0).toUpperCase()+m[1].slice(1)} là hai đại lượng tỉ lệ ${ok}.`};
 function dsStmt(r,Tp,Fp,stem){
   const t=r.shuffle(Tp).slice(0,4),f=r.shuffle(Fp);
   const F=[...f];while(F.length<4)F.push(...r.shuffle(Fp));
-  return mkDS(r,{stem:stem||'Xét tính đúng sai của các khẳng định sau:',items:t.map((x,i)=>({t:x+'.',f:F[i]+'.',why:`Khẳng định đúng là: “${x}”.`})),chk:()=>t.length===4&&new Set(t.concat(F.slice(0,4))).size===8});
+  /* lời giải ý sai phải nói đúng điều sai trong chính câu đó (không lấy một câu đúng khác ghép vào) */
+  return mkDS(r,{stem:stem||'Xét tính đúng sai của các khẳng định sau:',items:t.map((x,i)=>({t:x+'.',f:F[i]+'.',why:'Đây là kết luận trong bài học.',whyF:DS_FIX[F[i]]||dsFixKind(F[i])})),chk:()=>t.length===4&&new Set(t.concat(F.slice(0,4))).size===8&&F.slice(0,4).every(x=>DS_FIX[x]||dsFixKind(x))});
 }
 DS7b('ds7-6-kind',6,'NB',r=>dsStmt(r,[...THEO6_T,...KIND_THUAN.map(x=>x+' là hai đại lượng tỉ lệ thuận'),...KIND_NGHICH.map(x=>x+' là hai đại lượng tỉ lệ nghịch')],[...THEO6_F,...KIND_NGHICH.map(x=>x+' là hai đại lượng tỉ lệ thuận'),...KIND_THUAN.map(x=>x+' là hai đại lượng tỉ lệ nghịch')]));
 DS7b('ds7-7-def',7,'NB',r=>{
   const T=r.shuffle(POLY_T).slice(0,4),F=r.shuffle(POLY_F).slice(0,4);
-  return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau (đa thức một biến là tổng của những đơn thức của cùng một biến):',items:T.map((x,i)=>({t:`${x} là một đa thức một biến`,f:`${F[i]} là một đa thức một biến`,why:`${x} là đa thức một biến; ${F[i]} không phải (có biến ở mẫu, dưới dấu căn hoặc có hơn một biến).`})),chk:()=>true});
+  return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau (đa thức một biến là tổng của những đơn thức của cùng một biến):',items:T.map((x,i)=>({t:`${x} là một đa thức một biến`,f:`${F[i]} là một đa thức một biến`,why:`${x} là tổng của những đơn thức của cùng một biến nên là đa thức một biến.`,whyF:`${F[i]} không phải đa thức một biến (${/class="fr"/.test(F[i])?'có biến ở mẫu':/√/.test(F[i])?'có biến dưới dấu căn':'có hơn một biến'}).`})),chk:()=>true});
 });
 DS7b('ds7-8-event',8,'NB',r=>{
   const bank=[[EV_SURE,'chắc chắn'],[EV_IMP,'không thể'],[EV_RAN,'ngẫu nhiên']],names=bank.map(b=>b[1]);

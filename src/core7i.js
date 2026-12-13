@@ -49,7 +49,7 @@ TLN7x('t7i-20-lin',6,'TH',[20],r=>{
     const num=x+a;if(num%c||num===0)continue;const den=num/c*d,b=den-x;if(b===a||Math.abs(b)>30)continue;
     const L=s=>`${I('x')} ${s<0?MINUS:'+'} ${Math.abs(s)}`;if(a===0||b===0)continue;
     return{kind:'tln',stem:`Tìm ${I('x')}, biết ${fr(L(a),L(b))} = ${fr(c,d)}.`,ans:x,unit:'',
-      sol:`${d}(${L(a)}) = ${c}(${L(b)}) ⇒ ${d}x ${a*d<0?MINUS:'+'} ${Math.abs(a*d)} = ${c}x ${b*c<0?MINUS:'+'} ${Math.abs(b*c)} ⇒ ${d-c}x = ${sg(b*c-a*d)} ⇒ x = ${sg(x)}.`,chk:()=>d*(x+a)===c*(x+b)}}
+      sol:`${d}(${L(a)}) = ${c===1?'':c}(${L(b)}) ⇒ ${d}x ${a*d<0?MINUS:'+'} ${Math.abs(a*d)} = ${c===1?'':c}x ${b*c<0?MINUS:'+'} ${Math.abs(b*c)} ⇒ ${d-c===1?'':d-c===-1?MINUS:sg(d-c)}x = ${sg(b*c-a*d)}${Math.abs(d-c)===1&&d-c===1?'':` ⇒ x = ${sg(x)}`}.`,chk:()=>d*(x+a)===c*(x+b)}}
 });
 DS7x('ds7i-20-prop',6,'TH',[20],r=>{
   for(;;){const a=r.int(2,9),b=r.int(2,9),k=r.int(2,5);if(a===b||gcd(a,b)!==1)continue;const c=a*k,d=b*k;
@@ -263,7 +263,7 @@ DS7x('ds7i-28-div',7,'TH',[28],r=>{
   for(;;){const a=r.nz(-3,3),Qq=rc7(r,3,-4,4),rem=r.int(-5,5),P=padd7(pmul7(Qq,[1,-a]),[rem]);if(P.length!==4)continue;
     return mkDS(r,{stem:`Cho ${PX7('P',P)}. Thực hiện phép chia ${Px7('P')} cho ${poly7([1,-a])}. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`Thương của phép chia là ${poly7(Qq)}.`,f:`Thương của phép chia là ${poly7(padd7(Qq,[0,1,0]))}.`,why:'Chia theo cột dọc.'},
-      {t:`Dư của phép chia là ${sg(rem)}.`,f:`Dư của phép chia là ${sg(rem+1)}.`,why:`P(${sg(a)}) = ${sg(rem)}.`},
+      {t:`Dư của phép chia là ${sg(rem)}.`,f:`Dư của phép chia là ${sg(rem+1)}.`,why:`Chia theo cột dọc được P(x) = (${poly7([1,-a])})(${poly7(Qq)})${rem?` ${rem<0?MINUS:'+'} ${Math.abs(rem)}`:''}, nên dư là ${sg(rem)}.`},
       {t:`${rem===0?'P(x) chia hết':'P(x) không chia hết'} cho ${poly7([1,-a])}.`,f:`${rem===0?'P(x) không chia hết':'P(x) chia hết'} cho ${poly7([1,-a])}.`,why:'Phép chia hết khi dư bằng 0.'},
       {t:`Bậc của thương là 2.`,f:`Bậc của thương là 3.`,why:'Bậc của thương = 3 − 1 = 2.'}],chk:()=>pv7(P,a)===rem})}
 });
@@ -271,14 +271,14 @@ N7x('m7i-28-check',7,'VD',[28],r=>{
   for(;;){const a=r.nz(-5,5),b=r.int(-6,6),c=r.nz(-6,6),ok=[a,b,c,-(a+b+c)];if(ok[3]===0)continue;
     const W=[...new Set([[a,b,c,-(a+b+c)+1],[a,b,c,(a+b+c)],[a,-b,c,-(a+b+c)-2],[a,b,-c,-(a+b+c)],[a,b,c,-(a+b+c)-1]].filter(w=>pv7(w,1)!==0).map(poly7))];if(W.length<3)continue;
     return mkTxt(r,{stem:`Đa thức nào sau đây chia hết cho ${I('x')} ${MINUS} 1?`,correct:poly7(ok),wrongs:W,
-      sol:`P(x) chia hết cho x − 1 khi dư P(1) = 0, tức tổng các hệ số bằng 0: ${poly7(ok)} có tổng hệ số ${a} + ${sg(b)} + ${sg(c)} + ${sg(ok[3])} = 0.`,chk:()=>pv7(ok,1)===0})}
+      sol:`Chia P(x) cho x − 1 được P(x) = (x − 1)·Q(x) + R với R là một số. Thay x = 1 được P(1) = R. Vậy P(x) chia hết cho x − 1 khi P(1) = 0, mà P(1) là tổng các hệ số: ${poly7(ok)} có tổng hệ số ${a} + ${sg(b)} + ${sg(c)} + ${sg(ok[3])} = 0.`,chk:()=>pv7(ok,1)===0})}
 });
 TL7x('tl7i-28-div2',7,'VD','alg',[28],r=>{
   const p=r.nz(-3,3),q=r.nz(-4,4),c=r.int(1,3),d=r.nz(-5,5),re=[r.int(-3,3),r.int(-5,5)],A=padd7(pmul7([1,p,q],[c,d]),re);
   const has=re[0]||re[1],R=[...re];while(R.length>1&&R[0]===0)R.shift();
   return{kind:'tl',title:'Chia đa thức một biến',parts:[{pts:.5,html:`Thực hiện phép chia ${pp7(A)} : ${pp7([1,p,q])}.`},{pts:.5,html:`Viết ${pp7(A)} dưới dạng (${poly7([1,p,q])})·${I('Q')}(${I('x')}) + ${I('R')}(${I('x')}) và tính ${I('R')}(2).`}],
     sol:[ptxt([[`Chia ${poly7([A[0],0,0,0])} cho x${sup(2)} được ${poly7([c,0])}, nhân rồi trừ; chia tiếp được ${sg(d)}.`,.25],[`Thương ${poly7([c,d])}, dư ${poly7(R)}.`,.25]]),
-      ptxt([[`${poly7(A)} = (${poly7([1,p,q])})(${poly7([c,d])})${has?` + ${pp7(R)}`:''}.`,.25],[`R(2) = ${sg(pv7(R,2))}.`,.25]])],chk:()=>A.length===4};
+      ptxt([[`${poly7(A)} = (${poly7([1,p,q])})(${poly7([c,d])})${has?(R.length>1?` + ${pp7(R)}`:` ${R[0]<0?MINUS:'+'} ${Math.abs(R[0])}`):''}.`,.25],[`R(2) = ${sg(pv7(R,2))}.`,.25]])],chk:()=>A.length===4};
 });
 
 /* ===================== Bài 29: Làm quen với biến cố ===================== */
@@ -325,7 +325,7 @@ TL7x('tl7i-29-class',8,'TH','stat',[29],r=>{
   const n=r.int(15,30),a=r.int(2,n-3);
   const E=[[`A: “Rút được thẻ ghi số nhỏ hơn ${n+1}”`,'chắc chắn'],[`B: “Rút được thẻ ghi số lớn hơn ${n}”`,'không thể'],[`C: “Rút được thẻ ghi số nhỏ hơn ${a}”`,'ngẫu nhiên'],[`D: “Rút được thẻ ghi số có hai chữ số”`,'ngẫu nhiên']];
   return{kind:'tl',title:'Làm quen với biến cố',parts:[{pts:.5,html:`Một hộp có ${n} tấm thẻ được đánh số 1, 2, …, ${n}. Rút ngẫu nhiên một tấm thẻ. Trong các biến cố sau, biến cố nào là biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên? ${E.map(e=>e[0]).join('; ')}.`},{pts:.5,html:`Liệt kê các kết quả làm cho biến cố C xảy ra.`}],
-    sol:[ptxt([[`A là biến cố chắc chắn; B là biến cố không thể.`,.25],[`C và D là các biến cố ngẫu nhiên.`,.25]]),ptxt([[`Các số nhỏ hơn ${a}: ${a>2?`1, 2, …, ${a-1}`:'1'}.`,.25],[`Có ${a-1} kết quả làm cho C xảy ra.`,.25]])],chk:()=>a>=2};
+    sol:[ptxt([[`A là biến cố chắc chắn; B là biến cố không thể.`,.25],[`C và D là các biến cố ngẫu nhiên.`,.25]]),ptxt([[`Các số nhỏ hơn ${a}: ${a>4?`1, 2, …, ${a-1}`:[...Array(a-1)].map((_,i)=>i+1).join(', ')}.`,.25],[`Có ${a-1} kết quả làm cho C xảy ra.`,.25]])],chk:()=>a>=2};
 });
 N7x('m7i-29-many',8,'TH',[29],r=>{
   const L=r.shuffle([['Ngày mai trời mưa',0],['Mặt trời mọc ở hướng đông',1],['Gieo xúc xắc được 7 chấm',2],['Gieo xúc xắc được số chấm lẻ',0],['Một năm có 12 tháng',1],['Bạn An đạt điểm 10 trong bài kiểm tra tới',0],['Nước sôi ở 20 °C trong điều kiện bình thường',2],['Tung đồng xu được mặt ngửa',0]]).slice(0,5);

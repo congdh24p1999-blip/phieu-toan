@@ -167,6 +167,17 @@ LX('ds',7,5,'ds7r-5-dec','TH',r=>{const P=r.pick(L7_PER),D=l3Dec(P[0],P[1]),wron
 LX('tl',7,5,'tl7r-5-cmp','TH',r=>{const [A,B]=lxPick(r,L7_PER,2),dA=l3Dec(...A),dB=l3Dec(...B),dg=l3Digs(A[0],A[1],6),up=r.chance(.5),yv=+dg.slice(0,2)+(up?1:0),y='0,'+String(yv).padStart(2,'0');
   return lxTL('Số thập phân vô hạn tuần hoàn',[`Viết các phân số ${fr(...A)} và ${fr(...B)} dưới dạng số thập phân và chỉ ra chu kì của mỗi số.`,`So sánh hai số ${fr(...A)} và ${y}.`],
     [[`${fr(...A)} = ${dA}, chu kì ${dA.match(/\((\d+)\)/)[1]}.`,`${fr(...B)} = ${dB}, chu kì ${dB.match(/\((\d+)\)/)[1]}.`],[`${fr(...A)} = ${dA} = 0,${dg}…`,up?`So sánh từng chữ số sau dấu phẩy: 0,${dg}… &lt; ${y} nên ${fr(...A)} &lt; ${y}.`:`So sánh từng chữ số sau dấu phẩy: 0,${dg}… &gt; ${y} nên ${fr(...A)} &gt; ${y}.`]],()=>A[1]!==B[1]||A[0]!==B[0])});
+/* Bài 9: chỉ dùng kiến thức của bài (gọi tên cặp góc, dấu hiệu nhận biết, hai đường cùng vuông góc với đường thứ ba); tính chất của hai đường song song để Bài 10 */
+LX('nlc',7,9,'m7r-9-count','NB',r=>{const t=r.int(0,2),K=['so le trong','đồng vị','trong cùng phía'][t],v=[2,4,2][t];
+  return mkNum(r,{stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}, tạo thành 8 góc (4 góc đỉnh ${I('A')}, 4 góc đỉnh ${I('B')}). Số cặp góc ${K} trong 8 góc đó là`,correct:v,cands:[1,2,3,4,6,8].filter(z=>z!==v),ok:z=>z>0,
+    sol:t===1?'Mỗi góc đỉnh A có đúng một góc đồng vị với nó ở đỉnh B, nên có 4 cặp góc đồng vị.':`Hai góc ${K} đều nằm ở phía trong hai đường thẳng a, b; ở đỉnh A có hai góc phía trong, mỗi góc tạo với đúng một góc ở đỉnh B một cặp góc ${K}, nên có 2 cặp.`,chk:()=>true})});
+LX('tln',7,9,'t7r-9-supp','TH',r=>{const a=r.int(7,17)*5;if(a===90)return T.tln['t7r-9-supp'].gen(r);
+  return{kind:'tln',stem:`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}. Biết ∠${I('A')}₁ = ${a}°, ∠${I('B')}₁ là góc đồng vị với ∠${I('A')}₁ và ∠${I('B')}₂ kề bù với ∠${I('B')}₁. Số đo ∠${I('B')}₂ bằng bao nhiêu độ thì ${I('a')} ∥ ${I('b')}?`,ans:180-a,unit:'°',
+    sol:`a ∥ b khi cặp góc đồng vị bằng nhau: ∠B₁ = ∠A₁ = ${a}°. Khi đó ∠B₂ = 180° − ∠B₁ = 180° − ${a}° = ${180-a}° (hai góc kề bù).`,chk:()=>true}});
+LX('tl',7,9,'tl7r-9-sign','TH',r=>{const a=r.int(7,17)*5;if(a===90)return T.tl['tl7r-9-sign'].gen(r);const perp=r.chance(.5);
+  return lxTL('Dấu hiệu nhận biết hai đường thẳng song song',[`Đường thẳng ${I('c')} cắt hai đường thẳng ${I('a')}, ${I('b')} lần lượt tại ${I('A')}, ${I('B')}. Biết ∠${I('A')}₁ = ${a}° và ∠${I('B')}₃ = ${a}°, trong đó ∠${I('A')}₁, ∠${I('B')}₃ là một cặp góc so le trong. Giải thích vì sao ${I('a')} ∥ ${I('b')}.`,
+    perp?`Kẻ đường thẳng ${I('d')} vuông góc với ${I('c')} tại ${I('A')} và đường thẳng ${I('e')} vuông góc với ${I('c')} tại ${I('B')}. Hai đường thẳng ${I('d')} và ${I('e')} có song song với nhau không? Vì sao?`:`Gọi ∠${I('A')}₂ là góc kề bù với ∠${I('A')}₁ và ∠${I('A')}₃ là góc đối đỉnh với ∠${I('A')}₁. Tính ∠${I('A')}₂ và ∠${I('A')}₃.`],
+    [[`∠A₁ = ∠B₃ = ${a}° và đây là một cặp góc so le trong.`,`Theo dấu hiệu nhận biết, a ∥ b.`],perp?[`d và e là hai đường thẳng phân biệt (đi qua hai điểm khác nhau A, B của c) cùng vuông góc với c.`,`Do đó d ∥ e.`]:[`∠A₂ = 180° − ${a}° = ${180-a}° (kề bù).`,`∠A₃ = ∠A₁ = ${a}° (đối đỉnh).`]],()=>true)});
 /* Bài 11: Định lí và chứng minh định lí */
 LX('tln',7,11,'t7r-11-vert','TH',r=>{const k=r.pick([2,3,4,5,8,9]),y=180/(k+1),x=k*y;
   return{kind:'tln',stem:`Hai đường thẳng ${I('xx′')} và ${I('yy′')} cắt nhau tại ${I('O')} sao cho ∠${I('xOy')} = ${k}∠${I('x′Oy')}. Tính số đo ∠${I('x′Oy′')} (đơn vị: độ).`,ans:x,unit:'°',
@@ -197,9 +208,9 @@ LX('ds',7,24,'ds7r-24-rect','TH',r=>{const p=r.int(5,15),q=r.int(2,p-1);
     {t:`Khi ${I('x')} = ${p}, ${I('y')} = ${q} thì chu vi bằng ${2*(p+q)} cm.`,f:`Khi ${I('x')} = ${p}, ${I('y')} = ${q} thì chu vi bằng ${p+q} cm.`,why:`2(${p} + ${q}) = ${2*(p+q)}.`},
     {t:`Khi ${I('x')} = ${p}, ${I('y')} = ${q} thì diện tích bằng ${p*q} cm².`,f:`Khi ${I('x')} = ${p}, ${I('y')} = ${q} thì diện tích bằng ${p*q+p} cm².`,why:`${p}·${q} = ${p*q}.`}],chk:()=>true})});
 /* Bài 26: Phép cộng và phép trừ đa thức một biến */
-LX('tl',7,26,'tl7r-26-rect','TH',r=>{const c=r.int(1,4),a=c+r.int(1,4),b=r.int(1,9),d=r.int(1,9),k=r.int(2,6);if(b===d)return T.tl['tl7r-26-rect'].gen(r);
+LX('tl',7,26,'tl7r-26-rect','TH',r=>{const c=r.int(1,4),a=c+r.int(1,4),b=r.int(1,9),d=r.int(1,9),k=r.int(2,6);/* b > d để chiều dài luôn lớn hơn chiều rộng với mọi x > 0 */if(b<=d)return T.tl['tl7r-26-rect'].gen(r);
   const L=polyH([a,b]),W=polyH([c,d]),P=polyH([2*(a+c),2*(b+d)]),H=polyH([a-c,b-d]),hv=(a-c)*k+b-d;if(hv<=0)return T.tl['tl7r-26-rect'].gen(r);
-  return lxTL('Cộng, trừ đa thức một biến',[`Một mảnh vườn hình chữ nhật có chiều dài ${L} (m) và chiều rộng ${W} (m). Viết đa thức biểu thị chu vi của mảnh vườn.`,`Viết đa thức biểu thị hiệu giữa chiều dài và chiều rộng. Tính hiệu đó khi ${I('x')} = ${k}.`],
+  return lxTL('Cộng, trừ đa thức một biến',[`Một mảnh vườn hình chữ nhật có chiều dài ${L} (m) và chiều rộng ${W} (m) với ${I('x')} > 0. Viết đa thức biểu thị chu vi của mảnh vườn.`,`Viết đa thức biểu thị hiệu giữa chiều dài và chiều rộng. Tính hiệu đó khi ${I('x')} = ${k}.`],
     [[`Chu vi = 2[(${L}) + (${W})] = 2(${polyH([a+c,b+d])})`,`= ${P} (m).`],[`(${L}) ${MINUS} (${W}) = ${H} (m).`,`Khi ${I('x')} = ${k}: ${a-c}·${k} ${b-d<0?MINUS:'+'} ${Math.abs(b-d)} = ${hv} (m).`]],()=>hv>0)});
 /* Bài 27: Phép nhân đa thức một biến */
 LX('ds',7,27,'ds7r-27-mul','TH',r=>{const a=r.int(2,9),b=r.int(2,9),c=r.int(2,9);if(a===b)return T.ds['ds7r-27-mul'].gen(r);
@@ -219,7 +230,7 @@ LX('tl',7,29,'tl7r-29-dice','TH',r=>{const k=r.pick([3,4,5]),m=l3Rng(1,6).filter
   return lxTL('Làm quen với biến cố',[`Gieo một con xúc xắc. Xét các biến cố ${I('A')}: “Số chấm xuất hiện nhỏ hơn 7”; ${I('B')}: “Số chấm xuất hiện là 7”; ${I('C')}: “Số chấm xuất hiện chia hết cho ${k}”. Mỗi biến cố trên là biến cố chắc chắn, biến cố không thể hay biến cố ngẫu nhiên?`,`Liệt kê các kết quả làm cho biến cố ${I('C')} xảy ra.`],
     [[`${I('A')} là biến cố chắc chắn (mọi mặt đều có số chấm nhỏ hơn 7); ${I('B')} là biến cố không thể.`,`${I('C')} là biến cố ngẫu nhiên vì có thể xảy ra hoặc không xảy ra.`],[`Số chấm từ 1 đến 6 chia hết cho ${k}: ${m.join('; ')}.`,`Biến cố ${I('C')} xảy ra khi xuất hiện mặt ${m.join(' chấm hoặc mặt ')} chấm.`]],()=>m.length>0)});
 /* Bài 30: Làm quen với xác suất của biến cố */
-LX('ds',7,30,'ds7r-30-card','TH',r=>{const N=2*r.int(5,15),k=r.int(1,N);
+LX('ds',7,30,'ds7r-30-card','TH',r=>{const N=2*r.int(5,15),k=r.int(2,N-1);
   return mkDS(r,{stem:`Một hộp có ${N} tấm thẻ cùng loại, được đánh số 1; 2; …; ${N}. Rút ngẫu nhiên một tấm thẻ. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Xác suất rút được thẻ ghi số ${k} bằng ${fr(1,N)}.`,f:`Xác suất rút được thẻ ghi số ${k} bằng ${fr(k,N)}.`,why:`${N} thẻ có khả năng được rút như nhau, chỉ có một thẻ ghi số ${k}.`},
     {t:`Hai biến cố “Rút được thẻ ghi số chẵn” và “Rút được thẻ ghi số lẻ” đồng khả năng.`,f:`Biến cố “Rút được thẻ ghi số chẵn” có khả năng xảy ra cao hơn biến cố “Rút được thẻ ghi số lẻ”.`,why:`Có ${N/2} số chẵn và ${N/2} số lẻ.`},

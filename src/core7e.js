@@ -18,7 +18,7 @@ TLN7('t7-1-move',1,'VD',r=>{
     const ok=Math.abs(qv(x)*100-Math.round(qv(x)*100))<1e-9;if(!ok)continue;
     const cf=q=>qv(q)===1?'':qh(q);
     return{kind:'tln',stem:`Tìm ${I('x')}, biết ${cf(a)}${I('x')} ${qv(b)<0?MINUS:'+'} ${qh(Q(Math.abs(b[0]),b[1]))} = ${cf(c)}${I('x')} ${qv(d)<0?MINUS:'+'} ${qh(Q(Math.abs(d[0]),d[1]))} (viết kết quả dưới dạng số thập phân).`,ans:qv(x),unit:'',
-      sol:`Chuyển vế: (${qh(a)} − ${qh(c)})${I('x')} = ${qp(d)} − ${qp(b)}, tức ${qh(k)}${I('x')} = ${qh(qsub(d,b))}, nên ${I('x')} = ${qh(x)} = ${fmt(qv(x))}.`,
+      sol:`Chuyển vế: (${qh(a)} − ${qh(c)})${I('x')} = ${qp(d)} − ${qp(b)}, tức ${qh(k)}${I('x')} = ${qh(qsub(d,b))}, nên ${I('x')} = ${qh(x)}${x[1]===1?'':` = ${fmt(qv(x))}`}.`,
       chk:()=>closeN(qv(a)*qv(x)+qv(b),qv(c)*qv(x)+qv(d))}}
 });
 TLN7('t7-1-shop',1,'VD',r=>{

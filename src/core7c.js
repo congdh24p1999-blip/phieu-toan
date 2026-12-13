@@ -11,7 +11,7 @@ TL7('tl7-3-bis',3,'VD','geo',r=>{
 TL7('tl7-3-conv',3,'VD','geo',r=>{
   const al=r.int(5,14)*5,be=r.int(5,14)*5;
   return{kind:'tl',title:'Dấu hiệu nhận biết hai đường thẳng song song',note:GEO_NOTE,parts:[
-    {pts:.5,html:`Cho hình vẽ, biết ${ANG('xAO')} = ${al}°, ${ANG('yBO')} = ${be}° và ${ANG('AOB')} = ${al+be}°.${zigFig()}Vẽ tia ${I('Oz')} nằm trong ${ANG('AOB')} sao cho ${ANG('AOz')} = ${al}°. Chứng minh ${I('Oz')} // ${I('Ax')}.`},
+    {pts:.5,html:`Cho hình vẽ, biết ${ANG('xAO')} = ${al}°, ${ANG('yBO')} = ${be}° và ${ANG('AOB')} = ${al+be}°.${zigFig(al,be)}Vẽ tia ${I('Oz')} nằm trong ${ANG('AOB')} sao cho ${ANG('AOz')} = ${al}°. Chứng minh ${I('Oz')} // ${I('Ax')}.`},
     {pts:.5,html:`Chứng minh ${I('a')} // ${I('b')}.`}],
     sol:[ptxt([[`${ANG('AOz')} = ${ANG('xAO')} = ${al}°, hai góc này ở vị trí so le trong.`,.25],[`Do đó ${I('Oz')} // ${I('Ax')}, tức ${I('Oz')} // ${I('a')}.`,.25]]),
       ptxt([[`${ANG('zOB')} = ${ANG('AOB')} ${MINUS} ${ANG('AOz')} = ${al+be}° ${MINUS} ${al}° = ${be}° = ${ANG('yBO')}, hai góc so le trong nên ${I('Oz')} // ${I('b')}.`,.25],[`${I('a')} và ${I('b')} cùng song song với ${I('Oz')} nên ${I('a')} // ${I('b')}.`,.25]])],

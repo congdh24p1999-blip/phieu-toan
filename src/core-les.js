@@ -148,7 +148,7 @@ LX('ds',6,42,'ds6l-42-event','NB',r=>{const n=r.int(6,12);
 /* ============================ LỚP 7 ============================ */
 /* Bài 2: Cộng, trừ, nhân, chia số hữu tỉ */
 LX('tln',7,2,'t7l-2-calc','TH',r=>{for(;;){const a=Q(r.nz(-9,9),r.pick([2,3,4,5])),b=Q(r.nz(-9,9),r.pick([2,3,4,5])),c=Q(r.nz(-9,9),r.pick([2,4])),v=qsub(qmul(a,b),c);if(![1,2,4,5,10].includes(v[1]))continue;
-  return{kind:'tln',stem:`Tính ${qh(a)} · ${qh(b).startsWith(MINUS)?'('+qh(b)+')':qh(b)} ${MINUS} ${qh(c).startsWith(MINUS)?'('+qh(c)+')':qh(c)} (viết kết quả dưới dạng số thập phân).`,ans:v[0]/v[1],unit:'',sol:`= ${qh(qmul(a,b))} ${MINUS} ${qh(c).startsWith(MINUS)?'('+qh(c)+')':qh(c)} = ${qh(v)} = ${fmt(v[0]/v[1])}.`,chk:()=>true}}});
+  return{kind:'tln',stem:`Tính ${qh(a)} · ${qh(b).startsWith(MINUS)?'('+qh(b)+')':qh(b)} ${MINUS} ${qh(c).startsWith(MINUS)?'('+qh(c)+')':qh(c)} (viết kết quả dưới dạng số thập phân).`,ans:v[0]/v[1],unit:'',sol:`= ${qh(qmul(a,b))} ${MINUS} ${qh(c).startsWith(MINUS)?'('+qh(c)+')':qh(c)} = ${qh(v)}${v[1]===1?'':` = ${fmt(v[0]/v[1])}`}.`,chk:()=>true}}});
 /* Bài 6: Số vô tỉ. Căn bậc hai số học */
 LX('nlc',7,6,'m7l-6-irr','NB',r=>{const t=r.chance(.5),sq=[4,9,16,25,36,49,64,81,100],ns=[2,3,5,6,7,8,10,11,12,13,15];
   const irr=()=>rt(r.pick(ns)),rat=()=>r.pick([rt(r.pick(sq)),'0,25',fr(1,3),'−1,5','0,(3)']);
@@ -160,8 +160,8 @@ LX('tl',7,6,'tl7l-6-sqrt','TH',r=>{const a=r.int(2,9),b=r.int(2,9),c=r.int(11,25
 /* Bài 9: Hai đường thẳng song song và dấu hiệu nhận biết */
 LX('nlc',7,9,'m7l-9-sign','NB',r=>{const k=r.pick(['so le trong','đồng vị']);
   return mkTxt(r,{stem:`Đường thẳng c cắt hai đường thẳng a, b và trong các góc tạo thành có một cặp góc ${k} bằng nhau. Khi đó`,correct:'a song song với b',wrongs:['a vuông góc với b','a cắt b','a trùng với c'],sol:`Dấu hiệu nhận biết: nếu có một cặp góc ${k} bằng nhau thì a // b.`,chk:()=>true})});
-LX('tln',7,9,'t7l-9-x','VD',r=>{for(;;){const p=r.int(2,5),q=r.int(p+1,7),x=r.int(10,30),s=r.int(0,40),v=p*x+s,u=v-q*x;if(v<=20||v>=160||u>=0&&false)continue;
-  return{kind:'tln',stem:`Đường thẳng c cắt hai đường thẳng a, b tại A và B. Hai góc so le trong tại A và B có số đo lần lượt là ${p}x + ${s}° và ${q}x ${u<0?MINUS+' '+(-u):'+ '+u}° . Tìm x để a // b.`,ans:x,unit:'',sol:`a // b khi hai góc so le trong bằng nhau: ${p}x + ${s} = ${q}x ${u<0?MINUS+' '+(-u):'+ '+u}, suy ra x = ${x}.`,chk:()=>p*x+s===q*x+u}}});
+LX('tln',7,9,'t7l-9-x','VD',r=>{for(;;){const p=r.int(2,5),q=r.int(p+1,7),x=r.int(10,30),s=r.int(1,40),v=p*x+s,u=v-q*x;if(v<=20||v>=160||u===0)continue;
+  return{kind:'tln',stem:`Đường thẳng c cắt hai đường thẳng a, b tại A và B. Hai góc so le trong tại A và B có số đo lần lượt là (${p}x + ${s})° và (${q}x ${u<0?MINUS+' '+(-u):'+ '+u})°. Tìm x để a // b.`,ans:x,unit:'',sol:`a // b khi hai góc so le trong bằng nhau: ${p}x + ${s} = ${q}x ${u<0?MINUS+' '+(-u):'+ '+u}, suy ra x = ${x}.`,chk:()=>p*x+s===q*x+u}}});
 /* Bài 13, 14: Hai tam giác bằng nhau */
 LX('tln',7,13,'t7l-13-perim','TH',r=>{const a=r.int(3,15),b=r.int(3,15),c=r.int(Math.abs(a-b)+1,a+b-1);
   return{kind:'tln',stem:`Cho ΔABC = ΔMNP, biết AB = ${a} cm, NP = ${b} cm, MP = ${c} cm. Tính chu vi tam giác ABC (đơn vị: cm).`,ans:a+b+c,unit:'cm',sol:`Các cạnh tương ứng bằng nhau: BC = NP = ${b} cm, AC = MP = ${c} cm. Chu vi: ${a} + ${b} + ${c} = ${a+b+c} (cm).`,chk:()=>true}});
