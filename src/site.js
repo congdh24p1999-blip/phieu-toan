@@ -27,9 +27,26 @@ function bugUrl(){
   $('.stagehead').appendChild(mk('buglink','Báo lỗi đề này'));
   const f=$('.foot');if(f){const s=document.createElement('span');s.className='footsep';s.textContent='Thấy câu sai hoặc chưa hợp lý?';f.appendChild(s);f.appendChild(mk('','Gửi báo lỗi →'))}
 })();
+/* Báo lỗi từng câu: mỗi câu trong đề/phiếu có link nhỏ (không in, không vào Word) gửi kèm mã đề, số câu và mã dạng câu.
+   Không cần máy chủ: dùng chung Google Form, điền sẵn ô "Thông tin đề". */
+function qBugInfo(q){
+  const sh=q.closest('.sheet'),code=sh&&sh.querySelector('.code'),b=q.querySelector('.qs b');
+  const cau=b?b.textContent.replace(/[^\d]/g,''):'?';
+  return `${bugInfo()} · ${code?'câu của mã '+code.textContent.replace(/[^\d]/g,''):'phiếu bài tập'} · câu ${cau} · dạng ${q.dataset.id}`;
+}
+function qBugLinks(){
+  if(!SITE_CFG.form)return;
+  document.querySelectorAll('#examOut .q[data-id]').forEach(q=>{
+    if(!q.dataset.id||q.querySelector('.qbug'))return;
+    const a=document.createElement('a');a.className='qbug noprint';a.textContent='Báo lỗi câu này';a.target='_blank';a.rel='noopener';a.href=SITE_CFG.form;
+    a.addEventListener('click',()=>{const t=qBugInfo(q);const u=new URLSearchParams({usp:'pp_url'});if(SITE_CFG.formInfo)u.set(SITE_CFG.formInfo,t);a.href=SITE_CFG.form+'?'+u.toString();track('bao-loi-cau');if(!SITE_CFG.formInfo)copyInfo(t)});
+    const qs=q.querySelector(".qs")||q;qs.insertBefore(a,qs.firstChild);
+  });
+}
+(function(){const o=$('#examOut');if(!o||!SITE_CFG.form)return;new MutationObserver(qBugLinks).observe(o,{childList:true});qBugLinks()})();
 /* Form chưa có ô điền sẵn: chép thông tin đề vào bộ nhớ tạm để người dùng dán vào form */
-function copyInfo(){
-  const t=bugInfo();
+function copyInfo(info){
+  const t=info||bugInfo();
   let n=$('#bugToast');if(!n){n=document.createElement('div');n.id='bugToast';n.className='bugtoast noprint';document.body.appendChild(n)}
   const show=m=>{n.textContent=m;n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),9000)};
   show('Thông tin đề: '+t+'. Hãy ghi vào ô đầu tiên của form.');

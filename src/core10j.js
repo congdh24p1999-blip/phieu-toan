@@ -117,7 +117,7 @@ DS10i('ds10j-17-param','VD',[17],r=>{
     const n=m2-m1-1,mi=m1+1;
     return mkDS(r,{stem:`Cho tam thức bậc hai ${I('f')}(${I('x')}) = ${I('x')}${sup(2)} ${MINUS} 2${I('mx')} + ${cH.startsWith(MINUS)?`(${cH})`:cH} với ${I('m')} là tham số. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`Δ′ = ${I('m')}${sup(2)}${S?` ${S>0?MINUS:'+'} ${Math.abs(S)===1?'':Math.abs(S)}${I('m')}`:''}${P?` ${P>0?'+':MINUS} ${Math.abs(P)}`:''}.`,f:`Δ′ = ${I('m')}${sup(2)}${S?` ${S>0?'+':MINUS} ${Math.abs(S)===1?'':Math.abs(S)}${I('m')}`:''}${P?` ${P>0?MINUS:'+'} ${Math.abs(P)}`:' + 1'}.`,why:`Δ′ = m² − (${cH}).`},
-      {t:`${I('f')}(${I('x')}) &gt; 0 với mọi ${I('x')} ∈ ${RR} khi và chỉ khi ${sg(m1)} &lt; ${I('m')} &lt; ${sg(m2)}.`,f:`${I('f')}(${I('x')}) &gt; 0 với mọi ${I('x')} ∈ ${RR} khi và chỉ khi ${I('m')} &lt; ${sg(m1)} hoặc ${I('m')} &gt; ${sg(m2)}.`,why:`a = 1 &gt; 0 nên f(x) &gt; 0 ∀x ⇔ Δ′ &lt; 0 ⇔ (m − ${sg(m1)})(m − ${sg(m2)}) &lt; 0.`.replace('− −','+ ')},
+      {t:`${I('f')}(${I('x')}) &gt; 0 với mọi ${I('x')} ∈ ${RR} khi và chỉ khi ${sg(m1)} &lt; ${I('m')} &lt; ${sg(m2)}.`,f:`${I('f')}(${I('x')}) &gt; 0 với mọi ${I('x')} ∈ ${RR} khi và chỉ khi ${I('m')} &lt; ${sg(m1)} hoặc ${I('m')} &gt; ${sg(m2)}.`,why:`a = 1 &gt; 0 nên f(x) &gt; 0 ∀x ⇔ Δ′ &lt; 0 ⇔ ${[m1,m2].map(v=>v?`(m ${v<0?'+':MINUS} ${Math.abs(v)})`:'m').join('')} &lt; 0.`},
       {t:`Có ${n} giá trị nguyên của ${I('m')} để ${I('f')}(${I('x')}) &gt; 0 với mọi ${I('x')} ∈ ${RR}.`,f:`Có ${n+2} giá trị nguyên của ${I('m')} để ${I('f')}(${I('x')}) &gt; 0 với mọi ${I('x')} ∈ ${RR}.`,why:`Các số nguyên trong khoảng (${sg(m1)}; ${sg(m2)}): ${n} số.`},
       {t:`Với ${I('m')} = ${sg(m2)}, phương trình ${I('f')}(${I('x')}) = 0 có nghiệm kép.`,f:`Với ${I('m')} = ${sg(m2)}, phương trình ${I('f')}(${I('x')}) = 0 vô nghiệm.`,why:`Khi m = ${sg(m2)} thì Δ′ = 0.`}],chk:()=>m2*m2-S*m2+P===0&&(mi*mi-S*mi+P<0||n===0)})}
 });
@@ -160,7 +160,7 @@ DS10i('ds10j-18-lin','TH',[18],r=>{
   for(;;){const E=sqLin10(r);if(E.ok.length!==1)continue;const bad=[E.x1,E.x2].find(x=>x<E.c);
     return mkDS(r,{stem:`Cho phương trình ${sqLinH(E)} (1). Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`Điều kiện để phương trình (1) có nghiệm là ${I('x')} ≥ ${sg(E.c)}.`,f:`Điều kiện để phương trình (1) có nghiệm là ${I('x')} ≤ ${sg(E.c)}.`,why:`Vế trái không âm nên x − ${sg(E.c)} ≥ 0.`.replace('− −','+ ')},
-      {t:`Bình phương hai vế của (1) ta được phương trình ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0.`,f:`Bình phương hai vế của (1) ta được phương trình ${xquad(1,E.x1+E.x2,E.x1*E.x2)} = 0.`,why:`${xlin(E.a,E.b)} = x² ${pm(sg(2*E.c))}x + ${E.c*E.c} ⇔ ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0.`.replace('+ 0x','').replace('− 0x','')},
+      {t:`Bình phương hai vế của (1) ta được phương trình ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0.`,f:`Bình phương hai vế của (1) ta được phương trình ${xquad(1,E.x1+E.x2,E.x1*E.x2)} = 0.`,why:`${xlin(E.a,E.b)} = ${xquad(1,-2*E.c,E.c*E.c)} ⇔ ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0.`},
       {t:`${I('x')} = ${sg(bad)} không là nghiệm của (1).`,f:`${I('x')} = ${sg(bad)} là nghiệm của (1).`,why:`${sg(bad)} &lt; ${sg(E.c)} không thoả mãn điều kiện.`},
       {t:`Phương trình (1) có đúng một nghiệm là ${I('x')} = ${sg(E.ok[0])}.`,f:`Phương trình (1) có hai nghiệm phân biệt.`,why:`Chỉ x = ${sg(E.ok[0])} thoả mãn điều kiện.`}],chk:()=>bad!==undefined})}
 });
@@ -260,10 +260,10 @@ TLN10i('t10j-21-tanO','VD',[21],r=>{
 });
 DS10i('ds10j-21-gen','TH',[21],r=>{
   for(;;){const a=r.int(-4,4),b=r.int(-4,4),[u,v]=r.pick(R5_10),k=1,M=[a+u,b+v],R2=25,c=a*a+b*b-R2,T=lnN(M[0]-a,M[1]-b,-(M[0]-a)*M[0]-(M[1]-b)*M[1]);if(k<0)continue;
-    return mkDS(r,{stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho đường tròn (${I('C')}): ${cirG(a,b,c)}. Xét tính đúng sai của các khẳng định sau:`,items:[
+    return mkDS(r,{stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho đường tròn (${I('C')}): ${cirG(a,b,c)} và điểm ${PT('M',M)}. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`(${I('C')}) có tâm ${PT('I',[a,b])}.`,f:`(${I('C')}) có tâm ${PT('I',[-a,-b])}.`.replace(cV([-a,-b]),cV([-a,-b])===cV([a,b])?cV([a+1,b]):cV([-a,-b])),why:`x² + y² − 2ax − 2by + c = 0 có tâm (a; b): I${cV([a,b])}.`},
       {t:`(${I('C')}) có bán kính bằng 5.`,f:`(${I('C')}) có bán kính bằng 25.`,why:`R = ${rt(`${a*a} + ${b*b} − (${sg(c)})`)} = 5.`},
-      {t:`Điểm ${PT('M',M)} thuộc (${I('C')}).`,f:`Điểm ${PT('M',[M[0]+1,M[1]])} thuộc (${I('C')}).`,why:`IM² = ${u*u} + ${v*v} = 25 = R².`},
+      {t:`Điểm ${I('M')} thuộc (${I('C')}).`,f:`Điểm ${I('M')} nằm ngoài (${I('C')}).`,why:`IM² = ${u*u} + ${v*v} = 25 = R² nên M thuộc (C).`},
       {t:`Tiếp tuyến của (${I('C')}) tại ${I('M')} có phương trình ${lnH(T)}.`,f:`Tiếp tuyến của (${I('C')}) tại ${I('M')} có phương trình ${lnH(lnN(-(M[1]-b),M[0]-a,(M[1]-b)*M[0]-(M[0]-a)*M[1]))}.`,why:`Tiếp tuyến tại M nhận ${Vv('IM')} = ${cV([M[0]-a,M[1]-b])} làm vectơ pháp tuyến.`}],chk:()=>onL(T,M)&&(M[0]-a)**2+(M[1]-b)**2===25})}
 });
 

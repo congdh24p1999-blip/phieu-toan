@@ -8,7 +8,7 @@ const isDec8=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9;
 const WP_NEW={
   chase:r=>{
     const x=I('x');let v1,v2,t0,t;
-    for(let i=0;i<300;i++){v1=r.pick([10,12,15,18,20,24,30,36,40]);t0=r.int(1,3);t=r.int(1,4);if((v1*t0)%t===0){v2=v1+v1*t0/t;if(v2<=90&&v2>v1)break}}
+    for(let i=0;i<300;i++){v1=r.pick([10,12,15,18,20,24]);t0=r.int(1,3);t=r.int(1,4);if((v1*t0)%t===0){v2=v1+v1*t0/t;if(v2<=90&&v2>v1)break}}
     return{kind:'chase',stem:`Một người đi xe đạp xuất phát từ A với vận tốc ${v1} km/h. Sau đó ${t0} giờ, một người đi xe máy cũng xuất phát từ A đuổi theo trên cùng con đường với vận tốc ${v2} km/h. Hỏi người đi xe máy đi trong bao lâu thì đuổi kịp người đi xe đạp?`,
       unk:`Gọi ${x} (giờ) là thời gian người đi xe máy đi đến lúc đuổi kịp (${x} > 0).`,eq:`${v2}${x} = ${v1}(${x} + ${t0})`,
       wrongs:[`${v2}${x} = ${v1}(${x} ${MINUS} ${t0})`,`${v1}${x} = ${v2}(${x} + ${t0})`,`${v2}${x} + ${v1}${x} = ${v1*t0}`,`${v2}(${x} + ${t0}) = ${v1}${x}`],

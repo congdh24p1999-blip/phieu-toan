@@ -101,7 +101,7 @@ N9('k9o-14-central',5,'NB',[14],r=>{
     sol:big?`Số đo cung nhỏ bằng số đo góc ở tâm (${n}°); số đo cung lớn bằng 360° − ${n}° = ${360-n}°.`:`Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó: ${n}°.`,chk:()=>true});
 });
 DS9('ds9o-14-chord',5,'TH',[14],r=>{
-  const R=r.int(2,12),eq=r.chance(.5),n=eq?60:90,ABh=eq?`${R}`:`${R}${rt(2)}`,dh=eq?fr(`${R}${rt(3)}`,2):fr(`${R}${rt(2)}`,2),dw=eq?fr(`${R}${rt(2)}`,2):fr(R,2);
+  const R=r.int(2,12),eq=r.chance(.5),n=eq?60:90,ABh=eq?`${R}`:`${R}${rt(2)}`,dh=eq?fr(`${R}${rt(3)}`,2):fr(`${R}${rt(2)}`,2),dw=eq?fr(`${R}${rt(2)}`,2):R%2?fr(R,2):String(R/2);
   return mkDS(r,{stem:`Cho đường tròn (${I('O')}; ${R} cm) và dây ${I('AB')} = ${ABh} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:eq?`Tam giác ${I('OAB')} là tam giác đều.`:`Tam giác ${I('OAB')} vuông cân tại ${I('O')}.`,f:eq?`Tam giác ${I('OAB')} vuông cân tại ${I('O')}.`:`Tam giác ${I('OAB')} là tam giác đều.`,why:eq?`OA = OB = AB = ${R} cm.`:`OA² + OB² = ${2*R*R} = AB² và OA = OB nên tam giác OAB vuông cân tại O.`},
     {t:`Số đo cung nhỏ ${I('AB')} bằng ${n}°.`,f:`Số đo cung nhỏ ${I('AB')} bằng ${n/2}°.`,why:`Góc ở tâm AOB = ${n}° nên cung nhỏ AB có số đo ${n}°.`},

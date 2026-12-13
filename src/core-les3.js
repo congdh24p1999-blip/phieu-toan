@@ -106,7 +106,7 @@ LX('tl',6,21,'tl6r-21-letters','TH',r=>{const Y=lxPick(r,L6_LT,4),N=lxPick(r,L6_
 /* Bài 26: Phép nhân và phép chia phân số */
 LX('nlc',6,26,'m6r-26-inv','NB',r=>{const a=r.int(2,13),b=r.int(2,13);if(gcd(a,b)!==1)return T.nlc['m6r-26-inv'].gen(r);const neg=r.chance(.5),h=(n,d)=>(neg?MINUS:'')+fr(n,d);
   return mkTxt(r,{stem:`Phân số nghịch đảo của ${h(a,b)} là`,correct:h(b,a),wrongs:[(neg?'':MINUS)+fr(b,a),(neg?'':MINUS)+fr(a,b),h(a,b)],sol:`${h(a,b)}·${h(b,a)} = 1 nên phân số nghịch đảo của ${h(a,b)} là ${h(b,a)}.`,chk:()=>a!==b})});
-LX('tln',6,26,'t6r-26-speed','TH',r=>{const [n,d]=r.pick([[1,2],[3,4],[2,3],[1,4],[5,6],[4,5],[3,5],[1,3]]),v=d*r.int(8,16),s=v*n/d;
+LX('tln',6,26,'t6r-26-speed','TH',r=>{const [n,d]=r.pick([[1,2],[3,4],[2,3],[1,4],[5,6],[4,5],[3,5],[1,3]]),v=d*r.int(Math.ceil(10/d),Math.floor(20/d)),s=v*n/d; /* xe đạp 10–20 km/h */
   return{kind:'tln',stem:`Một người đi xe đạp với vận tốc ${v} km/h trong ${fr(n,d)} giờ. Tính quãng đường người đó đi được (đơn vị: km).`,ans:s,unit:'km',sol:`Quãng đường = vận tốc · thời gian = ${v}·${fr(n,d)} = ${s} (km).`,chk:()=>Number.isInteger(s)}});
 /* Bài 27: Hai bài toán về phân số */
 LX('tl',6,27,'tl6r-27-money','TH',r=>{const [a,b]=r.pick([[1,4],[1,5],[2,5],[1,3],[3,10]]),[c,d]=r.pick([[1,2],[1,3],[2,3],[1,4],[3,4]]),T0=b*d*r.int(5,20)*10,g=T0*a/b,rest=T0-g,m=rest*c/d;
@@ -304,7 +304,7 @@ LX('ds',8,13,'ds8r-13-rect','TH',r=>{const p=r.int(3,12),d=2*r.int(4,15);if(d/2=
     {t:`${I('BD')} = ${d} cm.`,f:`${I('BD')} = ${d/2} cm.`,why:`Hai đường chéo của hình chữ nhật bằng nhau.`},
     {t:`${I('OB')} = ${d/2} cm.`,f:`${I('OB')} = ${d} cm.`,why:`${I('O')} là trung điểm của ${I('BD')}.`},
     {t:`Tam giác ${I('OAB')} cân tại ${I('O')}.`,f:`Tam giác ${I('OAB')} đều.`,why:`${I('OA')} = ${I('OB')} = ${d/2} cm ≠ ${I('AB')}.`},
-    {t:`Hình bình hành có một góc vuông là hình chữ nhật.`,f:`Hình bình hành có hai cạnh kề bằng nhau là hình chữ nhật.`,why:`Dấu hiệu nhận biết hình chữ nhật.`}],chk:()=>true})});
+    {t:`Hình bình hành có một góc vuông là hình chữ nhật.`,f:`Hình bình hành có hai cạnh kề bằng nhau là hình chữ nhật.`,why:`Dấu hiệu nhận biết hình chữ nhật.`,whyF:`Hình bình hành có hai cạnh kề bằng nhau là hình thoi, chưa chắc có góc vuông.`}],chk:()=>true})});
 /* Bài 21: Phân thức đại số */
 LX('tl',8,21,'tl8r-21-eq','TH',r=>{const k=r.int(1,9),X=I('x');
   return lxTL('Phân thức đại số',[`Tìm điều kiện xác định của phân thức ${I('P')} = ${fr(polyH([1,0,-k*k]),polyH([1,-k,0]))}.`,`Chứng tỏ rằng ${fr(polyH([1,0,-k*k]),polyH([1,-k,0]))} = ${fr(`${X} + ${k}`,X)} (với điều kiện ở câu a).`],
@@ -436,8 +436,8 @@ LX('nlc',10,23,'m10r-23-menu','TH',r=>{const a=r.int(3,7),b=r.int(2,5),c=r.int(2
 /* Bài 8: Mẫu số liệu ghép nhóm */
 const l11Grp=r=>{const lo=r.pick([20,30,40,50,150,155,160]),w=r.pick([2,5,10]),k=r.int(4,5),f=[];for(let i=0;i<k;i++)f.push(r.int(2,12));const mx=Math.max(...f);if(f.filter(x=>x===mx).length>1)return l11Grp(r);
   return{lo,w,k,f,n:f.reduce((a,b)=>a+b,0),G:f.map((_,i)=>`[${lo+i*w}; ${lo+(i+1)*w})`),im:f.indexOf(mx)}};
-LX('ds',11,8,'ds11r-8-tab','TH',r=>{const D=l11Grp(r),c2=D.lo+1.5*D.w;
-  return mkDS(r,{stem:`Thời gian (phút) hoàn thành một bài tập của một nhóm học sinh được cho trong bảng sau:${tableHTML(['Thời gian (phút)',...D.G],[['Số học sinh',...D.f]])}Xét tính đúng sai của các khẳng định sau:`,items:[
+LX('ds',11,8,'ds11r-8-tab','TH',r=>{const D=l11Grp(r),c2=D.lo+1.5*D.w,H=D.lo>=150; /* lo ≥ 150 là số đo chiều cao (cm), không phải thời gian */
+  return mkDS(r,{stem:`${H?'Chiều cao (cm) của một nhóm học sinh':'Thời gian (phút) hoàn thành một bài tập của một nhóm học sinh'} được cho trong bảng sau:${tableHTML([H?'Chiều cao (cm)':'Thời gian (phút)',...D.G],[['Số học sinh',...D.f]])}Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Cỡ mẫu bằng ${D.n}.`,f:`Cỡ mẫu bằng ${D.k}.`,why:`${D.f.join(' + ')} = ${D.n}.`},
     {t:`Độ dài mỗi nhóm bằng ${D.w}.`,f:`Độ dài mỗi nhóm bằng ${D.w*D.k}.`,why:`${D.lo+D.w} ${MINUS} ${D.lo} = ${D.w}.`},
     {t:`Giá trị đại diện của nhóm ${D.G[1]} là ${fmt(c2)}.`,f:`Giá trị đại diện của nhóm ${D.G[1]} là ${D.lo+D.w}.`,why:`Giá trị đại diện là trung điểm: (${D.lo+D.w} + ${D.lo+2*D.w}) : 2 = ${fmt(c2)}.`},
@@ -526,9 +526,9 @@ LX('tln',12,10,'t12r-10-var','VD',r=>{const lo=r.pick([0,10,20,40]),w=r.pick([2,
   return{kind:'tln',stem:`Cho mẫu số liệu ghép nhóm:${tableHTML(['Nhóm',...f.map((_,i)=>`[${lo+i*w}; ${lo+(i+1)*w})`)],[['Tần số',...f]])}Tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
     sol:`Giá trị đại diện: ${c.map(fmt).join('; ')}; cỡ mẫu ${n}. Số trung bình ${l2N(Math.round(m*1e4)/1e4)}. Phương sai ${I('s')}${sup(2)} = ${fr(1,n)}(${c.map((x,i)=>`${f[i]}·${fmt(x)}${sup(2)}`).join(' + ')}) ${MINUS} (số trung bình)${sup(2)} ≈ ${fmt(ans)}.`,chk:()=>Math.abs(c.reduce((s,x,i)=>s+f[i]*x*x,0)/n-m*m-v)<1e-9}});
 /* Bài 11: Nguyên hàm */
-LX('ds',12,11,'ds12r-11-rule','TH',r=>{const k=r.int(2,9),a=r.pick([2,3,5]),n=r.int(2,6),X=I('x'),C=I('C'),dx=`d${X}`;
+LX('ds',12,11,'ds12r-11-rule','TH',r=>{const n0=r.int(2,6),k0=r.int(2,9),k=k0===n0+1?k0+1:k0,a=r.pick([2,3,5]),n=n0,X=I('x'),C=I('C'),dx=`d${X}`;
   return mkDS(r,{stem:'Xét tính đúng sai của các khẳng định sau:',items:[
-    {t:`∫${k}${X}${sup(n)} ${dx} = ${fr(k,n+1)}${X}${sup(n+1)} + ${C}.`,f:`∫${k}${X}${sup(n)} ${dx} = ${k*n}${X}${sup(n-1)} + ${C}.`,why:`∫${X}${sup(I('α'))} ${dx} = ${fr(`${X}${sup(`${I('α')} + 1`)}`,`${I('α')} + 1`)} + ${C} và ∫${I('k')}${I('f')}(${X}) ${dx} = ${I('k')}∫${I('f')}(${X}) ${dx}.`},
+    {t:`∫${k}${X}${sup(n)} ${dx} = ${k%(n+1)?qh(Q(k,n+1)):k/(n+1)}${X}${sup(n+1)} + ${C}.`,f:`∫${k}${X}${sup(n)} ${dx} = ${k*n}${X}${sup(n-1)} + ${C}.`,why:`∫${X}${sup(I('α'))} ${dx} = ${fr(`${X}${sup(`${I('α')} + 1`)}`,`${I('α')} + 1`)} + ${C} và ∫${I('k')}${I('f')}(${X}) ${dx} = ${I('k')}∫${I('f')}(${X}) ${dx}.`},
     {t:`∫${a}${sup(X)} ${dx} = ${fr(`${a}${sup(X)}`,`ln ${a}`)} + ${C}.`,f:`∫${a}${sup(X)} ${dx} = ${a}${sup(X)}·ln ${a} + ${C}.`,why:`(${fr(`${a}${sup(X)}`,`ln ${a}`)})′ = ${a}${sup(X)}.`},
     {t:`∫(e${sup(X)} + ${k}) ${dx} = e${sup(X)} + ${k}${X} + ${C}.`,f:`∫(e${sup(X)} + ${k}) ${dx} = e${sup(X)} + ${C}.`,why:`Nguyên hàm của tổng bằng tổng các nguyên hàm; ∫${k} ${dx} = ${k}${X} + ${C}.`},
     {t:`∫cos ${X} ${dx} = sin ${X} + ${C}.`,f:`∫cos ${X} ${dx} = ${MINUS}sin ${X} + ${C}.`,why:`(sin ${X})′ = cos ${X}.`}],chk:()=>true})});

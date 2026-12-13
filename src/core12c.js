@@ -129,7 +129,7 @@ DS12('ds12-6-dot',2,'VD',[6],r=>{
       {t:`${A}·${B} = ${sg(ab)}.`,f:`${A}·${B} = ${sg(-ab)}.`,why:`${A}·${B} = ${p}·${q}·cos ${th}° = ${sg(ab)}.`},
       {t:`(${A} + ${B})${sup(2)} = ${s1}.`,f:`(${A} + ${B})${sup(2)} = ${p*p+q*q}.`,why:`(${A} + ${B})² = |${A}|² + 2${A}·${B} + |${B}|² = ${p*p} + ${2*ab<0?'('+sg(2*ab)+')':2*ab} + ${q*q} = ${s1}.`},
       {t:`|${A} ${MINUS} ${B}| = ${rt(s2)}.`.replace(rt(s2),Number.isInteger(Math.sqrt(s2))?String(Math.sqrt(s2)):rt(s2)),f:`|${A} ${MINUS} ${B}| = ${Number.isInteger(Math.sqrt(s1))?String(Math.sqrt(s1)):rt(s1)}.`,why:`|${A} − ${B}|² = ${p*p} − ${2*ab<0?'('+sg(2*ab)+')':2*ab} + ${q*q} = ${s2}.`},
-      {t:`(${A} + ${k}${B})·(${A} ${MINUS} ${B}) = ${sg(e)}.`,f:`(${A} + ${k}${B})·(${A} ${MINUS} ${B}) = ${sg(e+k*q*q)}.`,why:`(${A} + ${k}${B})·(${A} − ${B}) = |${A}|² + ${k-1}${A}·${B} − ${k}|${B}|² = ${p*p} + ${k-1}·(${sg(ab)}) − ${k*q*q} = ${sg(e)}.`}],
+      {t:`(${A} + ${k}${B})·(${A} ${MINUS} ${B}) = ${sg(e)}.`,f:`(${A} + ${k}${B})·(${A} ${MINUS} ${B}) = ${sg(e+k*q*q)}.`,why:`(${A} + ${k}${B})·(${A} − ${B}) = |${A}|² + ${k===2?'':k-1}${A}·${B} − ${k}|${B}|² = ${p*p} + ${k===2?'':(k-1)+'·'}(${sg(ab)}) − ${k*q*q} = ${sg(e)}.`}],
       chk:()=>s1!==s2&&s1!==p*p+q*q&&e!==e+k*q*q})}
 });
 TLN12('t12-6-dot',2,'VD',[6],r=>{

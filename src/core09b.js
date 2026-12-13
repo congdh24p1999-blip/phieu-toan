@@ -48,7 +48,7 @@ N9('k9-9-sum',3,'TH',[9],r=>{
 });
 N9('k9-9-ration',3,'TH',[9],r=>{
   const t=r.int(0,1);
-  if(t){const a=r.int(1,6),m=r.pick(RADS),cor=a%m===0?kr(a/m,m):fr(kr(a,m),m);return mkTxt(r,{stem:`Trục căn thức ở mẫu: ${fr(a,rt(m))} bằng`,correct:cor,wrongs:[fr(rt(m),a),kr(a,m),fr(a,m),fr(kr(a,m),a*m)].filter(x=>x!==cor),sol:`${fr(a,rt(m))} = ${fr(`${a}·${rt(m)}`,`${rt(m)}·${rt(m)}`)} = ${cor}.`,chk:()=>true})}
+  if(t){const a=r.int(1,6),m=r.pick(RADS),cor=a%m===0?kr(a/m,m):fr(kr(a,m),m);return mkTxt(r,{stem:`Trục căn thức ở mẫu: ${fr(a,rt(m))} bằng`,correct:cor,wrongs:[fr(rt(m),a),kr(a,m),a===m?fr(a,2*m):fr(a,m),fr(kr(a,m),a*m)].filter(x=>x!==cor),sol:`${fr(a,rt(m))} = ${fr(`${a}·${rt(m)}`,`${rt(m)}·${rt(m)}`)} = ${cor}.`,chk:()=>true})}
   for(;;){const p=r.int(2,7),q=r.int(1,6);if(p*p===q||!isInt(Math.sqrt(q)))continue;/* c/(√p ± √q) với q chính phương: √q = s */
     const s=Math.sqrt(q),minus=r.chance(.5),d=p-q;if(!d)continue;const c=Math.abs(d)*r.pick([1,2]);const kk=c/d;if(!isInt(kk))continue;
     /* c/(√p − s) = c(√p + s)/(p − q) = kk(√p + s) */
@@ -159,7 +159,7 @@ TLN9('t9-12-height',4,'VD',[12],r=>{
     return{kind:'tln',stem:`Bóng của một cột cờ trên mặt đất dài ${d} m, tia nắng mặt trời tạo với mặt đất một góc ${a}°. ${fig9Pole(H,d,{ang:a+'°',d:d+' m'})}Tính chiều cao của cột cờ (đơn vị: mét, làm tròn kết quả đến hàng phần mười).`,ans:v,unit:'m',sol:`Chiều cao h = ${d}·tan ${a}° ≈ ${fmt(v)} (m).`,chk:()=>true}}
 });
 TLN9('t9-12-angle',4,'VD',[11,12],r=>{
-  for(;;){const L=r.int(3,8),h=r.int(10,L*10-5)/10,a=Math.asin(h/L)*180/Math.PI,v=Math.round(a);if(Math.abs(a-v)>.45||v<15||v>75)continue;
+  for(;;){const L=r.int(3,8),h=r.int(L*7,L*10-2)/10,a=Math.asin(h/L)*180/Math.PI,v=Math.round(a);if(Math.abs(a-v)>.45||v<50||v>80)continue; /* thang dựng an toàn: 50°–80° */
     return{kind:'tln',stem:`Một chiếc thang dài ${L} m dựng vào một bức tường thẳng đứng, đầu trên của thang chạm tường ở độ cao ${fmt(h)} m. ${fig9({A:[0,h],B:[0,0],C:[Math.sqrt(L*L-h*h),0]},{segs:[['A','B'],['B','C'],['A','C']],right:[['A','B','C']],angs:[['A','C','B','?']],lens:[['A','C',L+' m'],['A','B',fmt(h)+' m']],show:[],w:190,h:150})}Tính góc tạo bởi thang và mặt đất (đơn vị: độ, làm tròn kết quả đến hàng đơn vị).`,ans:v,unit:'°',sol:`sin α = ${fr(fmt(h),L)} ⇒ α ≈ ${v}°.`,chk:()=>true}}
 });
 TL9('tl9-12-tri',4,'TH','geo',[11,12],r=>{

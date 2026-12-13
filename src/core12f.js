@@ -79,7 +79,7 @@ N12b('k12-11-trig',4,'TH',[11],r=>{
   const k=r.int(0,2),a=r.int(1,4);
   const T11=[[`tan${sup(2)} ${I('x')}`,`tan ${I('x')} ${MINUS} ${I('x')}`,[`tan ${I('x')} + ${I('x')}`,fr(`tan${sup(3)} ${I('x')}`,3),`${I('x')} ${MINUS} tan ${I('x')}`],`tan²x = ${fr(1,'cos²x')} − 1`],
     [`cot${sup(2)} ${I('x')}`,`${MINUS}cot ${I('x')} ${MINUS} ${I('x')}`,[`cot ${I('x')} ${MINUS} ${I('x')}`,`${MINUS}cot ${I('x')} + ${I('x')}`,fr(`cot${sup(3)} ${I('x')}`,3)],`cot²x = ${fr(1,'sin²x')} − 1`],
-    [`${a===1?'':a}sin${sup(2)} ${fr(I('x'),2)}`,`${fr(a,2)}(${I('x')} ${MINUS} sin ${I('x')})`,[`${fr(a,2)}(${I('x')} + sin ${I('x')})`,`${fr(a,2)}(${I('x')} ${MINUS} cos ${I('x')})`,`${a===1?'':a}cos${sup(2)} ${fr(I('x'),2)}`],`sin²(x/2) = ${fr('1 − cos x',2)}`]][k];
+    [`${a===1?'':a}sin${sup(2)} ${fr(I('x'),2)}`,`${a%2?fr(a,2):a===2?'':a/2}(${I('x')} ${MINUS} sin ${I('x')})`,[`${a%2?fr(a,2):a===2?'':a/2}(${I('x')} + sin ${I('x')})`,`${a%2?fr(a,2):a===2?'':a/2}(${I('x')} ${MINUS} cos ${I('x')})`,`${a===1?'':a}cos${sup(2)} ${fr(I('x'),2)}`],`sin²(x/2) = ${fr('1 − cos x',2)}`]][k];
   return mkTxt(r,{stem:`${ig(null,null,T11[0]+DX)} bằng`,correct:T11[1]+PLUSC,wrongs:T11[2].map(w=>w+PLUSC),sol:`Biến đổi ${T11[3]} rồi dùng bảng nguyên hàm: kết quả ${T11[1]}${PLUSC}.`,chk:()=>true});
 });
 DS12b('ds12-11-poly',4,'TH',[11],r=>{

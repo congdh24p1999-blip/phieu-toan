@@ -82,7 +82,9 @@ N8('m8-6-simpl',6,'TH',r=>{
     const ok=D==='1'?N:FR8(N,D);
     const dup=(N2,D2)=>D2==='1'?N2:FR8(N2,D2);
     const mn=(c,u,v)=>(c===1&&(u||v)?'':String(c))+u+v;
-    const wr=[dup(mn(a1,xs+yd,''),mn(b1,xd+ys,'')),dup(mn(a1+b1,xs,ys),mn(b1,xd,yd)),dup(mn(a1+1,xs,ys),mn(b1,xd,yd)),dup(N,mn(b1+1,xd,yd)),dup(mn(b1,xs,ys),mn(a1,xd,yd)),dup(mn(a1,xs,ys),mn(a1+b1,xd,yd)),dup(mn(2*a1+1,xs,ys),mn(b1,xd,yd))];
+    /* phương án nhiễu cũng ở dạng hệ số tối giản (không để "4x/2") */
+    const wr=[[a1,xs+yd,'',b1,xd+ys,''],[a1+b1,xs,ys,b1,xd,yd],[a1+1,xs,ys,b1,xd,yd],[a1,xs,ys,b1+1,xd,yd],[b1,xs,ys,a1,xd,yd],[a1,xs,ys,a1+b1,xd,yd],[2*a1+1,xs,ys,b1,xd,yd]]
+      .filter(w=>g(w[0],w[3])===1).map(([c1,u1,v1,c2,u2,v2])=>dup(mn(c1,u1,v1),mn(c2,u2,v2)));
     return mkTxt(r,{stem:`Rút gọn phân thức ${FR8(num,den)} ta được`,correct:ok,wrongs:wr,
       sol:`Chia cả tử và mẫu cho nhân tử chung ${d===1?'':d}${X8}${Math.min(m,u)>1?sup(Math.min(m,u)):''}${Y8}${Math.min(n,v)>1?sup(Math.min(n,v)):''}: ${ok}.`,
       chk:()=>p*b1===q*a1&&(sx+sy!==0||true)});

@@ -106,7 +106,7 @@ TLN9('t9-16-angle',5,'VD',[16],r=>{
 });
 /* ---------- Tự luận ---------- */
 TL9('tl9-4-frac',2,'VD','alg',[4,6],r=>{
-  const F=frac9(r),c=r.int(2,5),a=r.pick([2,3,4,5,6].filter(v=>v!==c+1)),x0=r.int(-4,5),b=-a*x0;
+  const F=frac9(r),c=r.int(2,5),a=r.pick([2,3,4,5,6].filter(v=>v!==c+1&&v!==c)),x0=r.int(-4,5),b=-a*x0;if(x0===0&&gcd(a,c)>1)return T.tl['tl9-4-frac'].gen(r); /* tránh "2x/4" */
   return{kind:'tl',title:'Phương trình và bất phương trình',parts:[{pts:.5,html:`Giải phương trình ${frac9H(F)}.`},{pts:.5,html:`Giải bất phương trình ${fr(xlin(a,b),c)} ≥ ${fr(xlin(1,-x0),c)} + ${xlin(1,-x0)}.`}],
     sol:[ptxt([[`ĐKXĐ: x ≠ ${sg(F.p)}, x ≠ ${sg(F.q)}; quy đồng và khử mẫu được ${xquad(F.A,F.B,F.C)} = 0.`,.25],[`Đối chiếu điều kiện: S = {${F.sols.map(sg).join('; ')}}.`,.25]]),
       ptxt([[`Nhân hai vế với ${c} > 0: ${xlin(a,b)} ≥ ${xlin(1,-x0)} + ${c}(${xlin(1,-x0)}) ⟺ ${a}(${xlin(1,-x0)}) ≥ ${c+1}(${xlin(1,-x0)}).`,.25],[`⟺ ${a-c-1===1?'':a-c-1===-1?MINUS:sg(a-c-1)}(${xlin(1,-x0)}) ≥ 0 ⟺ ${xlin(1,-x0)} ${a-c-1>0?'≥':'≤'} 0 ⟺ x ${a-c-1>0?'≥':'≤'} ${sg(x0)}.`,.25]])],chk:()=>a!==c+1};
@@ -152,7 +152,7 @@ DS9('ds9-2-subst',1,'TH',[2],r=>{
       {t:`Từ phương trình thứ nhất ta có ${I('x')} = ${xe(b1)}.`,f:`Từ phương trình thứ nhất ta có ${I('x')} = ${xe(-b1)}.`,why:`Chuyển ${lin3H([0,b1],['x','y']).replace(/^0x \+ /,'')} sang vế phải và đổi dấu.`},
       {t:`Thế vào phương trình thứ hai được ${lin3H([D],['y'])} = ${sg(c2-a2*c1)}.`,f:`Thế vào phương trình thứ hai được ${lin3H([b2+a2*b1],['y'])} = ${sg(c2-a2*c1)}.`,why:`${sg(a2)}(${xe(b1)}) ${b2>0?'+':MINUS} ${Math.abs(b2)===1?'':Math.abs(b2)}${I('y')} = ${sg(c2)} ⟺ ${lin3H([D],['y'])} = ${sg(c2-a2*c1)}.`},
       {t:`${I('y')} = ${sg(y0)}.`,f:`${I('y')} = ${sg(y0+1)}.`,why:`y = ${fr(sg(c2-a2*c1),sg(D))} = ${sg(y0)}.`},
-      {t:`${I('x')} = ${sg(x0)}.`,f:`${I('x')} = ${sg(x0?-x0:2)}.`,why:`x = ${sg(c1)} − ${b1<0?'('+sg(b1)+')':b1}·${y0<0?'('+sg(y0)+')':y0} = ${sg(x0)}.`}],chk:()=>x0+b1*y0===c1&&a2*x0+b2*y0===c2})}
+      {t:`${I('x')} = ${sg(x0)}.`,f:`${I('x')} = ${sg(x0?-x0:2)}.`,why:`x = ${sg(c1)} ${b1<0?'+':MINUS} ${Math.abs(b1)===1?'':Math.abs(b1)+'·'}${y0<0?'('+sg(y0)+')':y0} = ${sg(x0)}.`}],chk:()=>x0+b1*y0===c1&&a2*x0+b2*y0===c2})}
 });
 DS9('ds9-8-ops',3,'TH',[8,10],r=>{
   const [a,b]=r.pick([[2,8],[3,12],[2,18],[5,20],[3,27],[2,32],[6,24]]),[c,d]=r.pick([[50,2],[72,2],[75,3],[48,3],[98,2],[80,5]]),k=r.int(2,6),m=r.int(2,5);

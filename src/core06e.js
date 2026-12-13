@@ -184,7 +184,7 @@ TLN6x('t6x-18-sq',4,'TH',[18,20],r=>{
     :{kind:'tln',stem:`Một hình vuông có diện tích ${a*a} cm². Tính chu vi hình vuông đó (đơn vị: cm).`,ans:P,unit:'cm',sol:`${a}·${a} = ${a*a} nên cạnh là ${a} cm. Chu vi: 4·${a} = ${P} (cm).`,chk:()=>true};
 });
 TL6x('tl6x-18-hex',4,'VD','real',[18,20],r=>{
-  const a=r.int(2,6)*10,S=r.int(40,90)*10,p=r.pick([15,20,25,30]);
+  const a=r.int(2,6)*10,S=Math.round(a*a*Math.sqrt(3)/40)*10,p=r.pick([15,20,25,30]); /* diện tích tam giác đều cạnh a ≈ a²√3/4 */
   return{kind:'tl',title:'Lục giác đều trong thực tiễn',parts:[{pts:.5,html:`Một mặt bàn hình lục giác đều được ghép từ sáu tấm gỗ hình tam giác đều cạnh ${a} cm. Tính chu vi mặt bàn và độ dài đường chéo chính của mặt bàn.`},{pts:.5,html:`Mỗi tấm gỗ tam giác đều có diện tích khoảng ${nv(S)} cm². Người ta sơn mặt bàn với giá ${p} đồng mỗi xăng-ti-mét vuông. Tính số tiền sơn mặt bàn.`}],
     sol:[ptxt([[`Cạnh mặt bàn bằng cạnh tam giác đều: ${a} cm. Chu vi: 6·${a} = ${6*a} (cm).`,.25],[`Đường chéo chính gồm hai cạnh tam giác đều: 2·${a} = ${2*a} (cm).`,.25]]),
       ptxt([[`Diện tích mặt bàn: 6·${nv(S)} = ${nv(6*S)} (cm²).`,.25],[`Tiền sơn: ${nv(6*S)}·${p} = ${nv(6*S*p)} (đồng).`,.25]])],chk:()=>true};

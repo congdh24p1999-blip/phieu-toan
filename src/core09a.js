@@ -62,7 +62,7 @@ N9('k9-2-param',1,'VD',[2],r=>{
 DS9('ds9-2-sys',1,'TH',[1,2],r=>{
   for(;;){const S=sysR(r,{easy:true}),[a1,b1,c1]=S.E1,[a2,b2,c2]=S.E2,P=ptW([S.x0,S.y0]).find(q=>a1*q[0]+b1*q[1]!==c1);if(!P)continue;
   return mkDS(r,{stem:`Cho hệ phương trình ${sys9(S.E1,S.E2)}. Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`Cặp số ${pr9([S.x0,S.y0])} là một nghiệm của phương trình thứ nhất.`,f:`Cặp số ${pr9(P)} là một nghiệm của phương trình thứ nhất.`,why:`${sg(a1*S.x0+b1*S.y0)} = ${sg(c1)}.`,fixed:a1*P[0]+b1*P[1]!==c1?undefined:true},
+    {t:`Cặp số ${pr9([S.x0,S.y0])} là một nghiệm của phương trình thứ nhất.`,f:`Cặp số ${pr9(P)} là một nghiệm của phương trình thứ nhất.`,why:`Thay ${I('x')} = ${sg(S.x0)}, ${I('y')} = ${sg(S.y0)} vào vế trái được ${sg(c1)}, bằng vế phải.`,whyF:`Thay ${I('x')} = ${sg(P[0])}, ${I('y')} = ${sg(P[1])} vào vế trái được ${sg(a1*P[0]+b1*P[1])} ≠ ${sg(c1)}.`,fixed:a1*P[0]+b1*P[1]!==c1?undefined:true},
     {t:`Hệ phương trình có nghiệm duy nhất.`,f:`Hệ phương trình vô nghiệm.`,why:`Hệ số của x, y ở hai phương trình không tỉ lệ (${pp10(`${sg(a1)}·${sg(b2)}`)} ≠ ${pp10(`${sg(b1)}·${sg(a2)}`)}).`},
     {t:`Nghiệm của hệ là ${pr9([S.x0,S.y0])}.`,f:`Nghiệm của hệ là ${pr9([S.y0,S.x0])===pr9([S.x0,S.y0])?pr9([S.x0+1,S.y0]):pr9([S.y0,S.x0])}.`,why:`Giải bằng phương pháp thế hoặc cộng đại số.`},
     {t:`Nếu (${I('x')}; ${I('y')}) là nghiệm của hệ thì ${I('x')} + ${I('y')} = ${sg(S.x0+S.y0)}.`,f:`Nếu (${I('x')}; ${I('y')}) là nghiệm của hệ thì ${I('x')} + ${I('y')} = ${sg(S.x0+S.y0+2)}.`,why:`x + y = ${sg(S.x0)} + ${pp10('+ '+sg(S.y0)).slice(2)} = ${sg(S.x0+S.y0)}.`}],chk:()=>a1*P[0]+b1*P[1]!==c1})}
@@ -217,7 +217,7 @@ DS9('ds9-6-ineq',2,'TH',[5,6],r=>{
 });
 TLN9('t9-6-int',2,'TH',[6],r=>{
   const a=r.pick([2,3,4,5]),b=r.int(1,30),lo=1;const t=b/a,cnt=isInt(t)?t:Math.floor(t);/* a x ≤ b, nghiệm nguyên dương */
-  return{kind:'tln',stem:`Bất phương trình ${a}${I('x')} ${MINUS} ${b} ≤ 0 có bao nhiêu nghiệm nguyên dương?`,ans:cnt,unit:'',sol:`${a}x − ${b} ≤ 0 ⟺ x ≤ ${qh(Q(b,a))}. Các số nguyên dương thoả mãn: 1, 2, ..., ${cnt} (có ${cnt} số).`,chk:()=>lo===1};
+  return{kind:'tln',stem:`Bất phương trình ${a}${I('x')} ${MINUS} ${b} ≤ 0 có bao nhiêu nghiệm nguyên dương?`,ans:cnt,unit:'',sol:`${a}x − ${b} ≤ 0 ⟺ x ≤ ${qh(Q(b,a))}. ${cnt===0?'Không có số nguyên dương nào thoả mãn.':cnt===1?'Chỉ có số nguyên dương 1 thoả mãn.':`Các số nguyên dương thoả mãn: ${cnt<=4?[...Array(cnt).keys()].map(i=>i+1).join(', '):`1, 2, ..., ${cnt}`} (có ${cnt} số).`}`,chk:()=>lo===1};
 });
 TLN9('t9-6-real',2,'VD',[6],r=>{
   for(;;){const n=r.int(3,6),k=r.int(2,3),T=r.pick([7,8]),s=r.int(n*5,n*8),x=T*(n+k)-s;if(x<=0||x>10*k)continue;

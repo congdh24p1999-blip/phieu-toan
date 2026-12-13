@@ -86,7 +86,7 @@ LX('ds',6,21,'ds6l-21-axis','NB',r=>mkDS(r,{stem:'Xét tính đúng sai của c�
   {t:'Đường thẳng đi qua hai đỉnh đối diện là trục đối xứng của hình thoi.',f:'Đường thẳng đi qua hai đỉnh đối diện không là trục đối xứng của hình thoi.',why:'Hai đường chéo của hình thoi là hai trục đối xứng.'},
   {t:'Hình bình hành (không là hình chữ nhật, không là hình thoi) không có trục đối xứng.',f:'Mọi hình bình hành đều có hai trục đối xứng.',why:'Hình bình hành nói chung không có trục đối xứng.'}],chk:()=>true}));
 /* Bài 23: Mở rộng phân số. Phân số bằng nhau */
-LX('tln',6,23,'t6l-23-x','TH',r=>{const b=r.int(2,9),d=r.int(2,6),a=r.nz(-9,9),c=a*d;
+LX('tln',6,23,'t6l-23-x','TH',r=>{const b=r.int(2,9),d=r.int(2,6),a=r.nz(-9,9),c=a*d;if(a%b===0)return T.tln['t6l-23-x'].gen(r);
   return{kind:'tln',stem:`Tìm số nguyên x, biết ${fr(sg(a),b)} = ${fr(I('x'),b*d)}.`,ans:c,unit:'',sol:`${sg(a)}·${b*d} = ${b}·x nên x = ${sg(c)}.`,chk:()=>a*b*d===b*c}});
 /* Bài 25: Phép cộng, phép trừ phân số */
 LX('tln',6,25,'t6l-25-x','TH',r=>{for(;;){const p=Q(r.nz(-9,9),r.pick([2,3,4,6])),q=Q(r.nz(-9,9),r.pick([2,4,8])),x=qadd(p,q);if(![1,2,4].includes(Math.abs(x[1])))continue;
@@ -214,7 +214,7 @@ LX('tln',8,12,'t8l-12-diff','TH',r=>{const d=r.int(2,8)*10,A=(180+d)/2;
   return{kind:'tln',stem:`Hình bình hành ABCD có ∠ A ${MINUS} ∠ B = ${d}°. Tính số đo góc C (đơn vị: độ).`,ans:A,unit:'°',sol:`∠ A + ∠ B = 180°, ∠ A ${MINUS} ∠ B = ${d}° nên ∠ A = ${A}°; ∠ C = ∠ A = ${A}°.`,chk:()=>true}});
 LX('tln',8,12,'t8l-12-perim','TH',r=>{const a=r.int(5,20),b=r.int(3,a-1);
   return{kind:'tln',stem:`Hình bình hành ABCD có chu vi ${2*(a+b)} cm và AB = ${a} cm. Tính độ dài cạnh BC (đơn vị: cm).`,ans:b,unit:'cm',sol:`AB + BC = ${2*(a+b)} : 2 = ${a+b} nên BC = ${b} cm.`,chk:()=>true}});
-LX('ds',8,12,'ds8l-12-prop','TH',r=>{const a=r.int(4,15),d1=r.int(3,9)*2,A=r.int(55,80);
+LX('ds',8,12,'ds8l-12-prop','TH',r=>{const a=r.int(4,15),d1=r.int(3,9)*2,A=r.int(55,80);if(d1<a*Math.sin(A*Math.PI/180)+1)return T.ds['ds8l-12-prop'].gen(r); /* AC ≥ AB·sin D thì hình bình hành mới tồn tại */
   return mkDS(r,{stem:`Cho hình bình hành ABCD có AB = ${a} cm, ∠ D = ${A}°, hai đường chéo cắt nhau tại O và AC = ${d1} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`CD = ${a} cm.`,f:`CD = ${a+2} cm.`,why:'Các cạnh đối bằng nhau.'},{t:`OA = ${d1/2} cm.`,f:`OA = ${d1} cm.`,why:'O là trung điểm AC.'},
     {t:`∠ B = ${A}°.`,f:`∠ B = ${180-A}°.`,why:'Các góc đối bằng nhau.'},{t:`∠ A = ${180-A}°.`,f:`∠ A = ${A}°.`,why:'∠ A + ∠ D = 180°.'}],chk:()=>true})});
@@ -248,26 +248,28 @@ LX('tln',8,34,'t8l-34-sas','TH',r=>{const k=r.int(2,4),ab=r.int(3,8),ac=r.int(3,
   return{kind:'tln',stem:`Cho tam giác ABC và tam giác DEF có ∠ A = ∠ D, AB = ${ab} cm, AC = ${ac} cm, DE = ${k*ab} cm, DF = ${k*ac} cm, BC = ${bc} cm. Tính EF (đơn vị: cm).`,ans:k*bc,unit:'cm',sol:`DE/AB = DF/AC = ${k} và ∠ D = ∠ A nên ΔDEF ∽ ΔABC (c.g.c) theo tỉ số ${k}: EF = ${k}·${bc} = ${k*bc} (cm).`,chk:()=>true}});
 /* Bài 38: Hình chóp tam giác đều (Sxq = nửa chu vi đáy × trung đoạn; V = ⅓·S đáy·h) */
 const CH38=['S.ABC','S.MNP','S.DEF'];
+/* Số liệu hình chóp tam giác đều khớp nhau: S đáy = a²√3/4 (làm tròn), trung đoạn d² ≈ h² + a²/12 (sai lệch < 0,15) nên h < d. */
+const chop38=(r,a0,a1,h0,h1)=>{for(;;){const a=r.int(a0,a1)*2,h=r.int(h0,h1),dd=Math.sqrt(h*h+a*a/12),d=Math.round(dd);if(Math.abs(d-dd)<0.15&&d>h)return{a,h,d,S:Math.round(a*a*Math.sqrt(3)/4)}}};
 LX('nlc',8,38,'m8l-38-elem','NB',r=>{const t=r.int(0,2),Q=[['cạnh','6'],['mặt (kể cả mặt đáy)','4'],['đỉnh','4']][t];
   return mkTxt(r,{stem:`Hình chóp tam giác đều có bao nhiêu ${Q[0]}?`,correct:Q[1],wrongs:['3','5','6','8','9'].filter(x=>x!==Q[1]).slice(0,3),sol:'Hình chóp tam giác đều có 4 đỉnh, 6 cạnh (3 cạnh đáy, 3 cạnh bên), 4 mặt (3 mặt bên và 1 mặt đáy).',chk:()=>true})});
 LX('nlc',8,38,'m8l-38-face','NB',r=>{const t=r.chance(.5);
   return mkTxt(r,{stem:t?'Các mặt bên của hình chóp tam giác đều là':'Mặt đáy của hình chóp tam giác đều là',correct:t?'các tam giác cân bằng nhau':'một tam giác đều',wrongs:t?['các tam giác vuông','các tam giác đều có cạnh bằng cạnh đáy','các hình chữ nhật']:['một tam giác cân (không đều)','một tam giác vuông','một hình vuông'],sol:'Hình chóp tam giác đều có đáy là tam giác đều, các mặt bên là các tam giác cân bằng nhau có chung đỉnh.',chk:()=>true})});
 LX('nlc',8,38,'m8l-38-foot','NB',r=>mkTxt(r,{stem:'Chân đường cao của hình chóp tam giác đều S.ABC là',correct:'trọng tâm của tam giác ABC',wrongs:['trung điểm của cạnh BC','đỉnh A','trung điểm của đường cao SA'],sol:'Chân đường cao là trọng tâm của tam giác đều ABC (giao điểm ba đường trung tuyến).',chk:()=>true}));
-LX('nlc',8,38,'m8l-38-sxq','TH',r=>{const a=r.int(4,20),d=r.int(5,20),v=3*a*d/2;
+LX('nlc',8,38,'m8l-38-sxq','TH',r=>{const a=r.int(4,20),d=r.int(Math.max(5,Math.ceil(a/3)+1),20),v=3*a*d/2;
   return mkNum(r,{stem:`Hình chóp tam giác đều có cạnh đáy ${a} cm, trung đoạn ${d} cm. Diện tích xung quanh của hình chóp là`,correct:v,cands:[3*a*d,a*d,v/3,a*d/2],f:x=>fmt(x)+' cm²',sol:`S${sup('')}xq = ${fr(1,2)}·(3·${a})·${d} = ${fmt(v)} (cm²).`,chk:()=>true})});
 LX('nlc',8,38,'m8l-38-vol','TH',r=>{const S=r.int(4,30)*3,h=r.int(3,15),v=S*h/3;
   return mkNum(r,{stem:`Hình chóp tam giác đều có diện tích đáy ${S} cm² và chiều cao ${h} cm. Thể tích của hình chóp là`,correct:v,cands:[S*h,S*h/2,v+S,3*v/2].filter(Number.isInteger),f:x=>fmt(x)+' cm³',sol:`V = ${fr(1,3)}·${S}·${h} = ${fmt(v)} (cm³).`,chk:()=>true})});
-LX('nlc',8,38,'m8l-38-apo','TH',r=>{const a=r.int(4,16),d=r.int(5,20),S=3*a*d/2;if(!Number.isInteger(S))return T.nlc['m8l-38-apo'].gen(r);
+LX('nlc',8,38,'m8l-38-apo','TH',r=>{const a=r.int(4,16),d=r.int(Math.max(5,Math.ceil(a/3)+1),20),S=3*a*d/2;if(!Number.isInteger(S))return T.nlc['m8l-38-apo'].gen(r);
   return mkNum(r,{stem:`Hình chóp tam giác đều có cạnh đáy ${a} cm và diện tích xung quanh ${fmt(S)} cm². Độ dài trung đoạn là`,correct:d,cands:[2*d,d+2,d-2,Math.round(S/a)],f:x=>x+' cm',sol:`Trung đoạn = S${sup('')}xq : (nửa chu vi đáy) = ${fmt(S)} : ${fmt(3*a/2)} = ${d} (cm).`,chk:()=>true})});
-LX('tln',8,38,'t8l-38-sxq','TH',r=>{const a=r.int(4,30),d=r.int(4,25),v=3*a*d/2;
+LX('tln',8,38,'t8l-38-sxq','TH',r=>{const a=r.int(4,30),d=r.int(Math.max(4,Math.ceil(a/3)+1),25),v=3*a*d/2;
   return{kind:'tln',stem:`Tính diện tích xung quanh của hình chóp tam giác đều có cạnh đáy ${a} cm, trung đoạn ${d} cm (đơn vị: cm²).`,ans:v,unit:'cm²',sol:`S = ${fr(1,2)}·3·${a}·${d} = ${fmt(v)} (cm²).`,chk:()=>true}});
 LX('tln',8,38,'t8l-38-vol','TH',r=>{const S=r.int(5,40),h=r.int(2,10)*3,v=S*h/3;
   return{kind:'tln',stem:`Một hình chóp tam giác đều có diện tích đáy ${S} cm² và chiều cao ${h} cm. Tính thể tích của hình chóp (đơn vị: cm³).`,ans:v,unit:'cm³',sol:`V = ${fr(1,3)}·${S}·${h} = ${v} (cm³).`,chk:()=>true}});
 LX('tln',8,38,'t8l-38-h','TH',r=>{const S=r.int(5,40),h=r.int(2,15),v=S*h;
   return{kind:'tln',stem:`Một hình chóp tam giác đều có thể tích ${v} cm³ và diện tích đáy ${S*3} cm². Tính chiều cao của hình chóp (đơn vị: cm).`,ans:h,unit:'cm',sol:`h = 3V : S = 3·${v} : ${S*3} = ${h} (cm).`,chk:()=>true}});
-LX('tln',8,38,'t8l-38-stp','TH',r=>{const a=r.int(4,20),d=r.int(5,20),Sd=r.int(10,150),v=3*a*d/2+Sd;
+LX('tln',8,38,'t8l-38-stp','TH',r=>{const {a,d,S:Sd}=chop38(r,2,10,2,12),v=3*a*d/2+Sd;
   return{kind:'tln',stem:`Hình chóp tam giác đều có cạnh đáy ${a} cm, trung đoạn ${d} cm và diện tích đáy khoảng ${Sd} cm². Tính tổng diện tích các mặt của hình chóp (đơn vị: cm²).`,ans:v,unit:'cm²',sol:`S${sup('')}xq = ${fmt(3*a*d/2)} cm²; tổng diện tích = ${fmt(3*a*d/2)} + ${Sd} = ${fmt(v)} (cm²).`,chk:()=>true}});
-LX('tln',8,38,'t8l-38-paint','VD',r=>{const a=r.int(2,6)*10,d=r.int(3,9)*10,p=r.pick([20,25,30,40]),S=3*a*d/2/10000,cost=Math.round(S*p*1000)/1000;if(!Number.isInteger(cost*10))return T.tln['t8l-38-paint'].gen(r);
+LX('tln',8,38,'t8l-38-paint','VD',r=>{const a=r.int(2,6)*10,d=r.int(3,9)*10,p=r.pick([20,25,30,40]),S=3*a*d/2/100,cost=Math.round(S*p*1000)/1000;if(!Number.isInteger(cost*10))return T.tln['t8l-38-paint'].gen(r);
   return{kind:'tln',stem:`Một chiếc lều trại có dạng hình chóp tam giác đều (không có đáy) với cạnh đáy ${a} dm, trung đoạn ${d} dm. Người ta phủ vải các mặt bên với giá ${p} nghìn đồng/m². Tính số tiền vải (nghìn đồng).`,ans:cost,unit:'nghìn đồng',sol:`S${sup('')}xq = ${fr(1,2)}·3·${a}·${d} = ${3*a*d/2} dm² = ${fmt(S)} m²; tiền: ${fmt(S)}·${p} = ${fmt(cost)} (nghìn đồng).`,chk:()=>true}});
 LX('ds',8,38,'ds8l-38-prop','NB',r=>{const P=r.pick(CH38),[S,A,B,C]=[P[0],P[2],P[3],P[4]];
   return mkDS(r,{stem:`Cho hình chóp tam giác đều ${P}. Xét tính đúng sai của các khẳng định sau:`,items:[
@@ -275,15 +277,15 @@ LX('ds',8,38,'ds8l-38-prop','NB',r=>{const P=r.pick(CH38),[S,A,B,C]=[P[0],P[2],P
     {t:`Tam giác ${A}${B}${C} là tam giác đều.`,f:`Tam giác ${A}${B}${C} là tam giác vuông cân.`,why:'Đáy là tam giác đều.'},
     {t:'Hình chóp có 3 mặt bên.',f:'Hình chóp có 4 mặt bên.',why:'Ba mặt bên là ba tam giác cân.'},
     {t:`Mặt bên ${S}${A}${B} là tam giác cân tại ${S}.`,f:`Mặt bên ${S}${A}${B} là tam giác cân tại ${A}.`,why:`${S}${A} = ${S}${B}.`}],chk:()=>true})});
-LX('ds',8,38,'ds8l-38-calc','TH',r=>{const a=r.int(4,12)*2,d=r.int(5,15),S=r.int(10,60),h=r.int(2,8)*3;
-  return mkDS(r,{stem:`Hình chóp tam giác đều có cạnh đáy ${a} cm, trung đoạn ${d} cm, diện tích đáy ${S} cm² và chiều cao ${h} cm. Xét tính đúng sai của các khẳng định sau:`,items:[
+LX('ds',8,38,'ds8l-38-calc','TH',r=>{const {a,d,S,h}=chop38(r,2,6,2,9);if(S*h%3)return T.ds['ds8l-38-calc'].gen(r);
+  return mkDS(r,{stem:`Hình chóp tam giác đều có cạnh đáy ${a} cm, trung đoạn ${d} cm, chiều cao ${h} cm và diện tích đáy khoảng ${S} cm². Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`Nửa chu vi đáy bằng ${3*a/2} cm.`,f:`Nửa chu vi đáy bằng ${3*a} cm.`,why:`Chu vi đáy 3·${a} = ${3*a} cm.`},
     {t:`Diện tích xung quanh bằng ${3*a*d/2} cm².`,f:`Diện tích xung quanh bằng ${3*a*d} cm².`,why:'S xq = nửa chu vi đáy × trung đoạn.'},
-    {t:`Thể tích bằng ${S*h/3} cm³.`,f:`Thể tích bằng ${S*h} cm³.`,why:`V = ${fr(1,3)}·S·h.`},
-    {t:`Tổng diện tích các mặt bằng ${3*a*d/2+S} cm².`,f:`Tổng diện tích các mặt bằng ${3*a*d/2+3*S} cm².`,why:'Tổng = S xq + S đáy.'}],chk:()=>true})});
-LX('tl',8,38,'tl8l-38-tent','TH',r=>{const a=r.int(3,8)*2,d=r.int(4,10),S=r.int(15,40),h=r.int(2,6)*3;
+    {t:`Thể tích khoảng ${S*h/3} cm³.`,f:`Thể tích khoảng ${S*h} cm³.`,why:`V = ${fr(1,3)}·S·h.`},
+    {t:`Tổng diện tích các mặt khoảng ${3*a*d/2+S} cm².`,f:`Tổng diện tích các mặt khoảng ${3*a*d/2+3*S} cm².`,why:'Tổng = S xq + S đáy.'}],chk:()=>true})});
+LX('tl',8,38,'tl8l-38-tent','TH',r=>{const {a,d,S,h}=chop38(r,2,8,2,12);
   return lxTL('Hình chóp tam giác đều',[`Một khối gỗ có dạng hình chóp tam giác đều với cạnh đáy ${a} cm, trung đoạn ${d} cm. Tính diện tích xung quanh của khối gỗ.`,`Biết diện tích đáy khoảng ${S} cm² và chiều cao ${h} cm, tính thể tích khối gỗ.`],
-    [[`S xq = ${fr(1,2)}·(3·${a})·${d}`,`= ${3*a*d/2} (cm²).`],[`V = ${fr(1,3)}·${S}·${h}`,`= ${S*h/3} (cm³).`]])});
+    [[`S xq = ${fr(1,2)}·(3·${a})·${d}`,`= ${3*a*d/2} (cm²).`],[`V ≈ ${fr(1,3)}·${S}·${h}`,`≈ ${fmt(Math.round(S*h/3*10)/10)} (cm³).`]])});
 LX('tl',8,38,'tl8l-38-box','VD',r=>{const a=r.int(2,5)*10,d=r.int(2,6)*10,n=r.int(20,100),S=3*a*d/2;
   return lxTL('Hình chóp tam giác đều trong thực tế',[`Một hộp quà có dạng hình chóp tam giác đều, cạnh đáy ${a} cm, trung đoạn ${d} cm. Tính diện tích giấy cần để dán kín các mặt bên của một hộp (bỏ qua mép dán).`,`Cần làm ${n} hộp. Tính tổng diện tích giấy cần dùng (đơn vị: m²).`],
     [[`S xq = ${fr(1,2)}·3·${a}·${d}`,`= ${fmt(S)} (cm²).`],[`${n}·${fmt(S)} = ${fmt(n*S)} cm²`,`= ${fmt(n*S/10000)} m².`]])});
@@ -439,8 +441,8 @@ LX('tln',11,26,'t11l-26-par','TH',r=>{const a=r.int(2,9),b=r.int(2,9),c=r.int(2,
     sol:`C′D′ ⊥ (BCC′B′) nên BC′ ⊥ C′D′; lại có BC′ ⊥ AB. Khoảng cách giữa AB và C′D′ là BC′ = √(${b}² + ${c}²) = √${b*b+c*c} ≈ ${fmt(v)}.`,chk:()=>true}});
 LX('nlc',11,26,'m11l-26-cube','NB',r=>{const a=r.int(2,9),[q,ans,why]=r.pick([[`hai mặt phẳng ${PL7('ABB′A′')} và ${PL7('DCC′D′')}`,a,'AD vuông góc với cả hai mặt phẳng song song đó'],[`hai mặt phẳng ${PL7('ABCD')} và ${PL7('A′B′C′D′')}`,a,'AA′ vuông góc với cả hai mặt phẳng song song đó'],[`đường thẳng ${I('A′B′')} và mặt phẳng ${PL7('ABCD')}`,a,'A′B′ ∥ (ABCD) và A′A ⊥ (ABCD)'],[`đường thẳng ${I('BB′')} và mặt phẳng ${PL7('ACC′A′')}`,0,'']]);
   const v=ans||a;const isD=ans===0;
-  if(isD)return mkTxt(r,{stem:`Cho hình lập phương ${I('ABCD.A′B′C′D′')} có cạnh bằng ${a}. Khoảng cách giữa đường thẳng ${I('BB′')} và mặt phẳng ${PL7('ACC′A′')} bằng`,correct:`${fr(a+'√2',2)}`,wrongs:[`${a}√2`,`${a}`,`${fr(a,2)}`],sol:`BB′ ∥ (ACC′A′); gọi O là tâm hình vuông ABCD thì BO ⊥ (ACC′A′) nên khoảng cách bằng BO = ${fr(a+'√2',2)}.`,chk:()=>true});
-  return mkTxt(r,{stem:`Cho hình lập phương ${I('ABCD.A′B′C′D′')} có cạnh bằng ${a}. Khoảng cách giữa ${q} bằng`,correct:String(v),wrongs:[`${a}√2`,`${a}√3`,`${fr(a,2)}`],sol:`${why} nên khoảng cách bằng cạnh hình lập phương: ${a}.`,chk:()=>true})});
+  if(isD)return mkTxt(r,{stem:`Cho hình lập phương ${I('ABCD.A′B′C′D′')} có cạnh bằng ${a}. Khoảng cách giữa đường thẳng ${I('BB′')} và mặt phẳng ${PL7('ACC′A′')} bằng`,correct:`${fr(a+'√2',2)}`,wrongs:[`${a}√2`,`${a}`,a%2?fr(a,2):String(a/2)],sol:`BB′ ∥ (ACC′A′); gọi O là tâm hình vuông ABCD thì BO ⊥ (ACC′A′) nên khoảng cách bằng BO = ${fr(a+'√2',2)}.`,chk:()=>true});
+  return mkTxt(r,{stem:`Cho hình lập phương ${I('ABCD.A′B′C′D′')} có cạnh bằng ${a}. Khoảng cách giữa ${q} bằng`,correct:String(v),wrongs:[`${a}√2`,`${a}√3`,a%2?fr(a,2):String(a/2)],sol:`${why} nên khoảng cách bằng cạnh hình lập phương: ${a}.`,chk:()=>true})});
 /* Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập */
 LX('tln',11,28,'t11l-28-num','TH',r=>{const [p,q]=r.pick([[3,5],[4,6],[2,5],[3,4],[4,5],[2,7]]),N=r.int(20,60);let c=0;for(let i=1;i<=N;i++)if(i%p===0||i%q===0)c++;
   const L=p*q/gcd(p,q);
@@ -482,7 +484,7 @@ LX('nlc',11,31,'m11l-31-cube','TH',r=>{const x0=r.nz(-4,4),v=3*x0*x0;
     sol:`${fr(`x³ ${MINUS} (${sg(x0)})³`,`x ${PL(-x0)}`)} = x² ${x0<0?MINUS:'+'} ${Math.abs(x0)}x + ${x0*x0} (x ≠ ${sg(x0)}). Cho x → ${sg(x0)}: ${fp(sg(x0))} = 3·${lxDev(x0)}² = ${v}.`,chk:()=>true})});
 LX('nlc',11,31,'m11l-31-inv','TH',r=>{const x0=r.pick([2,3,4,5,-2,-3,-4,-5]);
   return mkTxt(r,{stem:`Cho hàm số ${FX} = ${fr(1,lxX)}. Giá trị ${fp(sg(x0))} (tính theo định nghĩa) bằng`,correct:lxQ(-1,x0*x0),wrongs:[lxQ(1,x0*x0),lxQ(-1,x0),lxQ(-2,x0)],
-    sol:`${fr(`f(x) ${MINUS} f(${sg(x0)})`,`x ${PL(-x0)}`)} = ${fr(`${sg(x0)} ${MINUS} x`,`${lxDev(x0)}x(x ${PL(-x0)})`)} = ${MINUS}${fr(1,`${lxDev(x0)}x`)}. Cho x → ${sg(x0)}: ${fp(sg(x0))} = ${MINUS}${fr(1,`${x0*x0}`)}.`,chk:()=>true})});
+    sol:`${fr(`f(x) ${MINUS} f(${sg(x0)})`,`x ${PL(-x0)}`)} = ${fr(`${sg(x0)} ${MINUS} x`,`${x0===1?'':x0===-1?MINUS:sg(x0)}x(x ${PL(-x0)})`)} = ${MINUS}${fr(1,`${lxDev(x0)}x`)}. Cho x → ${sg(x0)}: ${fp(sg(x0))} = ${MINUS}${fr(1,`${x0*x0}`)}.`,chk:()=>true})});
 LX('nlc',11,31,'m11l-31-defn','NB',r=>{const L=lim(`${I('x')}`,`${I('x')}${sub(0)}`),L0=lim(I('x'),'0'),x0=`${I('x')}${sub(0)}`;
   return mkTxt(r,{stem:`Cho hàm số ${lxY} = ${FX} xác định trên khoảng ${I('(a; b)')} và ${x0} ∈ ${I('(a; b)')}. Đạo hàm của hàm số tại ${x0} (nếu tồn tại) là`,correct:`${L} ${fr(`f(x) ${MINUS} f(x${sub(0)})`,`x ${MINUS} x${sub(0)}`)}`,
     wrongs:[`${L} ${fr(`f(x) + f(x${sub(0)})`,`x ${MINUS} x${sub(0)}`)}`,`${L0} ${fr(`f(x) ${MINUS} f(x${sub(0)})`,`x ${MINUS} x${sub(0)}`)}`,`${L} ${fr(`x ${MINUS} x${sub(0)}`,`f(x) ${MINUS} f(x${sub(0)})`)}`],
@@ -490,7 +492,7 @@ LX('nlc',11,31,'m11l-31-defn','NB',r=>{const L=lim(`${I('x')}`,`${I('x')}${sub(0
 LX('ds',11,31,'ds11l-31-par','TH',r=>{const a=r.nz(-2,3),b=r.int(-5,5),c=r.int(-5,5),cs=[a,b,c];let x0,x1;do{x0=r.nz(-3,3);x1=r.nz(-3,3)}while(x0===x1||lxPe(cs,x1)===2*a*x1+b);
   let x2;do{x2=r.int(-3,3)}while(x2===x0||x2===x1);const k0=2*a*x0+b,k1=2*a*x1+b,y0=lxPe(cs,x0),m=y0-k0*x0,K=2*a*x2+b;
   return mkDS(r,{stem:`Cho hàm số ${lxF(cs)}. Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`${fp(sg(x0))} = ${sg(k0)}.`,f:`${fp(sg(x0))} = ${sg(k0+a)}.`,why:`${fp(sg(x0))} = ${lim(lxX,sg(x0))} [${a}(x + ${lxDev(x0)})${b?' '+PL(b):''}] = ${sg(k0)}.`},
+    {t:`${fp(sg(x0))} = ${sg(k0)}.`,f:`${fp(sg(x0))} = ${sg(k0+a)}.`,why:`${fp(sg(x0))} = ${lim(lxX,sg(x0))} [${a===1?'':a===-1?MINUS:sg(a)}(x ${PL(x0)})${b?' '+PL(b):''}] = ${sg(k0)}.`},
     {t:`Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ ${sg(x1)} có hệ số góc bằng ${sg(k1)}.`,f:`Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ ${sg(x1)} có hệ số góc bằng ${sg(lxPe(cs,x1))}.`,why:`Hệ số góc là ${fp(sg(x1))} = ${sg(k1)} (không phải ${I('f')}(${sg(x1)}) = ${sg(lxPe(cs,x1))}).`},
     {t:`Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ ${sg(x0)} là ${lxLn(k0,m)}.`,f:`Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ ${sg(x0)} là ${lxLn(k0,m+1)}.`,why:`y = ${lxK(k0)}(x ${PL(-x0)}) ${PL(y0)}, tức ${lxLn(k0,m)}.`},
     {t:`Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ ${sg(x2)} có hệ số góc bằng ${sg(K)}.`,f:`Tiếp tuyến của đồ thị hàm số tại điểm có hoành độ ${sg(x2)} có hệ số góc bằng ${sg(K+2*a)}.`,why:`${fp(sg(x2))} = 2·${lxDev(a)}·${lxDev(x2)} ${PL(b)} = ${sg(K)}.`}],chk:()=>true})});

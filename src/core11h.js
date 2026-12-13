@@ -77,7 +77,7 @@ N11e('m11-9-composite',9,'TH',r=>{
     chk:()=>Math.abs(numd(x=>Math.pow(a*x+b,n),.4)-n*a*Math.pow(a*.4+b,n-1))<1e-3});
 });
 N11e('m11-9-trig',9,'TH',r=>{
-  const a=r.pick([2,3,4,5,-2,-3]),b=r.int(-3,3),arg=polyH([a,b]),fn=r.int(0,4),e=I('e');
+  const a=r.pick([2,3,4,5,-2,-3]),b=r.nz(-3,3), /* b ≠ 0: tránh đáp án "3/(3x)" chưa rút gọn */arg=polyH([a,b]),fn=r.int(0,4),e=I('e');
   const T9=[
     ['sin',`sin(${arg})`,`${coef(a)}cos(${arg})`,[`cos(${arg})`,`${coef(-a)}cos(${arg})`,`${coef(a)}sin(${arg})`,`${MINUS}cos(${arg})`],x=>Math.sin(a*x+b),x=>a*Math.cos(a*x+b)],
     ['cos',`cos(${arg})`,`${coef(-a)}sin(${arg})`,[`${coef(a)}sin(${arg})`,`${MINUS}sin(${arg})`,`sin(${arg})`,`${coef(a)}cos(${arg})`],x=>Math.cos(a*x+b),x=>-a*Math.sin(a*x+b)],

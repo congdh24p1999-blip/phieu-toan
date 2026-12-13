@@ -22,7 +22,7 @@ N10('k10-1-isprop',1,'NB',[1],r=>{
 /* các mệnh đề toán học có tính đúng sai tính được */
 const isPr10=n=>n>1&&[...Array(Math.floor(Math.sqrt(n))+1).keys()].slice(2).every(d=>n%d);
 function propPool(r){
-  const n=r.int(10,60),a=r.int(2,9),b=r.int(2,9),k=r.pick([2,3,5,7]),m=r.int(2,30);
+  const n=r.int(10,60),a=r.int(2,9),b0=r.int(2,9),b=b0===a?(a===9?2:a+1):b0,k=r.pick([2,3,5,7]),m=r.int(2,30);
   return[
     [`${n} là số nguyên tố`,isPr10(n)],[`${a*b} chia hết cho ${k}`,(a*b)%k===0],[`${rt(m)} là số vô tỉ`,!Number.isInteger(Math.sqrt(m))],
     [`${m} là số chính phương`,Number.isInteger(Math.sqrt(m))],[`${fr(a,b)} > ${fr(b,a)}`,a>b],[`Phương trình ${I('x')}${sup(2)} ${MINUS} ${a}${I('x')} + ${b} = 0 có nghiệm thực`,a*a-4*b>=0],
@@ -149,13 +149,13 @@ N10('k10-2-venn',1,'VD',[2],r=>{
     sol:ask===0?`n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = ${a} + ${b} − ${both} = ${tot}.`:`Số học sinh thích cả hai môn: ${a} + ${b} − ${tot} = ${both}. Số học sinh chỉ thích ${ask===1?'bóng đá':'bóng rổ'}: ${ask===1?a:b} − ${both} = ${v}.`,chk:()=>true});
 });
 DS10('ds10-2-iv',1,'TH',[2],r=>{
-  for(;;){const a=r.int(-5,0),b=a+r.int(3,6),c=r.int(a+1,b-1),d=c+r.int(2,6),A=[a,b,true,false],B=[c,d,false,true];if(d<=b)continue;
+  for(;;){const a=r.int(-5,0),b=a+r.int(3,6),c=r.int(a+1,b-2),d=c+r.int(2,6),A=[a,b,true,false],B=[c,d,false,true];if(d<=b)continue;
     const i=ivOp(A,B,0),u=ivOp(A,B,1),df=ivOp(A,B,2),zi=[...Array(41).keys()].map(t=>t-20).filter(x=>x>=a&&x<b&&x>c&&x<=d).length;
     return mkDS(r,{stem:`Cho hai tập hợp ${I('A')} = ${ivS(A)} và ${I('B')} = ${ivS(B)}. Xét tính đúng sai của các khẳng định sau:`,items:[
       {t:`${I('A')} ∩ ${I('B')} = ${i}.`,f:`${I('A')} ∩ ${I('B')} = ${ivH(c,b,[true,true])}.`,why:`Phần chung của hai tập là ${i}.`},
       {t:`${I('A')} ∪ ${I('B')} = ${u}.`,f:`${I('A')} ∪ ${I('B')} = ${ivH(a,d,[false,false])}.`,why:`Gộp hai tập: ${u}.`},
       {t:`${I('A')} \\ ${I('B')} = ${df}.`,f:`${I('A')} \\ ${I('B')} = ${ivH(a,c,[true,false])}.`,why:`Bỏ đi phần thuộc B: ${df}.`},
-      {t:`${I('A')} ∩ ${I('B')} có đúng ${zi} số nguyên.`,f:`${I('A')} ∩ ${I('B')} có đúng ${zi+1} số nguyên.`,why:`Các số nguyên x với ${sg(c)} < x < ${sg(b)}: ${zi} số.`}],
+      {t:`${I('A')} ∩ ${I('B')} có đúng ${zi} số nguyên.`,f:`${I('A')} ∩ ${I('B')} có đúng ${zi+1} số nguyên.`,why:`Các số nguyên x với ${sg(c)} < x < ${sg(b)} là ${[...Array(b-c-1).keys()].map(t=>sg(c+1+t)).join('; ')}: có ${zi} số.`}],
       chk:()=>i===ivH(c,b,[false,false])&&u===ivH(a,d,[true,true])&&df===ivH(a,c,[true,true])})}
 });
 DS10('ds10-2-venn',1,'TH',[2],r=>{

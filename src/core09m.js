@@ -64,7 +64,7 @@ TLN9b('t9-v-cone',10,'VD',[31,32],r=>{
     const h2=Math.cbrt(h1**3+4*H*H*rb**3/(R*R)),dh=h2-h1,sina=R/Math.hypot(R,H);if(h2>H-.5||rb/sina+rb>h2-.2||dh<.15)continue;
     const ans=Math.round(dh*100)/100;if(!fit4(ans))continue;
     return{kind:'tln',stem:`Một chiếc ly có phần đựng nước dạng hình nón (đỉnh ở dưới) cao ${H} cm, đường kính miệng ly ${2*R} cm. Ban đầu mực nước trong ly cao ${h1} cm tính từ đỉnh nón. Người ta thả vào ly một viên bi sắt hình cầu đường kính ${fmt(2*rb)} cm; viên bi chìm hoàn toàn và nước không tràn ra. Hỏi mực nước trong ly dâng lên bao nhiêu xăng-ti-mét so với mực nước ban đầu (bỏ qua độ dày của ly, làm tròn kết quả đến hàng phần trăm)?`,ans,
-      sol:`Khi nước cao h (tính từ đỉnh) thì bán kính mặt nước là ${fr(`${R}h`,H)}, thể tích phần nón chứa nước (kể cả bi) là ${fr(`π·${R}²·h³`,`3·${H}²`)}. Thể tích tăng thêm bằng thể tích bi ${fr(4,3)}π·${fmt(rb)}³ nên h³ = ${h1}³ + ${fr(`4·${H}²·${fmt(rb)}³`,`${R}²`)} ⇒ h ≈ ${fmt(Math.round(h2*10000)/10000)} cm. Mực nước dâng thêm ≈ ${fmt(ans)} cm.`,chk:()=>Math.abs(h2**3-h1**3-4*H*H*rb**3/(R*R))<1e-6}}
+      sol:`Khi nước cao h (tính từ đỉnh) thì bán kính mặt nước là ${((g)=>fr(`${R/g===1?'':R/g}h`,H/g))(gcd(R,H))}, thể tích phần nón chứa nước (kể cả bi) là ${fr(`π·${R}²·h³`,`3·${H}²`)}. Thể tích tăng thêm bằng thể tích bi ${fr(4,3)}π·${fmt(rb)}³ nên h³ = ${h1}³ + ${fr(`4·${H}²·${fmt(rb)}³`,`${R}²`)} ⇒ h ≈ ${fmt(Math.round(h2*10000)/10000)} cm. Mực nước dâng thêm ≈ ${fmt(ans)} cm.`,chk:()=>Math.abs(h2**3-h1**3-4*H*H*rb**3/(R*R))<1e-6}}
 });
 
 /* ---------- Trả lời ngắn: rút thẻ từ hai túi, tích là số lẻ (Lào Cai, Phần III câu 3) ---------- */
