@@ -16,7 +16,7 @@ CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
 UPDATED = '27/11/2026'
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -324,9 +324,42 @@ GUIDE = f'''
     'Không tìm thấy trang bạn cần trên Xưởng đề Toán.', 'Không tìm thấy trang', 'Trang bạn mở không tồn tại hoặc đã đổi địa chỉ.',
     NOTFOUND, noindex=True, abs_links=True), encoding='utf8')
 
+# ---------- đề ôn thi cuối học kì I (file soạn sẵn trong thư mục de-on-hk1/) ----------
+HK1_CH = {
+    6: 'Tập hợp các số tự nhiên; Tính chia hết; Số nguyên; Hình phẳng trong thực tiễn; Tính đối xứng của hình phẳng',
+    7: 'Số hữu tỉ; Số thực; Góc và đường thẳng song song; Tam giác bằng nhau; Thu thập và biểu diễn dữ liệu',
+    8: 'Đa thức; Hằng đẳng thức đáng nhớ và ứng dụng; Tứ giác; Định lí Thalès trong tam giác; Dữ liệu và biểu đồ',
+    9: 'Phương trình và hệ hai phương trình bậc nhất hai ẩn; Phương trình và bất phương trình bậc nhất một ẩn; Căn bậc hai và căn bậc ba; Hệ thức lượng trong tam giác vuông; Đường tròn',
+}
+def _hk1_sec(g):
+    cards = ''
+    for k in (1, 2):
+        f = f'de-on-hk1/Toan{g}_De{k}'
+        cards += (f'        <div class="card"><b>Toán {g} – Đề số {k}</b><p>Đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
+                  f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
+                  f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – V: {HK1_CH[g]}.</p>\n'
+            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+HK1 = """    <section id="cau-truc">
+      <h2>Cấu trúc mỗi đề</h2>
+      <div class="facts">
+        <div class="fact"><b>90 phút</b><span>thời gian làm bài</span></div>
+        <div class="fact"><b>3 điểm</b><span>Phần I: 12 câu nhiều lựa chọn</span></div>
+        <div class="fact"><b>2 điểm</b><span>Phần II: 2 câu đúng sai, mỗi câu 4 ý</span></div>
+        <div class="fact"><b>2 điểm</b><span>Phần III: 4 câu trả lời ngắn</span></div>
+        <div class="fact"><b>3 điểm</b><span>Phần IV: 3 bài tự luận</span></div>
+      </div>
+      <p>Nội dung theo sách Kết nối tri thức, gồm chương I đến chương V của mỗi lớp (phần học trong học kì I). Đáp án có bảng đáp án nhanh, lời giải từng câu, biểu điểm phần tự luận và các lỗi học sinh hay mắc. File Word mở được bằng Microsoft Word hoặc Google Docs; công thức là công thức Word, sửa trực tiếp được.</p>
+    </section>
+""" + ''.join(_hk1_sec(g) for g in (6, 7, 8, 9))
+(ROOT / 'de-on-hk1.html').write_text(page('de-on-hk1.html', 'Đề ôn thi học kì I Toán 6, 7, 8, 9 có đáp án – Xưởng đề Toán',
+    'Tải 8 đề ôn thi cuối học kì I môn Toán lớp 6, 7, 8, 9 sách Kết nối tri thức, 90 phút, cấu trúc 4 phần, có đáp án và lời giải chi tiết, bản PDF và Word.',
+    'Đề ôn thi học kì I', 'Mỗi lớp 6, 7, 8, 9 có 2 đề ôn thi cuối học kì I theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải bản PDF để in hoặc bản Word để sửa.',
+    HK1, toc=[('cau-truc', 'Cấu trúc đề'), ('lop-6', 'Lớp 6'), ('lop-7', 'Lớp 7'), ('lop-8', 'Lớp 8'), ('lop-9', 'Lớp 9')]), encoding='utf8')
+
 # ---------- sitemap (gửi qua Google Search Console) ----------
 today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
 
