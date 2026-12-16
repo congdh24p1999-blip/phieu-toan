@@ -13,6 +13,10 @@ Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-
 
 **Tách theo lớp (12/2026).** Trang không chứa sẵn mọi dạng câu: `../tools/tach-lop.js` đọc `core.js`, đưa các lệnh đăng kí dạng của từng lớp sang `../lop/<lớp>.js` (6…12, `tn` = ôn thi tốt nghiệp), phần còn lại thành `core-chung.js` nằm trong `index.html`. Lúc mở trang, đoạn `lop-nap.js` tải sẵn lớp đang chọn (theo lựa chọn lần trước hoặc đường dẫn `?lam=1&g=…`, `?tuluyen=1`, `?moingay=…`); đổi lớp thì trang tải thêm (lớp 12 tải kèm 10, 11, `tn`). Các vòng lặp chỉnh dạng sau đăng kí (`core9les.js`, `core9ext.js`, `les-fix.js`, đầu `core-les.js`) không chạy trên trang mà kết quả của chúng được ghi thành bảng sửa ở cuối mỗi file lớp. Vì vậy dạng mới cứ viết như cũ trong `core*.js`; `node ../tools/kiem-tra-tach.js` kiểm tra đề, phiếu của bản tách giống hệt bản một file (`core.js`, các bộ kiểm tra khác vẫn dùng file này). Thư mục `../lop/` phải được commit cùng `index.html`.
 
+## Đề ôn thi cuối học kì I (`../de-on-hk1/`)
+
+Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề số 1, 2 lớp 6 – 9 soạn tay; các đề còn lại (10 đề mỗi lớp 6 – 12) do `node ../tools/xuat-de-on.js [lớp,...]` xuất từ bộ sinh đề của trang (chạy sau `build.sh`): in PDF đề và đáp án, tải Word, đóng gói `Toan<lớp>_HK1_tron-bo.zip` (mọi đề của lớp, PDF và Word), ghi lại `ds.json`. Thư mục chỉ giữ PDF từng đề và file nén; Word chỉ nằm trong file nén. Mã đề, độ khó cố định trong công cụ (`DF`, `MA`) nên chạy lại cho đúng các đề cũ trừ khi dạng câu đổi. Mỗi lần chạy thêm khoảng 30 MB vào lịch sử git, chỉ chạy khi cần làm mới bộ đề.
+
 ## Các file nguồn
 
 | File | Nội dung |
