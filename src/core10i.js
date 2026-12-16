@@ -119,7 +119,7 @@ TLN10i('t10i-3-rent','VD',[3],r=>{
   for(;;){const f1=r.pick([800,900,1000]),f2=r.pick([1200,1500]),p1=r.pick([6,8,10]),p2=p1+r.pick([2,4]),M=r.pick([12000,14000,15000]),x=r.int(2,6)*50;
     const left=M-5*f1-2*f2-p1*x;if(left<p2*20)continue;const y=Math.floor(left/p2);
     return{kind:'tln',stem:`Giá thuê một chiếc ô tô (có lái xe) như sau: từ thứ Hai đến thứ Sáu, phí cố định ${f1} nghìn đồng/ngày và ${p1} nghìn đồng/km; thứ Bảy và Chủ nhật, phí cố định ${fth10(f2)} nghìn đồng/ngày và ${p2} nghìn đồng/km. Ông An thuê xe trọn một tuần, từ thứ Hai đến thứ Sáu đi tổng cộng ${x} km. Hỏi trong hai ngày cuối tuần ông An đi được nhiều nhất bao nhiêu kilômét (số nguyên) để tổng số tiền thuê xe không quá ${fth10(M)} nghìn đồng?`,ans:y,unit:'km',
-      sol:`Gọi y là số km đi trong hai ngày cuối tuần. Tổng tiền: 5·${f1} + 2·${fth10(f2)} + ${p1}·${x} + ${p2}y ≤ ${fth10(M)} ⇔ ${p2}y ≤ ${fth10(left)} ⇔ y ≤ ${dec10(left/p2)}. Vậy nhiều nhất ${y} km.`,chk:()=>5*f1+2*f2+p1*x+p2*y<=M&&5*f1+2*f2+p1*x+p2*(y+1)>M}}
+      sol:`Gọi y là số km đi trong hai ngày cuối tuần. Tổng tiền: 5·${f1} + 2·${fth10(f2)} + ${p1}·${x} + ${p2}y ≤ ${fth10(M)} ⇔ ${p2}y ≤ ${fth10(left)} ⇔ y ≤ ${left%p2===0?left/p2:`${fr(fth10(left/gcd(left,p2)),p2/gcd(left,p2))} ${Math.abs(r2(left/p2)-left/p2)<1e-9?'=':'≈'} ${fmt(r2(left/p2))}`}. Vậy nhiều nhất ${y} km.`,chk:()=>5*f1+2*f2+p1*x+p2*y<=M&&5*f1+2*f2+p1*x+p2*(y+1)>M}}
 });
 const fth10=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 DS10i('ds10i-3-real','TH',[3],r=>{

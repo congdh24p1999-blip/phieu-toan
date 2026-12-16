@@ -107,7 +107,7 @@ TLNT('tn-t-profit2',101,'VD',r=>{
     const x1=(k-Math.sqrt(D))/0.02,ans=Math.floor(x1)+1;if(ans<1||ans>4500||Math.abs(x1-Math.round(x1))<1e-6)continue;
     const L=x=>-0.01*x*x+k*x-F0;if(!(L(ans)>100000&&L(ans-1)<=100000))continue;
     return{kind:'tln',stem:`Một doanh nghiệp sản xuất ${I('x')} sản phẩm mỗi tháng (${I('x')} ∈ ${NN}*, 1 ≤ ${I('x')} ≤ 4500) và bán hết. Doanh thu là ${I('F')}(${I('x')}) = ${MINUS}0,01${I('x')}${sup(2)} + ${p}${I('x')} (nghìn đồng); chi phí bình quân cho mỗi sản phẩm là ${I('G')}(${I('x')}) = ${fr(F0,I('x'))} + ${c} (nghìn đồng). Hỏi mỗi tháng doanh nghiệp cần sản xuất ít nhất bao nhiêu sản phẩm để lợi nhuận lớn hơn 100 triệu đồng?`,ans,unit:'',
-      sol:`Tổng chi phí x·G(x) = ${F0} + ${c}x; lợi nhuận L(x) = −0,01x² + ${k}x − ${F0}. L(x) > 100 000 ⟺ 0,01x² − ${k}x + ${need} < 0 ⟺ ${fmt(Math.round(x1*100)/100)} < x < ... (xấp xỉ). Số nguyên nhỏ nhất thoả mãn: x = ${ans}.`,chk:()=>true}}
+      sol:`Tổng chi phí x·G(x) = ${F0} + ${c}x; lợi nhuận L(x) = −0,01x² + ${k}x − ${F0}. L(x) > 100 000 ⟺ 0,01x² − ${k}x + ${need} < 0 ⟺ ${fmt(Math.floor(x1*100)/100)} < x < ${(x2=>x2>=1e4?fmt(x2).replace(/\B(?=(\d{3})+(?!\d))/g,' '):fmt(x2))(Math.round((k+Math.sqrt(D))/0.02*100)/100)} (xấp xỉ). Kết hợp 1 ≤ x ≤ 4500, số nguyên nhỏ nhất thoả mãn: x = ${ans}.`,chk:()=>true}}
 });
 /* Phần III – bài toán bán hai loại thực đơn (quy hoạch tuyến tính, nghiệm nguyên) */
 TLNT('tn-t-menu',110,'VD',r=>{

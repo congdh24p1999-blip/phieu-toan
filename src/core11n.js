@@ -121,8 +121,9 @@ TLN11n('t11y-9-quart',3,'VD',[9],r=>{
 /* ===================== Bài 12: thiết diện hình thoi ===================== */
 TLN11n('t11y-4-rhombus',4,'VD',[12],r=>{
   const [p,q]=r.pick([[4,6],[3,6],[6,12],[4,12],[5,20],[2,8],[10,15],[6,9],[3,12],[8,12]]),sw=r.chance(.5),a=sw?q:p,b=sw?p:q,P=4*a*b/(a+b),ans=r1(P);
+  const frg=(n,d)=>{const g=gcd(n,d);return d/g===1?String(n/g):fr(n/g,d/g)};   /* phân số tối giản */
   return{kind:'tln',stem:`Cho tứ diện ${I('ABCD')} có ${I('AB')} = ${a} cm, ${I('CD')} = ${b} cm. Mặt phẳng (α) song song với cả ${I('AB')} và ${I('CD')}, cắt tứ diện theo thiết diện là một hình thoi. Tính chu vi của hình thoi đó (đơn vị: cm${Number.isInteger(P*10)?'':', làm tròn đến hàng phần mười'}).`,ans,unit:'cm',
-    sol:`Giả sử (α) cắt AC, BC, BD, AD lần lượt tại M, N, P, Q. Vì (α) ∥ AB nên MN ∥ AB, PQ ∥ AB; vì (α) ∥ CD nên MQ ∥ CD, NP ∥ CD, thiết diện MNPQ là hình bình hành. Đặt ${fr('CM','CA')} = t (0 &lt; t &lt; 1): MN = t·AB = ${a}t, MQ = (1 − t)·CD = ${b}(1 − t). Hình thoi ⟺ ${a}t = ${b}(1 − t) ⟺ t = ${fr(b,a+b)}, cạnh hình thoi bằng ${fr(a*b,a+b)}. Chu vi: ${fr(4*a*b,a+b)} ≈ ${fmt(ans)} (cm).`,
+    sol:`Giả sử (α) cắt AC, BC, BD, AD lần lượt tại M, N, P, Q. Vì (α) ∥ AB nên MN ∥ AB, PQ ∥ AB; vì (α) ∥ CD nên MQ ∥ CD, NP ∥ CD, thiết diện MNPQ là hình bình hành. Đặt ${fr('CM','CA')} = t (0 &lt; t &lt; 1): MN = t·AB = ${a}t, MQ = (1 − t)·CD = ${b}(1 − t). Hình thoi ⟺ ${a}t = ${b}(1 − t) ⟺ t = ${frg(b,a+b)}, cạnh hình thoi bằng ${frg(a*b,a+b)} (cm). Chu vi: 4·${frg(a*b,a+b)} = ${frg(4*a*b,a+b)}${near(P,ans,1e-9)?(Number.isInteger(P)?'':' = '+fmt(ans)):' ≈ '+fmt(ans)} (cm).`,
     chk:()=>{const t=b/(a+b);return near(a*t,b*(1-t))&&Math.abs(4*a*t-ans)<0.051}};
 });
 
