@@ -611,6 +611,33 @@
    "q": 22,
    "trang": 4,
    "trangDA": 5
+  },
+  {
+   "so": 11,
+   "diff": "chuan",
+   "code": "101",
+   "mx": "ql1",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 12,
+   "diff": "chuan",
+   "code": "117",
+   "mx": "ql1",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 13,
+   "diff": "chuan",
+   "code": "258",
+   "mx": "ql1",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
   }
  ]
 }

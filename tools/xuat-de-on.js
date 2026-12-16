@@ -7,6 +7,7 @@
    Danh sách đề ghi ở ../de-on-hk1/ds.json, src/sitegen.py đọc file này để dựng trang de-on-hk1.html.
    Cấu trúc: lớp 6 – 9 dùng cấu trúc chuẩn của trang (12 nhiều lựa chọn + 2 đúng/sai + 4 trả lời ngắn + 3 tự luận);
    lớp 10 – 12 dùng cấu trúc kiểu thi tốt nghiệp THPT (12 + 4 đúng/sai + 6 trả lời ngắn).
+   Lớp 12 thêm 3 đề theo ma trận cuối kì I của Trường THPT Quỳnh Lưu 1 (EXTRA).
    Độ khó và mã đề cố định (DF, MA bên dưới) nên chạy lại cho ra đúng các đề cũ (trừ khi dạng câu thay đổi).
    Chạy (sau src/build.sh):  node tools/xuat-de-on.js [lớp,...]   ví dụ node tools/xuat-de-on.js 10,11 */
 const path=require('path'),fs=require('fs'),cp=require('child_process');
@@ -19,6 +20,8 @@ const DF=['co_ban','co_ban','co_ban','chuan','chuan','chuan','chuan','chuan','na
 const MA={6:'101,249,144,134,125,184,346,229,124,278',7:'101,337,102,160,378,201,240,273,112,108',8:'101,386,137,298,296,205,340,254,149,367',
   9:'101,264,138,143,158,267,174,223,399,128',10:'101,296,222,156,200,300,120,315,105,268',11:'101,249,148,130,308,103,311,251,117,347',
   12:'101,161,345,266,254,328,332,245,257,156'};
+/* Đề thêm theo ma trận của trường (SCHOOL_MX trong core3.js), đánh số sau 10 đề trên: [mã ma trận, mã đề...] */
+const EXTRA={12:['ql1','101,117,258']};
 const HAND={6:2,7:2,8:2,9:2};/* số đề soạn tay đã có (Toan<g>_De1, _De2) */
 const GRADES=(process.argv[2]||'6,7,8,9,10,11,12').split(',').map(Number);
 const setRadio=async(pg,name,v)=>{await pg.evaluate(([n,v])=>{const e=document.querySelector(`input[name=${n}][value="${v}"]`);if(!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}},[name,v]);
@@ -43,25 +46,27 @@ b.close()`,src,dst]);
     const list=[];
     for(let k=1;k<=(HAND[g]||0);k++)list.push({so:k,tay:true,diff:'chuan'});
     const dangAll=[];
-    for(let i=0;i<DF.length;i++){const diff=DF[i],code=MA[g].split(',')[i],so=(HAND[g]||0)+i+1,f=`Toan${g}_De${so}`;
-      await setRadio(pg,'diff',diff);
+    const plan=DF.map((diff,i)=>({diff,code:MA[g].split(',')[i],st:g>=10?'tn':'chuan'}));
+    if(EXTRA[g])EXTRA[g][1].split(',').forEach(code=>plan.push({diff:'chuan',code,st:EXTRA[g][0],mx:EXTRA[g][0]}));
+    for(let i=0;i<plan.length;i++){const {diff,code,st,mx}=plan[i],so=(HAND[g]||0)+i+1,f=`Toan${g}_De${so}`;
+      await setRadio(pg,'diff',diff);await pg.selectOption('#struct',st);await pg.waitForTimeout(150);
       await pg.fill('#code',code);await pg.waitForTimeout(250);
       const info=await pg.evaluate(()=>{const sh=document.querySelector('#examOut .sheet'),t=sh.innerText;
-        return{code:state.code,diff:state.diff,q:sh.querySelectorAll('.q').length,ids:[...sh.querySelectorAll('.q[data-id]')].map(e=>e.dataset.id),
+        return{code:state.code,diff:state.diff,st:state.struct,q:sh.querySelectorAll('.q').length,ids:[...sh.querySelectorAll('.q[data-id]')].map(e=>e.dataset.id),
           bad:(t.match(/NaN|undefined|Infinity|\[object|null\b/g)||[]).length+((document.querySelector('#keyOut').innerText.match(/NaN|undefined|Infinity|\[object/g)||[]).length)}});
-      if(info.code!==code||info.diff!==diff)throw new Error(`lớp ${g} đề ${so}: trang chưa nhận mã đề/độ khó ${JSON.stringify(info)}`);
+      if(info.code!==code||info.diff!==diff||info.st!==st)throw new Error(`lớp ${g} đề ${so}: trang chưa nhận mã đề/độ khó ${JSON.stringify(info)}`);
       if(info.bad)bad.push(`${f}: ${info.bad} chỗ NaN/undefined`);
-      dangAll.push(info.ids);
+      if(!mx)dangAll.push(info.ids);
       await pg.click('#tabExam');await pg.emulateMedia({media:'print'});await pg.pdf({path:path.join(OUT,f+'.pdf'),format:'A4'});
       await pg.emulateMedia({media:'screen'});await pg.click('#tabKey');await pg.waitForTimeout(150);
       await pg.emulateMedia({media:'print'});await pg.pdf({path:path.join(OUT,f+'_Dap-an.pdf'),format:'A4'});
       await pg.emulateMedia({media:'screen'});await pg.click('#tabExam');
       for(const [id,dst] of [['wordExam',f+'.docx'],['wordKey',f+'_Dap-an.docx']]){
         const [d]=await Promise.all([pg.waitForEvent('download',{timeout:60000}),pg.click('#'+id)]);const t=path.join(tmp,'x.docx');await d.saveAs(t);repack(t,path.join(tmp,dst))}
-      list.push({so,diff,code,q:info.q,trang:pages(path.join(OUT,f+'.pdf')),trangDA:pages(path.join(OUT,f+'_Dap-an.pdf'))});
+      list.push({so,diff,code,...(mx?{mx}:{}),q:info.q,trang:pages(path.join(OUT,f+'.pdf')),trangDA:pages(path.join(OUT,f+'_Dap-an.pdf'))});
       console.log(`  lớp ${g} đề ${so} (${diff}, mã ${code}): ${info.q} câu, đề ${list.at(-1).trang} trang, đáp án ${list.at(-1).trangDA} trang`);
     }
-    /* độ trùng dạng giữa các đề của cùng lớp */
+    /* độ trùng dạng giữa các đề của cùng lớp (chỉ 10 đề theo cấu trúc chung) */
     const cnt={};dangAll.flat().forEach(id=>cnt[id]=(cnt[id]||0)+1);const tot=dangAll.flat().length,uniq=Object.keys(cnt).length;
     console.log(`  lớp ${g}: ${tot} câu, ${uniq} dạng khác nhau, dạng lặp nhiều nhất ${Math.max(...Object.values(cnt))} lần`);
     old[g]=list;

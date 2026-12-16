@@ -15,7 +15,7 @@ Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-
 
 ## Đề ôn thi cuối học kì I (`../de-on-hk1/`)
 
-Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề số 1, 2 lớp 6 – 9 soạn tay; các đề còn lại (10 đề mỗi lớp 6 – 12) do `node ../tools/xuat-de-on.js [lớp,...]` xuất từ bộ sinh đề của trang (chạy sau `build.sh`): in PDF đề và đáp án, tải Word, đóng gói `Toan<lớp>_HK1_tron-bo.zip` (mọi đề của lớp, PDF và Word), ghi lại `ds.json`. Thư mục chỉ giữ PDF từng đề và file nén; Word chỉ nằm trong file nén. Mã đề, độ khó cố định trong công cụ (`DF`, `MA`) nên chạy lại cho đúng các đề cũ trừ khi dạng câu đổi. Mỗi lần chạy thêm khoảng 30 MB vào lịch sử git, chỉ chạy khi cần làm mới bộ đề.
+Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề số 1, 2 lớp 6 – 9 soạn tay; các đề còn lại (10 đề mỗi lớp 6 – 12, lớp 12 thêm 3 đề theo ma trận Quỳnh Lưu 1 `ql1`) do `node ../tools/xuat-de-on.js [lớp,...]` xuất từ bộ sinh đề của trang (chạy sau `build.sh`): in PDF đề và đáp án, tải Word, đóng gói `Toan<lớp>_HK1_tron-bo.zip` (mọi đề của lớp, PDF và Word), ghi lại `ds.json`. Thư mục chỉ giữ PDF từng đề và file nén; Word chỉ nằm trong file nén. Mã đề, độ khó cố định trong công cụ (`DF`, `MA`) nên chạy lại cho đúng các đề cũ trừ khi dạng câu đổi. Mỗi lần chạy thêm khoảng 30 MB vào lịch sử git, chỉ chạy khi cần làm mới bộ đề.
 
 ## Các file nguồn
 

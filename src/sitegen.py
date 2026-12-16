@@ -340,6 +340,7 @@ HK1_CH = {
 HK1_DS = json.loads((ROOT / 'de-on-hk1' / 'ds.json').read_text(encoding='utf8'))
 HK1_G = sorted(int(g) for g in HK1_DS)
 DIFF_VI = {'co_ban': 'Cơ bản', 'chuan': 'Chuẩn', 'nang_cao': 'Nâng cao'}
+MX_VI = {'ql1': 'Ma trận THPT Quỳnh Lưu 1'}
 def _kb(f):
     return f'{(ROOT / f).stat().st_size / 1048576:.1f}'.replace('.', ',') + ' MB'
 def _hk1_sec(g):
@@ -352,7 +353,7 @@ def _hk1_sec(g):
                       f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
                       f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
         else:
-            cards += (f'        <div class="card"><b>Đề số {d["so"]} · {DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
+            cards += (f'        <div class="card"><b>Đề số {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
                       f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n')
     z = f'de-on-hk1/Toan{g}_HK1_tron-bo.zip'
     return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – {"V" if g != 12 else "III"}: {HK1_CH[g]}.</p>\n'
@@ -366,7 +367,7 @@ HK1 = f"""    <section id="cau-truc">
         <div class="fact"><b>Lớp 6 – 9</b><span>12 câu nhiều lựa chọn (3 đ), 2 câu đúng sai (2 đ), 4 câu trả lời ngắn (2 đ), 3 bài tự luận (3 đ)</span></div>
         <div class="fact"><b>Lớp 10 – 12</b><span>Kiểu đề tốt nghiệp THPT: 12 câu nhiều lựa chọn (3 đ), 4 câu đúng sai (4 đ), 6 câu trả lời ngắn (3 đ)</span></div>
       </div>
-      <p>Mỗi lớp có 10 đề sinh từ ngân hàng dạng câu của Xưởng đề, xếp từ dễ đến khó: 3 đề mức Cơ bản, 5 đề mức Chuẩn, 2 đề mức Nâng cao (Nâng cao có câu mở rộng ngoài sách giáo khoa, đáp án có ghi chú). Mã đề được chọn để các đề trong cùng lớp ít trùng dạng câu nhất. Lớp 6 – 9 có thêm 2 đề soạn tay (đề số 1, 2). Đáp án có bảng đáp án nhanh, lời giải từng câu và biểu điểm phần tự luận.</p>
+      <p>Mỗi lớp có 10 đề sinh từ ngân hàng dạng câu của Xưởng đề, xếp từ dễ đến khó: 3 đề mức Cơ bản, 5 đề mức Chuẩn, 2 đề mức Nâng cao (Nâng cao có câu mở rộng ngoài sách giáo khoa, đáp án có ghi chú). Mã đề được chọn để các đề trong cùng lớp ít trùng dạng câu nhất. Lớp 6 – 9 có thêm 2 đề soạn tay (đề số 1, 2). Lớp 12 có thêm 3 đề (số 11 – 13) theo ma trận đề kiểm tra cuối học kì I của Trường THPT Quỳnh Lưu 1: cùng cấu trúc 12 + 4 + 6, mỗi câu và mỗi ý đúng sai đúng chương, mức độ, năng lực của ma trận. Đáp án có bảng đáp án nhanh, lời giải từng câu và biểu điểm phần tự luận.</p>
       <p>Nút <b>Tải trọn bộ</b> ở mỗi lớp tải một file nén chứa đủ đề và đáp án bản PDF (để in) và Word (để sửa, mở bằng Microsoft Word hoặc Google Docs). Muốn thêm đề khác cùng cấu trúc, mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I và đổi mã đề.</p>
     </section>
 """ + ''.join(_hk1_sec(g) for g in HK1_G)
