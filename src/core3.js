@@ -160,6 +160,32 @@ const SCHOOL_MX={
     tl:[[5,'TH'],[3,'VD'],[13,'VD']]}
 };
 STRUCTS.pbnt={name:'Ma trận Trường THCS P.Bắc NT (Toán 9 cuối học kì I)',n1:12,p1:.25,n2:2,n3:4,p3:.5,n4:3,mx:'pbnt'};
+/* ql1: Ma trận đề kiểm tra cuối học kì I Toán 12, Trường THPT Quỳnh Lưu 1 (12/2026), kiểu đề tốt nghiệp THPT:
+   Phần I 12 câu × 0,25 đ; Phần II 4 câu = 16 ý × 0,25 đ; Phần III 6 câu × 0,5 đ. Ma trận chỉ ghi chương, mức độ và năng lực
+   của từng câu (từng ý ở Phần II); bài học (les) của mỗi câu do Xưởng đề chọn để phủ đủ các nội dung 1.1 – 3.2 của ma trận.
+   Mỗi câu: {ch, les, lv, nl}; câu đúng/sai: lvs, nls theo ý a) – d). Năng lực: TD tư duy và lập luận, GQ giải quyết vấn đề, MH mô hình hoá.
+   phan: đánh số câu lại từ 1 ở mỗi phần (I.1, II.1a, III.1) như đề tốt nghiệp. */
+const MX_Q=(ch,les,lv,nl)=>({ch,les,lv,nl}),MX_D=(ch,les,lvs,nls)=>({ch,les,lvs,nls});
+SCHOOL_MX.ql1={term:'12ck1',name:'Trường THPT Quỳnh Lưu 1',phan:true,
+  NL:[['TD','Năng lực 1 – Tư duy và lập luận toán học'],['GQ','Năng lực 2 – Giải quyết vấn đề toán học'],['MH','Năng lực 3 – Mô hình hoá toán học']],
+  chu:{1:'Ứng dụng đạo hàm',2:'Vectơ và hệ trục toạ độ trong không gian',3:'Các số đặc trưng của mẫu số liệu ghép nhóm'},
+  nd:{1:['1.1. Tính đơn điệu và cực trị của hàm số','1.2. Giá trị lớn nhất, nhỏ nhất của hàm số','1.3. Đường tiệm cận của đồ thị hàm số','1.4. Khảo sát sự biến thiên và vẽ đồ thị hàm số','1.5. Ứng dụng đạo hàm giải quyết các bài toán thực tế'],
+    2:['2.1. Vectơ trong không gian','2.2. Hệ trục toạ độ trong không gian','2.3. Biểu thức toạ độ của các phép toán vectơ'],
+    3:['3.1. Khoảng biến thiên và khoảng tứ phân vị','3.2. Phương sai và độ lệch chuẩn']},
+  nlc:[MX_Q(1,[1],'NB','TD'),MX_Q(1,[2],'NB','TD'),MX_Q(1,[3],'NB','TD'),MX_Q(1,[4,1,2,3],'NB','TD'),MX_Q(1,[1,2,3,4,5],'TH','TD'),
+    MX_Q(2,[6],'NB','TD'),MX_Q(2,[7],'NB','TD'),MX_Q(2,[8],'NB','TD'),MX_Q(2,[6,7,8],'TH','TD'),
+    MX_Q(3,[9],'NB','TD'),MX_Q(3,[10],'NB','TD'),MX_Q(3,[9,10],'NB','TD')],
+  ds:[MX_D(1,[1,2,3,4],['NB','NB','TH','VD'],['TD','TD','TD','GQ']),
+    MX_D(1,[5],['NB','TH','TH','VD'],['TD','TD','GQ','MH']),
+    MX_D(2,[6,7,8],['NB','NB','TH','VD'],['TD','TD','GQ','MH']),
+    MX_D(3,[9,10],['NB','TH','TH','VD'],['TD','TD','GQ','GQ'])],
+  tln:[MX_Q(2,[6,7,8],'TH','GQ'),MX_Q(3,[9,10],'TH','GQ'),MX_Q(1,[1,2,3,4,5],'VD','MH'),MX_Q(2,[6,7,8],'VD','MH'),MX_Q(1,[1,2,3,4,5],'VD','MH'),MX_Q(2,[6,7,8],'VD','MH')],
+  tl:[]};
+STRUCTS.ql1={name:'Ma trận Trường THPT Quỳnh Lưu 1 (Toán 12 cuối học kì I)',n1:12,p1:.25,n2:4,n3:6,p3:.5,n4:0,mx:'ql1'};
+/* Câu trả lời ngắn có bối cảnh thực tế (dùng cho ô năng lực mô hình hoá); dạng mới gắn mh:true khi đăng kí */
+const MX_MH=new Set(['t12-5-box','t12-5-rev','t12-5-pop','t12k-1-pop','t12k-2-box','t12k-2-can','t12k-5-part','t12k-4-mix','t12-5-cyl','t12nc-5-wire','t12-6-force','t12-8-plane','t12-8-ball','t12-7-room','t12k-7-radar']);
+/* Một ô ma trận về dạng chung: kiểu cũ [bài, mức] (pbnt) hoặc kiểu mới MX_Q / MX_D */
+const mxCellOf=e=>Array.isArray(e)?{les:[e[0]],lv:e[1]}:e;
 const STRUCT_ORDER=['chuan','tn','tn46','tn55','tn37','ct'];
 const structKey=s=>[s.n1,s.p1,s.n2,s.n3,s.p3,s.n4].join('-')+(s.mx?'-'+s.mx:'');
 const structTotal=s=>Math.round((s.n1*s.p1+s.n2*4*PTS.dsItem+s.n3*s.p3+s.n4)*1000)/1000;
@@ -189,13 +215,13 @@ const extOK=()=>ALLOW_EXT||CUR_DIFF==='nang_cao';
 /* Đề ôn thi tốt nghiệp: gom mẫu câu của nhiều lớp, gán mã chủ đề của BLUEPRINT['12tn'] */
 const MIX_CACHE={};
 /* dạng trả lời ngắn hầu như luôn có đáp án dài quá 4 kí tự: không dùng trong đề ôn thi tốt nghiệp */
-const TN_EXCL=new Set(['t12-12-profit','t11-6-compound']);
+const TN_EXCL=new Set(['t12-12-profit','t11-6-compound','t12mx-10-mean']);
 function mixPool(bp,kind){
   const ck=bp.title+'|'+kind;
-  if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
+  if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&!t.mxo&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
   return MIX_CACHE[ck].filter(t=>!t.ext||extOK());
 }
-const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):Object.values(T[kind]).filter(t=>(t.g||8)===bp.grade&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
+const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):Object.values(T[kind]).filter(t=>(t.g||8)===bp.grade&&(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
 /* Chia n câu cho các chương theo tỉ trọng, không vượt số dạng câu khác nhau của chương nếu còn chỗ ở chương khác. */
 function apportion(n,w,cap){
   const chs=Object.keys(cap).map(Number).filter(c=>cap[c]>0),out={};
@@ -227,8 +253,9 @@ function bpOf(term,st){
   const M=s.mx&&SCHOOL_MX[s.mx];
   if(M&&M.term===term){
     const chOf=l=>{for(const k of ['nlc','ds','tln','tl'])for(const t of Object.values(T[k]))if((t.g||8)===base.grade&&(t.les||[]).includes(l))return t.ch;return base.chapters[0]};
-    return BP_CACHE[ck]={...base,nlc:M.nlc.map(x=>chOf(x[0])),ds:M.ds.map(x=>chOf(x[0])),tln:M.tln.map(x=>chOf(x[0])),
-      tl:M.tl.map(x=>({role:'any',chs:[chOf(x[0])],les:[x[0]]})),tlQ:Array(M.tl.length).fill(1),pn:s.p1,pt:s.p3,sk,struct:s,warn:[],mx:M,note:`Theo ma trận của ${M.name}.`};
+    const cOf=x=>{const e=mxCellOf(x);return e.ch||chOf(e.les[0])};
+    return BP_CACHE[ck]={...base,nlc:M.nlc.map(cOf),ds:M.ds.map(cOf),tln:M.tln.map(cOf),
+      tl:M.tl.map(x=>{const e=mxCellOf(x);return{role:'any',chs:[cOf(x)],les:e.les}}),tlQ:Array(M.tl.length).fill(1),pn:s.p1,pt:s.p3,sk,struct:s,warn:[],mx:M,note:`Theo ma trận của ${M.name}.`};
   }
   const w={};base.nlc.forEach(c=>w[c]=(w[c]||0)+1);
   const warn=[],lists={};
@@ -348,7 +375,19 @@ function buildExam(term,base,diff,st){
   };
   /* Ma trận riêng của trường: câu thứ i lấy dạng thuộc đúng bài và gần mức độ nhất của ô ma trận, giữ thứ tự câu */
   if(bp.mx){
-    const go=(kind,[l,lv])=>{const q=make(kind,pickT(kind,t=>(t.les||[]).includes(l),lv));q.les=[l];return q};
+    /* ô có năng lực mô hình hoá ưu tiên dạng có bối cảnh thực tế; câu đúng/sai lấy dạng có mức từng ý (lvs) đúng như ma trận */
+    const isMH=t=>!!(t.mh||MX_MH.has(t.id));
+    const go=(kind,x)=>{
+      const e=mxCellOf(x),inL=t=>(!e.ch||t.ch===e.ch)&&(t.les||[]).some(l=>e.les.includes(l)),P=poolOf(bp,kind);
+      let cs;
+      if(e.lvs){const key=e.lvs.join(),mh=(e.nls||[])[3]==='MH',sameL=t=>(t.lvs||[]).join()===key;
+        cs=[t=>inL(t)&&sameL(t)&&isMH(t)===mh,t=>inL(t)&&sameL(t),t=>(!e.ch||t.ch===e.ch)&&sameL(t),inL]}
+      else cs=e.nl==='MH'?[t=>inL(t)&&isMH(t),inL]:[t=>inL(t)&&!t.mxo];
+      const pred=cs.find(p=>P.some(p))||inL;
+      const t=pickT(kind,pred,e.lvs?'TH':e.lv),q=make(kind,t);
+      const L=(t.les||[]).filter(l=>e.les.includes(l));q.les=L.length?L:[e.les[0]];
+      if(e.lvs){q.lvs=e.lvs.slice();q.nls=(e.nls||[]).slice()}else if(e.nl)q.nl=e.nl;
+      return q};
     const M=bp.mx,nlc=M.nlc.map(x=>go('nlc',x)),ds=M.ds.map(x=>go('ds',x)),tln=M.tln.map(x=>go('tln',x)),tl=M.tl.map(x=>go('tl',x));
     return{term,base,diff,grade:G,nlc,ds,tln,tl,bp,sk:bp.sk,qa:qaSum([...nlc,...ds,...tln,...tl])};
   }
@@ -409,7 +448,8 @@ function makeVariant(exam,v){
     const idx=r.shuffle([0,1,2,3]);
     return{...q,opts:idx.map(i=>q.opts[i]),ans:idx.indexOf(q.ans)};
   });
-  const ds=exam.ds.map(q=>({...q,items:r.shuffle(q.items)}));
+  /* câu đúng/sai theo ma trận có mức độ từng ý (a dễ nhất … d khó nhất): giữ thứ tự ý ở mọi mã đề */
+  const ds=exam.ds.map(q=>{const it=r.shuffle(q.items);return q.lvs?{...q}:{...q,items:it}});
   return{...exam,code:String(+exam.base+v),nlc,ds};
 }
 /* Ma trận đặc tả: số câu và điểm theo chương, theo mức độ. */
@@ -419,7 +459,7 @@ function matrixOf(exam){
   bp.chapters.forEach(c=>rows[c]={nlc:0,ds:0,tln:0,tl:0,pts:0});
   const lv={NB:0,TH:0,VD:0,VDC:0};
   exam.nlc.forEach(q=>{rows[q.ch].nlc++;rows[q.ch].pts+=bp.pn;lv[q.lv]++});
-  exam.ds.forEach(q=>{rows[q.ch].ds+=4;rows[q.ch].pts+=4*PTS.dsItem;lv[q.lv]+=4});
+  exam.ds.forEach(q=>{rows[q.ch].ds+=4;rows[q.ch].pts+=4*PTS.dsItem;(q.lvs||[q.lv,q.lv,q.lv,q.lv]).forEach(l=>lv[l]++)});
   exam.tln.forEach(q=>{rows[q.ch].tln++;rows[q.ch].pts+=bp.pt;lv[q.lv]++});
   exam.tl.forEach(q=>{rows[q.ch].tl++;rows[q.ch].pts+=qPts(q);lv[q.lv]++});
   return{rows,lv,pt:lvPts(exam)};
@@ -427,7 +467,7 @@ function matrixOf(exam){
 function lvPts(exam){
   const o={NB:0,TH:0,VD:0,VDC:0};
   const bp=exam.bp||BLUEPRINT[exam.term];
-  exam.nlc.forEach(q=>o[q.lv]+=bp.pn);exam.ds.forEach(q=>o[q.lv]+=4*PTS.dsItem);
+  exam.nlc.forEach(q=>o[q.lv]+=bp.pn);exam.ds.forEach(q=>(q.lvs||[q.lv,q.lv,q.lv,q.lv]).forEach(l=>o[l]+=PTS.dsItem));
   exam.tln.forEach(q=>o[q.lv]+=bp.pt);exam.tl.forEach(q=>o[q.lv]+=qPts(q));
   return o;
 }

@@ -52,13 +52,15 @@ function partTitles(bp){
   const p1=nN*bp.pn,p2=nD*4*PTS.dsItem,p3=nT*bp.pt,p4=tlTotal(bp);
   const rom={},R=['I','II','III','IV'];let r=0;
   [['nlc',nN],['ds',nD],['tln',nT],['tl',nL]].forEach(([k,n])=>{if(n>0)rom[k]=R[r++]});
-  return{nN,nD,nT,nL,p1,p2,p3,p4,rom,s2:nN+1,s3:nN+nD+1,s4:nN+nD+nT+1};
+  /* ma trận trường kiểu đề tốt nghiệp (pp): mỗi phần đánh số lại từ câu 1, nhãn câu dạng I.3, II.1, III.2 */
+  const pp=!!(bp.mx&&bp.mx.phan),s2=pp?1:nN+1,s3=pp?1:nN+nD+1,s4=pp?1:nN+nD+nT+1,st={nlc:1,ds:s2,tln:s3,tl:s4};
+  return{nN,nD,nT,nL,p1,p2,p3,p4,rom,s2,s3,s4,pp,lab:(k,i)=>pp?`${rom[k]}.${i+1}`:st[k]+i};
 }
 function examHTML(v,bp,idx){
   const P=partTitles(bp);
   let n=0,h=`<article class="sheet exam${idx>0?' pb':''}">`;
   h+=`<header class="eh"><div class="l">
-    <div>${state.dept?esc(state.dept.toUpperCase()):bp.v10?'SỞ GIÁO DỤC VÀ ĐÀO TẠO '+dots(8):'PHÒNG GD&amp;ĐT '+dots(12)}</div>
+    <div>${state.dept?esc(state.dept.toUpperCase()):bp.v10?'SỞ GIÁO DỤC VÀ ĐÀO TẠO '+dots(8):bp.grade>=10?'SỞ GD&amp;ĐT '+dots(12):'PHÒNG GD&amp;ĐT '+dots(12)}</div>
     <div class="school">${state.school?'TRƯỜNG '+bp.school+' '+esc(state.school):'TRƯỜNG '+bp.school+' '+dots(12)}</div>
     <div class="rule"></div>
     <div class="code">Mã đề: ${esc(v.code)}</div>
@@ -74,16 +76,19 @@ function examHTML(v,bp,idx){
     n++;
     h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><div class="opts ${optClass(q.opts)}">${q.opts.map((o,i)=>`<div><b>${LET[i]}.</b> ${o}</div>`).join('')}</div></div>`;
   });
+  if(P.pp)n=0;
   if(P.nD)h+=`<div class="part">PHẦN ${P.rom.ds}. Câu trắc nghiệm đúng sai. (${pts(P.p2)} điểm)<small>Thí sinh trả lời từ câu ${P.s2} đến câu ${P.s2+P.nD-1}. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</small></div>`;
   v.ds.forEach(q=>{
     n++;
     h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div><ol class="ys">${q.items.map((it,i)=>`<li><b>${'abcd'[i]})</b> ${it.text}</li>`).join('')}</ol></div>`;
   });
+  if(P.pp)n=0;
   if(P.nT)h+=`<div class="part">PHẦN ${P.rom.tln}. Câu trắc nghiệm trả lời ngắn. (${pts(P.p3)} điểm)<small>Thí sinh trả lời từ câu ${P.s3} đến câu ${P.s3+P.nT-1}. Chỉ ghi kết quả, không cần trình bày lời giải.</small></div>`;
   v.tln.forEach(q=>{
     n++;
     h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> ${q.stem}</div></div>`;
   });
+  if(P.pp)n=0;
   if(P.nL)h+=`<div class="part">PHẦN ${P.rom.tl}. Tự luận. (${pts(P.p4)} điểm)<small>Thí sinh trình bày lời giải từ câu ${P.s4} đến câu ${P.s4+P.nL-1}.</small></div>`;
   v.tl.forEach(q=>{
     n++;
@@ -108,7 +113,7 @@ function keyHTML(base,vs,bp){
   });
   const v0=vs[0];
   /* Ghi chú các câu mở rộng (ngoài SGK) để giáo viên chủ động dặn học sinh */
-  const exts=[...v0.nlc.map((q,i)=>[i+1,q]),...v0.ds.map((q,i)=>[P.s2+i,q]),...v0.tln.map((q,i)=>[P.s3+i,q]),...v0.tl.map((q,i)=>[P.s4+i,q])].filter(([,q])=>q.ext);
+  const exts=[...v0.nlc.map((q,i)=>[P.lab('nlc',i),q]),...v0.ds.map((q,i)=>[P.lab('ds',i),q]),...v0.tln.map((q,i)=>[P.lab('tln',i),q]),...v0.tl.map((q,i)=>[P.lab('tl',i),q])].filter(([,q])=>q.ext);
   if(exts.length)h+=`<section class="ksec"><p class="ksmall"><b>Lưu ý câu mở rộng</b> (theo mã đề ${esc(v0.code)}): ${exts.map(([n,q])=>`Câu ${n} – ${q.ext}`).join('; ')}.</p></section>`;
   if(P.nL)h+=`<section class="ksec"><h3>Phần ${P.rom.tl}. Tự luận (${pts(P.p4)} điểm)</h3><p class="ksmall">Mọi cách giải đúng khác đều cho điểm tối đa của ý đó. Điểm toàn bài không làm tròn.</p>`;
   v0.tl.forEach((q,i)=>{
@@ -119,12 +124,16 @@ function keyHTML(base,vs,bp){
   if(P.nL)h+='</section>';
   if(state.sol&&P.nN+P.nD+P.nT>0){
     h+=`<section class="ksec"><h3>Lời giải chi tiết phần trắc nghiệm (theo mã đề ${esc(v0.code)})</h3>`;
+    const ph=(k,t)=>P.pp&&v0[k].length?`<p class="ksmall"><b>Phần ${P.rom[k]}. ${t}</b></p>`:'';
+    h+=ph('nlc','Nhiều phương án lựa chọn');
     v0.nlc.forEach((q,i)=>{
       h+=`<div class="lg"><div class="qs"><b>Câu ${i+1}.</b> ${q.stem} <b>Đáp án ${LET[q.ans]}:</b> ${q.opts[q.ans]}</div><div class="why small">${q.sol}</div></div>`;
     });
+    h+=ph('ds','Đúng sai');
     v0.ds.forEach((q,i)=>{
       h+=`<div class="lg"><div class="qs"><b>Câu ${P.s2+i}.</b> ${q.stem}</div>${q.items.map((it,j)=>`<div class="why small"><b>${'abcd'[j]}) ${it.truth?'Đúng':'Sai'}.</b> ${it.why}</div>`).join('')}</div>`;
     });
+    h+=ph('tln','Trả lời ngắn');
     v0.tln.forEach((q,i)=>{
       h+=`<div class="lg"><div class="qs"><b>Câu ${P.s3+i}.</b> ${q.stem} <b>Đáp án: ${fmtAns(q.ans)}${UNIT_TXT(q.unit)}</b></div><div class="why small">${q.sol}</div></div>`;
     });
@@ -138,7 +147,7 @@ function keyHTML(base,vs,bp){
   const lvTxt=['NB','TH','VD','VDC'].map(k=>`${LV_NAME[k]} ${pts(m.pt[k])} đ (${Math.round(m.pt[k]*10)}%)`).join(' · ');
   h+=`<p class="ksmall">Mức độ nhận thức (độ khó ${DIFFS[base.diff].name}): ${lvTxt}. Mức độ do người soạn gán cho từng dạng câu, có thể khác với phân loại của trường; “vận dụng cao” ở đây là bài hình học có thêm một bước suy luận, không phải bài thi học sinh giỏi.</p></section>`;
   /* Đối chiếu câu hỏi với bài học trong SGK (theo mã đề đầu tiên) */
-  const byL={};[...v0.nlc.map((q,i)=>[i+1,q]),...v0.ds.map((q,i)=>[P.s2+i,q]),...v0.tln.map((q,i)=>[P.s3+i,q]),...v0.tl.map((q,i)=>[P.s4+i,q])].forEach(([n,q])=>(q.les||[]).forEach(l=>{(byL[l]=byL[l]||[]).push(n)}));
+  const byL={};[...v0.nlc.map((q,i)=>[P.lab('nlc',i),q]),...v0.ds.map((q,i)=>[P.lab('ds',i),q]),...v0.tln.map((q,i)=>[P.lab('tln',i),q]),...v0.tl.map((q,i)=>[P.lab('tl',i),q])].forEach(([n,q])=>(q.les||[]).forEach(l=>{(byL[l]=byL[l]||[]).push(n)}));
   const ls=Object.keys(byL).map(Number).sort((a,b)=>a-b);
   if(!bp.tn&&ls.length&&typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[bp.grade])h+=`<section class="ksec"><h3>Đối chiếu với bài học trong SGK Toán ${bp.grade}</h3><p class="ksmall">Theo mã đề ${esc(v0.code)}; một câu có thể dùng kiến thức của nhiều bài.</p><table class="kt mx"><tr class="hi"><th class="l">Bài học</th><th class="l">Câu</th></tr>${ls.map(l=>`<tr><td class="l">Bài ${l}. ${LESSON_TITLES[bp.grade][l]}</td><td class="l">${[...new Set(byL[l])].join(', ')}</td></tr>`).join('')}</table></section>`;
   return h+'</article>';
@@ -201,7 +210,7 @@ function wsHTML(w){
   const g=w.grade;let n=0;
   let h=`<article class="sheet exam ws">`;
   h+=`<header class="eh"><div class="l">
-    <div>${state.dept?esc(state.dept.toUpperCase()):'PHÒNG GD&amp;ĐT '+dots(12)}</div>
+    <div>${state.dept?esc(state.dept.toUpperCase()):(g>=10?'SỞ':'PHÒNG')+' GD&amp;ĐT '+dots(12)}</div>
     <div class="school">${state.school?'TRƯỜNG '+(g>=10?'THPT':'THCS')+' '+esc(state.school):'TRƯỜNG '+(g>=10?'THPT':'THCS')+' '+dots(12)}</div>
     <div class="rule"></div>
     <div class="code">Mã phiếu: ${esc(w.code)}</div>
@@ -339,7 +348,7 @@ function render(){
   document.title=`Đề ${bp.mon} ${bp.short} – mã ${vs[0].code}`;
   $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const sh=$('#structHint'),sw=$('#structWarn');
-  sh.textContent=(bp.mx?`Ma trận cuối kì I của ${bp.mx.name}: câu C1 – C21 đúng bài, đúng mức độ. `:state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
+  sh.textContent=(bp.mx?(bp.mx.phan?`Ma trận cuối kì I của ${bp.mx.name}: ${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length} câu (${bp.mx.nlc.length+4*bp.mx.ds.length+bp.mx.tln.length} lệnh hỏi) đúng chương, mức độ, năng lực. `:`Ma trận cuối kì I của ${bp.mx.name}: câu C1 – C${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length+bp.mx.tl.length} đúng bài, đúng mức độ. `):state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
   sw.textContent=err?`Chưa áp dụng: ${err} Đề vẫn dùng khung hợp lệ gần nhất.`:(bp.warn&&bp.warn.length?'Lưu ý: '+bp.warn.join('; ')+'.':'');
   $('#csBox').hidden=state.struct!=='custom'||!!bp.tn;
   /* Đề ôn thi tốt nghiệp luôn theo cấu trúc đề chính thức, không đổi cấu trúc */
