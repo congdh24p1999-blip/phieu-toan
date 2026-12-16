@@ -38,6 +38,9 @@ jobs:
           node test.js 300 chuan
           node test.js 300 nang_cao
           node test.js 200 chuan 9ck1 pbnt
+          node test.js 200 chuan 12ck1 ql1
+      - name: Kiểm tra đề theo ma trận của trường (đúng chương, bài, mức độ, năng lực; khớp bản gốc)
+        run: node tools/kiem-tra-ma-tran-truong.js 150
       - name: Kiểm tra bản tách theo lớp sinh đề, phiếu giống bản một file
         run: node tools/kiem-tra-tach.js
       - name: Kiểm tra câu mở rộng

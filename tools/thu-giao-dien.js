@@ -36,6 +36,15 @@ async function word(pg,id,label){
   await setRadio(pg,'grade',8);await setRadio(pg,'term','ck2');await pg.waitForTimeout(200);
   await word(pg,'wordExam','đề 8 ck2');await word(pg,'wordKey','đáp án 8 ck2');await word(pg,'wordMx','ma trận 8 ck2');
 
+  console.log('Đề theo ma trận của trường');
+  for(const [g,t,k,nq,nt] of [[9,'ck1','pbnt',21,2],[12,'ck1','ql1',22,3]]){
+    await setRadio(pg,'grade',g);await setRadio(pg,'term',t);await pg.selectOption('#struct',k);await pg.waitForTimeout(250);
+    const r=await pg.evaluate(()=>({q:document.querySelector('#examOut .sheet').querySelectorAll('.q').length,mx:document.querySelectorAll('#mxOut table').length,key:(document.querySelector('#keyOut')||{}).textContent?.length||0}));
+    if(r.q!==nq||r.mx<nt||r.key<200)fail(`đề ma trận ${k}: ${JSON.stringify(r)}`);else console.log('  ',k,r.q,'câu,',r.mx,'bảng ma trận');
+    if(k==='ql1'){await word(pg,'wordExam','đề ma trận '+k);await word(pg,'wordMx','ma trận '+k)}
+  }
+  await pg.selectOption('#struct','chuan');
+
   console.log('Phiếu bài tập');
   await setRadio(pg,'mode','ws');await setRadio(pg,'wsn',10);await pg.waitForTimeout(200);
   for(const g of [6,7,8,9,10,11,12]){await setRadio(pg,'grade',g);await pg.waitForTimeout(150);

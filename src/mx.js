@@ -11,6 +11,7 @@ function mxKinds(){return['nlc','ds','tln','tl']}
 function mxLow(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
 /* Năng lực chủ yếu (gợi ý): TD – tư duy và lập luận; MH – mô hình hoá; GQVĐ – giải quyết vấn đề toán học */
 function mxNL(q,l){
+  if(q.nl)return {TD:'TD',GQ:'GQVĐ',MH:'MH'}[q.nl]||q.nl;      /* ma trận của trường ghi sẵn năng lực từng câu */
   if(l<2)return 'TD';
   return q.role==='real'||/real|wp|thuc|cost|garden|pond|ladder|shadow|tower|price|money|bank|rent|trip|tank|field/.test(q.id||'')?'MH':'GQVĐ';
 }
@@ -27,10 +28,11 @@ function mxPctTxt(x){return (Math.round(x*10)/10).toLocaleString('vi-VN')}
 function mxData(v,bp){
   const P=partTitles(bp),items=[];
   const push=(q,kind,n,cnt,p)=>items.push({q,kind,n,cnt,pts:p,l:mxLvl(q.lv)});
-  v.nlc.forEach((q,i)=>push(q,'nlc',i+1,1,bp.pn));
-  v.ds.forEach((q,i)=>push(q,'ds',P.s2+i,4,4*PTS.dsItem));
-  v.tln.forEach((q,i)=>push(q,'tln',P.s3+i,1,bp.pt));
-  v.tl.forEach((q,i)=>push(q,'tl',q.lbl||P.s4+i,1,qPts(q)));
+  v.nlc.forEach((q,i)=>push(q,'nlc',P.lab('nlc',i),1,bp.pn));
+  /* câu đúng/sai có mức độ từng ý (ma trận của trường): tính từng ý vào đúng ô mức độ, năng lực */
+  v.ds.forEach((q,i)=>q.lvs?q.lvs.forEach((lv,j)=>push({...q,lv,nl:(q.nls||[])[j]},'ds',P.lab('ds',i)+'abcd'[j],1,PTS.dsItem)):push(q,'ds',P.lab('ds',i),4,4*PTS.dsItem));
+  v.tln.forEach((q,i)=>push(q,'tln',P.lab('tln',i),1,bp.pt));
+  v.tl.forEach((q,i)=>push(q,'tl',q.lbl||P.lab('tl',i),1,qPts(q)));
   const LT=(typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[bp.grade])||{};
   const chs=bp.chapters.map(c=>({c,name:bp.tn?`Chủ đề ${c-100}. ${bp.chName[c]}`:`Chương ${ROM10[c]||c}. ${bp.chName[c]}`,rows:{}}));
   const byC=Object.fromEntries(chs.map(x=>[x.c,x]));
@@ -83,14 +85,50 @@ function mxFoot(d,withTotals){
 <tr class="hi"><td class="l" colspan="${span}"><b>Tỉ lệ %</b></td>${kr}${lr}</tr>`;
 }
 
+/* Ma trận theo đúng mẫu của trường (cột năng lực × mức độ, ô ghi vị trí câu/ý), lập từ dữ liệu SCHOOL_MX.
+   Số lệnh hỏi, điểm, tỉ lệ đều tính lại từ dữ liệu, nên đối chiếu được với bản gốc của trường. */
+function mxSchoolData(M,bp){
+  const NLk=M.NL.map(x=>x[0]),cells={},chPts={},col=NLk.flatMap(n=>[0,1,2].map(l=>({n:0,p:0,nl:n,l})));
+  const add=(ch,nl,lv,lab,p)=>{const l=mxLvl(lv),c=NLk.indexOf(nl)*3+l,k=ch+'|'+c;(cells[k]=cells[k]||[]).push(lab);col[c].n++;col[c].p+=p;chPts[ch]=(chPts[ch]||0)+p};
+  const R=(k,i)=>(bp.mx.phan?['I','II','III','IV'][['nlc','ds','tln','tl'].filter(x=>M[x].length).indexOf(k)]+'.':'C')+(i+1);
+  M.nlc.forEach((e,i)=>add(e.ch,e.nl,e.lv,R('nlc',i),bp.pn));
+  M.ds.forEach((e,i)=>e.lvs.forEach((lv,j)=>add(e.ch,e.nls[j],lv,R('ds',i)+'abcd'[j],PTS.dsItem)));
+  M.tln.forEach((e,i)=>add(e.ch,e.nl,e.lv,R('tln',i),bp.pt));
+  const nQ=M.nlc.length+M.ds.length+M.tln.length,nL=col.reduce((a,c)=>a+c.n,0),all=col.reduce((a,c)=>a+c.p,0);
+  const lv=[0,1,2].map(l=>col.filter(c=>c.l===l).reduce((a,c)=>({n:a.n+c.n,p:a.p+c.p}),{n:0,p:0}));
+  const nl=NLk.map(n=>col.filter(c=>c.nl===n).reduce((a,c)=>a+c.p,0));
+  return{NLk,cells,chPts,col,nQ,nL,all,lv,nl};
+}
+function mxSchoolHTML(M,bp){
+  const d=mxSchoolData(M,bp),chs=Object.keys(M.chu).map(Number),pc=x=>mxPctTxt(x*100/(d.all||1));
+  const sub=['Biết','Hiểu','VD'].map(x=>`<th>${x}</th>`).join('');
+  const parts=[M.nlc.length&&`Phần I: ${M.nlc.length} câu × ${pts(bp.pn)} đ = ${pts(M.nlc.length*bp.pn)} đ`,M.ds.length&&`Phần II: ${M.ds.length} câu = ${4*M.ds.length} ý × ${pts(PTS.dsItem)} đ = ${pts(4*M.ds.length*PTS.dsItem)} đ`,M.tln.length&&`Phần III: ${M.tln.length} câu × ${pts(bp.pt)} đ = ${pts(M.tln.length*bp.pt)} đ`].filter(Boolean).join(' | ');
+  let h=`<div class="mxwrap"><table class="kt mxt" data-w="3,9,22,${Array(9).fill(5.2).join(',')},6"><thead>
+<tr class="hi"><th rowspan="3">TT</th><th rowspan="3">Chủ đề</th><th rowspan="3">Nội dung</th><th colspan="9">Năng lực toán học và mức độ đánh giá<br><small>(${parts})</small></th><th rowspan="3">Tổng điểm</th></tr>
+<tr class="hi">${M.NL.map(x=>`<th colspan="3">${esc(x[1])}</th>`).join('')}</tr>
+<tr class="hi">${sub.repeat(M.NL.length)}</tr></thead><tbody>`;
+  chs.forEach((c,i)=>{
+    h+=`<tr><td>${i+1}</td><td class="l">Chương ${ROM10[c]}. ${esc(M.chu[c])}</td><td class="l">${(M.nd[c]||[]).map(esc).join('<br>')}</td>`;
+    for(let k=0;k<d.col.length;k++){const L=d.cells[c+'|'+k];h+=`<td>${L?L.join('<br>'):''}</td>`}
+    h+=`<td>${pts(d.chPts[c]||0)}</td></tr>`;
+  });
+  h+=`<tr class="hi"><td class="l" colspan="3"><b>Tổng số lệnh hỏi</b></td>${d.col.map(c=>`<td><b>${c.n||''}</b></td>`).join('')}<td><b>${d.nL} lệnh (${d.nQ} câu)</b></td></tr>
+<tr class="hi"><td class="l" colspan="3"><b>Tổng số điểm</b></td>${d.col.map(c=>`<td><b>${c.n?pts(c.p):''}</b></td>`).join('')}<td><b>${pts(d.all)}</b></td></tr>
+<tr class="hi"><td class="l" colspan="3"><b>Tỉ lệ % theo năng lực</b></td>${d.nl.map(p=>`<td colspan="3"><b>${pc(p)}% (${pts(p)} đ)</b></td>`).join('')}<td><b>100%</b></td></tr>
+<tr class="hi"><td class="l" colspan="3"><b>Đối chiếu mức độ nhận thức</b></td>${d.lv.map((x,l)=>`<td colspan="3"><b>${['Biết','Hiểu','Vận dụng'][l]}: ${x.n} lệnh = ${pts(x.p)} đ (${pc(x.p)}%)</b></td>`).join('')}<td><b>${pts(d.all)} đ (100%)</b></td></tr>
+</tbody></table></div>`;
+  return h;
+}
 function mxHTML(base,v0,bp){
   const d=mxData(v0,bp),K=mxKinds(),tot=d.tot.all||1;
+  const SM=bp.mx&&bp.mx.NL?bp.mx:null;     /* ma trận của trường có cột năng lực: in thêm bảng theo mẫu của trường */
   const school=state.school?esc(state.school).toUpperCase():'';
   let h=`<article class="sheet mxs"><header class="mxh">${school?`<p class="mxsc">${school}</p>`:''}
 <h2>MA TRẬN VÀ BẢN ĐẶC TẢ ${esc(bp.title)}</h2>
 <p><b>MÔN: TOÁN – LỚP ${bp.grade} – NĂM HỌC ${esc(state.year)}</b></p>
 <p class="mxn">Theo mẫu tại Phụ lục kèm theo Công văn số 7991/BGDĐT-GDTrH ngày 17/12/2024 của Bộ GDĐT. Số thứ tự câu ghi theo mã đề ${esc(v0.code)}; thời gian làm bài ${bp.v10&&state.time===90?V10.time:esc(state.time)} phút.</p></header>`;
 
+  if(SM)h+=`<h3>Ma trận theo mẫu của ${esc(SM.name)}</h3><p class="mxn">Ô ghi vị trí câu trong đề (I.3 là câu 3 Phần I, II.1a là ý a câu 1 Phần II); thứ tự câu theo mã đề ${esc(v0.code)}, các mã đề khác đảo thứ tự câu Phần I.</p>`+mxSchoolHTML(SM,bp)+`<p class="mxn mxpb">Dưới đây là cùng đề đó trình bày theo mẫu Công văn 7991 (theo bài học, dạng câu), kèm bản đặc tả.</p>`;
   /* ---------- I. Ma trận ---------- */
   h+=`<h3>I. Ma trận đề kiểm tra</h3><div class="mxwrap"><table class="kt mxt" data-w="3,9,14,${Array(15).fill(3.6).join(',')},5">${mxHead(['TT','Chủ đề/Chương','Nội dung/đơn vị kiến thức'],false)}<tbody>`;
   d.used.forEach((ch,ci)=>ch.list.forEach((r,ri)=>{
@@ -118,7 +156,7 @@ function mxHTML(base,v0,bp){
   const lvTxt=['Biết','Hiểu','Vận dụng'].map((x,l)=>`${x} ${mxPctTxt(d.tot.lpts[l]*100/tot)}%`).join(', ');
   const kTxt=[['nlc','nhiều lựa chọn'],['ds','đúng – sai'],['tln','trả lời ngắn'],['tl','tự luận']].map(([k,x])=>`${x} ${mxPctTxt(d.tot.kpts[k]*100/tot)}%`).join(', ');
   h+=`<section class="mxnote"><p><b>Ghi chú</b></p><ul>
-<li>${bp.v10?'Mỗi ô ghi số ý; dòng dưới là vị trí trong đề, ví dụ II.1 là ý 1) của Bài II.':'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý, mỗi câu gồm 4 ý); dòng dưới là số thứ tự câu trong đề, ví dụ C5 là câu 5.'}</li>
+<li>${bp.v10?'Mỗi ô ghi số ý; dòng dưới là vị trí trong đề, ví dụ II.1 là ý 1) của Bài II.':d.P.pp?'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý); dòng dưới là vị trí trong đề, mỗi phần đánh số từ câu 1: I.5 là câu 5 Phần I, II.1a là ý a) câu 1 Phần II, III.2 là câu 2 Phần III.':'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý, mỗi câu gồm 4 ý); dòng dưới là số thứ tự câu trong đề, ví dụ C5 là câu 5.'}</li>
 <li>Tỉ lệ điểm của đề này theo mức độ: ${lvTxt}; theo dạng câu: ${kTxt}. Mẫu của Bộ gợi ý khoảng 40% – 30% – 30% theo mức độ và 30% – 20% – 20% – 30% theo dạng câu; nhà trường được điều chỉnh cho phù hợp.</li>
 <li>Mức “Vận dụng” gồm cả các câu vận dụng cao. Mức độ do người soạn gán cho từng dạng câu, có thể khác cách phân loại của tổ chuyên môn.</li>
 <li>Dòng cuối mỗi ô của bản đặc tả ghi năng lực chủ yếu (gợi ý): TD – tư duy và lập luận toán học; MH – mô hình hoá toán học; GQVĐ – giải quyết vấn đề toán học.</li>

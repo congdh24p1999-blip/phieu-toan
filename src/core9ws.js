@@ -15,7 +15,7 @@ function tnWsPool(n,k){
 /* Danh sách bài học có câu hỏi của một lớp: [{n, title, ch, hk, count}] */
 function wsLessons(g){
   const m={};
-  for(const k in T)for(const id in T[k]){const t=T[k][id];if((t.g||8)!==g||!t.les)continue;
+  for(const k in T)for(const id in T[k]){const t=T[k][id];if((t.g||8)!==g||!t.les||t.mxo)continue;
     for(const l of t.les){const o=m[l]=m[l]||{n:l,title:LESSON_TITLES[g][l],chs:{},hk:t.hk||1,count:0};o.count++;o.chs[t.ch]=(o.chs[t.ch]||0)+1}}
   const L=Object.values(m).map(o=>({...o,ch:+Object.entries(o.chs).sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>a.n-b.n);
   if(g===12)for(let n=101;n<=112;n++)L.push({n,title:LESSON_TITLES[12][n],ch:100,hk:'tn',count:TN_WS_KINDS.reduce((s,k)=>s+tnWsPool(n,k).length,0)});
@@ -29,7 +29,7 @@ function buildWS(o){
   const g=o.grade,les=[...o.lessons].sort((a,b)=>a-b),S=`ws|${g}|${les.join(',')}|${o.kind}|${o.diff}|${o.code}|${o.n}`;
   ALLOW_EXT=!!o.ext;CUR_DIFF=o.diff==='nang_cao'?'nang_cao':'chuan';
   const lvOK=WS_LV[o.diff]||WS_LV.chuan;
-  const base=k=>Object.values(T[k]).filter(t=>(t.g||8)===g&&t.les&&t.les.some(l=>les.includes(l))&&(!t.ext||extOK())).concat(g===12?les.filter(l=>l>100).flatMap(l=>tnWsPool(l,k)):[]);
+  const base=k=>Object.values(T[k]).filter(t=>(t.g||8)===g&&t.les&&!t.mxo&&t.les.some(l=>les.includes(l))&&(!t.ext||extOK())).concat(g===12?les.filter(l=>l>100).flatMap(l=>tnWsPool(l,k)):[]);
   const pools={};for(const k of WS_KINDS)pools[k]=base(k);
   /* số câu mỗi loại */
   const want={nlc:0,ds:0,tln:0,tl:0};
