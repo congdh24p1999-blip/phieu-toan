@@ -324,38 +324,58 @@ GUIDE = f'''
     'Không tìm thấy trang bạn cần trên Xưởng đề Toán.', 'Không tìm thấy trang', 'Trang bạn mở không tồn tại hoặc đã đổi địa chỉ.',
     NOTFOUND, noindex=True, abs_links=True), encoding='utf8')
 
-# ---------- đề ôn thi cuối học kì I (file soạn sẵn trong thư mục de-on-hk1/) ----------
+# ---------- đề ôn thi cuối học kì I (thư mục de-on-hk1/) ----------
+# Đề số 1, 2 lớp 6 – 9: soạn tay (PR #17). Các đề còn lại do tools/xuat-de-on.js xuất từ bộ sinh đề của trang,
+# danh sách ở de-on-hk1/ds.json; mỗi lớp có file nén Toan<lớp>_HK1_tron-bo.zip chứa đủ đề, đáp án bản PDF và Word.
+import json
 HK1_CH = {
     6: 'Tập hợp các số tự nhiên; Tính chia hết; Số nguyên; Hình phẳng trong thực tiễn; Tính đối xứng của hình phẳng',
     7: 'Số hữu tỉ; Số thực; Góc và đường thẳng song song; Tam giác bằng nhau; Thu thập và biểu diễn dữ liệu',
     8: 'Đa thức; Hằng đẳng thức đáng nhớ và ứng dụng; Tứ giác; Định lí Thalès trong tam giác; Dữ liệu và biểu đồ',
     9: 'Phương trình và hệ hai phương trình bậc nhất hai ẩn; Phương trình và bất phương trình bậc nhất một ẩn; Căn bậc hai và căn bậc ba; Hệ thức lượng trong tam giác vuông; Đường tròn',
+    10: 'Mệnh đề và tập hợp; Bất phương trình và hệ bất phương trình bậc nhất hai ẩn; Hệ thức lượng trong tam giác; Vectơ; Các số đặc trưng của mẫu số liệu không ghép nhóm',
+    11: 'Hàm số lượng giác và phương trình lượng giác; Dãy số, cấp số cộng và cấp số nhân; Các số đặc trưng của mẫu số liệu ghép nhóm; Quan hệ song song trong không gian; Giới hạn, hàm số liên tục',
+    12: 'Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số; Vectơ và hệ trục toạ độ trong không gian; Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm',
 }
+HK1_DS = json.loads((ROOT / 'de-on-hk1' / 'ds.json').read_text(encoding='utf8'))
+HK1_G = sorted(int(g) for g in HK1_DS)
+DIFF_VI = {'co_ban': 'Cơ bản', 'chuan': 'Chuẩn', 'nang_cao': 'Nâng cao'}
+MX_VI = {'ql1': 'Ma trận THPT Quỳnh Lưu 1'}
+def _kb(f):
+    return f'{(ROOT / f).stat().st_size / 1048576:.1f}'.replace('.', ',') + ' MB'
 def _hk1_sec(g):
+    ds = HK1_DS[str(g)]
     cards = ''
-    for k in (1, 2):
-        f = f'de-on-hk1/Toan{g}_De{k}'
-        cards += (f'        <div class="card"><b>Toán {g} – Đề số {k}</b><p>Đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
-                  f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
-                  f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
-    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – V: {HK1_CH[g]}.</p>\n'
+    for d in ds:
+        f = f'de-on-hk1/Toan{g}_De{d["so"]}'
+        if d.get('tay'):
+            cards += (f'        <div class="card"><b>Đề số {d["so"]}</b><p>Soạn tay, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
+                      f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
+                      f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
+        else:
+            cards += (f'        <div class="card"><b>Đề số {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
+                      f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n')
+    z = f'de-on-hk1/Toan{g}_HK1_tron-bo.zip'
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – {"V" if g != 12 else "III"}: {HK1_CH[g]}.</p>\n'
+            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
             f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
-HK1 = """    <section id="cau-truc">
-      <h2>Cấu trúc mỗi đề</h2>
+N_DE = sum(len(v) for v in HK1_DS.values())
+HK1 = f"""    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+      <p>Mỗi đề 90 phút, thang điểm 10, theo sách Kết nối tri thức, phạm vi phần học trong học kì I của từng lớp.</p>
       <div class="facts">
-        <div class="fact"><b>90 phút</b><span>thời gian làm bài</span></div>
-        <div class="fact"><b>3 điểm</b><span>Phần I: 12 câu nhiều lựa chọn</span></div>
-        <div class="fact"><b>2 điểm</b><span>Phần II: 2 câu đúng sai, mỗi câu 4 ý</span></div>
-        <div class="fact"><b>2 điểm</b><span>Phần III: 4 câu trả lời ngắn</span></div>
-        <div class="fact"><b>3 điểm</b><span>Phần IV: 3 bài tự luận</span></div>
+        <div class="fact"><b>Lớp 6 – 9</b><span>12 câu nhiều lựa chọn (3 đ), 2 câu đúng sai (2 đ), 4 câu trả lời ngắn (2 đ), 3 bài tự luận (3 đ)</span></div>
+        <div class="fact"><b>Lớp 10 – 12</b><span>Kiểu đề tốt nghiệp THPT: 12 câu nhiều lựa chọn (3 đ), 4 câu đúng sai (4 đ), 6 câu trả lời ngắn (3 đ)</span></div>
       </div>
-      <p>Nội dung theo sách Kết nối tri thức, gồm chương I đến chương V của mỗi lớp (phần học trong học kì I). Đáp án có bảng đáp án nhanh, lời giải từng câu, biểu điểm phần tự luận và các lỗi học sinh hay mắc. File Word mở được bằng Microsoft Word hoặc Google Docs; công thức là công thức Word, sửa trực tiếp được.</p>
+      <p>Mỗi lớp có 10 đề sinh từ ngân hàng dạng câu của Xưởng đề, xếp từ dễ đến khó: 3 đề mức Cơ bản, 5 đề mức Chuẩn, 2 đề mức Nâng cao (Nâng cao có câu mở rộng ngoài sách giáo khoa, đáp án có ghi chú). Mã đề được chọn để các đề trong cùng lớp ít trùng dạng câu nhất. Lớp 6 – 9 có thêm 2 đề soạn tay (đề số 1, 2). Lớp 12 có thêm 3 đề (số 11 – 13) theo ma trận đề kiểm tra cuối học kì I của Trường THPT Quỳnh Lưu 1: cùng cấu trúc 12 + 4 + 6, mỗi câu và mỗi ý đúng sai đúng chương, mức độ, năng lực của ma trận. Đáp án có bảng đáp án nhanh, lời giải từng câu và biểu điểm phần tự luận.</p>
+      <p>Nút <b>Tải trọn bộ</b> ở mỗi lớp tải một file nén chứa đủ đề và đáp án bản PDF (để in) và Word (để sửa, mở bằng Microsoft Word hoặc Google Docs). Muốn thêm đề khác cùng cấu trúc, mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I và đổi mã đề.</p>
     </section>
-""" + ''.join(_hk1_sec(g) for g in (6, 7, 8, 9))
-(ROOT / 'de-on-hk1.html').write_text(page('de-on-hk1.html', 'Đề ôn thi học kì I Toán 6, 7, 8, 9 có đáp án – Xưởng đề Toán',
-    'Tải 8 đề ôn thi cuối học kì I môn Toán lớp 6, 7, 8, 9 sách Kết nối tri thức, 90 phút, cấu trúc 4 phần, có đáp án và lời giải chi tiết, bản PDF và Word.',
-    'Đề ôn thi học kì I', 'Mỗi lớp 6, 7, 8, 9 có 2 đề ôn thi cuối học kì I theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải bản PDF để in hoặc bản Word để sửa.',
-    HK1, toc=[('cau-truc', 'Cấu trúc đề'), ('lop-6', 'Lớp 6'), ('lop-7', 'Lớp 7'), ('lop-8', 'Lớp 8'), ('lop-9', 'Lớp 9')]), encoding='utf8')
+""" + ''.join(_hk1_sec(g) for g in HK1_G)
+_gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])
+(ROOT / 'de-on-hk1.html').write_text(page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 6 – 12 có đáp án – Xưởng đề Toán',
+    f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
+    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán lớp {_gl} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
+    HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G]), encoding='utf8')
 
 # ---------- sitemap (gửi qua Google Search Console) ----------
 today = datetime.date.today().isoformat()
