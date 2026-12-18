@@ -67,7 +67,14 @@ EXTRA = '''
 .faq{border-top:1px solid var(--line)}
 .ctab td,.ctab th{text-align:left;white-space:normal}
 .ctab td:not(:first-child){white-space:nowrap}
-.ctab th small{display:block;font-weight:400}
+.ctab th small,.ctab td small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.ctab tr.tong td{font-weight:700}
+.nw{white-space:nowrap}
+.facts.f4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){.facts.f4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:400px){.facts.f4 .fact b{font-size:1.3rem}}
+.ctab-ds td:last-child{white-space:normal}
+.note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
 @media (max-width:640px){.ctab td,.ctab th{padding:8px}}
 .sec-h3{margin:24px 0 8px;font-size:1.05rem}
 .faq details{border-bottom:1px solid var(--line);padding:10px 0}
@@ -365,37 +372,66 @@ def _hk1_sec(g):
             f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
             f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
 N_DE = sum(len(v) for v in HK1_DS.values())
-N_TAY = sum(1 for v in HK1_DS.values() for d in v if d.get('tay'))
+# số câu từng phần theo kiểu đề; kiểm tra khớp với số câu ghi trong ds.json để bảng không lệch đề thật
+HK1_CT = {'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
+def _kieu(g): return 'tl' if g <= 9 else 'tn'
+for g in HK1_G:
+    for d in HK1_DS[str(g)]:
+        assert d.get('tay') or int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
+def _dai(gs):  # [6,7,8,9] -> '6 – 9'
+    return f'<span class="nw">{gs[0]} – {gs[-1]}</span>' if len(gs) > 1 else str(gs[0])
+def _gom(g):
+    ds = HK1_DS[str(g)]
+    tay = [d for d in ds if d.get('tay')]
+    mx = [d for d in ds if d.get('mx')]
+    sinh = [d for d in ds if not d.get('tay') and not d.get('mx')]
+    cnt = [f'{sum(1 for d in sinh if d["diff"] == k)} {v}' for k, v in DIFF_VI.items()]
+    parts = []
+    if tay: parts.append(f'{len(tay)} soạn tay')
+    parts.append(', '.join(cnt))
+    for k in sorted({d['mx'] for d in mx}):
+        m = [d for d in mx if d['mx'] == k]
+        parts.append(f'{len(m)} theo {MX_VI[k].replace("Ma trận", "ma trận")}')
+    return len(ds), '; '.join(parts)
+# gộp các lớp liền nhau có cùng thành phần đề thành một hàng
+_rows = []
+for g in HK1_G:
+    if _rows and _rows[-1][1] == _gom(g) and _kieu(_rows[-1][0][-1]) == _kieu(g):
+        _rows[-1][0].append(g)
+    else:
+        _rows.append(([g], _gom(g)))
+HK1_ROWS = ''.join(
+    f'          <tr><td>{_dai(gs)}</td><td>{n} đề</td><td>{gom}</td></tr>\n'
+    for gs, (n, gom) in _rows)
+_tl, _tn = HK1_CT['tl'], HK1_CT['tn']
+_gtl = [g for g in HK1_G if _kieu(g) == 'tl']; _gtn = [g for g in HK1_G if _kieu(g) == 'tn']
+def _o(n, dv, d): return f'{n} {dv}<small>{d} điểm</small>' if n else '<span class="muted">không có</span>'
 HK1 = f"""    <section id="cau-truc">
       <h2>Cấu trúc đề</h2>
-      <div class="facts">
-        <div class="fact"><b>{N_DE} đề</b><span>lớp {HK1_G[0]} – {HK1_G[-1]}, Kết nối tri thức</span></div>
+      <div class="facts f4">
         <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
-        <div class="fact"><b>Học kì I</b><span>đúng chương học trong kì</span></div>
-        <div class="fact"><b>Có đáp án</b><span>lời giải từng câu, biểu điểm</span></div>
+        <div class="fact"><b>{min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</b><span>3 – 4 phần</span></div>
+        <div class="fact"><b>3 mức độ</b><span>xếp dễ đến khó</span></div>
+        <div class="fact"><b>Có Word</b><span>để sửa đề</span></div>
       </div>
       <h3 class="sec-h3">Số câu và điểm từng phần</h3>
       <div class="tblwrap"><table class="ctab">
-        <thead><tr><th>Phần</th><th>Lớp 6 – 9<small>có tự luận</small></th><th>Lớp 10 – 12<small>kiểu đề tốt nghiệp</small></th></tr></thead>
+        <thead><tr><th>Phần</th><th>Lớp {_dai(_gtl)}<small>có tự luận</small></th><th>Lớp {_dai(_gtn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
         <tbody>
-          <tr><td>I. Nhiều lựa chọn</td><td>12 câu · 3 đ</td><td>12 câu · 3 đ</td></tr>
-          <tr><td>II. Đúng sai<br><small class="muted">mỗi câu 4 ý</small></td><td>2 câu · 2 đ</td><td>4 câu · 4 đ</td></tr>
-          <tr><td>III. Trả lời ngắn</td><td>4 câu · 2 đ</td><td>6 câu · 3 đ</td></tr>
-          <tr><td>IV. Tự luận</td><td>3 bài · 3 đ</td><td class="muted">không có</td></tr>
+          <tr><td>I. Nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>{_o(_tl[0], 'câu', 3)}</td><td>{_o(_tn[0], 'câu', 3)}</td></tr>
+          <tr><td>II. Đúng sai<small>1 đ mỗi câu, 4 ý</small></td><td>{_o(_tl[1], 'câu', _tl[1])}</td><td>{_o(_tn[1], 'câu', _tn[1])}</td></tr>
+          <tr><td>III. Trả lời ngắn<small>0,5 đ mỗi câu</small></td><td>{_o(_tl[2], 'câu', _tl[2] // 2)}</td><td>{_o(_tn[2], 'câu', _tn[2] // 2)}</td></tr>
+          <tr><td>IV. Tự luận</td><td>{_o(_tl[3], 'bài', 3)}</td><td>{_o(_tn[3], 'bài', 3)}</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>{sum(_tl)} câu<small>10 điểm</small></td><td>{sum(_tn)} câu<small>10 điểm</small></td></tr>
         </tbody>
       </table></div>
-      <h3 class="sec-h3">Mỗi lớp gồm</h3>
-      <ul class="plain">
-        <li><b>10 đề xếp từ dễ đến khó:</b> 3 đề Cơ bản, 5 đề Chuẩn, 2 đề Nâng cao (có câu mở rộng ngoài sách, đáp án có ghi chú). Các đề trong cùng lớp được chọn để ít trùng dạng câu nhất.</li>
-        <li><b>Lớp 6 – 9:</b> thêm {N_TAY // 4} đề soạn tay (đề số 1, 2).</li>
-        <li><b>Lớp 12:</b> thêm 3 đề theo ma trận cuối kì I của Trường THPT Quỳnh Lưu 1 (đề số 11 – 13), từng câu đúng chương, mức độ, năng lực của ma trận.</li>
-      </ul>
-      <h3 class="sec-h3">Cách tải</h3>
-      <ul class="plain">
-        <li><b>Từng đề:</b> nút Đề PDF, Đáp án PDF để xem và in ngay.</li>
-        <li><b>Tải trọn bộ:</b> một file nén cho cả lớp, gồm đề và đáp án bản PDF và Word (sửa được bằng Microsoft Word hoặc Google Docs).</li>
-        <li><b>Cần thêm đề:</b> mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</li>
-      </ul>
+      <h3 class="sec-h3">Số đề từng lớp</h3>
+      <div class="tblwrap"><table class="ctab ctab-ds">
+        <thead><tr><th>Lớp</th><th>Số đề</th><th>Gồm</th></tr></thead>
+        <tbody>
+{HK1_ROWS}        </tbody>
+      </table></div>
+      <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_hk1_sec(g) for g in HK1_G)
 _gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])

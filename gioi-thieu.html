@@ -122,7 +122,14 @@ ul.plain li{max-width:66ch}
 .faq{border-top:1px solid var(--line)}
 .ctab td,.ctab th{text-align:left;white-space:normal}
 .ctab td:not(:first-child){white-space:nowrap}
-.ctab th small{display:block;font-weight:400}
+.ctab th small,.ctab td small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.ctab tr.tong td{font-weight:700}
+.nw{white-space:nowrap}
+.facts.f4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){.facts.f4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:400px){.facts.f4 .fact b{font-size:1.3rem}}
+.ctab-ds td:last-child{white-space:normal}
+.note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
 @media (max-width:640px){.ctab td,.ctab th{padding:8px}}
 .sec-h3{margin:24px 0 8px;font-size:1.05rem}
 .faq details{border-bottom:1px solid var(--line);padding:10px 0}
