@@ -2,8 +2,8 @@
    Kiểm tra:
    – trang mở không lỗi JavaScript;
    – đề kiểm tra: mọi lớp × mọi kì có đề, đáp án, ma trận; tải Word đề, đáp án, ma trận;
-   – phiếu bài tập: mọi bài học của lớp 6 – 12 tạo được phiếu 10 câu; tải Word phiếu và đáp án;
-   – in A4: một số phiếu 10 câu một bài vừa 1 trang (wsPrintFit thu chữ khi cần);
+   – phiếu bài tập: mọi bài học của lớp 1, 2, 6 – 12 tạo được phiếu 10 câu; tải Word phiếu và đáp án;
+   – in A4: một số phiếu 10 câu một bài vừa 1 trang (wsPrintFit thu chữ khi cần; lớp 1, 2 nhiều hình chỉ cảnh báo);
    – điện thoại (390 px): không tràn ngang, nút và link bấm được cao từ 44 px.
    Chạy: node tools/thu-giao-dien.js   (sau src/build.sh). Ảnh, file Word lưu ở src/out/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs');
@@ -47,7 +47,7 @@ async function word(pg,id,label){
 
   console.log('Phiếu bài tập');
   await setRadio(pg,'mode','ws');await setRadio(pg,'wsn',10);await pg.waitForTimeout(200);
-  for(const g of [6,7,8,9,10,11,12]){await setRadio(pg,'grade',g);await pg.waitForTimeout(150);
+  for(const g of [1,2,6,7,8,9,10,11,12]){await setRadio(pg,'grade',g);await pg.waitForTimeout(150);
     const les=await pg.evaluate(()=>[...document.querySelectorAll('#lesBox input')].map(e=>e.value));let bad=0;
     for(const l of les){
       const n=await pg.evaluate(l=>{document.querySelectorAll('#lesBox input').forEach(e=>{const want=e.value===l;if(e.checked!==want){e.checked=want;e.dispatchEvent(new Event('change',{bubbles:true}))}});return document.querySelectorAll('#examOut .q').length},l);
@@ -56,15 +56,18 @@ async function word(pg,id,label){
   }
   await setRadio(pg,'grade',8);await pg.waitForTimeout(150);
   await word(pg,'wordExam','phiếu lớp 8');await word(pg,'wordKey','đáp án phiếu lớp 8');
+  await setRadio(pg,'grade',2);await pg.waitForTimeout(150);
+  {const ex=await pg.evaluate(()=>({dis:document.querySelector('input[name=mode][value=exam]').disabled,mode:document.body.dataset.mode}));if(!ex.dis||ex.mode!=='ws')fail('lớp 2: chưa khoá chế độ đề kiểm tra '+JSON.stringify(ex))}
+  await word(pg,'wordExam','phiếu lớp 2');await word(pg,'wordKey','đáp án phiếu lớp 2');
 
   console.log('In A4: phiếu 10 câu một bài (các phiếu này phải vừa 1 trang)');
-  for(const [g,l] of [[6,1],[6,6],[8,1],[8,6]]){
+  for(const [g,l] of [[6,1],[6,6],[8,1],[8,6],[1,4],[2,29]]){
     await setRadio(pg,'grade',g);await pg.waitForTimeout(150);
     await pg.evaluate(l=>{document.querySelectorAll('#lesBox input').forEach(e=>{const want=e.value===String(l);if(e.checked!==want){e.checked=want;e.dispatchEvent(new Event('change',{bubbles:true}))}})},l);
     await pg.click('#tabExam');await pg.emulateMedia({media:'print'});
     const f=path.join(OUT,`phieu-${g}-${l}.pdf`);await pg.pdf({path:f,format:'A4'});await pg.emulateMedia({media:'screen'});
     const pages=(fs.readFileSync(f).toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;
-    console.log('  lớp',g,'bài',l,pages,'trang');if(pages>1)fail(`phiếu 10 câu lớp ${g} bài ${l} in ra ${pages} trang`);
+    console.log('  lớp',g,'bài',l,pages,'trang');if(pages>1)(g<=2?warn:fail)(`phiếu 10 câu lớp ${g} bài ${l} in ra ${pages} trang`);/* lớp 1, 2 nhiều hình vẽ (đồng hồ, đồ vật) nên có thể sang trang 2 */
   }
   await pg.screenshot({path:path.join(OUT,'thu-giao-dien.png')});
 

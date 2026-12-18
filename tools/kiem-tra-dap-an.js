@@ -17,11 +17,14 @@ const {T,RNG,fmtAns}=globalThis.__a,N=+process.argv[2]||150,ONLY=process.argv[3]
 const fmt0=globalThis.__a.fmt;
 /* Các dạng cố ý có phương án cùng giá trị nhưng khác cách viết: bài quy tròn (7,590 khác 7,59 vì cho biết độ chính xác),
    bài hỏi cách viết (phân tích ra thừa số nguyên tố: 2·45 không phải; kí hiệu khoa học: 51·10⁵ không đúng dạng a·10ᵐ) */
-const SAME_VALUE_OK=new Set(['k10-12-prec','k10-12-round','m6g-30-dec','m6f-10-fix','k11p-18-sci']);
+const SAME_VALUE_OK=new Set(['k10-12-prec','k10-12-round','m6g-30-dec','m6f-10-fix','k11p-18-sci',
+  /* lớp 2: chọn đơn vị đo phù hợp (3 m, 3 km, 3 cm); hỏi cách viết thành phép nhân, không hỏi giá trị */
+  'th2-57-uoc','th2-37-sai']);
 
 /* ---- HTML → chữ thường; phân số giữ ngoặc để tính ---- */
 function plain(h,forEval){
-  let s=String(h==null?'':h).replace(/<svg[\s\S]*?<\/svg>/g,' ');
+  /* hình vẽ: thay bằng mã băm để phương án là hình khác nhau thì chữ cũng khác nhau */
+  let s=String(h==null?'':h).replace(/<svg[\s\S]*?<\/svg>/g,m=>{if(forEval)return ' ';let x=5381;for(let i=0;i<m.length;i++)x=(x*33^m.charCodeAt(i))>>>0;return ' [hình '+x.toString(36)+'] '});
   s=s.replace(/<span class="fr"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/g,forEval?'(($1)/($2))':'[$1]/[$2]');
   if(forEval)s=s.replace(/(\d)\(\(/g,'$1+(('); /* hỗn số 3 2/5 */
   return s.replace(/<sup>([\s\S]*?)<\/sup>/g,'^($1)').replace(/<sub>([\s\S]*?)<\/sub>/g,'_$1').replace(/<\/?[a-zA-Z][^>]*>/g,'')

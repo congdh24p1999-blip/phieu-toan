@@ -1,6 +1,6 @@
 /* ===== Phiếu bài tập theo bài học SGK =====
    Chọn các dạng câu gắn với bài học (t.les, xem core9les.js), xếp từ dễ đến khó. */
-const WS_CH_NAMES={6:CH6,7:CH7,8:CH_NAME,9:CH9,10:CH10,11:CH11,12:CH12};
+const WS_CH_NAMES={1:CH1,2:CH2,6:CH6,7:CH7,8:CH_NAME,9:CH9,10:CH10,11:CH11,12:CH12};
 /* Chuyên đề ôn thi tốt nghiệp THPT (chỉ ở lớp 12): 101 – 110 là các chủ đề của đề 12tn,
    111 là các dạng bám sát đề chính thức 2025, 112 là các câu xác suất vận dụng cao. Không có tự luận, đúng hình thức đề thi. */
 const TN_WS_KINDS=['nlc','ds','tln'];
@@ -17,7 +17,8 @@ function wsLessons(g){
   const m={};
   for(const k in T)for(const id in T[k]){const t=T[k][id];if((t.g||8)!==g||!t.les||t.mxo)continue;
     for(const l of t.les){const o=m[l]=m[l]||{n:l,title:LESSON_TITLES[g][l],chs:{},hk:t.hk||1,count:0};o.count++;o.chs[t.ch]=(o.chs[t.ch]||0)+1}}
-  const L=Object.values(m).map(o=>({...o,ch:+Object.entries(o.chs).sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>a.n-b.n);
+  /* lớp 1, 2: chủ đề và học kì theo bài (bài Ôn tập dùng lại dạng của chủ đề trước) */
+  const L=Object.values(m).map(o=>g<=2?{...o,ch:thCh(g,o.n),hk:thHK(g,o.n)}:({...o,ch:+Object.entries(o.chs).sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>a.n-b.n);
   if(g===12)for(let n=101;n<=112;n++)L.push({n,title:LESSON_TITLES[12][n],ch:100,hk:'tn',count:TN_WS_KINDS.reduce((s,k)=>s+tnWsPool(n,k).length,0)});
   return L;
 }
