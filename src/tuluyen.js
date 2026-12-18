@@ -12,7 +12,7 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
 let TU={};
 function tuLoad(){let o={};try{o=JSON.parse(localStorage.getItem(TU_KEY)||'{}')||{}}catch(e){}
   TU=Object.assign({g:9,what:'bai',les:{},n:10,d:'chuan',mode:'luyen',tl:'tln',k:'gk1',s:'chuan'},o);
-  if(!(TU.g>=6&&TU.g<=12))TU.g=9}
+  if(!(TU.g>=6&&TU.g<=12||TU.g===1||TU.g===2))TU.g=9}
 function tuSave(){try{localStorage.setItem(TU_KEY,JSON.stringify(TU))}catch(e){}}
 function tuHasTN(g){return g===9||g===12}
 function tuTerms(g){return Object.keys(TU_KT).filter(k=>termOK(termOf(g,k)))}
@@ -38,7 +38,7 @@ function tuCards(name,opts,val){
 function tuLesBox(){
   const g=TU.g,L=wsLessons(g),sel=new Set(tuLes(g)),names=WS_CH_NAMES[g]||{},chs=[...new Set(L.map(l=>l.ch))];
   return`<div class="tules">${chs.map(c=>{const ls=L.filter(l=>l.ch===c),on=ls.some(l=>sel.has(l.n));
-    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp theo chuyên đề':`Chương ${ROM10[c]}. ${esc(names[c]||'')}`}${on?` <span class="tucnt">${ls.filter(l=>sel.has(l.n)).length} bài</span>`:''}</summary>${ls.map(l=>`<label><input type="checkbox" name="les" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)}</span></label>`).join('')}</details>`}).join('')}</div>`;
+    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp theo chuyên đề':`${g<=2?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c]||'')}`}${on?` <span class="tucnt">${ls.filter(l=>sel.has(l.n)).length} bài</span>`:''}</summary>${ls.map(l=>`<label><input type="checkbox" name="les" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)}</span></label>`).join('')}</details>`}).join('')}</div>`;
 }
 function tuHistHTML(){
   const L=qzHist();if(!L.length)return'';
@@ -52,7 +52,9 @@ function tuRender(){
   const whats=[['bai','Theo bài học','Chọn một hay vài bài trong SGK, luyện từ dễ đến khó.'],['kt','Đề kiểm tra trên lớp','Đề giữa kì, cuối kì theo đúng chương trình.']];
   if(g===9)whats.push(['tn','Ôn thi vào lớp 10','Đề ôn theo hình thức đề tuyển sinh các tỉnh năm 2026.']);
   if(g===12)whats.push(['tn','Ôn thi tốt nghiệp THPT','Đề theo cấu trúc đề thi tốt nghiệp chính thức.']);
+  if(g<=2)whats.length=1;   /* lớp 1, 2: chỉ luyện theo bài học */
   if(TU.what==='tn'&&!tuHasTN(g))TU.what='kt';
+  if(g<=2)TU.what='bai';
   const ks=tuTerms(g);if(!ks.includes(TU.k))TU.k=ks[0];
   let body='';
   if(TU.what==='bai'){const nSel=tuLes(g).length;
@@ -66,8 +68,8 @@ function tuRender(){
     <div class="qzcard">
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp và nội dung rồi làm ngay trên điện thoại hoặc máy tính. Làm câu nào biết đúng sai câu đó, có lời giải từng câu. Không cần tài khoản.</p>
-      <p class="qznote">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>
-      <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
+      ${g>=6?`<p class="qznote">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>`:''}
+      <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
       <div class="tuf"><span class="tul">Em muốn luyện</span>${tuCards('what',whats,TU.what)}</div>
       ${body}
       <div class="tuf"><span class="tul">Mức độ</span>${tuSeg('d',[['co_ban','Cơ bản'],['chuan','Chuẩn'],['nang_cao','Nâng cao']],TU.d)}</div>

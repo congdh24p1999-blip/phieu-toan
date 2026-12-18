@@ -340,7 +340,7 @@ function qzKeyTxt(it){
   if(it.kind==='ds')return it.q.items.map((x,j)=>`${'abcd'[j]}) ${x.truth?'Đ':'S'}`).join(' ');
   return fmtAns(it.q.ans)+UNIT_TXT(it.q.unit);
 }
-function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100?`Chủ đề ${c-100}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
+function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=2?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
 function qzScoreBoxHTML(){
   const m=QZ.m,S=qzScore(),parts=qzPartsOf(m.items);
   const byCh={};m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(byCh[c]=byCh[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;byCh[c].tot+=it.pts;byCh[c].n++});

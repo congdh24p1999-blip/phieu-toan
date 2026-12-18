@@ -13,7 +13,8 @@ if(![10,15,20,30].includes(+state.wsn))state.wsn=10;state.wsn=+state.wsn;
 if(!['mix','nlc','ds','tln','tl'].includes(state.wsk))state.wsk='mix';
 if(state.term&&!loadState().kind){state.kind=/ck1/.test(state.term)?'ck1':'gk1'}   /* tương thích bản cũ */
 delete state.term;
-if(![6,7,8,9,10,11,12].includes(state.grade))state.grade=8;
+if(![1,2,6,7,8,9,10,11,12].includes(state.grade))state.grade=8;
+if(state.grade<=2)state.mode='ws';   /* lớp 1, 2: chỉ có phiếu bài tập theo bài */
 if(!['gk1','ck1','gk2','ck2','tn'].includes(state.kind))state.kind='gk1';
 Object.defineProperty(state,'term',{get(){return state.grade===8?state.kind:state.grade+state.kind},enumerable:false});
 /* Chỉ lớp có đề học kì II mới chọn được kì II; các lớp khác quay về kì I tương ứng */
@@ -199,7 +200,7 @@ function renderLessonBox(){
   const L=wsLessons(state.grade),sel=new Set(wsSel()),names=WS_CH_NAMES[state.grade];
   const chs=[...new Set(L.map(l=>l.ch))];
   $('#lesBox').innerHTML=chs.map(c=>{const ls=L.filter(l=>l.ch===c),on=ls.some(l=>sel.has(l.n));
-    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp THPT (theo đề chính thức 2025)':`Chương ${ROM10[c]}. ${esc(names[c])}`}</summary>${ls.map(l=>`<label><input type="checkbox" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)} <span class="cnt">(${l.count} dạng)</span></span></label>`).join('')}</details>`}).join('');
+    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp THPT (theo đề chính thức 2025)':`${state.grade<=2?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c])}`}</summary>${ls.map(l=>`<label><input type="checkbox" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)} <span class="cnt">(${l.count} dạng)</span></span></label>`).join('')}</details>`}).join('');
 }
 const lesLb=n=>n>100?`Chuyên đề ${n-100}`:`Bài ${n}`;
 const wsIsTN=les=>les.length&&les.every(n=>n>100);
@@ -211,7 +212,7 @@ function wsHTML(w){
   let h=`<article class="sheet exam ws">`;
   h+=`<header class="eh"><div class="l">
     <div>${state.dept?esc(state.dept.toUpperCase()):(g>=10?'SỞ':'PHÒNG')+' GD&amp;ĐT '+dots(12)}</div>
-    <div class="school">${state.school?'TRƯỜNG '+(g>=10?'THPT':'THCS')+' '+esc(state.school):'TRƯỜNG '+(g>=10?'THPT':'THCS')+' '+dots(12)}</div>
+    <div class="school">${'TRƯỜNG '+(g>=10?'THPT':g>=6?'THCS':'TIỂU HỌC')+' '+(state.school?esc(state.school):dots(12))}</div>
     <div class="rule"></div>
     <div class="code">Mã phiếu: ${esc(w.code)}</div>
   </div><div class="r">
@@ -310,6 +311,9 @@ function wsPrintFit(){
   }finally{box.remove()}
 }
 function setModeLabels(){
+  if(state.grade<=2)state.mode='ws';
+  {const ex=document.querySelector('input[name=mode][value=exam]');if(ex){ex.disabled=state.grade<=2;ex.parentElement.classList.toggle('off',state.grade<=2);ex.parentElement.title=state.grade<=2?'Lớp 1, 2 hiện có phiếu bài tập theo bài học':''}}
+  document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===state.mode);
   const ws=state.mode==='ws';document.body.dataset.mode=state.mode;
   $('#codeLbl').textContent=ws?'Mã phiếu':'Mã đề';
   $('#newBtn').textContent=ws?'Đổi phiếu khác':'Đổi đề khác';
@@ -407,7 +411,7 @@ $('#hdDet').open=!!state.hdOpen;
   function fit(){q=0;if(innerWidth<960){pn.style.maxHeight='';return}const t=Math.max(12,pn.getBoundingClientRect().top);pn.style.maxHeight=Math.max(320,innerHeight-t-12)+'px'}
   const req=()=>{if(!q)q=requestAnimationFrame(fit)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fit()})();
 $('#hdDet').addEventListener('toggle',()=>{state.hdOpen=$('#hdDet').open;saveState()});
-document.querySelectorAll('input[name=grade]:not([disabled])').forEach(i=>i.addEventListener('change',()=>{state.grade=+i.value;fixKind();update();syncInputs()}));
+document.querySelectorAll('input[name=grade]:not([disabled])').forEach(i=>i.addEventListener('change',()=>{state.grade=+i.value;if(state.grade<=2){state.mode='ws';if(state.tab==='mx')setTab('exam')}fixKind();update();syncInputs()}));
 document.querySelectorAll('input[name=term]').forEach(i=>i.addEventListener('change',()=>{state.kind=i.value;update()}));
 document.querySelectorAll('input[name=diff]').forEach(i=>i.addEventListener('change',()=>{state.diff=i.value;update()}));
 document.querySelectorAll('input[name=nv]').forEach(i=>i.addEventListener('change',()=>{state.nv=+i.value;update()}));
