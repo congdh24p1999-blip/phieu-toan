@@ -505,7 +505,7 @@ TN = f"""    <section id="tai-ve">
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
 # (ban-phieu/phieu*-trang1.webp, đóng dấu "Bản xem trước") và một câu lời giải mẫu viết sẵn dưới đây.
 # SỐ ZALO: điền vào BAN_ZALO (chỉ chữ số, ví dụ '09xxxxxxxx') rồi chạy lại build.sh. Để trống thì nút mua bị mờ.
-BAN_ZALO = ''
+BAN_ZALO = '0978686740'
 BAN_GIA = '50.000 đ'
 _zl = ''.join(ch for ch in BAN_ZALO if ch.isdigit())
 BAN_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo để mua</a>' if _zl
