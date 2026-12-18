@@ -16,7 +16,7 @@ CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
 UPDATED = '27/11/2026'
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn vào 10 có lời giải'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn vào 10 có lời giải'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -501,6 +501,80 @@ TN = f"""    <section id="tai-ve">
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
     TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC]), encoding='utf8')
 
+# ---------- đề ôn thi cuối học kì II (thư mục de-on-hk2/) ----------
+# Do tools/xuat-de-on-hk2.js xuất từ bộ sinh đề của trang (kì "Cuối kì II"), danh sách ở de-on-hk2/ds.json; mỗi lớp có file nén
+# Toan<lớp>_HK2_tron-bo.zip chứa đủ đề, đáp án bản PDF và Word. Cấu trúc đề như học kì I (HK1_CT, _kieu).
+HK2_CH = {
+    6: ('VI – IX', 'Phân số; Số thập phân; Những hình hình học cơ bản; Dữ liệu và xác suất thực nghiệm'),
+    7: ('VI – X', 'Tỉ lệ thức và đại lượng tỉ lệ; Biểu thức đại số và đa thức một biến; Làm quen với biến cố và xác suất của biến cố; Quan hệ giữa các yếu tố trong một tam giác; Một số hình khối trong thực tiễn'),
+    8: ('VI – X', 'Phân thức đại số; Phương trình bậc nhất và hàm số bậc nhất; Mở đầu về tính xác suất của biến cố; Tam giác đồng dạng; Một số hình khối trong thực tiễn'),
+    9: ('VI – X', 'Hàm số y = ax² (a ≠ 0), phương trình bậc hai một ẩn; Tần số và tần số tương đối; Xác suất của biến cố trong một số mô hình xác suất đơn giản; Đường tròn ngoại tiếp và đường tròn nội tiếp; Một số hình khối trong thực tiễn'),
+    10: ('VI – IX', 'Hàm số, đồ thị và ứng dụng; Phương pháp toạ độ trong mặt phẳng; Đại số tổ hợp; Tính xác suất theo định nghĩa cổ điển'),
+    11: ('VI – IX', 'Hàm số mũ và hàm số lôgarit; Quan hệ vuông góc trong không gian; Các quy tắc tính xác suất; Đạo hàm'),
+    12: ('IV – VI', 'Nguyên hàm và tích phân; Phương pháp toạ độ trong không gian; Xác suất có điều kiện'),
+}
+HK2_DS = json.loads((ROOT / 'de-on-hk2' / 'ds.json').read_text(encoding='utf8'))
+HK2_G = sorted(int(g) for g in HK2_DS)
+for g in HK2_G:
+    for d in HK2_DS[str(g)]:
+        assert int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
+def _hk2_sec(g):
+    ds = HK2_DS[str(g)]
+    cards = ''.join(
+        f'        <div class="card"><b>Đề số {d["so"]} · {DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
+        f'          <p><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
+        for d in ds)
+    z = f'de-on-hk2/Toan{g}_HK2_tron-bo.zip'
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương {HK2_CH[g][0]}: {HK2_CH[g][1]}.</p>\n'
+            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
+            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+N_DE2 = sum(len(v) for v in HK2_DS.values())
+_g2tl = [g for g in HK2_G if _kieu(g) == 'tl']; _g2tn = [g for g in HK2_G if _kieu(g) == 'tn']
+def _gom2(g):
+    ds = HK2_DS[str(g)]
+    return len(ds), ', '.join(f'{sum(1 for d in ds if d["diff"] == k)} {v}' for k, v in DIFF_VI.items())
+_rows2 = []
+for g in HK2_G:
+    if _rows2 and _rows2[-1][1] == _gom2(g):
+        _rows2[-1][0].append(g)
+    else:
+        _rows2.append(([g], _gom2(g)))
+HK2_ROWS = ''.join(f'          <tr><td>{_dai(gs)}</td><td>{n} đề</td><td>{gom}</td></tr>\n' for gs, (n, gom) in _rows2)
+HK2 = f"""    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+      <div class="facts f4">
+        <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
+        <div class="fact"><b>{min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</b><span>3 – 4 phần</span></div>
+        <div class="fact"><b>3 mức độ</b><span>xếp dễ đến khó</span></div>
+        <div class="fact"><b>Có Word</b><span>để sửa đề</span></div>
+      </div>
+      <p>Phạm vi: các chương học trong học kì II (sách tập hai) theo sách Kết nối tri thức, ghi ở đầu mỗi lớp bên dưới.</p>
+      <h3 class="sec-h3">Số câu và điểm từng phần</h3>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Lớp {_dai(_g2tl)}<small>có tự luận</small></th><th>Lớp {_dai(_g2tn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
+        <tbody>
+          <tr><td>I. Nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>{_o(_tl[0], 'câu', 3)}</td><td>{_o(_tn[0], 'câu', 3)}</td></tr>
+          <tr><td>II. Đúng sai<small>1 đ mỗi câu, 4 ý</small></td><td>{_o(_tl[1], 'câu', _tl[1])}</td><td>{_o(_tn[1], 'câu', _tn[1])}</td></tr>
+          <tr><td>III. Trả lời ngắn<small>0,5 đ mỗi câu</small></td><td>{_o(_tl[2], 'câu', _tl[2] // 2)}</td><td>{_o(_tn[2], 'câu', _tn[2] // 2)}</td></tr>
+          <tr><td>IV. Tự luận</td><td>{_o(_tl[3], 'bài', 3)}</td><td>{_o(_tn[3], 'bài', 3)}</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>{sum(_tl)} câu<small>10 điểm</small></td><td>{sum(_tn)} câu<small>10 điểm</small></td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="sec-h3">Số đề từng lớp</h3>
+      <div class="tblwrap"><table class="ctab ctab-ds">
+        <thead><tr><th>Lớp</th><th>Số đề</th><th>Gồm</th></tr></thead>
+        <tbody>
+{HK2_ROWS}        </tbody>
+      </table></div>
+      <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì II rồi đổi mã đề. Đề học kì I ở trang <a href="de-on-hk1.html">Đề ôn thi học kì I</a>.</p>
+    </section>
+""" + ''.join(_hk2_sec(g) for g in HK2_G)
+_gl2 = ', '.join(str(g) for g in HK2_G[:-1]) + ' và ' + str(HK2_G[-1])
+(ROOT / 'de-on-hk2.html').write_text(page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 6 – 12 có đáp án – Xưởng đề Toán',
+    f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
+    'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II môn Toán lớp {_gl2} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
+    HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G]), encoding='utf8')
+
 # ---------- trang bán bộ 3 phiếu Toán 9 ôn thi vào 10 (thư mục ban-phieu/) ----------
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
 # (ban-phieu/phieu*-trang1.webp, đóng dấu "Bản xem trước") và một câu lời giải mẫu viết sẵn dưới đây.
@@ -576,7 +650,7 @@ assert 'sản phẩm trả phí riêng' in _ban
 
 # ---------- sitemap (gửi qua Google Search Console) ----------
 today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-tn.html', 'ban-phieu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-hk2.html', 'de-on-tn.html', 'ban-phieu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
 

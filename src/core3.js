@@ -337,6 +337,26 @@ function relabelDeep(v,shift,L){
   };
   return walk(v,'');
 }
+/* Bộ nhiều đề ra cùng lúc (tools/xuat-de-on.js): DE_BO={seen:{nhóm dạng: số lần đã dùng ở các đề trước của bộ}}.
+   Khi có DE_BO: mỗi câu ưu tiên dạng ít dùng nhất trong bộ; trong phần I, II, III các mức nhận thức được đổi chỗ giữa
+   các câu (số câu mỗi mức của đề giữ nguyên) để câu ở chương chỉ có một dạng đúng mức không phải lặp lại ở mọi đề.
+   Trang tạo đề không đặt DE_BO nên mã đề trên trang vẫn ra đúng đề như trước. */
+let DE_BO=null;
+const deBoN=t=>DE_BO&&DE_BO.seen[t.grp]||0;
+/* sl: [{key, pred}] từng câu của một phần; lv: mức từng câu. Trả về mức đã đổi chỗ (leo đồi, đổi từng cặp). */
+function deBoLv(P,sl,lv){
+  const cache={};
+  const cost=a=>{const grp={};a.forEach((l,i)=>{const k=sl[i].key+'#'+l;(grp[k]=grp[k]||{i,l,n:0}).n++});
+    let c=0;for(const k in grp){const {i,l,n}=grp[k];
+      if(!(k in cache)){const m={};P.filter(t=>t.lv===l&&sl[i].pred(t)).forEach(t=>m[t.grp]=deBoN(t));cache[k]=Object.values(m).sort((x,y)=>x-y)}
+      const v=cache[k];if(!v.length){c+=1e4*n;continue}
+      for(let j=0;j<n;j++)c+=j<v.length?(v[j]+1)**2:100+(v[j%v.length]+2)**2;}
+    return c};
+  let a=lv.slice(),best=cost(a),imp=true;
+  while(imp){imp=false;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){if(a[i]===a[j])continue;
+    const b=a.slice();[b[i],b[j]]=[b[j],b[i]];const c=cost(b);if(c<best){best=c;a=b;imp=true}}}
+  return a;
+}
 function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;
   const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
@@ -347,7 +367,8 @@ function buildExam(term,base,diff,st){
       if(pp.length&&rp.chance(diff==='co_ban'?.35:.6)){const t=pp[rp.int(0,pp.length-1)];used.add(t.grp);usedId.add(t.id);return t}}
     /* Chọn như cũ (đúng mức, ưu tiên chủ đề chưa dùng). Nếu trúng một dạng đã dùng trong đề thì chọn lại: đúng mức mà chưa dùng dạng, rồi khác mức mà chưa dùng dạng. */
     const w=LV_RANK[want],dist=t=>Math.abs(LV_RANK[t.lv]-w),best=Math.min(...all.map(dist));
-    const near=all.filter(t=>dist(t)===best),fresh=near.filter(t=>!used.has(t.grp)),pool=fresh.length?fresh:near;
+    const near=all.filter(t=>dist(t)===best),fresh=near.filter(t=>!used.has(t.grp));let pool=fresh.length?fresh:near;
+    if(DE_BO){const m=Math.min(...pool.map(deBoN));pool=pool.filter(t=>deBoN(t)===m)}
     const rr=new RNG(`pick|${term}|${base}|${diff}|${kind}|${used.size}${S}`);
     let t=pool[rr.int(0,pool.length-1)];
     if(usedId.has(t.id)){
@@ -405,14 +426,16 @@ function buildExam(term,base,diff,st){
     for(let rd=0;left>0&&rd<10;rd++)for(const c of Object.keys(byCh)){if(left<=0)break;const u=take[c]||0;if(u<byCh[c].length&&u<vdG[c].size){nl[byCh[c][byCh[c].length-1-u]]='VD';take[c]=u+1;left--}}
   }
   const byT=x=>Array.isArray(x)?x:x[term];
+  const inCh=ch=>t=>Array.isArray(ch)?ch.includes(t.ch):t.ch===ch,slOf=a=>a.map(ch=>({key:String(ch),pred:inCh(ch)}));
+  if(DE_BO)nl.splice(0,nl.length,...deBoLv(poolOf(bp,'nlc'),slOf(bp.nlc),nl));
   const nlc=bp.nlc.map((ch,i)=>make('nlc',pickT('nlc',t=>t.ch===ch,nl[i])));
   const order=bp.chapters;
   nlc.sort((a,b)=>(mcVD?(a.lv==='VD')-(b.lv==='VD'):0)||order.indexOf(a.ch)-order.indexOf(b.ch)||LV_RANK[a.lv]-LV_RANK[b.lv]);
   const PF=bp.prefer||{};
   /* Ôn thi vào 10 có từ 4 câu Đúng – Sai (Hải Phòng, Lào Cai 2026): các câu này ở mức Hiểu – Vận dụng như đề thật. */
   const dsLv=bp.v10&&bp.ds.length>=4?lvProp({co_ban:['NB','TH','TH','VD'],chuan:['TH','TH','VD','VD'],nang_cao:['TH','VD','VD','VD']}[diff]||['TH','TH','VD','VD'],bp.ds.length):lvProp(byT(D.ds),bp.ds.length);
-  const inCh=ch=>t=>Array.isArray(ch)?ch.includes(t.ch):t.ch===ch;
-  const ds=bp.ds.map((ch,i)=>make('ds',pickT('ds',inCh(ch),dsLv[i],PF.ds&&PF.ds[i])));
+  const dsLvB=DE_BO?deBoLv(poolOf(bp,'ds'),slOf(bp.ds),dsLv):dsLv;
+  const ds=bp.ds.map((ch,i)=>make('ds',pickT('ds',inCh(ch),dsLvB[i],PF.ds&&PF.ds[i])));
   const tlnLv=[...(bp.v10&&bp.tln.length>=6?lvProp({co_ban:['TH','TH','TH','VD','VD','VD'],chuan:['TH','VD','TH','VD','VD','VD'],nang_cao:['VD','VD','VD','VD','VD','VDC']}[diff]||['TH','VD','TH','VD','VD','VD'],bp.tln.length):lvProp(byT(D.tln),bp.tln.length))];
   /* Nâng cao: câu trả lời ngắn vận dụng cao đặt ở một vị trí có chương có dạng vận dụng cao, chọn ngẫu nhiên theo mã đề
      (trước 12/2026 luôn ở vị trí sau cùng có dạng VDC, nên mọi mã đề ra cùng một dạng) */
@@ -422,6 +445,7 @@ function buildExam(term,base,diff,st){
       const cand=tlnLv.map((x,j)=>j).filter(j=>(j===i||tlnLv[j]!=='VDC')&&has(j));if(!cand.length)return;
       const j=cand[rv.int(0,cand.length-1)];if(j!==i){tlnLv[j]='VDC';tlnLv[i]='VD'}});
   }
+  if(DE_BO)tlnLv.splice(0,tlnLv.length,...deBoLv(poolOf(bp,'tln'),slOf(bp.tln),tlnLv));
   const tln=bp.tln.map((ch,i)=>make('tln',pickT('tln',inCh(ch),tlnLv[i],PF.tln&&PF.tln[i])));
   const tl=bp.tl.map((sl,i)=>make('tl',pickT('tl',t=>t.role===sl.role&&(!sl.chs||sl.chs.includes(t.ch))&&(!sl.les||(t.les||[]).some(l=>sl.les.includes(l))),sl.lv&&sl.lv[diff]||lvTL(byT(D.tl),bp.tl.length)[i])));
   /* Ôn thi vào 10 có từ 4 câu tự luận: gộp hai câu 1 điểm (ưu tiên câu hình) thành một bài hình học
