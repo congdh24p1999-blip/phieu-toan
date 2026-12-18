@@ -67,6 +67,7 @@ jobs:
           cp -r de-on-hk1 _site/
           cp -r de-on-hk2 _site/
           cp -r de-on-tn _site/
+          cp -r ban-phieu _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }

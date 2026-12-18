@@ -16,7 +16,7 @@ CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
 UPDATED = '27/11/2026'
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn vào 10 có lời giải'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -81,6 +81,16 @@ EXTRA = '''
 .faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
 .faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .faq details p{margin:8px 0 2px}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:16px 0}
+.price b{font-family:var(--font-display);font-size:2rem;line-height:1}
+.price .btnlink{margin:0}
+.btnlink.off{opacity:.55;pointer-events:none}
+.prev{margin:0}
+.prev img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.prev figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+.mau{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg)}
+.mau p{margin:6px 0}
+.mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 '''
 
 def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False):
@@ -565,9 +575,82 @@ _gl2 = ', '.join(str(g) for g in HK2_G[:-1]) + ' và ' + str(HK2_G[-1])
     'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II môn Toán lớp {_gl2} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
     HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G]), encoding='utf8')
 
+# ---------- trang bán bộ 3 phiếu Toán 9 ôn thi vào 10 (thư mục ban-phieu/) ----------
+# Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
+# (ban-phieu/phieu*-trang1.webp, đóng dấu "Bản xem trước") và một câu lời giải mẫu viết sẵn dưới đây.
+# SỐ ZALO: điền vào BAN_ZALO (chỉ chữ số, ví dụ '09xxxxxxxx') rồi chạy lại build.sh. Để trống thì nút mua bị mờ.
+BAN_ZALO = '0978686740'
+BAN_GIA = '50.000 đ'
+_zl = ''.join(ch for ch in BAN_ZALO if ch.isdigit())
+BAN_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo để mua</a>' if _zl
+           else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo để mua (chưa gắn số Zalo)</a>')
+BAN_PHIEU = [('phieu1', 'Phiếu 1', 'Giải bài toán bằng cách lập phương trình, hệ phương trình', 'Chuyển động, năng suất, vòi nước, phần trăm tăng giảm, bài doanh thu tìm giá trị lớn nhất.'),
+             ('phieu2', 'Phiếu 2', 'Phương trình bậc hai và hệ thức Vi-ét', 'Công thức nghiệm, nhẩm nghiệm, biểu thức đối xứng, tìm tham số m, giao điểm parabol và đường thẳng.'),
+             ('phieu3', 'Phiếu 3', 'Đường tròn: góc, tứ giác nội tiếp, tiếp tuyến', 'Độ dài cung, diện tích hình quạt, tứ giác nội tiếp, hai tiếp tuyến, chuỗi câu chứng minh có hình vẽ trong lời giải.')]
+_bp = ''.join(
+    f'        <figure class="prev"><a href="ban-phieu/{k}-trang1.webp" target="_blank" rel="noopener"><img src="ban-phieu/{k}-trang1.webp" width="910" height="1287" loading="lazy" alt="Trang 1 của {t}: {ten}"></a>\n'
+    f'          <figcaption><b>{t}. {ten}.</b> {mota} Ảnh là trang 1/2, trang 2 có trong bộ đầy đủ.</figcaption></figure>\n'
+    for k, t, ten, mota in BAN_PHIEU)
+BAN = f"""    <section id="gia">
+      <div class="facts f4">
+        <div class="fact"><b>3 phiếu</b><span>3 chủ đề hay ra nhất</span></div>
+        <div class="fact"><b>45 câu</b><span>15 câu mỗi phiếu, 3 mức độ</span></div>
+        <div class="fact"><b>8 trang</b><span>lời giải từng bước</span></div>
+        <div class="fact"><b>15 mục</b><span>“Lỗi hay sai”</span></div>
+      </div>
+      <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu, bản PDF và Word</span>{BAN_NUT}</div>
+      <p class="note">Công cụ tạo đề trên trang vẫn miễn phí như cũ. Bộ phiếu này là sản phẩm riêng, soạn tay, có lời giải chi tiết từng bước, không phải đề sinh tự động.</p>
+    </section>
+    <section id="co-gi">
+      <h2>Trong bộ có gì</h2>
+      <ul class="plain">
+        <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 – 75 phút.</li>
+        <li>Đáp án tách riêng (2 – 3 trang mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.</li>
+        <li>Bám cấu trúc đề tuyển sinh lớp 10 năm 2026 (phần phương trình, hệ phương trình, bài toán thực tế, hình học đường tròn).</li>
+        <li>Bản PDF để in ngay, bản Word để thầy cô sửa số liệu, ghép vào đề của lớp.</li>
+      </ul>
+    </section>
+    <section id="xem-truoc">
+      <h2>Xem trước trang 1</h2>
+      <div class="cards">
+{_bp}      </div>
+    </section>
+    <section id="loi-giai-mau">
+      <h2>Một câu lời giải mẫu</h2>
+      <p class="muted">Câu 12, Phiếu 2 (mức vận dụng). Lời giải các câu khác trình bày cùng cách này.</p>
+      <div class="mau">
+        <p><b>Đề.</b> Cho phương trình <i>x</i><sup>2</sup> − 2(<i>m</i> + 1)<i>x</i> + <i>m</i><sup>2</sup> + 3 = 0 (<i>m</i> là tham số). Tìm <i>m</i> để phương trình có hai nghiệm <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> thỏa mãn <i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup> = 22.</p>
+        <p><b>Lời giải.</b> Ta có <i>b</i>′ = −(<i>m</i> + 1), Δ′ = (<i>m</i> + 1)<sup>2</sup> − (<i>m</i><sup>2</sup> + 3) = 2<i>m</i> − 2. Phương trình có hai nghiệm khi Δ′ ≥ 0, tức là <i>m</i> ≥ 1.</p>
+        <p>Theo Vi-ét: <i>S</i> = <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = 2(<i>m</i> + 1), <i>P</i> = <i>x</i><sub>1</sub><i>x</i><sub>2</sub> = <i>m</i><sup>2</sup> + 3.</p>
+        <p><i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup> = <i>S</i><sup>2</sup> − 2<i>P</i> = 4(<i>m</i> + 1)<sup>2</sup> − 2(<i>m</i><sup>2</sup> + 3) = 2<i>m</i><sup>2</sup> + 8<i>m</i> − 2.</p>
+        <p>Điều kiện 2<i>m</i><sup>2</sup> + 8<i>m</i> − 2 = 22, hay <i>m</i><sup>2</sup> + 4<i>m</i> − 12 = 0, (<i>m</i> − 2)(<i>m</i> + 6) = 0, nên <i>m</i> = 2 hoặc <i>m</i> = −6.</p>
+        <p>Đối chiếu <i>m</i> ≥ 1: chỉ nhận <b><i>m</i> = 2</b>. Thử lại: <i>x</i><sup>2</sup> − 6<i>x</i> + 7 = 0 có <i>S</i> = 6, <i>P</i> = 7, 36 − 14 = 22.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> giữ cả <i>m</i> = −6. Khi <i>m</i> = −6 thì Δ′ = −14 &lt; 0, phương trình vô nghiệm.</p>
+      </div>
+    </section>
+    <section id="cach-mua">
+      <h2>Cách mua</h2>
+      <ol class="steps">
+        <li><p>Bấm <b>Nhắn Zalo để mua</b>, gửi lời nhắn “Mua bộ phiếu Toán 9 ôn vào 10”.</p></li>
+        <li><p>Nhận số tài khoản qua Zalo, chuyển khoản {BAN_GIA}.</p></li>
+        <li><p>Nhận file PDF và Word của 3 phiếu và 3 bản đáp án qua Zalo.</p></li>
+      </ol>
+      <p>{BAN_NUT}</p>
+      <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi.</p>
+    </section>
+"""
+_ban = page('ban-phieu.html', 'Bộ 3 phiếu ôn thi vào 10 môn Toán có lời giải chi tiết – Xưởng đề Toán',
+    f'Bộ 3 phiếu Toán 9 ôn thi vào lớp 10: lập phương trình và hệ, phương trình bậc hai và Vi-ét, đường tròn. 45 câu, 3 mức độ, lời giải từng bước, bản PDF và Word. Giá {BAN_GIA} cả bộ.',
+    'Bộ 3 phiếu ôn thi vào 10 có lời giải chi tiết', f'Ba chủ đề chiếm nhiều điểm nhất trong đề tuyển sinh lớp 10 môn Toán, mỗi phiếu 15 câu từ dễ đến khó, câu nào cũng có lời giải từng bước. Giá {BAN_GIA} cả bộ, nhận file qua Zalo.',
+    BAN, toc=[('co-gi', 'Trong bộ có gì'), ('xem-truoc', 'Xem trước'), ('loi-giai-mau', 'Lời giải mẫu'), ('cach-mua', 'Cách mua')])
+_ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
+    '<p>© 2026 Xưởng đề Toán · Công cụ tạo đề miễn phí, không quảng cáo. Bộ phiếu trên trang này là sản phẩm trả phí riêng · Bảo lưu mọi quyền.</p>', 1)
+assert 'sản phẩm trả phí riêng' in _ban
+(ROOT / 'ban-phieu.html').write_text(_ban, encoding='utf8')
+
 # ---------- sitemap (gửi qua Google Search Console) ----------
 today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-hk2.html', 'de-on-tn.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-hk2.html', 'de-on-tn.html', 'ban-phieu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
 
