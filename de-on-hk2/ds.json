@@ -13,7 +13,7 @@
    "diff": "co_ban",
    "code": "916",
    "q": 21,
-   "trang": 3,
+   "trang": 4,
    "trangDA": 4
   },
   {
@@ -29,7 +29,7 @@
    "diff": "chuan",
    "code": "361",
    "q": 21,
-   "trang": 4,
+   "trang": 3,
    "trangDA": 4
   },
   {
@@ -45,15 +45,15 @@
    "diff": "chuan",
    "code": "273",
    "q": 21,
-   "trang": 4,
-   "trangDA": 5
+   "trang": 3,
+   "trangDA": 4
   },
   {
    "so": 7,
    "diff": "chuan",
    "code": "303",
    "q": 21,
-   "trang": 4,
+   "trang": 3,
    "trangDA": 4
   },
   {
@@ -61,7 +61,7 @@
    "diff": "chuan",
    "code": "148",
    "q": 21,
-   "trang": 3,
+   "trang": 4,
    "trangDA": 4
   },
   {
@@ -78,7 +78,7 @@
    "code": "684",
    "q": 21,
    "trang": 4,
-   "trangDA": 4
+   "trangDA": 5
   }
  ],
  "7": [
@@ -96,7 +96,7 @@
    "code": "277",
    "q": 21,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 3,
@@ -120,7 +120,7 @@
    "code": "610",
    "q": 21,
    "trang": 3,
-   "trangDA": 4
+   "trangDA": 3
   },
   {
    "so": 6,
@@ -128,7 +128,7 @@
    "code": "710",
    "q": 21,
    "trang": 3,
-   "trangDA": 4
+   "trangDA": 3
   },
   {
    "so": 7,
@@ -136,7 +136,7 @@
    "code": "624",
    "q": 21,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 8,
@@ -251,8 +251,8 @@
    "diff": "co_ban",
    "code": "101",
    "q": 21,
-   "trang": 4,
-   "trangDA": 5
+   "trang": 3,
+   "trangDA": 4
   },
   {
    "so": 2,
@@ -260,7 +260,7 @@
    "code": "167",
    "q": 21,
    "trang": 4,
-   "trangDA": 5
+   "trangDA": 4
   },
   {
    "so": 3,
@@ -268,14 +268,14 @@
    "code": "151",
    "q": 21,
    "trang": 5,
-   "trangDA": 6
+   "trangDA": 5
   },
   {
    "so": 4,
    "diff": "chuan",
    "code": "881",
    "q": 21,
-   "trang": 3,
+   "trang": 4,
    "trangDA": 4
   },
   {
@@ -284,14 +284,14 @@
    "code": "974",
    "q": 21,
    "trang": 4,
-   "trangDA": 5
+   "trangDA": 4
   },
   {
    "so": 6,
    "diff": "chuan",
    "code": "629",
    "q": 21,
-   "trang": 4,
+   "trang": 3,
    "trangDA": 5
   },
   {
@@ -300,7 +300,7 @@
    "code": "102",
    "q": 21,
    "trang": 4,
-   "trangDA": 5
+   "trangDA": 4
   },
   {
    "so": 8,
@@ -315,8 +315,8 @@
    "diff": "nang_cao",
    "code": "218",
    "q": 21,
-   "trang": 4,
-   "trangDA": 5
+   "trang": 3,
+   "trangDA": 4
   },
   {
    "so": 10,
@@ -398,7 +398,7 @@
    "code": "693",
    "q": 22,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 10,
@@ -424,7 +424,7 @@
    "code": "658",
    "q": 22,
    "trang": 3,
-   "trangDA": 4
+   "trangDA": 3
   },
   {
    "so": 3,
@@ -439,7 +439,7 @@
    "diff": "chuan",
    "code": "425",
    "q": 22,
-   "trang": 3,
+   "trang": 2,
    "trangDA": 3
   },
   {
@@ -456,7 +456,7 @@
    "code": "156",
    "q": 22,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 7,
@@ -472,7 +472,7 @@
    "code": "859",
    "q": 22,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 9,
@@ -480,7 +480,7 @@
    "code": "991",
    "q": 22,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 10,
@@ -498,7 +498,7 @@
    "code": "101",
    "q": 22,
    "trang": 3,
-   "trangDA": 4
+   "trangDA": 3
   },
   {
    "so": 2,
@@ -554,7 +554,7 @@
    "code": "416",
    "q": 22,
    "trang": 3,
-   "trangDA": 3
+   "trangDA": 4
   },
   {
    "so": 9,
