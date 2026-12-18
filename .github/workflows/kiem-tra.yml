@@ -65,6 +65,7 @@ jobs:
           cp *.html *.png *.svg *.xml _site/ 2>/dev/null || true
           cp -r lop _site/
           cp -r de-on-hk1 _site/
+          cp -r de-on-hk2 _site/
           cp -r de-on-tn _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
