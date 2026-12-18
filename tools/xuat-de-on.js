@@ -9,13 +9,16 @@
    lớp 10 – 12 dùng cấu trúc kiểu thi tốt nghiệp THPT (12 + 4 đúng/sai + 6 trả lời ngắn).
    Lớp 12 thêm 3 đề theo ma trận cuối kì I của Trường THPT Quỳnh Lưu 1 (EXTRA).
    Độ khó và mã đề cố định (DF, MA bên dưới) nên chạy lại cho ra đúng các đề cũ (trừ khi dạng câu thay đổi).
+   Từ 12/2026 mười đề mỗi lớp ra theo chế độ "bộ đề" của bộ sinh đề (DE_BO trong core3.js): đề sau ưu tiên dạng chưa dùng
+   hoặc ít dùng ở các đề trước, mức nhận thức đổi chỗ trong từng phần (số câu mỗi mức giữ nguyên). Vì vậy đề 2 trở đi
+   không trùng với đề cùng mã trên trang tạo đề; muốn có lại đúng đề thì chạy lại công cụ này.
    Chạy (sau src/build.sh):  node tools/xuat-de-on.js [lớp,...]   ví dụ node tools/xuat-de-on.js 10,11 */
 const path=require('path'),fs=require('fs'),cp=require('child_process');
 let pw;try{pw=require('playwright')}catch(e){pw=require(cp.execSync('npm root -g').toString().trim()+'/playwright')}
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'de-on-hk1'),PAGE='file://'+path.join(ROOT,'index.html');
-/* Độ khó theo thứ tự đề: 3 Cơ bản, 5 Chuẩn, 2 Nâng cao. Mã đề từng lớp chọn 12/2026 bằng cách thử mã 101 – 400 và lấy lần lượt
-   mã làm cả bộ ít trùng dạng câu nhất (tổng bình phương số lần mỗi dạng đã xuất hiện ở các đề trước): mỗi lớp 83 – 122 dạng khác nhau
-   trên 10 đề, một dạng xuất hiện tối đa 4 – 8 lần (số liệu khác nhau). */
+/* Độ khó theo thứ tự đề: 3 Cơ bản, 5 Chuẩn, 2 Nâng cao. Mã đề giữ như lần xuất đầu (chọn trong 101 – 400 cho ít trùng dạng).
+   Với chế độ bộ đề, mỗi lớp có 103 – 142 dạng khác nhau trên 10 đề, một dạng xuất hiện tối đa 3 – 4 lần (số liệu khác nhau);
+   thử lại mã 100 – 999 không giảm thêm vì phần còn lặp là do ngân hàng chỉ có chừng ấy dạng đúng mức ở chương đó. */
 const DF=['co_ban','co_ban','co_ban','chuan','chuan','chuan','chuan','chuan','nang_cao','nang_cao'];
 const MA={6:'101,249,144,134,125,184,346,229,124,278',7:'101,337,102,160,378,201,240,273,112,108',8:'101,386,137,298,296,205,340,254,149,367',
   9:'101,264,138,143,158,267,174,223,399,128',10:'101,296,222,156,200,300,120,315,105,268',11:'101,249,148,130,308,103,311,251,117,347',
@@ -45,18 +48,20 @@ b.close()`,src,dst]);
     await pg.evaluate(()=>{const s=document.querySelector('#sol');if(!s.checked){s.checked=true;s.dispatchEvent(new Event('change',{bubbles:true}))}});
     const list=[];
     for(let k=1;k<=(HAND[g]||0);k++)list.push({so:k,tay:true,diff:'chuan'});
-    const dangAll=[];
+    const dangAll=[],seen={};
     const plan=DF.map((diff,i)=>({diff,code:MA[g].split(',')[i],st:g>=10?'tn':'chuan'}));
     if(EXTRA[g])EXTRA[g][1].split(',').forEach(code=>plan.push({diff:'chuan',code,st:EXTRA[g][0],mx:EXTRA[g][0]}));
     for(let i=0;i<plan.length;i++){const {diff,code,st,mx}=plan[i],so=(HAND[g]||0)+i+1,f=`Toan${g}_De${so}`;
+      await pg.evaluate(s=>{DE_BO=s?{seen:s}:null},mx?null:seen);/* đề theo ma trận trường ra như trên trang */
       await setRadio(pg,'diff',diff);await pg.selectOption('#struct',st);await pg.waitForTimeout(150);
-      await pg.fill('#code',code);await pg.waitForTimeout(250);
+      await pg.fill('#code',code);await pg.waitForTimeout(250);await pg.evaluate(()=>update());await pg.waitForTimeout(100);
       const info=await pg.evaluate(()=>{const sh=document.querySelector('#examOut .sheet'),t=sh.innerText;
         return{code:state.code,diff:state.diff,st:state.struct,q:sh.querySelectorAll('.q').length,ids:[...sh.querySelectorAll('.q[data-id]')].map(e=>e.dataset.id),
           bad:(t.match(/NaN|undefined|Infinity|\[object|null\b/g)||[]).length+((document.querySelector('#keyOut').innerText.match(/NaN|undefined|Infinity|\[object/g)||[]).length)}});
       if(info.code!==code||info.diff!==diff||info.st!==st)throw new Error(`lớp ${g} đề ${so}: trang chưa nhận mã đề/độ khó ${JSON.stringify(info)}`);
       if(info.bad)bad.push(`${f}: ${info.bad} chỗ NaN/undefined`);
-      if(!mx)dangAll.push(info.ids);
+      if(!mx){dangAll.push(info.ids);
+        for(const gr of await pg.evaluate(ids=>ids.map(id=>{for(const k in T)if(T[k][id])return T[k][id].grp;return id}),info.ids))seen[gr]=(seen[gr]||0)+1}
       await pg.click('#tabExam');await pg.emulateMedia({media:'print'});await pg.pdf({path:path.join(OUT,f+'.pdf'),format:'A4'});
       await pg.emulateMedia({media:'screen'});await pg.click('#tabKey');await pg.waitForTimeout(150);
       await pg.emulateMedia({media:'print'});await pg.pdf({path:path.join(OUT,f+'_Dap-an.pdf'),format:'A4'});
@@ -69,6 +74,7 @@ b.close()`,src,dst]);
     /* độ trùng dạng giữa các đề của cùng lớp (chỉ 10 đề theo cấu trúc chung) */
     const cnt={};dangAll.flat().forEach(id=>cnt[id]=(cnt[id]||0)+1);const tot=dangAll.flat().length,uniq=Object.keys(cnt).length;
     console.log(`  lớp ${g}: ${tot} câu, ${uniq} dạng khác nhau, dạng lặp nhiều nhất ${Math.max(...Object.values(cnt))} lần`);
+    await pg.evaluate(()=>{DE_BO=null});
     old[g]=list;
     const zip=path.join(OUT,`Toan${g}_HK1_tron-bo.zip`);if(fs.existsSync(zip))fs.unlinkSync(zip);
     const files=list.flatMap(d=>['','_Dap-an'].flatMap(s=>['.pdf','.docx'].map(x=>`Toan${g}_De${d.so}${s}${x}`)));
