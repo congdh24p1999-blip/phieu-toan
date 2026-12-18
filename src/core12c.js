@@ -202,7 +202,7 @@ N12('k12-7-sym',2,'TH',[7],r=>{
   const T7=[['mặt phẳng (Oxy)',[x,y,-z]],['mặt phẳng (Oyz)',[-x,y,z]],['mặt phẳng (Oxz)',[x,-y,z]],['trục Ox',[x,-y,-z]],['gốc toạ độ O',[-x,-y,-z]]][k];
   const W=[[x,y,-z],[-x,y,z],[x,-y,z],[x,-y,-z],[-x,-y,-z],[x,y,0],[-x,-y,z]].filter(v=>!veq(v,T7[1])).map(tup);
   return mkTxt(r,{stem:`Trong không gian ${I('Oxyz')}, điểm đối xứng với điểm ${I('M')}${tup([x,y,z])} qua ${T7[0]} có toạ độ là`,correct:tup(T7[1]),wrongs:r.shuffle(W),
-    sol:`Gọi H là hình chiếu của M trên ${T7[0]}; điểm đối xứng M′ thoả mãn H là trung điểm MM′. ${k===4?'Đối xứng qua O: đổi dấu cả ba toạ độ':'Ta đổi dấu các toạ độ không thuộc '+T7[0]}: M′${tup(T7[1])}.`,chk:()=>true});
+    sol:`${k===4?'Điểm M′ đối xứng với M qua O khi O là trung điểm MM′, tức là đổi dấu cả ba toạ độ':`Gọi H là hình chiếu của M trên ${T7[0]}; điểm đối xứng M′ thoả mãn H là trung điểm MM′. Ta đổi dấu các toạ độ không thuộc ${T7[0]}`}: M′${tup(T7[1])}.`,chk:()=>true});
 });
 N12('k12-7-box',2,'TH',[7],r=>{
   const a=r.int(2,8),b=r.int(2,8),c=r.int(2,8),k=r.int(0,3);

@@ -16,7 +16,7 @@ CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
 UPDATED = '27/11/2026'
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -440,9 +440,60 @@ _gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])
     'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán lớp {_gl} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
     HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G]), encoding='utf8')
 
+# ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
+# Xuất từ bộ sinh đề (đề 12tn) bằng Playwright, sửa đầu đề thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n".
+# Danh sách ở de-on-tn/ds.json; sách ghép (bìa, mục lục, 15 đề, lời giải, bảng đáp án nhanh) và file nén PDF + Word.
+TN_DS = json.loads((ROOT / 'de-on-tn' / 'ds.json').read_text(encoding='utf8'))
+for d in TN_DS:
+    assert int(d['q']) == sum(HK1_CT['tn']), (d['so'], d['q'])
+TN_BOOK, TN_ZIP = 'de-on-tn/Bo-15-de-on-thi-TN-THPT-2027.pdf', 'de-on-tn/Toan12_TN_tron-bo.zip'
+TN_TRANG_SACH = 114   # số trang của sách ghép; đổi khi ghép lại sách
+TN_MUC = [('co_ban', 'Cơ bản', 'Làm quen cấu trúc và cách tính điểm, chắc các câu nhận biết, thông hiểu.'),
+          ('chuan', 'Chuẩn', 'Độ khó gần đề thi chính thức, có câu thực tế ở Phần II, III.'),
+          ('nang_cao', 'Nâng cao', 'Thêm câu vận dụng: xác suất có điều kiện, tối ưu, hình học không gian.')]
+def _tn_sec(k, ten, mota):
+    ds = [d for d in TN_DS if d['diff'] == k]
+    cards = ''.join(
+        f'        <div class="card"><b>Đề số {d["so"]}</b><p>Đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
+        f'          <p><a class="btnlink" href="de-on-tn/Toan12_TN_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-tn/Toan12_TN_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
+        for d in ds)
+    return (f'    <section id="muc-{k.replace("_", "-")}">\n      <h2>Đề số {ds[0]["so"]} – {ds[-1]["so"]} · {ten}</h2>\n      <p class="muted">{mota}</p>\n'
+            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+_n = len(TN_DS)
+TN = f"""    <section id="tai-ve">
+      <h2>Tải về</h2>
+      <div class="facts f4">
+        <div class="fact"><b>{_n} đề</b><span>xếp từ dễ đến khó</span></div>
+        <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
+        <div class="fact"><b>{_n * 22} câu</b><span>đều có lời giải</span></div>
+        <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
+      </div>
+      <p><a class="btnlink" href="{TN_BOOK}" download>Tải sách {_n} đề (PDF, {TN_TRANG_SACH} trang, {_kb(TN_BOOK)})</a><a class="btnlink alt" href="{TN_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(TN_ZIP)})</a></p>
+      <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+    </section>
+    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+      <p>Theo cấu trúc đề thi tốt nghiệp THPT môn Toán từ năm 2025 (năm 2026 giữ nguyên). Nếu Bộ Giáo dục và Đào tạo công bố thay đổi cho năm 2027, bộ đề sẽ được cập nhật.</p>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead>
+        <tbody>
+          <tr><td>I. Nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>12 câu</td><td>3 điểm</td></tr>
+          <tr><td>II. Đúng sai<small>mỗi câu 4 ý: đúng 1 ý 0,1 đ; 2 ý 0,25 đ; 3 ý 0,5 đ; 4 ý 1 đ</small></td><td>4 câu</td><td>4 điểm</td></tr>
+          <tr><td>III. Trả lời ngắn<small>0,5 đ mỗi câu, đáp số không quá 4 kí tự</small></td><td>6 câu</td><td>3 điểm</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>22 câu</td><td>10 điểm</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (228 dạng khác nhau, không câu nào lặp lại nguyên văn), phủ các chủ đề của đề thi: ứng dụng đạo hàm, nguyên hàm – tích phân, toạ độ và hình học không gian, thống kê, tổ hợp – xác suất, lượng giác, dãy số, mũ – lôgarit. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 12, Ôn thi TN THPT rồi đổi mã đề.</p>
+    </section>
+""" + ''.join(_tn_sec(*m) for m in TN_MUC)
+(ROOT / 'de-on-tn.html').write_text(page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải – Xưởng đề Toán',
+    f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán theo cấu trúc đề thi từ năm 2025 (12 + 4 + 6 câu), xếp từ Cơ bản đến Nâng cao, có đáp án và lời giải chi tiết, bản PDF và Word.',
+    'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
+    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC]), encoding='utf8')
+
 # ---------- sitemap (gửi qua Google Search Console) ----------
 today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-tn.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
 

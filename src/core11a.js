@@ -154,20 +154,20 @@ const DOMS={
 };
 const domH=key=>key==='R'?'ℝ':`ℝ \\ {${DOMS[key]}, ${K} ∈ ℤ}`;
 const DOMFN=[
-  {h:`${I('y')} = tan ${I('x')}`,key:'p2',den:x=>Math.cos(x),zeros:k=>Math.PI/2+k*Math.PI},
-  {h:`${I('y')} = cot ${I('x')}`,key:'k',den:x=>Math.sin(x),zeros:k=>k*Math.PI},
-  {h:`${I('y')} = ${fr(1,'sin '+I('x'))}`,key:'k',den:x=>Math.sin(x),zeros:k=>k*Math.PI},
-  {h:`${I('y')} = ${fr(1,'cos '+I('x'))}`,key:'p2',den:x=>Math.cos(x),zeros:k=>Math.PI/2+k*Math.PI},
-  {h:`${I('y')} = tan 2${I('x')}`,key:'p4',den:x=>Math.cos(2*x),zeros:k=>Math.PI/4+k*Math.PI/2},
-  {h:`${I('y')} = cot 2${I('x')}`,key:'k2',den:x=>Math.sin(2*x),zeros:k=>k*Math.PI/2},
-  {h:`${I('y')} = ${fr(1,'1 − cos '+I('x'))}`,key:'k2pi',den:x=>1-Math.cos(x),zeros:k=>2*k*Math.PI},
-  {h:`${I('y')} = ${fr(1,'1 − sin '+I('x'))}`,key:'p2b',den:x=>1-Math.sin(x),zeros:k=>Math.PI/2+2*k*Math.PI}
+  {h:`${I('y')} = tan ${I('x')}`,key:'p2',d:'cos '+I('x'),den:x=>Math.cos(x),zeros:k=>Math.PI/2+k*Math.PI},
+  {h:`${I('y')} = cot ${I('x')}`,key:'k',d:'sin '+I('x'),den:x=>Math.sin(x),zeros:k=>k*Math.PI},
+  {h:`${I('y')} = ${fr(1,'sin '+I('x'))}`,key:'k',d:'sin '+I('x'),den:x=>Math.sin(x),zeros:k=>k*Math.PI},
+  {h:`${I('y')} = ${fr(1,'cos '+I('x'))}`,key:'p2',d:'cos '+I('x'),den:x=>Math.cos(x),zeros:k=>Math.PI/2+k*Math.PI},
+  {h:`${I('y')} = tan 2${I('x')}`,key:'p4',d:'cos 2'+I('x'),den:x=>Math.cos(2*x),zeros:k=>Math.PI/4+k*Math.PI/2},
+  {h:`${I('y')} = cot 2${I('x')}`,key:'k2',d:'sin 2'+I('x'),den:x=>Math.sin(2*x),zeros:k=>k*Math.PI/2},
+  {h:`${I('y')} = ${fr(1,'1 − cos '+I('x'))}`,key:'k2pi',d:'1 − cos '+I('x'),den:x=>1-Math.cos(x),zeros:k=>2*k*Math.PI},
+  {h:`${I('y')} = ${fr(1,'1 − sin '+I('x'))}`,key:'p2b',d:'1 − sin '+I('x'),den:x=>1-Math.sin(x),zeros:k=>Math.PI/2+2*k*Math.PI}
 ];
 N11('k1-domain',1,'TH',r=>{
   const f=r.pick(DOMFN),keys=Object.keys(DOMS).filter(k=>k!==f.key);
   const wr=r.shuffle([...keys.map(domH),'ℝ']).slice(0,3);
   return mkTxt(r,{stem:`Tập xác định của hàm số ${f.h} là`,correct:domH(f.key),wrongs:wr,
-    sol:`Hàm số xác định khi mẫu (hoặc cos, sin tương ứng) khác 0. Mẫu bằng 0 tại ${DOMS[f.key]}; do đó tập xác định là ${domH(f.key)}.`,
+    sol:`Hàm số xác định khi ${f.d} ≠ 0. Ta có ${f.d} = 0 ⟺ ${I('x')} = ${DOMS[f.key]}, ${K} ∈ ℤ; do đó tập xác định là ${domH(f.key)}.`,
     chk:()=>[-2,-1,0,1,2].every(k=>near(f.den(f.zeros(k)),0,1e-9))&&[.37,1.11,2.9].every(x=>Math.abs(f.den(x))>1e-6)});
 });
 const PARF=[

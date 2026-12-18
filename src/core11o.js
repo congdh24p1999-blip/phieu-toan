@@ -216,11 +216,11 @@ N11n('k11z-14-point',4,'NB',[14],r=>{
     wrongs:[V11('trực tâm của tam giác {A′B′C′}.'),V11('tâm đường tròn ngoại tiếp tam giác {A′B′C′}.'),V11('trung điểm của {B′C′}.')],sol:'Trung điểm M của BC biến thành trung điểm M′ của B′C′; G thuộc AM với AG = 2/3·AM nên G′ thuộc A′M′ với A′G′ = 2/3·A′M′, tức G′ là trọng tâm tam giác A′B′C′.',chk:()=>true});
 });
 N11n('k11z-14-shape',4,'NB',[14],r=>{
-  const C=r.pick([['một đường tròn','một đường elip hoặc một đường tròn',['luôn là một đường tròn','một hình chữ nhật','một đường parabol']],
-    ['một tam giác đều','một tam giác bất kì',['chỉ có thể là tam giác đều','chỉ có thể là tam giác vuông','một hình bình hành']],
-    ['một hình chữ nhật','một hình bình hành',['chỉ có thể là hình chữ nhật','một hình thang không phải hình bình hành','một tam giác']],
-    ['một hình thang ABCD (AB ∥ CD, AB = 2CD)','một hình thang có đáy lớn gấp đôi đáy nhỏ',['một hình bình hành','một hình thang cân bất kì','một hình thang có hai đáy bằng nhau']]]);
-  return mkTxt(r,{stem:`Hình biểu diễn của ${C[0]} có thể là`,correct:C[1]+'.',wrongs:C[2].map(x=>x+'.'),sol:'Hình biểu diễn giữ tính song song và tỉ số độ dài hai đoạn thẳng song song, không giữ độ dài và góc; đường tròn có hình biểu diễn là đường elip (hoặc đường tròn).',chk:()=>true});
+  const C=r.pick([['một đường tròn','một đường elip hoặc một đường tròn',['luôn là một đường tròn','một hình chữ nhật','một đường parabol'],'đường tròn có hình biểu diễn là một đường elip (hoặc một đường tròn).'],
+    ['một tam giác đều','một tam giác bất kì',['chỉ có thể là tam giác đều','chỉ có thể là tam giác vuông','một hình bình hành'],'vì không giữ độ dài và góc nên tam giác đều có thể được biểu diễn bởi một tam giác bất kì.'],
+    ['một hình chữ nhật','một hình bình hành',['chỉ có thể là hình chữ nhật','một hình thang không phải hình bình hành','một tam giác'],'các cặp cạnh đối của hình chữ nhật vẫn song song nhưng góc vuông không được giữ, nên hình biểu diễn là một hình bình hành.'],
+    ['một hình thang ABCD (AB ∥ CD, AB = 2CD)','một hình thang có đáy lớn gấp đôi đáy nhỏ',['một hình bình hành','một hình thang cân bất kì','một hình thang có hai đáy bằng nhau'],'AB ∥ CD và tỉ số AB : CD = 2 được giữ, nên hình biểu diễn là hình thang có đáy lớn gấp đôi đáy nhỏ.']]);
+  return mkTxt(r,{stem:`Hình biểu diễn của ${C[0]} có thể là`,correct:C[1]+'.',wrongs:C[2].map(x=>x+'.'),sol:'Hình biểu diễn giữ tính song song và tỉ số độ dài hai đoạn thẳng song song, không giữ độ dài và góc; '+C[3],chk:()=>true});
 });
 N11n('k11z-14-hex',4,'TH',[14],r=>{
   return mkTxt(r,{stem:V11('Cho lục giác đều {ABCDEF} tâm {O} có hình biểu diễn là lục giác {A′B′C′D′E′F′}, điểm {O′} là hình biểu diễn của {O}. Khẳng định nào sau đây đúng?'),correct:V11('Tứ giác {A′B′C′O′} là hình bình hành.'),

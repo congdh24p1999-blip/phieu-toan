@@ -142,7 +142,24 @@ const FIG=(()=>{
     }
     return out;
   }
-  const tidyHTML=(s,opt)=>typeof s==='string'&&s.includes('<svg')?s.replace(/<svg\b[\s\S]*?<\/svg>/g,m=>{try{return tidySVG(m,opt)}catch(e){return m}}):s;
+  /* Làm gọn cách viết (ngoài hình vẽ):
+     - (e)ˣ, (5)² → eˣ, 5² (cơ số là e hoặc số nguyên dương thì không cần ngoặc);
+     - log_e → ln;
+     - "8 : −4" → "8 : (−4)" (số âm đứng sau phép chia phải có ngoặc);
+     - "= a/b ≈ d" mà a/b đúng bằng d → "= a/b = d". */
+  const numOf=s=>{const t=s.replace(/[\s ]/g,'');if(!/^\d+(?:,\d+)?(?:·\d+(?:,\d+)?)*$/.test(t))return NaN;return t.split('·').reduce((p,x)=>p*parseFloat(x.replace(',','.')),1)};
+  const tidyText=s=>s
+    .replace(/(^|[\s=>])\(((?:<i>)?e(?:<\/i>)?|\d+)\)(?=<sup>)/g,'$1$2')
+    .replace(/log<sub>(?:<i>)?e(?:<\/i>)?<\/sub>/g,'ln')
+    .replace(/ : −(\d+(?:,\d+)?)(?![\d,])/g,' : (−$1)')
+    .replace(/([=:]\s)(<span class="fr"><span>([^<]+)<\/span><span>([^<]+)<\/span><\/span>)(\s*)≈(\s*)(\d+(?:,\d+)?)(?![\d,])/g,(m,pre,f,a,b,s1,s2,d)=>{
+      const A=numOf(a),B=numOf(b),D=parseFloat(d.replace(',','.'));
+      return B&&Number.isFinite(A/B)&&Math.abs(A/B-D)<1e-9?`${pre}${f}${s1}=${s2}${d}`:m});
+  const tidyHTML=(s,opt)=>{
+    if(typeof s!=='string')return s;
+    s=s.split(/(<svg\b[\s\S]*?<\/svg>)/).map(x=>x.startsWith('<svg')?x:tidyText(x)).join('');
+    return s.includes('<svg')?s.replace(/<svg\b[\s\S]*?<\/svg>/g,m=>{try{return tidySVG(m,opt)}catch(e){return m}}):s;
+  };
   /* áp dụng cho kết quả của một mẫu câu: đề bài, các ý, lời giải phóng to; phương án giữ cỡ */
   function tidyQ(q){
     if(!q||typeof q!=='object')return q;

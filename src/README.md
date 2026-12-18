@@ -17,6 +17,10 @@ Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-
 
 Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề số 1, 2 lớp 6 – 9 soạn tay; các đề còn lại (10 đề mỗi lớp 6 – 12, lớp 12 thêm 3 đề theo ma trận Quỳnh Lưu 1 `ql1`) do `node ../tools/xuat-de-on.js [lớp,...]` xuất từ bộ sinh đề của trang (chạy sau `build.sh`): in PDF đề và đáp án, tải Word, đóng gói `Toan<lớp>_HK1_tron-bo.zip` (mọi đề của lớp, PDF và Word), ghi lại `ds.json`. Thư mục chỉ giữ PDF từng đề và file nén; Word chỉ nằm trong file nén. Mã đề, độ khó cố định trong công cụ (`DF`, `MA`) nên chạy lại cho đúng các đề cũ trừ khi dạng câu đổi. Mỗi lần chạy thêm khoảng 30 MB vào lịch sử git, chỉ chạy khi cần làm mới bộ đề.
 
+## Đề ôn thi tốt nghiệp THPT (`../de-on-tn/`)
+
+Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đề `12tn` (mã 101, 130, 302, 403 Cơ bản; 235, 339, 190, 298, 126, 467, 390, 620 Chuẩn; 472, 418, 275 Nâng cao), chọn để ít trùng dạng (228 dạng khác nhau, không câu nào trùng nguyên văn). Đề xuất bằng Playwright từ trang tạo đề, đầu đề đổi thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n". Thư mục có PDF từng đề và đáp án, sách ghép `Bo-15-de-on-thi-TN-THPT-2027.pdf` (bìa, mục lục, 15 đề, lời giải, bảng đáp án nhanh, bảng theo dõi điểm; số trang ghi ở `TN_TRANG_SACH` trong `sitegen.py`) và `Toan12_TN_tron-bo.zip` (PDF và Word). Công cụ xuất và ghép sách nằm ngoài repo.
+
 ## Các file nguồn
 
 | File | Nội dung |

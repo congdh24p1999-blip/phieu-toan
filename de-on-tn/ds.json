@@ -1,0 +1,122 @@
+[
+ {
+  "so": 1,
+  "diff": "co_ban",
+  "code": "101",
+  "q": 22,
+  "trang": 4,
+  "trangDA": 4
+ },
+ {
+  "so": 2,
+  "diff": "co_ban",
+  "code": "130",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 3,
+  "diff": "co_ban",
+  "code": "302",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 4,
+  "diff": "co_ban",
+  "code": "403",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 5,
+  "diff": "chuan",
+  "code": "235",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 6,
+  "diff": "chuan",
+  "code": "339",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 7,
+  "diff": "chuan",
+  "code": "190",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 8,
+  "diff": "chuan",
+  "code": "298",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 9,
+  "diff": "chuan",
+  "code": "126",
+  "q": 22,
+  "trang": 4,
+  "trangDA": 4
+ },
+ {
+  "so": 10,
+  "diff": "chuan",
+  "code": "467",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 11,
+  "diff": "chuan",
+  "code": "390",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 12,
+  "diff": "chuan",
+  "code": "620",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 13,
+  "diff": "nang_cao",
+  "code": "472",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 14,
+  "diff": "nang_cao",
+  "code": "418",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ },
+ {
+  "so": 15,
+  "diff": "nang_cao",
+  "code": "275",
+  "q": 22,
+  "trang": 3,
+  "trangDA": 4
+ }
+]
