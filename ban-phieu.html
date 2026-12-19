@@ -171,7 +171,7 @@ ul.plain li{max-width:66ch}
   <main class="sheet">
     <h1>Phiếu ôn thi có lời giải chi tiết</h1>
     <p class="lead">Hai bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027 và Toán 9 ôn thi vào lớp 10. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá 50.000 đ mỗi bộ, nhận file qua Zalo.</p>
-    <nav class="toc" aria-label="Mục lục"><a href="#toan-12">Toán 12 ôn tốt nghiệp</a><a href="#toan-9">Toán 9 ôn vào 10</a><a href="#tang-phieu">Nhận đề tặng</a><a href="#cach-mua">Cách mua</a></nav>
+    <nav class="toc" aria-label="Mục lục"><a href="#toan-12">Toán 12 ôn tốt nghiệp</a><a href="#toan-9">Toán 9 ôn vào 10</a><a href="#tang-phieu">Nhận phiếu tặng</a><a href="#cach-mua">Cách mua</a></nav>
     <section id="toan-12">
       <h2>Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027</h2>
       <div class="facts f4">
@@ -250,9 +250,9 @@ ul.plain li{max-width:66ch}
       </div>
     </section>
     <section id="tang-phieu">
-      <h2>Chưa chắc? Nhận trước 1 đề tặng</h2>
-      <p>Nhắn Zalo lời nhắn “Nhận đề tặng Toán 9” để nhận miễn phí <b>Đề ôn thi học kì I Toán 9 số 1</b> kèm đáp án và lời giải chi tiết từng câu, bản PDF và Word. Xem cách trình bày lời giải trước khi quyết định mua.</p>
-      <p><a class="btnlink" href="https://zalo.me/0978686740" target="_blank" rel="noopener">Nhắn Zalo nhận đề tặng</a><a class="btnlink alt" href="tang-phieu.html">Xem đề tặng</a></p>
+      <h2>Chưa chắc? Nhận trước 1 phiếu tặng</h2>
+      <p>Nhắn Zalo lời nhắn “Nhận phiếu tặng Toán 9” để nhận miễn phí phiếu Căn bậc hai và rút gọn biểu thức chứa căn (Toán 9) kèm lời giải chi tiết 2 trang và mục “Lỗi hay sai”, bản PDF và Word. Phiếu tặng chỉ gửi qua Zalo, trình bày cùng cách với bộ phiếu bán, để thầy cô và các em xem trước khi quyết định mua.</p>
+      <p><a class="btnlink" href="https://zalo.me/0978686740" target="_blank" rel="noopener">Nhắn Zalo nhận phiếu tặng</a><a class="btnlink alt" href="tang-phieu.html">Xem phiếu tặng</a></p>
     </section>
     <section id="cach-mua">
       <h2>Cách mua</h2>
@@ -280,7 +280,7 @@ ul.plain li{max-width:66ch}
     <a href="de-on-hk2.html">Đề ôn thi học kì II</a>
     <a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a>
     <a href="ban-phieu.html">Phiếu ôn thi có lời giải</a>
-    <a href="tang-phieu.html">Nhận đề tặng qua Zalo</a>
+    <a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a>
     <a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a>
     <a href="quyen-rieng-tu.html">Quyền riêng tư</a>
     <a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a>
@@ -300,7 +300,7 @@ ul.plain li{max-width:66ch}
     a.addEventListener('click',function(){
       var sec=a.closest('section'),id=sec?sec.id:'khac';
       var bo=id==='toan-12'?'toan-12':id==='gia'?'toan-9':(id==='tang-phieu'||id==='nhan-de')?'tang-phieu':'cach-mua';
-      var t=bo==='tang-phieu'?'Nhắn Zalo nhận đề tặng':'Nhắn Zalo để mua';
+      var t=bo==='tang-phieu'?'Nhắn Zalo nhận phiếu tặng':'Nhắn Zalo để mua';
       try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'nhan-zalo/'+bo,title:t,event:true})}catch(e){}
     });
   });

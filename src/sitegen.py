@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://congdh24p1999-blip.github.io/phieu-toan/'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScG0zNoYADPOzP44gIzj9ZEDqCIFE1xIKhIAtqUeOQQf_vBPw/viewform'
 # Thông tin liên hệ công khai: điền vào thì trang Giới thiệu tự hiện, để trống thì ẩn.
-# Số Zalo dùng chung cho nút mua phiếu, nhận đề tặng và mục Liên hệ (chỉ chữ số, ví dụ '09xxxxxxxx').
+# Số Zalo dùng chung cho nút mua phiếu, nhận phiếu tặng và mục Liên hệ (chỉ chữ số, ví dụ '09xxxxxxxx').
 BAN_ZALO = '0978686740'
 CONTACT = {'email': '', 'fanpage': '', 'zalo': BAN_ZALO}
 UPDATED = '20/12/2026'
@@ -46,7 +46,7 @@ def ghi(fname, html):
     (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận đề tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -243,7 +243,7 @@ PRIV = f'''
         <li>Lựa chọn tạo đề, bài làm dở, lịch sử tự luyện chỉ lưu trong trình duyệt trên máy của chính người dùng.</li>
         <li>Khi thầy cô bật thu điểm, bài nộp của học sinh được gửi thẳng vào Google Sheet của chính thầy cô; trang không giữ bản sao.</li>
         <li>Trang đếm lượt truy cập bằng GoatCounter, không dùng cookie, không ghi họ tên hay bài làm.</li>
-        <li>Khi bạn nhắn Zalo để mua phiếu hoặc nhận đề tặng, cuộc trò chuyện diễn ra trên Zalo giữa bạn và thầy Công; trang web không nhận hay lưu số điện thoại của bạn.</li>
+        <li>Khi bạn nhắn Zalo để mua phiếu hoặc nhận phiếu tặng, cuộc trò chuyện diễn ra trên Zalo giữa bạn và thầy Công; trang web không nhận hay lưu số điện thoại của bạn.</li>
       </ul>
     </section>
 
@@ -299,7 +299,7 @@ PRIV = f'''
         <li>Google Fonts: phông chữ hiển thị.</li>
         <li>GoatCounter: đếm lượt truy cập.</li>
         <li>Google Forms: phiếu báo lỗi, góp ý.</li>
-        <li>Zalo: chỉ khi bạn bấm nút nhắn Zalo để mua phiếu hoặc nhận đề tặng.</li>
+        <li>Zalo: chỉ khi bạn bấm nút nhắn Zalo để mua phiếu hoặc nhận phiếu tặng.</li>
         <li>Google Sheets và Google Apps Script trong tài khoản của thầy cô: chỉ khi thầy cô bật thu điểm.</li>
       </ul>
       <p class="muted">Mỗi dịch vụ có chính sách quyền riêng tư riêng của nhà cung cấp.</p>
@@ -718,23 +718,23 @@ BAN = BAN12 + f"""    <section id="gia">
       <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi.</p>
     </section>
 """
-# ---------- quà tặng thu khách: nhận 1 đề miễn phí qua Zalo (trang tang-phieu.html, ô ở trang bán phiếu) ----------
+# ---------- quà tặng thu khách: nhận 1 phiếu miễn phí qua Zalo (trang tang-phieu.html, ô ở trang bán phiếu) ----------
 # Không dùng phiếu đang bán làm quà. Đổi quà: sửa QUA (ảnh xem trước đặt trong ban-phieu/), chạy lại build.sh;
 # ảnh chia sẻ og-tang-phieu.png làm lại bằng tools/og-anh.py.
 QUA = {
-    'ten': 'Đề ôn thi học kì I Toán 9 số 1',
-    'mota': 'Đề 90 phút soạn tay theo sách Kết nối tri thức (chương I – V), đủ 4 phần như đề kiểm tra cuối kì: trắc nghiệm nhiều lựa chọn, đúng sai, trả lời ngắn, tự luận.',
-    'kem': 'đáp án và lời giải chi tiết từng câu',
-    'anh': 'ban-phieu/qua-toan9-de1-trang1.webp',
-    'loi_nhan': 'Nhận đề tặng Toán 9',
-    'tren_web': ('de-on-hk1.html#lop-9', 'Đề ôn thi học kì I'),
+    'ten': 'Phiếu tặng Toán 9: Căn bậc hai và rút gọn biểu thức chứa căn',
+    'ngan': 'phiếu Căn bậc hai và rút gọn biểu thức chứa căn',
+    'mota': '12 câu chia 3 mức, từ tính căn, trục căn thức đến bài rút gọn biểu thức và tìm x để biểu thức nhận giá trị nguyên, dạng thường gặp ở câu đầu đề thi vào lớp 10.',
+    'kem': 'lời giải chi tiết 2 trang và mục “Lỗi hay sai”',
+    'anh': 'ban-phieu/qua-phieu-tang-can-bac-hai.webp',
+    'loi_nhan': 'Nhận phiếu tặng Toán 9',
 }
-QUA_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo nhận đề tặng</a>' if _zl
-           else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo nhận đề tặng (chưa gắn số Zalo)</a>')
+QUA_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo nhận phiếu tặng</a>' if _zl
+           else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo nhận phiếu tặng (chưa gắn số Zalo)</a>')
 QUA_BOX = f"""    <section id="tang-phieu">
-      <h2>Chưa chắc? Nhận trước 1 đề tặng</h2>
-      <p>Nhắn Zalo lời nhắn “{QUA['loi_nhan']}” để nhận miễn phí <b>{QUA['ten']}</b> kèm {QUA['kem']}, bản PDF và Word. Xem cách trình bày lời giải trước khi quyết định mua.</p>
-      <p>{QUA_NUT}<a class="btnlink alt" href="tang-phieu.html">Xem đề tặng</a></p>
+      <h2>Chưa chắc? Nhận trước 1 phiếu tặng</h2>
+      <p>Nhắn Zalo lời nhắn “{QUA['loi_nhan']}” để nhận miễn phí {QUA['ngan']} (Toán 9) kèm {QUA['kem']}, bản PDF và Word. Phiếu tặng chỉ gửi qua Zalo, trình bày cùng cách với bộ phiếu bán, để thầy cô và các em xem trước khi quyết định mua.</p>
+      <p>{QUA_NUT}<a class="btnlink alt" href="tang-phieu.html">Xem phiếu tặng</a></p>
     </section>
 """
 BAN = BAN.replace('    <section id="cach-mua">', QUA_BOX + '    <section id="cach-mua">', 1)
@@ -751,7 +751,7 @@ GC = """<script>
     a.addEventListener('click',function(){
       var sec=a.closest('section'),id=sec?sec.id:'khac';
       var bo=id==='toan-12'?'toan-12':id==='gia'?'toan-9':(id==='tang-phieu'||id==='nhan-de')?'tang-phieu':'cach-mua';
-      var t=bo==='tang-phieu'?'Nhắn Zalo nhận đề tặng':'Nhắn Zalo để mua';
+      var t=bo==='tang-phieu'?'Nhắn Zalo nhận phiếu tặng':'Nhắn Zalo để mua';
       try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'nhan-zalo/'+bo,title:t,event:true})}catch(e){}
     });
   });
@@ -771,39 +771,38 @@ BAN_LD = {'@context': 'https://schema.org', '@graph': [
 _ban = page('ban-phieu.html', 'Phiếu ôn thi môn Toán có lời giải chi tiết: Toán 12 ôn tốt nghiệp, Toán 9 ôn vào 10 – Xưởng đề Toán',
     f'Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027 (hàm số, tích phân, xác suất) theo cấu trúc đề mới và bộ 3 phiếu Toán 9 ôn thi vào lớp 10, lời giải chi tiết, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
     'Phiếu ôn thi có lời giải chi tiết', f'Hai bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027 và Toán 9 ôn thi vào lớp 10. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
-    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('tang-phieu', 'Nhận đề tặng'), ('cach-mua', 'Cách mua')],
+    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
     og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
 _ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
     '<p>© 2026 Xưởng đề Toán · Công cụ tạo đề miễn phí, không quảng cáo. Bộ phiếu trên trang này là sản phẩm trả phí riêng · Bảo lưu mọi quyền.</p>', 1)
 assert 'sản phẩm trả phí riêng' in _ban
 ghi('ban-phieu.html', _ban)
 
-_lk, _lt = QUA['tren_web']
 TANG = f"""    <section id="de-tang">
-      <h2>Đề tặng</h2>
+      <h2>Phiếu tặng</h2>
       <div class="cards">
-        <figure class="prev"><a href="{QUA['anh']}" target="_blank" rel="noopener"><img src="{QUA['anh']}" width="910" height="1287" loading="lazy" alt="Trang 1 của {QUA['ten']}"></a>
-          <figcaption>Trang 1 của đề. Bộ gửi qua Zalo có đủ đề và bản đáp án, lời giải.</figcaption></figure>
+        <figure class="prev"><a href="{QUA['anh']}" target="_blank" rel="noopener"><img src="{QUA['anh']}" width="910" height="1287" loading="lazy" alt="Ảnh xem trước {QUA['ten']}"></a>
+          <figcaption>Phiếu 1 trang A4. Bản gửi qua Zalo không có dấu “Bản xem trước” và kèm lời giải.</figcaption></figure>
         <div class="card"><b>{QUA['ten']}</b><p>{QUA['mota']}</p><p style="margin-top:8px">Kèm {QUA['kem']}. Bản PDF để in ngay, bản Word để thầy cô sửa số liệu.</p></div>
       </div>
     </section>
     <section id="nhan-de">
       <h2>Cách nhận</h2>
       <ol class="steps">
-        <li><p>Bấm <b>Nhắn Zalo nhận đề tặng</b>.</p></li>
+        <li><p>Bấm <b>Nhắn Zalo nhận phiếu tặng</b>.</p></li>
         <li><p>Gửi lời nhắn: “{QUA['loi_nhan']}”.</p></li>
-        <li><p>Nhận file PDF và Word của đề và lời giải qua Zalo.</p></li>
+        <li><p>Nhận file PDF và Word của phiếu và lời giải qua Zalo.</p></li>
       </ol>
       <p>{QUA_NUT}</p>
       <p class="note">Khi bạn nhắn, thầy Công thấy tên Zalo của bạn để gửi file và báo khi có phiếu, đề mới. Không muốn nhận tin nữa, nhắn “Dừng”.</p>
-      <p class="note">Đề này cũng tải được ở trang <a href="{_lk}">{_lt}</a>. Muốn luyện chắc từng chủ đề, xem <a href="ban-phieu.html">bộ phiếu ôn thi có lời giải chi tiết</a>.</p>
+      <p class="note">Phiếu tặng chỉ gửi qua Zalo, không có trên trang. Muốn luyện chắc từng chủ đề thi vào 10, xem <a href="ban-phieu.html">bộ phiếu ôn thi có lời giải chi tiết</a>.</p>
     </section>
 """
-ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí đề ôn thi Toán 9 có lời giải qua Zalo – Xưởng đề Toán',
-    f'Nhắn Zalo để nhận miễn phí {QUA["ten"]} kèm {QUA["kem"]}, bản PDF và Word.',
-    'Nhận 1 đề Toán miễn phí qua Zalo', f'Nhắn Zalo cho thầy Công để nhận {QUA["ten"]} kèm {QUA["kem"]}, bản PDF để in và bản Word để sửa.',
-    TANG, toc=[('de-tang', 'Đề tặng'), ('nhan-de', 'Cách nhận')],
-    og_img='og-tang-phieu.png', og_alt=f'Trang 1 của {QUA["ten"]} và bản lời giải', cuoi=GC))
+ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán 9 có lời giải qua Zalo – Xưởng đề Toán',
+    f'Nhắn Zalo để nhận miễn phí {QUA["ngan"]} (Toán 9, ôn thi vào lớp 10) kèm {QUA["kem"]}, bản PDF và Word.',
+    'Nhận 1 phiếu Toán 9 miễn phí qua Zalo', f'Nhắn Zalo cho thầy Công để nhận {QUA["ngan"]} kèm {QUA["kem"]}, bản PDF để in và bản Word để sửa.',
+    TANG, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
+    og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
 
 # ---------- trang viết tay: bổ sung thẻ chia sẻ còn thiếu (og:url, kích thước ảnh, twitter:card) ----------
 def bo_sung_og(fname):
