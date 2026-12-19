@@ -277,5 +277,20 @@ ul.plain li{max-width:66ch}
 </footer>
 <!--/SITEFOOT-->
 </div>
+<script>
+/* Đếm lượt xem trang và lượt bấm "Nhắn Zalo để mua" bằng GoatCounter (không cookie, không gửi thông tin cá nhân). */
+(function(){
+  window.goatcounter={path:function(p){return p.split('?')[0]}};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
+  document.querySelectorAll('a[href^="https://zalo.me/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var sec=a.closest('section'),id=sec?sec.id:'khac';
+      var bo=id==='toan-12'?'toan-12':id==='gia'?'toan-9':'cach-mua';
+      try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'nhan-zalo/'+bo,title:'Nhắn Zalo để mua',event:true})}catch(e){}
+    });
+  });
+})();
+</script>
 </body>
 </html>
