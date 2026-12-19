@@ -161,7 +161,9 @@ function qzPartsOf(items){
 }
 function qzPartTitle(p){
   if(p.k==='tlg')return['Tự luận',QZ.m.sol?'Em làm các câu này ra giấy. Nộp bài xong, em tự chấm theo hướng dẫn chấm bằng cách đánh dấu từng bước em làm đúng.':'Em làm các câu này ra giấy và nộp cho thầy cô chấm. Điểm online chưa tính phần này.'];
-  if(p.k==='tl')return['Trả lời ngắn (thay cho phần tự luận)','Mỗi câu thay một câu tự luận của đề in, cùng chương, cùng mức độ và cùng số điểm. Gõ đáp số; số thập phân dùng dấu phẩy hoặc dấu chấm đều được.'];
+  /* học sinh tự luyện, 5 câu mỗi ngày: không có đề in nào trong tay, nên không nhắc "đề in" */
+  if(p.k==='tl')return QZ.m.tu||QZ.m.md?['Trả lời ngắn (thay cho câu tự luận)','Mỗi câu thay cho một câu tự luận cùng chương, cùng mức độ và cùng số điểm, để em gõ đáp số và được chấm ngay. Số thập phân dùng dấu phẩy hoặc dấu chấm đều được.']
+    :['Trả lời ngắn (thay cho phần tự luận)','Mỗi câu thay một câu tự luận của đề in, cùng chương, cùng mức độ và cùng số điểm. Gõ đáp số; số thập phân dùng dấu phẩy hoặc dấu chấm đều được.'];
   if(p.k==='nlc')return[KIND_NAME.nlc,'Chạm vào phương án em chọn.'];
   if(p.k==='ds')return[KIND_NAME.ds,'Với mỗi ý a), b), c), d), chọn Đúng hoặc Sai.'];
   return[KIND_NAME.tln,'Gõ đáp số; số thập phân dùng dấu phẩy hoặc dấu chấm đều được.'];
@@ -249,7 +251,7 @@ function qzStartView(){
   const counts=['nlc','ds','tln'].map(k=>[k,m.items.filter(it=>it.kind===k&&(m.md||!it.orig)).length]).filter(x=>x[1]);
   const tl=m.md?0:m.items.filter(it=>it.orig&&it.kind!=='tl').length,tlg=m.items.filter(it=>it.kind==='tl').length;
   const what=counts.map(([k,c])=>`${c} câu ${KIND_NAME[k].toLowerCase()}`);
-  if(tl)what.push(`${tl} câu trả lời ngắn thay cho phần tự luận của đề in`);
+  if(tl)what.push(`${tl} câu trả lời ngắn thay cho ${m.tu?'câu tự luận':'phần tự luận của đề in'}`);
   if(tlg)what.push(`${tlg} câu tự luận làm ra giấy${m.sol?', nộp xong tự chấm theo hướng dẫn chấm':''}`);
   const how=m.practice?'Làm câu nào bấm Kiểm tra câu đó để biết đúng sai và xem lời giải ngay; câu nào sai có thể làm thêm câu khác cùng dạng.':'Nộp bài là có điểm'+(m.sol?' và lời giải':'')+' ngay.';
   qzEl().innerHTML=`<div class="qzwrap">${m.tu?'<a class="qzback" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzstart">
@@ -365,7 +367,7 @@ function qzResultView(){
     <p class="qzwho">${QZ.s.name?`Học sinh: <b>${esc(QZ.s.name)}</b>`:'Học sinh: ……………………'}${QZ.s.cls?` · Lớp <b>${esc(QZ.s.cls)}</b>`:''} · ${m.practice?'Kết thúc':'Nộp'} lúc ${new Date(QZ.s.end).toLocaleString('vi-VN')}${QZ.s.auto?' (hết giờ, tự nộp)':''} · Thời gian làm ${used<1?'dưới 1':used} phút</p>
     <div id="qzScoreBox">${qzScoreBoxHTML()}</div>
     ${hasTLg&&m.sol?`<p class="qznote noprint">Phần tự luận: em đối chiếu bài làm trên giấy với hướng dẫn chấm ở cuối trang, đánh dấu các bước em làm đúng. Điểm ở trên tự cập nhật.</p>`:''}
-    ${m.tlOrig.length?`<p class="qzsmall muted">Điểm trên là điểm của bài làm online, trong đó phần tự luận của đề in được thay bằng câu trả lời ngắn; thi thật còn chấm cả cách trình bày.</p>`:''}
+    ${m.tlOrig.length?`<p class="qzsmall muted">Điểm trên là điểm của bài làm online, trong đó ${m.tu||m.md?'các câu tự luận':'phần tự luận của đề in'} được thay bằng câu trả lời ngắn; thi thật còn chấm cả cách trình bày.</p>`:''}
     ${m.practice?`<p class="qzsmall muted">Trong chế độ luyện tập, câu em đổi sang câu khác cùng dạng được tính theo câu làm sau cùng.</p>`:''}
     ${m.gs?`<p class="qzsend" id="qzSend" role="status"></p>`:''}
     <div class="qzbtns noprint">${m.gs?`<button class="btn alt" id="qzSendBtn" type="button" hidden>Gửi lại kết quả</button>`:''}${m.practice&&Object.keys(QZ.s.chk).length<m.items.length?'<button class="btn" id="qzMore" type="button">Luyện tiếp</button>':''}<button class="btn${m.practice&&Object.keys(QZ.s.chk).length<m.items.length?' alt':''}" id="qzPrint" type="button">In / lưu PDF phiếu kết quả</button><button class="btn alt" id="qzAgain" type="button">Làm lại bài này</button><button class="btn alt" id="qzNew" type="button">Làm đề khác cùng loại</button></div>
@@ -373,7 +375,7 @@ function qzResultView(){
   if(m.sol||QZ.view){
     h+=`<h2 class="qzpart">Xem lại từng câu</h2><div class="sheet qzsheet">${m.items.map((it,i)=>qzReviewHTML(it,i,false)).join('')}</div>`;
     if(m.tlOrig.length){
-      h+=`<h2 class="qzpart">Phần tự luận trong đề in<small>Các câu dưới đây là câu tự luận gốc của đề, kèm lời giải mẫu và thang điểm. Em đọc để biết bài thi thật cần trình bày thế nào.</small></h2><div class="sheet qzsheet">`;
+      h+=`<h2 class="qzpart">${m.tu||m.md?'Câu tự luận gốc':'Phần tự luận trong đề in'}<small>Các câu dưới đây là câu tự luận gốc của đề, kèm lời giải mẫu và thang điểm. Em đọc để biết bài thi thật cần trình bày thế nào.</small></h2><div class="sheet qzsheet">`;
       m.tlOrig.forEach((q,k)=>{const s=qzTLStem(q);
         h+=`<section class="qzq rv"><div class="qzq-h"><span class="qzn">Câu tự luận ${k+1}</span><span class="qzp">${pts(qPts(q))} điểm</span></div>${s.lead?`<div class="qzs">${s.lead}</div>`:''}`;
         q.parts.forEach((p,j)=>{h+=`<div class="qzs">${q.parts.length>1?`<b>${'abc'[j]})</b> `:''}${s.parts[j]}</div><div class="qzwhy"><b>Lời giải${q.parts.length>1?' '+'abc'[j]+')':''} (${pts(p.pts)} điểm).</b> ${q.sol[j]}</div>`});
