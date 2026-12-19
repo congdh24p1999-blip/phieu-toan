@@ -1,22 +1,52 @@
 #!/usr/bin/env python3
 """Sinh các trang phụ dùng chung giao diện với can-cu.html và chèn chân trang thống nhất.
 
-- Tạo: gioi-thieu.html, quyen-rieng-tu.html, 404.html, sitemap.xml (ở thư mục gốc dự án)
+- Tạo: gioi-thieu.html, quyen-rieng-tu.html, 404.html, tang-phieu.html, sitemap.xml (ở thư mục gốc dự án)
+- Ngày "Cập nhật" cuối mỗi trang và lastmod trong sitemap: lấy từ src/ngay-cap-nhat.json, chỉ đổi khi nội dung
+  phần <main> của trang đổi (sửa thẻ meta, chân trang không làm đổi ngày). Chạy build.sh trước khi commit để file này cập nhật.
 - Chèn chân trang chung vào: can-cu.html, huong-dan-thu-diem.html, thu-diem-email.html, thongke.html
   (giữa hai dấu <!--SITEFOOT--> ... <!--/SITEFOOT-->), và CSS chân trang trước </head>.
 Chạy lại an toàn nhiều lần (build.sh gọi tự động).
 """
-import re, pathlib, datetime
+import re, pathlib, datetime, json, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://congdh24p1999-blip.github.io/phieu-toan/'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScG0zNoYADPOzP44gIzj9ZEDqCIFE1xIKhIAtqUeOQQf_vBPw/viewform'
 # Thông tin liên hệ công khai: điền vào thì trang Giới thiệu tự hiện, để trống thì ẩn.
-CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
-UPDATED = '27/11/2026'
+# Số Zalo dùng chung cho nút mua phiếu, nhận phiếu tặng và mục Liên hệ (chỉ chữ số, ví dụ '09xxxxxxxx').
+BAN_ZALO = '0978686740'
+CONTACT = {'email': '', 'fanpage': '', 'zalo': BAN_ZALO}
+UPDATED = '20/12/2026'
+
+# ---------- ngày cập nhật từng trang ----------
+NGAY_F = ROOT / 'src' / 'ngay-cap-nhat.json'
+NGAY = json.loads(NGAY_F.read_text(encoding='utf8')) if NGAY_F.exists() else {}
+HOM_NAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date().isoformat()  # giờ Việt Nam
+
+def _main(html):
+    m = re.search(r'<main.*?</main>', html, re.S)
+    if m:
+        html = m.group(0)
+    else:  # trang viết tay không có <main>: bỏ phần <head> và chân trang chung
+        html = re.sub(r'<head>.*?</head>|<!--SITEFOOT-->.*?<!--/SITEFOOT-->', '', html, flags=re.S)
+    return re.sub(r'<p class="stamp">[^<]*</p>', '', html)
+
+def ngay(fname, html_hay_noi_dung):
+    """Trả về ngày (YYYY-MM-DD) nội dung trang đổi lần cuối; nội dung khác lần trước thì lấy hôm nay."""
+    h = hashlib.sha1(_main(html_hay_noi_dung).encode('utf8')).hexdigest()[:16]
+    e = NGAY.get(fname)
+    if not e or e.get('h') != h:
+        e = NGAY[fname] = {'h': h, 'd': HOM_NAY}
+    return e['d']
+
+def ghi(fname, html):
+    """Ghi trang do page() tạo, thay @@NGAY@@ bằng ngày cập nhật dạng dd/mm/yyyy."""
+    y, m, d = ngay(fname, html).split('-')
+    (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -93,14 +123,17 @@ EXTRA = '''
 .mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 '''
 
-def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False):
+def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 6 – 12', stamp=True, jsonld=None, cuoi=''):
     canon = BASE + ('' if fname == 'index.html' else fname)
     pre = '/phieu-toan/' if abs_links else ''
     toc_html = ''
     if toc:
         toc_html = '<nav class="toc" aria-label="Mục lục">' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in toc) + '</nav>'
     foot = foot_html(pre).replace('href="/phieu-toan/"', 'href="/phieu-toan/"')
-    head_extra = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n'
+    head_extra = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n'
+    if jsonld:
+        head_extra += '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + '</script>\n'
+    stamp_html = '\n    <p class="stamp">Cập nhật: @@NGAY@@</p>' if stamp else ''
     return f'''<!doctype html>
 <html lang="vi">
 <head>
@@ -113,8 +146,12 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
 <meta property="og:site_name" content="Xưởng đề Toán">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image" content="{BASE}{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f6f5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,11 +169,11 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     {toc_html}
-{body}
+{body}{stamp_html}
   </main>
 {foot}
 </div>
-</body>
+{cuoi}</body>
 </html>
 '''
 
@@ -147,7 +184,8 @@ if CONTACT['email']:
 if CONTACT['fanpage']:
     contact_items.append(f'<li>Fanpage: <a href="{CONTACT["fanpage"]}" rel="noopener" target="_blank">{CONTACT["fanpage"].split("//")[-1]}</a></li>')
 if CONTACT['zalo']:
-    contact_items.append(f'<li>Zalo: {CONTACT["zalo"]}</li>')
+    _zc = ''.join(ch for ch in CONTACT['zalo'] if ch.isdigit())
+    contact_items.append(f'<li>Zalo: <a href="https://zalo.me/{_zc}" target="_blank" rel="noopener">{CONTACT["zalo"]}</a></li>')
 contact_list = ('<ul class="plain">' + ''.join(contact_items) + '</ul>') if contact_items else ''
 
 ABOUT = f'''
@@ -205,6 +243,7 @@ PRIV = f'''
         <li>Lựa chọn tạo đề, bài làm dở, lịch sử tự luyện chỉ lưu trong trình duyệt trên máy của chính người dùng.</li>
         <li>Khi thầy cô bật thu điểm, bài nộp của học sinh được gửi thẳng vào Google Sheet của chính thầy cô; trang không giữ bản sao.</li>
         <li>Trang đếm lượt truy cập bằng GoatCounter, không dùng cookie, không ghi họ tên hay bài làm.</li>
+        <li>Khi bạn nhắn Zalo để mua phiếu hoặc nhận phiếu tặng, cuộc trò chuyện diễn ra trên Zalo giữa bạn và thầy Công; trang web không nhận hay lưu số điện thoại của bạn.</li>
       </ul>
     </section>
 
@@ -260,6 +299,7 @@ PRIV = f'''
         <li>Google Fonts: phông chữ hiển thị.</li>
         <li>GoatCounter: đếm lượt truy cập.</li>
         <li>Google Forms: phiếu báo lỗi, góp ý.</li>
+        <li>Zalo: chỉ khi bạn bấm nút nhắn Zalo để mua phiếu hoặc nhận phiếu tặng.</li>
         <li>Google Sheets và Google Apps Script trong tài khoản của thầy cô: chỉ khi thầy cô bật thu điểm.</li>
       </ul>
       <p class="muted">Mỗi dịch vụ có chính sách quyền riêng tư riêng của nhà cung cấp.</p>
@@ -330,21 +370,21 @@ GUIDE = f'''
       <p class="muted" style="margin-top:12px">Chưa thấy câu trả lời thầy cô cần? Gửi câu hỏi qua <a href="gioi-thieu.html#lien-he">phiếu góp ý</a>.</p>
     </section>
 '''
-(ROOT / 'huong-dan.html').write_text(page('huong-dan.html', 'Hướng dẫn và hỏi đáp – Xưởng đề Toán',
+ghi('huong-dan.html', page('huong-dan.html', 'Hướng dẫn và hỏi đáp – Xưởng đề Toán',
     'Hướng dẫn nhanh dùng Xưởng đề Toán: tạo đề kiểm tra trong 1 phút, in và tải Word, phiếu bài tập, cho học sinh làm bài trên điện thoại, nhận điểm về Google Sheet, và các câu hỏi thường gặp.',
     'Hướng dẫn và hỏi đáp', 'Những việc thầy cô và học sinh hay làm nhất trên trang, kèm câu trả lời cho các thắc mắc thường gặp.',
-    GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]), encoding='utf8')
-(ROOT / 'gioi-thieu.html').write_text(page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
+    GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]))
+ghi('gioi-thieu.html', page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
     'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán lớp 6 – 12 có đáp án, ma trận, bản đặc tả; ai làm, giữ chất lượng câu hỏi thế nào, liên hệ góp ý.',
     'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 6 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
-    ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]), encoding='utf8')
-(ROOT / 'quyen-rieng-tu.html').write_text(page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
+    ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]))
+ghi('quyen-rieng-tu.html', page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
     'Xưởng đề Toán thu những dữ liệu nào, lưu ở đâu: không cần tài khoản, không có máy chủ lưu dữ liệu, điểm học sinh chỉ về Google Sheet của thầy cô.',
     'Quyền riêng tư', 'Trang thu những dữ liệu nào, lưu ở đâu và thầy cô cần lưu ý gì khi nhận điểm của học sinh.',
-    PRIV, toc=[('tom-tat', 'Tóm tắt'), ('tren-may', 'Dữ liệu trên máy'), ('lam-bai', 'Làm bài trực tuyến'), ('gv', 'Lưu ý cho thầy cô'), ('dem-luot', 'Đếm lượt truy cập'), ('ben-thu-ba', 'Dịch vụ bên ngoài')]), encoding='utf8')
-(ROOT / '404.html').write_text(page('404.html', 'Không tìm thấy trang – Xưởng đề Toán',
+    PRIV, toc=[('tom-tat', 'Tóm tắt'), ('tren-may', 'Dữ liệu trên máy'), ('lam-bai', 'Làm bài trực tuyến'), ('gv', 'Lưu ý cho thầy cô'), ('dem-luot', 'Đếm lượt truy cập'), ('ben-thu-ba', 'Dịch vụ bên ngoài')], stamp=False))
+ghi('404.html', page('404.html', 'Không tìm thấy trang – Xưởng đề Toán',
     'Không tìm thấy trang bạn cần trên Xưởng đề Toán.', 'Không tìm thấy trang', 'Trang bạn mở không tồn tại hoặc đã đổi địa chỉ.',
-    NOTFOUND, noindex=True, abs_links=True), encoding='utf8')
+    NOTFOUND, noindex=True, abs_links=True, stamp=False))
 
 # ---------- đề ôn thi cuối học kì I (thư mục de-on-hk1/) ----------
 # Đề số 1, 2 lớp 6 – 9: soạn tay (PR #17). Các đề còn lại do tools/xuat-de-on.js xuất từ bộ sinh đề của trang,
@@ -445,10 +485,11 @@ HK1 = f"""    <section id="cau-truc">
     </section>
 """ + ''.join(_hk1_sec(g) for g in HK1_G)
 _gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])
-(ROOT / 'de-on-hk1.html').write_text(page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 6 – 12 có đáp án – Xưởng đề Toán',
+ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 6 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
     'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán lớp {_gl} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
-    HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G]), encoding='utf8')
+    HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G],
+    og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 6, 9, 12'))
 
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
 # Xuất từ bộ sinh đề (đề 12tn) bằng Playwright, sửa đầu đề thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n".
@@ -496,10 +537,11 @@ TN = f"""    <section id="tai-ve">
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (228 dạng khác nhau, không câu nào lặp lại nguyên văn), phủ các chủ đề của đề thi: ứng dụng đạo hàm, nguyên hàm – tích phân, toạ độ và hình học không gian, thống kê, tổ hợp – xác suất, lượng giác, dãy số, mũ – lôgarit. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 12, Ôn thi TN THPT rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_tn_sec(*m) for m in TN_MUC)
-(ROOT / 'de-on-tn.html').write_text(page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải – Xưởng đề Toán',
+ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải – Xưởng đề Toán',
     f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán theo cấu trúc đề thi từ năm 2025 (12 + 4 + 6 câu), xếp từ Cơ bản đến Nâng cao, có đáp án và lời giải chi tiết, bản PDF và Word.',
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC]), encoding='utf8')
+    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC],
+    og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán'))
 
 # ---------- đề ôn thi cuối học kì II (thư mục de-on-hk2/) ----------
 # Do tools/xuat-de-on-hk2.js xuất từ bộ sinh đề của trang (kì "Cuối kì II"), danh sách ở de-on-hk2/ds.json; mỗi lớp có file nén
@@ -570,16 +612,16 @@ HK2 = f"""    <section id="cau-truc">
     </section>
 """ + ''.join(_hk2_sec(g) for g in HK2_G)
 _gl2 = ', '.join(str(g) for g in HK2_G[:-1]) + ' và ' + str(HK2_G[-1])
-(ROOT / 'de-on-hk2.html').write_text(page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 6 – 12 có đáp án – Xưởng đề Toán',
+ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 6 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
     'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II môn Toán lớp {_gl2} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
-    HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G]), encoding='utf8')
+    HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G],
+    og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 7, 9, 11'))
 
 # ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp và bộ Toán 9 ôn thi vào 10 (thư mục ban-phieu/) ----------
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
 # (ban-phieu/phieu*-trang1.webp, đóng dấu "Bản xem trước") và một câu lời giải mẫu viết sẵn dưới đây.
-# SỐ ZALO: điền vào BAN_ZALO (chỉ chữ số, ví dụ '09xxxxxxxx') rồi chạy lại build.sh. Để trống thì nút mua bị mờ.
-BAN_ZALO = '0978686740'
+# SỐ ZALO: sửa BAN_ZALO ở đầu file rồi chạy lại build.sh. Để trống thì nút mua bị mờ.
 BAN_GIA = '50.000 đ'
 _zl = ''.join(ch for ch in BAN_ZALO if ch.isdigit())
 BAN_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo để mua</a>' if _zl
@@ -676,20 +718,124 @@ BAN = BAN12 + f"""    <section id="gia">
       <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi.</p>
     </section>
 """
+# ---------- quà tặng thu khách: nhận 1 phiếu miễn phí qua Zalo (trang tang-phieu.html, ô ở trang bán phiếu) ----------
+# Không dùng phiếu đang bán làm quà. Đổi quà: sửa QUA (ảnh xem trước đặt trong ban-phieu/), chạy lại build.sh;
+# ảnh chia sẻ og-tang-phieu.png làm lại bằng tools/og-anh.py.
+QUA = {
+    'ten': 'Phiếu tặng Toán 9: Căn bậc hai và rút gọn biểu thức chứa căn',
+    'ngan': 'phiếu Căn bậc hai và rút gọn biểu thức chứa căn',
+    'mota': '12 câu chia 3 mức, từ tính căn, trục căn thức đến bài rút gọn biểu thức và tìm x để biểu thức nhận giá trị nguyên, dạng thường gặp ở câu đầu đề thi vào lớp 10.',
+    'kem': 'lời giải chi tiết 2 trang và mục “Lỗi hay sai”',
+    'anh': 'ban-phieu/qua-phieu-tang-can-bac-hai.webp',
+    'loi_nhan': 'Nhận phiếu tặng Toán 9',
+}
+QUA_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo nhận phiếu tặng</a>' if _zl
+           else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo nhận phiếu tặng (chưa gắn số Zalo)</a>')
+QUA_BOX = f"""    <section id="tang-phieu">
+      <h2>Chưa chắc? Nhận trước 1 phiếu tặng</h2>
+      <p>Nhắn Zalo lời nhắn “{QUA['loi_nhan']}” để nhận miễn phí {QUA['ngan']} (Toán 9) kèm {QUA['kem']}, bản PDF và Word. Phiếu tặng chỉ gửi qua Zalo, trình bày cùng cách với bộ phiếu bán, để thầy cô và các em xem trước khi quyết định mua.</p>
+      <p>{QUA_NUT}<a class="btnlink alt" href="tang-phieu.html">Xem phiếu tặng</a></p>
+    </section>
+"""
+BAN = BAN.replace('    <section id="cach-mua">', QUA_BOX + '    <section id="cach-mua">', 1)
+assert 'id="tang-phieu"' in BAN
+
+# Đếm lượt xem và lượt bấm nút Zalo bằng GoatCounter (không cookie, không gửi thông tin cá nhân), như PR #27.
+GC = """<script>
+/* Đếm lượt xem trang và lượt bấm nút nhắn Zalo bằng GoatCounter (không cookie, không gửi thông tin cá nhân). */
+(function(){
+  window.goatcounter={path:function(p){return p.split('?')[0]}};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
+  document.querySelectorAll('a[href^="https://zalo.me/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var sec=a.closest('section'),id=sec?sec.id:'khac';
+      var bo=id==='toan-12'?'toan-12':id==='gia'?'toan-9':(id==='tang-phieu'||id==='nhan-de')?'tang-phieu':'cach-mua';
+      var t=bo==='tang-phieu'?'Nhắn Zalo nhận phiếu tặng':'Nhắn Zalo để mua';
+      try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'nhan-zalo/'+bo,title:t,event:true})}catch(e){}
+    });
+  });
+})();
+</script>
+"""
+
+_gia_so = ''.join(ch for ch in BAN_GIA if ch.isdigit())
+def _sp(ten, mota, anh, neo):
+    return {'@type': 'Product', 'name': ten, 'description': mota, 'image': [BASE + f'ban-phieu/{k}-trang1.webp' for k in anh],
+            'brand': {'@type': 'Brand', 'name': 'Xưởng đề Toán'},
+            'offers': {'@type': 'Offer', 'price': _gia_so, 'priceCurrency': 'VND', 'availability': 'https://schema.org/InStock', 'url': BASE + 'ban-phieu.html#' + neo}}
+BAN_LD = {'@context': 'https://schema.org', '@graph': [
+    _sp('Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027', 'Ba phiếu hàm số, tích phân, xác suất theo cấu trúc đề thi tốt nghiệp từ năm 2025, có lời giải chi tiết, bản PDF và Word.', [k for k, *_ in BAN12_PHIEU], 'toan-12'),
+    _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9')]}
+
 _ban = page('ban-phieu.html', 'Phiếu ôn thi môn Toán có lời giải chi tiết: Toán 12 ôn tốt nghiệp, Toán 9 ôn vào 10 – Xưởng đề Toán',
     f'Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027 (hàm số, tích phân, xác suất) theo cấu trúc đề mới và bộ 3 phiếu Toán 9 ôn thi vào lớp 10, lời giải chi tiết, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
     'Phiếu ôn thi có lời giải chi tiết', f'Hai bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027 và Toán 9 ôn thi vào lớp 10. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
-    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('cach-mua', 'Cách mua')])
+    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
+    og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
 _ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
     '<p>© 2026 Xưởng đề Toán · Công cụ tạo đề miễn phí, không quảng cáo. Bộ phiếu trên trang này là sản phẩm trả phí riêng · Bảo lưu mọi quyền.</p>', 1)
 assert 'sản phẩm trả phí riêng' in _ban
-(ROOT / 'ban-phieu.html').write_text(_ban, encoding='utf8')
+ghi('ban-phieu.html', _ban)
+
+TANG = f"""    <section id="de-tang">
+      <h2>Phiếu tặng</h2>
+      <div class="cards">
+        <figure class="prev"><a href="{QUA['anh']}" target="_blank" rel="noopener"><img src="{QUA['anh']}" width="910" height="1287" loading="lazy" alt="Ảnh xem trước {QUA['ten']}"></a>
+          <figcaption>Phiếu 1 trang A4. Bản gửi qua Zalo không có dấu “Bản xem trước” và kèm lời giải.</figcaption></figure>
+        <div class="card"><b>{QUA['ten']}</b><p>{QUA['mota']}</p><p style="margin-top:8px">Kèm {QUA['kem']}. Bản PDF để in ngay, bản Word để thầy cô sửa số liệu.</p></div>
+      </div>
+    </section>
+    <section id="nhan-de">
+      <h2>Cách nhận</h2>
+      <ol class="steps">
+        <li><p>Bấm <b>Nhắn Zalo nhận phiếu tặng</b>.</p></li>
+        <li><p>Gửi lời nhắn: “{QUA['loi_nhan']}”.</p></li>
+        <li><p>Nhận file PDF và Word của phiếu và lời giải qua Zalo.</p></li>
+      </ol>
+      <p>{QUA_NUT}</p>
+      <p class="note">Khi bạn nhắn, thầy Công thấy tên Zalo của bạn để gửi file và báo khi có phiếu, đề mới. Không muốn nhận tin nữa, nhắn “Dừng”.</p>
+      <p class="note">Phiếu tặng chỉ gửi qua Zalo, không có trên trang. Muốn luyện chắc từng chủ đề thi vào 10, xem <a href="ban-phieu.html">bộ phiếu ôn thi có lời giải chi tiết</a>.</p>
+    </section>
+"""
+ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán 9 có lời giải qua Zalo – Xưởng đề Toán',
+    f'Nhắn Zalo để nhận miễn phí {QUA["ngan"]} (Toán 9, ôn thi vào lớp 10) kèm {QUA["kem"]}, bản PDF và Word.',
+    'Nhận 1 phiếu Toán 9 miễn phí qua Zalo', f'Nhắn Zalo cho thầy Công để nhận {QUA["ngan"]} kèm {QUA["kem"]}, bản PDF để in và bản Word để sửa.',
+    TANG, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
+    og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
+
+# ---------- trang viết tay: bổ sung thẻ chia sẻ còn thiếu (og:url, kích thước ảnh, twitter:card) ----------
+def bo_sung_og(fname):
+    p = ROOT / fname
+    s = p.read_text(encoding='utf8')
+    head = s[:s.find('</head>')]
+    them = ''
+    if 'property="og:url"' not in head and 'rel="canonical"' in head:
+        them += f'<meta property="og:url" content="{BASE + ("" if fname == "index.html" else fname)}">\n'
+    if 'og:image:width' not in head:
+        them += '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+    if 'twitter:card' not in head:
+        them += '<meta name="twitter:card" content="summary_large_image">\n'
+    if them:
+        s = s.replace('</head>', them + '</head>', 1)
+        p.write_text(s, encoding='utf8')
+for f in ('can-cu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html'):
+    bo_sung_og(f)
 
 # ---------- sitemap (gửi qua Google Search Console) ----------
-today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-hk2.html', 'de-on-tn.html', 'ban-phieu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+# Không ghi trang tự luyện: tu-luyen.html chuyển hướng sang ./?tuluyen=1, mà trang đó có canonical là trang chính,
+# nên Search Console sẽ báo "trang chuyển hướng" hoặc "trang trùng". Trang chính đã đại diện cho cả hai.
+for f in ('can-cu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'tu-luyen.html'):
+    ngay(f, (ROOT / f).read_text(encoding='utf8'))
+_src = ''.join((ROOT / 'src' / f).read_text(encoding='utf8') for f in sorted(['head.html'] + [q.name for q in (ROOT / 'src').glob('*.js') if q.name not in ('core.js', 'page.js', 'core-chung.js', 'lop-nap.js', 'core_prev.js')]))
+ngay('index.html', _src)
+urls = [('', 'index.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
+        ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'),
+        ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
+        ('thu-diem-email.html', 'thu-diem-email.html'), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
+    ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NGAY[f]["d"]}</lastmod></url>\n' for u, f in urls) + '</urlset>\n', encoding='utf8')
+NGAY_F.write_text(json.dumps(dict(sorted(NGAY.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
 # ---------- chân trang chung cho các trang phụ có sẵn ----------
 inject('can-cu.html', r'<p class="foot">.*?</p>')
