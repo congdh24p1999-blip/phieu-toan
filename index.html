@@ -6,6 +6,7 @@
 <meta name="description" content="Tạo đề kiểm tra giữa kì, cuối kì Toán lớp 6 – 12 và đề ôn thi tốt nghiệp THPT, có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.">
 <title>Xưởng đề Toán – tạo đề kiểm tra Toán lớp 6 – 12</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://congdh24p1999-blip.github.io/phieu-toan/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xưởng đề Toán">
@@ -20,7 +21,9 @@
 <meta name="theme-color" content="#1f6f5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<!-- chữ ký "Thầy Công": chỉ tải đúng các chữ cần dùng của phông Dancing Script -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&text=Th%E1%BA%A7y%20C%C3%B4ng&display=swap">
 <style>
 :root {
   --bg:#e7ebf0; --surface:#f8fafc; --ink:#1b2531; --muted:#586677; --line:#ccd5df;
@@ -140,7 +143,9 @@ body[data-mode=ws] .actions{grid-template-columns:auto repeat(2,minmax(0,1fr))}
 .foot a{color:var(--accent);font-weight:600;text-decoration:none}
 .foot a:hover{text-decoration:underline}
 .foot:empty{display:none}
-.copy{margin:8px 0 0;text-align:center;font-size:.7rem;color:var(--muted);opacity:.85}
+.copy{margin:8px 0 0;text-align:center;font-size:.7rem;color:var(--muted)}
+.nojs{margin:0;padding:12px 16px;background:var(--warn-bg);color:var(--warn-ink);text-align:center;font-size:.95rem}
+.nojs a{color:inherit;font-weight:700}
 .sitefoot{margin-top:18px;text-align:center;color:var(--muted);font-size:.85rem}
 .sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
 .sitefoot a,.qzfoot a{color:var(--accent);font-weight:600;text-decoration:none}
@@ -508,6 +513,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 </style>
 </head>
 <body data-tab="exam" data-print="exam" data-mode="exam">
+<noscript><p class="nojs">Trang tạo đề cần bật JavaScript. Bật JavaScript trong trình duyệt rồi tải lại trang, hoặc tải đề có sẵn: <a href="de-on-hk1.html">đề ôn học kì I</a>, <a href="de-on-hk2.html">học kì II</a>, <a href="de-on-tn.html">ôn thi tốt nghiệp</a>.</p></noscript>
 <div class="app">
   <header class="topbar">
     <h1 class="brand">Xưởng <span>đề</span> Toán</h1>
@@ -606,8 +612,8 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
       <details class="more" id="hdDet">
         <summary><span>Thông tin đầu đề</span><span class="sum" id="hdSum"></span></summary>
         <div class="field">
-        <input type="text" id="dept" placeholder="Phòng/Sở GD&ĐT, ví dụ: Phòng GD&ĐT Quận 1" autocomplete="off">
-        <input type="text" id="school" placeholder="Tên trường, ví dụ: Nguyễn Du" autocomplete="off">
+        <input type="text" id="dept" placeholder="Phòng/Sở GD&ĐT, ví dụ: Phòng GD&ĐT Quận 1" aria-label="Phòng hoặc Sở Giáo dục và Đào tạo" autocomplete="off">
+        <input type="text" id="school" placeholder="Tên trường, ví dụ: Nguyễn Du" aria-label="Tên trường" autocomplete="off">
         <div class="row2">
           <input type="text" id="year" placeholder="Năm học" aria-label="Năm học" autocomplete="off">
           <input type="number" id="time" min="15" max="180" step="5" aria-label="Thời gian làm bài (phút)">
