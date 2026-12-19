@@ -280,7 +280,7 @@ function renderWS(){
   $('#diffHint').textContent={co_ban:'Chủ yếu câu NB, TH.',chuan:'Câu NB, TH, VD.',nang_cao:'Câu TH, VD, VDC.'}[state.diff]+' Xếp từ dễ đến khó.';
   const wsName=wsIsTN(les)?'Phiếu ôn thi TN THPT':`Phiếu bài tập Toán ${state.grade}`;
   setMeta(`${wsName} · ${got} câu · mã phiếu ${state.code}`);
-  document.title=`${wsName} – mã ${state.code}`;
+  setPrintTitle(`${wsName} – mã ${state.code}`);
   $('#tagline').textContent='Tạo phiếu bài tập Toán theo từng bài học trong SGK, có đáp án và lời giải. Mỗi mã phiếu là một phiếu khác.';
   $('#noteTxt').textContent='Phiếu do máy tạo, thầy cô đọc lướt trước khi phát cho học sinh.';setHist('');
 }
@@ -349,7 +349,7 @@ function render(){
   $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.tn?DIFF_HINT_TN[state.diff]:(bp.grade===8?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
   setHist(histNote(ex));
   {const cs=vs.map(v=>v.code),run=cs.length>2&&cs.every((c,i)=>+c===+cs[0]+i);setMeta(`${bp.short} · ${DIFFS[state.diff].name} · mã đề ${run?cs[0]+'–'+cs[cs.length-1]:cs.join(', ')}`)}
-  document.title=`Đề ${bp.mon} ${bp.short} – mã ${vs[0].code}`;
+  setPrintTitle(`Đề ${bp.mon} ${bp.short} – mã ${vs[0].code}`);
   $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const sh=$('#structHint'),sw=$('#structWarn');
   sh.textContent=(bp.mx?(bp.mx.phan?`Ma trận cuối kì I của ${bp.mx.name}: ${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length} câu (${bp.mx.nlc.length+4*bp.mx.ds.length+bp.mx.tln.length} lệnh hỏi) đúng chương, mức độ, năng lực. `:`Ma trận cuối kì I của ${bp.mx.name}: câu C1 – C${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length+bp.mx.tl.length} đúng bài, đúng mức độ. `):state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
@@ -373,7 +373,7 @@ function renderV10(){
   $('#diffHint').textContent={co_ban:'Dạng dễ nhất mỗi ý, hợp học sinh trung bình.',chuan:'Mức thường gặp trong đề thật, không có VDC.',nang_cao:'Nhiều câu VD, VDC, hợp học sinh khá giỏi.'}[state.diff];
   setHist('');
   setMeta(`Ôn thi vào lớp 10 · ${DIFFS[state.diff].name} · mã đề ${ex.code}`);
-  document.title=`Đề ôn thi vào lớp 10 môn Toán – mã ${ex.code}`;
+  setPrintTitle(`Đề ôn thi vào lớp 10 môn Toán – mã ${ex.code}`);
   $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const hcm=state.struct==='tlhcm';$('#structHint').textContent=(hcm?'8 bài như đề TP.HCM 2026: hàm số y = ax², Viète, thống kê – xác suất, 3 bài thực tế, hình khối, hình phẳng.':'5 bài như đề Hà Nội 2026: thống kê – xác suất, căn thức, phương trình và Viète, hình học, câu vận dụng.')+' 120 phút.';$('#structWarn').textContent='';
   $('#csBox').hidden=true;$('#struct').disabled=false;
@@ -480,10 +480,18 @@ $('#clearHist').addEventListener('click',()=>{if(confirm('Xoá lịch sử các 
 $('#tabExam').addEventListener('click',()=>setTab('exam'));
 $('#tabKey').addEventListener('click',()=>setTab('key'));
 $('#tabMx').addEventListener('click',()=>setTab('mx'));
+/* Tiêu đề trang (thẻ <title>) giữ cố định để Google hiển thị đúng tên trang; tên đề, mã đề
+   chỉ đặt làm tiêu đề trong lúc in, để tên file khi "Lưu thành PDF" vẫn là tên đề như trước. */
+var PRINT_TITLE,PAGE_TITLE;   /* không gán giá trị đầu: render() có thể đã chạy trước dòng này */
+function setPrintTitle(t){PRINT_TITLE=t}
+function printTitleOn(){if(!PRINT_TITLE||document.body.dataset.view==='quiz')return;if(document.title!==PRINT_TITLE)PAGE_TITLE=document.title;document.title=PRINT_TITLE}
+window.addEventListener('beforeprint',printTitleOn);
+window.addEventListener('afterprint',()=>{if(PAGE_TITLE&&document.title===PRINT_TITLE)document.title=PAGE_TITLE});
 function doPrint(what){
   if(state.mode==='ws')wsPrintFit();
   if(state.mode!=='ws')try{recordHist(buildExam(state.term,state.code,state.diff,curStruct()))}catch(e){}
   document.body.dataset.print=what;
+  printTitleOn();
   const back=()=>{document.body.dataset.print=state.tab;window.removeEventListener('afterprint',back)};
   window.addEventListener('afterprint',back);
   window.print();
