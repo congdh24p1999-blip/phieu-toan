@@ -371,11 +371,11 @@ GUIDE = f'''
     </section>
 '''
 ghi('huong-dan.html', page('huong-dan.html', 'Hướng dẫn và hỏi đáp – Xưởng đề Toán',
-    'Hướng dẫn nhanh dùng Xưởng đề Toán: tạo đề kiểm tra trong 1 phút, in và tải Word, phiếu bài tập, cho học sinh làm bài trên điện thoại, nhận điểm về Google Sheet, và các câu hỏi thường gặp.',
+    'Cách dùng Xưởng đề Toán: tạo đề kiểm tra trong 1 phút, in, tải Word, phiếu bài tập, cho học sinh làm bài trên điện thoại, thu điểm về Google Sheet, hỏi đáp.',
     'Hướng dẫn và hỏi đáp', 'Những việc thầy cô và học sinh hay làm nhất trên trang, kèm câu trả lời cho các thắc mắc thường gặp.',
     GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]))
 ghi('gioi-thieu.html', page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
-    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán lớp 6 – 12 có đáp án, ma trận, bản đặc tả; ai làm, giữ chất lượng câu hỏi thế nào, liên hệ góp ý.',
+    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán 6 – 12 có đáp án, ma trận, bản đặc tả; ai làm, kiểm tra chất lượng thế nào, liên hệ.',
     'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 6 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
     ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]))
 ghi('quyen-rieng-tu.html', page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
@@ -405,6 +405,8 @@ DIFF_VI = {'co_ban': 'Cơ bản', 'chuan': 'Chuẩn', 'nang_cao': 'Nâng cao'}
 MX_VI = {'ql1': 'Ma trận THPT Quỳnh Lưu 1'}
 def _kb(f):
     return f'{(ROOT / f).stat().st_size / 1048576:.1f}'.replace('.', ',') + ' MB'
+# lời mời xem bộ phiếu có lời giải, đặt cuối phần lớp 9 và lớp 12 ở trang đề ôn học kì
+_MOI_PHIEU = {9: '      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>\n', 12: '      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>\n'}
 def _hk1_sec(g):
     ds = HK1_DS[str(g)]
     cards = ''
@@ -420,7 +422,7 @@ def _hk1_sec(g):
     z = f'de-on-hk1/Toan{g}_HK1_tron-bo.zip'
     return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – {"V" if g != 12 else "III"}: {HK1_CH[g]}.</p>\n'
             f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+            f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 N_DE = sum(len(v) for v in HK1_DS.values())
 # số câu từng phần theo kiểu đề; kiểm tra khớp với số câu ghi trong ds.json để bảng không lệch đề thật
 HK1_CT = {'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
@@ -521,6 +523,7 @@ TN = f"""    <section id="tai-ve">
       </div>
       <p><a class="btnlink" href="{TN_BOOK}" download>Tải sách {_n} đề (PDF, {TN_TRANG_SACH} trang, {_kb(TN_BOOK)})</a><a class="btnlink alt" href="{TN_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(TN_ZIP)})</a></p>
       <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+      <p class="note">Muốn luyện chắc 3 chủ đề nặng điểm? Xem <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 hàm số, tích phân, xác suất có lời giải từng bước</a>.</p>
     </section>
     <section id="cau-truc">
       <h2>Cấu trúc đề</h2>
@@ -537,8 +540,8 @@ TN = f"""    <section id="tai-ve">
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (228 dạng khác nhau, không câu nào lặp lại nguyên văn), phủ các chủ đề của đề thi: ứng dụng đạo hàm, nguyên hàm – tích phân, toạ độ và hình học không gian, thống kê, tổ hợp – xác suất, lượng giác, dãy số, mũ – lôgarit. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 12, Ôn thi TN THPT rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_tn_sec(*m) for m in TN_MUC)
-ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải – Xưởng đề Toán',
-    f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán theo cấu trúc đề thi từ năm 2025 (12 + 4 + 6 câu), xếp từ Cơ bản đến Nâng cao, có đáp án và lời giải chi tiết, bản PDF và Word.',
+ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải',
+    f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, cấu trúc mới 12 + 4 + 6 câu, từ Cơ bản đến Nâng cao, có lời giải chi tiết, bản PDF và Word.',
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
     TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC],
     og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán'))
@@ -569,7 +572,7 @@ def _hk2_sec(g):
     z = f'de-on-hk2/Toan{g}_HK2_tron-bo.zip'
     return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương {HK2_CH[g][0]}: {HK2_CH[g][1]}.</p>\n'
             f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+            f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 N_DE2 = sum(len(v) for v in HK2_DS.values())
 _g2tl = [g for g in HK2_G if _kieu(g) == 'tl']; _g2tn = [g for g in HK2_G if _kieu(g) == 'tn']
 def _gom2(g):
@@ -768,8 +771,8 @@ BAN_LD = {'@context': 'https://schema.org', '@graph': [
     _sp('Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027', 'Ba phiếu hàm số, tích phân, xác suất theo cấu trúc đề thi tốt nghiệp từ năm 2025, có lời giải chi tiết, bản PDF và Word.', [k for k, *_ in BAN12_PHIEU], 'toan-12'),
     _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9')]}
 
-_ban = page('ban-phieu.html', 'Phiếu ôn thi môn Toán có lời giải chi tiết: Toán 12 ôn tốt nghiệp, Toán 9 ôn vào 10 – Xưởng đề Toán',
-    f'Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027 (hàm số, tích phân, xác suất) theo cấu trúc đề mới và bộ 3 phiếu Toán 9 ôn thi vào lớp 10, lời giải chi tiết, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
+_ban = page('ban-phieu.html', 'Phiếu ôn thi Toán có lời giải: Toán 12 tốt nghiệp, Toán 9 vào 10',
+    f'Bộ 3 phiếu Toán 12 ôn tốt nghiệp THPT 2027 và bộ 3 phiếu Toán 9 ôn vào 10, soạn tay, lời giải từng bước, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
     'Phiếu ôn thi có lời giải chi tiết', f'Hai bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027 và Toán 9 ôn thi vào lớp 10. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
     BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
     og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
