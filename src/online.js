@@ -296,11 +296,17 @@ function qzRenderQ(i){
   const n=tmp.firstElementChild;sec.replaceWith(n);
   if(QZ.m.practice&&QZ.s.chk[i]&&it.kind==='tl')qzAppendTLLive(i);
 }
+/* đọc kết quả câu vừa kiểm tra (Đúng, Chưa đúng, điểm) cho trình đọc màn hình: vùng thông báo ẩn */
+function qzSay(t){let n=document.getElementById('qzSay');
+  if(!n){n=document.createElement('div');n.id='qzSay';n.setAttribute('role','status');n.className='noprint';
+    n.style.cssText='position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';document.body.appendChild(n)}
+  n.textContent='';setTimeout(()=>{n.textContent=t},50);
+}
 function qzClick(e){
   if(QZ.s.done)return;
   const act=e.target.closest('[data-act]');
   if(act){const sec=act.closest('.qzq'),i=+sec.dataset.i;
-    if(act.dataset.act==='chk'){qzTrack('hs-kiem-tra',1);QZ.s.chk[i]=1;qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){const b=s2.querySelector('[data-act],input[type=checkbox]');if(b)b.focus({preventScroll:true})}}
+    if(act.dataset.act==='chk'){qzTrack('hs-kiem-tra',1);QZ.s.chk[i]=1;qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){const b=s2.querySelector('[data-act],input[type=checkbox]');if(b)b.focus({preventScroll:true});qzSay(`Câu ${i+1}: ${(s2.querySelector('.qzq-h .qzp')||{}).textContent||''}`)}}
     if(act.dataset.act==='new'){qzTrack('hs-cau-khac',1);QZ.s.rep[i]=(QZ.s.rep[i]||0)+1;delete QZ.s.chk[i];delete QZ.s.ans[i];delete QZ.s.tick[i];
       try{const q=qzRegen(QZ.m.items[i],`luyen|${QZ.m.key}|${i}|${QZ.s.rep[i]}`);if(q){QZ.m.items[i].q=q;if(QZ.m.items[i].kind==='tl')QZ.m.items[i].orig=q}}catch(err){console.error(err)}
       qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){s2.scrollIntoView({block:'start'});const f=s2.querySelector('button,input');if(f)f.focus({preventScroll:true})}}
