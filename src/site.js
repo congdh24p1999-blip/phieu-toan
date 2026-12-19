@@ -22,7 +22,7 @@ function bugUrl(){
 }
 (function(){
   if(!SITE_CFG.form)return;
-  const mk=(cls,txt)=>{const a=document.createElement('a');a.className=cls;a.textContent=txt;a.target='_blank';a.rel='noopener';
+  const mk=(cls,txt)=>{const a=document.createElement('a');a.className=cls;a.textContent=txt;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',txt.replace(/\s*→$/,'')+' (mở tab mới)');
     a.addEventListener('click',()=>{a.href=bugUrl();track('bao-loi');if(!SITE_CFG.formInfo)copyInfo()});a.href=bugUrl();return a};
   $('.stagehead').appendChild(mk('buglink','Báo lỗi đề này'));
   const f=$('.foot');if(f){const s=document.createElement('span');s.className='footsep';s.textContent='Thấy câu sai hoặc chưa hợp lý?';f.appendChild(s);f.appendChild(mk('','Gửi báo lỗi →'))}
@@ -39,6 +39,8 @@ function qBugLinks(){
   document.querySelectorAll('#examOut .q[data-id]').forEach(q=>{
     if(!q.dataset.id||q.querySelector('.qbug'))return;
     const a=document.createElement('a');a.className='qbug noprint';a.textContent='Báo lỗi câu này';a.target='_blank';a.rel='noopener';a.href=SITE_CFG.form;
+    /* mỗi link một tên riêng cho trình đọc màn hình (21 link cùng chữ "Báo lỗi câu này" không phân biệt được) */
+    {const b=q.querySelector('.qs b'),n=b?b.textContent.replace(/[^\d]/g,''):'';a.setAttribute('aria-label',`Báo lỗi câu ${n||'này'} (mở tab mới)`)}
     a.addEventListener('click',()=>{const t=qBugInfo(q);const u=new URLSearchParams({usp:'pp_url'});if(SITE_CFG.formInfo)u.set(SITE_CFG.formInfo,t);a.href=SITE_CFG.form+'?'+u.toString();track('bao-loi-cau');if(!SITE_CFG.formInfo)copyInfo(t)});
     const qs=q.querySelector(".qs")||q;qs.insertBefore(a,qs.firstChild);
   });

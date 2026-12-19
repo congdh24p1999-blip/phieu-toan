@@ -228,7 +228,7 @@ function qzBugUrl(it,i){
   const q=new URLSearchParams({usp:'pp_url'});if(SITE_CFG.formInfo)q.set(SITE_CFG.formInfo,info);
   return SITE_CFG.form+'?'+q.toString();
 }
-function qzBugLink(it,i){const u=qzBugUrl(it,i);return u?`<p class="qzbugp noprint"><a class="qzbug" href="${esc(u)}" target="_blank" rel="noopener">Báo câu này sai</a></p>`:''}
+function qzBugLink(it,i){const u=qzBugUrl(it,i);return u?`<p class="qzbugp noprint"><a class="qzbug" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Báo câu ${i+1} sai (mở tab mới)">Báo câu này sai</a></p>`:''}
 function qzTLLive(it,i){   /* chế độ luyện tập: câu tự luận đã xem hướng dẫn chấm vẫn có nút câu khác */
   return qzCanRegen(it)?`<div class="qzact"><button type="button" class="btn alt sm" data-act="new">Làm câu khác cùng dạng</button></div>`:'';
 }
