@@ -82,6 +82,9 @@ function tuRender(){
     ${tuHistHTML()}
   </div>`;
   document.title='Tự luyện Toán – Xưởng đề Toán';
+  /* gắn tên nhóm (Lớp, Em muốn luyện, Mức độ…) cho từng nhóm lựa chọn để trình đọc màn hình đọc được */
+  root.querySelectorAll('.tuf').forEach((f,k)=>{const l=f.querySelector('.tul'),g=f.querySelector('[role="radiogroup"],.tules');if(!l||!g)return;
+    if(!l.id)l.id='tuL'+k;if(!g.getAttribute('role'))g.setAttribute('role','group');g.setAttribute('aria-labelledby',l.id)});
 }
 function tuInit(){
   const Q=new URLSearchParams(location.search);if(Q.get('tuluyen')!=='1')return false;
