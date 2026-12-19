@@ -78,6 +78,7 @@ function tuRender(){
       <p class="qzerr" id="tuErr" role="alert" hidden>Em chọn ít nhất một bài học nhé.</p>
       <div class="qzbtns"><button type="button" class="btn tugo" id="tuGo">Bắt đầu</button></div>
       <p class="qzsmall muted">Mỗi lần bấm Bắt đầu là một bộ câu hỏi mới. Bài làm và lịch sử chỉ lưu trên máy này.</p>
+      ${g===9||g===12?`<p class="qzsmall">Muốn có thêm phiếu in ra giấy, có lời giải chi tiết? Xem <a href="ban-phieu.html#toan-${g}">phiếu ôn thi ${g===9?'vào lớp 10':'tốt nghiệp THPT'} có lời giải</a>.</p>`:''}
     </div>
     ${tuHistHTML()}
   </div>`;
