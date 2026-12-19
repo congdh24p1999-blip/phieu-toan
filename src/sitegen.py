@@ -133,6 +133,12 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
     head_extra = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n'
     if jsonld:
         head_extra += '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + '</script>\n'
+    if not noindex and fname != 'index.html':
+        # đường dẫn "Xưởng đề Toán › <trang>" cho kết quả tìm kiếm của Google
+        bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Xưởng đề Toán', 'item': BASE},
+            {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': canon}]}
+        head_extra += '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n'
     stamp_html = '\n    <p class="stamp">Cập nhật: @@NGAY@@</p>' if stamp else ''
     return f'''<!doctype html>
 <html lang="vi">
@@ -142,6 +148,7 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
 <meta name="description" content="{desc}">
 <title>{title}</title>
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 {head_extra}<meta property="og:type" content="article">
 <meta property="og:site_name" content="Xưởng đề Toán">
 <meta property="og:title" content="{title}">
@@ -315,6 +322,13 @@ PRIV = f'''
 NOTFOUND = '''
     <p>Có thể đường dẫn bị gõ sai, hoặc trang đã được chuyển sang địa chỉ khác.</p>
     <p><a class="btnlink" href="/phieu-toan/">Về trang tạo đề</a><a class="btnlink alt" href="/phieu-toan/?tuluyen=1">Học sinh tự luyện</a></p>
+    <p>Hoặc mở các trang hay dùng:</p>
+    <ul class="plain">
+      <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 6 – 12, có đáp án</li>
+      <li><a href="/phieu-toan/de-on-tn.html">Đề ôn thi tốt nghiệp THPT 2027</a>, có lời giải</li>
+      <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 12 và Toán 9</li>
+      <li><a href="/phieu-toan/huong-dan.html">Hướng dẫn và hỏi đáp</a></li>
+    </ul>
     <p class="muted">Nếu thầy cô mở từ một đường dẫn bài làm học sinh, hãy kiểm tra đường dẫn đã được chép đầy đủ (đường dẫn bài làm luôn bắt đầu bằng …/phieu-toan/?lam=1).</p>
 '''
 
