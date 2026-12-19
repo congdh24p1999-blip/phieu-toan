@@ -244,6 +244,9 @@ function qzClock(){
   const el=document.getElementById('qzTime');if(!el||!QZ.m.time||QZ.s.done)return;
   const left=Math.max(0,QZ.s.start+QZ.m.time*60000-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
   el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;el.classList.toggle('low',left<5*60000);
+  /* trình đọc màn hình không đọc đồng hồ (aria-live tắt để khỏi đọc mỗi giây): báo một lần lúc còn 5 phút và 1 phút */
+  [[5,'Còn 5 phút làm bài.'],[1,'Còn 1 phút, bài sẽ tự nộp khi hết giờ.']].forEach(([mm,t])=>{const k=mm*60000;
+    if(QZ.m.time>mm&&left<k&&left>k-5000&&!(QZ.said||(QZ.said={}))[mm]){QZ.said[mm]=1;qzSay(t)}});
   if(left<=0){qzSubmit(true)}
 }
 function qzStartView(){
