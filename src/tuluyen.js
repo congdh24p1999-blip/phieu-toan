@@ -103,7 +103,7 @@ function tuInit(){
     if(e.target.id==='tuGo'){const P=tuParams();if(!P){const er=document.getElementById('tuErr');er.hidden=false;er.scrollIntoView({block:'center'});return}
       if(typeof trackEv==='function')trackEv(`tu-luyen-bat-dau/${TU.mode}-${TU.g}-${TU.what==='kt'?P.get('k'):TU.what}${P.get('tl')?'-tlg':''}`);
       location.search=P.toString()}
-    if(e.target.id==='tuClr'){try{localStorage.removeItem('xdt-hist')}catch(_){}const h=document.querySelector('.tuhist');if(h)h.remove()}
+    if(e.target.id==='tuClr'){if(!confirm('Xoá danh sách bài em đã làm gần đây trên máy này? Không lấy lại được.'))return;try{localStorage.removeItem('xdt-hist')}catch(_){}const h=document.querySelector('.tuhist');if(h)h.remove()}
   });
   return true;
 }
