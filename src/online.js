@@ -282,7 +282,7 @@ function qzTestView(){
   qzEl().innerHTML=prettyMath(h);window.scrollTo(0,0);
   m.items.forEach((it,i)=>{if(m.practice&&QZ.s.chk[i]&&it.kind==='tl')qzAppendTLLive(i)});
   const root=qzEl();
-  root.onclick=qzClick;root.oninput=qzInput;root.onchange=qzTick;
+  root.onclick=qzClick;root.oninput=qzInput;root.onchange=qzTick;root.onkeydown=qzKey;
   document.getElementById('qzSubmit').onclick=()=>qzSubmit(false);document.getElementById('qzSubmit2').onclick=()=>qzSubmit(false);
   const nb=document.getElementById('qzNavBtn'),nav=document.getElementById('qzNav');
   nb.onclick=()=>{nav.hidden=!nav.hidden;nb.setAttribute('aria-expanded',String(!nav.hidden))};
@@ -314,6 +314,15 @@ function qzClick(e){
     sec.querySelectorAll('.qzo').forEach(x=>{const on=+x.dataset.a===QZ.s.ans[i];x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});qzSave();qzUpdateBar()}
   if(b&&!b.disabled){const sec=b.closest('.qzq'),i=+sec.dataset.i,j=+b.dataset.j,v=b.dataset.v==='1';const arr=QZ.s.ans[i]||[null,null,null,null];arr[j]=arr[j]===v?null:v;QZ.s.ans[i]=arr;
     sec.querySelectorAll(`.qzb[data-j="${j}"]`).forEach(x=>{const on=arr[j]===(x.dataset.v==='1');x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});qzSave();qzUpdateBar()}
+}
+/* Enter (nút "Đi", "Xong" trên bàn phím điện thoại) trong ô Đáp số: luyện tập thì kiểm tra câu đó,
+   làm bài thì chuyển sang ô đáp số tiếp theo, không gửi gì đi */
+function qzKey(e){
+  const t=e.target;if(e.key!=='Enter'||e.isComposing||!t.matches('.qzin input')||QZ.s.done)return;
+  e.preventDefault();const sec=t.closest('.qzq');
+  if(QZ.m.practice){const b=sec&&sec.querySelector('[data-act="chk"]');if(b&&t.value.trim())b.click();return}
+  const all=[...document.querySelectorAll('.qzin input:not([disabled])')],nx=all[all.indexOf(t)+1];
+  if(nx){nx.focus();nx.scrollIntoView({block:'center'})}else t.blur();
 }
 function qzInput(e){
   const t=e.target;if(!t.matches('.qzin input')||QZ.s.done)return;const i=+t.dataset.i;
