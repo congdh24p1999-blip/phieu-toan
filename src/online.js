@@ -187,7 +187,8 @@ function qzQuestionHTML(it,i,ro){
     const arr=a||[];
     h+=`<ol class="qzys">${q.items.map((x,j)=>`<li><div class="qzy"><b>${'abcd'[j]})</b> ${x.text}</div><div class="qztf" role="radiogroup" aria-label="Ý ${'abcd'[j]}"><button type="button" class="qzb${arr[j]===true?' on':''}" data-j="${j}" data-v="1" aria-pressed="${arr[j]===true}"${ro?' disabled':''}>Đúng</button><button type="button" class="qzb${arr[j]===false?' on':''}" data-j="${j}" data-v="0" aria-pressed="${arr[j]===false}"${ro?' disabled':''}>Sai</button></div></li>`).join('')}</ol>`;
   }else if(it.kind==='tln'){
-    h+=`<label class="qzin"><span>Đáp số</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${a!=null?esc(a):''}" data-i="${i}"${ro?' disabled':''}>${q.unit?`<em>${UNIT_TXT(q.unit).trim()}</em>`:''}</label>`;
+    /* bàn phím số trên iPhone (inputmode=decimal) không có dấu trừ: nút ± cạnh ô để gõ được đáp số âm */
+    h+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label class="qzin"><span>Đáp số</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${a!=null?esc(a):''}" data-i="${i}"${ro?' disabled':''}>${q.unit?`<em>${UNIT_TXT(q.unit).trim()}</em>`:''}</label>${ro?'':`<button type="button" class="qzb qzsgn" data-sgn="${i}" style="flex:0 0 auto;min-width:44px" aria-label="Đổi dấu đáp số câu ${i+1} (âm, dương)">±</button>`}</div>`;
   }
   if(QZ.m.practice&&!ro)h+=`<div class="qzact"><button type="button" class="btn sm" data-act="chk">${it.kind==='tl'?'Làm xong, xem hướng dẫn chấm':'Kiểm tra'}</button></div>`;
   return h+'</section>';
@@ -302,6 +303,10 @@ function qzClick(e){
       try{const q=qzRegen(QZ.m.items[i],`luyen|${QZ.m.key}|${i}|${QZ.s.rep[i]}`);if(q){QZ.m.items[i].q=q;if(QZ.m.items[i].kind==='tl')QZ.m.items[i].orig=q}}catch(err){console.error(err)}
       qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){s2.scrollIntoView({block:'start'});const f=s2.querySelector('button,input');if(f)f.focus({preventScroll:true})}}
     return}
+  const sg=e.target.closest('[data-sgn]');
+  if(sg){const inp=document.querySelector(`.qzin input[data-i="${sg.dataset.sgn}"]`);if(!inp||inp.disabled)return;
+    const v=inp.value.trim().replace(/^[−–]/,'-');inp.value=v.startsWith('-')?v.slice(1):'-'+v;
+    qzInput({target:inp});inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}return}
   const o=e.target.closest('.qzo'),b=e.target.closest('.qzb');
   if(o&&!o.disabled&&!o.classList.contains('ro')){const sec=o.closest('.qzq'),i=+sec.dataset.i,j=+o.dataset.a;QZ.s.ans[i]=QZ.s.ans[i]===j?undefined:j;if(QZ.s.ans[i]===undefined)delete QZ.s.ans[i];
     sec.querySelectorAll('.qzo').forEach(x=>{const on=+x.dataset.a===QZ.s.ans[i];x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});qzSave();qzUpdateBar()}
