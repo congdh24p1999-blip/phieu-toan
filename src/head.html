@@ -334,6 +334,9 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qzsmall{font-size:.9rem;margin:6px 0}
 .qzsmall.muted,.muted{color:var(--muted)}
 .qznote{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:8px 10px;font-size:.9rem}
+/* link trong ô ghi chú vàng và dòng chữ nhỏ (Tự luyện, trang làm bài): theo màu chữ của trang, đọc rõ cả chế độ tối (màu link mặc định xanh dương gần như không đọc được trên nền tối) */
+.qznote a{color:inherit;font-weight:700}
+.qzsmall a{color:var(--accent);font-weight:600}
 .qzform{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:12px 0}
 .qzform label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
 .qzform input,.qzin input{font:inherit;font-size:1rem;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
