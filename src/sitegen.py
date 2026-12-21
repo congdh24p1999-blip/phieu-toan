@@ -326,7 +326,7 @@ NOTFOUND = '''
     <ul class="plain">
       <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 6 – 12, có đáp án</li>
       <li><a href="/phieu-toan/de-on-tn.html">Đề ôn thi tốt nghiệp THPT 2027</a>, có lời giải</li>
-      <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 12 và Toán 9</li>
+      <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 12, Toán 9 và Toán 8</li>
       <li><a href="/phieu-toan/huong-dan.html">Hướng dẫn và hỏi đáp</a></li>
     </ul>
     <p class="muted">Nếu thầy cô mở từ một đường dẫn bài làm học sinh, hãy kiểm tra đường dẫn đã được chép đầy đủ (đường dẫn bài làm luôn bắt đầu bằng …/phieu-toan/?lam=1).</p>
@@ -420,7 +420,7 @@ MX_VI = {'ql1': 'Ma trận THPT Quỳnh Lưu 1'}
 def _kb(f):
     return f'{(ROOT / f).stat().st_size / 1048576:.1f}'.replace('.', ',') + ' MB'
 # lời mời xem bộ phiếu có lời giải, đặt cuối phần lớp 9 và lớp 12 ở trang đề ôn học kì
-_MOI_PHIEU = {9: '      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>\n', 12: '      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>\n'}
+_MOI_PHIEU = {8: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-8">bộ 3 phiếu Toán 8 (phân thức, phương trình bậc nhất, hàm số bậc nhất), có lời giải từng bước</a>.</p>\n', 9: '      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>\n', 12: '      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>\n'}
 def _hk1_sec(g):
     ds = HK1_DS[str(g)]
     cards = ''
@@ -635,7 +635,7 @@ ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 
     HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G],
     og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 7, 9, 11'))
 
-# ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp và bộ Toán 9 ôn thi vào 10 (thư mục ban-phieu/) ----------
+# ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp, bộ Toán 9 ôn thi vào 10, bộ Toán 8 học kỳ II (thư mục ban-phieu/) ----------
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
 # (ban-phieu/phieu*-trang1.webp, đóng dấu "Bản xem trước") và một câu lời giải mẫu viết sẵn dưới đây.
 # SỐ ZALO: sửa BAN_ZALO ở đầu file rồi chạy lại build.sh. Để trống thì nút mua bị mờ.
@@ -686,6 +686,42 @@ BAN12 = f"""    <section id="toan-12">
       </div>
     </section>
 """
+BAN8_PHIEU = [('toan8-phieu1', 'Phiếu 1', 'Phân thức đại số', 'Điều kiện xác định, rút gọn, quy đồng, cộng trừ nhân chia phân thức, tìm x nguyên để phân thức nguyên, bài vòi nước.'),
+              ('toan8-phieu2', 'Phiếu 2', 'Phương trình bậc nhất một ẩn và giải bài toán bằng cách lập phương trình', 'Quy tắc chuyển vế, phương trình có mẫu số, tham số m, bài tuổi, chuyển động, giảm giá hai lần, nồng độ muối.'),
+              ('toan8-phieu3', 'Phiếu 3', 'Hàm số bậc nhất và đồ thị', 'Giá trị hàm số, vẽ đồ thị, hệ số góc, hai đường thẳng song song và cắt nhau, điểm cố định, bài chọn gói cước.')]
+_bp8 = ''.join(
+    f'        <figure class="prev"><a href="ban-phieu/{k}-trang1.webp" target="_blank" rel="noopener"><img src="ban-phieu/{k}-trang1.webp" width="910" height="1287" loading="lazy" alt="Trang 1 của {t} Toán 8: {ten}"></a>\n'
+    f'          <figcaption><b>{t}. {ten}.</b> {mota} Ảnh là trang 1/2, trang 2 có trong bộ đầy đủ.</figcaption></figure>\n'
+    for k, t, ten, mota in BAN8_PHIEU)
+BAN8 = f"""    <section id="toan-8">
+      <h2>Bộ 3 phiếu Toán 8 học kỳ II</h2>
+      <div class="facts f4">
+        <div class="fact"><b>3 phiếu</b><span>3 chủ đề đầu học kỳ II</span></div>
+        <div class="fact"><b>45 câu</b><span>15 câu mỗi phiếu, 3 mức độ</span></div>
+        <div class="fact"><b>8 trang</b><span>lời giải từng bước</span></div>
+        <div class="fact"><b>Sách KNTT</b><span>Toán 8 tập hai, bài 21 – 29</span></div>
+      </div>
+      <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu Toán 8, bản PDF và Word</span>{BAN_NUT}</div>
+      <ul class="plain">
+        <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 phút.</li>
+        <li>Bám chương VI và chương VII sách Toán 8 Kết nối tri thức: phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất và đồ thị.</li>
+        <li>Đáp án tách riêng (2 – 3 trang mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.</li>
+        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn tay theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+      </ul>
+      <h3 class="sec-h3">Xem trước trang 1</h3>
+      <div class="cards">
+{_bp8}      </div>
+      <h3 class="sec-h3">Một câu lời giải mẫu</h3>
+      <p class="muted">Câu 13, Phiếu 2 (mức vận dụng cao). Lời giải các câu khác trình bày cùng cách này.</p>
+      <div class="mau">
+        <p><b>Đề.</b> Có 200 g dung dịch nước muối nồng độ 10%. Cần pha thêm bao nhiêu gam muối để được dung dịch nồng độ 20%?</p>
+        <p><b>Lời giải.</b> Lượng muối ban đầu: 200 · 10% = 20 (g). Gọi lượng muối pha thêm là <i>x</i> (g, <i>x</i> &gt; 0). Khi đó dung dịch nặng 200 + <i>x</i> (g) và chứa 20 + <i>x</i> (g) muối.</p>
+        <p>Nồng độ 20% nên 20 + <i>x</i> = 0,2(200 + <i>x</i>), tức là 20 + <i>x</i> = 40 + 0,2<i>x</i>, nên 0,8<i>x</i> = 20, <i>x</i> = 25.</p>
+        <p>Cần pha thêm <b>25 g muối</b>. Thử lại: 45 g muối trong 225 g dung dịch, 45 : 225 = 0,2 = 20%.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> nghĩ “tăng gấp đôi nồng độ thì thêm gấp đôi muối” và trả lời 20 g. Khi thêm muối, khối lượng dung dịch cũng tăng.</p>
+      </div>
+    </section>
+"""
 BAN = BAN12 + f"""    <section id="gia">
       <h2 id="toan-9">Bộ 3 phiếu Toán 9 ôn thi vào lớp 10</h2>
       <div class="facts f4">
@@ -726,7 +762,7 @@ BAN = BAN12 + f"""    <section id="gia">
     <section id="cach-mua">
       <h2>Cách mua</h2>
       <ol class="steps">
-        <li><p>Bấm <b>Nhắn Zalo để mua</b>, gửi lời nhắn tên bộ cần mua: “Mua bộ phiếu Toán 12 ôn thi tốt nghiệp” hoặc “Mua bộ phiếu Toán 9 ôn vào 10”.</p></li>
+        <li><p>Bấm <b>Nhắn Zalo để mua</b>, gửi lời nhắn tên bộ cần mua: “Mua bộ phiếu Toán 12 ôn thi tốt nghiệp”, “Mua bộ phiếu Toán 9 ôn vào 10” hoặc “Mua bộ phiếu Toán 8 học kỳ II”.</p></li>
         <li><p>Nhận số tài khoản qua Zalo, chuyển khoản {BAN_GIA} cho mỗi bộ.</p></li>
         <li><p>Nhận file PDF và Word của 3 phiếu và 3 bản đáp án qua Zalo.</p></li>
       </ol>
@@ -754,7 +790,8 @@ QUA_BOX = f"""    <section id="tang-phieu">
       <p>{QUA_NUT}<a class="btnlink alt" href="tang-phieu.html">Xem phiếu tặng</a></p>
     </section>
 """
-BAN = BAN.replace('    <section id="cach-mua">', QUA_BOX + '    <section id="cach-mua">', 1)
+BAN = BAN.replace('    <section id="cach-mua">', BAN8 + QUA_BOX + '    <section id="cach-mua">', 1)
+assert 'id="toan-8"' in BAN
 assert 'id="tang-phieu"' in BAN
 
 # Đếm lượt xem và lượt bấm nút Zalo bằng GoatCounter (không cookie, không gửi thông tin cá nhân), như PR #27.
@@ -767,7 +804,7 @@ GC = """<script>
   document.querySelectorAll('a[href^="https://zalo.me/"]').forEach(function(a){
     a.addEventListener('click',function(){
       var sec=a.closest('section'),id=sec?sec.id:'khac';
-      var bo=id==='toan-12'?'toan-12':id==='gia'?'toan-9':(id==='tang-phieu'||id==='nhan-de')?'tang-phieu':'cach-mua';
+      var bo=id==='toan-12'?'toan-12':id==='toan-8'?'toan-8':id==='gia'?'toan-9':(id==='tang-phieu'||id==='nhan-de')?'tang-phieu':'cach-mua';
       var t=bo==='tang-phieu'?'Nhắn Zalo nhận phiếu tặng':'Nhắn Zalo để mua';
       try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'nhan-zalo/'+bo,title:t,event:true})}catch(e){}
     });
@@ -783,12 +820,13 @@ def _sp(ten, mota, anh, neo):
             'offers': {'@type': 'Offer', 'price': _gia_so, 'priceCurrency': 'VND', 'availability': 'https://schema.org/InStock', 'url': BASE + 'ban-phieu.html#' + neo}}
 BAN_LD = {'@context': 'https://schema.org', '@graph': [
     _sp('Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027', 'Ba phiếu hàm số, tích phân, xác suất theo cấu trúc đề thi tốt nghiệp từ năm 2025, có lời giải chi tiết, bản PDF và Word.', [k for k, *_ in BAN12_PHIEU], 'toan-12'),
-    _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9')]}
+    _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9'),
+    _sp('Bộ 3 phiếu Toán 8 học kỳ II', 'Ba phiếu phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN8_PHIEU], 'toan-8')]}
 
-_ban = page('ban-phieu.html', 'Phiếu ôn thi Toán có lời giải: Toán 12 tốt nghiệp, Toán 9 vào 10',
-    f'Bộ 3 phiếu Toán 12 ôn tốt nghiệp THPT 2027 và bộ 3 phiếu Toán 9 ôn vào 10, soạn tay, lời giải từng bước, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
-    'Phiếu ôn thi có lời giải chi tiết', f'Hai bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027 và Toán 9 ôn thi vào lớp 10. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
-    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
+_ban = page('ban-phieu.html', 'Phiếu ôn thi Toán có lời giải: Toán 12 tốt nghiệp, Toán 9 vào 10, Toán 8 học kỳ II',
+    f'Bộ 3 phiếu Toán 12 ôn tốt nghiệp THPT 2027, bộ 3 phiếu Toán 9 ôn vào 10 và bộ 3 phiếu Toán 8 học kỳ II, soạn tay, lời giải từng bước, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
+    'Phiếu ôn thi có lời giải chi tiết', f'Ba bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027, Toán 9 ôn thi vào lớp 10 và Toán 8 học kỳ II. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
+    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('toan-8', 'Toán 8 học kỳ II'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
     og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
 _ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
     '<p>© 2026 Xưởng đề Toán · Công cụ tạo đề miễn phí, không quảng cáo. Bộ phiếu trên trang này là sản phẩm trả phí riêng · Bảo lưu mọi quyền.</p>', 1)
