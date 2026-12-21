@@ -5,6 +5,8 @@
    Ghép sau core09p.js (dùng x12, eqQ, CH, ANG, DEG, RAD10…).
    ================================================================ */
 const NCq=(kind,id,g,hk,ch,lv,les,gen,x)=>reg(kind,id,ch,lv,gen,Object.assign({g,hk,les},x||{}));
+/* kπ/d rút gọn: 9π/3 → 3π, 4π/4 → π, 18π/4 → 9π/2 */
+const ncPi=(k,d)=>{const g=gcd(k,d),a=k/g,b=d/g,s=(a===1?'':a)+'π';return b===1?s:fr(s,b)};
 const ncR1=v=>Math.round(v*10)/10,ncR2=v=>Math.round(v*100)/100;
 const ncDiv=n=>{const d=[];for(let i=1;i<=Math.abs(n);i++)if(n%i===0)d.push(i);return d};
 const ncC=(n,k)=>{if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-k+i)/i;return Math.round(v)};
@@ -65,7 +67,7 @@ NCq('tl','tl9nc-15-tan',9,1,5,'VDC',[15,16],r=>{
     {pts:.5,html:`Cho đường tròn (${I('O')}; ${R} cm) và điểm ${I('M')} với ${I('OM')} = ${t?2*R:`${R}${rt(2)}`} cm. Kẻ hai tiếp tuyến ${I('MA')}, ${I('MB')} của đường tròn (${I('A')}, ${I('B')} là các tiếp điểm). Tính độ dài ${I('MA')} và số đo góc ${I('AOB')}.`},
     {pts:.5,html:`Tính diện tích phần mặt phẳng giới hạn bởi hai đoạn thẳng ${I('MA')}, ${I('MB')} và cung nhỏ ${I('AB')} (làm tròn đến hàng phần trăm của cm²).`}],
     sol:[ptxt([[`${I('OA')} ⊥ ${I('MA')} nên ${I('MA')} = ${rt(`${I('OM')}${sup(2)} ${MINUS} ${I('OA')}${sup(2)}`)} = ${MA} (cm).`,.25],[`cos ${ANG('AOM')} = ${fr('OA','OM')} = ${t?fr(1,2):fr(1,rt(2))} ⟹ ${ANG('AOM')} = ${ang/2}${DEG}; ${I('OM')} là phân giác góc ${I('AOB')} nên ${ANG('AOB')} = ${ang}${DEG}.`,.25]]),
-      ptxt([[`Diện tích tứ giác ${I('OAMB')}: 2·${fr(1,2)}·${I('OA')}·${I('MA')} = ${t?`${R*R}${rt(3)}`:R*R} (cm²). Diện tích hình quạt ${I('OAB')} (cung nhỏ ${ang}${DEG}): ${fr(`π·${R}${sup(2)}·${ang}`,360)} = ${fr(`${R*R}π`,t?3:4)} (cm²).`,.25],[`Diện tích cần tìm: ${t?`${R*R}${rt(3)}`:R*R} ${MINUS} ${fr(`${R*R}π`,t?3:4)} ≈ ${fmt(ncR2(S))} (cm²).`,.25]])],
+      ptxt([[`Diện tích tứ giác ${I('OAMB')}: 2·${fr(1,2)}·${I('OA')}·${I('MA')} = ${t?`${R*R}${rt(3)}`:R*R} (cm²). Diện tích hình quạt ${I('OAB')} (cung nhỏ ${ang}${DEG}): ${fr(`π·${R}${sup(2)}·${ang}`,360)} = ${ncPi(R*R,t?3:4)} (cm²).`,.25],[`Diện tích cần tìm: ${t?`${R*R}${rt(3)}`:R*R} ${MINUS} ${ncPi(R*R,t?3:4)} ≈ ${fmt(ncR2(S))} (cm²).`,.25]])],
     chk:()=>S>0&&Math.abs((t?R*Math.sqrt(3):R)**2+R*R-(t?4*R*R:2*R*R))<1e-9};
 },{role:'geo'});
 

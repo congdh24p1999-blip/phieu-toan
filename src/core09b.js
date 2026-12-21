@@ -60,7 +60,7 @@ N9('k9-9-ration',3,'TH',[9],r=>{
 /* biểu thức chứa x: A = √x/(√x − a) − ... rút gọn; dùng mẫu A = (x − a²)/(√x − a) = √x + a và các biến thể */
 const EXPR9=[
   a=>({H:`${fr(`${I('x')} ${MINUS} ${a*a}`,`${rt(I('x'))} ${MINUS} ${a}`)}`,val:x=>Math.sqrt(x)+a,simp:`${rt(I('x'))} + ${a}`,cond:`${I('x')} ≥ 0, ${I('x')} ≠ ${a*a}`,ok:x=>x>=0&&x!==a*a,how:`x − ${a*a} = (√x − ${a})(√x + ${a})`}),
-  a=>({H:`${fr(`${I('x')} + ${a}${rt(I('x'))}`,rt(I('x')))}`,val:x=>Math.sqrt(x)+a,simp:`${rt(I('x'))} + ${a}`,cond:`${I('x')} > 0`,ok:x=>x>0,how:`x + ${a}√x = √x(√x + ${a})`}),
+  a=>({H:`${fr(`${I('x')} + ${a===1?'':a}${rt(I('x'))}`,rt(I('x')))}`,val:x=>Math.sqrt(x)+a,simp:`${rt(I('x'))} + ${a}`,cond:`${I('x')} > 0`,ok:x=>x>0,how:`x + ${a===1?'':a}√x = √x(√x + ${a})`}),
   a=>({H:`${fr(rt(I('x')),`${rt(I('x'))} ${MINUS} ${a}`)} + ${fr(a,`${rt(I('x'))} + ${a}`)} ${MINUS} ${fr(`${2*a*a}`,`${I('x')} ${MINUS} ${a*a}`)}`,val:x=>{const s=Math.sqrt(x);return s/(s-a)+a/(s+a)-2*a*a/(x-a*a)},simp:fr(`${rt(I('x'))} + ${3*a}`,`${rt(I('x'))} + ${a}`),cond:`${I('x')} ≥ 0, ${I('x')} ≠ ${a*a}`,ok:x=>x>=0&&x!==a*a,how:`quy đồng với mẫu chung x − ${a*a} = (√x − ${a})(√x + ${a}), tử thức bằng x + ${2*a}√x − ${3*a*a} = (√x − ${a})(√x + ${3*a})`})];
 N9('k9-9-expr',3,'VD',[9],r=>{
   for(;;){const a=r.int(1,4),E=r.pick(EXPR9)(a),x0=r.pick([1,4,9,16,25,36,49,64].filter(x=>E.ok(x))),v=E.val(x0);if(!isFinite(v)||!isInt(v*100))continue;
@@ -85,10 +85,12 @@ TLN9('t9-9-expr',3,'VD',[9],r=>{
     return{kind:'tln',stem:`Cho biểu thức ${I('A')} = ${fr(`${I('x')} ${MINUS} ${a*a}`,`${rt(I('x'))} ${MINUS} ${a}`)} với ${I('x')} ≥ 0, ${I('x')} ≠ ${a*a}. Tìm ${I('x')} để ${I('A')} = ${k}.`,ans:x,unit:'',
       sol:`A = ${fr(`(√x − ${a})(√x + ${a})`,`√x − ${a}`)} = √x + ${a}. A = ${k} ⟺ √x = ${k-a} ⟺ x = ${x} (thoả mãn).`,chk:()=>true}}
 });
+/* c√m/d rút gọn: 9√6/6 → 3√6/2, 6√6/6 → √6 */
+const krf=(c,m,d)=>{const g=gcd(c,d);return d/g===1?kr(c/g,m):fr(kr(c/g,m),d/g)};
 TL9('tl9-9-rad',3,'TH','rad',[8,9],r=>{
   const R=radSum(r),a=r.int(1,6),m=r.pick(RADS);
   return{kind:'tl',title:'Biến đổi biểu thức chứa căn',parts:[{pts:.5,html:`Rút gọn biểu thức ${I('A')} = ${R.H}.`},{pts:.5,html:`Trục căn thức ở mẫu và rút gọn ${I('B')} = ${fr(a,rt(m))} + ${rt(m)}.`}],
-    sol:[ptxt([[`${R.k.map((x,i)=>`${rt(x*x*R.m)} = ${kr(x,R.m)}`).join('; ')}.`,.25],[`A = ${kr(R.tot,R.m)}.`,.25]]),ptxt([[`${fr(a,rt(m))} = ${fr(kr(a,m),m)}.`,.25],[`B = ${fr(kr(a+m,m),m)}${(a+m)%m===0?' = '+kr((a+m)/m,m):''}.`,.25]])],chk:()=>true};
+    sol:[ptxt([[`${R.k.map((x,i)=>`${rt(x*x*R.m)} = ${kr(x,R.m)}`).join('; ')}.`,.25],[`A = ${kr(R.tot,R.m)}.`,.25]]),ptxt([[`${fr(a,rt(m))} = ${fr(kr(a,m),m)}${gcd(a,m)>1?' = '+krf(a,m,m):''}.`,.25],[`B = ${fr(kr(a+m,m),m)}${gcd(a+m,m)>1?' = '+krf(a+m,m,m):''}.`,.25]])],chk:()=>true};
 });
 TL9('tl9-9-expr',3,'VD','rad',[9],r=>{
   const a=r.int(1,4),E=EXPR9[2](a),[kq,m]=r.pick([[Q(3,2),3],[Q(5,3),2],[Q(7,5),4]]),x=(m*a)**2;

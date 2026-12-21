@@ -142,7 +142,7 @@ G3('tl9-g3-bis',9,'VDC',[27,28,29],r=>{
     {pts:.5,html:`Gọi ${I('I')} là giao điểm của các đường phân giác trong của tam giác ${I('ABC')}. Chứng minh ${I('DB')} = ${I('DI')}. Cho bán kính đường tròn bằng ${R} cm, tính độ dài ${I('DI')} (làm tròn đến hàng phần mười).`}],
     sol:[g3fig(fig)+ptxt([[`∠BAD = ∠CAD (AD là phân giác) nên hai cung BD và CD (không chứa A) bằng nhau.`,.25],[`Vậy D là điểm chính giữa của cung BC không chứa A, suy ra DB = DC.`,.25],[`Lại có OB = OC nên OD là đường trung trực của BC, do đó OD ⊥ BC.`,.25]]),
       ptxt([[`∠BOC = 2∠BAC = ${2*al}° (góc ở tâm và góc nội tiếp cùng chắn cung BC).`,.25],[`Tứ giác ABDC nội tiếp nên ∠BDC = 180° − ∠BAC = ${180-al}°.`,.25],[`D là điểm chính giữa cung BC nên ∠BOD = ${fr(1,2)}∠BOC = ${al}°.`,.25]]),
-      ptxt([[`∠DBI = ∠DBC + ∠CBI = ∠DAC + ∠ABI (∠DBC = ∠DAC cùng chắn cung DC) = ∠BAI + ∠ABI = ∠BID (góc ngoài của tam giác ABI); tam giác DBI cân tại D nên DB = DI.`,.25],[`Tam giác OBD cân tại O có ∠BOD = ${al}°; kẻ OK ⊥ BD thì ∠BOK = ${al/2}°, BK = R·sin ${al/2}°, nên DI = DB = 2·${R}·sin ${al/2}° ≈ ${String(Math.round(DB*10)/10).replace('.',',')} (cm).`,.25]])],
+      ptxt([[`∠DBI = ∠DBC + ∠CBI = ∠DAC + ∠ABI (∠DBC = ∠DAC cùng chắn cung DC) = ∠BAI + ∠ABI = ∠BID (góc ngoài của tam giác ABI); tam giác DBI cân tại D nên DB = DI.`,.25],[`Tam giác OBD cân tại O có ∠BOD = ${al}°; kẻ OK ⊥ BD thì ∠BOK = ${al/2}°, BK = R·sin ${al/2}°, nên DI = DB = 2·${R}·sin ${al/2}° ${Math.abs(DB-Math.round(DB*10)/10)<1e-9?'=':'≈'} ${String(Math.round(DB*10)/10).replace('.',',')} (cm).`,.25]])],
     chk:()=>DB>0};
 });
 
@@ -192,6 +192,8 @@ G3('tl9-g3-orth',9,'VD',[29,27],r=>{
 });
 
 /* 12. Hai tiếp tuyến khi OA = 2R: tam giác đều, diện tích phần giới hạn */
+/* kπ/3 viết gọn: 9π/3 → 3π, 3π/3 → π */
+const pq3=k=>k%3?fr(`${k}π`,3):(k===3?'π':`${k/3}π`);
 G3('tl9-g3-equit',9,'VD',[29,15,17],r=>{
   const R=r.pick([2,3,4,5,6]),S=R*R*(Math.sqrt(3)-Math.PI/3);
   const fig=fig9({O:[0,0],A:[2*R,0],B:onC(R,60),C:onC(R,-60)},{circ:[['O',R]],segs:[['A','B'],['A','C'],['O','B'],['O','C'],['B','C']],dashed:[['O','A']],right:[['O','B','A'],['O','C','A']],lc:[R*0.8,0],w:230,h:160});
@@ -201,7 +203,7 @@ G3('tl9-g3-equit',9,'VD',[29,15,17],r=>{
     {pts:.5,html:`Cho ${I('R')} = ${R} cm. Tính diện tích phần mặt phẳng giới hạn bởi hai tiếp tuyến ${I('AB')}, ${I('AC')} và cung nhỏ ${I('BC')} (làm tròn kết quả đến hàng phần trăm).`}],
     sol:[g3fig(fig)+ptxt([[`AB ⊥ OB, AC ⊥ OC (tính chất tiếp tuyến) nên ∠ABO = ∠ACO = 90°.`,.25],[`∠ABO + ∠ACO = 180°.`,.25],[`Vậy tứ giác ABOC nội tiếp (đường tròn đường kính OA).`,.25]]),
       ptxt([[`Tam giác OAB vuông tại B có sin ∠OAB = ${fr('OB','OA')} = ${fr(1,2)} nên ∠OAB = 30°.`,.25],[`AO là tia phân giác của ∠BAC (tính chất hai tiếp tuyến cắt nhau) nên ∠BAC = 60°.`,.25],[`Lại có AB = AC nên tam giác ABC đều.`,.25]]),
-      ptxt([[`AB = √(OA² − R²) = R√3; S(ABOC) = 2S(OAB) = R·R√3 = ${R*R}√3 (cm²); ∠BOC = 180° − 60° = 120° nên S(quạt BOC) = ${fr('πR²·120','360')} = ${fr(`${R*R}π`,3)} (cm²).`,.25],[`Diện tích cần tìm: S = ${R*R}√3 − ${fr(`${R*R}π`,3)} ≈ ${g3n(S)} (cm²).`,.25]])],
+      ptxt([[`AB = √(OA² − R²) = R√3; S(ABOC) = 2S(OAB) = R·R√3 = ${R*R}√3 (cm²); ∠BOC = 180° − 60° = 120° nên S(quạt BOC) = ${fr('πR²·120','360')} = ${pq3(R*R)} (cm²).`,.25],[`Diện tích cần tìm: S = ${R*R}√3 − ${pq3(R*R)} ≈ ${g3n(S)} (cm²).`,.25]])],
     chk:()=>S>0};
 });
 

@@ -149,7 +149,9 @@ const FIG=(()=>{
      - "= a/b ≈ d" mà a/b đúng bằng d → "= a/b = d". */
   const numOf=s=>{const t=s.replace(/[\s ]/g,'');if(!/^\d+(?:,\d+)?(?:·\d+(?:,\d+)?)*$/.test(t))return NaN;return t.split('·').reduce((p,x)=>p*parseFloat(x.replace(',','.')),1)};
   const tidyText=s=>s
+  .replace(/(<span class="fr"><span>[^<]+<\/span><span>[^<]+<\/span><\/span>) = \1(?![^<]*<\/span>)/g,'$1')   // P = 1/3 = 1/3 → P = 1/3
     .replace(/(^|[\s=>])\(((?:<i>)?e(?:<\/i>)?|\d+)\)(?=<sup>)/g,'$1$2')
+  .replace(/(^|[\s=>·])\((\d+(?:,\d+)?)\)(?=[²³])/g,'$1$2')   // Δ = (6)² → Δ = 6²
     .replace(/log<sub>(?:<i>)?e(?:<\/i>)?<\/sub>/g,'ln')
     .replace(/ : −(\d+(?:,\d+)?)(?![\d,])/g,' : (−$1)')
     .replace(/([=:]\s)(<span class="fr"><span>([^<]+)<\/span><span>([^<]+)<\/span><\/span>)(\s*)≈(\s*)(\d+(?:,\d+)?)(?![\d,])/g,(m,pre,f,a,b,s1,s2,d)=>{

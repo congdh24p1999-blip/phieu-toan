@@ -5,6 +5,7 @@
    ================================================================ */
 const dg9=v=>fmt(v)+'°';
 const rd9a=v=>Math.round(v*10)/10,rd9b=v=>Math.round(v*100)/100;
+const fmt9a=v=>rd9a(v).toFixed(1).replace('.',',');   /* làm tròn đến hàng phần mười, giữ chữ số 0: 92,0 */
 const POLY9={5:'ngũ giác',6:'lục giác',8:'bát giác',9:'cửu giác',10:'thập giác',12:'đa giác 12 cạnh'};
 const polyN=n=>n===12?'đa giác đều 12 cạnh':`${POLY9[n]} đều`;
 
@@ -78,6 +79,22 @@ N9b('k9-32-sph',10,'NB',[32],r=>{
   const R=r.int(2,9),t=r.chance(.5);
   return t?mkTxt(r,{stem:`Diện tích mặt cầu bán kính ${R} cm là${fig9Sph({r:R+' cm'})}`,correct:piH([4*R*R,1])+' cm²',wrongs:[piH([R*R,1]),piH([2*R*R,1]),piH(Q(4*R**3,3)),piH([4*R,1])].map(x=>x+' cm²'),sol:`S = 4πR² = 4π·${R}² = ${piH([4*R*R,1])} (cm²).`,chk:()=>true})
     :mkTxt(r,{stem:`Thể tích hình cầu bán kính ${R} cm là${fig9Sph({r:R+' cm'})}`,correct:piH(Q(4*R**3,3))+' cm³',wrongs:[piH([4*R*R,1]),piH([R**3,1]),piH(Q(R**3,3)),piH([4*R**3,1])].map(x=>x+' cm³'),sol:`V = ${fr(4,3)}πR³ = ${fr(4,3)}π·${R}³ = ${piH(Q(4*R**3,3))} (cm³).`,chk:()=>true});
+});
+/* Nhận biết: hình tạo thành khi quay hình chữ nhật quanh một cạnh, tam giác vuông quanh một cạnh góc vuông */
+N9b('k9-31-rot',10,'NB',[31],r=>{
+  let a=r.int(3,9),b=r.int(2,9);while(b===a||2*b===a||b===2*a)b=r.int(2,9);
+  const t=r.chance(.5),askR=r.chance(.5),sh=t?'hình trụ':'hình nón';
+  const fig=t?'hình chữ nhật '+I('ABCD')+' có '+I('AB')+` = ${a} cm, `+I('BC')+` = ${b} cm`:'tam giác '+I('ABC')+' vuông tại '+I('A')+' có '+I('AB')+` = ${a} cm, `+I('AC')+` = ${b} cm`;
+  const ax='cạnh '+I('AB');
+  const correct=askR?b:a,W=[askR?a:b,correct*2,correct+1,Math.abs(a-b)||a+b,a+b].filter(x=>x!==correct&&x>0);
+  return mkTxt(r,{stem:`Quay ${fig} một vòng quanh ${ax} cố định, ta được một ${sh}. ${askR?'Bán kính đáy':'Chiều cao'} của ${sh} đó bằng`,correct:correct+' cm',wrongs:[...new Set(W)].map(x=>x+' cm'),
+    sol:t?`Quay hình chữ nhật quanh cạnh AB: AB là chiều cao (h = ${a} cm), cạnh BC vuông góc với AB là bán kính đáy (r = ${b} cm).`:`Quay tam giác vuông quanh cạnh góc vuông AB: AB là chiều cao (h = ${a} cm), cạnh góc vuông còn lại AC là bán kính đáy (r = ${b} cm).`,chk:()=>new Set(W).size>=3});
+});
+/* Nhận biết: công thức diện tích xung quanh hình nón khi biết đường sinh */
+N9b('k9-31-coneL',10,'NB',[31],r=>{
+  const R=r.int(2,8),L=R+r.int(2,7);
+  return mkTxt(r,{stem:`Diện tích xung quanh của hình nón có bán kính đáy ${R} cm và độ dài đường sinh ${L} cm là`,correct:piH([R*L,1])+' cm²',wrongs:[piH([2*R*L,1]),piH([R*R*L,1]),piH([R*L+R*R,1]),piH(Q(R*R*L,3))].map(x=>x+' cm²'),
+    sol:`S_xq = πrl = π·${R}·${L} = ${piH([R*L,1])} (cm²).`,chk:()=>true});
 });
 N9b('k9-32-real',10,'TH',[32],r=>{
   const d=r.pick([20,22,24,30,40,6,8,10,4]),R=d/2,t=r.chance(.5),u=d>=20?'cm':'cm';

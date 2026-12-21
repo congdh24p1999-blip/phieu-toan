@@ -92,7 +92,7 @@ TL9b('tl9-31-bucket',10,'VD','real',[31],r=>{
     return{kind:'tl',title:'Hình trụ trong thực tế',parts:[
       {pts:.5,html:`Một chiếc xô dạng hình trụ có bán kính đáy ${fmt(R)} dm và chiều cao ${fmt(h)} dm.${fig9Cyl(R,h,{r:fmt(R)+' dm',h:fmt(h)+' dm'})}Tính thể tích của xô (làm tròn đến hàng phần mười của đề-xi-mét khối).`},
       {pts:.5,html:`Mỗi lần múc, xô chỉ chứa được khoảng ${p}% thể tích của xô. Cần múc ít nhất bao nhiêu lần để đổ đầy một bể chứa ${V} lít nước?`}],
-      sol:[ptxt([[`V = πr²h = π·${fmt(R)}²·${fmt(h)}.`,.25],[`V ≈ ${fmt(rd9a(vb))} dm³.`,.25]]),
+      sol:[ptxt([[`V = πr²h = π·${fmt(R)}²·${fmt(h)}.`,.25],[`V ≈ ${fmt9a(vb)} dm³.`,.25]]),
         ptxt([[`Mỗi lần múc được khoảng ${p}%·${fmt(rd9b(vb))} ≈ ${fmt(rd9b(vs))} dm³ = ${fmt(rd9b(vs))} lít (1 dm³ = 1 lít).`,.25],[`${V} : ${fmt(rd9b(vs))} ≈ ${fmt(rd9b(V/vs))} nên cần múc ít nhất ${n} lần.`,.25]])],chk:()=>n>1}}
 });
 
@@ -110,17 +110,17 @@ TL9b('tl9-31-pipe',10,'TH','real',[31],r=>{
 /* ---------- Thả bi vào cốc nước: mực nước dâng (Phú Thọ, Thanh Hóa) ---------- */
 TL9b('tl9-32-rise',10,'VD','real',[31,32],r=>{
   for(;;){const R=r.pick([3,4,5]),h0=r.pick([6,8,10]),H=h0+r.pick([2,3,4]),n=r.int(3,8),rb=r.pick([1,1.5,2]);
-    const Vb=n*4/3*Math.PI*rb**3,dh=Vb/(Math.PI*R*R),hn=h0+dh;if(Math.abs(hn-H)<.3||dh<.3)continue;const over=hn>H;
+    const Vb=n*4/3*Math.PI*rb**3,dh=4*n*rb**3/(3*R*R),hn=h0+dh;   /* dh tính không qua π để 1,125 làm tròn đúng thành 1,13 */if(Math.abs(hn-H)<.3||dh<.3)continue;const over=hn>H;
     return{kind:'tl',title:'Hình trụ và hình cầu trong thực tế',parts:[
       {pts:.5,html:`Một chiếc cốc dạng hình trụ có bán kính đáy ${R} cm, chiều cao ${H} cm, đang chứa nước cao ${h0} cm. Người ta thả vào cốc ${n} viên bi hình cầu cùng bán kính ${fmt(rb)} cm, các viên bi chìm hoàn toàn trong nước. Tính tổng thể tích ${n} viên bi (làm tròn đến hàng phần mười của xăng-ti-mét khối).`},
       {pts:.5,html:`Nếu cốc đủ cao thì mực nước dâng thêm bao nhiêu xăng-ti-mét (làm tròn đến hàng phần trăm)? Nước trong cốc có bị tràn ra ngoài không?`}],
-      sol:[ptxt([[`Thể tích một viên bi: ${fr(4,3)}π·${fmt(rb)}³.`,.25],[`Tổng thể tích ${n} viên bi: V = ${n}·${fr(4,3)}π·${fmt(rb)}³ ≈ ${fmt(rd9a(Vb))} cm³.`,.25]]),
+      sol:[ptxt([[`Thể tích một viên bi: ${fr(4,3)}π·${fmt(rb)}³.`,.25],[`Tổng thể tích ${n} viên bi: V = ${n}·${fr(4,3)}π·${fmt(rb)}³ ≈ ${fmt9a(Vb)} cm³.`,.25]]),
         ptxt([[`Mực nước dâng thêm Δh = V : (π·${R}²) = ${fr(`4·${n}·${fmt(rb)}³`,`3·${R}²`)} ≈ ${fmt(rd9b(dh))} cm.`,.25],[`Mực nước mới ≈ ${h0} + ${fmt(rd9b(dh))} = ${fmt(rd9b(hn))} cm ${over?'>':'<'} ${H} cm nên nước ${over?'bị tràn ra ngoài':'không bị tràn ra ngoài'}.`,.25]])],chk:()=>dh>0}}
 });
 
 /* ---------- Tỉ số lượng giác trong thực tế: thang, máy bay, hải đăng, cây gãy (Tây Ninh, Đồng Nai, Đắk Lắk, Hưng Yên) ---------- */
 TL9('tl9-12-scene',4,'TH','real',[12],r=>{
-  const R=Math.PI/180,sc=r.int(0,3),f1=v=>fmt(rd9a(v)),f2=v=>fmt(rd9b(v));
+  const R=Math.PI/180,sc=r.int(0,3),f1=v=>fmt9a(v),f2=v=>fmt(rd9b(v));
   if(sc===0){const L=r.pick([4,5,6,8]),a=r.pick([65,70,75]);
     return{kind:'tl',title:'Ứng dụng tỉ số lượng giác',parts:[{pts:.5,html:`Một chiếc thang dài ${L} m dựa vào một bức tường thẳng đứng. Để an toàn, thang phải tạo với mặt đất một góc ${a}°. Khi đó chân thang cách chân tường bao nhiêu mét (làm tròn đến hàng phần mười)?`},{pts:.5,html:`Đầu thang chạm tường ở độ cao bao nhiêu mét so với mặt đất (làm tròn đến hàng phần mười)?`}],
       sol:[ptxt([[`Thang, tường và mặt đất tạo thành tam giác vuông với cạnh huyền ${L} m, góc giữa thang và mặt đất ${a}°.`,.25],[`Khoảng cách từ chân thang đến tường: ${L}·cos ${a}° ≈ ${f1(L*Math.cos(a*R))} m.`,.25]]),ptxt([[`Độ cao đầu thang: ${L}·sin ${a}°.`,.25],[`≈ ${f1(L*Math.sin(a*R))} m.`,.25]])],chk:()=>true}}

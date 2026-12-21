@@ -16,7 +16,7 @@ CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
 UPDATED = '27/11/2026'
 
 FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -491,9 +491,60 @@ TN = f"""    <section id="tai-ve">
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
     TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC]), encoding='utf8')
 
+# ---------- bộ 15 đề ôn thi vào lớp 10 (thư mục de-on-vao-10/) ----------
+# Xuất từ bộ sinh đề (đề 9tn, cấu trúc tn37: 12 câu nhiều lựa chọn + tự luận 7 điểm) bằng Playwright, đầu đề "BỘ 15 ĐỀ ÔN THI / VÀO LỚP 10 NĂM 2027", "ĐỀ SỐ n".
+# Danh sách ở de-on-vao-10/ds.json; sách ghép và file nén PDF + Word như bộ tốt nghiệp.
+V10_DS = json.loads((ROOT / 'de-on-vao-10' / 'ds.json').read_text(encoding='utf8'))
+for d in V10_DS:
+    assert int(d['q']) == 18, (d['so'], d['q'])
+V10_BOOK, V10_ZIP = 'de-on-vao-10/Bo-15-de-on-thi-vao-10-2027.pdf', 'de-on-vao-10/Toan9_V10_tron-bo.zip'
+V10_TRANG_SACH = 121   # số trang của sách ghép; đổi khi ghép lại sách
+V10_MUC = [('co_ban', 'Cơ bản', 'Làm quen cấu trúc đề, chắc các câu trắc nghiệm và các bài tự luận cơ bản: rút gọn căn thức, vẽ parabol, giải phương trình.'),
+           ('chuan', 'Chuẩn', 'Độ khó gần đề tuyển sinh: bài toán thực tế, hình khối, chứng minh tứ giác nội tiếp và hệ thức trong đường tròn.'),
+           ('nang_cao', 'Nâng cao', 'Thêm câu vận dụng: giá trị lớn nhất, nhỏ nhất, định lí Viète, ý c bài hình cần thêm một bước suy luận.')]
+def _v10_sec(k, ten, mota):
+    ds = [d for d in V10_DS if d['diff'] == k]
+    cards = ''.join(
+        f'        <div class="card"><b>Đề số {d["so"]}</b><p>Đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
+        f'          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
+        for d in ds)
+    return (f'    <section id="muc-{k.replace("_", "-")}">\n      <h2>Đề số {ds[0]["so"]} – {ds[-1]["so"]} · {ten}</h2>\n      <p class="muted">{mota}</p>\n'
+            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+_n = len(V10_DS)
+V10 = f"""    <section id="tai-ve">
+      <h2>Tải về</h2>
+      <div class="facts f4">
+        <div class="fact"><b>{_n} đề</b><span>xếp từ dễ đến khó</span></div>
+        <div class="fact"><b>120 phút</b><span>thang điểm 10</span></div>
+        <div class="fact"><b>{_n * 18} câu</b><span>đều có lời giải</span></div>
+        <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
+      </div>
+      <p><a class="btnlink" href="{V10_BOOK}" download>Tải sách {_n} đề (PDF, {V10_TRANG_SACH} trang, {_kb(V10_BOOK)})</a><a class="btnlink alt" href="{V10_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(V10_ZIP)})</a></p>
+      <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+    </section>
+    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+      <p>Kiểu đề trắc nghiệm kết hợp tự luận, cả chương trình Toán 9. Cùng kiểu với đề tuyển sinh vào lớp 10 năm 2026 của một số tỉnh (như Sơn La, Quảng Ninh, Phú Thọ). Mỗi tỉnh ra đề theo cấu trúc riêng; thầy cô, các em nên xem thêm cấu trúc đề do Sở Giáo dục và Đào tạo tỉnh mình công bố. Tỉnh thi toàn tự luận vẫn dùng được phần tự luận của bộ đề.</p>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead>
+        <tbody>
+          <tr><td>I. Trắc nghiệm nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>12 câu</td><td>3 điểm</td></tr>
+          <tr><td>II. Tự luận, câu 13 – 17<small>mỗi câu 1 đ: biểu thức chứa căn; hàm số y = ax², phương trình bậc hai; giải bài toán bằng cách lập phương trình, hệ phương trình; xác suất; hình khối trong thực tiễn</small></td><td>5 câu</td><td>5 điểm</td></tr>
+          <tr><td>II. Tự luận, câu 18<small>hình học phẳng (đường tròn), ba ý a, b, c</small></td><td>1 câu</td><td>2 điểm</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>18 câu</td><td>10 điểm</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (113 dạng khác nhau, không câu nào lặp lại nguyên văn). Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 9, Ôn thi vào 10, cấu trúc “Trắc nghiệm 3 đ + tự luận 7 đ” rồi đổi mã đề.</p>
+    </section>
+""" + ''.join(_v10_sec(*m) for m in V10_MUC)
+(ROOT / 'de-on-vao-10.html').write_text(page('de-on-vao-10.html', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán có lời giải – Xưởng đề Toán',
+    f'Tải miễn phí {_n} đề ôn thi vào lớp 10 năm 2027 môn Toán (12 câu trắc nghiệm + tự luận 7 điểm, 120 phút), xếp từ Cơ bản đến Nâng cao, có đáp án, lời giải và thang điểm chi tiết, bản PDF và Word.',
+    'Đề ôn thi vào lớp 10', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
+    V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC]), encoding='utf8')
+
 # ---------- sitemap (gửi qua Google Search Console) ----------
 today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-tn.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-tn.html', 'de-on-vao-10.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
 

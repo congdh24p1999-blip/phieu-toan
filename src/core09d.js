@@ -197,7 +197,7 @@ TL9b('tl9-19-solve',6,'TH','alg',[19],r=>{
 TL9b('tl9-18-fn',6,'TH','alg',[18],r=>{
   const x0=r.nz(-3,3),a=r.pick([1,2,-1,-2,3,-3]),y0=a*x0*x0,k=r.int(1,3),Y=a*k*k;
   return{kind:'tl',title:'Hàm số y = ax²',parts:[{pts:.5,html:`Xác định hệ số ${I('a')} của hàm số ${I('y')} = ${I('a')}${I('x')}${sup(2)}, biết đồ thị hàm số đi qua điểm ${I('A')}${pr9([x0,y0])}.`},{pts:.5,html:`Với ${I('a')} vừa tìm được, tìm các điểm thuộc đồ thị hàm số có tung độ bằng ${sg(Y)}.`}],
-    sol:[ptxt([[`A thuộc đồ thị nên ${sg(y0)} = a·(${sg(x0)})² = ${x0*x0}a.`,.25],[`⇒ a = ${sg(a)}; hàm số ${yax([a,1])}.`,.25]]),ptxt([[`${a===1?'':a===-1?'−':sg(a)}x² = ${sg(Y)} ⟺ x² = ${k*k} ⟺ x = ±${k}.`,.25],[`Các điểm cần tìm: (${k}; ${sg(Y)}) và (−${k}; ${sg(Y)}).`,.25]])],chk:()=>true};
+    sol:[ptxt([[`A thuộc đồ thị nên ${sg(y0)} = a·(${sg(x0)})² = ${x0*x0}a.`,.25],[`⇒ a = ${sg(a)}; hàm số ${yax([a,1])}.`,.25]]),ptxt([[`${a===1?`x² = ${k*k}`:`${a===-1?'−':sg(a)}x² = ${sg(Y)} ⟺ x² = ${k*k}`} ⟺ x = ±${k}.`,.25],[`Các điểm cần tìm: (${k}; ${sg(Y)}) và (−${k}; ${sg(Y)}).`,.25]])],chk:()=>true};
 });
 TL9b('tl9-20-m',6,'VD','alg',[20],r=>{
   for(;;){const p=r.pick([1,2,3,-1,-2,-3]),d=r.int(1,4),m0=p*p-d*d,m1=p*p-r.int(1,8),T=4*p*p-2*m1;if(m1===m0)continue;
@@ -250,5 +250,5 @@ TL9b('tl9-21-tree',6,'VD','real',[21],r=>{
   for(;;){const x=r.int(10,40),k=r.int(2,8),N=r.pick([60,72,80,90,96,120,144,150,180,200,240]);if(N%x||N%(x+k))continue;const d=N/x-N/(x+k);if(d<1)continue;
     return{kind:'tl',title:'Bài toán năng suất',parts:[{pts:.5,html:`Một nhóm học sinh dự định trồng ${N} cây xanh, mỗi bạn trồng số cây như nhau. Khi thực hiện có thêm ${k} bạn tham gia nên mỗi bạn trồng ít hơn dự định ${d} cây. Gọi ${I('x')} là số học sinh của nhóm lúc đầu. Lập phương trình theo ${I('x')}.`},{pts:.5,html:`Hỏi lúc đầu nhóm có bao nhiêu học sinh?`}],
       sol:[ptxt([[`Điều kiện x ∈ ℕ*. Lúc đầu mỗi bạn trồng ${fr(N,'x')} cây; thực tế mỗi bạn trồng ${fr(N,`x + ${k}`)} cây.`,.25],[`Phương trình: ${fr(N,'x')} − ${fr(N,`x + ${k}`)} = ${d}.`,.25]]),
-        ptxt([[`Biến đổi được ${eqQ(d,d*k,-N*k)}, tức là ${eqQ(1,k,-N*k/d)}.`,.25],[`x = ${x} (nhận) hoặc x = ${sg(-x-k)} (loại). Lúc đầu nhóm có ${x} học sinh.`,.25]])],chk:()=>isInt(N*k/d)&&x*(x+k)===N*k/d}}
+        ptxt([[`Biến đổi được ${eqQ(d,d*k,-N*k)}${d===1?'':`, tức là ${eqQ(1,k,-N*k/d)}`}.`,.25],[`x = ${x} (nhận) hoặc x = ${sg(-x-k)} (loại). Lúc đầu nhóm có ${x} học sinh.`,.25]])],chk:()=>isInt(N*k/d)&&x*(x+k)===N*k/d}}
 });

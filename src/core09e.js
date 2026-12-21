@@ -208,7 +208,7 @@ TL9b('tl9-26-coin',8,'TH','stat',[25,26],r=>{
   const n=r.int(3,5),A=r.pick([['hai bạn được chọn có Hà',n-1],['hai bạn được chọn không có Hà',(n-1)*(n-2)/2]]),names=['An','Bình','Hà','Minh','Nam'].slice(0,n),pairs=[];
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push(names[i]+' – '+names[j]);
   return{kind:'tl',title:'Phép thử ngẫu nhiên và xác suất',parts:[{pts:.5,html:`Nhóm bạn gồm ${names.join(', ')}. Chọn ngẫu nhiên hai bạn để tham gia một cuộc thi. Mô tả không gian mẫu của phép thử.`},{pts:.5,html:`Tính xác suất của biến cố “${A[0]}”.`}],
-    sol:[ptxt([[`Ω = {${pairs.join('; ')}}.`,.25],[`Không gian mẫu có ${pairs.length} phần tử.`,.25]]),ptxt([[`Số kết quả thuận lợi: ${A[1]}.`,.25],[`P = ${fr(A[1],pairs.length)} = ${qh(Q(A[1],pairs.length))}.`,.25]])],chk:()=>pairs.filter(p=>A[0].includes('không')?!p.includes('Hà'):p.includes('Hà')).length===A[1]};
+    sol:[ptxt([[`Ω = {${pairs.join('; ')}}.`,.25],[`Không gian mẫu có ${pairs.length} phần tử.`,.25]]),ptxt([[`Số kết quả thuận lợi: ${A[1]}.`,.25],[`P = ${fr(A[1],pairs.length)}${gcd(A[1],pairs.length)>1?' = '+qh(Q(A[1],pairs.length)):''}.`,.25]])],chk:()=>pairs.filter(p=>A[0].includes('không')?!p.includes('Hà'):p.includes('Hà')).length===A[1]};
 });
 TL9b('tl9-26-dice',8,'VD','stat',[26],r=>{
   for(;;){const D1=dice2(r),D2=dice2(r);if(!D1.n||!D2.n||D1.txt===D2.txt||D1.n===36||D2.n===36)continue;

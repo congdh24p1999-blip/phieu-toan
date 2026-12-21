@@ -21,6 +21,10 @@ Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề
 
 Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đề `12tn` (mã 101, 130, 302, 403 Cơ bản; 235, 339, 190, 298, 126, 467, 390, 620 Chuẩn; 472, 418, 275 Nâng cao), chọn để ít trùng dạng (228 dạng khác nhau, không câu nào trùng nguyên văn). Đề xuất bằng Playwright từ trang tạo đề, đầu đề đổi thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n". Thư mục có PDF từng đề và đáp án, sách ghép `Bo-15-de-on-thi-TN-THPT-2027.pdf` (bìa, mục lục, 15 đề, lời giải, bảng đáp án nhanh, bảng theo dõi điểm; số trang ghi ở `TN_TRANG_SACH` trong `sitegen.py`) và `Toan12_TN_tron-bo.zip` (PDF và Word). Công cụ xuất và ghép sách nằm ngoài repo.
 
+## Đề ôn thi vào lớp 10 (`../de-on-vao-10/`)
+
+Trang `de-on-vao-10.html` do `sitegen.py` dựng từ `../de-on-vao-10/ds.json`: 15 đề `9tn`, cấu trúc `tn37` (12 câu nhiều lựa chọn 3 đ + tự luận 7 đ: câu 13 – 17 mỗi câu 1 đ, câu 18 hình học 2 đ; 120 phút), mã 100, 329, 467, 403 Cơ bản; 166, 153, 865, 795, 730, 538, 397, 815 Chuẩn; 880, 355, 724 Nâng cao, chọn để ít trùng dạng (113 dạng khác nhau, không câu nào trùng nguyên văn). Đề xuất bằng Playwright, đầu đề đổi thành "BỘ 15 ĐỀ ÔN THI / VÀO LỚP 10 NĂM 2027", "ĐỀ SỐ n". Thư mục có PDF từng đề và đáp án, sách ghép `Bo-15-de-on-thi-vao-10-2027.pdf` (số trang ghi ở `V10_TRANG_SACH` trong `sitegen.py`) và `Toan9_V10_tron-bo.zip` (PDF và Word). Công cụ xuất và ghép sách nằm ngoài repo.
+
 ## Các file nguồn
 
 | File | Nội dung |

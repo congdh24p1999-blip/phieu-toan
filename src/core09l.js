@@ -52,7 +52,7 @@ N9('n9-v-intineq',2,'VD',[6],r=>{
   for(;;){const b=r.int(1,9),c=r.int(1,9),k=r.int(1,3),a=b+c+k,L=b*c/k,ans=isInt(L)?L-1:Math.floor(L);if(b===c)continue;
     return mkNum(r,{stem:`Nghiệm nguyên lớn nhất của bất phương trình ${I('x')}(${I('x')} + ${a}) &lt; (${I('x')} + ${b})(${I('x')} + ${c}) là`,
       correct:ans,cands:[ans+1,Math.ceil(L),b*c,ans-1],step:1,ok:v=>v>0,
-      sol:`Khai triển: x² + ${a}x &lt; x² + ${b+c}x + ${b*c} ⟺ ${k===1?'':k}x &lt; ${b*c} ⟺ x &lt; ${qh(Q(b*c,k))}. Nghiệm nguyên lớn nhất là ${ans}.`,chk:()=>ans*k<b*c&&(ans+1)*k>=b*c})}
+      sol:`Khai triển: x² + ${a}x &lt; x² + ${b+c}x + ${b*c} ⟺ ${k===1?'':`${k}x &lt; ${b*c} ⟺ `}x &lt; ${qh(Q(b*c,k))}. Nghiệm nguyên lớn nhất là ${ans}.`,chk:()=>ans*k<b*c&&(ans+1)*k>=b*c})}
 });
 
 /* ---------- Ch. III: rút gọn biểu thức chứa căn về dạng (m√x + n)/x (Tuyên Quang) ---------- */
