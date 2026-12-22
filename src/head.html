@@ -298,8 +298,11 @@ body[data-view=quiz] .qzfoot{display:block}
 /* một hàng: thẻ | dòng mô tả (tự rút gọn bằng …) | Cho học sinh làm online | Báo lỗi đề này */
 .stagehead .tabs,.stagehead .btn,.stagehead .buglink{flex:none;white-space:nowrap}
 .stagehead .meta{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stagehead .qzopen+.buglink{margin-left:0}
-@media (max-width:640px){.stagehead .meta{flex-basis:100%;order:2;white-space:normal}.stagehead .qzopen{order:3}.stagehead .qzopen+.buglink{order:4}}
+.stagehead #copyLink+.buglink{margin-left:0}
+#boDe a{color:var(--accent)}
+/* màn hình laptop: dòng tên đề, mã đề đã có ngay trên nút In, ẩn ở thanh này để đủ chỗ cho các nút */
+@media (min-width:960px) and (max-width:1439px){.stagehead .meta{display:none}.stagehead .qzopen{margin-left:auto}}
+@media (max-width:640px){.stagehead .meta{flex-basis:100%;order:2;white-space:normal}.stagehead .qzopen{order:3}.stagehead #copyLink{order:4}.stagehead #copyLink+.buglink{order:5}}
 .qzgs{border-top:1px solid var(--line);padding-top:10px;margin:0 0 10px;display:flex;flex-direction:column;gap:4px}
 .qzgs input{font:inherit;font-size:.85rem;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .qzgs input[aria-invalid=true]{border-color:var(--pen)}
@@ -583,6 +586,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
           <label><input type="radio" name="term" value="ck2">Cuối kì II</label>
           <label><input type="radio" name="term" value="tn"><span id="tnLbl">Ôn thi TN THPT</span></label>
         </div>
+        <p class="hint" id="boDe" hidden></p>
       </div>
       <div class="field only-exam" id="structField">
         <label for="struct">Cấu trúc đề</label>
@@ -669,6 +673,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
         </div>
         <span class="meta" id="meta"></span>
         <button class="btn sm qzopen" id="qzShareBtn" type="button" aria-haspopup="dialog" title="Tạo đường dẫn và mã QR để học sinh làm bài hoặc luyện tập ngay trên điện thoại, máy tính">Cho học sinh làm online</button>
+        <button class="btn alt sm" id="copyLink" type="button" title="Chép đường dẫn mở lại đúng đề này để gửi đồng nghiệp">Chép link đề này</button>
       </div>
       <p class="qanote noprint" id="qaNote" aria-live="polite"></p>
       <div id="examOut"></div>

@@ -107,7 +107,7 @@ function lopLoad(g){return Promise.all(lopNeed(g).map(k=>LOP_HAS[k]?null:LOP_WAI
   if(P.has('moingay')){const o6=g=>g>=6&&g<=12;g=+P.get('moingay');if(!o6(g))g=+st('xdt-tuluyen').g;if(!o6(g))g=9}
   else if(P.get('lam')==='1'){g=+P.get('g')||8}
   else if(P.get('tuluyen')==='1'){g=+st('xdt-tuluyen').g;if(!ok(g))g=9}
-  else g=+st('xuong-de-thi-v1').grade;
+  else g=+P.get('lop')||+st('xuong-de-thi-v1').grade;
   if(!ok(g))g=8;
   for(const k of lopNeed(g))document.write('<script src="lop/'+k+'.js?v='+LOP_V[k]+'"><\\/script>')})();
 `);

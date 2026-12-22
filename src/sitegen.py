@@ -291,7 +291,7 @@ PRIV = f'''
 
     <section id="dem-luot" aria-labelledby="h-dem-luot">
       <h2 id="h-dem-luot">Đếm lượt truy cập</h2>
-      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến, bấm nút nhắn Zalo ở trang phiếu ôn thi). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
+      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến, tải đề ôn, chép hoặc mở link chia sẻ đề, bấm nút nhắn Zalo ở trang phiếu ôn thi). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
     </section>
 
     <section id="gop-y" aria-labelledby="h-gop-y">
@@ -374,6 +374,7 @@ GUIDE = f'''
         <details><summary>Đề có theo cấu trúc mới không?</summary><p>Có. Cấu trúc mặc định gồm câu nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận; ma trận và bản đặc tả theo mẫu Công văn 7991 (xem <a href="ma-tran-dac-ta-7991.html">cách lập ma trận, bản đặc tả kèm ví dụ Toán 8</a>). Thầy cô đổi được cấu trúc ở mục <i>Cấu trúc đề</i>. Chi tiết căn cứ xem tại <a href="can-cu.html">Căn cứ và phương pháp</a>.</p></details>
         <details><summary>Hai lần tạo đề có bị trùng câu không?</summary><p>Mỗi mã đề là một đề khác: số liệu, phương án và thứ tự đều thay đổi. Dòng dưới ô mã đề cho biết đề hiện tại trùng bao nhiêu câu với các đề thầy cô đã tạo trước đó trên máy này.</p></details>
         <details><summary>Tôi muốn sửa vài câu trong đề thì làm thế nào?</summary><p>Bấm <i>Word</i> để tải file .docx, mở bằng Microsoft Word hoặc Google Docs rồi sửa như văn bản bình thường. Công thức và hình vẽ đi kèm trong file.</p></details>
+        <details><summary>Gửi đề đang xem cho đồng nghiệp thế nào?</summary><p>Bấm <i>Chép link đề này</i> phía trên đề rồi dán vào Zalo, Messenger hoặc Facebook. Người nhận mở link là thấy đúng lớp, kì, cấu trúc và mã đề đó, kèm đáp án. Muốn gửi cho học sinh làm bài thì dùng nút <i>Cho học sinh làm online</i>.</p></details>
         <details><summary>Câu “mở rộng” là gì?</summary><p>Là câu vượt phạm vi sách giáo khoa của khối lớp, dùng cho học sinh khá giỏi. Mặc định tắt (trừ mức Nâng cao); khi bật, đáp án ghi rõ câu nào là câu mở rộng.</p></details>
         <details><summary>Thấy câu sai hoặc đáp án sai thì báo ở đâu?</summary><p>Bấm <i>Báo lỗi đề này</i> phía trên đề; lớp, kì, mã đề được điền sẵn. Lỗi đã sửa được ghi trong <a href="can-cu.html#nhat-ky">nhật ký cập nhật</a>.</p></details>
         <details><summary>Học sinh đang làm thì mất mạng có sao không?</summary><p>Không mất bài: bài làm được lưu ngay trên máy học sinh. Khi nộp mà chưa gửi được điểm cho thầy cô, trang báo rõ và có nút <i>Gửi lại kết quả</i> khi có mạng trở lại.</p></details>
@@ -501,11 +502,27 @@ HK1 = f"""    <section id="cau-truc">
     </section>
 """ + ''.join(_hk1_sec(g) for g in HK1_G)
 _gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])
+# Đếm lượt mở ba trang đề ôn và lượt tải theo loại file, lớp, kì (không cookie, không gửi thông tin cá nhân):
+# tai-pdf/9-ck1, tai-word/6-ck1, tai-zip/12-tn … cùng kiểu đường dẫn sự kiện với trang tạo đề để trang Thống kê đọc được.
+GC_ON = """<script>
+(function(){
+  window.goatcounter={path:function(p){return p.split('?')[0]}};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;
+    var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn)\\/(?:Toan(\\d+)_)?.*\\.(pdf|docx|zip)$/.exec(h);if(!m)return;
+    var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn'}[m[1]];
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||12)+'-'+ki,title:loai,event:true})}catch(_){}
+  });
+})();
+</script>
+"""
 ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 6 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
     'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán lớp {_gl} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
     HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G],
-    og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 6, 9, 12'))
+    og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 6, 9, 12', cuoi=GC_ON))
 
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
 # Xuất từ bộ sinh đề (đề 12tn) bằng Playwright, sửa đầu đề thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n".
@@ -558,7 +575,7 @@ ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp T
     f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, cấu trúc mới 12 + 4 + 6 câu, từ Cơ bản đến Nâng cao, có lời giải chi tiết, bản PDF và Word.',
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
     TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC],
-    og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán'))
+    og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán', cuoi=GC_ON))
 
 # ---------- đề ôn thi cuối học kì II (thư mục de-on-hk2/) ----------
 # Do tools/xuat-de-on-hk2.js xuất từ bộ sinh đề của trang (kì "Cuối kì II"), danh sách ở de-on-hk2/ds.json; mỗi lớp có file nén
@@ -633,7 +650,7 @@ ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 
     f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
     'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II môn Toán lớp {_gl2} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
     HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G],
-    og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 7, 9, 11'))
+    og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 7, 9, 11', cuoi=GC_ON))
 
 # ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp, bộ Toán 9 ôn thi vào 10, bộ Toán 8 học kỳ II (thư mục ban-phieu/) ----------
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
