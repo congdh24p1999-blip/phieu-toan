@@ -201,7 +201,7 @@ const nf=n=>Number(n||0).toLocaleString('vi-VN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dm=d=>{const [y,m,dd]=d.split('-');return `${+dd}/${+m}`};
 
-const ACT={'in-de':'In đề','in-dap-an':'In đáp án','word-de':'Tải Word đề','word-dap-an':'Tải Word đáp án','in-ma-tran':'In ma trận','word-ma-tran':'Tải Word ma trận','bao-loi':'Gửi báo lỗi'};
+const ACT={'in-de':'In đề','in-dap-an':'In đáp án','word-de':'Tải Word đề','word-dap-an':'Tải Word đáp án','in-ma-tran':'In ma trận','word-ma-tran':'Tải Word ma trận','tai-pdf':'Tải PDF đề ôn','tai-word':'Tải Word đề ôn','tai-zip':'Tải trọn bộ đề ôn','chep-link':'Chép link đề','mo-link':'Mở từ link chia sẻ','bao-loi':'Gửi báo lỗi'};
 const KIND={gk1:'Giữa học kì I',ck1:'Cuối học kì I',gk2:'Giữa học kì II',ck2:'Cuối học kì II',tn:'Ôn thi tốt nghiệp THPT',v10:'Ôn thi vào lớp 10',phieu:'Phiếu bài tập theo bài'};
 
 /* Đường dẫn sự kiện: "word-de/9-ck2" hoặc "in-de/phieu-6-gk1" */
@@ -277,7 +277,7 @@ function render(S,demo){
     `Cập nhật lúc ${t.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})}, ${t.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}. Bắt đầu đếm từ ${dm(S.since)}/${S.since.slice(0,4)}.`;
   if(demo)$('#msg').innerHTML='<p class="note warn">Các con số dưới đây là dữ liệu mẫu, không phải số liệu thật. Bỏ "?mau" khỏi địa chỉ trang để xem số thật.</p>';
   const ev=(S.actions||[]).map(a=>({...parseEv(a.path),n:a.n})).filter(a=>a.act);
-  const made=ev.filter(a=>a.act!=='bao-loi');
+  const made=ev.filter(a=>/^(in|word|tai)-/.test(a.act));   /* chỉ in và tải; không tính làm online, link, báo lỗi */
   const madeN=made.reduce((a,x)=>a+x.n,0);
   $('#kpis').innerHTML=[['main',S.today,'lượt xem hôm nay'],['',S.d7,'7 ngày qua'],['',S.d30,'30 ngày qua'],['',S.all,'từ ngày mở trang'],['',madeN,'đề và phiếu đã in hoặc tải']]
     .map(([c,v,l])=>`<div class="kpi ${c}"><b>${nf(v)}</b><span>${l}</span></div>`).join('');

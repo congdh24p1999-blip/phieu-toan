@@ -272,5 +272,18 @@ ul.plain li{max-width:66ch}
 </footer>
 <!--/SITEFOOT-->
 </div>
+<script>
+(function(){
+  window.goatcounter={path:function(p){return p.split('?')[0]}};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;
+    var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn)\/(?:Toan(\d+)_)?.*\.(pdf|docx|zip)$/.exec(h);if(!m)return;
+    var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn'}[m[1]];
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||12)+'-'+ki,title:loai,event:true})}catch(_){}
+  });
+})();
+</script>
 </body>
 </html>
