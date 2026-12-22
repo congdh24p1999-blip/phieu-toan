@@ -59,11 +59,11 @@ def kiem_tra():
     # số câu, điểm nhắc trong lời văn phải khớp bảng
     assert [so(dang='nlc', muc=i) for i in range(3)] == [10, 2, 0] and [so(dang='ds', muc=i) for i in range(3)] == [4, 4, 0]
 
-def _nhan(cs):
-    """['1','2','3'] -> 'C1, 2, 3'; ['13a','13b'] -> 'C13a, b' (các ý trong một ô luôn cùng câu)."""
+def _nhan(cs, ngat=''):
+    """['1','2','3'] -> 'C1, 2, 3'; ['13a','13b'] -> 'C13a, b' (các ý trong một ô luôn cùng câu). ngat: chèn giữa số câu và ý."""
     if cs[0][-1].isalpha():
         assert len({c[:-1] for c in cs}) == 1, cs
-        return f'C{cs[0]}' + ''.join(f', {c[-1]}' for c in cs[1:])
+        return f'C{cs[0][:-1]}{ngat}' + ', '.join(c[-1] for c in cs)
     return 'C' + ', '.join(cs)
 
 def bang_ma_tran():
@@ -79,7 +79,7 @@ def bang_ma_tran():
                 for l in range(3):
                     cs = [c[0] for c in CAU if c[1:4] == (k, r, l)]
                     g = ' class="g"' if l == 0 else ''
-                    h += f'<td{g}><b>{len(cs)}</b><small>{_nhan(cs)}</small></td>' if cs else f'<td{g}></td>'
+                    h += f'<td{g}><b>{len(cs)}</b><small>{_nhan(cs, '<br>')}</small></td>' if cs else f'<td{g}></td>'
             h += ''.join(f'<td{" class=g" if l == 0 else ""}>{so(nd=r, muc=l) or ""}</td>' for l in range(3))
             h += f'<td>{vn(tong(nd=r) * 10)}</td></tr>\n'
     h += '</tbody>\n<tfoot><tr><th scope="row">Tổng số câu (ý)</th>'
