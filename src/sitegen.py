@@ -823,8 +823,8 @@ BAN_LD = {'@context': 'https://schema.org', '@graph': [
     _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9'),
     _sp('Bộ 3 phiếu Toán 8 học kỳ II', 'Ba phiếu phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN8_PHIEU], 'toan-8')]}
 
-_ban = page('ban-phieu.html', 'Phiếu ôn thi Toán có lời giải: Toán 12 tốt nghiệp, Toán 9 vào 10, Toán 8 học kỳ II',
-    f'Bộ 3 phiếu Toán 12 ôn tốt nghiệp THPT 2027, bộ 3 phiếu Toán 9 ôn vào 10 và bộ 3 phiếu Toán 8 học kỳ II, soạn tay, lời giải từng bước, bản PDF và Word. Giá {BAN_GIA} mỗi bộ.',
+_ban = page('ban-phieu.html', 'Phiếu ôn thi Toán có lời giải: Toán 12, Toán 9, Toán 8',
+    f'Phiếu ôn thi vào 10 môn Toán có lời giải, kèm bộ Toán 12 ôn tốt nghiệp và Toán 8 học kỳ II. Soạn tay, có PDF và Word, giá {BAN_GIA} mỗi bộ.',
     'Phiếu ôn thi có lời giải chi tiết', f'Ba bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027, Toán 9 ôn thi vào lớp 10 và Toán 8 học kỳ II. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
     BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-9', 'Toán 9 ôn vào 10'), ('toan-8', 'Toán 8 học kỳ II'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
     og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
@@ -854,7 +854,7 @@ TANG = f"""    <section id="de-tang">
     </section>
 """
 ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán 9 có lời giải qua Zalo – Xưởng đề Toán',
-    f'Nhắn Zalo để nhận miễn phí {QUA["ngan"]} (Toán 9, ôn thi vào lớp 10) kèm {QUA["kem"]}, bản PDF và Word.',
+    f'Nhắn Zalo nhận miễn phí {QUA["ngan"]} (Toán 9 ôn vào 10), kèm lời giải chi tiết, bản PDF và Word.',
     'Nhận 1 phiếu Toán 9 miễn phí qua Zalo', f'Nhắn Zalo cho thầy Công để nhận {QUA["ngan"]} kèm {QUA["kem"]}, bản PDF để in và bản Word để sửa.',
     TANG, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
     og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
