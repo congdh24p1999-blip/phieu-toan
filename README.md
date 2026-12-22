@@ -18,6 +18,7 @@ Dùng ngay: https://congdh24p1999-blip.github.io/phieu-toan/
 - `can-cu.html`: Căn cứ và phương pháp (văn bản căn cứ, cách tạo và kiểm tra đề, giới hạn, nhật ký cập nhật).
 - `de-thi.html`, `phieu-lop-1.html`: chỉ chuyển hướng về trang chính, để link cũ vẫn dùng được (phiếu lớp 1 đã gỡ khỏi trang; bản cũ còn trong lịch sử git).
 - `index.html?lam=1&...`: chế độ làm bài online (đề được tạo lại từ tham số trên đường dẫn).
+- `index.html?lop=9&ki=ck1`: mở sẵn đúng lớp, đúng kì (`ki`: gk1, ck1, gk2, ck2, tn); thêm `&ma=235` để ra đúng một đề, `&tu=zalo` để thống kê biết link đăng ở đâu. Danh sách tham số ở đầu `src/ui.js` (`linkState`).
 - `tu-luyen.html`: đường dẫn ngắn tới trang Tự luyện (`index.html?tuluyen=1`).
 - `huong-dan-thu-diem.html`: hướng dẫn từng bước tạo bảng Google Sheet nhận kết quả (bản mã cơ bản, `src/thu-diem-co-ban.gs`).
 - `thu-diem-email.html`: nâng cao, bản mã có email tổng hợp (`src/thu-diem.gs`). `src/gsgen.py` sinh bản cơ bản và chèn mã vào hai trang.

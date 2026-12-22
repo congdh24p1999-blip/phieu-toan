@@ -71,6 +71,52 @@ async function word(pg,id,label){
   }
   await pg.screenshot({path:path.join(OUT,'thu-giao-dien.png')});
 
+  console.log('Kì theo ngày, link mở sẵn đề, lối tắt bộ đề ôn');
+  {
+    const mo=async(q,o={})=>{const c=await br.newContext({viewport:{width:1300,height:1000}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+      await p.clock.setFixedTime(new Date((o.ngay||'2026-12-22')+'T10:00:00'));
+      if(o.luu)await p.addInitScript(s=>{if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('xuong-de-thi-v1',s)}},JSON.stringify(o.luu));
+      await p.goto(PAGE+q);await p.waitForTimeout(500);return p};
+    const xem=p=>p.evaluate(()=>({g:state.grade,k:state.kind,d:state.diff,s:state.struct,c:state.code,nv:state.nv,m:state.mode,w:state.mode==='ws'?wsSel().join('.')+'/'+state.wsn+'/'+state.wsk:'',term:(document.querySelector('input[name=term]:checked')||{}).value,q:location.search,sc:state.school}));
+    const dung=(ten,r,w)=>{for(const k in w)if(r[k]!==w[k])fail(`${ten}: ${k} = ${r[k]}, cần ${w[k]}`)};
+    for(const [ngay,k] of [['2026-08-01','gk1'],['2026-11-14','gk1'],['2026-11-15','ck1'],['2027-01-17','ck1'],['2027-01-18','gk2'],['2027-03-31','gk2'],['2027-04-01','ck2'],['2027-07-31','ck2']]){
+      const p=await mo('',{ngay});dung('ngày '+ngay,await xem(p),{k,term:k,g:8});await p.context().close()}
+    /* người dùng cũ: chưa chọn kì thì theo ngày, đã chọn thì giữ */
+    let p=await mo('',{luu:{grade:9,kind:'gk1',code:'101',school:'Nguyễn Du'}});dung('bản cũ, giữa kì I',await xem(p),{g:9,k:'ck1',sc:'Nguyễn Du'});
+    await setRadio(p,'term','gk1');await p.reload();await p.waitForTimeout(400);dung('đã tự chọn giữa kì I',await xem(p),{g:9,k:'gk1'});await p.context().close();
+    p=await mo('',{luu:{grade:9,kind:'ck2',code:'101'}});dung('bản cũ, cuối kì II',await xem(p),{k:'ck2'});await p.context().close();
+    /* link ngắn, link đủ mục, link phiếu, link sai */
+    p=await mo('?lop=9&ki=ck1&tu=zalo',{luu:{grade:7,kind:'gk2',kp:1,diff:'nang_cao',code:'555',school:'Nguyễn Du'}});dung('link ngắn',await xem(p),{g:9,k:'ck1',term:'ck1',d:'chuan',c:'101',q:'',sc:'Nguyễn Du'});
+    await setRadio(p,'grade',6);await p.reload();await p.waitForTimeout(400);dung('đổi lớp sau khi mở link rồi tải lại',await xem(p),{g:6,k:'ck1'});await p.context().close();
+    for(const [ten,luu] of [['đề nâng cao, 3 mã',{grade:12,kind:'gk2',kp:1,diff:'nang_cao',code:'347',nv:3,ext:true}],['đề ma trận trường',{grade:12,kind:'ck1',kp:1,struct:'ql1',code:'258'}],['đề vào 10',{grade:9,kind:'tn',kp:1,struct:'tl100',code:'207'}],
+      ['cấu trúc tự chọn',{grade:8,kind:'ck1',kp:1,struct:'custom',cs:{n1:16,n2:1,n3:4,n4:3,p1:0.25,p3:0.25},code:'120'}],['phiếu bài tập',{grade:7,mode:'ws',les:{7:[3,4]},wsn:15,wsk:'nlc',code:'412'}],['phiếu lớp 2',{grade:2,mode:'ws',les:{2:[5]},code:'130'}]]){
+      const a=await mo('',{luu}),u=await a.evaluate(()=>deLink()),b=await mo(u.slice(u.indexOf('?')));
+      const de=x=>x.evaluate(()=>[document.querySelector('#examOut').textContent.replace(/PHÒNG GD.*?Mã đề/s,''),document.querySelector('#keyOut').textContent.length].join('|'));
+      const [x,y]=[await xem(a),await xem(b)];for(const k of ['g','k','d','s','c','nv','m','w'])if(x.m==='exam'||k!=='k')if(x[k]!==y[k])fail(`link ${ten}: ${k} ${x[k]} ≠ ${y[k]} (${u})`);
+      if(await de(a)!==await de(b))fail(`link ${ten}: đề mở từ link khác đề gốc (${u})`);else console.log('  link',ten,'đúng đề');
+      await a.context().close();await b.context().close()}
+    p=await mo('?lop=5&ki=abc&kho=x&ct=y&ma=&nv=9&bai=z');dung('link sai',await xem(p),{g:8,d:'chuan',s:'chuan',c:'101',nv:4});if(await nQ(p)<10)fail('link sai: không ra đề');
+    /* lối tắt: đủ lớp, đủ kì, file và mục trên trang có thật */
+    const ROOT=path.resolve(__dirname,'..');
+    for(const g of [6,7,8,9,10,11,12]){await setRadio(p,'grade',g);for(const t of ['ck1','ck2','tn']){if(!await setRadio(p,'term',t))continue;await p.waitForTimeout(120);
+      const L=await p.evaluate(()=>{const e=document.querySelector('#boDe');return e.hidden?null:[...e.querySelectorAll('a')].map(a=>a.getAttribute('href'))});
+      if(t==='tn'&&g===9){if(L)fail('lối tắt không nên hiện ở đề vào 10');continue}
+      if(!L||L.length!==2){fail(`lối tắt lớp ${g} ${t}: thiếu`);continue}
+      if(!fs.existsSync(path.join(ROOT,L[0])))fail(`lối tắt lớp ${g} ${t}: không có ${L[0]}`);
+      const [h,n]=L[1].split('#'),s=fs.readFileSync(path.join(ROOT,h),'utf8');if(n&&!s.includes(`id="${n}"`))fail(`lối tắt lớp ${g} ${t}: ${L[1]} không có mục này`);}}
+    await setRadio(p,'grade',8);await setRadio(p,'term','gk2');await p.waitForTimeout(150);if(await p.isVisible('#boDe'))fail('lối tắt không nên hiện ở giữa kì');
+    await p.context().close();
+    /* nút chép link và sự kiện đếm lượt tải ở trang đề ôn */
+    {const c=await br.newContext({viewport:{width:1300,height:1000}});const q=await c.newPage();await q.addInitScript(()=>{window.__c='';try{Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__c=t;return Promise.resolve()}}})}catch(e){}});
+      await q.goto(PAGE);await q.waitForTimeout(400);await q.click('#copyLink');await q.waitForTimeout(100);
+      const r=await q.evaluate(()=>[window.__c,document.querySelector('#bugToast').textContent]);if(!/\/phieu-toan\/\?lop=8&ki=\w+&ma=101$/.test(r[0])||!/Đã chép link đề/.test(r[1]))fail('nút Chép link: '+r.join(' | '));
+      for(const [f,sel,w] of [['de-on-hk1.html','a[href$="Toan9_De3.pdf"]','tai-pdf/9-ck1'],['de-on-hk1.html','a[href$="Toan6_De1.docx"]','tai-word/6-ck1'],['de-on-hk2.html','a[href$="Toan11_HK2_tron-bo.zip"]','tai-zip/11-ck2'],['de-on-tn.html','a[href$="2027.pdf"]','tai-pdf/12-tn']]){
+        await q.goto('file://'+path.join(ROOT,f));
+        const ev=await q.evaluate(s=>{const o=[];window.goatcounter.count=x=>o.push(x.path);const a=document.querySelector(s);addEventListener('click',e=>e.preventDefault());a.click();return o.join()},sel);
+        if(ev!==w)fail(`${f}: đếm lượt tải ra "${ev}", cần "${w}"`)}
+      await c.close()}
+  }
+
   console.log('Điện thoại');
   const mc=await br.newContext({...devices['iPhone 13']});const m=await mc.newPage();m.on('pageerror',e=>errs.push(e.message));
   for(const mode of ['exam','ws']){

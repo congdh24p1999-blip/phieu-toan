@@ -6,13 +6,50 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function defYear(){const d=new Date(),y=d.getFullYear();return d.getMonth()>=7?`${y} – ${y+1}`:`${y-1} – ${y}`}
 function loadState(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return{}}}
 function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
-const state=Object.assign({grade:8,kind:'gk1',code:'101',nv:1,dept:'',school:'',year:defYear(),time:90,sol:true,tab:'exam',diff:'chuan',struct:'chuan',cs:null,ext:false,mode:'exam',les:{},wsn:10,wsk:'mix'},loadState());
+/* Kì thi mở sẵn theo ngày trong năm: 1/8 – 14/11 giữa kì I, 15/11 – 17/1 cuối kì I (học kì I kết thúc trước 18/1),
+   18/1 – 31/3 giữa kì II, 1/4 – 31/7 cuối kì II. */
+function kiTheoNgay(d=new Date()){const n=(d.getMonth()+1)*100+d.getDate();return n>=1115||n<118?'ck1':n<401?'gk2':n<801?'ck2':'gk1'}
+/* Link mở sẵn đề (nút “Chép link đề này”):
+     ?lop=9&ki=ck1                  đủ để mở đúng lớp, đúng kì
+     thêm kho= (co_ban|nang_cao), ct= (cấu trúc), cs= (cấu trúc tự chọn: n1_p1_n2_n3_p3_n4), ma= (mã đề), nv= (số mã hoán vị), rong=1 (câu mở rộng)
+     phiếu bài tập: ?lop=7&phieu=1&bai=3.4&so=10&loai=mix
+     tu= nơi đăng link (zalo, fb1…), chỉ để thống kê.
+   Mục không ghi trong link lấy giá trị mặc định, để ai mở cũng thấy cùng một đề. Giá trị sai được sửa ở phần kiểm tra ngay bên dưới. */
+const LINK_KEYS=['lop','ki','kho','ct','cs','ma','nv','rong','phieu','bai','so','loai','tu'];
+function linkState(q){
+  const P=new URLSearchParams(q);if(!P.has('lop')||P.get('lam')==='1'||P.get('tuluyen')==='1'||P.has('moingay'))return null;
+  const o={grade:+P.get('lop'),kind:P.get('ki')||kiTheoNgay(),diff:P.get('kho')||'chuan',struct:P.get('ct')||'chuan',code:P.get('ma')||'101',nv:+P.get('nv')||1,ext:P.get('rong')==='1',
+    mode:P.get('phieu')==='1'?'ws':'exam',wsn:+P.get('so')||10,wsk:P.get('loai')||'mix',tab:'exam'};
+  if(P.get('cs')){const v=P.get('cs').split('_').map(Number);o.cs={};['n1','p1','n2','n3','p3','n4'].forEach((k,i)=>o.cs[k]=v[i])}
+  if(P.get('bai'))o.bai=P.get('bai').split('.').map(Number).filter(n=>n>0);
+  return o;
+}
+/* Tham số của link mở lại đúng đề hoặc phiếu đang xem; bỏ mục trùng mặc định cho link ngắn */
+function linkParams(){
+  const p=new URLSearchParams({lop:state.grade});
+  if(state.mode==='ws'){p.set('phieu','1');p.set('bai',wsSel().join('.'));if(state.wsn!==10)p.set('so',state.wsn);if(state.wsk!=='mix')p.set('loai',state.wsk)}
+  else{p.set('ki',state.kind);if(state.struct!=='chuan')p.set('ct',state.struct);if(state.struct==='custom')p.set('cs',['n1','p1','n2','n3','p3','n4'].map(k=>state.cs[k]).join('_'));if(state.nv>1)p.set('nv',state.nv)}
+  if(state.diff!=='chuan')p.set('kho',state.diff);if(state.ext)p.set('rong','1');
+  p.set('ma',state.code);return p;
+}
+const SAVED=loadState(),LINK=linkState(location.search);
+const state=Object.assign({grade:8,kind:'gk1',code:'101',nv:1,dept:'',school:'',year:defYear(),time:90,sol:true,tab:'exam',diff:'chuan',struct:'chuan',cs:null,ext:false,mode:'exam',les:{},wsn:10,wsk:'mix'},SAVED,LINK||{});
 if(!['exam','ws'].includes(state.mode))state.mode='exam';
 if(!state.les||typeof state.les!=='object')state.les={};
+if(LINK){if(LINK.bai)state.les[LINK.grade]=LINK.bai;delete state.bai}
 if(![10,15,20,30].includes(+state.wsn))state.wsn=10;state.wsn=+state.wsn;
 if(!['mix','nlc','ds','tln','tl'].includes(state.wsk))state.wsk='mix';
 if(state.term&&!loadState().kind){state.kind=/ck1/.test(state.term)?'ck1':'gk1'}   /* tương thích bản cũ */
 delete state.term;
+/* kp = 1: thầy cô đã tự bấm chọn kì, giữ nguyên lựa chọn đó. Chưa tự chọn thì kì đi theo ngày; kì đến từ link được giữ tới hết mùa thi (ks).
+   Bản cũ không ghi kp và luôn lưu sẵn “Giữa kì I”, nên “Giữa kì I” của bản cũ coi như chưa chọn. */
+{const k=kiTheoNgay();
+ if(LINK)state.kp=0;
+ else if(!SAVED.kp&&!SAVED.ks){if(state.kind==='gk1')state.kind=k;else state.kp=1}
+ else if(!SAVED.kp&&SAVED.ks!==k)state.kind=k;
+ state.ks=k}
+/* đã nhận link thì bỏ các mục đó khỏi thanh địa chỉ, để thầy cô đổi đề rồi tải lại trang không bị quay về đề trong link */
+if(LINK)try{const u=new URL(location.href);LINK_KEYS.forEach(k=>u.searchParams.delete(k));history.replaceState(null,'',u)}catch(e){}
 if(![1,2,6,7,8,9,10,11,12].includes(state.grade))state.grade=8;
 if(state.grade<=2)state.mode='ws';   /* lớp 1, 2: chỉ có phiếu bài tập theo bài */
 if(!['gk1','ck1','gk2','ck2','tn'].includes(state.kind))state.kind='gk1';
@@ -312,6 +349,7 @@ function wsPrintFit(){
 }
 function setModeLabels(){
   if(state.grade<=2)state.mode='ws';
+  $('#copyLink').textContent=state.mode==='ws'?'Chép link phiếu này':'Chép link đề này';
   {const ex=document.querySelector('input[name=mode][value=exam]');if(ex){ex.disabled=state.grade<=2;ex.parentElement.classList.toggle('off',state.grade<=2);ex.parentElement.title=state.grade<=2?'Lớp 1, 2 hiện có phiếu bài tập theo bài học':''}}
   document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===state.mode);
   const ws=state.mode==='ws';document.body.dataset.mode=state.mode;
@@ -361,7 +399,14 @@ function render(){
   $('#noteTxt').textContent='Đề do máy tạo, thầy cô đọc lướt trước khi in.';
   termRadios();
 }
+/* Lối tắt tới bộ đề ôn có sẵn của đúng lớp, đúng kì đang chọn */
+function boDe(){
+  const g=state.grade,b=state.kind==='tn'?(g===12?['de-on-tn/Toan12_TN_tron-bo.zip','de-on-tn.html','ôn thi tốt nghiệp']:null):{ck1:[`de-on-hk1/Toan${g}_HK1_tron-bo.zip`,`de-on-hk1.html#lop-${g}`,`ôn cuối kì I Toán ${g}`],ck2:[`de-on-hk2/Toan${g}_HK2_tron-bo.zip`,`de-on-hk2.html#lop-${g}`,`ôn cuối kì II Toán ${g}`]}[state.kind];
+  const el=$('#boDe');el.hidden=!b||g<6;
+  if(!el.hidden)el.innerHTML=`Cần đề có sẵn? <a href="${b[0]}" download id="boDeZip">Tải trọn bộ đề ${b[2]}</a> (PDF, Word) hoặc <a href="${b[1]}">xem từng đề</a>.`;
+}
 function termRadios(){
+  boDe();
   document.querySelectorAll('input[name=term]').forEach(i=>{const ok=termOK(termOf(state.grade,i.value));i.disabled=!ok;i.parentElement.classList.toggle('off',!ok)});
   $('#tnLbl').textContent=state.grade===9?'Ôn thi vào 10':'Ôn thi TN THPT';
 }
@@ -412,7 +457,7 @@ $('#hdDet').open=!!state.hdOpen;
   const req=()=>{if(!q)q=requestAnimationFrame(fit)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fit()})();
 $('#hdDet').addEventListener('toggle',()=>{state.hdOpen=$('#hdDet').open;saveState()});
 document.querySelectorAll('input[name=grade]:not([disabled])').forEach(i=>i.addEventListener('change',()=>{state.grade=+i.value;if(state.grade<=2){state.mode='ws';if(state.tab==='mx')setTab('exam')}fixKind();update();syncInputs()}));
-document.querySelectorAll('input[name=term]').forEach(i=>i.addEventListener('change',()=>{state.kind=i.value;update()}));
+document.querySelectorAll('input[name=term]').forEach(i=>i.addEventListener('change',()=>{state.kind=i.value;state.kp=1;update()}));
 document.querySelectorAll('input[name=diff]').forEach(i=>i.addEventListener('change',()=>{state.diff=i.value;update()}));
 document.querySelectorAll('input[name=nv]').forEach(i=>i.addEventListener('change',()=>{state.nv=+i.value;update()}));
 $('#dept').addEventListener('input',e=>{state.dept=e.target.value;update()});
