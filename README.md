@@ -20,6 +20,7 @@ Dùng ngay: https://congdh24p1999-blip.github.io/phieu-toan/
 - `index.html?lam=1&...`: chế độ làm bài online (đề được tạo lại từ tham số trên đường dẫn).
 - `tu-luyen.html`: đường dẫn ngắn tới trang Tự luyện (`index.html?tuluyen=1`).
 - `huong-dan-thu-diem.html`: hướng dẫn từng bước tạo bảng Google Sheet nhận kết quả (bản mã cơ bản, `src/thu-diem-co-ban.gs`).
+- `ma-tran-dac-ta-7991.html`: bài viết về ma trận, bản đặc tả theo Công văn 7991, kèm ví dụ Toán 8 (nội dung ở `src/bai_7991.py`).
 - `thu-diem-email.html`: nâng cao, bản mã có email tổng hợp (`src/thu-diem.gs`). `src/gsgen.py` sinh bản cơ bản và chèn mã vào hai trang.
 - Toàn bộ chạy trên trình duyệt (HTML, CSS, JavaScript thuần), không cần máy chủ; bài tập tự soạn, không sao chép SGK.
 
