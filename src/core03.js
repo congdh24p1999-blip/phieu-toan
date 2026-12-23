@@ -36,7 +36,7 @@ const thBC=(T,o='')=>{const L=(r,m)=>{const k=r.pick(T);return[k,m||r.int(2,10)]
 [[4,[2,5]],[5,[3]],[6,[4]],[9,[6]],[10,[7]],[11,[8]],[12,[9]]].forEach(([l,K])=>{K.forEach(k=>{thBangNC(3,`th3-${l}-n${k}`,l,k,'×');thBangNC(3,`th3-${l}-c${k}`,l,k,':')});TB(3,l,thBC(K))});
 /* Bài 7: hình học, đo lường (ôn lớp 2) */
 const thGapK=(L,u)=>{const h=[60,20,56,16,52],W=230,st=(W-20)/L.length;let p='',t='';L.forEach((v,i)=>{const x=10+i*st,y=h[i%2?1:0],x2=x+st,y2=h[i%2?0:1];p+=(i?'':`M${x} ${y}`)+`L${x2} ${y2}`;t+=thChu(x+st/2+(i%2?10:-12),(y+y2)/2-6,`${v} ${u}`)});return thSvg(W+16,74,`<path d="${p}" fill="none" ${thS}/>`+t,'Đường gấp khúc')};
-TB(3,7,{...thDoi([['m','cm',100,9],['m','dm',10,9],['dm','cm',10,9],['km','m',1000,2]]),
+TB(3,7,{...thDoi([['m','cm',100,9],['m','dm',10,9],['dm','cm',10,9]]),
   gk:['TH',r=>{const L=[r.int(3,9)*10,r.int(3,9)*10+r.int(1,9),r.int(20,60)],t=L[0]+L[1]+L[2];return{q:`${thHinhV(thGapK(L,'cm'))}Độ dài đường gấp khúc trong hình là bao nhiêu xăng-ti-mét?`,a:t,u:'cm',w:[t-L[2],t+10,t-L[0]],s:`${L.join(' + ')} = ${t} (cm).`}}],
   can:['TH',r=>{const a=r.int(20,60),b=r.int(5,18),t=a-b;return{...thBT(`Mẹ mua ${a} kg gạo nếp và gạo tẻ, trong đó có ${b} kg gạo nếp. Hỏi mẹ mua bao nhiêu ki-lô-gam gạo tẻ?`,[['Mẹ mua số ki-lô-gam gạo tẻ là',thEU(a,'−',b,'kg')]],t,'kg','kg gạo tẻ'),w:[a+b]}}]});
 /* Bài 13 */
@@ -85,7 +85,7 @@ TB(3,18,{
   dem:['TH',r=>{const [t,n]=r.pick([['Hình vuông',4],['Hình chữ nhật',4],['Hình tam giác có một góc của ê ke',1]]);return{q:`${t==='Hình tam giác có một góc của ê ke'?'Chiếc ê ke hình tam giác':t} có bao nhiêu góc vuông?`,a:n,u:'góc',w:[1,2,3,4].filter(x=>x!==n),s:`${t==='Hình tam giác có một góc của ê ke'?'Chiếc ê ke hình tam giác':t} có ${n} góc vuông.`}}],
   gio:['TH',r=>{const h=r.pick([3,9]),W=r.shuffle([1,2,4,5,7,8,10,11]);return{q:'Lúc mấy giờ thì hai kim đồng hồ tạo thành góc vuông?',a:`${h} giờ`,w:[...W.slice(0,2),r.pick([6,12])].map(x=>`${x} giờ`),s:`Lúc ${h} giờ, kim phút chỉ số 12, kim giờ chỉ số ${h}, hai kim tạo thành góc vuông.`}},'n'],
   dh:['TH',r=>{const v=r.chance(.5),h=v?r.pick([3,9]):r.pick([1,2,4,5,7,8,10]);return{q:`${thHinhV(thClock(h,0))}Hai kim đồng hồ trong hình tạo thành góc gì?`,a:v?'Góc vuông':'Góc không vuông',w:[v?'Góc không vuông':'Góc vuông','Không tạo thành góc','Hai góc vuông'],s:`Đồng hồ chỉ ${h} giờ, hai kim tạo thành góc ${v?'vuông':'không vuông'}.`}},'n'],
-  dinh:['NB',r=>{const [O,A,B]=r.pick([['O','A','B'],['M','N','P'],['I','H','K'],['E','C','D']]);return{q:`Góc đỉnh ${O}; cạnh ${O}${A}, ${O}${B} có đỉnh là điểm nào?`,a:`Điểm ${O}`,w:[`Điểm ${A}`,`Điểm ${B}`,'Không có đỉnh'],s:`Góc đỉnh ${O}; cạnh ${O}${A}, ${O}${B} có đỉnh là điểm ${O}.`}},'n'],
+  dinh:['NB',r=>{const [O,A,B]=r.pick([['O','A','B'],['M','N','P'],['I','H','K'],['E','C','D']]);return{q:`Một góc có hai cạnh là ${O}${A} và ${O}${B}. Đỉnh của góc đó là điểm nào?`,a:`Điểm ${O}`,w:[`Điểm ${A}`,`Điểm ${B}`,'Không có đỉnh'],s:`Hai cạnh ${O}${A} và ${O}${B} có chung điểm ${O} nên đỉnh của góc là điểm ${O}.`}},'n'],
   ngang:['TH',r=>{const n=r.int(2,9),h=r.pick(['hình vuông','hình chữ nhật']);return{q:`${n} ${h} riêng rẽ có tất cả bao nhiêu góc vuông?`,a:4*n,u:'góc',w:[n,n+4,4*n+4],s:`Mỗi ${h} có 4 góc vuông: ${thEU(4,'×',n,'góc')}.`}}],
   luoi:['VD',r=>{const n=r.int(2,6);return{q:`${thHinhV(thVO(1,n,0,34))}Hình vẽ gồm ${n} ô vuông nhỏ xếp thành một hàng. Tính riêng từng ô vuông nhỏ, có tất cả bao nhiêu góc vuông?`,a:4*n,u:'góc',w:[2*n+2,4,4*n-4],s:`Mỗi ô vuông có 4 góc vuông: ${thEU(4,'×',n,'góc')}.`}}]});
 /* Bài 19: tam giác, tứ giác, chữ nhật, vuông */
@@ -106,10 +106,10 @@ TB(3,21,{
   que:['TH',r=>{const n=r.int(2,9);return{q:`Mỗi đỉnh của một khung đèn dạng khối lập phương gắn một viên bi nhựa. Làm ${n} khung đèn như thế cần bao nhiêu viên bi nhựa?`,a:8*n,u:'viên',w:[6*n,8+n,8*n+8],s:`Khối lập phương có 8 đỉnh: ${thEU(8,'×',n,'viên')}.`}}],
   dai:['VD',r=>{const c=r.int(2,9);return{q:`Bạn An dán kín các mặt của ${c} chiếc hộp dạng khối lập phương, mỗi mặt dán một tờ giấy màu hình vuông. An cần bao nhiêu tờ giấy màu?`,a:6*c,u:'tờ',w:[8*c,4*c,6+c],s:`Khối lập phương có 6 mặt: ${thEU(6,'×',c,'tờ')}.`}}],
   xep:['TH',r=>{const h=[r.int(1,4),r.int(1,4),r.int(1,4),r.int(1,3)],t=h.reduce((a,b)=>a+b,0);return{q:`${thHinhV(thCubes(h))}Hình trên được xếp bởi bao nhiêu khối lập phương nhỏ?`,a:t,u:'khối',w:[t+1,t-1,t+2],s:`Đếm theo từng cột: ${h.join(' + ')} = ${t} (khối).`}}],
-  vat:['NB',r=>{const l=r.chance(.5);return{q:`Đồ vật nào dưới đây có dạng ${l?'khối lập phương':'khối hộp chữ nhật'}?`,a:l?r.pick(['Con xúc xắc','Khối ru-bích']):r.pick(['Hộp sữa giấy','Viên gạch xây','Hộp diêm']),w:r.shuffle(['Quả bóng đá','Lon nước ngọt','Cái nón lá','Viên bi']),s:`Đồ vật đó có dạng ${l?'khối lập phương':'khối hộp chữ nhật'}.`}},'n']});
+  vat:['NB',r=>{const l=r.chance(.5);return{q:`Đồ vật nào dưới đây có dạng ${l?'khối lập phương':'khối hộp chữ nhật'}?`,a:l?r.pick(['Con xúc xắc','Khối ru-bích']):r.pick(['Hộp sữa giấy','Viên gạch xây','Hộp diêm']),w:r.shuffle(['Quả bóng đá','Lon nước ngọt','Cái nón lá','Viên bi']),s:l?'Vật đó có 6 mặt đều là hình vuông nên có dạng khối lập phương.':'Vật đó có 6 mặt là hình chữ nhật nên có dạng khối hộp chữ nhật.'}},'n']});
 /* Bài 23 */
 const th3N=(lo,hi,mx)=>r=>{const a=r.int(lo,hi),b=r.int(2,9);return a*b<=mx&&a%10?[a,'×',b]:null},th3C=(lo,hi,mx)=>r=>{const q=r.int(lo,hi),b=r.int(2,9);return q*b<=mx&&q*b>=mx/10?[q*b,':',b]:null};
-TB(3,23,{...thNC(th3N(11,49,99+100),{dat:1})});
+TB(3,23,{...thNC(th3N(11,49,99+100),{dat:1,mx:1000})});
 /* Bài 24, 27: gấp, giảm */
 TB(3,24,{
   gap:['NB',r=>{const a=r.int(2,30),k=r.int(2,9);return{q:`Gấp ${a} lên ${k} lần thì được số nào?`,a:a*k,w:[a+k,a*k+k,a*k-a],s:`${thEQ(a,'×',k)}.`,d:`Gấp ${a} lên ${k} lần được #.`}}],
@@ -118,7 +118,7 @@ TB(3,24,{
   bt:['TH',r=>{const a=r.int(4,24),k=r.int(2,5),[X,Y]=thTen(r);return{...thBT(`${X} có ${a} nhãn vở. Số nhãn vở của ${Y} gấp ${k} lần số nhãn vở của ${X}. Hỏi ${Y} có bao nhiêu nhãn vở?`,[[`${Y} có số nhãn vở là`,thEU(a,'×',k,'cái')]],a*k,'cái','nhãn vở'),w:[a+k,a*k+a]}}],
   tuoi:['TH',r=>{const a=r.int(5,9),k=r.int(4,6);return{...thBT(`Năm nay con ${a} tuổi, tuổi mẹ gấp ${k} lần tuổi con. Hỏi năm nay mẹ bao nhiêu tuổi?`,[['Năm nay mẹ có số tuổi là',thEU(a,'×',k,'tuổi')]],a*k,'tuổi'),w:[a+k,a*k-a]}}],
   hai:['VD',r=>{const a=r.int(5,30),k=r.int(2,5);return{...thBT(`Buổi sáng cửa hàng bán được ${a} kg cam, buổi chiều bán được gấp ${k} lần buổi sáng. Hỏi cả hai buổi cửa hàng bán được bao nhiêu ki-lô-gam cam?`,[['Buổi chiều cửa hàng bán được số ki-lô-gam cam là',thEU(a,'×',k,'kg')],['Cả hai buổi cửa hàng bán được số ki-lô-gam cam là',thEU(a,'+',a*k,'kg')]],a+a*k,'kg','kg cam'),w:[a*k,2*a+k]}}],
-  roi:['VD',r=>{const a=r.int(3,15),k=r.int(2,6),b=r.int(2,30);return{q:`Gấp ${a} lên ${k} lần rồi cộng với ${b} thì được số nào?`,a:a*k+b,w:[a*k,a+k+b,(a+b)*k],s:`${thEQ(a,'×',k)}; ${thEQ(a*k,'+',b)}.`}}]});
+  roi:['VD',r=>{const a=r.int(12,38),k=r.int(2,7),b=r.int(11,45);if(a*k>90)return;return{q:`Gấp ${a} lên ${k} lần rồi cộng với ${b} thì được số nào?`,a:a*k+b,w:[a*k,a+k+b,(a+b)*k],s:`${thEQ(a,'×',k)}; ${thEQ(a*k,'+',b)}.`}}]});
 TB(3,27,{
   giam:['NB',r=>{const q=r.int(2,20),k=r.int(2,9);return{q:`Giảm ${q*k} đi ${k} lần thì được số nào?`,a:q,w:[q*k-k,q+k,q+1],s:`${thEQ(q*k,':',k)}.`,d:`Giảm ${q*k} đi ${k} lần được #.`}}],
   dv:['NB',r=>{const q=r.int(3,20),k=r.int(2,6),u=r.pick(['cm','kg','l','m']);return{q:`Giảm ${q*k} ${u} đi ${k} lần thì được bao nhiêu?`,a:q,u,w:[q*k-k,q+k],s:`${thEU(q*k,':',k,u)}.`,d:`Giảm ${q*k} ${u} đi ${k} lần được #.`}}],
@@ -128,7 +128,7 @@ TB(3,27,{
   gg:['TH',r=>{const q=r.int(2,10),k=r.int(2,5),m=r.int(2,5);return{q:`Giảm ${q*k} đi ${k} lần rồi gấp lên ${m} lần thì được số nào?`,a:q*m,w:[q,q*k*m,q+m],s:`${thEQ(q*k,':',k)}; ${thEQ(q,'×',m)}.`}}],
   tim:['VD',r=>{const q=r.int(3,15),k=r.int(2,8);return{q:`Một số giảm đi ${k} lần thì được ${q}. Số đó là số nào?`,a:q*k,w:[q+k,q*k+k,q*k-k],s:`${thEQ(q,'×',k)}.`}}]});
 /* Bài 25: chia hết, chia có dư */
-const thDu=(lo,hi)=>{const G=r=>{const b=r.int(2,9),q=r.int(lo,hi),d=r.int(1,b-1);return[b*q+d,b,q,d]},E=([A,b,q,d])=>`${thN(A)} : ${b} = ${thN(q)} (dư ${d})`;return{
+const thDu=(lo,hi,mx=Infinity)=>{const G=r=>{for(;;){const b=r.int(2,9),q=r.int(lo,hi),d=r.int(1,b-1);if(b*q+d<=mx)return[b*q+d,b,q,d]}},E=([A,b,q,d])=>`${thN(A)} : ${b} = ${thN(q)} (dư ${d})`;return{
   du:['NB',r=>{const x=G(r);return{q:`Số dư của phép chia ${thN(x[0])} : ${x[1]} là bao nhiêu?`,a:x[3],w:[0,1,2,3,4,5,6,7,8].filter(v=>v<x[1]&&v!==x[3]).concat([x[1]]),s:`${E(x)}.`,d:`Số dư của phép chia ${thN(x[0])} : ${x[1]} là #.`}}],
   kq:['NB',r=>{const x=G(r),[A,b,q,d]=x;return{q:`Kết quả của phép chia ${thN(A)} : ${b} là`,a:`${thN(q)} (dư ${d})`,w:[`${thN(q)} (dư ${d>1?d-1:d+1})`,`${thN(q-1)} (dư ${d+b})`,`${thN(q+1)} (dư ${d})`,thN(q)],s:`${E(x)}.`}},'n'],
   het:['TH',r=>{const b=r.int(2,9),A=b*r.int(lo,hi),W=thKhac(r,3,()=>b*r.int(lo,hi)+r.int(1,b-1));return{q:`Phép chia nào dưới đây là phép chia hết?`,a:`${thN(A)} : ${b}`,w:W.map(v=>`${thN(v)} : ${b}`),s:`${thEQ(A,':',b)}; các phép chia còn lại có dư.`}},'n'],
@@ -137,22 +137,24 @@ const thDu=(lo,hi)=>{const G=r=>{const b=r.int(2,9),q=r.int(lo,hi),d=r.int(1,b-1
   bt:['TH',r=>{const x=G(r),[A,b,q,d]=x;return{q:`Có ${thN(A)} cái bánh, xếp vào các hộp, mỗi hộp ${b} cái. Hỏi xếp được đầy nhiều nhất bao nhiêu hộp?`,a:q,u:'hộp',w:[q+1,q-1,d],s:`${E(x)}. Xếp được ${thN(q)} hộp đầy, còn thừa ${d} cái bánh.`}}],
   can:['VD',r=>{const x=G(r),[A,b,q,d]=x;return{q:`Có ${thN(A)} người qua sông, mỗi thuyền chở được nhiều nhất ${b} người. Hỏi cần ít nhất bao nhiêu thuyền để chở hết số người đó trong một lượt?`,a:q+1,u:'thuyền',w:[q,q+2,q-1],s:`${E(x)}. ${thN(q)} thuyền chở đủ người, còn ${d} người cần thêm 1 thuyền: ${thEU(q,'+',1,'thuyền')}.`}}]}};
 TB(3,25,thDu(2,9));
-TB(3,26,{...thNC(th3C(11,48,99),{dat:1}),...(({du,tim,can})=>({du,tim,can}))(thDu(10,32))});
+TB(3,26,{...thNC(th3C(11,48,99),{dat:1,mx:1000}),...(({du,tim,can})=>({du,tim,can}))(thDu(10,32,99))});
 /* Bài 28 */
-TB(3,28,{hon:thHaiCT(24,90,400),...thHaiB(8,60,400),
+const thHaiB28=(({chia,bot,giam,...x})=>({...x,...(({chia,bot,giam})=>({chia,bot,giam}))(thHaiB(8,48,99))}))(thHaiB(8,60,400));/* chia thì số bị chia không quá 99 */
+TB(3,28,{hon:thHaiCT(24,90,400),...thHaiB28,
   nhieu:['VD',r=>{const a=r.int(12,60),b=r.int(5,30),[X,Y]=thTen(r);return{...thBT(`${X} gấp được ${a} con hạc giấy, ${Y} gấp được nhiều hơn ${X} ${b} con. Hỏi cả hai bạn gấp được bao nhiêu con hạc giấy?`,[[`${Y} gấp được số con hạc giấy là`,thEU(a,'+',b,'con')],['Cả hai bạn gấp được số con hạc giấy là',thEU(a,'+',a+b,'con')]],2*a+b,'con','con hạc giấy'),w:[a+b,2*a]}}],
   buoc:['TH',r=>{const a=r.int(10,40),k=r.int(2,4);return{q:`Bao gạo nhỏ nặng ${a} kg, bao gạo to nặng gấp ${k} lần bao gạo nhỏ. Muốn tính cả hai bao nặng bao nhiêu ki-lô-gam, bước thứ nhất ta tính gì?`,a:'Cân nặng của bao gạo to',w:['Cân nặng của bao gạo nhỏ','Bao gạo to nặng hơn bao gạo nhỏ bao nhiêu','Số bao gạo'],s:`Bước 1: bao gạo to nặng ${thEU(a,'×',k,'kg')}. Bước 2: cả hai bao nặng ${thEU(a,'+',a*k,'kg')}.`}},'n']});
 /* Bài 30 – 33: mm, g, ml, °C */
 const thThuocMm=(a,b)=>{const u=6,x0=12,L=Math.ceil((b+6)/10)*10,W=L*u+24;let s=`<line x1="${x0+a*u}" y1="10" x2="${x0+b*u}" y2="10" stroke="#222" stroke-width="2.4"/><rect x="3" y="20" width="${W-6}" height="36" fill="#fbf3d6" stroke="#222"/>`;for(let i=0;i<=L;i++){const h=i%10?i%5?7:10:14;s+=`<line x1="${x0+i*u}" y1="20" x2="${x0+i*u}" y2="${20+h}" stroke="#222" stroke-width=".8"/>`;if(i%10===0)s+=thChu(x0+i*u,49,i/10)}return thSvg(W,60,s,'Thước kẻ')};
-TB(3,30,{...thDoi([['cm','mm',10,20],['cm','mm',10,9],['dm','mm',100,9],['m','mm',1000,1+1]]),
+TB(3,30,{...thDoi([['cm','mm',10,20],['cm','mm',10,9],['dm','mm',100,9]]),
+  met:['NB',r=>r.chance(.5)?{q:'1 m = ? mm',a:1000,u:'mm',w:[10,100,1],s:'1 m = 1 000 mm.'}:{q:'1 000 mm = ? m',a:1,u:'m',w:[10,100,1000],s:'1 000 mm = 1 m.'},'n'],
   do:['NB',r=>{const a=r.pick([0,0,10]),b=a+r.int(12,38);return{q:`${thHinhV(thThuocMm(a,b))}Đoạn thẳng trong hình dài bao nhiêu mi-li-mét?`,a:b-a,u:'mm',w:[b,b-a+10,b-a+1,b-a-1].filter(v=>v!==b-a),s:`Mỗi vạch nhỏ ứng với 1 mm. Đoạn thẳng dài ${thEU(b,'−',a,'mm')}.`}}],
   vat:['NB',r=>{const [t,a,w]=r.pick([['Chiều dài một con kiến khoảng','5 mm',['5 cm','5 dm','5 m']],['Độ dày của quyển vở khoảng','4 mm',['4 cm','4 dm','4 m']],['Chiều dài một hạt gạo khoảng','7 mm',['7 cm','7 dm','7 m']],['Chiều dài chiếc bút chì khoảng','17 cm',['17 mm','17 dm','17 m']]]);return{q:`${t}`,a,w,s:`${t} ${a}.`}},'n'],
   bt:['VD',r=>{const n=r.int(2,9),k=r.int(4,9);return{...thBT(`Mỗi quyển sách dày ${n} mm. Hỏi chồng ${k*5} quyển sách như thế cao bao nhiêu mi-li-mét?`,[['Chồng sách cao là',thEU(n,'×',k*5,'mm')]],n*k*5,'mm'),w:[n+k*5,n*k]}}]});
 TB(3,31,{...thDoi([['kg','g',1000,1+1]],{
-  doi:['NB',r=>{const a=r.int(1,3);return{q:`Hoàn thành: 1 kg = ? g`,a:1000,u:'g',w:[10,100,1000*a+1].filter(v=>v!==1000).concat([1]),s:'1 kg = 1 000 g.'}},'n'],
+  doi:['NB',r=>{return{q:`1 kg = ? g`,a:1000,u:'g',w:[10,100,1],s:'1 kg = 1 000 g.'}},'n'],
   nguoc:['TH',r=>{const a=r.int(1,9)*100;return{q:`Cần thêm bao nhiêu gam vào ${a} g để được 1 kg?`,a:1000-a,u:'g',w:[1000-a+100,a,1000-a-100].filter(v=>v>0&&v!==1000-a),s:`1 kg = 1 000 g; ${thEU(1000,'−',a,'g')}.`,d:`1 kg = ${a} g + #`}}],
   kep:['TH',r=>{const a=r.int(100,450),b=r.int(100,450);return{q:`Một túi đường nặng ${a} g, một túi muối nặng ${b} g. Cả hai túi nặng bao nhiêu gam?`,a:a+b,u:'g',w:[a+b+100,Math.abs(a-b)],s:`${thEU(a,'+',b,'g')}.`}}],
-  ss:['TH',r=>{const a=r.pick([950,990,1000,1010,1100,900]),S=a>1000?'&gt;':a<1000?'&lt;':'=';return{q:`Dấu thích hợp điền vào chỗ chấm: ${thN(a)} g … 1 kg là`,a:S,w:['&gt;','&lt;','=','Không so sánh được'].filter(t=>t!==S),s:`1 kg = 1 000 g, so sánh ${thN(a)} với ${thN(1000)}: điền dấu ${S}.`}},'n'],
+  ss:['TH',r=>{const a=r.pick([950,990,1000,980,850,900]),S=a>1000?'&gt;':a<1000?'&lt;':'=';return{q:`Dấu thích hợp điền vào chỗ chấm: ${thN(a)} g … 1 kg là`,a:S,w:['&gt;','&lt;','=','Không so sánh được'].filter(t=>t!==S),s:`1 kg = 1 000 g, so sánh ${thN(a)} với ${thN(1000)}: điền dấu ${S}.`}},'n'],
   lon:['VD',r=>{const n=r.int(20,90),k=r.int(2,5),v=r.int(10,80);return{...thBT(`Một hộp sữa có ${k} gói, mỗi gói nặng ${n} g. Vỏ hộp nặng ${v} g. Hỏi cả hộp sữa nặng bao nhiêu gam?`,[[`${k} gói sữa nặng là`,thEU(n,'×',k,'g')],['Cả hộp sữa nặng là',thEU(n*k,'+',v,'g')]],n*k+v,'g'),w:[n*k,n+k+v]}}]}),
   vat:['NB',r=>{const [t,a,w]=r.pick([['Quả trứng gà nặng khoảng','50 g',['50 kg','5 kg','500 kg']],['Quyển vở nặng khoảng','100 g',['100 kg','10 kg','1 g']],['Bạn học sinh lớp 3 nặng khoảng','28 kg',['28 g','280 g','2 kg']],['Quả táo nặng khoảng','200 g',['200 kg','2 g','20 kg']]]);return{q:t,a,w,s:`${t} ${a}.`}},'n'],
   qua:['TH',r=>{const a=r.pick([100,200,500]),b=r.pick([20,50,100].filter(x=>x!==a)),c=r.pick([5,10,20]);return{q:`Cân thăng bằng: một bên là quả lê, bên kia là các quả cân ${a} g, ${b} g và ${c} g. Quả lê nặng bao nhiêu gam?`,a:a+b+c,u:'g',w:[a+b,a+c,a+b+c+10],s:`${a} + ${b} + ${c} = ${a+b+c} (g).`}}]});
@@ -160,9 +162,9 @@ TB(3,32,{
   doi:['NB',r=>({q:'1 l = ? ml',a:1000,u:'ml',w:[10,100,1],s:'1 l = 1 000 ml.'}),'n'],
   cong:['NB',r=>{const a=r.int(100,500),b=r.int(50,a-10),p=r.chance(.5)?'+':'−';return{q:`${a} ml ${p} ${b} ml = ?`,a:thV(a,p,b),u:'ml',w:[thV(a,p==='+'?'−':'+',b)],s:`${thEQ(a,p,b)} nên kết quả là ${thV(a,p,b)} ml.`,d:`${a} ml ${p} ${b} ml = #`}}],
   them:['TH',r=>{const a=r.int(1,9)*100;return{q:`Bình đang có ${a} ml nước. Cần đổ thêm bao nhiêu mi-li-lít nước để được 1 l nước?`,a:1000-a,u:'ml',w:[a,1100-a],s:`1 l = 1 000 ml; ${thEU(1000,'−',a,'ml')}.`,d:`1 l = ${a} ml + #`}}],
-  nhan:['TH',r=>{const a=r.pick([100,150,180,200,250]),k=r.int(2,4);return{q:`Mỗi hộp sữa có ${a} ml. Hỏi ${k} hộp sữa như thế có bao nhiêu mi-li-lít sữa?`,a:a*k,u:'ml',w:[a+k,a*k+a,a*k-a],s:`${thEU(a,'×',k,'ml')}.`,d:`${k} hộp sữa, mỗi hộp ${a} ml, có tất cả #.`}}],
-  chia:['TH',r=>{const q=r.pick([100,120,150,200,250]),k=r.int(2,4);return{...thBT(`Rót đều ${q*k} ml nước cam vào ${k} cốc. Hỏi mỗi cốc có bao nhiêu mi-li-lít nước cam?`,[['Mỗi cốc có số mi-li-lít nước cam là',thEU(q*k,':',k,'ml')]],q,'ml','ml nước cam'),w:[q*k-k,q+50]}}],
-  con:['VD',r=>{const a=r.pick([100,150,200,250]),k=r.int(2,3),t=1000-a*k;return{...thBT(`Một chai có 1 l nước. Rót ra ${k} cốc, mỗi cốc ${a} ml. Hỏi trong chai còn lại bao nhiêu mi-li-lít nước?`,[[`${k} cốc có số mi-li-lít nước là`,thEU(a,'×',k,'ml')],['1 l = 1 000 ml. Trong chai còn lại số mi-li-lít nước là',thEU(1000,'−',a*k,'ml')]],t,'ml','ml nước'),w:[a*k,1000-a]}}],
+  nhan:['TH',r=>{const a=r.pick([100,110,120,200]),k=r.int(2,4);return{q:`Mỗi hộp sữa có ${a} ml. Hỏi ${k} hộp sữa như thế có bao nhiêu mi-li-lít sữa?`,a:a*k,u:'ml',w:[a+k,a*k+a,a*k-a],s:`${thEU(a,'×',k,'ml')}.`,d:`${k} hộp sữa, mỗi hộp ${a} ml, có tất cả #.`}}],
+  chia:['TH',r=>{const [q,k]=r.pick([[100,2],[100,3],[100,4],[200,2],[200,3],[200,4],[300,2],[300,3],[400,2]]);return{...thBT(`Rót đều ${q*k} ml nước cam vào ${k} cốc. Hỏi mỗi cốc có bao nhiêu mi-li-lít nước cam?`,[['Mỗi cốc có số mi-li-lít nước cam là',thEU(q*k,':',k,'ml')]],q,'ml','ml nước cam'),w:[q*k-k,q+50]}}],
+  con:['VD',r=>{const a=r.pick([100,200,300]),k=r.int(2,3),t=1000-a*k;return{...thBT(`Một chai có 1 l nước. Rót ra ${k} cốc, mỗi cốc ${a} ml. Hỏi trong chai còn lại bao nhiêu mi-li-lít nước?`,[[`${k} cốc có số mi-li-lít nước là`,thEU(a,'×',k,'ml')],['1 l = 1 000 ml. Trong chai còn lại số mi-li-lít nước là',thEU(1000,'−',a*k,'ml')]],t,'ml','ml nước'),w:[a*k,1000-a]}}],
   vat:['NB',r=>{const [t,a,w]=r.pick([['Một thìa cà phê chứa khoảng','5 ml nước',['5 l nước','500 ml nước','50 l nước']],['Một chai nước uống nhỏ chứa khoảng','500 ml nước',['5 ml nước','500 l nước','50 l nước']],['Một xô nước chứa khoảng','10 l nước',['10 ml nước','100 ml nước','1 ml nước']]]);return{q:t,a,w,s:`${t} ${a}.`}},'n'],
   lon:['TH',r=>{const V=[['1 l',1000],...thKhac(r,3,()=>r.int(20,98)*10).map(v=>[`${v} ml`,v])];return{q:'Bình nào dưới đây chứa được nhiều nước nhất?',a:'Bình 1 l',w:V.slice(1).map(x=>'Bình '+x[0]),s:'1 l = 1 000 ml, lớn hơn các số đo còn lại.'}},'n']});
 TB(3,33,{
@@ -174,8 +176,8 @@ TB(3,33,{
   ke:['TH',r=>{const v=r.int(8,39),y=x=>128-x*2.4;let s='<rect x="22" y="8" width="14" height="124" rx="7" fill="#fff" stroke="#222" stroke-width="1.4"/><circle cx="29" cy="140" r="11" fill="#c0392b" stroke="#222"/>'+`<rect x="26" y="${y(v)}" width="6" height="${140-y(v)}" fill="#c0392b"/>`;for(let i=0;i<=45;i+=1)s+=`<line x1="38" y1="${y(i)}" x2="${i%5?42:48}" y2="${y(i)}" stroke="#222" stroke-width=".8"/>`+(i%10?'':thChu(52,y(i)+4,i+' °C','start'));return{q:`${thHinhV(thSvg(100,156,s,'Nhiệt kế'))}Nhiệt kế trong hình chỉ bao nhiêu độ C?`,a:v,u:'°C',w:[v+5,v-5,v+10],s:`Mỗi vạch nhỏ ứng với 1 °C. Nhiệt kế chỉ ${v} °C.`}}],
   ba:['VD',r=>{const a=r.int(16,24),b=r.int(5,12),c=r.int(2,b-1);return{...thBT(`Lúc 7 giờ nhiệt độ là ${a} °C. Đến 12 giờ nhiệt độ tăng ${b} °C, đến 18 giờ lại giảm ${c} °C. Hỏi lúc 18 giờ nhiệt độ là bao nhiêu độ C?`,[['Nhiệt độ lúc 12 giờ là',thEU(a,'+',b,'°C')],['Nhiệt độ lúc 18 giờ là',thEU(a+b,'−',c,'°C')]],a+b-c,'°C'),w:[a+b,a+b+c]}}]});
 /* Bài 36 – 39 */
-TB(3,36,thNC(th3N(102,480,1000),{dat:1}));
-TB(3,37,{...thNC(th3C(21,480,999),{dat:1}),...(({kq:x,...y})=>({duk:x,du:y.du,tim:y.tim}))(thDu(21,140))});
+TB(3,36,thNC(th3N(102,480,1000),{dat:1,mx:1000}));
+TB(3,37,{...thNC(th3C(21,480,999),{dat:1,mx:1000}),...(({kq:x,...y})=>({duk:x,du:y.du,tim:y.tim}))(thDu(21,140,999))});
 TB(3,38,thBThuc(150));
 TB(3,39,{
   may:['NB',r=>{const b=r.int(3,9),k=r.int(2,12);return{q:`Số ${b*k} gấp mấy lần số ${b}?`,a:k,u:'lần',w:[k+1,k-1,b*k-b].filter(v=>v>0),s:`${thEU(b*k,':',b,'lần')}.`,d:`Số ${b*k} gấp số ${b} là #.`}}],
@@ -188,7 +190,7 @@ TB(3,39,{
 /* Bài 45 – 48, 59 – 61: số đến 10 000, 100 000 */
 TB(3,45,thSoLon(1000,9999));
 thSS(3,'th3-46',46,1000,9999);
-const thLapSo=(k,ten)=>['VD',r=>{const D=thKhac(r,k,()=>r.int(0,9)).sort((a,b)=>b-a);if(D[k-1]===0&&D[k-2]===0)return;const b=r.chance(.5);let S=b?D:[...D].reverse();if(S[0]===0)S=[S[1],S[0],...S.slice(2)];const n=+S.join(''),p=r.shuffle(D);return{q:`Từ ${k} thẻ số ${p.join(', ')}, lập được số ${b?'lớn':'bé'} nhất có ${ten} chữ số khác nhau là số nào?`,a:n,w:[+[...S.slice(0,k-2),S[k-1],S[k-2]].join(''),+[S[0],S[2],S[1],...S.slice(3)].join(''),+[...D].reverse().join('')].filter(v=>v!==n),s:`Xếp các chữ số ${b?'từ lớn đến bé':'từ bé đến lớn (chữ số đầu khác 0)'}: ${thN(n)}.`}}];
+const thLapSo=(k,ten)=>['VD',r=>{const D=thKhac(r,k,()=>r.int(0,9)).sort((a,b)=>b-a);if(D[k-1]===0&&D[k-2]===0)return;const b=r.chance(.5);let S=b?D:[...D].reverse();if(S[0]===0)S=[S[1],S[0],...S.slice(2)];const n=+S.join(''),p=r.shuffle(D);return{q:`Từ ${k} thẻ số ${p.join(', ')}, lập được số ${b?'lớn':'bé'} nhất có ${ten} chữ số khác nhau là số nào?`,a:n,w:[+[...S.slice(0,k-2),S[k-1],S[k-2]].join(''),+[S[0],S[2],S[1],...S.slice(3)].join(''),+[S[0],...S.slice(2),S[1]].join(''),+[S[1],S[0],...S.slice(2)].join('')].filter(v=>v!==n&&v>=10**(k-1)),s:`Xếp các chữ số ${b?'từ lớn đến bé':'từ bé đến lớn (chữ số đầu khác 0)'}: ${thN(n)}.`}}];
 TB(3,46,{lap:thLapSo(4,'bốn'),dt:['TH',r=>{const [X,Y,Z]=['Đường từ nhà đến trường','Đường từ nhà đến chợ','Đường từ nhà đến bưu điện'],V=thKhac(r,3,()=>r.int(1000,4999)),i=V.indexOf(Math.max(...V));return{q:`Đường từ nhà đến trường dài ${thN(V[0])} m, đường từ nhà đến chợ dài ${thN(V[1])} m, đường từ nhà đến bưu điện dài ${thN(V[2])} m. Đường nào dài nhất?`,a:[X,Y,Z][i],w:[X,Y,Z].filter((_,j)=>j!==i).concat(['Ba đường dài bằng nhau']),s:`Số lớn nhất trong ${V.map(thN).join('; ')} là ${thN(V[i])}. ${[X,Y,Z][i]} dài nhất.`}},'n']});
 const TH_LM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
 TB(3,47,{
@@ -232,8 +234,8 @@ thAri(3,'th3-54',54,thCT(1000,8500,10000,'+'),{max:10000,dat:1});thAri(3,'th3-55
 TB(3,54,{ba:['VD',r=>{const a=r.int(1000,3500),b=r.int(1000,3000),c=r.int(1000,3000);return{q:`Tính: ${thN(a)} + ${thN(b)} + ${thN(c)} = ?`,a:a+b+c,w:[a+b,b+c,a+b+c+1000],s:`${thEQ(a,'+',b)}; ${thEQ(a+b,'+',c)}.`}}],nham:['NB',r=>{const a=r.int(1,8)*1000,b=r.int(1,9)*100;return{q:`Tính nhẩm: ${thN(a)} + ${b} = ?`,a:a+b,w:[a+b*10,a+b+100],s:`${thEQ(a,'+',b)}.`}}],hai:thHaiCT(1200,3900,10000)});
 TB(3,55,{nham:['NB',r=>{const a=r.int(3,10)*1000,b=r.int(1,a/1000-1)*1000;return{q:`Tính nhẩm: ${thN(a)} − ${thN(b)} = ?`,a:a-b,w:[a-b+1000,a+b],s:`${thEQ(a,'−',b)}.`}}],
   ban:['VD',r=>{const a=r.int(3000,9500),b=r.int(500,1400),c=r.int(500,1400);return{...thBT(`Kho có ${thN(a)} kg thóc. Lần đầu người ta lấy ra ${thN(b)} kg, lần sau lấy ra ${thN(c)} kg. Hỏi trong kho còn lại bao nhiêu ki-lô-gam thóc?`,[['Hai lần lấy ra số ki-lô-gam thóc là',thEU(b,'+',c,'kg')],['Trong kho còn lại số ki-lô-gam thóc là',thEU(a,'−',b+c,'kg')]],a-b-c,'kg','kg thóc'),w:[b+c,a-b,a+b+c]}}]});
-TB(3,56,{...thNC(th3N(1002,4800,10000),{dat:1}),hai:thHaiB(800,2400,10000).gap});
-TB(3,57,{...thNC(th3C(1001,4800,9999),{dat:1}),duk:thDu(1001,1100).kq,tim:thDu(1001,1100).tim});
+TB(3,56,{...thNC(th3N(1002,4800,10000),{dat:1,mx:10000}),hai:thHaiB(800,2400,10000).gap});
+TB(3,57,{...thNC(th3C(1001,4800,9999),{dat:1,mx:10000}),duk:thDu(1001,1100).kq,tim:thDu(1001,1100).tim});
 TB(3,59,thSoLon(10000,99999));
 thSS(3,'th3-60',60,10000,99999);
 TB(3,60,{lap:thLapSo(5,'năm'),dan:['TH',r=>{const N=['xã A','xã B','xã C','xã D'],V=thKhac(r,4,()=>r.int(10000,29999)),b=r.chance(.5),i=V.indexOf(b?Math.max(...V):Math.min(...V));return{q:`${thTab(['Xã',...N],[['Số dân (người)',...V.map(thN)]])}Xã nào có ${b?'nhiều':'ít'} người dân nhất?`,a:thCap(N[i]),w:N.filter((_,j)=>j!==i).map(thCap),s:`Số ${b?'lớn':'bé'} nhất trong bảng là ${thN(V[i])}, của ${N[i]}.`}},'n']});
@@ -243,8 +245,8 @@ thAri(3,'th3-63',63,thCT(10000,78000,100000,'+'),{max:100000,dat:1});thAri(3,'th
 TB(3,63,{nham:['NB',r=>{const a=r.int(1,6)*10000,b=r.int(1,3)*10000+r.pick([0,0,5000]);return{q:`Tính nhẩm: ${thN(a)} + ${thN(b)} = ?`,a:a+b,w:[a+b+10000,a+b-1000],s:`${thEQ(a,'+',b)}.`}}],hai:thHaiCT(12000,39000,100000)});
 TB(3,64,{nham:['NB',r=>{const a=r.int(4,10)*10000,b=r.int(1,3)*10000;return{q:`Tính nhẩm: ${thN(a)} − ${thN(b)} = ?`,a:a-b,w:[a-b+10000,a+b,a-b-1000],s:`${thEQ(a,'−',b)}.`}}],
   ba:['VD',r=>{const a=r.int(60000,95000),b=r.int(12000,24000),c=r.int(12000,24000);return{...thBT(`Một nông trại có ${thN(a)} cây cam, cây xoài và cây bưởi, trong đó có ${thN(b)} cây cam và ${thN(c)} cây xoài. Hỏi nông trại có bao nhiêu cây bưởi?`,[['Số cây cam và cây xoài là',thEU(b,'+',c,'cây')],['Nông trại có số cây bưởi là',thEU(a,'−',b+c,'cây')]],a-b-c,'cây','cây bưởi'),w:[b+c,a-b]}}]});
-TB(3,70,{...thNC(th3N(10002,32000,100000),{dat:1}),hai:thHaiB(8000,18000,100000).con});
-TB(3,71,{...thNC(th3C(10001,32000,99999),{dat:1}),duk:thDu(10001,11000).kq,tim:thDu(10001,11000).tim});
+TB(3,70,{...thNC(th3N(10002,32000,100000),{dat:1,mx:100000}),hai:thHaiB(8000,18000,100000).con});
+TB(3,71,{...thNC(th3C(10001,32000,99999),{dat:1,mx:100000}),duk:thDu(10001,11000).kq,tim:thDu(10001,11000).tim});
 /* Bài 66 – 68: đồng hồ, tháng năm, tiền */
 const thGioP=(h,m)=>m?`${h} giờ ${m} phút`:`${h} giờ`,TH_NGAY=[0,31,28,31,30,31,30,31,31,30,31,30,31];
 TB(3,66,{
@@ -262,9 +264,9 @@ TB(3,68,{
   doi:['TH',r=>{const [a,b]=r.pick([[10000,2000],[10000,5000],[20000,5000],[50000,10000],[100000,20000],[20000,10000],[100000,50000],[5000,1000]]);return{q:`Đổi tờ ${thN(a)} đồng ra các tờ ${thN(b)} đồng thì được bao nhiêu tờ?`,a:a/b,u:'tờ',w:[a/b+1,a/b-1,a/b*2].filter(v=>v>0),s:`${thEU(a,':',b,'tờ')}.`,d:`Một tờ ${thN(a)} đồng đổi được # loại ${thN(b)} đồng.`}}],
   thua:['TH',r=>{const g=r.int(5,48)*1000,t=[10000,20000,50000,100000].find(x=>x>g);return{q:`Quyển truyện giá ${thN(g)} đồng. An đưa cô bán hàng tờ ${thN(t)} đồng. Cô bán hàng trả lại An bao nhiêu tiền?`,a:t-g,u:'đồng',w:[g,t-g+1000,t-g+10000],s:`${thEU(t,'−',g,'đồng')}.`}}],
   nhieu:['TH',r=>{const n=r.int(2,9),g=r.int(2,11)*1000;return{...thBT(`Mỗi quyển vở giá ${thN(g)} đồng. Hỏi mua ${n} quyển vở như thế hết bao nhiêu tiền?`,[[`Mua ${n} quyển vở hết số tiền là`,thEU(g,'×',n,'đồng')]],g*n,'đồng'),w:[g+n*1000,g*n+1000]}}],
-  hai:['VD',r=>{const a=r.int(8,30)*1000,b=r.int(5,25)*1000,t=a+b<50000?50000:100000;return{...thBT(`Mẹ mua một hộp sữa giá ${thN(a)} đồng và một gói bánh giá ${thN(b)} đồng. Mẹ đưa cô bán hàng tờ ${thN(t)} đồng. Hỏi cô bán hàng trả lại mẹ bao nhiêu tiền?`,[['Mẹ mua hết số tiền là',thEU(a,'+',b,'đồng')],['Cô bán hàng trả lại mẹ số tiền là',thEU(t,'−',a-(-b),'đồng')]],t-a-b,'đồng'),w:[a+b,t-a]}}],
+  hai:['VD',r=>{const a=r.int(8,30)*1000,b=r.int(5,25)*1000,t=a+b<50000?50000:100000;return{...thBT(`Mẹ mua một hộp sữa giá ${thN(a)} đồng và một gói bánh giá ${thN(b)} đồng. Mẹ đưa cô bán hàng tờ ${thN(t)} đồng. Hỏi cô bán hàng trả lại mẹ bao nhiêu tiền?`,[['Mẹ mua hết số tiền là',thEU(a,'+',b,'đồng')],['Cô bán hàng trả lại mẹ số tiền là',thEU(t,'−',a-(-b),'đồng')]],t-a-b,'đồng'),w:[a+b,t-a,t-a-b+1000,t-a-b+10000]}}],
   to:['NB',r=>{const a=r.pick([1000,2000,5000,10000,20000,50000,100000]);return{q:`“${thCap(thDoc(a))} đồng” là tờ tiền có mệnh giá nào?`,a:`${thN(a)} đồng`,w:r.shuffle([1000,2000,5000,10000,20000,50000,100000].filter(x=>x!==a)).map(x=>thN(x)+' đồng'),s:`${thCap(thDoc(a))} đồng viết là ${thN(a)} đồng.`}},'n'],
-  mot:['VD',r=>{const g=r.int(3,9)*1000,n=r.int(2,6),m=r.int(2,6);if(m===n)return;return{...thBT(`Mua ${n} cái bút hết ${thN(g*n)} đồng. Hỏi mua ${m} cái bút như thế hết bao nhiêu tiền?`,[['Một cái bút có giá tiền là',thEU(g*n,':',n,'đồng')],[`Mua ${m} cái bút hết số tiền là`,thEU(g,'×',m,'đồng')]],g*m,'đồng'),w:[g,g*n+m*1000]}}]});
+  mot:['VD',r=>{const g=r.int(3,9)*1000,n=r.int(2,6),m=r.int(2,6);if(m===n)return;return{...thBT(`Mua ${n} cái bút hết ${thN(g*n)} đồng. Hỏi mua ${m} cái bút như thế hết bao nhiêu tiền?`,[['Một cái bút có giá tiền là',thEU(g*n,':',n,'đồng')],[`Mua ${m} cái bút hết số tiền là`,thEU(g,'×',m,'đồng')]],g*m,'đồng'),w:[g,g*n+m*1000,g*m+1000,g*m+2000]}}]});
 /* Bài 73, 74: thống kê, xác suất */
 TB(3,73,thDL(thVBang));
 const TH_KN=[['Tung một đồng xu, mặt sấp xuất hiện',2],['Gieo một con xúc xắc, xuất hiện mặt 6 chấm',2],['Gieo một con xúc xắc, xuất hiện mặt 7 chấm',3],['Hôm nay là thứ Hai, ngày mai là thứ Ba',1],['Lấy một viên bi từ hộp chỉ có bi đỏ, được viên bi đỏ',1],['Lấy một viên bi từ hộp chỉ có bi đỏ, được viên bi xanh',3],['Lấy một viên bi từ hộp có cả bi đỏ và bi xanh, được viên bi xanh',2],['Tháng 5 có 32 ngày',3],['Gieo một con xúc xắc, số chấm xuất hiện bé hơn 7',1]],TH_KL=['','chắc chắn xảy ra','có thể xảy ra','không thể xảy ra'];

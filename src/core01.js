@@ -11,21 +11,21 @@ function th1RowX(k,n,x){const gx=i=>i*32+Math.floor(i/5)*8;let s='';
   return thSvg(gx(n-1)+34,34,s)}
 
 /* ===================== Bài 1, 2: Các số 0 – 5, 6 – 10 ===================== */
-function th1So(l,lo,hi){const p='th1-'+l,P=r=>r.int(Math.max(lo,1),hi),R=(kind,suf,lv,f)=>T1(kind,`${p}-${suf}`,lv,l,f);
-  R('nlc','dem','NB',r=>{const n=P(r),k=r.pick(TH_VK);return thNum(r,{stem:`Có bao nhiêu ${TH_VAT[k]} trong hình dưới đây?<br>${thRow(k,n)}`,correct:n,cands:[n+1,n-1,n+2,n-2].filter(v=>v>=1),sol:`Đếm lần lượt: có ${n} ${TH_VAT[k]}.`,chk:()=>true})});
+function th1So(l,lo,hi){const p='th1-'+l,mn=lo?1:0,P=r=>r.int(Math.max(lo,1),hi),/* Bài 1 chỉ dùng các số 0 – 5 */R=(kind,suf,lv,f)=>T1(kind,`${p}-${suf}`,lv,l,f);
+  R('nlc','dem','NB',r=>{const n=P(r),k=r.pick(TH_VK);return thNum(r,{stem:`Có bao nhiêu ${TH_VAT[k]} trong hình dưới đây?<br>${thRow(k,n)}`,correct:n,cands:[n+1,n-1,n+2,n-2,n+3,n-3].filter(v=>v>=mn&&v<=hi),sol:`Đếm lần lượt: có ${n} ${TH_VAT[k]}.`,chk:()=>true})});
   R('tln','demt','NB',r=>{const n=P(r),k=r.pick(TH_VK);return thTLN(`Đếm số ${TH_VAT[k]} trong hình rồi viết số thích hợp.<br>${thRow(k,n)}`,n,`Có ${n} ${TH_VAT[k]}.`)});
-  R('nlc','chon','TH',r=>{const n=P(r),k=r.pick(TH_VK),W=[n+1,n-1,n+2,n-2].filter(v=>v>=1&&v<=10);if(W.length<3)W.push(n+3);
+  R('nlc','chon','TH',r=>{const n=P(r),k=r.pick(TH_VK),W=[n+1,n-1,n+2,n-2,n+3,n-3,n+4,n-4].filter(v=>v>=1&&v<=hi);
     return mkTxt(r,{stem:`Hình nào có ${n} ${TH_VAT[k]}?`,correct:thRow(k,n),wrongs:W.map(v=>thRow(k,v)),sol:`Đếm số ${TH_VAT[k]} ở từng hình: hình đúng có ${n} ${TH_VAT[k]}.`,chk:()=>true})});
-  R('nlc','day','NB',r=>{let s,h,A;do{s=r.int(0,6);h=r.int(0,4);A=[0,1,2,3,4].map(i=>s+i)}while(A[h]<lo||A[h]>hi);
-    return thNum(r,{stem:`Số thích hợp điền vào ô trống: ${A.map((v,i)=>i===h?'□':v).join(', ')}`,correct:A[h],cands:[A[h]+1,A[h]-1,A[h]+2].filter(v=>v>=0),sol:`Đếm thêm 1: ${A.join(', ')}.`,chk:()=>true})});
-  R('tln','dayn','TH',r=>{let s,h,A;do{s=r.int(4,10);h=r.int(1,3);A=[0,1,2,3,4].map(i=>s-i)}while(A[h]<lo||A[h]>hi);
+  R('nlc','day','NB',r=>{let s,h,A;do{s=r.int(0,hi-4);h=r.int(0,4);A=[0,1,2,3,4].map(i=>s+i)}while(A[h]<lo||A[h]>hi);
+    return thNum(r,{stem:`Số thích hợp điền vào ô trống: ${A.map((v,i)=>i===h?'□':v).join(', ')}`,correct:A[h],cands:[A[h]+1,A[h]-1,A[h]+2,A[h]-2,A[h]+3,A[h]-3].filter(v=>v>=0&&v<=hi),sol:`Đếm thêm 1: ${A.join(', ')}.`,chk:()=>true})});
+  R('tln','dayn','TH',r=>{let s,h,A;do{s=r.int(4,hi);h=r.int(1,3);A=[0,1,2,3,4].map(i=>s-i)}while(A[h]<lo||A[h]>hi);
     return thTLN(`Đếm ngược rồi điền số thích hợp vào ô trống: ${A.map((v,i)=>i===h?'□':v).join(', ')}`,A[h],`Đếm ngược: ${A.join(', ')}.`)});
-  R('nlc','doc','NB',r=>{const n=r.int(lo,hi);return mkTxt(r,{stem:`Số ${n} đọc là`,correct:thCap(thDoc(n)),wrongs:r.shuffle([n+1,n-1,n+2,n+3,n-2,n-3].filter(v=>v>=0&&v<=10)).map(v=>thCap(thDoc(v))),sol:`${n} đọc là “${thDoc(n)}”.`,chk:()=>true})});
-  R('nlc','viet','NB',r=>{const n=r.int(lo,hi);return thNum(r,{stem:`Số “${thDoc(n)}” viết là`,correct:n,cands:[n+1,n-1,n+2,n-2,n+3].filter(v=>v<=10),sol:`“${thDoc(n)}” viết là ${n}.`,chk:()=>true})});
+  R('nlc','doc','NB',r=>{const n=r.int(lo,hi);return mkTxt(r,{stem:`Số ${n} đọc là`,correct:thCap(thDoc(n)),wrongs:r.shuffle([n+1,n-1,n+2,n+3,n-2,n-3,n+4,n-4,n+5,n-5].filter(v=>v>=0&&v<=hi)).map(v=>thCap(thDoc(v))),sol:`${n} đọc là “${thDoc(n)}”.`,chk:()=>true})});
+  R('nlc','viet','NB',r=>{const n=r.int(lo,hi);return thNum(r,{stem:`Số “${thDoc(n)}” viết là`,correct:n,cands:[n+1,n-1,n+2,n-2,n+3,n-3].filter(v=>v<=hi),sol:`“${thDoc(n)}” viết là ${n}.`,chk:()=>true})});
   R('ds','ds','NB',r=>{const X=r.shuffle(Array.from({length:hi-lo+1},(_,i)=>lo+i)).slice(0,2),Y=r.shuffle(Array.from({length:hi-Math.max(lo,1)+1},(_,i)=>Math.max(lo,1)+i)).slice(0,2);
-    return thDS(r,'Mỗi câu sau đúng hay sai?',[...X.map(n=>{const w=thDoc(n===10?9:n+1);return{t:`Số ${n} đọc là “${thDoc(n)}”.`,f:`Số ${n} đọc là “${w}”.`,why:`${n} đọc là “${thDoc(n)}”.`}}),
-      ...Y.map(n=>({t:`Khi đếm từ 0 đến 10, số ${n} đứng ngay sau số ${n-1}.`,f:`Khi đếm từ 0 đến 10, số ${n} đứng ngay sau số ${n<10?n+1:n-2}.`,why:n<10?`Đếm: …, ${n-1}, ${n}, ${n+1}, …`:'Đếm: …, 8, 9, 10.'}))])});
-  R('tl','tl','TH',r=>{const n=P(r),k=r.pick(TH_VK);let s,A,h;do{s=r.int(0,5);A=[0,1,2,3,4,5].map(i=>s+i);h=r.shuffle([1,2,3,4]).slice(0,2)}while(!h.every(i=>A[i]>=lo&&A[i]<=hi));
+    return thDS(r,'Mỗi câu sau đúng hay sai?',[...X.map(n=>{const w=thDoc(n===hi?n-1:n+1);return{t:`Số ${n} đọc là “${thDoc(n)}”.`,f:`Số ${n} đọc là “${w}”.`,why:`${n} đọc là “${thDoc(n)}”.`}}),
+      ...Y.map(n=>({t:`Khi đếm từ 0 đến ${hi}, số ${n} đứng ngay sau số ${n-1}.`,f:`Khi đếm từ 0 đến ${hi}, số ${n} đứng ngay sau số ${n<hi?n+1:n-2}.`,why:`Đếm: ${Array.from({length:n+1},(_,i)=>i).join(', ')}${n<hi?', …':'.'}`}))])});
+  R('tl','tl','TH',r=>{const n=P(r),k=r.pick(TH_VK);let s,A,h;do{s=r.int(0,hi-5);A=[0,1,2,3,4,5].map(i=>s+i);h=r.shuffle([1,2,3,4]).slice(0,2)}while(!h.every(i=>A[i]>=lo&&A[i]<=hi));
     return thTL('Đếm và viết số',[`Đếm số ${TH_VAT[k]} rồi viết số thích hợp:<br>${thRow(k,n)}`,`Viết số thích hợp vào ô trống: ${A.map((v,i)=>h.includes(i)?'□':v).join(', ')}.`],[`Có ${n} ${TH_VAT[k]}.`,`${A.join(', ')}.`])});
 }
 th1So(1,0,5);
@@ -104,11 +104,11 @@ T1('nlc','th1-8-ghep','TH',8,r=>{const C=r.pick([['Ghép khít hai hình vuông 
 T1('tln','th1-8-que3','VD',8,r=>{const n=r.int(2,3);return thTLN(`Dùng que tính xếp ${n} hình vuông liền nhau thành một hàng như hình dưới đây (hai hình cạnh nhau dùng chung một que). Cần tất cả bao nhiêu que tính?<br>${th1Luoi(1,n)}`,3*n+1,`Hàng trên ${n} que, hàng dưới ${n} que, các que đứng ${n+1} que: ${n} + ${n} + ${n+1} = ${3*n+1}.`)});
 
 /* ===================== Bài 10, 11, 12: Cộng, trừ trong phạm vi 10 ===================== */
-thAri(1,'th1-10',10,r=>{const c=r.int(2,10),a=r.chance(.06)?0:r.int(1,c-1);return[a,'+',c-a]},{max:10});
+thAri(1,'th1-10',10,r=>{const c=r.int(2,10),a=r.chance(.06)?0:r.int(1,c-1);return[a,'+',c-a]},{max:10,cong:1});
 thAri(1,'th1-11',11,r=>{const a=r.int(2,10),b=r.chance(.1)?r.pick([0,a]):r.int(1,a-1);return[a,'−',b]},{max:10});
 thAri(1,'th1-12',12,r=>{if(r.chance(.5)){const c=r.int(3,10),a=r.int(1,c-1);return[a,'+',c-a]}const a=r.int(3,10);return[a,'−',r.int(1,a-1)]},{max:10});
 T1('nlc','th1-10-hinh','TH',10,r=>{const k=r.pick(TH_VK),a=r.int(1,6),b=r.int(1,Math.min(5,10-a)),c=a+b;
-  return mkTxt(r,{stem:`Phép tính thích hợp với hình vẽ là:${thRows([['Có',k,a],['Thêm',k,b]])}`,correct:`${a} + ${b} = ${c}`,wrongs:[c<10?`${a} + ${b} = ${c+1}`:`${a} + ${b} = ${c-1}`,a>=b?`${a} − ${b} = ${a-b}`:`${b} − ${a} = ${b-a}`,c<10?`${a} + ${b+1} = ${c+1}`:`${a} + ${b-1} = ${c-1}`,c<9?`${a} + ${b+2} = ${c+2}`:`${a-1} + ${b} = ${c-1}`],sol:`Có ${a} ${TH_VAT[k]}, thêm ${b}: ${a} + ${b} = ${c}.`,chk:()=>true})});
+  return mkTxt(r,{stem:`Phép tính thích hợp với hình vẽ là:${thRows([['Có',k,a],['Thêm',k,b]])}`,correct:`${a} + ${b} = ${c}`,wrongs:[c<10?`${a} + ${b} = ${c+1}`:`${a} + ${b} = ${c-1}`,c<10?`${a} + ${b+1} = ${c+1}`:`${a} + ${b-1} = ${c-1}`,c<9?`${a} + ${b+2} = ${c+2}`:a>1?`${a-1} + ${b} = ${c-1}`:`${a} + ${b-1} = ${c-1}`,`${a+1} + ${b} = ${c+1}`,`${b} + ${c} = ${a}`],sol:`Có ${a} ${TH_VAT[k]}, thêm ${b}: ${a} + ${b} = ${c}.`,chk:()=>true})});
 T1('nlc','th1-11-hinh','TH',11,r=>{const k=r.pick(['bong','ca','sao','hoa']),a=r.int(3,9),b=r.int(1,a-1),vi={bong:'bay đi',ca:'bơi đi',sao:'bị xoá đi',hoa:'bị hái đi'}[k];
   return thNum(r,{stem:`Có ${a} ${TH_VAT[k]}, ${b} ${TH_VAT[k]} ${vi} (gạch chéo trong hình). Còn lại mấy ${TH_VAT[k]}?<br>${th1RowX(k,a,b)}`,correct:a-b,cands:[a-b+1,a-b-1,a+b,b].filter(v=>v>=0),sol:`${a} − ${b} = ${a-b}.`,chk:()=>true})});
 T1('tln','th1-12-bang','TH',12,r=>{const c=r.int(4,10),op=r.chance(.5);return op?thTLN(`Trong bảng cộng trong phạm vi 10, có bao nhiêu phép cộng hai số khác 0 có kết quả bằng ${c}? (Ví dụ 1 + ${c-1} và ${c-1} + 1 là hai phép cộng.)`,c-1,`${Array.from({length:c-1},(_,i)=>`${i+1} + ${c-1-i}`).join('; ')}: có ${c-1} phép cộng.`)
@@ -126,11 +126,11 @@ T1('tln','th1-14-demt','TH',14,r=>{const n=r.int(2,4),hs=Array.from({length:n},(
 T1('ds','th1-14-ds','NB',14,r=>{const a=r.shuffle(TH1_LP).slice(0,2),b=r.shuffle(TH1_HCN).slice(0,2);
   return thDS(r,'Mỗi câu sau đúng hay sai?',[...a.map(x=>({t:`${thCap(x)} có dạng khối lập phương.`,f:`${thCap(x)} có dạng quả bóng (khối cầu).`,why:`${thCap(x)} có dạng khối lập phương.`})),
     ...b.map(x=>({t:`${thCap(x)} có dạng khối hộp chữ nhật.`,f:`${thCap(x)} có dạng khối lập phương.`,why:`${thCap(x)} có dạng khối hộp chữ nhật, các mặt không phải đều là hình vuông.`}))])});
-T1('nlc','th1-14-ss','VD',14,r=>{const A=th1Tuong(r),B=th1Tuong(r),a=A.reduce((x,y)=>x+y,0),b=B.reduce((x,y)=>x+y,0);
+T1('nlc','th1-14-ss','VD',14,r=>{const A=th1Tuong(r),a=A.reduce((x,y)=>x+y,0);let B,b;do{B=th1Tuong(r);b=B.reduce((x,y)=>x+y,0)}while(a===b&&r.chance(.8));
   return mkTxt(r,{stem:`Hình nào có nhiều khối lập phương hơn?<br>Hình thứ nhất: ${thCubes(A)}&nbsp;&nbsp;&nbsp;Hình thứ hai: ${thCubes(B)}`,correct:a>b?'Hình thứ nhất':a<b?'Hình thứ hai':'Hai hình có số khối bằng nhau',wrongs:['Hình thứ nhất','Hình thứ hai','Hai hình có số khối bằng nhau','Không so sánh được'],sol:`Hình thứ nhất có ${a} khối, hình thứ hai có ${b} khối.`,chk:()=>true})});
-T1('tl','th1-14-tl','VD',14,r=>{const A=th1Tuong(r),B=th1Tuong(r),a=A.reduce((x,y)=>x+y,0),b=B.reduce((x,y)=>x+y,0);
+T1('tl','th1-14-tl','VD',14,r=>{const A=th1Tuong(r),a=A.reduce((x,y)=>x+y,0);let B,b;do{B=th1Tuong(r);b=B.reduce((x,y)=>x+y,0)}while(a===b);
   return thTL('Khối lập phương',[`Hình thứ nhất: ${thCubes(A)}&nbsp;&nbsp;&nbsp;Hình thứ hai: ${thCubes(B)}<br>Mỗi hình có bao nhiêu khối lập phương?`,'Hình nào có nhiều khối lập phương hơn?'],
-    [`Hình thứ nhất: ${A.join(' + ')} = ${a} khối; hình thứ hai: ${B.join(' + ')} = ${b} khối.`,a===b?'Hai hình có số khối bằng nhau.':`Hình thứ ${a>b?'nhất':'hai'} nhiều hơn.`])});
+    [`Hình thứ nhất: ${A.join(' + ')} = ${a} khối; hình thứ hai: ${B.join(' + ')} = ${b} khối.`,`${Math.max(a,b)} &gt; ${Math.min(a,b)} nên hình thứ ${a>b?'nhất':'hai'} có nhiều khối lập phương hơn.`])});
 
 /* ===================== Bài 15: Vị trí, định hướng trong không gian ===================== */
 const TH1_CON=['con mèo','con chó','con gà','con vịt','con thỏ','con lợn','con bò','con ngựa'];
@@ -242,7 +242,7 @@ T1('tln','th1-36-tuan','TH',36,r=>{const d=r.int(1,20),t=r.chance(.5);return t?t
 
 /* ===================== Bổ sung: mỗi bài ít nhất 10 dạng (phiếu 10 câu không lặp dạng) ===================== */
 /* Bài 1, 2: chọn nhóm có đúng số đồ vật */
-for(const [l,lo,hi] of [[1,1,5],[2,6,10]])T1('nlc',`th1-${l}-nhom`,'NB',l,r=>{const k=r.pick(TH_VK),n=r.int(lo,hi),W=r.shuffle([n-3,n-2,n-1,n+1,n+2,n+3].filter(v=>v>=1&&v<=10).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)).slice(0,3));
+for(const [l,lo,hi] of [[1,1,5],[2,6,10]])T1('nlc',`th1-${l}-nhom`,'NB',l,r=>{const k=r.pick(TH_VK),n=r.int(lo,hi),W=r.shuffle([n-4,n-3,n-2,n-1,n+1,n+2,n+3,n+4].filter(v=>v>=1&&v<=hi).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)).slice(0,3));
   return mkTxt(r,{stem:`Nhóm nào có ${n} ${TH_VAT[k]}?`,correct:thRow(k,n),wrongs:W.map(v=>thRow(k,v)),sol:`Đếm số ${TH_VAT[k]} ở từng nhóm; nhóm có ${n} ${TH_VAT[k]} là nhóm cần chọn.`,chk:()=>true})});
 /* Bài 3 */
 T1('nlc','th1-3-chon','NB',3,r=>{const [k1,k2]=r.shuffle(TH_VK).slice(0,2),n=r.int(3,7),P=(a,b)=>thRows([['Hàng trên',k1,a],['Hàng dưới',k2,b]]);
@@ -278,7 +278,7 @@ T1('tln','th1-15-cuoi','TH',15,r=>{const n=r.int(4,9),X=r.pick(TH_TEN),dau=r.cha
   return thTLN(`Một hàng dọc có ${n} bạn. ${X} đứng ${dau?'đầu':'cuối'} hàng. Hỏi có mấy bạn đứng ${dau?'sau':'trước'} ${X}?`,n-1,`Trừ ${X} ra, các bạn còn lại đều đứng ${dau?'sau':'trước'} ${X}: ${n} − 1 = ${n-1} (bạn).`,'bạn')});
 /* Bài 21 */
 T1('nlc','th1-21-tach','NB',21,r=>{const c=r.int(1,9),d=r.int(1,9),n=10*c+d;if(c===d)return T.nlc['th1-21-tach'].gen(r);
-  return mkTxt(r,{stem:`Số ${n} gồm`,correct:`${c} chục và ${d} đơn vị`,wrongs:[`${d} chục và ${c} đơn vị`,`${n} chục`,`${c} đơn vị và ${d} chục`],sol:`${n} gồm ${c} chục và ${d} đơn vị.`,chk:()=>true})});
+  return mkTxt(r,{stem:`Số ${n} gồm`,correct:`${c} chục và ${d} đơn vị`,wrongs:[`${d} chục và ${c} đơn vị`,`${n} chục`,`${c} chục và ${d>1?d-1:d+1} đơn vị`],sol:`${n} gồm ${c} chục và ${d} đơn vị.`,chk:()=>true})});
 /* Bài 23 */
 T1('tln','th1-23-hang','TH',23,r=>{const k=r.int(2,9),dau=r.chance(.5);return thTLN(`${TH1_BANG} Hàng thứ ${k} ${dau?'bắt đầu':'kết thúc'} bằng số nào?`,dau?10*(k-1)+1:10*k,dau?`Mỗi hàng có 10 số; hàng thứ ${k} bắt đầu bằng ${10*(k-1)+1}.`:`Mỗi hàng có 10 số; hàng thứ ${k} kết thúc bằng ${10*k}.`)});
 T1('nlc','th1-23-cot','TH',23,r=>{const u=r.int(1,8),t=r.int(1,8),n=10*t+u,L=a=>a.join(', '),C=r.shuffle([...Array(10)].map((_,i)=>10*i+u).filter(v=>v!==n)).slice(0,3).sort((x,y)=>x-y);
