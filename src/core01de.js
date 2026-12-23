@@ -69,17 +69,17 @@ const deV=(x,y,a)=>`<rect x="${x}" y="${y}" width="${a}" height="${a}" ${DE_F}/>
   deT=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}" ${DE_F}/>`,deG=(x,y,w,h)=>`<path d="M${x} ${y}h${w}l${-w/2} ${-h}z" ${DE_F}/>`;
 /* ba tranh ghép từ hình vuông (v), hình tròn (t), hình tam giác (g), hình chữ nhật; trả về số hình mỗi loại (chỉ hỏi v, t, g) */
 const DE_TRANH={
-  nha:r=>{const w=r.int(2,4),c=r.int(1,3),B=w*36+24;let s=deG(36,62,B+24,46)+deN(48,62,B,84)+deN(48+B/2-13,104,26,42);
-    for(let i=0;i<w;i++)s+=deV(60+i*36,72,22);for(let i=0;i<c;i++)s+=deG(B+84+i*52,122,44,60)+deN(B+101+i*52,122,10,24);s+=deT(20,22,15);const q=r.int(1,3);for(let i=0;i<q;i++)s+=deT(B+100+i*40,26,11);
-    return{ten:'ngôi nhà và hàng cây',svg:thSvg(B+92+c*52+(q>c+1?30:0),150,s,'Tranh ghép hình'),n:{v:w,t:1+q,g:1+c}}},
+  nha:r=>{const w=r.int(2,4),c=r.int(1,3),B=w*36+(w===2?48:24),x0=48+(B-w*36+14)/2;let s=deG(36,62,B+24,46)+deN(48,62,B,84)+deN(48+B/2-13,104,26,42);
+    for(let i=0;i<w;i++)s+=deV(x0+i*36,72,22);for(let i=0;i<c;i++)s+=deG(B+84+i*52,122,44,60)+deN(B+101+i*52,122,10,24);s+=deT(20,22,15);const q=r.int(1,3);for(let i=0;i<q;i++)s+=deT(B+100+i*40,26,11);
+    return{ten:'ngôi nhà và hàng cây',svg:thSvg(B+Math.max(92+c*52,78+q*40),150,s,'Tranh ghép hình'),n:{v:w,t:1+q,g:1+c}}},
   tau:r=>{const k=r.int(2,4);let s=deN(8,50,74,56)+deV(18,58,24)+deG(48,50,28,28)+deT(26,116,10)+deT(64,116,10),v=1,g=1;
     for(let i=0;i<k;i++){const x=100+i*92,u=r.chance(.5);s+=`<line x1="${x-18}" y1="92" x2="${x}" y2="92" stroke="#222" stroke-width="2"/>`+deN(x,58,74,48)+deT(x+18,116,10)+deT(x+56,116,10);
       if(u){s+=deV(x+26,68,24);v++}else{s+=deG(x+20,96,34,28);g++}}
     return{ten:'đoàn tàu',svg:thSvg(100+k*92,130,s,'Tranh ghép hình'),n:{v,t:2+2*k,g}}},
   robot:r=>{const k=r.int(1,3),c=r.int(1,3);let s='';
-    for(let j=0;j<c;j++){const x=8+j*112;s+=deG(x+34,30,30,24)+deV(x+27,30,44)+deT(x+40,46,5)+deT(x+58,46,5)+deN(x+20,78,58,54)+deN(x,82,16,40)+deN(x+82,82,16,40)+deN(x+26,136,18,34)+deN(x+54,136,18,34);
+    for(let j=0;j<c;j++){const x=8+j*112;s+=deG(x+34,30,30,24)+deV(x+27,30,44)+deT(x+40,46,5)+deT(x+58,46,5)+deN(x+16,78,66,42)+deN(x-2,82,14,36)+deN(x+86,82,14,36)+deN(x+26,120,16,36)+deN(x+56,120,16,36);
       for(let i=0;i<k;i++)s+=k===1?deG(x+36,116,26,24):deV(x+27+i*(k===2?26:15),98,k===2?18:13)}
-    return{ten:c>1?'các bạn rô-bốt':'bạn rô-bốt',svg:thSvg(12+c*112,174,s,'Tranh ghép hình'),n:{v:k===1?c:c*(1+k),t:2*c,g:k===1?2*c:c}}}};
+    return{ten:c>1?'các bạn rô-bốt':'bạn rô-bốt',svg:thSvg(12+c*112,160,s,'Tranh ghép hình'),n:{v:k===1?c:c*(1+k),t:2*c,g:k===1?2*c:c}}}};
 function deTranh(id,les){Object.keys(DE_TRANH).forEach(k=>DE1(`${id}-${k}`,2,les,'TH',r=>{let P;do{P=DE_TRANH[k](r)}while(Object.values(P.n).some(x=>x>10));const [a,b]=r.shuffle(['v','t','g']);
   return deTL('Đếm hình',`Quan sát tranh ${P.ten}:<div class="figure">${P.svg}</div>Viết số thích hợp vào chỗ chấm:`,[[.5,`Có ${deCham(3)} ${TH_HTEN[a]}.`],[.5,`Có ${deCham(3)} ${TH_HTEN[b]}.`]],[[[`Có ${P.n[a]} ${TH_HTEN[a]}.`,.5]],[[`Có ${P.n[b]} ${TH_HTEN[b]}.`,.5]]],
     ()=>{const T_=P.svg,c={t:(T_.match(/<circle/g)||[]).length,g:(T_.match(/<path/g)||[]).length,v:[...T_.matchAll(/width="([\d.]+)" height="([\d.]+)" fill/g)].filter(m=>m[1]===m[2]).length};return c[a]===P.n[a]&&c[b]===P.n[b]})}))}
@@ -108,7 +108,7 @@ DE1('de2-lich',9,[34,35,36],'VD',r=>{const i=r.int(1,6),n=r.int(3,20),h=r.int(7,
     [[[`Một tuần có 7 ngày: ${n} + 7 = ${n+7}. ${thThu(i)} tuần sau là ngày ${n+7}.`,.5]],[[`Lan đến lúc ${h} giờ, sau ${d} giờ là ${h+d} giờ.`,.5]]],()=>n+7<=28&&h+d<=12)});
 
 /* ---------- Viết phép tính theo tranh, theo bài toán (Mức 3, 1 điểm) ---------- */
-const deBT=(lead,x,q,pt)=>{const c=thV(...x);return deTL('Bài toán',lead,[[.5,pt],[.5,q.replace('#',deCham(3))]],[[[`${thE(...x)} = ${c}${x[1]==='+'?` (viết ${thE(x[2],'+',x[0])} = ${c} vẫn cho đủ điểm)`:''}`,.5]],[[q.replace('#',`<b>${c}</b>`),.5]]],()=>c>=0)};
+const deBT=(lead,x,q,pt)=>{const c=thV(...x);return deTL('Bài toán',lead,[[.5,pt],[.5,q.replace('#',deCham(3))]],[[[`${thE(...x)} = ${c}${x[1]==='+'&&x[0]!==x[2]?` (viết ${thE(x[2],'+',x[0])} = ${c} vẫn cho đủ điểm)`:''}`,.5]],[[q.replace('#',`<b>${c}</b>`),.5]]],()=>c>=0)};
 DE1('de1-them',3,[10],'VD',r=>{const c=r.int(5,10),b=r.int(2,Math.min(4,c-2)),a=c-b,k=r.pick(TH_VK);
   return deBT(`Viết phép tính thích hợp với tranh rồi trả lời câu hỏi. Có một số ${TH_VAT[k]}, thêm một số ${TH_VAT[k]} nữa. Có tất cả bao nhiêu ${TH_VAT[k]}?${thRows([['Có',k,a],['Thêm',k,b]])}`,[a,'+',b],`Trả lời: Có tất cả # ${TH_VAT[k]}.`,dePT)});
 DE1('de1-bot',3,[11],'VD',r=>{const a=r.int(5,9),b=r.int(2,a-2),k=r.pick(['tao','cam','bong','hoa']);

@@ -68,7 +68,16 @@ const TH_ADD={
   5:{1:[9,68],2:[9,69],3:[9,68],4:[9,68],5:[9,69],6:[9,69],7:[9],8:[9],10:[14,30,68],11:[14,30,35,68],12:[14,30,34,35],13:[14,30,68],15:[17,18,34],16:[17,18,34,35],19:[24,31,35,69],20:[24,31,35,69],21:[24,31,35,69],22:[24,31,35,69],23:[24,31],
      25:[28,29,32,33,35],26:[28,29,32,33],27:[28,29,32,33,35],36:[44,70],37:[44,70],38:[44,70,75],39:[44,70],40:[43,44,70,75],41:[43,44,70,75],42:[43,44],45:[48,54],46:[48,54,72],47:[48,54,72],
      49:[55,71],50:[55,71,75],51:[55,71],52:[54,55,71,75],53:[54,55,71],56:[62,72],57:[62,72],58:[62,72],59:[61,62,73,75],60:[61,62,73,75],63:[66,67,74],64:[66,67,74,75],65:[66,67,74]}};
-function THR(kind,g,id,lv,l,gen){reg(kind,id,thCh(g,l),lv,g===1?r=>{const cu=TH_MX;TH_MX=l>20?100:10;try{return gen(r)}finally{TH_MX=cu}}:gen,{g,hk:thHK(g,l),les:[l,...((TH_ADD[g]||{})[l]||[])],role:'th'})}
+/* Chỉnh cách trình bày chung: tên thứ trong tuần viết như SGK (thứ Hai, Chủ nhật); phương án "Hàng thứ nhất, Băng giấy 1, Cột 1, Lớp 4A…" xếp theo thứ tự tự nhiên */
+const thThuT=s=>s.replace(/([a-zà-ỹ,;:] )Thứ (?=Hai|Ba|Tư|Năm|Sáu|Bảy)/g,'$1thứ ').replace(/([a-zà-ỹ,;:] )chủ nhật/g,'$1Chủ nhật');
+const thThuTu=h=>{const m=/^(?:(?:Hàng|Hình|Băng giấy|Cột|Khối|Tuần|Tổ|Nhóm|Lớp)(?: thứ)? (nhất|hai|ba|tư|\d+)|(?:Lớp )?(\d+[A-E])|(?:Thôn|Xã|Khu rừng|Nhà máy) ([A-E]))$/.exec(h);return!m?null:m[2]||m[3]||String({nhất:1,hai:2,ba:3,tư:4}[m[1]]||m[1]).padStart(3,'0')};
+function thSua(q){
+  const di=x=>{for(const k in x){const v=x[k];if(typeof v==='string'){if(/Thứ |chủ nhật/.test(v))x[k]=thThuT(v)}else if(v&&typeof v==='object')di(v)}};di(q);
+  if(q.kind==='nlc'&&!q.fixed){const K=q.opts.map(thThuTu);if(K.filter(k=>k).length>=3){const I=[0,1,2,3].sort((i,j)=>(K[i]||'~')<(K[j]||'~')?-1:1);q.ans=I.indexOf(q.ans);q.opts=I.map(i=>q.opts[i]);q.fixed=true}}
+  return q}
+/* số lớn nhất đã học đến bài l: phương án nhiễu không vượt quá */
+const thPV=(g,l)=>g===1?(l>20?100:10):g===2?(l>47?1000:100):g===3?(l>58?100000:l>44?10000:1000):g===4&&l<10?100000:Infinity;
+function THR(kind,g,id,lv,l,gen){reg(kind,id,thCh(g,l),lv,r=>{const cu=TH_MX;TH_MX=thPV(g,l);try{return thSua(gen(r))}finally{TH_MX=cu}},{g,hk:thHK(g,l),les:[l,...((TH_ADD[g]||{})[l]||[])],role:'th'})}
 
 /* ---------- số, chữ ---------- */
 const thRd=x=>Math.round(x*1e6)/1e6;
@@ -98,7 +107,7 @@ const TH_DO=[['viên bi','viên'],['quả cam','quả'],['bông hoa','bông'],['
 const thDo=r=>{const [d,u]=r.pick(TH_DO);return{d,u}};
 const TH_THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const thThu=i=>TH_THU[((i%7)+7)%7];
-const thLow=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const thLow=s=>/^Chủ nhật/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
 
 /* ---------- hình vẽ (in đen trắng vẫn rõ) ---------- */
 const TH_VAT={tao:'quả táo',cam:'quả cam',bong:'quả bóng',sao:'ngôi sao',hoa:'bông hoa',ca:'con cá'};
@@ -122,10 +131,11 @@ const thRows=L=>`<div class="thrs">${L.map(([t,k,n])=>`<div>${t}: ${thRow(k,n)}<
 /* đồng hồ kim */
 function thClock(h,m){const c=50;let s=`<circle cx="${c}" cy="${c}" r="45" fill="#fff" stroke="#222" stroke-width="2"/>`;
   for(let i=0;i<60;i++){const a=i*Math.PI/30,r1=i%5?42:39;s+=`<line x1="${(c+r1*Math.sin(a)).toFixed(1)}" y1="${(c-r1*Math.cos(a)).toFixed(1)}" x2="${(c+44*Math.sin(a)).toFixed(1)}" y2="${(c-44*Math.cos(a)).toFixed(1)}" stroke="#222" stroke-width="${i%5?0.6:1.4}"/>`}
-  for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${(c+31*Math.sin(a)).toFixed(1)}" y="${(c-31*Math.cos(a)+4).toFixed(1)}" font-size="11" text-anchor="middle">${i}</text>`}
   const ha=((h%12)+m/60)*Math.PI/6,ma=m*Math.PI/30;
   s+=`<line x1="${c}" y1="${c}" x2="${(c+21*Math.sin(ha)).toFixed(1)}" y2="${(c-21*Math.cos(ha)).toFixed(1)}" stroke="#222" stroke-width="3.6" stroke-linecap="round"/>`;
-  s+=`<line x1="${c}" y1="${c}" x2="${(c+34*Math.sin(ma)).toFixed(1)}" y2="${(c-34*Math.cos(ma)).toFixed(1)}" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="2.6" fill="#222"/>`;
+  s+=`<line x1="${c}" y1="${c}" x2="${(c+39*Math.sin(ma)).toFixed(1)}" y2="${(c-39*Math.cos(ma)).toFixed(1)}" stroke="#222" stroke-width="2" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="2.6" fill="#222"/>`;
+  /* số vẽ sau, có viền trắng để kim không che mất số */
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6,t=`x="${(c+31*Math.sin(a)).toFixed(1)}" y="${(c-31*Math.cos(a)+4).toFixed(1)}" font-size="11" text-anchor="middle"`;s+=`<text ${t} stroke="#fff" stroke-width="3" fill="#fff">${i}</text><text ${t}>${i}</text>`}
   return thSvg(100,100,s,'Đồng hồ')}
 /* que tính: ch bó một chục, dv que rời */
 function thQue(ch,dv){let s='',x=4;
@@ -168,13 +178,13 @@ function thHinh(arr){let x=4,s='';const F='fill="#f3f3f3" stroke="#222" stroke-w
 const TH_HTEN={v:'hình vuông',t:'hình tròn',g:'hình tam giác',n:'hình chữ nhật'};
 /* băng giấy chia ô: lens[i] ô, đánh số 1, 2, 3… */
 function thBang(lens){const u=18,W=Math.max(...lens)*u+30;let s='';
-  lens.forEach((n,i)=>{const y=6+i*28;s+=`<text x="8" y="${y+14}" font-size="12">${i+1}</text>`;for(let j=0;j<n;j++)s+=`<rect x="${22+j*u}" y="${y}" width="${u}" height="18" fill="#f3f3f3" stroke="#222" stroke-width="1"/>`});
+  lens.forEach((n,i)=>{const y=6+i*28;if(lens.length>1)s+=`<text x="8" y="${y+14}" font-size="12">${i+1}</text>`;for(let j=0;j<n;j++)s+=`<rect x="${22+j*u}" y="${y}" width="${u}" height="18" fill="#f3f3f3" stroke="#222" stroke-width="1"/>`});
   return thSvg(W,lens.length*28+6,s,'Băng giấy')}
 /* bảng số liệu (kiểm đếm, biểu đồ tranh) */
 const thTab=(h,rows)=>`<table class="dt"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 
 /* ---------- câu hỏi ---------- */
-/* TH_MX: phương án nhiễu lớn nhất được phép; THR đặt là 10 ở học kì I lớp 1 (chưa học số có hai chữ số), 100 ở học kì II (học các số đến 100) */
+/* TH_MX: phương án nhiễu lớn nhất được phép; THR đặt theo thPV (lớp 1 học kì I là 10, học kì II là 100; lớp 2, 3, 4 theo bài) */
 let TH_MX=Infinity;
 const thNum=(r,o)=>mkNum(r,Object.assign({f:thN,ok:c=>c>=0&&c<=TH_MX},o));
 const thDS=(r,stem,items,chk)=>mkDS(r,{stem,items,chk:chk||(()=>true)});
@@ -191,7 +201,7 @@ const TH_WP={
     {ok:(a,b)=>a+b<=100,f:(a,b,[X,Y],O)=>({s:`${X} có ${a} ${O.d}, ${Y} có ${b} ${O.d}. Hỏi cả hai bạn có tất cả bao nhiêu ${O.d}?`,q:`Cả hai bạn có số ${O.d} là`,u:O.u,n:O.d})},
     {ok:(a,b)=>a+b<=100,f:(a,b,[X],O)=>({s:`${X} có ${a} ${O.d}. Mẹ cho ${X} thêm ${b} ${O.d}. Hỏi ${X} có tất cả bao nhiêu ${O.d}?`,q:`${X} có tất cả số ${O.d} là`,u:O.u,n:O.d})},
     {ok:(a,b)=>a+b<=40,f:(a,b)=>({s:`Trên cành có ${a} con chim, có thêm ${b} con chim bay đến. Hỏi trên cành có tất cả bao nhiêu con chim?`,q:'Trên cành có tất cả số con chim là',u:'con',n:'con chim'})},
-    {ok:(a,b)=>a>=3&&b>=3&&a+b<=45,f:(a,b)=>({s:`Lớp em có ${a} bạn nam và ${b} bạn nữ. Hỏi lớp em có tất cả bao nhiêu bạn?`,q:'Lớp em có tất cả số bạn là',u:'bạn',n:'bạn'})},
+    {ok:(a,b)=>a>=2&&b>=2&&(a+b<=12||a+b>=20)&&a+b<=45,f:(a,b)=>{const L=a+b<20?'Nhóm':'Lớp';return{s:`${L} em có ${a} bạn nam và ${b} bạn nữ. Hỏi ${thLow(L)} em có tất cả bao nhiêu bạn?`,q:`${L} em có tất cả số bạn là`,u:'bạn',n:'bạn'}}},
     {ok:(a,b)=>a+b<=60,f:(a,b)=>({s:`Bến xe có ${a} ô tô, có thêm ${b} ô tô vào bến. Hỏi bến xe có tất cả bao nhiêu ô tô?`,q:'Bến xe có tất cả số ô tô là',u:'ô tô',n:'ô tô'})},
     {ok:(a,b)=>a+b<=100,f:(a,b)=>({s:`Vườn nhà bác Tư có ${a} cây cam và ${b} cây bưởi. Hỏi vườn nhà bác Tư có tất cả bao nhiêu cây cam và cây bưởi?`,q:'Vườn nhà bác Tư có tất cả số cây là',u:'cây',n:'cây'})},
     {ok:(a,b)=>a>=20&&b>=20&&a<20000,f:(a,b)=>({s:`Thư viện trường có ${thN(a)} quyển truyện tranh và ${thN(b)} quyển sách khoa học. Hỏi thư viện có tất cả bao nhiêu quyển truyện tranh và sách khoa học?`,q:'Thư viện có tất cả số quyển là',u:'quyển',n:'quyển'})},
@@ -208,7 +218,7 @@ const TH_WP={
     {ok:(a,b)=>a<=100,f:(a,b)=>({s:`Có ${a} quả bóng, trong đó có ${b} quả bóng xanh, còn lại là bóng đỏ. Hỏi có bao nhiêu quả bóng đỏ?`,q:'Số quả bóng đỏ là',u:'quả',n:'quả bóng đỏ'})},
     {ok:(a,b)=>a<=60,f:(a,b)=>({s:`Bến xe có ${a} ô tô, sau đó có ${b} ô tô rời bến. Hỏi bến xe còn lại bao nhiêu ô tô?`,q:'Bến xe còn lại số ô tô là',u:'ô tô',n:'ô tô'})},
     {ok:(a,b)=>a<=100,f:(a,b)=>({s:`Mẹ hái được ${a} quả cam, mẹ đã biếu bà ${b} quả cam. Hỏi mẹ còn lại bao nhiêu quả cam?`,q:'Mẹ còn lại số quả cam là',u:'quả',n:'quả cam'})},
-    {ok:(a,b)=>a>=3&&b>=1&&a<=45&&a-b>=2,f:(a,b)=>({s:`Lớp em có ${a} bạn, trong đó có ${b} bạn nữ. Hỏi lớp em có bao nhiêu bạn nam?`,q:'Lớp em có số bạn nam là',u:'bạn',n:'bạn nam'})},
+    {ok:(a,b)=>a>=3&&b>=2&&(a<=12||a>=20)&&a<=45&&a-b>=2,f:(a,b)=>{const L=a<20?'Nhóm':'Lớp';return{s:`${L} em có ${a} bạn, trong đó có ${b} bạn nữ. Hỏi ${thLow(L)} em có bao nhiêu bạn nam?`,q:`${L} em có số bạn nam là`,u:'bạn',n:'bạn nam'}}},
     {kg:1,ok:(a,b)=>a>=30&&a<50000,f:(a,b)=>({s:`Một cửa hàng có ${thN(a)} kg đường, đã bán được ${thN(b)} kg đường. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam đường?`,q:'Cửa hàng còn lại số ki-lô-gam đường là',u:'kg',n:'kg đường'})},
     {ok:(a,b)=>a>=100&&a<20000,f:(a,b)=>({s:`Thư viện có ${thN(a)} quyển sách, các bạn học sinh đã mượn ${thN(b)} quyển. Hỏi thư viện còn lại bao nhiêu quyển sách?`,q:'Thư viện còn lại số quyển sách là',u:'quyển',n:'quyển sách'})},
     {ok:(a,b)=>a>=1000,f:(a,b)=>({s:`Một nhà máy phải làm ${thN(a)} sản phẩm, đã làm được ${thN(b)} sản phẩm. Hỏi nhà máy còn phải làm bao nhiêu sản phẩm nữa?`,q:'Nhà máy còn phải làm số sản phẩm là',u:'sản phẩm',n:'sản phẩm'})},
@@ -223,7 +233,7 @@ const thGiai=(g,w)=>g===1?[`Phép tính: ${thE(w.a,w.op,w.b)} = ${thN(w.c)}.`,`�
   :[`${w.q}:`,`${thE(w.a,w.op,w.b)} = ${thN(w.c)} (${w.u})`,`Đáp số: ${thN(w.c)} ${w.n}.`];
 
 /* Họ 12 dạng cho một bài phép cộng/trừ. gen(r) → [a, op, b] hợp với bài (tự kiểm qua o.ok).
-   o.max: kết quả lớn nhất cho phép; o.dat: phần tự luận "Đặt tính rồi tính"; o.lv: mức độ thay cho mặc định. */
+   o.cong: chưa học phép trừ (lớp 1 Bài 10); o.max: kết quả lớn nhất cho phép; o.dat: phần tự luận "Đặt tính rồi tính"; o.lv: mức độ thay cho mặc định. */
 /* Một bài toán gốc {q, a, u, w, s} thành câu trắc nghiệm (đuôi suf) và câu trả lời ngắn (đuôi suf + t), chung cờ cap; đáp số chữ hoặc o có n: chỉ trắc nghiệm; o có t: chỉ trả lời ngắn */
 function thCapR(g,p,l,suf,lv,f,o=''){const P=r=>{for(let i=0;i<300;i++){const x=f(r);if(x)return x}throw new Error('thCapR '+p+'-'+suf)},str=typeof P(new RNG('mau|'+p+suf)).a==='string',hai=!str&&!o;
   const R=(kind,id,fn)=>{THR(kind,g,id,lv,l,fn);if(hai)T[kind][id].cap=`${p}-${suf}`};
@@ -237,17 +247,17 @@ function thAri(g,p,l,gen,o={}){
   const ok=o.ok||(()=>true),MX=o.max||100;
   const G=r=>{for(let i=0;i<300;i++){const x=gen(r);if(x&&thV(...x)>=0&&thV(...x)<=MX&&ok(...x))return x}throw new Error('thAri '+p)};
   const Gs=(r,k)=>{const out=[],seen=new Set();for(let i=0;i<400&&out.length<k;i++){const x=G(r),e=thE(...x);if(!seen.has(e)){seen.add(e);out.push(x)}}if(out.length<k)throw new Error('thAri thiếu '+p);return out};
-  const Gw=r=>{for(let i=0;i<300;i++){const x=G(r);if(x[0]>=1&&x[2]>=1)return x}return G(r)};/* bài toán có lời văn: không có số 0 */
+  const Gw=r=>{for(let i=0;i<300;i++){const x=G(r);if(x[0]>=1&&x[2]>=1&&(x[1]!=='−'||x[0]>x[2]))return x}return G(r)};/* bài toán có lời văn: không có số 0, không còn 0 */
   const near=(a,op,b,c)=>[c+1,c-1,c+10,c-10,c+2,c-2,op==='+'?Math.abs(a-b):a+b,...(c>=1000?[c+100,c-100,c+1000,c-1000]:[]),...(Number.isInteger(c)?[]:[c+.1,c-.1])].map(thRd).filter(v=>v>=0&&v!==c&&(MX>10||v<=10));
   const okV=v=>v>=0&&v<=TH_MX&&(MX>10||v<=10);/* bài trong phạm vi 10: phương án nhiễu cũng không quá 10 (học kì I lớp 1 chưa học số có hai chữ số) */
   const R=(kind,suf,lv,f)=>THR(kind,g,`${p}-${suf}`,(o.lv&&o.lv[suf])||lv,l,f);
   R('nlc','kq','NB',r=>{const [a,op,b]=G(r),c=thV(a,op,b);
     return thNum(r,{stem:`Kết quả của phép tính ${thE(a,op,b)} là`,correct:c,ok:okV,cands:near(a,op,b,c),sol:`${thE(a,op,b)} = ${thN(c)}.`,chk:()=>thV(a,op,b)===c})});
   R('tln','o','TH',r=>{const [a,op,b]=G(r),c=thV(a,op,b);
-    return thTLN(`Số thích hợp điền vào ô trống: ${thN(a)} ${op} □ = ${thN(c)}`,b,op==='+'?`${thN(c)} − ${thN(a)} = ${thN(b)}, vậy ${thE(a,op,b)} = ${thN(c)}. Số cần điền là ${thN(b)}.`:`${thN(a)} − ${thN(c)} = ${thN(b)}, vậy ${thE(a,op,b)} = ${thN(c)}. Số cần điền là ${thN(b)}.`,'',()=>thV(a,op,b)===c)});
+    return thTLN(`Số thích hợp điền vào ô trống: ${thN(a)} ${op} □ = ${thN(c)}`,b,o.cong?`${thE(a,op,b)} = ${thN(c)}. Số cần điền là ${thN(b)}.`:op==='+'?`${thN(c)} − ${thN(a)} = ${thN(b)}, vậy ${thE(a,op,b)} = ${thN(c)}. Số cần điền là ${thN(b)}.`:`${thN(a)} − ${thN(c)} = ${thN(b)}, vậy ${thE(a,op,b)} = ${thN(c)}. Số cần điền là ${thN(b)}.`,'',()=>thV(a,op,b)===c)});
   R('nlc','o1','TH',r=>{const [a,op,b]=G(r),c=thV(a,op,b);
     return thNum(r,{stem:`Số thích hợp điền vào ô trống: □ ${op} ${thN(b)} = ${thN(c)}`,correct:a,ok:okV,cands:[c,b,a+1,a-1,a+10,a-10,op==='+'?c+b:Math.abs(c-b)].filter(v=>v!==a),
-      sol:op==='+'?`${thN(c)} − ${thN(b)} = ${thN(a)}, vậy ${thE(a,op,b)} = ${thN(c)}.`:`${thN(c)} + ${thN(b)} = ${thN(a)}, vậy ${thE(a,op,b)} = ${thN(c)}.`,chk:()=>thV(a,op,b)===c})});
+      sol:o.cong?`${thE(a,op,b)} = ${thN(c)}. Số cần điền là ${thN(a)}.`:op==='+'?`${thN(c)} − ${thN(b)} = ${thN(a)}, vậy ${thE(a,op,b)} = ${thN(c)}.`:`${thN(c)} + ${thN(b)} = ${thN(a)}, vậy ${thE(a,op,b)} = ${thN(c)}.`,chk:()=>thV(a,op,b)===c})});
   R('ds','ds','NB',r=>{const X=Gs(r,4);
     return thDS(r,'Mỗi phép tính sau đúng hay sai?',X.map(([a,op,b])=>{const c=thV(a,op,b),w=r.pick([c+1,c-1,c+10,c+2].filter(v=>okV(v)&&v!==c));
       return{t:`${thE(a,op,b)} = ${thN(c)}`,f:`${thE(a,op,b)} = ${thN(w)}`,why:`${thE(a,op,b)} = ${thN(c)}.`,whyF:`${thE(a,op,b)} = ${thN(c)}, không phải ${thN(w)}.`}}))});
@@ -266,7 +276,7 @@ function thAri(g,p,l,gen,o={}){
   R('tln','lv','TH',r=>{const [a,op,b]=Gw(r),w=thWP(r,a,op,b,g);
     return thTLN(w.s,w.c,thGiai(g,w).join(' '),w.u,()=>thV(a,op,b)===w.c)});
   R('nlc','pt','TH',r=>{const [a,op,b]=Gw(r),w=thWP(r,a,op,b,g),c=w.c,o2=op==='+'?'−':'+';
-    const W=[o2==='−'&&a>=b?`${thE(a,'−',b)} = ${thN(a-b)}`:null,o2==='+'?`${thE(a,'+',b)} = ${thN(okV(a+b)?a+b:c)}`:null,okV(c+1)?`${thE(a,op,b)} = ${thN(c+1)}`:null,c>=1?`${thE(a,op,b)} = ${thN(c-1)}`:null,MX>10&&okV(c+10)?`${thE(a,op,b)} = ${thN(c+10)}`:null,...[c+2,c-2,c+3,c-3].filter(okV).map(v=>`${thE(a,op,b)} = ${thN(v)}`)].filter(Boolean);
+    const W=[!o.cong&&o2==='−'&&a>=b?`${thE(a,'−',b)} = ${thN(a-b)}`:null,o2==='+'?`${thE(a,'+',b)} = ${thN(okV(a+b)?a+b:c)}`:null,...(c>=1000?[c+1000,c-1000,c+100,c-100,c+10,c-10]:c>=100?[c+100,c-10,c+10,c-100,c+1]:MX>10&&c>10?[c+10,c-10,c+1,c-1,c+2,c-2]:[c+1,c-1,c+2,c-2,c+3,c-3]).filter(okV).map(v=>`${thE(a,op,b)} = ${thN(v)}`)].filter(Boolean);
     return mkTxt(r,{stem:`${w.s} Phép tính đúng để giải bài toán là`,correct:`${thE(a,op,b)} = ${thN(c)}`,wrongs:W,sol:thGiai(g,w).join(' '),chk:()=>thV(a,op,b)===c})});
   R('tl','tl','VD',r=>{const X=Gs(r,3).concat([Gw(r)]),[a,op,b]=X[3],w=thWP(r,a,op,b,g),R3=X.slice(0,3);
     return thTL('Tính và giải toán',[`${o.dat?'Đặt tính rồi tính':'Tính'}: ${R3.map(x=>thE(...x)).join(';   ')}.`,g===1?`${w.s}<br>Viết phép tính thích hợp và trả lời.`:w.s],
@@ -279,6 +289,7 @@ function thAri(g,p,l,gen,o={}){
     throw new Error('thAri chuoi '+p)});
   R('nlc','gd','TH',r=>{for(let i=0;i<300;i++){const [a,op,b]=G(r),c=thV(a,op,b),[x,y,z]=op==='+'?[a,b,c]:[c,b,a];/* x + y = z */
       if(x===y||x<1||y<1)continue;
+      if(o.cong){const S=`${thN(y)} + ${thN(x)} = ${thN(z)}`;return mkTxt(r,{stem:`Với ba số ${[x,y,z].map(thN).join(', ')}, phép tính nào dưới đây đúng?`,correct:S,wrongs:[`${thN(x)} + ${thN(z)} = ${thN(y)}`,`${thN(z)} + ${thN(y)} = ${thN(x)}`,`${thN(z)} + ${thN(x)} = ${thN(y)}`],sol:`${S}; các phép tính còn lại sai.`,chk:()=>thRd(x+y)===z})}
       const C=r.pick([`${thN(y)} + ${thN(x)} = ${thN(z)}`,`${thN(z)} − ${thN(x)} = ${thN(y)}`,`${thN(z)} − ${thN(y)} = ${thN(x)}`]);
       return mkTxt(r,{stem:`Với ba số ${[x,y,z].map(thN).join([x,y,z].every(Number.isInteger)?', ':'; ')}, phép tính nào dưới đây đúng?`,correct:C,wrongs:[`${thN(x)} + ${thN(z)} = ${thN(y)}`,`${thN(x)} − ${thN(y)} = ${thN(z)}`,`${thN(y)} − ${thN(z)} = ${thN(x)}`,`${thN(z)} + ${thN(y)} = ${thN(x)}`],
         sol:`${thN(x)} + ${thN(y)} = ${thN(z)} nên ${thN(y)} + ${thN(x)} = ${thN(z)}; ${thN(z)} − ${thN(x)} = ${thN(y)}; ${thN(z)} − ${thN(y)} = ${thN(x)}.`,chk:()=>thRd(x+y)===z})}
@@ -303,7 +314,7 @@ function thSS(g,p,l,lo,hi,st){st=st||1;
   const P=r=>lo+st*r.int(0,Math.floor((hi-lo)/st)),D=(r,k)=>{const s=new Set();for(let i=0;s.size<k&&i<500;i++)s.add(P(r));if(s.size<k)throw new Error('thSS '+p);return r.shuffle([...s])};
   const sg=(a,b)=>a>b?'&gt;':a<b?'&lt;':'=';
   const R=(kind,suf,lv,f)=>THR(kind,g,`${p}-${suf}`,lv,l,f);
-  R('ds','ds','NB',r=>{const items=[];const used=new Set();while(items.length<4){const a=P(r),b=r.chance(.2)?a:P(r),k=a+'|'+b;if(used.has(k))continue;used.add(k);
+  R('ds','ds','NB',r=>{const items=[];const used=new Set();let bg=0;/* nhiều nhất một cặp bằng nhau */while(items.length<4){const a=P(r),b=r.chance(.2)?a:P(r),k=a+'|'+b;if(used.has(k)||a===b&&bg++)continue;used.add(k);
       const w=a===b?r.pick(['&gt;','&lt;']):a>b?r.pick(['&lt;','=']):r.pick(['&gt;','=']);
       items.push({t:`${thN(a)} ${sg(a,b)} ${thN(b)}`,f:`${thN(a)} ${w} ${thN(b)}`,why:`${thN(a)} ${sg(a,b)} ${thN(b)}.`})}
     return thDS(r,'Mỗi cách viết sau đúng hay sai?',items)});
@@ -314,14 +325,16 @@ function thSS(g,p,l,lo,hi,st){st=st||1;
   R('nlc','xep','TH',r=>{const X=D(r,4),up=r.chance(.5),S=[...X].sort((a,b)=>up?a-b:b-a),f=a=>a.map(thN).join('; ');
     const W=[f([...S].reverse()),f([S[1],S[0],S[2],S[3]]),f([S[0],S[2],S[1],S[3]]),f([S[0],S[1],S[3],S[2]])];
     return mkTxt(r,{stem:`Các số ${X.map(thN).join(', ')} được sắp xếp theo thứ tự từ ${up?'bé đến lớn':'lớn đến bé'} là`,correct:f(S),wrongs:W,sol:`Theo thứ tự từ ${up?'bé đến lớn':'lớn đến bé'}: ${f(S)}.`,chk:()=>true})});
-  R('tln','dem','TH',r=>{const X=D(r,6),k=P(r),big=r.chance(.5),c=X.filter(x=>big?x>k:x<k).length;
+  R('tln','dem','TH',r=>{const X=D(r,6),big=r.chance(.5);let k,c=0;for(let i=0;i<60&&!c;i++){k=P(r);c=X.filter(x=>big?x>k:x<k).length}
     return thTLN(`Trong các số ${X.map(thN).join(', ')}, có bao nhiêu số ${big?'lớn':'bé'} hơn ${thN(k)}?`,c,c?`Các số ${big?'lớn':'bé'} hơn ${thN(k)}: ${X.filter(x=>big?x>k:x<k).map(thN).join(', ')}. Có ${c} số.`:`Không có số nào ${big?'lớn':'bé'} hơn ${thN(k)}.`,'',()=>true)});
   R('tln','giua','TH',r=>{for(;;){const a=P(r),b=P(r);if(b-a<2*st||b-a>8*st)continue;const c=(b-a)/st-1;
       return thTLN(`Có bao nhiêu số ${st===10?'tròn chục ':st===100?'tròn trăm ':''}lớn hơn ${thN(a)} và bé hơn ${thN(b)}?`,c,`Đó là các số ${Array.from({length:c},(_,i)=>thN(a+st*(i+1))).join(', ')}. Có ${c} số.`,'',()=>c>=1)}});
-  R('nlc','lv','TH',r=>{const [X,Y,Z]=thTen(r,3),O=thDo(r);let v=D(r,3);for(let i=0;i<50&&v.includes(0);i++)v=D(r,3);if(v.includes(0))v=v.map(x=>x||st);const big=r.chance(.5),k=v.indexOf(big?Math.max(...v):Math.min(...v)),N=[X,Y,Z];
+  R('nlc','lv','TH',r=>{if(hi>100){const [L,vb,u]=r.pick(hi<1000?[['Khối','quyên góp được','quyển sách'],['Thôn','trồng được','cây']]:[['Khu rừng','có','cây'],['Nhà máy','làm được','sản phẩm'],...(hi<1e5?[['Xã','trồng được','cây']]:[])]),N=(L==='Khối'?r.pick([[1,2,3],[3,4,5]]):['A','B','C']).map(x=>`${L} ${x}`),v=D(r,3),big=r.chance(.5),k=v.indexOf(big?Math.max(...v):Math.min(...v));
+      return mkTxt(r,{stem:`${N.map((n,i)=>`${i?thLow(n):n} ${vb} ${thN(v[i])} ${u}`).join(', ')}. ${L} nào ${vb} ${big?'nhiều':'ít'} ${u} nhất?`,correct:N[k],wrongs:[...N.filter((_,i)=>i!==k),`Ba ${thLow(L)} ${vb} số ${u} bằng nhau`],sol:`So sánh ${v.map(thN).join('; ')}: số ${big?'lớn':'bé'} nhất là ${thN(v[k])}, của ${thLow(N[k])}.`,chk:()=>true})}
+    const [X,Y,Z]=thTen(r,3),O=thDo(r);let v=D(r,3);for(let i=0;i<50&&v.includes(0);i++)v=D(r,3);if(v.includes(0))v=v.map(x=>x||st);const big=r.chance(.5),k=v.indexOf(big?Math.max(...v):Math.min(...v)),N=[X,Y,Z];
     return mkTxt(r,{stem:`${X} có ${thN(v[0])} ${O.d}, ${Y} có ${thN(v[1])} ${O.d}, ${Z} có ${thN(v[2])} ${O.d}. Bạn nào có ${big?'nhiều':'ít'} ${O.d} nhất?`,correct:N[k],wrongs:[...N.filter((_,i)=>i!==k),'Ba bạn có số '+O.d+' bằng nhau'],
       sol:`So sánh ${v.map(thN).join(', ')}: số ${big?'lớn':'bé'} nhất là ${thN(v[k])} nên ${N[k]} có ${big?'nhiều':'ít'} ${O.d} nhất.`,chk:()=>true})});
-  R('tl','tl','TH',r=>{const pr=[];const used=new Set();while(pr.length<4){const a=P(r),b=r.chance(.15)?a:P(r);if(used.has(a+'|'+b))continue;used.add(a+'|'+b);pr.push([a,b])}
+  R('tl','tl','TH',r=>{const pr=[];const used=new Set();let bg=0;while(pr.length<4){const a=P(r),b=r.chance(.15)?a:P(r);if(used.has(a+'|'+b)||a===b&&bg++)continue;used.add(a+'|'+b);pr.push([a,b])}
     const X=D(r,4),S=[...X].sort((a,b)=>a-b);
     return thTL('So sánh số',[`Điền dấu &gt;, &lt;, = vào chỗ chấm: ${pr.map(([a,b])=>`${thN(a)} … ${thN(b)}`).join(';   ')}.`,`Sắp xếp các số ${X.map(thN).join(', ')} theo thứ tự từ bé đến lớn.`],
       [pr.map(([a,b])=>`${thN(a)} ${sg(a,b)} ${thN(b)}`).join('; ')+'.',`${S.map(thN).join('; ')}.`])});
@@ -360,20 +373,21 @@ function thDocSo(g,p,l,lo,hi){
     const V=r.shuffle([...X]),Y=V.filter(n=>dg(n)===d),c=Y.length;if(V.length<6||c<2||c>5)return;
     return{q:`Trong các số ${V.join('; ')}, có bao nhiêu số có chữ số hàng ${h} là ${d}?`,a:c,w:thGanN(c,6),s:`Các số có chữ số hàng ${h} là ${d}: ${Y.join('; ')}. Có ${c} số.`}});
   thCapR(g,p,l,'the','VD',r=>{const D3=thKhac(r,3,()=>r.int(1,9)),S=[...D3].sort((a,b)=>a-b),lon=r.chance(.5),k=hi>=100?3:2,Z=lon?[...S].reverse():S,v=+Z.slice(0,k).join('');
-    return{q:`Có ba tấm thẻ ghi các số ${D3.join(', ')}. Lấy ${k===3?'cả ba thẻ':'hai trong ba thẻ'} ghép thành một số có ${k===3?'ba':'hai'} chữ số. Số ${lon?'lớn':'bé'} nhất ghép được là số nào?`,a:v,w:[+(lon?S:[...S].reverse()).slice(0,k).join(''),+[Z[1],Z[0],Z[2]].slice(0,k).join(''),+[Z[0],Z[2],Z[1]].slice(0,k).join('')],s:`Chọn chữ số ${lon?'lớn':'bé'} nhất cho hàng ${k===3?'trăm':'chục'}, rồi đến các hàng tiếp theo: số ${lon?'lớn':'bé'} nhất ghép được là ${v}.`}});
+    return{q:`Có ba tấm thẻ ghi các số ${D3.join(', ')}. Lấy ${k===3?'cả ba thẻ':'hai trong ba thẻ'} ghép thành một số có ${k===3?'ba':'hai'} chữ số. Số ${lon?'lớn':'bé'} nhất ghép được là số nào?`,a:v,w:[+(lon?S:[...S].reverse()).slice(0,k).join(''),+[Z[1],Z[0],Z[2]].slice(0,k).join(''),+[Z[0],Z[2],Z[1]].slice(0,k).join('')],s:`Chọn chữ số ${lon?'lớn':'bé'} nhất cho hàng ${k===3?'trăm, rồi đến hàng chục, hàng đơn vị':'chục, rồi đến hàng đơn vị'}: số ${lon?'lớn':'bé'} nhất ghép được là ${v}.`}});
 }
 
 /* Bảng nhân k (op '×') hoặc bảng chia k (op ':'), lớp 2 */
 function thBangNC(g,p,l,k,op){
   const R=(kind,suf,lv,f)=>THR(kind,g,`${p}-${suf}`,lv,l,f);
-  const G=r=>{const n=r.int(1,10);return op==='×'?(r.chance(.75)?[k,n]:[n,k]):[k*n,k]};/* [a, b] */
+  /* phép nhân viết theo đúng bảng (k × n); từ lớp 3 mới có thêm n × k thuộc bảng đã học, và không dùng ở câu mức 1 */
+  const G=(r,co)=>{const n=r.int(1,10);return op==='×'?(!co&&g>2&&(n===2||n===5||n>2&&n<k)&&r.chance(.4)?[n,k]:[k,n]):[k*n,k]};/* [a, b] */
   const E=([a,b])=>`${a} ${op} ${b}`,V=([a,b])=>op==='×'?a*b:a/b;
-  const Gs=(r,m)=>{const out=[],s=new Set();for(let i=0;i<300&&out.length<m;i++){const x=G(r);if(!s.has(E(x))){s.add(E(x));out.push(x)}}return out};
-  R('nlc','kq','NB',r=>{const x=G(r),c=V(x);return thNum(r,{stem:`${E(x)} = ?`,correct:c,cands:[c+k,c-k,c+1,c-1,op==='×'?x[0]+x[1]:x[0]-x[1]],sol:`${E(x)} = ${c}.`,chk:()=>true})});
+  const Gs=(r,m,co)=>{const out=[],s=new Set();for(let i=0;i<300&&out.length<m;i++){const x=G(r,co);if(!s.has(E(x))){s.add(E(x));out.push(x)}}return out};
+  R('nlc','kq','NB',r=>{const x=G(r,1),c=V(x);return thNum(r,{stem:`${E(x)} = ?`,correct:c,cands:[c+k,c-k,c+1,c-1,op==='×'?x[0]+x[1]:x[0]-x[1]],sol:`${E(x)} = ${c}.`,chk:()=>true})});
   R('tln','o','TH',r=>{const x=G(r),c=V(x),i=op==='×'?(x[0]===k?1:0):0,miss=x[i];
     const st=i===1?`${x[0]} ${op} □ = ${c}`:`□ ${op} ${x[1]} = ${c}`;
     return thTLN(`Số thích hợp điền vào ô trống: ${st}`,miss,`Vì ${E(x)} = ${c} nên số cần điền là ${miss}.`)});
-  R('ds','ds','NB',r=>{const X=Gs(r,4);return thDS(r,'Mỗi phép tính sau đúng hay sai?',X.map(x=>{const c=V(x),w=r.pick([c+k,c-k,c+1].filter(v=>v>0&&v!==c));return{t:`${E(x)} = ${c}`,f:`${E(x)} = ${w}`,why:`${E(x)} = ${c}.`}}))});
+  R('ds','ds','NB',r=>{const X=Gs(r,4,1);return thDS(r,'Mỗi phép tính sau đúng hay sai?',X.map(x=>{const c=V(x),w=r.pick([c+k,c-k,c+1].filter(v=>v>0&&v!==c));return{t:`${E(x)} = ${c}`,f:`${E(x)} = ${w}`,why:`${E(x)} = ${c}.`}}))});
   R('nlc','max','TH',r=>{let X;for(let i=0;i<60;i++){X=Gs(r,4);if(new Set(X.map(V)).size===4)break}if(new Set(X.map(V)).size<4)throw new Error('thBang max');
     const v=X.map(V),j=v.indexOf(Math.max(...v));return mkTxt(r,{stem:'Phép tính nào có kết quả lớn nhất?',correct:E(X[j]),wrongs:X.filter((_,i)=>i!==j).map(E),sol:X.map(x=>`${E(x)} = ${V(x)}`).join('; ')+'.',chk:()=>true})});
   R('ds','ss','TH',r=>{const X=Gs(r,4);return thDS(r,'Điền dấu &gt;, &lt;, = : mỗi khẳng định sau đúng hay sai?',X.map(x=>{const c=V(x),m=Math.max(0,c+r.pick([-2,-1,0,1,2])),sg=c>m?'&gt;':c<m?'&lt;':'=',wg=sg==='='?r.pick(['&gt;','&lt;']):sg==='&gt;'?'&lt;':'&gt;';
@@ -389,15 +403,15 @@ function thBangNC(g,p,l,k,op){
       :[['Mỗi bàn tay có 5 ngón','bàn tay','ngón tay'],['Mỗi hộp có 5 cái bánh','hộp','cái bánh'],['Mỗi bó có 5 bông hoa','bó','bông hoa'],['Mỗi túi có 5 kg gạo','túi','kg gạo']];
     const W=r=>{const [t,a,b]=r.pick(CT),n=r.int(2,10);return{s:`${t}. Hỏi ${n} ${a} có bao nhiêu ${b.replace('kg gạo','ki-lô-gam gạo')}?`,n,a,b,c:k*n}};
     R('tln','lv','TH',r=>{const w=W(r);return thTLN(w.s,w.c,`${w.n} ${w.a} có số ${w.b.replace('kg ','ki-lô-gam ')} là: ${k} × ${w.n} = ${w.c} (${w.b.split(' ')[0]}).`,w.b.split(' ')[0],()=>w.c===k*w.n)});
-    R('nlc','pt','TH',r=>{const w=W(r);return mkTxt(r,{stem:`${w.s} Phép tính đúng là`,correct:`${k} × ${w.n} = ${w.c}`,wrongs:[`${k} + ${w.n} = ${k+w.n}`,`${k} × ${w.n} = ${w.c+k}`,`${w.n} − ${k} = ${w.n-k}`,`${k} × ${w.n} = ${w.c-1}`].filter(s=>!/= −|−\d+ = −/.test(s)),sol:`Lấy ${k} được ${w.n} lần: ${k} × ${w.n} = ${w.c}.`,chk:()=>true})});
+    R('nlc','pt','TH',r=>{const w=W(r);return mkTxt(r,{stem:`${w.s} Phép tính đúng là`,correct:`${k} × ${w.n} = ${w.c}`,wrongs:[k+w.n===w.c?'':`${k} + ${w.n} = ${k+w.n}`,`${k} × ${w.n} = ${w.c+k}`,w.n>k?`${w.n} − ${k} = ${w.n-k}`:'',`${k} × ${w.n} = ${w.c-1}`,`${k} × ${w.n} = ${w.c+1}`].filter(s=>s),sol:`Lấy ${k} được ${w.n} lần: ${k} × ${w.n} = ${w.c}.`,chk:()=>true})});
     R('tl','tl','VD',r=>{const X=Gs(r,3),w=W(r);return thTL('Bảng nhân '+k,[`Tính nhẩm: ${X.map(E).join(';   ')}.`,w.s],[X.map(x=>`${E(x)} = ${V(x)}`).join('; ')+'.',[`${w.n} ${w.a} có số ${w.b} là:`,`${k} × ${w.n} = ${w.c} (${w.b.split(' ')[0]})`,`Đáp số: ${w.c} ${w.b}.`]])});
     R('tln','chuoi','VD',r=>{const n=r.int(2,10),d=r.int(1,20),pl=r.chance(.6)||k*n<d,v=pl?k*n+d:k*n-d;return thTLN(`Tính: ${k} × ${n} ${pl?'+':'−'} ${d} = ?`,v,`${k} × ${n} = ${k*n}; ${k*n} ${pl?'+':'−'} ${d} = ${v}.`)});
   }else{
     const CT=k===2?[['quả cam','đĩa','quả'],['cái bánh','bạn','cái'],['quyển vở','bạn','quyển'],['bông hoa','lọ','bông']]:[['quả cam','đĩa','quả'],['cái kẹo','bạn','cái'],['quyển vở','bạn','quyển'],['bông hoa','lọ','bông']];
     const W=r=>{const [o,ch,u]=r.pick(CT),n=r.int(2,10),tot=k*n;return r.chance(.5)?{s:`Có ${tot} ${o} chia đều cho ${k} ${ch}. Hỏi mỗi ${ch} có mấy ${o}?`,c:n,u,e:`${tot} : ${k} = ${n}`,q:`Mỗi ${ch} có số ${o} là`,nn:o}
-      :{s:`Có ${tot} ${o}, chia vào các ${ch}, mỗi ${ch} ${k} ${o}. Hỏi được mấy ${ch}?`,c:n,u:ch,e:`${tot} : ${k} = ${n}`,q:`Số ${ch} là`,nn:ch}};
+      :{s:ch==='bạn'?`Có ${tot} ${o}, chia cho các bạn, mỗi bạn ${k} ${o}. Hỏi chia được cho mấy bạn?`:`Có ${tot} ${o}, chia vào các ${ch}, mỗi ${ch} ${k} ${o}. Hỏi được mấy ${ch}?`,c:n,u:ch,e:`${tot} : ${k} = ${n}`,q:`Số ${ch} là`,nn:ch}};
     R('tln','lv','TH',r=>{const w=W(r);return thTLN(w.s,w.c,`${w.q}: ${w.e} (${w.u}).`,w.u)});
-    R('nlc','pt','TH',r=>{const w=W(r),[a,b]=w.e.split(' = ')[0].split(' : ').map(Number);return mkTxt(r,{stem:`${w.s} Phép tính đúng là`,correct:w.e,wrongs:[`${a} − ${b} = ${a-b}`,`${a} × ${b} = ${a*b}`,`${a} : ${b} = ${w.c+1}`,`${a} + ${b} = ${a+b}`],sol:`${w.q}: ${w.e}.`,chk:()=>a/b===w.c})});
+    R('nlc','pt','TH',r=>{const w=W(r),[a,b]=w.e.split(' = ')[0].split(' : ').map(Number);return mkTxt(r,{stem:`${w.s} Phép tính đúng là`,correct:w.e,wrongs:[a-b===w.c?`${a} : ${b} = ${w.c-1||w.c+2}`:`${a} − ${b} = ${a-b}`,`${a} + ${b} = ${a+b}`,`${a} : ${b} = ${w.c+1}`],sol:`${w.q}: ${w.e}.`,chk:()=>a/b===w.c})});
     R('tl','tl','VD',r=>{const X=Gs(r,3),w=W(r);return thTL('Bảng chia '+k,[`Tính nhẩm: ${X.map(E).join(';   ')}.`,w.s],[X.map(x=>`${E(x)} = ${V(x)}`).join('; ')+'.',[`${w.q}:`,`${w.e} (${w.u})`,`Đáp số: ${w.c} ${w.nn}.`]])});
     R('tln','chuoi','VD',r=>{const n=r.int(1,10),d=r.int(1,20),v=k*n/k+d;return thTLN(`Tính: ${k*n} : ${k} + ${d} = ?`,v,`${k*n} : ${k} = ${n}; ${n} + ${d} = ${v}.`)});
   }

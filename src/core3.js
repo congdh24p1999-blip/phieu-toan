@@ -368,18 +368,24 @@ function deBoLv(P,sl,lv){
 function thDeChon(term,s,diff){const lv=s.lv[DIFFS[diff]?['co_ban','chuan','nang_cao'].indexOf(diff):1];
   if(s.k==='tl')return Object.values(T.tl).filter(t=>t.id.startsWith(`de-${term}-${s.cau}-${lv}`));
   return Object.values(T.nlc).filter(t=>t.g===+term[0]&&t.role==='th'&&!t.mxo&&t.lv===lv&&(diff==='co_ban'&&s.cb||s.bai).includes(t.les[0]))}
+/* kiểu hỏi: bỏ số, chữ trong ngoặc kép và hình */
+const thMau=q=>String(q.stem||'').replace(/“[^”]*”/g,'').replace(/<[^>]*>/g,' ').replace(/[\d\s]+/g,' ').trim();
 function buildTH(bp,term,base,diff){
   const used=new Set(),dung=new Set(),out={nlc:[],tl:[]},g=bp.grade,S=TH_DE[term],Q=[];
   /* tự luận chọn trước (ít dạng hơn), trắc nghiệm chọn sau và tránh các bài đã có ở phần tự luận */
   const thu=S.map((s,i)=>i);if(g>1)thu.sort((a,b)=>(S[a].k==='nlc')-(S[b].k==='nlc')||a-b);
   const bo=(L,f)=>{if(!DE_BO)return L;const n=x=>DE_BO.seen[f(x)]||0,m=Math.min(...L.map(n));return L.filter(x=>n(x)===m)};/* bộ nhiều đề: ưu tiên dạng ít dùng ở các đề trước */
-  thu.forEach(i=>{const s=S[i],rp=new RNG(`pick|${term}|${base}|${diff}|${i}`);let t;
+  thu.forEach(i=>{const s=S[i],rp=new RNG(`pick|${term}|${base}|${diff}|${i}`);let t,q,qa,mau;
+    /* bốc dạng; trắc nghiệm trùng kiểu hỏi với câu đã có thì bốc lại */
+    for(let lan=0;lan<5;lan++){
     if(g===1){const ids=thDeIds(s,diff).filter(x=>!used.has(x));t=T[s.k][rp.pick(bo(ids,x=>x))]}
     else{const all=thDeChon(term,s,diff).filter(t=>!used.has(t.id)&&!used.has(t.id.replace(/^de-\w+-\d+-\w\w-/,'')));
       const moi=all.filter(t=>!dung.has(t.les[0])),P=bo(moi.length?moi:all,t=>t.grp),L=[...new Set(P.map(t=>t.les[0]))],l=rp.pick(L);t=rp.pick(P.filter(t=>t.les[0]===l));
       if(s.cau!==7)dung.add(t.les[0]);used.add(t.id.replace(/^de-\w+-\d+-\w\w-/,''))}
     used.add(t.id);
-    let q,qa;for(let a=0;a<25;a++){q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${i}|${t.id}${a?'|qa'+a:''}`));qa=qaOf(s.k,q);if(!qa.bad)break}
+    for(let a=0;a<25;a++){q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${i}|${t.id}${a?'|qa'+a:''}`));qa=qaOf(s.k,q);if(!qa.bad)break}
+    mau=thMau(q);if(g===1||s.k!=='nlc'||!dung.has(mau))break}
+    dung.add(mau);
     if(g>1&&s.k==='nlc')q.stem=q.stem.replace(/^Đặt tính rồi tính: /,'Tính: ');
     q.qa=qa;q.id=t.id;q.ch=t.ch;q.lv=t.lv;q.les=t.role==='de'?t.les:[t.les[0]];q.yc=g===1?TH_YC[TH_YCQ[t.id]||s.yc]:[...new Set(q.les.map(l=>thYcB(g,l)))].join(' ');
     if(g>1)q.m=t.m!==undefined?t.m:thMachB(g,t.les[0]);if(t.role)q.role=t.role;Q[i]=q});
