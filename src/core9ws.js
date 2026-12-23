@@ -19,7 +19,7 @@ function wsLessons(g){
     for(const l of t.les){const o=m[l]=m[l]||{n:l,title:LESSON_TITLES[g][l],chs:{},hk:t.hk||1,count:0};o.count++;o.chs[t.ch]=(o.chs[t.ch]||0)+1}}
   /* lớp 1, 2: chủ đề và học kì theo bài (bài Ôn tập dùng lại dạng của chủ đề trước) */
   const L=Object.values(m).map(o=>g<=5?{...o,ch:thCh(g,o.n),hk:thHK(g,o.n)}:({...o,ch:+Object.entries(o.chs).sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>a.n-b.n);
-  if(g===12)for(let n=101;n<=112;n++)L.push({n,title:LESSON_TITLES[12][n],ch:100,hk:'tn',count:TN_WS_KINDS.reduce((s,k)=>s+tnWsPool(n,k).length,0)});
+  if(g===12&&BLUEPRINT['12tn'])for(let n=101;n<=112;n++)L.push({n,title:LESSON_TITLES[12][n],ch:100,hk:'tn',count:TN_WS_KINDS.reduce((s,k)=>s+tnWsPool(n,k).length,0)});
   return L;
 }
 const WS_LV={co_ban:['NB','TH'],chuan:['NB','TH','VD'],nang_cao:['TH','VD','VDC']};

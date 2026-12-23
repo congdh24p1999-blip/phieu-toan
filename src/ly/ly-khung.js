@@ -15,4 +15,15 @@ Object.assign(BLUEPRINT,{
   '11ck2':{...GL11,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV (Bài 16 – 26)',chapters:[5,6,7,8],
     nlc:[5,5,6,6,7,7,7,7,7,8,8,8],ds:[[5,6],[7,8]],tln:[5,7,6,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
 });
+const GL12={...GL11,grade:12,mon:'Vật lí 12',chName:CHL12};
+Object.assign(BLUEPRINT,{
+  '12gk1':{...GL12,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I. Vật lí nhiệt (Bài 1 – 7)',chapters:[1,2],
+    nlc:[1,1,1,1,1,2,2,2,2,2,2,2],ds:[1,2],tln:[1,2,1,2],tl:[{role:'a',chs:[1]},{role:'a',chs:[2]},{role:'a',chs:[1,2]}]},
+  '12ck1':{...GL12,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I, II (Bài 1 – 13)',chapters:[1,2,3,4],
+    nlc:[1,1,2,2,3,3,3,3,4,4,4,4],ds:[[1,2],[3,4]],tln:[1,3,2,4],tl:[{role:'a',chs:[1,2]},{role:'a',chs:[3]},{role:'a',chs:[4]}]},
+  '12gk2':{...GL12,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương III. Từ trường (Bài 14 – 20)',chapters:[5,6],
+    nlc:[5,5,5,5,5,5,6,6,6,6,6,6],ds:[5,6],tln:[5,6,5,6],tl:[{role:'a',chs:[5]},{role:'a',chs:[6]},{role:'a',chs:[5,6]}]},
+  '12ck2':{...GL12,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV (Bài 14 – 25)',chapters:[5,6,7,8],
+    nlc:[5,5,6,6,7,7,7,7,8,8,8,8],ds:[[5,6],[7,8]],tln:[5,7,6,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
+});
 const YCCD={};
