@@ -512,10 +512,10 @@ function matrixOf(exam){
   const bp=exam.bp||BLUEPRINT[exam.term],rows={};
   bp.chapters.forEach(c=>rows[c]={nlc:0,ds:0,tln:0,tl:0,pts:0});
   const lv={NB:0,TH:0,VD:0,VDC:0};
-  exam.nlc.forEach(q=>{rows[q.ch].nlc++;rows[q.ch].pts+=bp.pn;lv[q.lv]++});
-  exam.ds.forEach(q=>{rows[q.ch].ds+=4;rows[q.ch].pts+=4*PTS.dsItem;(q.lvs||[q.lv,q.lv,q.lv,q.lv]).forEach(l=>lv[l]++)});
-  exam.tln.forEach(q=>{rows[q.ch].tln++;rows[q.ch].pts+=bp.pt;lv[q.lv]++});
-  exam.tl.forEach(q=>{rows[q.ch].tl++;rows[q.ch].pts+=qPts(q);lv[q.lv]++});
+  exam.nlc.forEach(q=>{rows[chMaTran(q,bp)].nlc++;rows[chMaTran(q,bp)].pts+=bp.pn;lv[q.lv]++});
+  exam.ds.forEach(q=>{rows[chMaTran(q,bp)].ds+=4;rows[chMaTran(q,bp)].pts+=4*PTS.dsItem;(q.lvs||[q.lv,q.lv,q.lv,q.lv]).forEach(l=>lv[l]++)});
+  exam.tln.forEach(q=>{rows[chMaTran(q,bp)].tln++;rows[chMaTran(q,bp)].pts+=bp.pt;lv[q.lv]++});
+  exam.tl.forEach(q=>{rows[chMaTran(q,bp)].tl++;rows[chMaTran(q,bp)].pts+=qPts(q);lv[q.lv]++});
   return{rows,lv,pt:lvPts(exam)};
 }
 function lvPts(exam){
