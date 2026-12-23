@@ -43,7 +43,7 @@ function buildWS(o){
     for(let it=0;it<8;it++)for(const k of ks){let ex=want[k]-pools[k].length;if(ex<=0)continue;
       for(const to of ['nlc','tln','ds','tl']){if(to===k||!pools[to].length)continue;const sp=pools[to].length-want[to];if(sp<=0)continue;const m=Math.min(sp,ex);want[to]+=m;want[k]-=m;ex-=m;if(!ex)break}}
   }
-  const r=new RNG(S),out={nlc:[],ds:[],tln:[],tl:[]};let repeats=0,seq=0;
+  const r=new RNG(S),out={nlc:[],ds:[],tln:[],tl:[]},gwDung=new Set();let repeats=0,seq=0;
   for(const k of WS_KINDS){
     const P=r.shuffle(pools[k]);if(!want[k]||!P.length)continue;
     /* lần lượt theo từng bài học để phiếu phủ đều các bài */
@@ -53,9 +53,11 @@ function buildWS(o){
       const l=les[li++%les.length],inL=P.filter(t=>t.les.includes(l));if(!inL.length)continue;
       let c=inL.filter(t=>!used.has(t.id));
       if(!c.length&&P.some(t=>!used.has(t.id)&&les.some(x=>x!==l&&t.les.includes(x))))continue;
+      /* dạng có cờ gw (môn Vật lí): một bài toán gốc ra nhiều loại câu; ưu tiên bài toán chưa có trong phiếu */
+      {const f=c.filter(t=>!t.gw||!gwDung.has(t.grp));if(f.length)c=f}
       if(c.length){const b=Math.min(...c.map(pref));c=c.filter(t=>pref(t)===b)}
       else{const mn=Math.min(...inL.map(t=>used.get(t.id)||0));c=inL.filter(t=>(used.get(t.id)||0)===mn);const b=Math.min(...c.map(pref));c=c.filter(t=>pref(t)===b);repeats++}
-      const t=c[r.int(0,c.length-1)];used.set(t.id,(used.get(t.id)||0)+1);pick.push(t);
+      const t=c[r.int(0,c.length-1)];used.set(t.id,(used.get(t.id)||0)+1);if(t.gw)gwDung.add(t.grp);pick.push(t);
     }
     for(const t of pick){
       const sd=seq++;let rg,q,qa;

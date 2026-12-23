@@ -1,6 +1,6 @@
 const fs=require('fs');
 const vm=require('vm');
-const src=fs.readFileSync(__dirname+'/core.js','utf8');
+const src=fs.readFileSync(__dirname+'/'+(process.env.CORE||'core.js'),'utf8');
 vm.runInThisContext(src+`
 ;globalThis.__api={T,buildExam,makeVariant,matrixOf,BLUEPRINT,Pl,RNG,STRUCTS,bpOf,structCheck};`);
 const {T,buildExam,makeVariant,matrixOf,BLUEPRINT,STRUCTS,bpOf,structCheck}=globalThis.__api;

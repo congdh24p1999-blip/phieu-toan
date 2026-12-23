@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-vm.runInThisContext(fs.readFileSync(__dirname+'/core.js','utf8')+';globalThis.__a={T,RNG};');
+vm.runInThisContext(fs.readFileSync(__dirname+'/'+(process.env.CORE||'core.js'),'utf8')+';globalThis.__a={T,RNG};');
 const {T,RNG}=globalThis.__a,N=+process.argv[3]||3000;let tot=0;
 for(const kind of ['nlc','ds','tln','tl']){
  for(const id of Object.keys(T[kind]).filter(i=>new RegExp(process.argv[2]||"^(m|ds|t|tl)11-[6-9]-").test(i))){

@@ -13,7 +13,7 @@ const SITE_CFG={
 /* ---------- Báo lỗi ---------- */
 function bugInfo(){
   const st=state.struct==='custom'?'tự chọn '+['n1','n2','n3','n4'].map(k=>state.cs[k]).join('-'):state.struct;
-  return `Lớp ${state.grade} · ${$('#meta').textContent} · cấu trúc ${st}${state.ext?' · có câu mở rộng':''}${state.mode==='ws'?' · số câu '+state.wsn+' · loại '+state.wsk:''}`;
+  return `${MON.ls?MON.ten+' · ':''}Lớp ${state.grade} · ${$('#meta').textContent} · cấu trúc ${st}${state.ext?' · có câu mở rộng':''}${state.mode==='ws'?' · số câu '+state.wsn+' · loại '+state.wsk:''}`;
 }
 function bugUrl(){
   if(!SITE_CFG.form)return '';
@@ -69,7 +69,7 @@ $('#boDe').addEventListener('click',e=>{if(e.target.closest('#boDeZip'))track('t
 /* ---------- Thống kê (GoatCounter: không dùng cookie) ---------- */
 function track(name){
   if(!SITE_CFG.goat||!window.goatcounter||!window.goatcounter.count)return;
-  try{window.goatcounter.count({path:`${name}/${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}`,title:name,event:true})}catch(e){}
+  try{window.goatcounter.count({path:`${name}/${MON.ev}${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}`,title:name,event:true})}catch(e){}
 }
 /* sự kiện tự đặt đường dẫn (trang làm bài, tự luyện); không gửi họ tên hay bài làm */
 function trackEv(path){
@@ -84,6 +84,6 @@ function trackEv(path){
   const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
   s.dataset.goatcounter=`https://${SITE_CFG.goat}.goatcounter.com/count`;document.head.appendChild(s);
   /* mở từ link chia sẻ: đếm theo lớp, kì và nơi đăng (tu=), không gửi gì khác */
-  if(LINK)s.addEventListener('load',()=>{const tu=(Q.get('tu')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);trackEv(`mo-link/${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}${tu?'/'+tu:''}`)});
+  if(LINK)s.addEventListener('load',()=>{const tu=(Q.get('tu')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);trackEv(`mo-link/${MON.ev}${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}${tu?'/'+tu:''}`)});
   [['#printExam','in-de'],['#printKey','in-dap-an'],['#wordExam','word-de'],['#wordKey','word-dap-an'],['#printMx','in-ma-tran'],['#wordMx','word-ma-tran']].forEach(([id,n])=>{const b=$(id);if(b)b.addEventListener('click',()=>track(n))});
 })();

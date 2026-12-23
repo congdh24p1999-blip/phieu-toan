@@ -18,7 +18,7 @@ concurrency: { group: 'kiem-tra-${{ github.event_name }}-${{ github.ref }}', can
 jobs:
   kiem-tra:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
     steps:
@@ -59,6 +59,14 @@ jobs:
         run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
+      - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
+        run: |
+          export CORE=core-ly.js
+          node tools/kiem-tra-mau.js 500
+          node tools/kiem-tra-dap-an.js 150
+          node tools/kiem-tra-hop-ly.js 40
+          for d in co_ban chuan nang_cao; do node src/test.js 200 $d 11gk1,11ck1,11gk2,11ck2 chuan; node src/test.js 200 $d 11gk1,11ck1,11gk2,11ck2 tn; done
+          node tools/thu-vat-li.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
         if: github.event_name != 'pull_request'

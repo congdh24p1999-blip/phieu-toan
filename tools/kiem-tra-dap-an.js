@@ -12,7 +12,7 @@
    5. Không có số thập phân viết kiểu máy tính (2.5, 50.00000000000023) trong đề, phương án, ý đúng/sai.
    Chạy: node tools/kiem-tra-dap-an.js [N] [lớp]   (sau src/build.sh). Thoát mã 1 nếu có lỗi. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
-vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')+';globalThis.__a={T,RNG,fmt,fmtAns};');
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src',process.env.CORE||'core.js'),'utf8')+';globalThis.__a={T,RNG,fmt,fmtAns};');
 const {T,RNG,fmtAns}=globalThis.__a,N=+process.argv[2]||150,ONLY=process.argv[3];
 const fmt0=globalThis.__a.fmt;
 /* Các dạng cố ý có phương án cùng giá trị nhưng khác cách viết: bài quy tròn (7,590 khác 7,59 vì cho biết độ chính xác),

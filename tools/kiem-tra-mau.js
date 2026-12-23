@@ -5,7 +5,7 @@
    – câu có NaN, undefined, Infinity; câu đúng/sai có cả 4 ý cùng Đ hoặc cùng S.
    Chạy: node tools/kiem-tra-mau.js [N]   (sau khi chạy src/build.sh để có src/core.js). Thoát mã 1 nếu có lỗi. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
-vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')+';globalThis.__a={T,RNG};');
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src',process.env.CORE||'core.js'),'utf8')+';globalThis.__a={T,RNG};');
 const {T,RNG}=globalThis.__a,N=+process.argv[2]||150;let tot=0,cnt=0;
 for(const kind of ['nlc','ds','tln','tl'])for(const id in T[kind]){cnt++;let bad=0;const m=new Set();
   for(let s=1;s<=N;s++){let q;try{q=T[kind][id].gen(new RNG(s*7+3))}catch(e){bad++;m.add(e.message.slice(0,80));continue}
