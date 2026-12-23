@@ -50,14 +50,15 @@ delete state.term;
  state.ks=k}
 /* đã nhận link thì bỏ các mục đó khỏi thanh địa chỉ, để thầy cô đổi đề rồi tải lại trang không bị quay về đề trong link */
 if(LINK)try{const u=new URL(location.href);LINK_KEYS.forEach(k=>u.searchParams.delete(k));history.replaceState(null,'',u)}catch(e){}
-if(![1,2,6,7,8,9,10,11,12].includes(state.grade))state.grade=8;
-if(state.grade<=2)state.mode='ws';   /* lớp 1, 2: chỉ có phiếu bài tập theo bài */
+if(!(state.grade>=1&&state.grade<=12))state.grade=8;
 if(!['gk1','ck1','gk2','ck2','tn'].includes(state.kind))state.kind='gk1';
 Object.defineProperty(state,'term',{get(){return state.grade===8?state.kind:state.grade+state.kind},enumerable:false});
 /* Chỉ lớp có đề học kì II mới chọn được kì II; các lớp khác quay về kì I tương ứng */
 const termOf=(g,k)=>g===8?k:g+k;
 const termOK=t=>!!BLUEPRINT[t]||t==='9tn';   /* 9tn: đề ôn thi vào lớp 10 (v10.js) */
-function fixKind(){if(!termOK(state.term))state.kind=state.kind==='tn'?'ck1':state.kind.replace('2','1');if(!termOK(state.term))state.kind='gk1'}
+function fixKind(){
+  if(state.grade<=3){state.kind=/2$/.test(state.kind)?'ck2':'ck1';return}   /* lớp 1, 2, 3: cuối học kì I hoặc cuối năm */
+  if(!termOK(state.term))state.kind=state.kind==='tn'?'ck1':state.kind.replace('2','1');if(!termOK(state.term))state.kind='gk1'}
 fixKind();
 const ROM10=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 if(!DIFFS[state.diff])state.diff='chuan';
@@ -95,6 +96,7 @@ function partTitles(bp){
   return{nN,nD,nT,nL,p1,p2,p3,p4,rom,s2,s3,s4,pp,lab:(k,i)=>pp?`${rom[k]}.${i+1}`:st[k]+i};
 }
 function examHTML(v,bp,idx){
+  if(bp.th)return thExamHTML(v,bp,idx);
   const P=partTitles(bp);
   let n=0,h=`<article class="sheet exam${idx>0?' pb':''}">`;
   h+=`<header class="eh"><div class="l">
@@ -140,6 +142,7 @@ function examHTML(v,bp,idx){
 }
 const UNIT_TXT=u=>u&&/^[A-Za-zÀ-ỹĐđ]/.test(u)?' '+u:(u||'');
 function keyHTML(base,vs,bp){
+  if(bp.th)return thKeyHTML(base,vs,bp);
   const P=partTitles(bp),tot=P.p1+P.p2+P.p3+P.p4;
   let h=`<article class="sheet key"><div class="kh"><h2>Đáp án và hướng dẫn chấm</h2><p><b>${bp.title}</b> · ${bp.mon} · Năm học ${esc(state.year)}</p><p>Tổng điểm: ${pts(tot)}</p></div>`;
   vs.forEach(v=>{
@@ -222,6 +225,7 @@ function histNote(ex){
 /* NB: nhận biết, TH: thông hiểu, VD: vận dụng, VDC: vận dụng cao (cách viết tắt quen thuộc với giáo viên) */
 const DIFF_HINT7={co_ban:'NB\u00a033–50% · TH\u00a035–53% · VD\u00a015–25% · không có VDC',chuan:'Theo CV 7991: NB\u00a033–40% · TH\u00a030–38% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–23% · VD\u00a043–53% · VDC\u00a025%'};
 const DIFF_HINT_TN={co_ban:'Dễ hơn đề thật, nhiều câu NB và TH.',chuan:'Sát đề thật; câu cuối Phần III là xác suất VDC.',nang_cao:'Khó hơn đề thật; 2 câu cuối Phần III là xác suất VDC.'};
+const DIFF_HINT_TH={co_ban:'Mức 1: 6 đ · Mức 2: 3 đ · Mức 3: 1 đ',chuan:'Mức 1: 5 đ · Mức 2: 3 đ · Mức 3: 2 đ',nang_cao:'Mức 1: 4 đ · Mức 2: 3 đ · Mức 3: 3 đ'};
 const DIFF_HINT11={co_ban:'NB\u00a027–45% · TH\u00a030–58% · VD\u00a015–25% · không có VDC',chuan:'Gần CV 7991: NB\u00a027–40% · TH\u00a030–43% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–27% · VD\u00a038–53% · VDC\u00a025%'};
 const DIFF_HINT={co_ban:'NB\u00a040–45% · TH\u00a035–40% · VD\u00a020% · không có VDC',chuan:'Theo CV 7991: NB\u00a038–40% · TH\u00a030–33% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–23% · VD\u00a043–53% · VDC\u00a025%'};
 
@@ -237,7 +241,7 @@ function renderLessonBox(){
   const L=wsLessons(state.grade),sel=new Set(wsSel()),names=WS_CH_NAMES[state.grade];
   const chs=[...new Set(L.map(l=>l.ch))];
   $('#lesBox').innerHTML=chs.map(c=>{const ls=L.filter(l=>l.ch===c),on=ls.some(l=>sel.has(l.n));
-    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp THPT (theo đề chính thức 2025)':`${state.grade<=2?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c])}`}</summary>${ls.map(l=>`<label><input type="checkbox" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)} <span class="cnt">(${l.count} dạng)</span></span></label>`).join('')}</details>`}).join('');
+    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp THPT (theo đề chính thức 2025)':`${state.grade<=5?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c])}`}</summary>${ls.map(l=>`<label><input type="checkbox" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)} <span class="cnt">(${l.count} dạng)</span></span></label>`).join('')}</details>`}).join('');
 }
 const lesLb=n=>n>100?`Chuyên đề ${n-100}`:`Bài ${n}`;
 const wsIsTN=les=>les.length&&les.every(n=>n>100);
@@ -348,11 +352,10 @@ function wsPrintFit(){
   }finally{box.remove()}
 }
 function setModeLabels(){
-  if(state.grade<=2)state.mode='ws';
   $('#copyLink').textContent=state.mode==='ws'?'Chép link phiếu này':'Chép link đề này';
-  {const ex=document.querySelector('input[name=mode][value=exam]');if(ex){ex.disabled=state.grade<=2;ex.parentElement.classList.toggle('off',state.grade<=2);ex.parentElement.title=state.grade<=2?'Lớp 1, 2 hiện có phiếu bài tập theo bài học':''}}
   document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===state.mode);
   const ws=state.mode==='ws';document.body.dataset.mode=state.mode;
+  $('#ext').closest('label').hidden=state.grade<=5;/* tiểu học không có câu mở rộng */
   $('#codeLbl').textContent=ws?'Mã phiếu':'Mã đề';
   $('#newBtn').textContent=ws?'Đổi phiếu khác':'Đổi đề khác';
   $('#tabExam').textContent=ws?'Phiếu':'Đề thi';
@@ -383,12 +386,12 @@ function render(){
   const vs=[...Array(state.nv).keys()].map(v=>makeVariant(ex,v));
   $('#examOut').innerHTML=prettyMath(vs.map((v,i)=>examHTML(v,bp,i)).join(''));
   $('#keyOut').innerHTML=prettyMath(keyHTML(ex,vs,bp));
-  $('#mxOut').innerHTML=prettyMath(mxHTML(ex,vs[0],bp));
-  $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.tn?DIFF_HINT_TN[state.diff]:(bp.grade===8?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
+  $('#mxOut').innerHTML=prettyMath(bp.th?thMxHTML(ex,vs[0],bp):mxHTML(ex,vs[0],bp));
+  $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.th?DIFF_HINT_TH[state.diff]:bp.tn?DIFF_HINT_TN[state.diff]:(bp.grade===8?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
   setHist(histNote(ex));
   {const cs=vs.map(v=>v.code),run=cs.length>2&&cs.every((c,i)=>+c===+cs[0]+i);setMeta(`${bp.short} · ${DIFFS[state.diff].name} · mã đề ${run?cs[0]+'–'+cs[cs.length-1]:cs.join(', ')}`)}
   setPrintTitle(`Đề ${bp.mon} ${bp.short} – mã ${vs[0].code}`);
-  $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
+  $('#tagline').textContent=(bp.th?`Tạo đề kiểm tra Toán lớp ${bp.grade} ${bp.grade>3?'giữa kì, cuối kì':'cuối học kì I, cuối năm'}`:'Tạo đề kiểm tra Toán cấp 2, cấp 3')+' có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const sh=$('#structHint'),sw=$('#structWarn');
   sh.textContent=(bp.mx?(bp.mx.phan?`Ma trận cuối kì I của ${bp.mx.name}: ${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length} câu (${bp.mx.nlc.length+4*bp.mx.ds.length+bp.mx.tln.length} lệnh hỏi) đúng chương, mức độ, năng lực. `:`Ma trận cuối kì I của ${bp.mx.name}: câu C1 – C${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length+bp.mx.tl.length} đúng bài, đúng mức độ. `):state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
   sw.textContent=err?`Chưa áp dụng: ${err} Đề vẫn dùng khung hợp lệ gần nhất.`:(bp.warn&&bp.warn.length?'Lưu ý: '+bp.warn.join('; ')+'.':'');
@@ -396,18 +399,21 @@ function render(){
   /* Đề ôn thi tốt nghiệp luôn theo cấu trúc đề chính thức, không đổi cấu trúc */
   $('#struct').disabled=!!bp.tn;
   if(bp.tn){sh.textContent='Theo đề chính thức: '+structParts(STRUCTS.tn)+'.';sw.textContent=''}
+  $('#struct').hidden=!!bp.th;
+  if(bp.th){sh.textContent=`${bp.nlc.length} câu trắc nghiệm ${pts(bp.nlc.length*bp.pn)} đ · ${bp.tl.length} câu tự luận ${pts(tlTotal(bp))} đ. Khung tham khảo theo 3 mức của Thông tư 27/2020.`;sw.textContent='';$('#csBox').hidden=true}
   $('#noteTxt').textContent='Đề do máy tạo, thầy cô đọc lướt trước khi in.';
   termRadios();
 }
 /* Lối tắt tới bộ đề ôn có sẵn của đúng lớp, đúng kì đang chọn */
 function boDe(){
-  const g=state.grade,b=state.kind==='tn'?(g===12?['de-on-tn/Toan12_TN_tron-bo.zip','de-on-tn.html','ôn thi tốt nghiệp']:null):{ck1:[`de-on-hk1/Toan${g}_HK1_tron-bo.zip`,`de-on-hk1.html#lop-${g}`,`ôn cuối kì I Toán ${g}`],ck2:[`de-on-hk2/Toan${g}_HK2_tron-bo.zip`,`de-on-hk2.html#lop-${g}`,`ôn cuối kì II Toán ${g}`]}[state.kind];
-  const el=$('#boDe');el.hidden=!b||g<6;
+  const g=state.grade,b=state.kind==='tn'?(g===12?['de-on-tn/Toan12_TN_tron-bo.zip','de-on-tn.html','ôn thi tốt nghiệp']:null):{ck1:[`de-on-hk1/Toan${g}_HK1_tron-bo.zip`,`de-on-hk1.html#lop-${g}`,`ôn cuối kì I Toán ${g}`],ck2:[`de-on-hk2/Toan${g}_HK2_tron-bo.zip`,`de-on-hk2.html#lop-${g}`,`ôn ${g<6?'cuối năm':'cuối kì II'} Toán ${g}`]}[state.kind];
+  const el=$('#boDe');el.hidden=!b;
   if(!el.hidden)el.innerHTML=`Cần đề có sẵn? <a href="${b[0]}" download id="boDeZip">Tải trọn bộ đề ${b[2]}</a> (PDF, Word) hoặc <a href="${b[1]}">xem từng đề</a>.`;
 }
 function termRadios(){
   boDe();
   document.querySelectorAll('input[name=term]').forEach(i=>{const ok=termOK(termOf(state.grade,i.value));i.disabled=!ok;i.parentElement.classList.toggle('off',!ok)});
+  $('#ck2Lbl').textContent=state.grade<=5?'Cuối năm':'Cuối kì II';
   $('#tnLbl').textContent=state.grade===9?'Ôn thi vào 10':'Ôn thi TN THPT';
 }
 function renderV10(){
@@ -421,7 +427,7 @@ function renderV10(){
   setPrintTitle(`Đề ôn thi vào lớp 10 môn Toán – mã ${ex.code}`);
   $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const hcm=state.struct==='tlhcm';$('#structHint').textContent=(hcm?'8 bài như đề TP.HCM 2026: hàm số y = ax², Viète, thống kê – xác suất, 3 bài thực tế, hình khối, hình phẳng.':'5 bài như đề Hà Nội 2026: thống kê – xác suất, căn thức, phương trình và Viète, hình học, câu vận dụng.')+' 120 phút.';$('#structWarn').textContent='';
-  $('#csBox').hidden=true;$('#struct').disabled=false;
+  $('#csBox').hidden=true;$('#struct').disabled=$('#struct').hidden=false;
   $('#noteTxt').textContent=(hcm?'Theo mẫu đề tuyển sinh lớp 10 TP.HCM 2026':'Theo mẫu đề tuyển sinh lớp 10 Hà Nội 2026')+'. Đề do máy tạo, thầy cô đọc lướt trước khi in.';
   termRadios();
 }
@@ -430,7 +436,7 @@ function syncInputs(){
   document.querySelectorAll('input[name=term]').forEach(i=>i.checked=i.value===state.kind);
   document.querySelectorAll('input[name=diff]').forEach(i=>i.checked=i.value===state.diff);
   document.querySelectorAll('input[name=nv]').forEach(i=>i.checked=+i.value===state.nv);
-  $('#dept').value=state.dept;$('#school').value=state.school;$('#year').value=state.year;$('#time').value=state.time;
+  $('#dept').value=state.dept;$('#school').value=state.school;$('#year').value=state.year;$('#time').value=isTH()?thTime(BLUEPRINT[state.term]):state.time;hdSum();
   $('#code').value=state.code;$('#sol').checked=!!state.sol;$('#ext').checked=!!state.ext;
   structOpts();
   document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===state.mode);
@@ -448,7 +454,7 @@ function setTab(t){
 function update(){saveState();render()}
 /* Thanh in/tải: nhắc lại đề đang chọn (lấy từ dòng #meta) + tóm tắt phần Thông tin đầu đề khi thu gọn */
 new MutationObserver(()=>{const m=$('#meta').textContent;$('#pick').textContent=(/Toán|lớp/i.test(m)?'':'Toán '+state.grade+' · ')+m}).observe($('#meta'),{childList:true,characterData:true,subtree:true});
-function hdSum(){const a=[state.school&&('Trường '+state.school),state.year,state.time&&(state.time+' phút')].filter(Boolean);$('#hdSum').textContent=a.join(', ')}
+function hdSum(){const t=isTH()?thTime(BLUEPRINT[state.term]):state.time,a=[state.school&&('Trường '+state.school),state.year,t&&(t+' phút')].filter(Boolean);$('#hdSum').textContent=a.join(', ')}
 ['#dept','#school','#year','#time'].forEach(id=>$(id).addEventListener('input',hdSum));
 $('#hdDet').open=!!state.hdOpen;
 /* Màn rộng: khung thiết lập luôn vừa chiều cao còn lại của cửa sổ để thanh In/Word ở đáy luôn nhìn thấy */
@@ -456,7 +462,7 @@ $('#hdDet').open=!!state.hdOpen;
   function fit(){q=0;if(innerWidth<960){pn.style.maxHeight='';return}const t=Math.max(12,pn.getBoundingClientRect().top);pn.style.maxHeight=Math.max(320,innerHeight-t-12)+'px'}
   const req=()=>{if(!q)q=requestAnimationFrame(fit)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fit()})();
 $('#hdDet').addEventListener('toggle',()=>{state.hdOpen=$('#hdDet').open;saveState()});
-document.querySelectorAll('input[name=grade]:not([disabled])').forEach(i=>i.addEventListener('change',()=>{state.grade=+i.value;if(state.grade<=2){state.mode='ws';if(state.tab==='mx')setTab('exam')}fixKind();update();syncInputs()}));
+document.querySelectorAll('input[name=grade]:not([disabled])').forEach(i=>i.addEventListener('change',()=>{state.grade=+i.value;fixKind();update();syncInputs()}));
 document.querySelectorAll('input[name=term]').forEach(i=>i.addEventListener('change',()=>{state.kind=i.value;state.kp=1;update()}));
 document.querySelectorAll('input[name=diff]').forEach(i=>i.addEventListener('change',()=>{state.diff=i.value;update()}));
 document.querySelectorAll('input[name=nv]').forEach(i=>i.addEventListener('change',()=>{state.nv=+i.value;update()}));

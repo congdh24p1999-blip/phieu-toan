@@ -123,7 +123,7 @@ EXTRA = '''
 .mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 '''
 
-def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 6 – 12', stamp=True, jsonld=None, cuoi=''):
+def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1 – 12', stamp=True, jsonld=None, cuoi=''):
     canon = BASE + ('' if fname == 'index.html' else fname)
     pre = '/phieu-toan/' if abs_links else ''
     toc_html = ''
@@ -198,9 +198,9 @@ contact_list = ('<ul class="plain">' + ''.join(contact_items) + '</ul>') if cont
 ABOUT = f'''
     <section id="la-gi" aria-labelledby="h-la-gi">
       <h2 id="h-la-gi">Xưởng đề Toán là gì</h2>
-      <p>Một công cụ miễn phí giúp thầy cô Toán lớp 6 – 12 tạo đề kiểm tra và phiếu bài tập bám chương trình hiện hành: có đáp án, hướng dẫn chấm, ma trận và bản đặc tả theo mẫu của Bộ, in thẳng ra khổ A4 hoặc tải file Word để chỉnh sửa. Học sinh dùng cùng trang để làm bài trực tuyến và tự luyện.</p>
+      <p>Một công cụ miễn phí giúp thầy cô dạy Toán lớp 1 – 12 tạo đề kiểm tra và phiếu bài tập bám chương trình hiện hành: có đáp án, hướng dẫn chấm, ma trận và bản đặc tả theo mẫu của Bộ, in thẳng ra khổ A4 hoặc tải file Word để chỉnh sửa. Học sinh dùng cùng trang để làm bài trực tuyến và tự luyện.</p>
       <div class="facts">
-        <div class="fact"><b>6 – 12</b><span>bảy khối lớp, hai học kì</span></div>
+        <div class="fact"><b>1 – 12</b><span>mười hai khối lớp, hai học kì</span></div>
         <div class="fact"><b>230</b><span>bài học được gắn dạng câu</span></div>
         <div class="fact"><b>gần 2.000</b><span>dạng câu, mỗi dạng sinh nhiều đề khác nhau</span></div>
         <div class="fact"><b>0 đồng</b><span>không quảng cáo, không cần tài khoản</span></div>
@@ -324,7 +324,7 @@ NOTFOUND = '''
     <p><a class="btnlink" href="/phieu-toan/">Về trang tạo đề</a><a class="btnlink alt" href="/phieu-toan/?tuluyen=1">Học sinh tự luyện</a></p>
     <p>Hoặc mở các trang hay dùng:</p>
     <ul class="plain">
-      <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 6 – 12, có đáp án</li>
+      <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 1 – 12, có đáp án</li>
       <li><a href="/phieu-toan/de-on-tn.html">Đề ôn thi tốt nghiệp THPT 2027</a>, có lời giải</li>
       <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 12, Toán 9 và Toán 8</li>
       <li><a href="/phieu-toan/huong-dan.html">Hướng dẫn và hỏi đáp</a></li>
@@ -390,8 +390,8 @@ ghi('huong-dan.html', page('huong-dan.html', 'Hướng dẫn và hỏi đáp –
     'Hướng dẫn và hỏi đáp', 'Những việc thầy cô và học sinh hay làm nhất trên trang, kèm câu trả lời cho các thắc mắc thường gặp.',
     GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]))
 ghi('gioi-thieu.html', page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
-    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán 6 – 12 có đáp án, ma trận, bản đặc tả; ai làm, kiểm tra chất lượng thế nào, liên hệ.',
-    'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 6 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
+    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán 1 – 12 có đáp án, ma trận, bản đặc tả; ai làm, kiểm tra chất lượng thế nào, liên hệ.',
+    'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 1 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
     ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]))
 ghi('quyen-rieng-tu.html', page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
     'Xưởng đề Toán thu những dữ liệu nào, lưu ở đâu: không cần tài khoản, không có máy chủ lưu dữ liệu, điểm học sinh chỉ về Google Sheet của thầy cô.',
@@ -402,10 +402,15 @@ ghi('404.html', page('404.html', 'Không tìm thấy trang – Xưởng đề To
     NOTFOUND, noindex=True, abs_links=True, stamp=False))
 
 # ---------- đề ôn thi cuối học kì I (thư mục de-on-hk1/) ----------
-# Đề số 1, 2 lớp 6 – 9: soạn tay (PR #17). Các đề còn lại do tools/xuat-de-on.js xuất từ bộ sinh đề của trang,
+# Lớp 1 – 5: đề kiểm tra định kì tiểu học (thêm 23/12/2026). Đề số 1, 2 lớp 6 – 9: soạn tay (PR #17). Các đề còn lại do tools/xuat-de-on.js xuất từ bộ sinh đề của trang,
 # danh sách ở de-on-hk1/ds.json; mỗi lớp có file nén Toan<lớp>_HK1_tron-bo.zip chứa đủ đề, đáp án bản PDF và Word.
 import json
 HK1_CH = {
+    1: 'Các số từ 0 đến 10; Làm quen với một số hình phẳng; Phép cộng, phép trừ trong phạm vi 10; Làm quen với một số hình khối; Ôn tập học kì 1',
+    2: 'Ôn tập và bổ sung; Phép cộng, phép trừ trong phạm vi 20; Làm quen với khối lượng, dung tích; Phép cộng, phép trừ (có nhớ) trong phạm vi 100; Làm quen với hình phẳng; Ngày – giờ, giờ – phút, ngày – tháng',
+    3: 'Ôn tập và bổ sung; Bảng nhân, bảng chia; Làm quen với hình phẳng, hình khối; Phép nhân, phép chia trong phạm vi 100; Một số đơn vị đo độ dài, khối lượng, dung tích, nhiệt độ; Phép nhân, phép chia trong phạm vi 1000',
+    4: 'Ôn tập và bổ sung; Góc và đơn vị đo góc; Số có nhiều chữ số; Một số đơn vị đo đại lượng; Phép cộng và phép trừ; Đường thẳng vuông góc, đường thẳng song song',
+    5: 'Ôn tập và bổ sung; Số thập phân; Một số đơn vị đo diện tích; Các phép tính với số thập phân; Một số hình phẳng, chu vi và diện tích',
     6: 'Tập hợp các số tự nhiên; Tính chia hết; Số nguyên; Hình phẳng trong thực tiễn; Tính đối xứng của hình phẳng',
     7: 'Số hữu tỉ; Số thực; Góc và đường thẳng song song; Tam giác bằng nhau; Thu thập và biểu diễn dữ liệu',
     8: 'Đa thức; Hằng đẳng thức đáng nhớ và ứng dụng; Tứ giác; Định lí Thalès trong tam giác; Dữ liệu và biểu đồ',
@@ -435,13 +440,13 @@ def _hk1_sec(g):
             cards += (f'        <div class="card"><b>Đề số {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
                       f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n')
     z = f'de-on-hk1/Toan{g}_HK1_tron-bo.zip'
-    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – {"V" if g != 12 else "III"}: {HK1_CH[g]}.</p>\n'
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">{"Chủ đề" if g < 6 else "Chương I – " + ("V" if g != 12 else "III")}: {HK1_CH[g]}.</p>\n'
             f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
             f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 N_DE = sum(len(v) for v in HK1_DS.values())
 # số câu từng phần theo kiểu đề; kiểm tra khớp với số câu ghi trong ds.json để bảng không lệch đề thật
-HK1_CT = {'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
-def _kieu(g): return 'tl' if g <= 9 else 'tn'
+HK1_CT = {'th1': (6, 0, 0, 6), 'th': (6, 0, 0, 5), 'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
+def _kieu(g): return 'th1' if g == 1 else 'th' if g <= 5 else 'tl' if g <= 9 else 'tn'
 for g in HK1_G:
     for d in HK1_DS[str(g)]:
         assert d.get('tay') or int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
@@ -473,15 +478,28 @@ HK1_ROWS = ''.join(
 _tl, _tn = HK1_CT['tl'], HK1_CT['tn']
 _gtl = [g for g in HK1_G if _kieu(g) == 'tl']; _gtn = [g for g in HK1_G if _kieu(g) == 'tn']
 def _o(n, dv, d): return f'{n} {dv}<small>{d} điểm</small>' if n else '<span class="muted">không có</span>'
-HK1 = f"""    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
-      <div class="facts f4">
-        <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
-        <div class="fact"><b>{min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</b><span>3 – 4 phần</span></div>
+# phần cấu trúc đề dùng chung cho hai trang đề ôn học kì (dữ liệu: ds.json, thời gian và điểm theo TH_DE, thKhung trong core01de.js)
+CT_FACTS = f'''      <div class="facts f4">
+        <div class="fact"><b>Lớp 1 – 5</b><span>35 – 40 phút, {sum(HK1_CT['th'])} – {sum(HK1_CT['th1'])} câu</span></div>
+        <div class="fact"><b>Lớp 6 – 12</b><span>90 phút, {min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</span></div>
         <div class="fact"><b>3 mức độ</b><span>xếp dễ đến khó</span></div>
         <div class="fact"><b>Có Word</b><span>để sửa đề</span></div>
       </div>
-      <h3 class="sec-h3">Số câu và điểm từng phần</h3>
+'''
+CT_TH = f'''      <h3 class="sec-h3">Số câu và điểm, lớp 1 – 5</h3>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Lớp 1<small>35 phút</small></th><th>Lớp <span class="nw">2 – 5</span><small>40 phút</small></th></tr></thead>
+        <tbody>
+          <tr><td>I. Trắc nghiệm<small>0,5 đ mỗi câu</small></td><td>{_o(HK1_CT['th1'][0], 'câu', 3)}</td><td>{_o(HK1_CT['th'][0], 'câu', 3)}</td></tr>
+          <tr><td>II. Tự luận<small>1 – 2 đ mỗi câu</small></td><td>{_o(HK1_CT['th1'][3], 'câu', 7)}</td><td>{_o(HK1_CT['th'][3], 'câu', 7)}</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>{sum(HK1_CT['th1'])} câu<small>10 điểm</small></td><td>{sum(HK1_CT['th'])} câu<small>10 điểm</small></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Thông tư 27/2020 quy định ba mức và thang điểm 10 cho tiểu học, không ấn định số câu hay tỉ lệ điểm từng phần. Khung trên do Xưởng đề chọn, trường có ma trận riêng thì sửa trên bản Word.</p>
+'''
+HK1 = f"""    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+{CT_FACTS}      <h3 class="sec-h3">Số câu và điểm, lớp 6 – 12</h3>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Lớp {_dai(_gtl)}<small>có tự luận</small></th><th>Lớp {_dai(_gtn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
         <tbody>
@@ -492,7 +510,7 @@ HK1 = f"""    <section id="cau-truc">
           <tr class="tong"><td>Cả đề</td><td>{sum(_tl)} câu<small>10 điểm</small></td><td>{sum(_tn)} câu<small>10 điểm</small></td></tr>
         </tbody>
       </table></div>
-      <h3 class="sec-h3">Số đề từng lớp</h3>
+{CT_TH}      <h3 class="sec-h3">Số đề từng lớp</h3>
       <div class="tblwrap"><table class="ctab ctab-ds">
         <thead><tr><th>Lớp</th><th>Số đề</th><th>Gồm</th></tr></thead>
         <tbody>
@@ -501,7 +519,6 @@ HK1 = f"""    <section id="cau-truc">
       <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_hk1_sec(g) for g in HK1_G)
-_gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])
 # Đếm lượt mở ba trang đề ôn và lượt tải theo loại file, lớp, kì (không cookie, không gửi thông tin cá nhân):
 # tai-pdf/9-ck1, tai-word/6-ck1, tai-zip/12-tn … cùng kiểu đường dẫn sự kiện với trang tạo đề để trang Thống kê đọc được.
 GC_ON = """<script>
@@ -518,11 +535,11 @@ GC_ON = """<script>
 })();
 </script>
 """
-ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 6 – 12 có đáp án – Xưởng đề Toán',
-    f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
-    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán lớp {_gl} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
+ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 1 – 12 có đáp án – Xưởng đề Toán',
+    f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
+    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán từ lớp {HK1_G[0]} đến lớp {HK1_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
     HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G],
-    og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 6, 9, 12', cuoi=GC_ON))
+    og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 3, 9, 12', cuoi=GC_ON))
 
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
 # Xuất từ bộ sinh đề (đề 12tn) bằng Playwright, sửa đầu đề thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n".
@@ -581,6 +598,11 @@ ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp T
 # Do tools/xuat-de-on-hk2.js xuất từ bộ sinh đề của trang (kì "Cuối kì II"), danh sách ở de-on-hk2/ds.json; mỗi lớp có file nén
 # Toan<lớp>_HK2_tron-bo.zip chứa đủ đề, đáp án bản PDF và Word. Cấu trúc đề như học kì I (HK1_CT, _kieu).
 HK2_CH = {
+    1: ('', 'Các số trong phạm vi 100; Độ dài và đo độ dài; Phép cộng, phép trừ (không nhớ) trong phạm vi 100; Thời gian, giờ và lịch; Ôn tập cuối năm'),
+    2: ('', 'Phép nhân, phép chia; Làm quen với hình khối; Các số trong phạm vi 1000; Độ dài và đơn vị đo độ dài, tiền Việt Nam; Phép cộng, phép trừ trong phạm vi 1000; Làm quen với yếu tố thống kê, xác suất'),
+    3: ('', 'Các số đến 10 000; Chu vi, diện tích một số hình phẳng; Cộng, trừ, nhân, chia trong phạm vi 10 000; Các số đến 100 000; Cộng, trừ, nhân, chia trong phạm vi 100 000; Xem đồng hồ, tháng – năm, tiền Việt Nam; Làm quen với yếu tố thống kê, xác suất'),
+    4: ('', 'Phép nhân và phép chia; Làm quen với yếu tố thống kê, xác suất; Phân số; Phép cộng, phép trừ phân số; Phép nhân, phép chia phân số'),
+    5: ('', 'Tỉ số và các bài toán liên quan; Thể tích, đơn vị đo thể tích; Diện tích và thể tích của một số hình khối; Số đo thời gian, vận tốc, các bài toán liên quan đến chuyển động đều; Một số yếu tố thống kê và xác suất'),
     6: ('VI – IX', 'Phân số; Số thập phân; Những hình hình học cơ bản; Dữ liệu và xác suất thực nghiệm'),
     7: ('VI – X', 'Tỉ lệ thức và đại lượng tỉ lệ; Biểu thức đại số và đa thức một biến; Làm quen với biến cố và xác suất của biến cố; Quan hệ giữa các yếu tố trong một tam giác; Một số hình khối trong thực tiễn'),
     8: ('VI – X', 'Phân thức đại số; Phương trình bậc nhất và hàm số bậc nhất; Mở đầu về tính xác suất của biến cố; Tam giác đồng dạng; Một số hình khối trong thực tiễn'),
@@ -601,7 +623,7 @@ def _hk2_sec(g):
         f'          <p><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
         for d in ds)
     z = f'de-on-hk2/Toan{g}_HK2_tron-bo.zip'
-    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương {HK2_CH[g][0]}: {HK2_CH[g][1]}.</p>\n'
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">{"Chương " + HK2_CH[g][0] if HK2_CH[g][0] else "Chủ đề"}: {HK2_CH[g][1]}.</p>\n'
             f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
             f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 N_DE2 = sum(len(v) for v in HK2_DS.values())
@@ -618,14 +640,8 @@ for g in HK2_G:
 HK2_ROWS = ''.join(f'          <tr><td>{_dai(gs)}</td><td>{n} đề</td><td>{gom}</td></tr>\n' for gs, (n, gom) in _rows2)
 HK2 = f"""    <section id="cau-truc">
       <h2>Cấu trúc đề</h2>
-      <div class="facts f4">
-        <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
-        <div class="fact"><b>{min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</b><span>3 – 4 phần</span></div>
-        <div class="fact"><b>3 mức độ</b><span>xếp dễ đến khó</span></div>
-        <div class="fact"><b>Có Word</b><span>để sửa đề</span></div>
-      </div>
-      <p>Phạm vi: các chương học trong học kì II (sách tập hai) theo sách Kết nối tri thức, ghi ở đầu mỗi lớp bên dưới.</p>
-      <h3 class="sec-h3">Số câu và điểm từng phần</h3>
+{CT_FACTS}      <p>Phạm vi: các chương (tiểu học: chủ đề) học trong học kì II (sách tập hai) theo sách Kết nối tri thức, ghi ở đầu mỗi lớp bên dưới.</p>
+      <h3 class="sec-h3">Số câu và điểm, lớp 6 – 12</h3>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Lớp {_dai(_g2tl)}<small>có tự luận</small></th><th>Lớp {_dai(_g2tn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
         <tbody>
@@ -636,21 +652,20 @@ HK2 = f"""    <section id="cau-truc">
           <tr class="tong"><td>Cả đề</td><td>{sum(_tl)} câu<small>10 điểm</small></td><td>{sum(_tn)} câu<small>10 điểm</small></td></tr>
         </tbody>
       </table></div>
-      <h3 class="sec-h3">Số đề từng lớp</h3>
+{CT_TH}      <h3 class="sec-h3">Số đề từng lớp</h3>
       <div class="tblwrap"><table class="ctab ctab-ds">
         <thead><tr><th>Lớp</th><th>Số đề</th><th>Gồm</th></tr></thead>
         <tbody>
 {HK2_ROWS}        </tbody>
       </table></div>
-      <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì II rồi đổi mã đề. Đề học kì I ở trang <a href="de-on-hk1.html">Đề ôn thi học kì I</a>.</p>
+      <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì II (lớp 1 – 5: Cuối năm) rồi đổi mã đề. Đề học kì I ở trang <a href="de-on-hk1.html">Đề ôn thi học kì I</a>.</p>
     </section>
 """ + ''.join(_hk2_sec(g) for g in HK2_G)
-_gl2 = ', '.join(str(g) for g in HK2_G[:-1]) + ' và ' + str(HK2_G[-1])
-ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 6 – 12 có đáp án – Xưởng đề Toán',
-    f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
-    'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II môn Toán lớp {_gl2} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
+ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 1 – 12 có đáp án – Xưởng đề Toán',
+    f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
+    'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II (cuối năm) môn Toán từ lớp {HK2_G[0]} đến lớp {HK2_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
     HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G],
-    og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 7, 9, 11', cuoi=GC_ON))
+    og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 4, 9, 11', cuoi=GC_ON))
 
 # ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp, bộ Toán 9 ôn thi vào 10, bộ Toán 8 học kỳ II (thư mục ban-phieu/) ----------
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu

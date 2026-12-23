@@ -35,8 +35,8 @@ function mnSave(iso,g,o){
 }
 (function(){
   const Q=new URLSearchParams(location.search);if(!Q.has('moingay'))return;
-  let g=+Q.get('moingay');if(!(g>=6&&g<=12)){try{g=+(JSON.parse(localStorage.getItem('xdt-tuluyen')||'{}').g)}catch(e){}}
-  if(!(g>=6&&g<=12))g=9;
+  let g=+Q.get('moingay');if(!(g>=1&&g<=12)){try{g=+(JSON.parse(localStorage.getItem('xdt-tuluyen')||'{}').g)}catch(e){}}
+  if(!(g>=1&&g<=12))g=9;
   if(typeof trackEv==='function')trackEv(`moi-ngay/${g}`);
   history.replaceState(null,'','?'+mnParams(g,mnToday()).toString());
 })();

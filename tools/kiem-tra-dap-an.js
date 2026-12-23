@@ -19,7 +19,9 @@ const fmt0=globalThis.__a.fmt;
    bài hỏi cách viết (phân tích ra thừa số nguyên tố: 2·45 không phải; kí hiệu khoa học: 51·10⁵ không đúng dạng a·10ᵐ) */
 const SAME_VALUE_OK=new Set(['k10-12-prec','k10-12-round','m6g-30-dec','m6f-10-fix','k11p-18-sci',
   /* lớp 2: chọn đơn vị đo phù hợp (3 m, 3 km, 3 cm); hỏi cách viết thành phép nhân, không hỏi giá trị */
-  'th2-57-uoc','th2-37-sai']);
+  'th2-57-uoc','th2-37-sai',
+  /* lớp 3 – 5: chọn đơn vị đo phù hợp (50 g, 50 kg); kí hiệu đơn vị; hỏi dạng viết: phân số tối giản, phân số thập phân */
+  'th3-30-vat','th3-31-vat','th3-51-doc','th4-7-ki','th4-17-vat','th5-15-vat','th5-46-chon','th5-47-chon','th4-56-tg','th5-4-la']);
 
 /* ---- HTML → chữ thường; phân số giữ ngoặc để tính ---- */
 function plain(h,forEval){

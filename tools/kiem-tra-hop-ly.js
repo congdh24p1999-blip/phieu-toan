@@ -60,7 +60,9 @@ const RULES_DE=[
 /* Lỗi trình bày đã có từ trước ở các lớp chưa rà tay. Danh sách 75 mục ghi 12/2026 đã sửa hết khi rà lớp 6, 8–12 (13/12/2026):
    phần lớn nhờ tidyTxt() trong core1.js tự làm gọn "x − 0", "(x)(…)", "+ (12)", "1(…)". Thêm mục vào đây chỉ khi cố ý chưa sửa. */
 const CHO_SUA=new Set([]);
-const errs=new Map();const bad=(id,k,ex)=>{const key=id+' | '+k;if(!errs.has(key))errs.set(key,{n:0,ex});errs.get(key).n++};
+/* Cố ý: lớp 4, 5 học phân số bằng 1 (4/4 = 1), dùng làm phương án và số liệu; nước đá tan ở khoảng 0 °C (lớp 3) */
+const CO_Y=(id,k)=>(k==='phân số tử bằng mẫu'&&/^(th[45]-|de-[45])/.test(id))||(id==='th3-33-do'&&k==='"có 0 số", "khoảng 0"');
+const errs=new Map();const bad=(id,k,ex)=>{if(CO_Y(id,k))return;const key=id+' | '+k;if(!errs.has(key))errs.set(key,{n:0,ex});errs.get(key).n++};
 let cnt=0;
 for(const kind of ['nlc','ds','tln','tl'])for(const id in T[kind]){const t=T[kind][id];if(ONLY&&String(t.g)!==ONLY)continue;cnt++;
   for(let s=1;s<=N;s++){let q;try{q=t.gen(new RNG('hl'+s))}catch(e){bad(id,'lỗi khi sinh đề: '+e.message,'');break}

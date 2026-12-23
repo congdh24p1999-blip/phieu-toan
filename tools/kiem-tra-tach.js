@@ -15,7 +15,7 @@ const CORE=rd(path.join(SRC,'core.js'));
 const DATA=t=>{const o={};for(const p of Object.keys(t).sort())if(!['gen','_tidy','_o'].includes(p)&&typeof t[p]!=='function')o[p]=t[p];return JSON.stringify(o)};
 const J=x=>JSON.stringify(x);
 let fails=0,checks=0;const bad=m=>{fails++;if(fails<=20)console.log('  LỖI',m)};
-for(const g of [1,2,6,7,8,9,10,11,12]){
+for(const g of [1,2,3,4,5,6,7,8,9,10,11,12]){
   /* mỗi lớp dùng hai bản mới tinh, gọi theo cùng một trình tự (một số bộ nhớ đệm phụ thuộc các lần gọi trước) */
   const F=world([CORE,v10]),ks=need(g),A=world([rd(path.join(SRC,'core-chung.js')),...ks.map(k=>rd(path.join(LOP,k+'.js'))),v10]);
   const gs=new Set(ks.map(k=>k==='tn'?'tn':+k));let nT=0;

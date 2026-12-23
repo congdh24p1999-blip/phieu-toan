@@ -24,7 +24,7 @@ function th1So(l,lo,hi){const p='th1-'+l,P=r=>r.int(Math.max(lo,1),hi),R=(kind,s
   R('nlc','viet','NB',r=>{const n=r.int(lo,hi);return thNum(r,{stem:`Số “${thDoc(n)}” viết là`,correct:n,cands:[n+1,n-1,n+2,n-2,n+3].filter(v=>v<=10),sol:`“${thDoc(n)}” viết là ${n}.`,chk:()=>true})});
   R('ds','ds','NB',r=>{const X=r.shuffle(Array.from({length:hi-lo+1},(_,i)=>lo+i)).slice(0,2),Y=r.shuffle(Array.from({length:hi-Math.max(lo,1)+1},(_,i)=>Math.max(lo,1)+i)).slice(0,2);
     return thDS(r,'Mỗi câu sau đúng hay sai?',[...X.map(n=>{const w=thDoc(n===10?9:n+1);return{t:`Số ${n} đọc là “${thDoc(n)}”.`,f:`Số ${n} đọc là “${w}”.`,why:`${n} đọc là “${thDoc(n)}”.`}}),
-      ...Y.map(n=>({t:`Khi đếm từ 0 đến 10, số ${n} đứng ngay sau số ${n-1}.`,f:`Khi đếm từ 0 đến 10, số ${n} đứng ngay sau số ${n+1}.`,why:`Đếm: …, ${n-1}, ${n}, ${n+1}, …`}))])});
+      ...Y.map(n=>({t:`Khi đếm từ 0 đến 10, số ${n} đứng ngay sau số ${n-1}.`,f:`Khi đếm từ 0 đến 10, số ${n} đứng ngay sau số ${n<10?n+1:n-2}.`,why:n<10?`Đếm: …, ${n-1}, ${n}, ${n+1}, …`:'Đếm: …, 8, 9, 10.'}))])});
   R('tl','tl','TH',r=>{const n=P(r),k=r.pick(TH_VK);let s,A,h;do{s=r.int(0,5);A=[0,1,2,3,4,5].map(i=>s+i);h=r.shuffle([1,2,3,4]).slice(0,2)}while(!h.every(i=>A[i]>=lo&&A[i]<=hi));
     return thTL('Đếm và viết số',[`Đếm số ${TH_VAT[k]} rồi viết số thích hợp:<br>${thRow(k,n)}`,`Viết số thích hợp vào ô trống: ${A.map((v,i)=>h.includes(i)?'□':v).join(', ')}.`],[`Có ${n} ${TH_VAT[k]}.`,`${A.join(', ')}.`])});
 }
@@ -65,7 +65,7 @@ T1('nlc','th1-5-hinh','TH',5,r=>{const a=r.int(1,6),b=r.int(1,Math.min(6,10-a));
 T1('ds','th1-5-ds','NB',5,r=>{const it=[];const s=new Set();while(it.length<4){const n=r.int(3,10),a=r.int(1,n-1);if(s.has(n+'|'+a))continue;s.add(n+'|'+a);
     const w=r.pick([n-a+1,n-a-1].filter(v=>v>=1));it.push({t:`${n} gồm ${a} và ${n-a}.`,f:`${n} gồm ${a} và ${w}.`,why:`${a} và ${n-a} là ${n}.`})}
   return thDS(r,'Mỗi câu sau đúng hay sai?',it)});
-T1('nlc','th1-5-cach','TH',5,r=>{const n=r.int(4,10),a=r.int(1,n-1),W=[];for(let x=1;x<n;x++)for(const d of [1,-1,2]){const y=n-x+d;if(y>=1)W.push(`${x} và ${y}`)}
+T1('nlc','th1-5-cach','TH',5,r=>{const n=r.int(4,10),a=r.int(1,n-1),W=[];for(let x=1;x<n;x++)for(const d of [1,-1,2]){const y=n-x+d;if(y>=1&&y<=10)W.push(`${x} và ${y}`)}
   return mkTxt(r,{stem:`${n} gồm`,correct:`${a} và ${n-a}`,wrongs:r.shuffle(W),sol:`${a} và ${n-a} là ${n}.`,chk:()=>true})});
 T1('tl','th1-5-tl','TH',5,r=>{const n1=r.int(5,10),a1=r.int(1,n1-1),n2=r.int(4,10),b2=r.int(1,n2-1),a3=r.int(1,5),b3=r.int(1,5),n4=r.int(4,10),a4=r.int(1,n4-1);
   return thTL('Mấy và mấy',[`Viết số thích hợp vào chỗ chấm: ${n1} gồm ${a1} và …;   ${n2} gồm … và ${b2}.`,`Viết số thích hợp vào chỗ chấm: ${a3} và ${b3} là …;   ${n4} gồm ${a4} và ….`],
@@ -108,7 +108,7 @@ thAri(1,'th1-10',10,r=>{const c=r.int(2,10),a=r.chance(.06)?0:r.int(1,c-1);retur
 thAri(1,'th1-11',11,r=>{const a=r.int(2,10),b=r.chance(.1)?r.pick([0,a]):r.int(1,a-1);return[a,'−',b]},{max:10});
 thAri(1,'th1-12',12,r=>{if(r.chance(.5)){const c=r.int(3,10),a=r.int(1,c-1);return[a,'+',c-a]}const a=r.int(3,10);return[a,'−',r.int(1,a-1)]},{max:10});
 T1('nlc','th1-10-hinh','TH',10,r=>{const k=r.pick(TH_VK),a=r.int(1,6),b=r.int(1,Math.min(5,10-a)),c=a+b;
-  return mkTxt(r,{stem:`Phép tính thích hợp với hình vẽ là:${thRows([['Có',k,a],['Thêm',k,b]])}`,correct:`${a} + ${b} = ${c}`,wrongs:[`${a} + ${b} = ${c+1}`,a>=b?`${a} − ${b} = ${a-b}`:`${b} − ${a} = ${b-a}`,`${a} + ${b+1} = ${c+1}`,`${c} + ${b} = ${c+b}`],sol:`Có ${a} ${TH_VAT[k]}, thêm ${b}: ${a} + ${b} = ${c}.`,chk:()=>true})});
+  return mkTxt(r,{stem:`Phép tính thích hợp với hình vẽ là:${thRows([['Có',k,a],['Thêm',k,b]])}`,correct:`${a} + ${b} = ${c}`,wrongs:[c<10?`${a} + ${b} = ${c+1}`:`${a} + ${b} = ${c-1}`,a>=b?`${a} − ${b} = ${a-b}`:`${b} − ${a} = ${b-a}`,c<10?`${a} + ${b+1} = ${c+1}`:`${a} + ${b-1} = ${c-1}`,c<9?`${a} + ${b+2} = ${c+2}`:`${a-1} + ${b} = ${c-1}`],sol:`Có ${a} ${TH_VAT[k]}, thêm ${b}: ${a} + ${b} = ${c}.`,chk:()=>true})});
 T1('nlc','th1-11-hinh','TH',11,r=>{const k=r.pick(['bong','ca','sao','hoa']),a=r.int(3,9),b=r.int(1,a-1),vi={bong:'bay đi',ca:'bơi đi',sao:'bị xoá đi',hoa:'bị hái đi'}[k];
   return thNum(r,{stem:`Có ${a} ${TH_VAT[k]}, ${b} ${TH_VAT[k]} ${vi} (gạch chéo trong hình). Còn lại mấy ${TH_VAT[k]}?<br>${th1RowX(k,a,b)}`,correct:a-b,cands:[a-b+1,a-b-1,a+b,b].filter(v=>v>=0),sol:`${a} − ${b} = ${a-b}.`,chk:()=>true})});
 T1('tln','th1-12-bang','TH',12,r=>{const c=r.int(4,10),op=r.chance(.5);return op?thTLN(`Trong bảng cộng trong phạm vi 10, có bao nhiêu phép cộng hai số khác 0 có kết quả bằng ${c}? (Ví dụ 1 + ${c-1} và ${c-1} + 1 là hai phép cộng.)`,c-1,`${Array.from({length:c-1},(_,i)=>`${i+1} + ${c-1-i}`).join('; ')}: có ${c-1} phép cộng.`)
@@ -184,7 +184,7 @@ T1('nlc','th1-25-vat','NB',25,r=>{const P=r.pick([['cái thước kẻ','cục t
 /* ===================== Bài 26: Đơn vị đo độ dài ===================== */
 T1('nlc','th1-26-thuoc','NB',26,r=>{const n=r.int(3,10);return thNum(r,{stem:`Đoạn thẳng dưới đây dài bao nhiêu xăng-ti-mét?<br>${thRuler(0,n)}`,correct:n,cands:[n+1,n-1,n+2],f:v=>`${v} cm`,sol:`Đầu đoạn thẳng ở vạch 0, cuối ở vạch ${n}: dài ${n} cm.`,chk:()=>true})});
 T1('tln','th1-26-thuoct','TH',26,r=>{const a=r.int(1,3),b=a+r.int(3,7);return thTLN(`Đoạn thẳng dưới đây dài bao nhiêu xăng-ti-mét?<br>${thRuler(a,b)}`,b-a,`Đầu đoạn thẳng ở vạch ${a}, cuối ở vạch ${b}: ${b} − ${a} = ${b-a} (cm).`,'cm')});
-T1('nlc','th1-26-doc','NB',26,r=>{const n=r.int(5,20);return mkTxt(r,{stem:`${n} cm đọc là`,correct:`${thCap(thDoc(n))} xăng-ti-mét`,wrongs:[`${thCap(thDoc(n))} mét`,`${thCap(thDoc(n+1))} xăng-ti-mét`,`${thCap(thDoc(n))} ki-lô-gam`],sol:`cm là xăng-ti-mét; ${n} cm đọc là “${thDoc(n)} xăng-ti-mét”.`,chk:()=>true})});
+T1('nlc','th1-26-doc','NB',26,r=>{const n=r.int(5,20);return mkTxt(r,{stem:`${n} cm đọc là`,correct:`${thCap(thDoc(n))} xăng-ti-mét`,wrongs:r.shuffle([`${thCap(thDoc(n+1))} xăng-ti-mét`,`${thCap(thDoc(n-1))} xăng-ti-mét`,n<=10?`${thCap(thDoc(n+2))} xăng-ti-mét`:`${thCap(thDoc(n%10||1))} xăng-ti-mét`]),sol:`cm là xăng-ti-mét; ${n} cm đọc là “${thDoc(n)} xăng-ti-mét”.`,chk:()=>true})});
 T1('tln','th1-26-cong','NB',26,r=>{const a=r.int(1,8),b=r.int(1,10-a);return thTLN(`Tính: ${a} cm + ${b} cm = ?`,a+b,`${a} + ${b} = ${a+b}, viết ${a+b} cm.`,'cm')});
 T1('tln','th1-26-tru','TH',26,r=>{const a=r.int(3,10),b=r.int(1,a-1);return thTLN(`Tính: ${a} cm − ${b} cm = ?`,a-b,`${a} − ${b} = ${a-b}, viết ${a-b} cm.`,'cm')});
 T1('nlc','th1-26-gang','TH',26,r=>{const [d,c]=r.pick([['gang tay','bàn học'],['bước chân','lớp học'],['sải tay','bảng lớp']]),[X,Y]=thTen(r),a=r.int(4,8),b=a+r.int(1,2);
@@ -204,7 +204,7 @@ T1('nlc','th1-27-uoc','TH',27,r=>{const [v,c,w]=r.pick(TH1_UOC);return mkTxt(r,{
 T1('nlc','th1-27-don','TH',27,r=>{const t=r.chance(.5);return t?mkTxt(r,{stem:'Để đo chiều dài lớp học, cách nào thuận tiện nhất?',correct:'Đếm số bước chân',wrongs:['Đếm số đốt ngón tay','Đếm số cục tẩy','Đếm số que tính'],sol:'Lớp học dài nên đo bằng bước chân thuận tiện hơn.',chk:()=>true})
   :mkTxt(r,{stem:'Để biết cái bút chì dài bao nhiêu xăng-ti-mét, em dùng',correct:'Thước kẻ có vạch chia xăng-ti-mét',wrongs:['Bước chân','Sải tay','Đồng hồ'],sol:'Dùng thước có vạch xăng-ti-mét để đo.',chk:()=>true})});
 T1('nlc','th1-27-so','TH',27,r=>{const V=r.shuffle([['cái bút chì',r.int(12,18)],['cái thước kẻ',r.int(20,30)],['cục tẩy',r.int(3,6)],['cái kéo',r.int(9,11)]]).slice(0,3),big=r.chance(.5),m=V.reduce((a,b)=>(big?b[1]>a[1]:b[1]<a[1])?b:a);
-  return mkTxt(r,{stem:`${V.map(([v,c])=>`${thCap(v)} dài ${c} cm`).join(', ')}. Đồ vật nào ${big?'dài':'ngắn'} nhất?`,correct:thCap(m[0]),wrongs:[...V.filter(x=>x!==m).map(x=>thCap(x[0])),'Ba đồ vật dài bằng nhau'],sol:`So sánh ${V.map(x=>x[1]).join(', ')}: ${m[0]} ${big?'dài':'ngắn'} nhất.`,chk:()=>true})});
+  return mkTxt(r,{stem:`${thCap(V.map(([v,c])=>`${v} dài ${c} cm`).join(', '))}. Đồ vật nào ${big?'dài':'ngắn'} nhất?`,correct:thCap(m[0]),wrongs:[...V.filter(x=>x!==m).map(x=>thCap(x[0])),'Ba đồ vật dài bằng nhau'],sol:`So sánh ${V.map(x=>x[1]).join(', ')}: ${m[0]} ${big?'dài':'ngắn'} nhất.`,chk:()=>true})});
 
 /* ===================== Bài 29 – 32: Cộng, trừ không nhớ trong phạm vi 100 ===================== */
 const th1Kn=(a,op,b)=>!thNho(a,op,b);
