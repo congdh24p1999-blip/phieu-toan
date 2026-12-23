@@ -487,7 +487,7 @@ function qzInit(){
 function qzGsGet(){try{return localStorage.getItem('xdt-gs')||''}catch(e){return''}}
 function qzShareOpen(){
   const dlg=document.getElementById('qzShare');
-  const defT=state.mode==='ws'?0:(isVao10()&&state.time===90?120:state.time);
+  const defT=state.mode==='ws'?0:(isTH()?thTime(BLUEPRINT[state.term]):isVao10()&&state.time===90?120:state.time);
   dlg.querySelector('#qzT').value=String(defT);
   dlg.querySelector('#qzMix').closest('label').hidden=state.mode==='ws'||isV10();
   let hasTL=false;try{hasTL=qzBuild(qzLinkParams({time:0,sol:true})).items.some(it=>it.orig)}catch(e){}

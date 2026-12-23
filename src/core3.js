@@ -24,6 +24,9 @@ const CHTN={101:'Ứng dụng đạo hàm, khảo sát hàm số (lớp 11, 12)'
   105:'Thống kê: mẫu số liệu ghép nhóm (lớp 11, 12)',106:'Đại số tổ hợp và xác suất (lớp 10, 11, 12)',107:'Hàm số lượng giác, phương trình lượng giác (lớp 11)',108:'Dãy số, cấp số cộng, cấp số nhân (lớp 11)',109:'Hàm số mũ và hàm số lôgarit (lớp 11)',110:'Bất phương trình, hệ bất phương trình bậc nhất hai ẩn; hàm số bậc hai; đường conic (lớp 10)'};
 const TN_MIX={101:[[12,1],[11,9],['tn',101]],102:[[12,4],['tn',102]],103:[[12,2],[12,5],['tn',103]],104:[[11,4],[11,7],['tn',104]],105:[[11,3],[12,3]],106:[[10,8],[10,9],[11,8],[12,6],['tn',106]],107:[[11,1]],108:[[11,2]],109:[[11,6]],110:[[10,2],[10,6],['tn',110]]};
 const BLUEPRINT={
+  /* Lớp 1: chỉ có cuối học kì I và cuối năm học (Thông tư 27/2020), khung riêng ở core01de.js */
+  '1ck1':thKhung('1ck1',{hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Bài 1 – 20',chapters:[1,2,3,4]}),
+  '1ck2':thKhung('1ck2',{hk:2,short:'Cuối năm học',title:'ĐỀ KIỂM TRA CUỐI NĂM HỌC',scope:'Cả năm, trọng tâm Bài 21 – 41',chapters:[2,6,7,8,9]}),
   '9gk1':{...G9,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I – III',chapters:[1,2,3],
     nlc:[1,1,1,1,2,2,2,2,3,3,3,3],ds:[1,3],tln:[1,2,3,3],
     tl:[{role:'alg',chs:[1,2]},{role:'real',chs:[1,2]},{role:'rad',chs:[3]}]},
@@ -137,7 +140,7 @@ const BLUEPRINT={
 
 /* ===== Cấu trúc đề: khung có sẵn và tuỳ chỉnh =====
    Mỗi câu đúng/sai có 4 ý, tổng 1 đ; mỗi câu tự luận 1 đ (các ý và bước điểm đã gắn trong từng dạng câu). */
-Object.values(BLUEPRINT).forEach(b=>{b.pn=PTS.nlc;b.pt=PTS.tln;b.sk=''});
+Object.values(BLUEPRINT).forEach(b=>{b.pn=b.th?.5:PTS.nlc;b.pt=PTS.tln;b.sk=''});
 const STRUCTS={
   chuan:{name:'12 nhiều lựa chọn + 2 đúng/sai + 4 trả lời ngắn + 3 tự luận',n1:12,p1:.25,n2:2,n3:4,p3:.5,n4:3},
   tn:{name:'Kiểu thi tốt nghiệp THPT: 12 + 4 đúng/sai + 6 trả lời ngắn',n1:12,p1:.25,n2:4,n3:6,p3:.5,n4:0},
@@ -247,7 +250,7 @@ const BP_CACHE={};
 function bpOf(term,st){
   const base=BLUEPRINT[term],s=st||STRUCTS.chuan,sk=structKey(s);
   const fx=base.fixed&&base.fixed[sk];
-  if((sk===DEF_SK&&!fx)||base.tn)return base;
+  if((sk===DEF_SK&&!fx)||base.tn||base.th)return base;
   const ck=term+'|'+sk;if(BP_CACHE[ck])return BP_CACHE[ck];
   /* ma trận riêng của trường: chương của mỗi câu lấy theo bài học */
   const M=s.mx&&SCHOOL_MX[s.mx];
@@ -357,8 +360,18 @@ function deBoLv(P,sl,lv){
     const b=a.slice();[b[i],b[j]]=[b[j],b[i]];const c=cost(b);if(c<best){best=c;a=b;imp=true}}}
   return a;
 }
+/* Đề lớp 1: mỗi vị trí câu có danh sách dạng chọn sẵn theo độ khó (TH_DE, core01de.js) */
+function buildTH(bp,term,base,diff){
+  const used=new Set(),out={nlc:[],tl:[]};
+  TH_DE[term].forEach((s,i)=>{
+    const ids=thDeIds(s,diff).filter(x=>!used.has(x)),t=T[s.k][new RNG(`pick|${term}|${base}|${diff}|${i}`).pick(ids)];used.add(t.id);
+    let q,qa;for(let a=0;a<25;a++){q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${i}|${t.id}${a?'|qa'+a:''}`));qa=qaOf(s.k,q);if(!qa.bad)break}
+    q.qa=qa;q.id=t.id;q.ch=t.ch;q.lv=t.lv;q.les=t.role==='de'?t.les:[t.les[0]];q.yc=TH_YC[TH_YCQ[t.id]||s.yc];if(t.role)q.role=t.role;out[s.k].push(q)});
+  return{term,base,diff,grade:1,nlc:out.nlc,ds:[],tln:[],tl:out.tl,bp,sk:'',qa:qaSum([...out.nlc,...out.tl])};
+}
 function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;
+  if(BLUEPRINT[term].th)return buildTH(BLUEPRINT[term],term,base,diff);
   const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
   const pickT=(kind,pred,want,pref)=>{
     const all=poolOf(bp,kind).filter(pred);

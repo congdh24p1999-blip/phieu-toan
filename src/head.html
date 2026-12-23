@@ -213,6 +213,16 @@ body[data-view=quiz] .qzfoot{display:block}
 .ys{list-style:none;margin:3px 0 0;padding:0 0 0 14px}
 .ys li{margin:2px 0}
 .tl-part{margin:3px 0 3px 14px}
+/* đề kiểm tra lớp 1: chữ to, ô viết số, khung điểm và nhận xét */
+.sheet.th1{font-size:13.5pt}
+.th1 .thdiem{width:100%;margin:6px 0 8px}
+.obox{font-size:1.45em;line-height:1;vertical-align:-.08em;letter-spacing:.06em}
+.thluoi{margin:4px 0;gap:8px 14px}
+.th1 .opts.thluoi.c4 div{line-height:1.75}
+.th1 .tl-part{margin:5px 0 5px 14px}
+.th1 .q{margin:6px 0 9px}
+.th1 .thv{vertical-align:middle;margin-top:2px;margin-bottom:2px}
+.th1 .opts .thv{max-width:calc(100% - 2em)}
 /* chỗ làm bài tự luận trên phiếu (chỉ khi in, xem wsPrintFit) và bản sao ẩn để đo khổ in */
 .wsp{display:none}
 /* phiếu bài tập gọn hơn đề: lời dặn của mỗi phần viết cùng dòng với tên phần */
@@ -485,6 +495,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .layout{display:block}
   .app{max-width:none;display:block}
   .sheet{max-width:none;width:auto;margin:0;padding:0;border:0;box-shadow:none;font-size:12pt}
+  .sheet.th1{font-size:13pt;line-height:1.34}/* để đề lớp 1 vừa hai mặt một tờ A4 */
   .sheet.ws{font-size:var(--fs,12pt);line-height:var(--lh,1.38)}
   .sheet.ws .endmark{margin:6px 0 0}.sheet.ws .brandline{margin-top:2px}
   .wsp{display:block;margin:4px 0 0 14px;background-image:radial-gradient(circle,#666 .7px,transparent .9px);background-size:5px 1.6em;background-position:0 calc(1.6em - 3px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -542,7 +553,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
       <div class="field">
         <span class="lbl">Lớp</span>
         <div class="seg" id="gradeSeg" aria-label="Chọn lớp">
-          <label title="Lớp 1: phiếu bài tập"><input type="radio" name="grade" value="1">1</label>
+          <label title="Lớp 1: đề cuối học kì I, cuối năm và phiếu bài tập"><input type="radio" name="grade" value="1">1</label>
           <label title="Lớp 2: phiếu bài tập"><input type="radio" name="grade" value="2">2</label>
           <label><input type="radio" name="grade" value="6">6</label>
           <label><input type="radio" name="grade" value="7">7</label>
@@ -583,7 +594,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
           <label><input type="radio" name="term" value="gk1">Giữa kì I</label>
           <label><input type="radio" name="term" value="ck1">Cuối kì I</label>
           <label><input type="radio" name="term" value="gk2">Giữa kì II</label>
-          <label><input type="radio" name="term" value="ck2">Cuối kì II</label>
+          <label><input type="radio" name="term" value="ck2"><span id="ck2Lbl">Cuối kì II</span></label>
           <label><input type="radio" name="term" value="tn"><span id="tnLbl">Ôn thi TN THPT</span></label>
         </div>
         <p class="hint" id="boDe" hidden></p>
@@ -701,7 +712,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
           <span id="qzTLrow" class="qzopt" hidden><label class="lbl" for="qzTL">Câu tự luận</label>
           <select id="qzTL"><option value="tln">Thay bằng câu trả lời ngắn, máy chấm</option><option value="g">Giữ nguyên, học sinh làm ra giấy rồi tự chấm</option></select></span>
           <label class="lbl" for="qzT">Thời gian làm bài</label>
-          <select id="qzT"><option value="0">Không giới hạn (luyện tập)</option><option value="15">15 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option><option value="120">120 phút</option></select>
+          <select id="qzT"><option value="0">Không giới hạn (luyện tập)</option><option value="15">15 phút</option><option value="35">35 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option><option value="120">120 phút</option></select>
           <label class="switch"><input type="checkbox" id="qzSol" checked><span>Cho xem đáp án, lời giải sau khi nộp</span></label>
           <label class="switch"><input type="checkbox" id="qzMix"><span>Đảo thứ tự câu, phương án cho mỗi học sinh</span></label>
         </div>

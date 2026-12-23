@@ -33,7 +33,17 @@ async function word(pg,id,label){
       const r=await pg.evaluate(()=>({q:document.querySelectorAll('#examOut .q').length,key:(document.querySelector('#keyOut')||{}).textContent?.length||0,mx:document.querySelectorAll('#mxOut table').length}));
       if(r.q<10||r.key<200||(t!=='tn'&&!r.mx))fail(`đề lớp ${g} ${t}: ${JSON.stringify(r)}`);}
   }
-  await setRadio(pg,'grade',8);await setRadio(pg,'term','ck2');await pg.waitForTimeout(200);
+  /* lớp 1: chỉ có cuối kì I và cuối năm, 12 câu, in vừa 2 trang; tham số cấu trúc của cấp 2, 3 không dùng */
+  await setRadio(pg,'grade',1);await pg.waitForTimeout(150);
+  for(const t of ['gk1','gk2','tn'])if(await setRadio(pg,'term',t))fail('lớp 1 không có kì '+t);
+  for(const [t,ten] of [['ck1','CUỐI HỌC KÌ I'],['ck2','CUỐI NĂM HỌC']])for(const d of ['co_ban','chuan','nang_cao']){
+    await setRadio(pg,'term',t);await setRadio(pg,'diff',d);await pg.waitForTimeout(150);
+    const r=await pg.evaluate(()=>({q:document.querySelectorAll('#examOut .q').length,t:document.querySelector('#examOut .title').textContent,k:document.querySelector('#keyOut').textContent.length,mx:document.querySelectorAll('#mxOut table').length,s:document.querySelector('#struct').hidden,time:/35 phút/.test(document.querySelector('#examOut').textContent),lbl:document.querySelector('#ck2Lbl').textContent,x:/undefined|NaN|null/.test(document.querySelector('#examOut').textContent+document.querySelector('#keyOut').textContent+document.querySelector('#mxOut').textContent)}));
+    if(r.q!==12||!r.t.includes(ten)||r.k<400||r.mx!==2||!r.s||!r.time||r.lbl!=='Cuối năm'||r.x)fail(`đề lớp 1 ${t} ${d}: ${JSON.stringify(r)}`);
+    await pg.click('#tabExam');await pg.emulateMedia({media:'print'});const f=path.join(OUT,`de-1-${t}-${d}.pdf`);await pg.pdf({path:f,preferCSSPageSize:true,format:'A4'});await pg.emulateMedia({media:'screen'});
+    const n=(fs.readFileSync(f).toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;if(n>2)warn(`đề lớp 1 ${t} ${d} in ra ${n} trang`)}
+  await word(pg,'wordExam','đề 1 ck2');await word(pg,'wordKey','đáp án 1 ck2');await word(pg,'wordMx','ma trận 1 ck2');await setRadio(pg,'diff','chuan');
+  await setRadio(pg,'grade',8);await setRadio(pg,'term','ck2');await pg.waitForTimeout(200);if(await pg.evaluate(()=>document.querySelector('#struct').hidden||document.querySelector('#ck2Lbl').textContent!=='Cuối kì II'))fail('lớp 8: ô cấu trúc hoặc nhãn kì chưa trở lại');
   await word(pg,'wordExam','đề 8 ck2');await word(pg,'wordKey','đáp án 8 ck2');await word(pg,'wordMx','ma trận 8 ck2');
 
   console.log('Đề theo ma trận của trường');
@@ -89,7 +99,7 @@ async function word(pg,id,label){
     p=await mo('?lop=9&ki=ck1&tu=zalo',{luu:{grade:7,kind:'gk2',kp:1,diff:'nang_cao',code:'555',school:'Nguyễn Du'}});dung('link ngắn',await xem(p),{g:9,k:'ck1',term:'ck1',d:'chuan',c:'101',q:'',sc:'Nguyễn Du'});
     await setRadio(p,'grade',6);await p.reload();await p.waitForTimeout(400);dung('đổi lớp sau khi mở link rồi tải lại',await xem(p),{g:6,k:'ck1'});await p.context().close();
     for(const [ten,luu] of [['đề nâng cao, 3 mã',{grade:12,kind:'gk2',kp:1,diff:'nang_cao',code:'347',nv:3,ext:true}],['đề ma trận trường',{grade:12,kind:'ck1',kp:1,struct:'ql1',code:'258'}],['đề vào 10',{grade:9,kind:'tn',kp:1,struct:'tl100',code:'207'}],
-      ['cấu trúc tự chọn',{grade:8,kind:'ck1',kp:1,struct:'custom',cs:{n1:16,n2:1,n3:4,n4:3,p1:0.25,p3:0.25},code:'120'}],['phiếu bài tập',{grade:7,mode:'ws',les:{7:[3,4]},wsn:15,wsk:'nlc',code:'412'}],['phiếu lớp 2',{grade:2,mode:'ws',les:{2:[5]},code:'130'}]]){
+      ['cấu trúc tự chọn',{grade:8,kind:'ck1',kp:1,struct:'custom',cs:{n1:16,n2:1,n3:4,n4:3,p1:0.25,p3:0.25},code:'120'}],['phiếu bài tập',{grade:7,mode:'ws',les:{7:[3,4]},wsn:15,wsk:'nlc',code:'412'}],['đề lớp 1',{grade:1,kind:'ck2',kp:1,diff:'nang_cao',code:'205'}],['phiếu lớp 2',{grade:2,mode:'ws',les:{2:[5]},code:'130'}]]){
       const a=await mo('',{luu}),u=await a.evaluate(()=>deLink()),b=await mo(u.slice(u.indexOf('?')));
       const de=x=>x.evaluate(()=>[document.querySelector('#examOut').textContent.replace(/PHÒNG GD.*?Mã đề/s,''),document.querySelector('#keyOut').textContent.length].join('|'));
       const [x,y]=[await xem(a),await xem(b)];for(const k of ['g','k','d','s','c','nv','m','w'])if(x.m==='exam'||k!=='k')if(x[k]!==y[k])fail(`link ${ten}: ${k} ${x[k]} ≠ ${y[k]} (${u})`);

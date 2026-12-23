@@ -74,6 +74,8 @@ Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đ�
 | `core-bo2.js` | 14 dạng nhận biết thêm 12/2026 cho chỗ ngân hàng mỏng khi ra 10 đề cuối học kì II cùng lớp: lớp 9 Bài 31, 32 (`k9q-31-rot` quay hình chữ nhật, tam giác vuông; `k9q-31-coneS` diện tích xung quanh hình nón; `k9q-32-cut` mặt cắt qua tâm hình cầu), lớp 10 Bài 26 (`k10q-26-fav`, `k10q-26-die`, `k10q-26-coins`), lớp 12 Bài 11, 12 (`k12q-11-lin`, `k12q-12-def`, `k12q-12-const`, đúng/sai `ds12q-11-rule`, `ds12q-12-prop`), Bài 18, 19 (`k12q-18-indep`, `k12q-18-draw`, `k12q-19-expr`) |
 | `core-th.js` | Tiểu học (lớp 1, 2): tên bài SGK Kết nối tri thức (`LESSON_TITLES[1]`, `[2]`), chủ đề, học kì, bài luyện tập chung/ôn tập nhận thêm dạng (`TH_ADD`), hàm đọc số, hình vẽ (đồ vật, đồng hồ, que tính, khối, thước, tia số, băng giấy, bảng), bài toán có lời văn và các bộ dạng dùng chung (`thAri` cộng trừ, `thSS` so sánh, `thDocSo` đọc viết số, `thBangNC` bảng nhân chia) |
 | `core01.js` | 252 dạng lớp 1 (id `th1-<bài>-*`), 41 bài, mỗi bài ít nhất 10 dạng |
+| `core01de.js` | Đề kiểm tra lớp 1: các dạng tự luận chỉ dùng cho đề (`de1-*` cuối học kì I, `de2-*` cuối năm, `mxo:true` nên không vào phiếu), 12 vị trí câu của mỗi đề và danh sách dạng theo độ khó (`TH_DE`: `ids` dùng chung, `cb`, `nc` thêm hoặc thay ở Cơ bản, Nâng cao), yêu cầu cần đạt (`TH_YC`, `TH_YCQ`), mạch kiến thức (`TH_MACH`). `buildTH` ở `core3.js` ghép đề |
+| `thde.js` | Trang đề, đáp án, ma trận và bản đặc tả lớp 1 (3 mức theo Thông tư 27/2020); ghép trước `ui.js` |
 | `core02.js` | 499 dạng lớp 2 (id `th2-<bài>-*`), 75 bài, mỗi bài ít nhất 10 dạng |
 | `docx.js` | Xuất file Word (.docx): chuyển trang đề/đáp án sang Word, công thức thành công thức Word, hình vẽ thành ảnh |
 | `core9ws.js` | Phiếu bài tập: chọn dạng câu theo bài học, chia loại câu, hạn chế lặp (ghép sau `core3.js`) |
@@ -97,6 +99,7 @@ node ../tools/kiem-tra-ma-tran-truong.js 150  # đề theo ma trận của trư�
 node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
 node ../tools/kiem-tra-dap-an.js 150 [lớp]  # đáp án trắc nghiệm: phương án nhiễu trùng giá trị đáp án, cùng đề mà khác đáp án, số làm tròn 2 chữ số bị ghi như số đúng, số thập phân kiểu máy (5.625, 0,30000000000000004)
 node ../tools/kiem-tra-hop-ly.js 40 [lớp]   # độ hợp lí: “x = 16 = 16”, dấu trừ “-”, “4/4”, “1x”, “lớp 7a”, “+ (5)”, “(x)(x + 1)”, tam giác không tồn tại, “6x²/2”, “có 0 số”, “x − (−3)” trong lời giải, tỉ số “4 : 2”, diện tích tam giác đều sai, chiều cao chóp ≥ trung đoạn, vận tốc phi thực tế; CHO_SUA rỗng (đã rà tay lớp 6–12)
+node ../tools/kiem-tra-de-lop-1.js 300      # đề lớp 1: số câu, điểm theo mức và mạch, phạm vi số (10 / 100), không nhớ, không lẫn kiến thức lớp 2, hướng dẫn chấm cộng đúng điểm
 node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)
 node test.js 150 chuan 12tn tn    # kiểm tra đề ôn thi tốt nghiệp (luôn dùng cấu trúc 12 + 4 + 6)
 node hyph.js '12'                 # tìm dấu trừ ASCII "-" lọt vào nội dung
