@@ -38,13 +38,13 @@ function mxData(v,bp){
   const byC=Object.fromEntries(chs.map(x=>[x.c,x]));
   const blank=()=>({cell:Object.fromEntries(mxKinds().map(k=>[k,[0,1,2].map(()=>({n:0,qs:[],nl:new Set()}))])),pts:0,lv:[0,0,0]});
   items.forEach(it=>{
-    const ch=byC[it.q.ch];if(!ch)return;
+    const cq=chMaTran(it.q,bp),ch=byC[cq];if(!ch)return;
     /* đề ôn thi tốt nghiệp: câu lấy từ dạng của lớp 10, 11, 12 nên tra tên bài theo lớp của dạng câu */
     const tg=bp.tn?(T[it.kind]&&T[it.kind][it.q.id]&&T[it.kind][it.q.id].g):bp.grade;
     const LTg=bp.tn?(typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[tg])||{}:LT;
     const ln=it.q.les&&it.q.les.length&&LTg[it.q.les[0]]?it.q.les[0]:0;
     const les=ln?(bp.tn?(+tg)*100+ln:ln):0;
-    const r=ch.rows[les]=ch.rows[les]||Object.assign(blank(),{les,title:ln?`Bài ${ln}. ${LTg[ln]}${bp.tn?` (Toán ${tg})`:''}`:bp.chName[it.q.ch]});
+    const r=ch.rows[les]=ch.rows[les]||Object.assign(blank(),{les,title:ln?`Bài ${ln}. ${LTg[ln]}${bp.tn?` (Toán ${tg})`:''}`:bp.chName[cq]});
     const c=r.cell[it.kind][it.l];c.n+=it.cnt;c.qs.push(it.n);c.nl.add(mxNL(it.q,it.l));
     r.pts+=it.pts;r.lv[it.l]+=it.cnt;
   });
