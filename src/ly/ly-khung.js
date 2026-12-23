@@ -1,0 +1,14 @@
+/* ================= Khung đề Vật lí (ghép sau core3.js) ================= */
+/* Kiểu thi tốt nghiệp THPT môn Vật lí từ năm 2025: 18 + 4 đúng/sai + 6 trả lời ngắn, câu trả lời ngắn 0,25 điểm */
+Object.assign(STRUCTS.tn,{name:'Kiểu thi tốt nghiệp THPT môn Vật lí: 18 + 4 đúng/sai + 6 trả lời ngắn',n1:18,p1:.25,n2:4,n3:6,p3:.25,n4:0});
+for(const k of ['pbnt','ql1']){delete STRUCTS[k];delete SCHOOL_MX[k]}
+for(const k of Object.keys(BLUEPRINT))delete BLUEPRINT[k];
+const GL11={grade:11,school:'THPT',mon:'Vật lí 11',chName:CHL,tlQ:[1,1,1],pn:PTS.nlc,pt:PTS.tln,sk:'',
+  note:'Cấu trúc tham khảo theo mẫu của Công văn 7991: 12 câu nhiều lựa chọn (3 đ), 2 câu đúng/sai (2 đ), 4 câu trả lời ngắn (2 đ), 3 câu tự luận (3 đ).'};
+Object.assign(BLUEPRINT,{
+  '11gk1':{...GL11,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I. Dao động (Bài 1 – 7)',chapters:[1,2],
+    nlc:[1,1,1,1,1,1,1,2,2,2,2,2],ds:[1,2],tln:[1,2,1,2],tl:[{role:'a',chs:[1]},{role:'a',chs:[2]},{role:'a',chs:[1,2]}]},
+  '11ck1':{...GL11,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I, II (Bài 1 – 15)',chapters:[1,2,3,4],
+    nlc:[1,1,2,2,3,3,3,3,4,4,4,4],ds:[[1,2],[3,4]],tln:[1,3,2,4],tl:[{role:'a',chs:[1,2]},{role:'a',chs:[3]},{role:'a',chs:[4]}]}
+});
+const YCCD={};

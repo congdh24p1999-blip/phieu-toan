@@ -13,7 +13,7 @@
    tỉ số "AM : MB = 4 : 2", diện tích tam giác đều không khớp cạnh, chiều cao hình chóp ≥ trung đoạn, vận tốc xe đạp/đi bộ phi thực tế.
    Chạy: node tools/kiem-tra-hop-ly.js [N] [lớp]   (sau src/build.sh; CI chạy N = 40). Thoát mã 1 nếu có lỗi mới. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
-vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')+';globalThis.__a={T,RNG};');
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src',process.env.CORE||'core.js'),'utf8')+';globalThis.__a={T,RNG};');
 const {T,RNG}=globalThis.__a,N=+process.argv[2]||60,ONLY=process.argv[3];
 function plain(h){
   let s=String(h==null?'':h).replace(/<svg[\s\S]*?<\/svg>/g,' ');

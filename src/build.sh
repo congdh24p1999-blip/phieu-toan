@@ -7,8 +7,10 @@ cat core1.js core2.js core11a.js core11b.js core11c.js core11d.js core11e.js cor
 # Tách dạng câu theo lớp: phần chung (core-chung.js) nằm trong trang, dạng của từng lớp ở ../lop/<lớp>.js, tải khi cần
 node ../tools/tach-lop.js
 { cat head.html; cat core-chung.js; printf '\n</script>\n<script>\n'; cat lop-nap.js; printf '\n</script>\n<script>\n'; cat yccd9.js yccd.js mx.js v10.js thde.js ui.js docx.js site.js qr.js moingay.js online.js tuluyen.js; printf '\n</script>\n</body>\n</html>\n'; } > ../index.html
+# Trang Vật lí (../vat-li.html): chung bộ máy, ngân hàng câu hỏi riêng trong ly/
+node ../tools/ghep-ly.js
 python3 gsgen.py && python3 sitegen.py
-node --check core.js && echo "core ok"
+node --check core.js && node --check core-ly.js && echo "core ok"
 node ../tools/bang-dang.js
 python3 - <<'PY'
 import re
@@ -18,4 +20,5 @@ PY
 node --check page.js && echo "page ok"
 # nén mã khi xuất bản (bản dễ đọc vẫn là các file trong src/)
 node minify.mjs ../index.html
-wc -c ../index.html
+node minify.mjs ../vat-li.html
+wc -c ../index.html ../vat-li.html

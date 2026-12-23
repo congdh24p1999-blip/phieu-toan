@@ -6,12 +6,20 @@
    – mỗi ô: số câu (Đúng – Sai tính theo ý) và số thứ tự câu trong đề.
    Chỉ dùng khai báo function (được nâng lên đầu) để ui.js gọi được ngay khi tải trang.
    ================================================================ */
+/* Môn của trang: trang Toán dùng giá trị mặc định dưới đây; trang môn khác (vat-li.html, xem src/ly/) khai báo MON_HOC trước file này */
+const MON=typeof MON_HOC!=='undefined'?MON_HOC:{ten:'Toán',hoa:'TOÁN',file:'Toan',xuong:'Xưởng đề Toán',trang:'',ls:'',ev:'',
+  NL:{TD:'TD',MH:'MH',GQ:'GQVĐ'},nlTxt:'TD – tư duy và lập luận toán học; MH – mô hình hoá toán học; GQVĐ – giải quyết vấn đề toán học',
+  vdc:'“vận dụng cao” ở đây là bài hình học có thêm một bước suy luận, không phải bài thi học sinh giỏi',
+  de:'Tạo đề kiểm tra Toán cấp 2, cấp 3'};
+/* Tên chương ở ma trận, danh sách bài: môn khác có thể ghi sẵn cả số chương trong chName */
+const chLb=(bp,c)=>MON.chDu?bp.chName[c]:`Chương ${ROM10[c]||c}. ${bp.chName[c]}`;
 function mxLvl(lv){return lv==='NB'?0:lv==='TH'?1:2}            /* Biết / Hiểu / Vận dụng (gộp cả vận dụng cao) */
 function mxKinds(){return['nlc','ds','tln','tl']}
 function mxLow(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
 /* Năng lực chủ yếu (gợi ý): TD – tư duy và lập luận; MH – mô hình hoá; GQVĐ – giải quyết vấn đề toán học */
 function mxNL(q,l){
   if(q.nl)return {TD:'TD',GQ:'GQVĐ',MH:'MH'}[q.nl]||q.nl;      /* ma trận của trường ghi sẵn năng lực từng câu */
+  if(MON.nl)return MON.nl(q,l);
   if(l<2)return 'TD';
   return q.role==='real'||/real|wp|thuc|cost|garden|pond|ladder|shadow|tower|price|money|bank|rent|trip|tank|field/.test(q.id||'')?'MH':'GQVĐ';
 }
@@ -34,7 +42,7 @@ function mxData(v,bp){
   v.tln.forEach((q,i)=>push(q,'tln',P.lab('tln',i),1,bp.pt));
   v.tl.forEach((q,i)=>push(q,'tl',q.lbl||P.lab('tl',i),1,qPts(q)));
   const LT=(typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[bp.grade])||{};
-  const chs=bp.chapters.map(c=>({c,name:bp.tn?`Chủ đề ${c-100}. ${bp.chName[c]}`:`Chương ${ROM10[c]||c}. ${bp.chName[c]}`,rows:{}}));
+  const chs=bp.chapters.map(c=>({c,name:bp.tn?`Chủ đề ${c-100}. ${bp.chName[c]}`:chLb(bp,c),rows:{}}));
   const byC=Object.fromEntries(chs.map(x=>[x.c,x]));
   const blank=()=>({cell:Object.fromEntries(mxKinds().map(k=>[k,[0,1,2].map(()=>({n:0,qs:[],nl:new Set()}))])),pts:0,lv:[0,0,0]});
   items.forEach(it=>{
@@ -125,7 +133,7 @@ function mxHTML(base,v0,bp){
   const school=state.school?esc(state.school).toUpperCase():'';
   let h=`<article class="sheet mxs"><header class="mxh">${school?`<p class="mxsc">${school}</p>`:''}
 <h2>MA TRẬN VÀ BẢN ĐẶC TẢ ${esc(bp.title)}</h2>
-<p><b>MÔN: TOÁN – LỚP ${bp.grade} – NĂM HỌC ${esc(state.year)}</b></p>
+<p><b>MÔN: ${MON.hoa} – LỚP ${bp.grade} – NĂM HỌC ${esc(state.year)}</b></p>
 <p class="mxn">Theo mẫu tại Phụ lục kèm theo Công văn số 7991/BGDĐT-GDTrH ngày 17/12/2024 của Bộ GDĐT. Số thứ tự câu ghi theo mã đề ${esc(v0.code)}; thời gian làm bài ${bp.v10&&state.time===90?V10.time:esc(state.time)} phút.</p></header>`;
 
   if(SM)h+=`<h3>Ma trận theo mẫu của ${esc(SM.name)}</h3><p class="mxn">Ô ghi vị trí câu trong đề (I.3 là câu 3 Phần I, II.1a là ý a câu 1 Phần II); thứ tự câu theo mã đề ${esc(v0.code)}, các mã đề khác đảo thứ tự câu Phần I.</p>`+mxSchoolHTML(SM,bp)+`<p class="mxn mxpb">Dưới đây là cùng đề đó trình bày theo mẫu Công văn 7991 (theo bài học, dạng câu), kèm bản đặc tả.</p>`;
@@ -159,8 +167,8 @@ function mxHTML(base,v0,bp){
 <li>${bp.v10?'Mỗi ô ghi số ý; dòng dưới là vị trí trong đề, ví dụ II.1 là ý 1) của Bài II.':d.P.pp?'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý); dòng dưới là vị trí trong đề, mỗi phần đánh số từ câu 1: I.5 là câu 5 Phần I, II.1a là ý a) câu 1 Phần II, III.2 là câu 2 Phần III.':'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý, mỗi câu gồm 4 ý); dòng dưới là số thứ tự câu trong đề, ví dụ C5 là câu 5.'}</li>
 <li>Tỉ lệ điểm của đề này theo mức độ: ${lvTxt}; theo dạng câu: ${kTxt}. Mẫu của Bộ gợi ý khoảng 40% – 30% – 30% theo mức độ và 30% – 20% – 20% – 30% theo dạng câu; nhà trường được điều chỉnh cho phù hợp.</li>
 <li>Mức “Vận dụng” gồm cả các câu vận dụng cao. Mức độ do người soạn gán cho từng dạng câu, có thể khác cách phân loại của tổ chuyên môn.</li>
-<li>Dòng cuối mỗi ô của bản đặc tả ghi năng lực chủ yếu (gợi ý): TD – tư duy và lập luận toán học; MH – mô hình hoá toán học; GQVĐ – giải quyết vấn đề toán học.</li>
-<li>${typeof YCCD!=='undefined'&&YCCD[bp.grade]&&!bp.tn?'Cột “Yêu cầu cần đạt” viết theo từng bài, dựa trên yêu cầu cần đạt lớp '+bp.grade+' của Chương trình môn Toán 2018; thầy cô có thể chỉnh cho khớp kế hoạch dạy học của trường (tải bản Word để sửa).':'Cột “Yêu cầu cần đạt” được viết khái quát theo tên bài học. Thầy cô đối chiếu Chương trình môn Toán 2018 và kế hoạch dạy học của trường để chỉnh lại trước khi nộp; tải bản Word để sửa trực tiếp.'}</li>
+<li>Dòng cuối mỗi ô của bản đặc tả ghi năng lực chủ yếu (gợi ý): ${MON.nlTxt}.</li>
+<li>${typeof YCCD!=='undefined'&&YCCD[bp.grade]&&!bp.tn?'Cột “Yêu cầu cần đạt” viết theo từng bài, dựa trên yêu cầu cần đạt lớp '+bp.grade+' của Chương trình môn '+MON.ten+' 2018; thầy cô có thể chỉnh cho khớp kế hoạch dạy học của trường (tải bản Word để sửa).':'Cột “Yêu cầu cần đạt” được viết khái quát theo tên bài học. Thầy cô đối chiếu Chương trình môn '+MON.ten+' 2018 và kế hoạch dạy học của trường để chỉnh lại trước khi nộp; tải bản Word để sửa trực tiếp.'}</li>
 </ul></section>`;
   return h+'</article>';
 }

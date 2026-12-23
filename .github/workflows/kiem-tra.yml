@@ -59,6 +59,14 @@ jobs:
         run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
+      - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
+        run: |
+          export CORE=core-ly.js
+          node tools/kiem-tra-mau.js 500
+          node tools/kiem-tra-dap-an.js 150
+          node tools/kiem-tra-hop-ly.js 40
+          for d in co_ban chuan nang_cao; do node src/test.js 200 $d 11gk1,11ck1 chuan; node src/test.js 200 $d 11gk1,11ck1 tn; done
+          node tools/thu-vat-li.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
         if: github.event_name != 'pull_request'

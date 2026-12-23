@@ -8,7 +8,7 @@
               (mặc định: thay bằng câu trả lời ngắn cùng chương, cùng mức độ, giữ số điểm)
      gs=<id>  gửi kết quả về Google Sheet của giáo viên (mã triển khai Apps Script)
    ================================================================ */
-const QZ_BASE='https://congdh24p1999-blip.github.io/phieu-toan/';
+const QZ_BASE='https://congdh24p1999-blip.github.io/phieu-toan/'+MON.trang;
 const QZ_LV={NB:0,TH:1,VD:2,VDC:3};
 const DS_SCORE=[0,.1,.25,.5,1];
 const QZ_ROM=['I','II','III','IV','V','VI'];
@@ -54,7 +54,7 @@ function qzBuild(P){
     const used=new Set(items.map(it=>it.q.id));
     w.tl.forEach((q,i)=>addTL(q,i,pool2,used,1));
     chName=WS_CH_NAMES[g]||{};
-    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập Toán '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
+    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập '+MON.ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
@@ -67,7 +67,7 @@ function qzBuild(P){
       let st=STRUCTS[s]||STRUCTS.chuan;
       if(s==='custom'){const a=(P.get('cs')||'').split('_').map(Number),o={n1:a[0],p1:a[1],n2:a[2],n3:a[3],p3:a[4],n4:a[5]};if(!structCheck(o))st=o}
       let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=!!bp.tn;
-      let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron:'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
+      let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron'+MON.ls+':'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
       VI=vi;const v=makeVariant(ex,vi);
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
       const pool=poolOf(bp.th?{...bp,hk:0}:bp,'tln'),used=new Set(items.map(it=>it.q.id));
@@ -78,7 +78,7 @@ function qzBuild(P){
   const practice=P.get('luyen')==='1',time=practice?0:Math.min(180,Math.max(0,+P.get('t')||0));
   const gm=(P.get('gs')||'').match(/^[\w-]{20,120}$/);
   const mdOk=/^\d{4}-\d\d-\d\d$/.test(P.get('md')||'')?P.get('md'):'';
-  const tag=`${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
+  const tag=`${MON.ev}${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
   return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI};
 }
 /* câu khác cùng dạng (chế độ luyện tập): sinh lại từ đúng dạng câu đó với hạt giống mới */
@@ -138,19 +138,19 @@ function qzScore(){
 
 /* ---------- Đếm lượt dùng (không gửi họ tên, bài làm) và lịch sử làm bài trên máy ---------- */
 function qzTrack(n,once){if(QZ.view&&!/^gv-/.test(n))return;if(once){QZ.once=QZ.once||{};if(QZ.once[n])return;QZ.once[n]=1}if(typeof trackEv==='function')trackEv(`${n}/${QZ.m.tag}`)}
-function qzHist(){try{const L=JSON.parse(localStorage.getItem('xdt-hist')||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
+function qzHist(){try{const L=JSON.parse(localStorage.getItem('xdt-hist'+MON.ls)||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
 function qzHistPut(extra){
   if(QZ.view)return;
   try{const m=QZ.m,L=qzHist().filter(x=>x.k!==m.key);
     L.unshift(Object.assign({k:m.key,q:location.search,t:m.info.title,s:m.info.sub,c:m.info.code,p:m.practice?1:0,at:Date.now()},extra));
-    localStorage.setItem('xdt-hist',JSON.stringify(L.slice(0,12)))}catch(e){}
+    localStorage.setItem('xdt-hist'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
   if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
 function qzHistDone(){const S=qzScore();qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:r2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
 
 /* ---------- Giao diện học sinh ---------- */
 const QZ={};
-function qzStoreKey(){return 'xdt-lam:'+QZ.m.key}
+function qzStoreKey(){return 'xdt-lam'+MON.ls+':'+QZ.m.key}
 function qzLoad(){try{return JSON.parse(localStorage.getItem(qzStoreKey())||'null')}catch(e){return null}}
 function qzSave(){if(QZ.view)return;try{localStorage.setItem(qzStoreKey(),JSON.stringify(QZ.s))}catch(e){}}
 function qzNewState(nm){return Object.assign({ans:{},start:Date.now(),chk:{},rep:{},tick:{},aid:Date.now().toString(36)+Math.random().toString(36).slice(2,7)},nm||{})}
@@ -261,7 +261,7 @@ function qzStartView(){
   if(tlg)what.push(`${tlg} câu tự luận làm ra giấy${m.sol?', nộp xong tự chấm theo hướng dẫn chấm':''}`);
   const how=m.practice?'Làm câu nào bấm Kiểm tra câu đó để biết đúng sai và xem lời giải ngay; câu nào sai có thể làm thêm câu khác cùng dạng.':'Nộp bài là có điểm'+(m.sol?' và lời giải':'')+' ngay.';
   qzEl().innerHTML=`<div class="qzwrap">${m.tu?'<a class="qzback" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzstart">
-    <p class="qzbrand">Xưởng đề Toán · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
+    <p class="qzbrand">${MON.xuong} · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <ul class="qzfacts"><li><b>${n}</b> câu</li><li><b>${m.time?m.time+' phút':'Không giới hạn'}</b> thời gian</li><li><b>${pts(tot)}</b> điểm</li></ul>
     <p class="qzsmall">${what.join(', ')}. ${how}</p>
@@ -387,7 +387,7 @@ function qzScoreBoxRender(){const b=document.getElementById('qzScoreBox');if(b)b
 function qzResultView(){
   const m=QZ.m,used=Math.round(((QZ.s.end||Date.now())-QZ.s.start)/60000),hasTLg=m.items.some(it=>it.kind==='tl');
   let h=`<div class="qzwrap">${m.tu?'<a class="qzback noprint" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzres">
-    <p class="qzbrand">Xưởng đề Toán · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
+    <p class="qzbrand">${MON.xuong} · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <p class="qzwho">${QZ.s.name?`Học sinh: <b>${esc(QZ.s.name)}</b>`:'Học sinh: ……………………'}${QZ.s.cls?` · Lớp <b>${esc(QZ.s.cls)}</b>`:''} · ${m.practice?'Kết thúc':'Nộp'} lúc ${new Date(QZ.s.end).toLocaleString('vi-VN')}${QZ.s.auto?' (hết giờ, tự nộp)':''} · Thời gian làm ${used<1?'dưới 1':used} phút</p>
     <div id="qzScoreBox">${qzScoreBoxHTML()}</div>
