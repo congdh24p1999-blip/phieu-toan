@@ -383,13 +383,13 @@ thAri(2,'th2-62',62,r=>{const a=r.int(200,999),b=r.chance(.3)?r.int(10,99):r.int
 /* ===================== Bài 64: Thu thập, phân loại, kiểm đếm số liệu ===================== */
 const TH2_DL=[{q:'loại quả yêu thích của các bạn lớp 2A',h:'Loại quả',cats:['Cam','Xoài','Chuối','Dưa hấu'],u:'bạn'},{q:'số con vật trong vườn nhà bà',h:'Con vật',cats:['Gà','Vịt','Ngan','Ngỗng'],u:'con'},{q:'màu sắc yêu thích của các bạn tổ 1 và tổ 2',h:'Màu',cats:['Đỏ','Xanh','Vàng','Tím'],u:'bạn'},{q:'số cây trong vườn trường',h:'Loại cây',cats:['Cây bàng','Cây phượng','Cây xà cừ','Cây sấu'],u:'cây'}];
 const th2Data=(r,lo,hi)=>{const D=r.pick(TH2_DL);for(;;){const v=D.cats.map(()=>r.int(lo,hi));if(new Set(v).size===v.length)return{...D,v}}};
-/* vạch kiểm đếm: mỗi nhóm 5 là 4 vạch đứng và 1 vạch chéo */
-const th2Gach=n=>{let s='',x=3;for(let i=0;i<n;i++){const j=i%5;if(j<4){s+=`<line x1="${x+j*6}" y1="3" x2="${x+j*6}" y2="19" stroke="#222" stroke-width="1.6"/>`}else{s+=`<line x1="${x-3}" y1="17" x2="${x+21}" y2="5" stroke="#222" stroke-width="1.6"/>`}if(j===4||i===n-1)x+=(j===4?4:j+1)*6+8}return thSvg(x,22,s,'Vạch kiểm đếm')};
+/* chấm tròn xếp theo nhóm 5: SGK lớp 2 đếm bằng hình, chưa dùng dấu gạch kiểm đếm (đối chiếu 23/12/2026) */
+const th2Gach=n=>{let s='',x=9;for(let i=0;i<n;i++){s+=`<circle cx="${x}" cy="11" r="5" fill="#2f7fbf"/>`;x+=13+(i%5===4?8:0)}return thSvg(x,22,s,n+' chấm tròn')};
 const th2KD=D=>thTab([D.h,'Kiểm đếm','Số '+D.u],D.cats.map((c,i)=>[c,th2Gach(D.v[i]),'…']));
 const th2BD=D=>thTab([D.h,'Số '+D.u],D.cats.map((c,i)=>[c,String(D.v[i])]));
 T2('nlc','th2-64-nhieu','NB',64,r=>{const D=th2Data(r,2,12),big=r.chance(.5),j=D.v.indexOf(big?Math.max(...D.v):Math.min(...D.v));
   return mkTxt(r,{stem:`Bảng sau cho biết ${D.q}:${th2BD(D)}${D.h} nào có ${big?'nhiều':'ít'} ${D.u} nhất?`,correct:D.cats[j],wrongs:D.cats.filter((_,i)=>i!==j),sol:`So sánh ${D.v.join(', ')}: ${D.cats[j].toLowerCase()} có ${big?'nhiều':'ít'} nhất (${D.v[j]}).`,chk:()=>true})});
-T2('tln','th2-64-kd','NB',64,r=>{const D=th2Data(r,3,14),k=r.int(0,3);return thTLN(`Bảng kiểm đếm ${D.q} (mỗi vạch là 1 ${D.u}):${th2KD(D)}Có bao nhiêu ${D.u} ở dòng “${D.cats[k]}”?`,D.v[k],`Đếm số vạch ở dòng ${D.cats[k]}: ${D.v[k]}.`,D.u)});
+T2('tln','th2-64-kd','NB',64,r=>{const D=th2Data(r,3,14),k=r.int(0,3);return thTLN(`Bảng kiểm đếm ${D.q} (mỗi chấm tròn là 1 ${D.u}):${th2KD(D)}Có bao nhiêu ${D.u} ở dòng “${D.cats[k]}”?`,D.v[k],`Đếm số chấm tròn ở dòng ${D.cats[k]}: ${D.v[k]}.`,D.u)});
 T2('tln','th2-64-hon','TH',64,r=>{const D=th2Data(r,2,15),[i,j]=r.shuffle([0,1,2,3]).slice(0,2),[x,y]=D.v[i]>D.v[j]?[i,j]:[j,i];
   return thTLN(`Bảng sau cho biết ${D.q}:${th2BD(D)}Theo bảng, “${D.cats[x]}” nhiều hơn “${D.cats[y]}” bao nhiêu ${D.u}?`,D.v[x]-D.v[y],`${D.v[x]} − ${D.v[y]} = ${D.v[x]-D.v[y]} (${D.u}).`,D.u)});
 T2('tln','th2-64-tong','TH',64,r=>{const D=th2Data(r,2,12),s=D.v.reduce((a,b)=>a+b,0);return thTLN(`Bảng sau cho biết ${D.q}:${th2BD(D)}Có tất cả bao nhiêu ${D.u}?`,s,`${D.v.join(' + ')} = ${s} (${D.u}).`,D.u)});
@@ -399,7 +399,7 @@ T2('ds','th2-64-ds','TH',64,r=>{const D=th2Data(r,2,12),s=D.v.reduce((a,b)=>a+b,
 T2('tln','th2-64-pl','TH',64,r=>{const Q=r.shuffle(['quả cam','quả chuối','quả xoài','quả ổi','quả táo']).slice(0,r.int(2,4)),V=r.shuffle(['thước kẻ','bút chì','quyển vở','cục tẩy','hộp bút']).slice(0,r.int(2,4)),A=r.shuffle([...Q,...V]),k=r.chance(.5);
   return thTLN(`Có các đồ vật: ${A.join(', ')}. Phân loại thành hai nhóm: các loại quả và đồ dùng học tập. Nhóm ${k?'các loại quả':'đồ dùng học tập'} có bao nhiêu thứ?`,k?Q.length:V.length,`${k?'Các loại quả':'Đồ dùng học tập'}: ${(k?Q:V).join(', ')}. Có ${(k?Q:V).length} thứ.`)});
 T2('tl','th2-64-tl','VD',64,r=>{const D=th2Data(r,3,12),mx=D.v.indexOf(Math.max(...D.v)),mn=D.v.indexOf(Math.min(...D.v));
-  return thTL('Kiểm đếm số liệu',[`Bảng kiểm đếm ${D.q} (mỗi vạch là 1 ${D.u}):${th2KD(D)}Viết số thích hợp vào cột “Số ${D.u}”.`,`${D.h} nào có nhiều ${D.u} nhất? ${D.h} nào có ít ${D.u} nhất? Chênh lệch bao nhiêu ${D.u}?`],
+  return thTL('Kiểm đếm số liệu',[`Bảng kiểm đếm ${D.q} (mỗi chấm tròn là 1 ${D.u}):${th2KD(D)}Viết số thích hợp vào cột “Số ${D.u}”.`,`${D.h} nào có nhiều ${D.u} nhất? ${D.h} nào có ít ${D.u} nhất? Chênh lệch bao nhiêu ${D.u}?`],
     [D.cats.map((c,i)=>`${c}: ${D.v[i]}`).join('; ')+'.',`Nhiều nhất: ${D.cats[mx]} (${D.v[mx]}); ít nhất: ${D.cats[mn]} (${D.v[mn]}); ${D.v[mx]} − ${D.v[mn]} = ${D.v[mx]-D.v[mn]} (${D.u}).`])});
 
 /* ===================== Bài 65: Biểu đồ tranh ===================== */
@@ -432,7 +432,7 @@ T2('tl','th2-66-tl','TH',66,r=>{const a=r.int(3,8);return thTL('Chắc chắn, c
 /* ===================== Bài 67: Thực hành thu thập, phân loại, kiểm đếm số liệu ===================== */
 T2('tln','th2-67-dem','TH',67,r=>{const s=r.shuffle(['đỏ','xanh','vàng']),n=Array.from({length:r.int(8,12)},()=>r.pick(s)),k=r.pick(s),c=n.filter(x=>x===k).length;
   return thTLN(`Tổ em ghi lại màu áo của các bạn: ${n.join(', ')}. Có bao nhiêu bạn mặc áo màu ${k}?`,c,`Đếm các lần ghi “${k}”: ${c} bạn.`,'bạn')});
-T2('nlc','th2-67-gach','NB',67,r=>{const n=r.int(6,14);return thNum(r,{stem:`Mỗi vạch kiểm đếm là 1 bạn. Dòng kiểm đếm ${th2Gach(n)} cho biết có bao nhiêu bạn?`,correct:n,cands:[n+1,n-1,n+5,n-5].filter(v=>v>0),sol:`Mỗi nhóm có vạch chéo là 5 vạch; đếm được ${n}.`,chk:()=>true})});
+T2('nlc','th2-67-gach','NB',67,r=>{const n=r.int(6,14);return thNum(r,{stem:`Mỗi chấm tròn là 1 bạn. Hàng chấm tròn ${th2Gach(n)} cho biết có bao nhiêu bạn?`,correct:n,cands:[n+1,n-1,n+5,n-5].filter(v=>v>0),sol:`Mỗi nhóm đủ có 5 chấm tròn; đếm được ${n}.`,chk:()=>true})});
 
 /* ===================== Bổ sung: mỗi bài ít nhất 10 dạng (phiếu 10 câu không lặp dạng) ===================== */
 /* Bài 2 */
@@ -546,10 +546,10 @@ T2('tln','th2-56-hai','TH',56,r=>{const g=100*r.int(1,4),[X]=thTen(r,1),o=r.pick
 T2('nlc','th2-56-ss','TH',56,r=>{const [A,B]=thTen(r),C=r.pick([['2 tờ 200 đồng',400,'1 tờ 500 đồng',500],['3 tờ 100 đồng',300,'1 tờ 200 đồng',200],['1 tờ 500 đồng và 1 tờ 100 đồng',600,'3 tờ 200 đồng',600],['2 tờ 500 đồng',1000,'4 tờ 200 đồng',800]]),c=C[1]>C[3]?A:C[1]<C[3]?B:'Hai bạn có số tiền bằng nhau';
   return mkTxt(r,{stem:`${A} có ${C[0]}, ${B} có ${C[2]}. Bạn nào có nhiều tiền hơn?`,correct:c,wrongs:[A,B,'Hai bạn có số tiền bằng nhau','Không so sánh được'].filter(x=>x!==c),sol:`${A} có ${thN(C[1])} đồng, ${B} có ${thN(C[3])} đồng.`,chk:()=>true})});
 /* Bài 64 */
-T2('nlc','th2-64-kdn','NB',64,r=>{const n=r.int(6,14);return mkTxt(r,{stem:`Mỗi vạch là 1 bạn. Dòng kiểm đếm nào cho biết có ${n} bạn?`,correct:th2Gach(n),wrongs:r.shuffle([n-1,n+1,n+5,n-5].filter(v=>v>0)).slice(0,3).map(th2Gach),sol:`Mỗi nhóm có vạch chéo là 5 vạch. ${n} = ${Math.floor(n/5)>0?Array(Math.floor(n/5)).fill(5).join(' + ')+(n%5?' + '+n%5:''):n}.`,chk:()=>true})});
+T2('nlc','th2-64-kdn','NB',64,r=>{const n=r.int(6,14);return mkTxt(r,{stem:`Mỗi chấm tròn là 1 bạn. Hàng nào cho biết có ${n} bạn?`,correct:th2Gach(n),wrongs:r.shuffle([n-1,n+1,n+5,n-5].filter(v=>v>0)).slice(0,3).map(th2Gach),sol:`Mỗi nhóm đủ có 5 chấm tròn. ${n} = ${Math.floor(n/5)>0?Array(Math.floor(n/5)).fill(5).join(' + ')+(n%5?' + '+n%5:''):n}.`,chk:()=>true})});
 T2('nlc','th2-64-khac','TH',64,r=>{const G=[['quả cam','quả chuối','quả xoài','quả ổi','quả bưởi'],['bút chì','thước kẻ','cục tẩy','quyển vở','hộp bút'],['con mèo','con chó','con gà','con vịt','con trâu']],[i,j]=r.shuffle([0,1,2]).slice(0,2),A=r.shuffle(G[i]).slice(0,3),x=r.pick(G[j]);
   return mkTxt(r,{stem:`Trong các đồ vật, con vật sau: ${r.shuffle([...A,x]).join(', ')}. Thứ nào <b>không</b> cùng nhóm với các thứ còn lại?`,correct:thCap(x),wrongs:A.map(thCap),sol:`${A.map(thCap).join(', ')} cùng một nhóm; ${x} thuộc nhóm khác.`,chk:()=>true})});
-T2('tln','th2-64-kdt','TH',64,r=>{const D=th2Data(r,2,9),[i,j]=r.shuffle([0,1,2,3]).slice(0,2);return thTLN(`Bảng kiểm đếm ${D.q} (mỗi vạch là 1 ${D.u}):${th2KD(D)}Dòng “${D.cats[i]}” và dòng “${D.cats[j]}” có tất cả bao nhiêu ${D.u}?`,D.v[i]+D.v[j],`${D.cats[i]}: ${D.v[i]}, ${D.cats[j]}: ${D.v[j]}. ${D.v[i]} + ${D.v[j]} = ${D.v[i]+D.v[j]} (${D.u}).`,D.u)});
+T2('tln','th2-64-kdt','TH',64,r=>{const D=th2Data(r,2,9),[i,j]=r.shuffle([0,1,2,3]).slice(0,2);return thTLN(`Bảng kiểm đếm ${D.q} (mỗi chấm tròn là 1 ${D.u}):${th2KD(D)}Dòng “${D.cats[i]}” và dòng “${D.cats[j]}” có tất cả bao nhiêu ${D.u}?`,D.v[i]+D.v[j],`${D.cats[i]}: ${D.v[i]}, ${D.cats[j]}: ${D.v[j]}. ${D.v[i]} + ${D.v[j]} = ${D.v[i]+D.v[j]} (${D.u}).`,D.u)});
 /* Bài 65 */
 T2('nlc','th2-65-sx','TH',65,r=>{const D=th2P(r),I=[0,1,2,3].sort((a,b)=>D.v[b]-D.v[a]),L=a=>a.map(i=>D.cats[i]).join(', ');
   return mkTxt(r,{stem:`Quan sát biểu đồ tranh:${D.h}Thứ tự các lựa chọn từ nhiều phiếu đến ít phiếu là`,correct:L(I),wrongs:[L([...I].reverse()),L([I[1],I[0],I[2],I[3]]),L([I[0],I[1],I[3],I[2]])],sol:`Số phiếu: ${D.cats.map((c,i)=>`${c} ${D.v[i]}`).join(', ')}.`,chk:()=>true})});

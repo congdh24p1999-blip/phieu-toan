@@ -90,12 +90,12 @@ if __name__ == '__main__':
         ve('og-tang-phieu.png', 'Nhận 1 phiếu Toán 9 miễn phí qua Zalo',
            'Căn bậc hai và rút gọn biểu thức chứa căn, kèm lời giải chi tiết, bản PDF và Word', ['Miễn phí', 'Gửi qua Zalo'],
            [Image.open(ROOT / 'ban-phieu' / 'qua-phieu-tang-can-bac-hai.webp').convert('RGB')])
-        ve('og-de-on-hk1.png', 'Đề ôn thi học kì I Toán 6 – 12',
-           'Sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết', ['Tải miễn phí', 'PDF và Word'],
-           [pdf_trang1(ROOT / 'de-on-hk1' / f'Toan{g}_De1.pdf', tmp) for g in (6, 9, 12)])
-        ve('og-de-on-hk2.png', 'Đề ôn thi học kì II Toán 6 – 12',
-           'Sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết', ['Tải miễn phí', 'PDF và Word'],
-           [pdf_trang1(ROOT / 'de-on-hk2' / f'Toan{g}_HK2_De1.pdf', tmp) for g in (7, 9, 11)])
+        ve('og-de-on-hk1.png', 'Đề ôn thi học kì I Toán 1 – 12',
+           'Sách Kết nối tri thức, có đáp án và lời giải chi tiết', ['Tải miễn phí', 'PDF và Word'],
+           [pdf_trang1(ROOT / 'de-on-hk1' / f'Toan{g}_De1.pdf', tmp) for g in (3, 9, 12)])
+        ve('og-de-on-hk2.png', 'Đề ôn thi học kì II Toán 1 – 12',
+           'Sách Kết nối tri thức, có đáp án và lời giải chi tiết', ['Tải miễn phí', 'PDF và Word'],
+           [pdf_trang1(ROOT / 'de-on-hk2' / f'Toan{g}_HK2_De1.pdf', tmp) for g in (4, 9, 11)])
         ve('og-de-on-tn.png', '15 đề ôn thi tốt nghiệp THPT 2027 môn Toán',
            'Cấu trúc đề từ năm 2025, có lời giải chi tiết', ['Tải miễn phí', 'Cơ bản đến Nâng cao'],
            [pdf_trang1(ROOT / 'de-on-tn' / f'Toan12_TN_De{n}.pdf', tmp) for n in (1, 6, 13)])

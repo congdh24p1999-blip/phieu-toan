@@ -226,7 +226,7 @@ function mixPool(bp,kind){
   if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&!t.mxo&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
   return MIX_CACHE[ck].filter(t=>!t.ext||extOK());
 }
-const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):Object.values(T[kind]).filter(t=>(t.g||8)===bp.grade&&(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
+const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
 /* Chia n câu cho các chương theo tỉ trọng, không vượt số dạng câu khác nhau của chương nếu còn chỗ ở chương khác. */
 function apportion(n,w,cap){
   const chs=Object.keys(cap).map(Number).filter(c=>cap[c]>0),out={};
@@ -372,10 +372,11 @@ function buildTH(bp,term,base,diff){
   const used=new Set(),dung=new Set(),out={nlc:[],tl:[]},g=bp.grade,S=TH_DE[term],Q=[];
   /* tự luận chọn trước (ít dạng hơn), trắc nghiệm chọn sau và tránh các bài đã có ở phần tự luận */
   const thu=S.map((s,i)=>i);if(g>1)thu.sort((a,b)=>(S[a].k==='nlc')-(S[b].k==='nlc')||a-b);
+  const bo=(L,f)=>{if(!DE_BO)return L;const n=x=>DE_BO.seen[f(x)]||0,m=Math.min(...L.map(n));return L.filter(x=>n(x)===m)};/* bộ nhiều đề: ưu tiên dạng ít dùng ở các đề trước */
   thu.forEach(i=>{const s=S[i],rp=new RNG(`pick|${term}|${base}|${diff}|${i}`);let t;
-    if(g===1){const ids=thDeIds(s,diff).filter(x=>!used.has(x));t=T[s.k][rp.pick(ids)]}
+    if(g===1){const ids=thDeIds(s,diff).filter(x=>!used.has(x));t=T[s.k][rp.pick(bo(ids,x=>x))]}
     else{const all=thDeChon(term,s,diff).filter(t=>!used.has(t.id)&&!used.has(t.id.replace(/^de-\w+-\d+-\w\w-/,'')));
-      const moi=all.filter(t=>!dung.has(t.les[0])),P=moi.length?moi:all,L=[...new Set(P.map(t=>t.les[0]))],l=rp.pick(L);t=rp.pick(P.filter(t=>t.les[0]===l));
+      const moi=all.filter(t=>!dung.has(t.les[0])),P=bo(moi.length?moi:all,t=>t.grp),L=[...new Set(P.map(t=>t.les[0]))],l=rp.pick(L);t=rp.pick(P.filter(t=>t.les[0]===l));
       if(s.cau!==7)dung.add(t.les[0]);used.add(t.id.replace(/^de-\w+-\d+-\w\w-/,''))}
     used.add(t.id);
     let q,qa;for(let a=0;a<25;a++){q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${i}|${t.id}${a?'|qa'+a:''}`));qa=qaOf(s.k,q);if(!qa.bad)break}

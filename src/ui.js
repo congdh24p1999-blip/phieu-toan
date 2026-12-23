@@ -406,8 +406,8 @@ function render(){
 }
 /* Lối tắt tới bộ đề ôn có sẵn của đúng lớp, đúng kì đang chọn */
 function boDe(){
-  const g=state.grade,b=state.kind==='tn'?(g===12?['de-on-tn/Toan12_TN_tron-bo.zip','de-on-tn.html','ôn thi tốt nghiệp']:null):{ck1:[`de-on-hk1/Toan${g}_HK1_tron-bo.zip`,`de-on-hk1.html#lop-${g}`,`ôn cuối kì I Toán ${g}`],ck2:[`de-on-hk2/Toan${g}_HK2_tron-bo.zip`,`de-on-hk2.html#lop-${g}`,`ôn cuối kì II Toán ${g}`]}[state.kind];
-  const el=$('#boDe');el.hidden=!b||g<6;
+  const g=state.grade,b=state.kind==='tn'?(g===12?['de-on-tn/Toan12_TN_tron-bo.zip','de-on-tn.html','ôn thi tốt nghiệp']:null):{ck1:[`de-on-hk1/Toan${g}_HK1_tron-bo.zip`,`de-on-hk1.html#lop-${g}`,`ôn cuối kì I Toán ${g}`],ck2:[`de-on-hk2/Toan${g}_HK2_tron-bo.zip`,`de-on-hk2.html#lop-${g}`,`ôn ${g<6?'cuối năm':'cuối kì II'} Toán ${g}`]}[state.kind];
+  const el=$('#boDe');el.hidden=!b;
   if(!el.hidden)el.innerHTML=`Cần đề có sẵn? <a href="${b[0]}" download id="boDeZip">Tải trọn bộ đề ${b[2]}</a> (PDF, Word) hoặc <a href="${b[1]}">xem từng đề</a>.`;
 }
 function termRadios(){

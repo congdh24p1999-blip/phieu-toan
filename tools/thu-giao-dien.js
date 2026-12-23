@@ -106,7 +106,7 @@ async function word(pg,id,label){
     p=await mo('',{luu:{grade:9,kind:'ck2',code:'101'}});dung('bản cũ, cuối kì II',await xem(p),{k:'ck2'});await p.context().close();
     /* link ngắn, link đủ mục, link phiếu, link sai */
     p=await mo('?lop=9&ki=ck1&tu=zalo',{luu:{grade:7,kind:'gk2',kp:1,diff:'nang_cao',code:'555',school:'Nguyễn Du'}});dung('link ngắn',await xem(p),{g:9,k:'ck1',term:'ck1',d:'chuan',c:'101',q:'',sc:'Nguyễn Du'});
-    await setRadio(p,'grade',6);await p.waitForTimeout(200);await p.reload();await p.waitForTimeout(400);dung('đổi lớp sau khi mở link rồi tải lại',await xem(p),{g:6,k:'ck1'});await p.context().close();
+    await setRadio(p,'grade',6);await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(400);dung('đổi lớp sau khi mở link rồi tải lại',await xem(p),{g:6,k:'ck1'});await p.context().close();
     for(const [ten,luu] of [['đề nâng cao, 3 mã',{grade:12,kind:'gk2',kp:1,diff:'nang_cao',code:'347',nv:3,ext:true}],['đề ma trận trường',{grade:12,kind:'ck1',kp:1,struct:'ql1',code:'258'}],['đề vào 10',{grade:9,kind:'tn',kp:1,struct:'tl100',code:'207'}],
       ['cấu trúc tự chọn',{grade:8,kind:'ck1',kp:1,struct:'custom',cs:{n1:16,n2:1,n3:4,n4:3,p1:0.25,p3:0.25},code:'120'}],['phiếu bài tập',{grade:7,mode:'ws',les:{7:[3,4]},wsn:15,wsk:'nlc',code:'412'}],['đề lớp 2',{grade:2,kind:'ck1',kp:1,code:'305'}],['đề lớp 4',{grade:4,kind:'gk2',kp:1,diff:'nang_cao',code:'415'}],['phiếu lớp 5',{grade:5,mode:'ws',les:{5:[36,41]},wsn:15,code:'127'}],['đề lớp 1',{grade:1,kind:'ck2',kp:1,diff:'nang_cao',code:'205'}],['phiếu lớp 2',{grade:2,mode:'ws',les:{2:[5]},code:'130'}]]){
       const a=await mo('',{luu}),u=await a.evaluate(()=>deLink()),b=await mo(u.slice(u.indexOf('?')));
@@ -117,7 +117,7 @@ async function word(pg,id,label){
     p=await mo('?lop=15&ki=abc&kho=x&ct=y&ma=&nv=9&bai=z');dung('link sai',await xem(p),{g:8,d:'chuan',s:'chuan',c:'101',nv:4});if(await nQ(p)<10)fail('link sai: không ra đề');
     /* lối tắt: đủ lớp, đủ kì, file và mục trên trang có thật */
     const ROOT=path.resolve(__dirname,'..');
-    for(const g of [6,7,8,9,10,11,12]){await setRadio(p,'grade',g);for(const t of ['ck1','ck2','tn']){if(!await setRadio(p,'term',t))continue;await p.waitForTimeout(120);
+    for(const g of [1,2,3,4,5,6,7,8,9,10,11,12]){await setRadio(p,'grade',g);for(const t of ['ck1','ck2','tn']){if(!await setRadio(p,'term',t))continue;await p.waitForTimeout(120);
       const L=await p.evaluate(()=>{const e=document.querySelector('#boDe');return e.hidden?null:[...e.querySelectorAll('a')].map(a=>a.getAttribute('href'))});
       if(t==='tn'&&g===9){if(L)fail('lối tắt không nên hiện ở đề vào 10');continue}
       if(!L||L.length!==2){fail(`lối tắt lớp ${g} ${t}: thiếu`);continue}
@@ -125,11 +125,14 @@ async function word(pg,id,label){
       const [h,n]=L[1].split('#'),s=fs.readFileSync(path.join(ROOT,h),'utf8');if(n&&!s.includes(`id="${n}"`))fail(`lối tắt lớp ${g} ${t}: ${L[1]} không có mục này`);}}
     await setRadio(p,'grade',8);await setRadio(p,'term','gk2');await p.waitForTimeout(150);if(await p.isVisible('#boDe'))fail('lối tắt không nên hiện ở giữa kì');
     await p.context().close();
+    /* 5 câu mỗi ngày: đủ 12 lớp, đúng lớp, đúng 5 câu */
+    for(const g of [1,2,3,4,5,9]){p=await mo('?moingay='+g);await p.waitForTimeout(300);const t=await p.evaluate(()=>document.body.innerText),q=new URL(p.url()).searchParams;
+      if(+q.get('g')!==g||!t.includes('5 câu Toán mỗi ngày')||!new RegExp(`Toán ${g} ·`).test(t)||!/\b5 câu\b/.test(t)||q.get('les').split('.').length!==5||/NaN|undefined/.test(t))fail(`5 câu mỗi ngày lớp ${g}: ${p.url().slice(-120)} | ${t.slice(0,160)}`);await p.context().close()}
     /* nút chép link và sự kiện đếm lượt tải ở trang đề ôn */
     {const c=await br.newContext({viewport:{width:1300,height:1000}});const q=await c.newPage();await q.addInitScript(()=>{window.__c='';try{Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__c=t;return Promise.resolve()}}})}catch(e){}});
       await q.goto(PAGE);await q.waitForTimeout(400);await q.click('#copyLink');await q.waitForTimeout(100);
       const r=await q.evaluate(()=>[window.__c,document.querySelector('#bugToast').textContent]);if(!/\/phieu-toan\/\?lop=8&ki=\w+&ma=101$/.test(r[0])||!/Đã chép link đề/.test(r[1]))fail('nút Chép link: '+r.join(' | '));
-      for(const [f,sel,w] of [['de-on-hk1.html','a[href$="Toan9_De3.pdf"]','tai-pdf/9-ck1'],['de-on-hk1.html','a[href$="Toan6_De1.docx"]','tai-word/6-ck1'],['de-on-hk2.html','a[href$="Toan11_HK2_tron-bo.zip"]','tai-zip/11-ck2'],['de-on-tn.html','a[href$="2027.pdf"]','tai-pdf/12-tn']]){
+      for(const [f,sel,w] of [['de-on-hk1.html','a[href$="Toan9_De3.pdf"]','tai-pdf/9-ck1'],['de-on-hk1.html','a[href$="Toan6_De1.docx"]','tai-word/6-ck1'],['de-on-hk1.html','a[href$="Toan2_De5.pdf"]','tai-pdf/2-ck1'],['de-on-hk2.html','a[href$="Toan11_HK2_tron-bo.zip"]','tai-zip/11-ck2'],['de-on-tn.html','a[href$="2027.pdf"]','tai-pdf/12-tn']]){
         await q.goto('file://'+path.join(ROOT,f));
         const ev=await q.evaluate(s=>{const o=[];window.goatcounter.count=x=>o.push(x.path);const a=document.querySelector(s);addEventListener('click',e=>e.preventDefault());a.click();return o.join()},sel);
         if(ev!==w)fail(`${f}: đếm lượt tải ra "${ev}", cần "${w}"`)}

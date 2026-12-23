@@ -164,12 +164,12 @@ const TH_YC={
   do:'Đo, ước lượng, so sánh được độ dài với đơn vị cm; giải quyết được tình huống đơn giản về giờ, lịch.'};
 const TH_DE={
   '1ck1':[
-    {k:'nlc',yc:'so10',ids:TH_I('th1-1-dem th1-2-dem th1-1-day th1-2-day th1-2-doc th1-1-nhom th1-2-nhom th1-3-nhat th1-3-bang')},
+    {k:'nlc',yc:'so10',ids:TH_I('th1-1-dem th1-2-dem th1-1-day th1-2-day th1-2-doc th1-1-nhom th1-2-nhom th1-3-nhat th1-3-bang th1-1-xcham th1-2-xcham')},
     {k:'nlc',yc:'ss',ids:TH_I('th1-4-max th1-4-min th1-4-dung th1-4-hinh')},
-    {k:'nlc',yc:'tach',ids:TH_I('th1-5-cach th1-5-hinh th1-5-tay th1-5-sai th1-10-o1 th1-11-o1 th1-10-bang th1-11-bang th1-10-hinh th1-11-hinh th1-3-them'),cb:TH_I('th1-5-gom th1-2-viet th1-3-chon th1-3-ss2')},
+    {k:'nlc',yc:'tach',ids:TH_I('th1-5-cach th1-5-hinh th1-5-tay th1-5-sai th1-10-o1 th1-11-o1 th1-10-bang th1-11-bang th1-10-hinh th1-11-hinh th1-3-them th1-5-xche th1-10-cung th1-11-cung th1-12-cung th1-10-dempt th1-11-dempt'),cb:TH_I('th1-5-xthe th1-5-gom th1-2-viet th1-3-chon th1-3-ss2')},
     {k:'nlc',yc:'ct10',ids:TH_I('th1-10-kq th1-11-kq th1-12-kq')},
     {k:'nlc',yc:'hinh',ids:TH_I('th1-7-ten th1-7-vat th1-7-chon th1-7-vat2 th1-14-vat th1-14-hinh th1-14-ten th1-14-chon')},
-    {k:'nlc',yc:'kgi',ids:TH_I('th1-14-dem th1-15-phai th1-15-xep th1-15-truoc th1-8-luoi'),cb:TH_I('th1-15-giua th1-15-tren')},
+    {k:'nlc',yc:'kgi',ids:TH_I('th1-14-dem th1-15-phai th1-15-xep th1-15-truoc th1-8-luoi th1-14-xcot th1-15-xthu'),cb:TH_I('th1-15-xgiua th1-15-xgach th1-15-giua th1-15-tren')},
     {k:'tl',p:2,yc:'ct10',ids:['de1-tinh']},
     {k:'tl',p:1,yc:'ss',ids:['de1-xep','de1-viet'],nc:['de1-day']},
     {k:'tl',p:1,yc:'ct10',ids:['de1-dau','de1-so']},
@@ -179,10 +179,10 @@ const TH_DE={
   '1ck2':[
     {k:'nlc',yc:'so100',ids:TH_I('th1-21-doc th1-21-viet th1-21-gom th1-21-tach')},
     {k:'nlc',yc:'ss100',ids:TH_I('th1-22-max th1-22-min th1-22-dung')},
-    {k:'nlc',yc:'ct100',ids:TH_I('th1-29-o1 th1-31-o1 th1-29-bang th1-30-bang th1-31-bang th1-32-bang th1-30-max th1-32-max th1-21-que th1-23-lien'),cb:TH_I('th1-23-day th1-21-gom th1-21-tach')},
+    {k:'nlc',yc:'ct100',ids:TH_I('th1-29-o1 th1-31-o1 th1-29-bang th1-30-bang th1-31-bang th1-32-bang th1-30-max th1-32-max th1-21-que th1-23-lien th1-23-xmanh th1-23-xcuoi th1-29-cung th1-30-cung th1-31-cung th1-32-cung th1-29-dempt th1-32-dempt'),cb:TH_I('th1-23-day th1-21-gom th1-21-tach')},
     {k:'nlc',yc:'ct100',ids:TH_I('th1-29-kq th1-30-kq th1-31-kq th1-32-kq')},
-    {k:'nlc',yc:'tg',ids:TH_I('th1-34-dh th1-34-kim th1-35-mai th1-35-nghi')},
-    {k:'nlc',yc:'do',ids:TH_I('th1-25-cao th1-27-uoc th1-27-so th1-34-som th1-35-lich th1-35-xep th1-36-gio'),cb:TH_I('th1-26-thuoc th1-26-doc th1-25-dai th1-25-cot')},
+    {k:'nlc',yc:'tg',ids:TH_I('th1-34-dh th1-34-kim th1-35-mai th1-35-nghi th1-34-xviec th1-35-xbieu')},
+    {k:'nlc',yc:'do',ids:TH_I('th1-25-cao th1-27-uoc th1-27-so th1-34-som th1-35-lich th1-35-xep th1-36-gio th1-25-xdem th1-26-xdem th1-34-xhai th1-35-xqua th1-35-xngay'),cb:TH_I('th1-26-xo th1-26-xnhat th1-25-xngan th1-26-thuoc th1-26-doc th1-25-dai th1-25-cot')},
     {k:'tl',p:2,yc:'ct100',ids:['de2-dat']},
     {k:'tl',p:1,yc:'ss100',ids:['de2-xep','de2-viet'],nc:['de2-day']},
     {k:'tl',p:1,yc:'ct100',ids:['de2-dau','de2-so']},
@@ -190,7 +190,7 @@ const TH_DE={
     {k:'tl',p:1,yc:'bt',ids:['de2-lvc','de2-lvt','de2-lvcm']},
     {k:'tl',p:1,yc:'hai',ids:['de2-lap','de2-can','de2-cs','de2-tim'],cb:['de2-chuoi']}]};
 /* yêu cầu cần đạt theo nội dung thật của câu (vị trí câu có nhiều loại nội dung) */
-const TH_YCQ={'de1-viet':'so10','de2-viet':'so100','de1-day':'so10','de2-day':'so100','de2-nha':'hinh','de2-tau':'hinh','de2-robot':'hinh','de2-ghep':'hinh','de2-gio':'tg','de2-cs':'so100','de2-tim':'so100','de1-tim':'ss','th1-21-que':'so100','th1-23-lien':'so100','th1-23-day':'so100','th1-21-gom':'so100','th1-21-tach':'so100','th1-2-viet':'so10','th1-3-chon':'so10','th1-3-ss2':'so10','th1-3-them':'so10'};
+const TH_YCQ={'de1-viet':'so10','de2-viet':'so100','de1-day':'so10','de2-day':'so100','de2-nha':'hinh','de2-tau':'hinh','de2-robot':'hinh','de2-ghep':'hinh','de2-gio':'tg','de2-cs':'so100','de2-tim':'so100','de1-tim':'ss','th1-21-que':'so100','th1-23-lien':'so100','th1-23-xmanh':'so100','th1-23-xcuoi':'so100','th1-23-day':'so100','th1-21-gom':'so100','th1-21-tach':'so100','th1-2-viet':'so10','th1-3-chon':'so10','th1-3-ss2':'so10','th1-3-them':'so10'};
 /* Mạch kiến thức theo chủ đề: 0 Số và phép tính, 1 Hình học và đo lường */
 const TH_MACH=['Số và phép tính','Hình học và đo lường','Thống kê và xác suất'],thMach=q=>q.m!==undefined?q.m:[2,4,7,9].includes(q.ch)?1:0;
 const thDeIds=(s,diff)=>diff==='co_ban'&&s.cb||diff==='nang_cao'&&s.nc||s.ids;

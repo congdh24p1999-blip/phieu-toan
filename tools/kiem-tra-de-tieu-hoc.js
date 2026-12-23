@@ -2,10 +2,11 @@
    – 6 câu trắc nghiệm 3 đ + 5 câu tự luận 7 đ; điểm Mức 1 – 2 – 3: Cơ bản 6–3–1, Chuẩn 5–3–2, Nâng cao 4–3–3;
    – mọi câu qua tự kiểm, không lặp dạng trong một đề; hướng dẫn chấm cộng đúng điểm của ý, phép tính trong lời giải đúng;
    – bài học đúng phạm vi của kì; có đủ yêu cầu cần đạt; kiến thức chưa học không xuất hiện (số thập phân ở lớp 2 – 4, phân số ở lớp 2, đề kì I lớp 4…);
-   – mã hoán vị giữ đúng đáp án; dạng của mỗi vị trí đều có lúc xuất hiện; dạng của đề không lọt vào phiếu bài tập.
+   – mã hoán vị giữ đúng đáp án; dạng của mỗi vị trí đều có lúc xuất hiện; dạng của đề không lọt vào phiếu bài tập;
+   – phiếu bài tập lớp 1 – 5: mỗi bài có ít nhất 15 dạng, phiếu 15 câu của một bài không lặp dạng ở cả ba mức độ khó.
    Chạy: node tools/kiem-tra-de-tieu-hoc.js [số mã đề mỗi loại, mặc định 200, tối đa 880] [kì, ví dụ 4gk1]. Thoát mã 1 nếu có lỗi. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
-vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')+';globalThis.__a={buildExam,makeVariant,matrixOf,qPts,TH_DE,TH_KI,TH_YCB,LESSON_TITLES,thDeChon,thMach,thHK,thPT,T,BLUEPRINT};');
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')+';globalThis.__a={buildExam,makeVariant,matrixOf,qPts,TH_DE,TH_KI,TH_YCB,LESSON_TITLES,thDeChon,thMach,thHK,thPT,T,BLUEPRINT,buildWS};');
 const A=globalThis.__a,N=Math.min(880,+process.argv[2]||200),chi=process.argv[3];let fails=0,n=0;const dem={},bad=(m,k=m)=>{fails++;dem[k]=(dem[k]||0)+1;if(dem[k]===1&&Object.keys(dem).length<=40)console.log('  LỖI',m)};
 const MUC={co_ban:[6,3,1],chuan:[5,3,2],nang_cao:[4,3,3]},LV={NB:0,TH:1,VD:2};
 const chu=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<sup>2<\/sup>/g,'²').replace(/<br>|<\/div>|<\/li>/g,' ; ').replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/\s+/g,' ');
@@ -40,5 +41,8 @@ for(const term of Object.keys(A.TH_KI)){if(chi&&chi!==term)continue;const g=+ter
     const th=[...want].filter(x=>!seen.has(x));if(N>=200&&th.length)bad(`${term} ${d}: dạng không bao giờ ra: ${th.join(', ')}`);
     console.log(`  ${term} ${d}: ${seen.size} dạng trên ${N} mã đề`)}}
 for(const k in A.T)for(const id in A.T[k])if(/^de-/.test(id)&&!A.T[k][id].mxo)bad(id+' lọt vào phiếu bài tập');
+if(!chi)for(const g of [1,2,3,4,5]){const c={};for(const k in A.T)for(const t of Object.values(A.T[k]))if(t.g===g&&t.les&&!t.mxo)t.les.forEach(l=>c[l]=(c[l]||0)+1);
+  for(const l of Object.keys(A.LESSON_TITLES[g]).map(Number)){if((c[l]||0)<15)bad(`lớp ${g} bài ${l}: mới có ${c[l]||0} dạng, cần 15`);
+    for(const d in MUC)for(const code of ['101','102','103']){const r=A.buildWS({grade:g,lessons:[l],n:15,kind:'mix',diff:d,code}).repeats;if(r&&(r.length===undefined?r:r.length))bad(`lớp ${g} bài ${l} ${d}, mã ${code}: phiếu 15 câu lặp dạng`)}}}
 if(fails)console.log(Object.entries(dem).map(([k,v])=>`${v}× ${k.slice(0,90)}`).slice(0,60).join('\n'));
 console.log(fails?`Đề lớp 2 – 5: ${fails} lỗi`:`Đề lớp 2 – 5: ${n} đề, không có lỗi`);process.exit(fails?1:0);

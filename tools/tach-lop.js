@@ -113,7 +113,7 @@ function lopLoad(g){return Promise.all(lopNeed(g).map(k=>LOP_HAS[k]?null:LOP_WAI
   const s=document.createElement('script');s.src='lop/'+k+'.js?v='+LOP_V[k];s.onload=()=>LOP_HAS[k]?ok():no(new Error('lop '+k));s.onerror=()=>{delete LOP_WAIT[k];no(new Error('Không tải được dữ liệu lớp '+k))};document.head.appendChild(s)}))))}
 /* Lúc mở trang: tải sẵn (chặn) lớp mà trang sẽ dùng ngay, để mọi phần khởi động chạy như bản một file */
 (function(){const P=new URLSearchParams(location.search),st=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},ok=g=>g>=1&&g<=12;let g;
-  if(P.has('moingay')){const o6=g=>g>=6&&g<=12;g=+P.get('moingay');if(!o6(g))g=+st('xdt-tuluyen').g;if(!o6(g))g=9}
+  if(P.has('moingay')){g=+P.get('moingay');if(!ok(g))g=+st('xdt-tuluyen').g;if(!ok(g))g=9}
   else if(P.get('lam')==='1'){g=+P.get('g')||8}
   else if(P.get('tuluyen')==='1'){g=+st('xdt-tuluyen').g;if(!ok(g))g=9}
   else g=+P.get('lop')||+st('xuong-de-thi-v1').grade;
