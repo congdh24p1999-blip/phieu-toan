@@ -192,7 +192,7 @@ const TH_DE={
 /* yêu cầu cần đạt theo nội dung thật của câu (vị trí câu có nhiều loại nội dung) */
 const TH_YCQ={'de1-viet':'so10','de2-viet':'so100','de1-day':'so10','de2-day':'so100','de2-nha':'hinh','de2-tau':'hinh','de2-robot':'hinh','de2-ghep':'hinh','de2-gio':'tg','de2-cs':'so100','de2-tim':'so100','de1-tim':'ss','th1-21-que':'so100','th1-23-lien':'so100','th1-23-day':'so100','th1-21-gom':'so100','th1-21-tach':'so100','th1-2-viet':'so10','th1-3-chon':'so10','th1-3-ss2':'so10','th1-3-them':'so10'};
 /* Mạch kiến thức theo chủ đề: 0 Số và phép tính, 1 Hình học và đo lường */
-const TH_MACH=['Số và phép tính','Hình học và đo lường'],thMach=ch=>[2,4,7,9].includes(ch)?1:0;
+const TH_MACH=['Số và phép tính','Hình học và đo lường','Thống kê và xác suất'],thMach=q=>q.m!==undefined?q.m:[2,4,7,9].includes(q.ch)?1:0;
 const thDeIds=(s,diff)=>diff==='co_ban'&&s.cb||diff==='nang_cao'&&s.nc||s.ids;
-const thKhung=(term,o)=>{const S=TH_DE[term],n=k=>S.filter(s=>s.k===k);return{grade:1,th:true,school:'TIỂU HỌC',mon:'Toán 1',chName:CH1,time:35,
+const thKhung=(term,o)=>{const S=TH_DE[term],n=k=>S.filter(s=>s.k===k),g=+term[0];return{grade:g,th:true,school:'TIỂU HỌC',mon:'Toán '+g,chName:TH_CHU[g],time:g===1?35:40,
   nlc:n('nlc').map(()=>0),ds:[],tln:[],tl:n('tl').map(()=>({role:'de'})),tlQ:n('tl').map(s=>s.p),...o}};

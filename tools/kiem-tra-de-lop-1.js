@@ -20,7 +20,7 @@ for(const term of ['1ck1','1ck2']){
       if(ex.qa.bad||ex.qa.n!==12)bad(tag+': tự kiểm '+JSON.stringify(ex.qa));
       if(new Set(all.map(q=>q.id)).size!==12)bad(tag+': lặp dạng');
       const muc=[0,0,0],mach=[0,0];
-      for(const q of all){seen.add(q.id);const p=q.kind==='tl'?A.qPts(q):.5;muc[LV[q.lv]]+=p;mach[A.thMach(q.ch)]+=p;
+      for(const q of all){seen.add(q.id);const p=q.kind==='tl'?A.qPts(q):.5;muc[LV[q.lv]]+=p;mach[A.thMach(q)]+=p;
         if(!q.yc||!q.les||!q.les.length)bad(`${tag} ${q.id}: thiếu bài học hoặc yêu cầu cần đạt`);
         if(q.kind==='tl')q.parts.forEach((x,j)=>{const s=[...q.sol[j].matchAll(/<b class="pt">\(([\d,]+)/g)].reduce((a,m)=>a+parseFloat(m[1].replace(',','.')),0);if(Math.abs(s-x.pts)>1e-9)bad(`${tag} ${q.id} ý ${j+1}: hướng dẫn chấm cộng ${s}, ý ${x.pts} đ`)});
         const de=chu(q.kind==='tl'?q.parts.map(p=>p.html).join(' ; '):q.stem+' ; '+q.opts.join(' ; ')),so=(de.match(/\d+/g)||[]).map(Number),mx=term==='1ck1'?10:100;

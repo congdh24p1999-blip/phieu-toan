@@ -198,9 +198,9 @@ contact_list = ('<ul class="plain">' + ''.join(contact_items) + '</ul>') if cont
 ABOUT = f'''
     <section id="la-gi" aria-labelledby="h-la-gi">
       <h2 id="h-la-gi">Xưởng đề Toán là gì</h2>
-      <p>Một công cụ miễn phí giúp thầy cô Toán lớp 6 – 12 tạo đề kiểm tra và phiếu bài tập bám chương trình hiện hành: có đáp án, hướng dẫn chấm, ma trận và bản đặc tả theo mẫu của Bộ, in thẳng ra khổ A4 hoặc tải file Word để chỉnh sửa. Học sinh dùng cùng trang để làm bài trực tuyến và tự luyện.</p>
+      <p>Một công cụ miễn phí giúp thầy cô dạy Toán lớp 1 – 12 tạo đề kiểm tra và phiếu bài tập bám chương trình hiện hành: có đáp án, hướng dẫn chấm, ma trận và bản đặc tả theo mẫu của Bộ, in thẳng ra khổ A4 hoặc tải file Word để chỉnh sửa. Học sinh dùng cùng trang để làm bài trực tuyến và tự luyện.</p>
       <div class="facts">
-        <div class="fact"><b>6 – 12</b><span>bảy khối lớp, hai học kì</span></div>
+        <div class="fact"><b>1 – 12</b><span>mười hai khối lớp, hai học kì</span></div>
         <div class="fact"><b>230</b><span>bài học được gắn dạng câu</span></div>
         <div class="fact"><b>gần 2.000</b><span>dạng câu, mỗi dạng sinh nhiều đề khác nhau</span></div>
         <div class="fact"><b>0 đồng</b><span>không quảng cáo, không cần tài khoản</span></div>
@@ -390,8 +390,8 @@ ghi('huong-dan.html', page('huong-dan.html', 'Hướng dẫn và hỏi đáp –
     'Hướng dẫn và hỏi đáp', 'Những việc thầy cô và học sinh hay làm nhất trên trang, kèm câu trả lời cho các thắc mắc thường gặp.',
     GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]))
 ghi('gioi-thieu.html', page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
-    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán 6 – 12 có đáp án, ma trận, bản đặc tả; ai làm, kiểm tra chất lượng thế nào, liên hệ.',
-    'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 6 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
+    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán 1 – 12 có đáp án, ma trận, bản đặc tả; ai làm, kiểm tra chất lượng thế nào, liên hệ.',
+    'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 1 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
     ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]))
 ghi('quyen-rieng-tu.html', page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
     'Xưởng đề Toán thu những dữ liệu nào, lưu ở đâu: không cần tài khoản, không có máy chủ lưu dữ liệu, điểm học sinh chỉ về Google Sheet của thầy cô.',

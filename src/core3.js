@@ -27,6 +27,8 @@ const BLUEPRINT={
   /* Lớp 1: chỉ có cuối học kì I và cuối năm học (Thông tư 27/2020), khung riêng ở core01de.js */
   '1ck1':thKhung('1ck1',{hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Bài 1 – 20',chapters:[1,2,3,4]}),
   '1ck2':thKhung('1ck2',{hk:2,short:'Cuối năm học',title:'ĐỀ KIỂM TRA CUỐI NĂM HỌC',scope:'Cả năm, trọng tâm Bài 21 – 41',chapters:[2,6,7,8,9]}),
+  /* lớp 2 – 5: phạm vi bài ở TH_KI (core25de.js); lớp 4, 5 có thêm giữa kì */
+  ...Object.fromEntries(Object.entries(TH_KI).map(([t,o])=>[t,thKhung(t,{hk:o.hk,short:TH_KIT[t.slice(1)][0],title:TH_KIT[t.slice(1)][1],scope:o.scope,chapters:Object.keys(TH_CHU[t[0]]).map(Number).filter(c=>o.hk===2||thHK(+t[0],TH_CHB[t[0]][c-1])===1)})])),
   '9gk1':{...G9,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I – III',chapters:[1,2,3],
     nlc:[1,1,1,1,2,2,2,2,3,3,3,3],ds:[1,3],tln:[1,2,3,3],
     tl:[{role:'alg',chs:[1,2]},{role:'real',chs:[1,2]},{role:'rad',chs:[3]}]},
@@ -360,14 +362,28 @@ function deBoLv(P,sl,lv){
     const b=a.slice();[b[i],b[j]]=[b[j],b[i]];const c=cost(b);if(c<best){best=c;a=b;imp=true}}}
   return a;
 }
-/* Đề lớp 1: mỗi vị trí câu có danh sách dạng chọn sẵn theo độ khó (TH_DE, core01de.js) */
+/* Đề tiểu học. Lớp 1: mỗi vị trí câu có danh sách dạng chọn sẵn theo độ khó (TH_DE, core01de.js).
+   Lớp 2 – 5 (core25de.js): trắc nghiệm chọn bài trong s.bai rồi chọn dạng đúng mức; tự luận chọn trong các dạng de-<kì>-<câu>-<mức>-….
+   Ưu tiên bài chưa dùng trong đề. */
+function thDeChon(term,s,diff){const lv=s.lv[DIFFS[diff]?['co_ban','chuan','nang_cao'].indexOf(diff):1];
+  if(s.k==='tl')return Object.values(T.tl).filter(t=>t.id.startsWith(`de-${term}-${s.cau}-${lv}`));
+  return Object.values(T.nlc).filter(t=>t.g===+term[0]&&t.role==='th'&&!t.mxo&&t.lv===lv&&(diff==='co_ban'&&s.cb||s.bai).includes(t.les[0]))}
 function buildTH(bp,term,base,diff){
-  const used=new Set(),out={nlc:[],tl:[]};
-  TH_DE[term].forEach((s,i)=>{
-    const ids=thDeIds(s,diff).filter(x=>!used.has(x)),t=T[s.k][new RNG(`pick|${term}|${base}|${diff}|${i}`).pick(ids)];used.add(t.id);
+  const used=new Set(),dung=new Set(),out={nlc:[],tl:[]},g=bp.grade,S=TH_DE[term],Q=[];
+  /* tự luận chọn trước (ít dạng hơn), trắc nghiệm chọn sau và tránh các bài đã có ở phần tự luận */
+  const thu=S.map((s,i)=>i);if(g>1)thu.sort((a,b)=>(S[a].k==='nlc')-(S[b].k==='nlc')||a-b);
+  thu.forEach(i=>{const s=S[i],rp=new RNG(`pick|${term}|${base}|${diff}|${i}`);let t;
+    if(g===1){const ids=thDeIds(s,diff).filter(x=>!used.has(x));t=T[s.k][rp.pick(ids)]}
+    else{const all=thDeChon(term,s,diff).filter(t=>!used.has(t.id)&&!used.has(t.id.replace(/^de-\w+-\d+-\w\w-/,'')));
+      const moi=all.filter(t=>!dung.has(t.les[0])),P=moi.length?moi:all,L=[...new Set(P.map(t=>t.les[0]))],l=rp.pick(L);t=rp.pick(P.filter(t=>t.les[0]===l));
+      if(s.cau!==7)dung.add(t.les[0]);used.add(t.id.replace(/^de-\w+-\d+-\w\w-/,''))}
+    used.add(t.id);
     let q,qa;for(let a=0;a<25;a++){q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${i}|${t.id}${a?'|qa'+a:''}`));qa=qaOf(s.k,q);if(!qa.bad)break}
-    q.qa=qa;q.id=t.id;q.ch=t.ch;q.lv=t.lv;q.les=t.role==='de'?t.les:[t.les[0]];q.yc=TH_YC[TH_YCQ[t.id]||s.yc];if(t.role)q.role=t.role;out[s.k].push(q)});
-  return{term,base,diff,grade:1,nlc:out.nlc,ds:[],tln:[],tl:out.tl,bp,sk:'',qa:qaSum([...out.nlc,...out.tl])};
+    if(g>1&&s.k==='nlc')q.stem=q.stem.replace(/^Đặt tính rồi tính: /,'Tính: ');
+    q.qa=qa;q.id=t.id;q.ch=t.ch;q.lv=t.lv;q.les=t.role==='de'?t.les:[t.les[0]];q.yc=g===1?TH_YC[TH_YCQ[t.id]||s.yc]:[...new Set(q.les.map(l=>thYcB(g,l)))].join(' ');
+    if(g>1)q.m=t.m!==undefined?t.m:thMachB(g,t.les[0]);if(t.role)q.role=t.role;Q[i]=q});
+  S.forEach((s,i)=>out[s.k].push(Q[i]));
+  return{term,base,diff,grade:g,nlc:out.nlc,ds:[],tln:[],tl:out.tl,bp,sk:'',qa:qaSum([...out.nlc,...out.tl])};
 }
 function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;

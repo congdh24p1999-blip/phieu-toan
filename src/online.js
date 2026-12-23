@@ -30,7 +30,8 @@ function qzLink(o){return QZ_BASE+'?'+qzLinkParams(o).toString()}
 /* ---------- Dựng bài làm từ tham số ---------- */
 function qzPick(pool,q,used,key,i){
   const cand=pool.filter(t=>!used.has(t.id));
-  let arr=cand.filter(t=>t.ch===q.ch);if(!arr.length)arr=cand;if(!arr.length)arr=pool;
+  const tieuHoc=l=>(l.g||8)<=5&&!!q.les&&l.les.some(x=>q.les.includes(x));   /* tiểu học: ưu tiên đúng bài học của câu tự luận */
+  let arr=cand.filter(tieuHoc);if(!arr.length)arr=cand.filter(t=>t.ch===q.ch);if(!arr.length)arr=cand;if(!arr.length)arr=pool;
   const d=t=>Math.abs((QZ_LV[t.lv]??1)-(QZ_LV[q.lv]??1)),m=Math.min(...arr.map(d));arr=arr.filter(t=>d(t)===m);
   const r=new RNG(`online|${key}|${i}`),t=arr[r.int(0,arr.length-1)];used.add(t.id);
   let n=t.gen(new RNG(`online|gen|${key}|${i}|${t.id}`));n.id=t.id;n.ch=t.ch;n.lv=t.lv;n.les=t.les||[];return n;
@@ -69,7 +70,7 @@ function qzBuild(P){
       let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron:'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
       VI=vi;const v=makeVariant(ex,vi);
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
-      const pool=poolOf(bp,'tln'),used=new Set(items.map(it=>it.q.id));
+      const pool=poolOf(bp.th?{...bp,hk:0}:bp,'tln'),used=new Set(items.map(it=>it.q.id));
       v.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
       chName=bp.chName;info={title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon,code:v.code,base:code};
     }
@@ -171,7 +172,8 @@ function qzPartTitle(p){
 /* đề bài câu tự luận: tách phần dẫn chung nếu ý a) mở đầu bằng đoạn chung */
 function qzTLStem(q){
   const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
-  return{lead:sp?sp[0]:'',parts:q.parts.map((p,j)=>j===0&&sp?sp.slice(1).join('<br>'):p.html)};
+  const bo=h=>h.replace(/(<br>…+)+(?=<|$)/g,'');   /* đề tiểu học: bỏ các dòng chấm để viết trên giấy */
+  return{lead:sp?sp[0]:'',parts:q.parts.map((p,j)=>bo(j===0&&sp?'<br>'+sp.slice(1).join('<br>'):p.html).replace(/^<br>/,''))};
 }
 function qzTLBody(q,withPts){
   const s=qzTLStem(q);
@@ -365,7 +367,7 @@ function qzKeyTxt(it){
   if(it.kind==='ds')return it.q.items.map((x,j)=>`${'abcd'[j]}) ${x.truth?'Đ':'S'}`).join(' ');
   return fmtAns(it.q.ans)+UNIT_TXT(it.q.unit);
 }
-function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=2?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
+function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=5?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
 function qzScoreBoxHTML(){
   const m=QZ.m,S=qzScore(),parts=qzPartsOf(m.items);
   const byCh={};m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(byCh[c]=byCh[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;byCh[c].tot+=it.pts;byCh[c].n++});

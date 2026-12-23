@@ -45,6 +45,8 @@ jobs:
         run: node tools/kiem-tra-tach.js
       - name: Kiểm tra đề lớp 1 (điểm, mức, phạm vi số)
         run: node tools/kiem-tra-de-lop-1.js 300
+      - name: Kiểm tra đề lớp 2 – 5 (điểm, mức, phạm vi bài, phép tính trong lời giải)
+        run: node tools/kiem-tra-de-tieu-hoc.js 200
       - name: Kiểm tra câu mở rộng
         run: cd src && node exttest.js
       - name: Kiểm tra từng dạng câu
