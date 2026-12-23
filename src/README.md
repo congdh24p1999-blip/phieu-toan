@@ -31,9 +31,10 @@ Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đ�
 |---|---|
 | `head.html` | Giao diện, CSS (in A4), bảng chọn |
 | `ui.js` | Điều khiển giao diện, trang đề, trang đáp án, ma trận |
-| `ly/ly-nen.js` | Trang Vật lí (`../vat-li.html`): tên bài, hàm viết số và biểu thức, hình (đồ thị, sóng dừng), cách khai báo dạng câu `LT/HD/NX/BT/DB/TA` (mô tả ở đầu file) |
+| `ly/ly-nen.js` | Trang Vật lí (`../vat-li.html`): tên bài, hàm viết số và biểu thức, hình (đồ thị, sóng dừng, đường sức, bản phẳng, mạch điện), cách khai báo dạng câu `LT/HD/NX/BT/DB/TA` (mô tả ở đầu file) |
 | `ly/ly11a.js`, `ly/ly11b.js` | Vật lí 11 học kì I: Chương I Dao động (Bài 1 – 7), Chương II Sóng (Bài 8 – 15), mã dạng `l11-<bài>-…` |
-| `ly/ly-khung.js`, `ly/ly-yccd.js` | Khung đề Vật lí (`11gk1`, `11ck1`, kiểu thi tốt nghiệp 18 + 4 + 6) và yêu cầu cần đạt theo bài |
+| `ly/ly11c.js`, `ly/ly11d.js` | Vật lí 11 học kì II: Chương III Điện trường (Bài 16 – 21), Chương IV Dòng điện, mạch điện (Bài 22 – 26) |
+| `ly/ly-khung.js`, `ly/ly-yccd.js` | Khung đề Vật lí (`11gk1`, `11ck1`, `11gk2`, `11ck2`, kiểu thi tốt nghiệp 18 + 4 + 6) và yêu cầu cần đạt theo bài |
 | `../tools/ghep-ly.js` | Ghép trang Vật lí: lấy phần hàm chung của `core1.js`, `core2.js`, `core3.js`, `core9ws.js` (bỏ dạng Toán), thêm `ly/`, đổi nhãn trong `head.html`. Ra `core-ly.js` và `../vat-li.html`. Các bộ kiểm tra dùng cho Vật lí bằng biến môi trường `CORE=core-ly.js`. File dùng chung (`ui.js`, `mx.js`, `docx.js`, `online.js`, `site.js`) đọc khác biệt giữa hai môn ở `MON` (đầu `mx.js`) |
 | `core1.js`, `core2.js` | Hàm dùng chung (số, đa thức, định dạng), Toán 8 học kì I |
 | `core11*.js` | Toán 11 (`core11k.js`: câu vận dụng cao bổ sung) |
