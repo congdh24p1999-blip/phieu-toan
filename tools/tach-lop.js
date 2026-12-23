@@ -32,7 +32,7 @@ const TF=c1.__T,byS={},owner={};
 for(const [i,k,id] of c1.__rec){(byS[i]=byS[i]||[]).push([k,id]);(owner[k+'|'+id]=owner[k+'|'+id]||new Set()).add(i)}
 
 /* 2. Phân loại câu lệnh */
-const KEYS=['1','2','6','7','8','9','10','11','12','tn'];
+const KEYS=['1','2','3','4','5','6','7','8','9','10','11','12','tn'];
 const cls=S.map((s,i)=>{
   const r=byS[i],decl=/Declaration$/.test(s.type);
   if(r&&!decl){const gs=new Set(r.map(([k,id])=>gk(TF[k][id])));
@@ -42,6 +42,15 @@ const cls=S.map((s,i)=>{
   if(!r&&!decl&&/\bT\[|\bin T\b|\((T)\)|Object\.(values|keys|entries)\(T\b/.test(txt(i)))return 'sau';
   return 'chung';
 });
+/* Khai báo (hàm, hằng) chỉ dùng cho dạng của đúng một lớp tiểu học thì đi theo file của lớp đó, để phần chung nhẹ hơn.
+   Tên nào có trong phần giao diện (các file src không thuộc core*.js) thì giữ ở phần chung. */
+{const ID=/[A-Za-z_$][\w$]*/g,use=new Map(),names=S.map(s=>s.type==='FunctionDeclaration'?[s.id.name]:s.type==='VariableDeclaration'&&s.declarations.every(d=>d.id.type==='Identifier')?s.declarations.map(d=>d.id.name):null);
+  S.forEach((s,i)=>{for(const w of new Set(txt(i).match(ID)||[])){if(!use.has(w))use.set(w,[]);use.get(w).push(i)}});
+  const ui=new Set(fs.readdirSync(SRC).filter(f=>/\.(js|html)$/.test(f)&&!/^(core|page|lop-nap)/.test(f)).flatMap(f=>fs.readFileSync(path.join(SRC,f),'utf8').match(ID)||[]));
+  for(let doi=true;doi;){doi=false;
+    for(let i=S.length-1;i>=0;i--){if(cls[i]!=='chung'||!names[i]||byS[i]||names[i].some(n=>ui.has(n)))continue;
+      const g=new Set(names[i].flatMap(n=>use.get(n).filter(j=>j!==i).map(j=>cls[j])));
+      if(g.size===1&&/^[1-5]$/.test([...g][0])){cls[i]=[...g][0];doi=true}}}}
 const post=S.map((s,i)=>i).filter(i=>cls[i]==='sau');
 /* phần chung không được đọc dạng câu ngay lúc tải (dạng có thể chưa được tải) */
 S.forEach((s,i)=>{if(cls[i]==='chung'&&/Declaration$/.test(s.type)&&/\bT\.(nlc|ds|tln|tl)\b|\bT\[['"]/.test(txt(i))&&s.type==='VariableDeclaration'){
@@ -103,7 +112,7 @@ const LOP_WAIT={};
 function lopLoad(g){return Promise.all(lopNeed(g).map(k=>LOP_HAS[k]?null:LOP_WAIT[k]||(LOP_WAIT[k]=new Promise((ok,no)=>{
   const s=document.createElement('script');s.src='lop/'+k+'.js?v='+LOP_V[k];s.onload=()=>LOP_HAS[k]?ok():no(new Error('lop '+k));s.onerror=()=>{delete LOP_WAIT[k];no(new Error('Không tải được dữ liệu lớp '+k))};document.head.appendChild(s)}))))}
 /* Lúc mở trang: tải sẵn (chặn) lớp mà trang sẽ dùng ngay, để mọi phần khởi động chạy như bản một file */
-(function(){const P=new URLSearchParams(location.search),st=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},ok=g=>g>=6&&g<=12||g===1||g===2;let g;
+(function(){const P=new URLSearchParams(location.search),st=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},ok=g=>g>=1&&g<=12;let g;
   if(P.has('moingay')){const o6=g=>g>=6&&g<=12;g=+P.get('moingay');if(!o6(g))g=+st('xdt-tuluyen').g;if(!o6(g))g=9}
   else if(P.get('lam')==='1'){g=+P.get('g')||8}
   else if(P.get('tuluyen')==='1'){g=+st('xdt-tuluyen').g;if(!ok(g))g=9}

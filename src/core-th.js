@@ -1,9 +1,9 @@
 /* ================================================================
-   TIỂU HỌC – lớp 1, 2 (SGK Toán 1, Toán 2 Kết nối tri thức với cuộc sống), 12/2026.
-   Hàm dùng chung cho core01.js (lớp 1) và core02.js (lớp 2): tên chủ đề, tên bài, đăng kí dạng,
+   TIỂU HỌC – lớp 1 đến lớp 5 (SGK Toán 1 – 5 Kết nối tri thức với cuộc sống), 12/2026.
+   Hàm dùng chung cho core01.js … core05.js (lớp 1 – 5): tên chủ đề, tên bài, đăng kí dạng,
    hình vẽ (đồ vật, đồng hồ, que tính, khối lập phương, thước kẻ, tia số, hình phẳng), cách đọc số,
    các họ dạng dùng lại (phép tính, so sánh số, đọc – viết số, bảng nhân – chia, bài toán có lời văn).
-   Lớp 1 có đề kiểm tra cuối học kì I, cuối năm (core01de.js); lớp 2 hiện chỉ có phiếu bài tập.
+   Đề kiểm tra định kì: lớp 1 ở core01de.js, lớp 2 – 5 ở core25de.js.
    Mức độ: NB ≈ mức 1, TH ≈ mức 2, VD ≈ mức 3 theo Thông tư 27; không dùng VDC.
    Mỗi dạng gắn một bài chính; THR tự gắn thêm các bài Luyện tập chung, Ôn tập dùng lại kiến thức bài đó (TH_ADD).
    Ghép sau core-les3.js (dùng LESSON_TITLES), trước core3.js.
@@ -37,10 +37,17 @@ const CH1={1:'Các số từ 0 đến 10',2:'Làm quen với một số hình ph
 const CH2={1:'Ôn tập và bổ sung',2:'Phép cộng, phép trừ trong phạm vi 20',3:'Làm quen với khối lượng, dung tích',4:'Phép cộng, phép trừ (có nhớ) trong phạm vi 100',5:'Làm quen với hình phẳng',
   6:'Ngày – giờ, giờ – phút, ngày – tháng',7:'Ôn tập học kì 1',8:'Phép nhân, phép chia',9:'Làm quen với hình khối',10:'Các số trong phạm vi 1000',
   11:'Độ dài và đơn vị đo độ dài. Tiền Việt Nam',12:'Phép cộng, phép trừ trong phạm vi 1000',13:'Làm quen với yếu tố thống kê, xác suất',14:'Ôn tập cuối năm'};
+/* lớp 3, 4, 5: tên bài theo thứ tự, ngăn cách bởi | */
+const thMuc_=s=>Object.fromEntries(s.split('|').map((t,i)=>[i+1,t]));
+LESSON_TITLES[3]=thMuc_('Ôn tập các số đến 1000|Ôn tập phép cộng, phép trừ trong phạm vi 1000|Tìm thành phần trong phép cộng, phép trừ|Ôn tập bảng nhân 2; 5, bảng chia 2; 5|Bảng nhân 3, bảng chia 3|Bảng nhân 4, bảng chia 4|Ôn tập hình học và đo lường|Luyện tập chung|Bảng nhân 6, bảng chia 6|Bảng nhân 7, bảng chia 7|Bảng nhân 8, bảng chia 8|Bảng nhân 9, bảng chia 9|Tìm thành phần trong phép nhân, phép chia|Một phần mấy|Luyện tập chung|Điểm ở giữa, trung điểm của đoạn thẳng|Hình tròn. Tâm, bán kính, đường kính của hình tròn|Góc, góc vuông, góc không vuông|Hình tam giác, hình tứ giác. Hình chữ nhật, hình vuông|Thực hành vẽ góc vuông, vẽ đường tròn, hình vuông, hình chữ nhật và vẽ trang trí|Khối lập phương, khối hộp chữ nhật|Luyện tập chung|Nhân số có hai chữ số với số có một chữ số|Gấp một số lên một số lần|Phép chia hết, phép chia có dư|Chia số có hai chữ số cho số có một chữ số|Giảm một số đi một số lần|Bài toán giải bằng hai bước tính|Luyện tập chung|Mi-li-mét|Gam|Mi-li-lít|Nhiệt độ. Đơn vị đo nhiệt độ|Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C|Luyện tập chung|Nhân số có ba chữ số với số có một chữ số|Chia số có ba chữ số cho số có một chữ số|Biểu thức số. Tính giá trị của biểu thức số|So sánh số lớn gấp mấy lần số bé|Luyện tập chung|Ôn tập phép nhân, phép chia trong phạm vi 100, 1000|Ôn tập biểu thức số|Ôn tập hình học và đo lường|Ôn tập chung|Các số có bốn chữ số. Số 10 000|So sánh các số trong phạm vi 10 000|Làm quen với chữ số La Mã|Làm tròn số đến hàng chục, hàng trăm|Luyện tập chung|Chu vi hình tam giác, hình tứ giác, hình chữ nhật, hình vuông|Diện tích của một hình. Xăng-ti-mét vuông|Diện tích hình chữ nhật, diện tích hình vuông|Luyện tập chung|Phép cộng trong phạm vi 10 000|Phép trừ trong phạm vi 10 000|Nhân số có bốn chữ số với số có một chữ số|Chia số có bốn chữ số cho số có một chữ số|Luyện tập chung|Các số có năm chữ số. Số 100 000|So sánh các số trong phạm vi 100 000|Làm tròn số đến hàng nghìn, hàng chục nghìn|Luyện tập chung|Phép cộng trong phạm vi 100 000|Phép trừ trong phạm vi 100 000|Luyện tập chung|Xem đồng hồ. Tháng – năm|Thực hành xem đồng hồ, xem lịch|Tiền Việt Nam|Luyện tập chung|Nhân số có năm chữ số với số có một chữ số|Chia số có năm chữ số cho số có một chữ số|Luyện tập chung|Thu thập, phân loại, ghi chép số liệu. Bảng số liệu|Khả năng xảy ra của một sự kiện|Thực hành và trải nghiệm thu thập, phân loại, ghi chép số liệu, đọc bảng số liệu|Ôn tập các số trong phạm vi 10 000, 100 000|Ôn tập phép cộng, phép trừ trong phạm vi 100 000|Ôn tập phép nhân, phép chia trong phạm vi 100 000|Ôn tập hình học và đo lường|Ôn tập bảng số liệu, khả năng xảy ra của một sự kiện|Ôn tập chung');
+LESSON_TITLES[4]=thMuc_('Ôn tập các số đến 100 000|Ôn tập các phép tính trong phạm vi 100 000|Số chẵn, số lẻ|Biểu thức chứa chữ|Giải bài toán có ba bước tính|Luyện tập chung|Đo góc, đơn vị đo góc|Góc nhọn, góc tù, góc bẹt|Luyện tập chung|Số có sáu chữ số. Số 1 000 000|Hàng và lớp|Các số trong phạm vi lớp triệu|Làm tròn số đến hàng trăm nghìn|So sánh các số có nhiều chữ số|Làm quen với dãy số tự nhiên|Luyện tập chung|Yến, tạ, tấn|Đề-xi-mét vuông, mét vuông, mi-li-mét vuông|Giây, thế kỉ|Thực hành và trải nghiệm sử dụng một số đơn vị đo đại lượng|Luyện tập chung|Phép cộng các số có nhiều chữ số|Phép trừ các số có nhiều chữ số|Tính chất giao hoán và kết hợp của phép cộng|Tìm hai số biết tổng và hiệu của hai số đó|Luyện tập chung|Hai đường thẳng vuông góc|Thực hành và trải nghiệm vẽ hai đường thẳng vuông góc|Hai đường thẳng song song|Thực hành và trải nghiệm vẽ hai đường thẳng song song|Hình bình hành, hình thoi|Luyện tập chung|Ôn tập các số đến lớp triệu|Ôn tập phép cộng, phép trừ|Ôn tập hình học|Ôn tập đo lường|Ôn tập chung|Nhân với số có một chữ số|Chia cho số có một chữ số|Tính chất giao hoán và kết hợp của phép nhân|Nhân, chia với 10, 100, 1 000, …|Tính chất phân phối của phép nhân đối với phép cộng|Nhân với số có hai chữ số|Chia cho số có hai chữ số|Thực hành và trải nghiệm ước lượng trong tính toán|Tìm số trung bình cộng|Bài toán liên quan đến rút về đơn vị|Luyện tập chung|Dãy số liệu thống kê|Biểu đồ cột|Số lần xuất hiện của một sự kiện|Luyện tập chung|Khái niệm phân số|Phân số và phép chia số tự nhiên|Tính chất cơ bản của phân số|Rút gọn phân số|Quy đồng mẫu số các phân số|So sánh phân số|Luyện tập chung|Phép cộng phân số|Phép trừ phân số|Luyện tập chung|Phép nhân phân số|Phép chia phân số|Tìm phân số của một số|Luyện tập chung|Ôn tập số tự nhiên|Ôn tập phép tính với số tự nhiên|Ôn tập phân số|Ôn tập phép tính với phân số|Ôn tập hình học và đo lường|Ôn tập một số yếu tố thống kê và xác suất|Ôn tập chung');
+LESSON_TITLES[5]=thMuc_('Ôn tập các số tự nhiên|Ôn tập các phép tính với số tự nhiên|Ôn tập phân số|Phân số thập phân|Ôn tập các phép tính với phân số|Cộng, trừ hai phân số khác mẫu số|Hỗn số|Ôn tập hình học và đo lường|Luyện tập chung|Khái niệm số thập phân|So sánh các số thập phân|Viết số đo đại lượng dưới dạng số thập phân|Làm tròn số thập phân|Luyện tập chung|Ki-lô-mét vuông. Héc-ta|Các đơn vị đo diện tích|Thực hành và trải nghiệm với một số đơn vị đo đại lượng|Luyện tập chung|Phép cộng số thập phân|Phép trừ số thập phân|Phép nhân số thập phân|Phép chia số thập phân|Nhân, chia số thập phân với 10; 100; 1 000; … hoặc với 0,1; 0,01; 0,001; …|Luyện tập chung|Hình tam giác. Diện tích hình tam giác|Hình thang. Diện tích hình thang|Đường tròn. Chu vi và diện tích hình tròn|Thực hành và trải nghiệm đo, vẽ, lắp ghép, tạo hình|Luyện tập chung|Ôn tập số thập phân|Ôn tập các phép tính với số thập phân|Ôn tập một số hình phẳng|Ôn tập diện tích, chu vi một số hình phẳng|Ôn tập đo lường|Ôn tập chung|Tỉ số. Tỉ số phần trăm|Tỉ lệ bản đồ và ứng dụng|Tìm hai số khi biết tổng và tỉ số của hai số đó|Tìm hai số khi biết hiệu và tỉ số của hai số đó|Tìm tỉ số phần trăm của hai số|Tìm giá trị phần trăm của một số|Máy tính cầm tay|Thực hành và trải nghiệm sử dụng máy tính cầm tay|Luyện tập chung|Thể tích của một hình|Xăng-ti-mét khối. Đề-xi-mét khối|Mét khối|Luyện tập chung|Hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ|Diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật|Diện tích xung quanh và diện tích toàn phần của hình lập phương|Thể tích của hình hộp chữ nhật|Thể tích của hình lập phương|Thực hành tính toán và ước lượng thể tích một số hình khối|Luyện tập chung|Các đơn vị đo thời gian|Cộng, trừ số đo thời gian|Nhân, chia số đo thời gian với một số|Vận tốc của một chuyển động đều|Quãng đường, thời gian của một chuyển động đều|Thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian trong chuyển động đều|Luyện tập chung|Thu thập, phân loại, sắp xếp các số liệu|Biểu đồ hình quạt tròn|Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện|Thực hành và trải nghiệm thu thập, phân tích, biểu diễn các số liệu thống kê|Luyện tập chung|Ôn tập số tự nhiên, phân số, số thập phân|Ôn tập các phép tính với số tự nhiên, phân số, số thập phân|Ôn tập tỉ số, tỉ số phần trăm|Ôn tập hình học|Ôn tập đo lường|Ôn tập toán chuyển động đều|Ôn tập một số yếu tố thống kê và xác suất|Ôn tập chung');
+const CH3=thMuc_('Ôn tập và bổ sung|Bảng nhân, bảng chia|Làm quen với hình phẳng, hình khối|Phép nhân, phép chia trong phạm vi 100|Một số đơn vị đo độ dài, khối lượng, dung tích, nhiệt độ|Phép nhân, phép chia trong phạm vi 1000|Ôn tập học kì 1|Các số đến 10 000|Chu vi, diện tích một số hình phẳng|Cộng, trừ, nhân, chia trong phạm vi 10 000|Các số đến 100 000|Cộng, trừ trong phạm vi 100 000|Xem đồng hồ. Tháng – năm. Tiền Việt Nam|Nhân, chia trong phạm vi 100 000|Làm quen với yếu tố thống kê, xác suất|Ôn tập cuối năm'),CH4=thMuc_('Ôn tập và bổ sung|Góc và đơn vị đo góc|Số có nhiều chữ số|Một số đơn vị đo đại lượng|Phép cộng và phép trừ|Đường thẳng vuông góc. Đường thẳng song song|Ôn tập học kì 1|Phép nhân và phép chia|Làm quen với yếu tố thống kê, xác suất|Phân số|Phép cộng, phép trừ phân số|Phép nhân, phép chia phân số|Ôn tập cuối năm'),
+  CH5=thMuc_('Ôn tập và bổ sung|Số thập phân|Một số đơn vị đo diện tích|Các phép tính với số thập phân|Một số hình phẳng. Chu vi và diện tích|Ôn tập học kì 1|Tỉ số và các bài toán liên quan|Thể tích. Đơn vị đo thể tích|Diện tích và thể tích của một số hình khối|Số đo thời gian. Vận tốc. Các bài toán liên quan đến chuyển động đều|Một số yếu tố thống kê và xác suất|Ôn tập cuối năm');
 /* bài đầu tiên của mỗi chủ đề */
-const TH_CHB={1:[1,7,10,14,17,21,25,29,34,38],2:[1,7,15,19,25,29,33,37,46,48,55,59,64,68]};
+const TH_CHB={1:[1,7,10,14,17,21,25,29,34,38],2:[1,7,15,19,25,29,33,37,46,48,55,59,64,68],3:[1,9,16,23,30,36,41,45,50,54,59,63,66,70,73,76],4:[1,7,10,17,22,27,33,38,49,53,60,63,67],5:[1,10,15,19,25,30,36,45,49,56,63,68]};
 const thCh=(g,l)=>{let c=1;TH_CHB[g].forEach((s,i)=>{if(l>=s)c=i+1});return c};
-const thHK=(g,l)=>l<=(g===1?20:36)?1:2;
+const thHK=(g,l)=>l<=[0,20,36,44,37,35][g]?1:2;
 /* bài Luyện tập chung, Ôn tập dùng lại kiến thức của bài chính */
 const TH_ADD={
   1:{1:[6,17,38],2:[6,17,38],3:[6],4:[6,17,20,38],5:[6,17,38],7:[8,9,19,20],8:[9,19],10:[13,18,20,38],11:[13,18,20,38],12:[13,18,20,38],14:[16,19,20,40],15:[16,19],
@@ -49,23 +56,39 @@ const TH_ADD={
      19:[21,33,69],20:[21,33,36,69],22:[24,33,69],23:[24,33,36,69],25:[27,28,34,72],26:[27,28,34,36,72],27:[28],29:[31,32,35,36,73],30:[31,32,35,73],31:[32],
      37:[45,71],38:[45,71],39:[45,71,75],40:[45,71,75],41:[45,71],42:[45,71],43:[45,71,75],44:[45,71,75],46:[47,72],
      48:[54,68],49:[54,68],50:[54,68],51:[54,68,75],52:[54,68],53:[54,68,75],55:[57,58,73,75],56:[58,73],57:[58],59:[63,70],60:[63,70,75],61:[63,70],62:[63,70,75],
-     64:[67,74],65:[67,74,75],66:[74],67:[74]}};
+     64:[67,74],65:[67,74,75],66:[74],67:[74]},
+  3:{1:[8],2:[8],3:[8],4:[8],5:[8],6:[8],7:[8],9:[15],10:[15],11:[15],12:[15],13:[15],14:[15],16:[22,43],17:[20,22,43],18:[20,22,43],19:[20,22,43],20:[22],21:[22,43],
+     23:[29,41,44],24:[29,44],25:[29,41,44],26:[29,41],27:[29,44],28:[29,44],30:[34,35,43],31:[34,35,43,44],32:[34,35,43],33:[34,35,43],36:[40,41,44],37:[40,41,44],38:[40,42,44],39:[40,42],
+     45:[49,76],46:[49,76],47:[49],48:[49,76],50:[53,79,81],51:[53,79],52:[53,79,81],54:[58,77],55:[58,77],56:[58,78],57:[58,78],59:[62,76,81],60:[62,76],61:[62,76],63:[65,77,81],64:[65,77,81],
+     66:[67,69,79],67:[69],68:[69,79],70:[72,78,81],71:[72,78,81],73:[75,80,81],74:[80,81]},
+  4:{1:[6],2:[6],3:[6],4:[6],5:[6],7:[9,35],8:[9,35,71],10:[16,33,67],11:[16,33,67],12:[16,33,37,67],13:[16,33,67],14:[16,33,37,67],15:[16,33,67],17:[20,21,36,37,71],18:[20,21,36,37,71],19:[20,21,36,37,71],22:[26,34,37],23:[26,34,37],24:[26,34],25:[26,34,37],
+     27:[28,32,35,71],28:[32],29:[30,32,35,71],30:[32],31:[32,35,37,71],38:[48,68],39:[48,68],40:[48,68],41:[48,68],42:[48,68],43:[48,68,73],44:[48,68,73],45:[48],46:[48,68,73],47:[48,68],
+     49:[52,72],50:[52,72,73],51:[52,72],53:[59,69],54:[59,69],55:[59,69],56:[59,69,73],57:[59,69],58:[59,69,73],60:[62,70,73],61:[62,70],63:[66,70,73],64:[66,70],65:[66,70,73]},
+  5:{1:[9,68],2:[9,69],3:[9,68],4:[9,68],5:[9,69],6:[9,69],7:[9],8:[9],10:[14,30,68],11:[14,30,35,68],12:[14,30,34,35],13:[14,30,68],15:[17,18,34],16:[17,18,34,35],19:[24,31,35,69],20:[24,31,35,69],21:[24,31,35,69],22:[24,31,35,69],23:[24,31],
+     25:[28,29,32,33,35],26:[28,29,32,33],27:[28,29,32,33,35],36:[44,70],37:[44,70],38:[44,70,75],39:[44,70],40:[43,44,70,75],41:[43,44,70,75],42:[43,44],45:[48,54],46:[48,54,72],47:[48,54,72],
+     49:[55,71],50:[55,71,75],51:[55,71],52:[54,55,71,75],53:[54,55,71],56:[62,72],57:[62,72],58:[62,72],59:[61,62,73,75],60:[61,62,73,75],63:[66,67,74],64:[66,67,74,75],65:[66,67,74]}};
 function THR(kind,g,id,lv,l,gen){reg(kind,id,thCh(g,l),lv,g===1?r=>{const cu=TH_MX;TH_MX=l>20?100:10;try{return gen(r)}finally{TH_MX=cu}}:gen,{g,hk:thHK(g,l),les:[l,...((TH_ADD[g]||{})[l]||[])],role:'th'})}
 
 /* ---------- số, chữ ---------- */
-const thN=n=>n>=1000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(n);
+const thRd=x=>Math.round(x*1e6)/1e6;
+const thN=n=>!Number.isInteger(n)?thD(n):n>=1000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(n);
+/* số thập phân: dấu phẩy, tách lớp ở phần nguyên */
+function thD(v){const [a,b]=String(thRd(v)).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+(b?','+b:'')}
 const TH_CS=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
 function thDoc2(n){const t=Math.floor(n/10),u=n%10;if(n<10)return TH_CS[n];
   const T_=t===1?'mười':TH_CS[t]+' mươi';if(!u)return T_;
   return T_+' '+(u===1&&t>=2?'mốt':u===4&&t>=2?'tư':u===5?'lăm':TH_CS[u])}
-function thDoc(n){if(n===1000)return'một nghìn';if(n<100)return thDoc2(n);
+/* số lớn hơn 1000: đọc từng lớp triệu, nghìn, đơn vị; lớp không đứng đầu đọc đủ ba hàng */
+function thDocL(n){const o=[],P=[[1e9,' tỉ'],[1e6,' triệu'],[1e3,' nghìn'],[1,'']];
+  for(const [d,t] of P){const k=Math.floor(n/d)%1000;if(!k)continue;o.push((o.length&&k<100?'không trăm '+(k<10?'linh '+TH_CS[k]:thDoc2(k)):thDoc(k))+t)}return o.join(' ')}
+function thDoc(n){if(n>1000)return thDocL(n);if(n===1000)return'một nghìn';if(n<100)return thDoc2(n);
   const h=Math.floor(n/100),r=n%100;return TH_CS[h]+' trăm'+(r===0?'':r<10?' linh '+TH_CS[r]:' '+thDoc2(r))}
 const thCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 /* cách đọc sai hay gặp: "năm" thay "lăm", "một" thay "mốt", "mười" sau hàng trăm không có "linh" */
 function thDocSai(n){const o=[],u=n%10,t=Math.floor(n/10)%10,d=thDoc(n);
   if(u===5&&(n%100)>10)o.push(d.replace(/lăm$/,'năm'));
   if(u===1&&t>=2)o.push(d.replace(/mốt$/,'một'));
-  if(n>=100&&t===0&&u>0)o.push(TH_CS[Math.floor(n/100)]+' trăm '+TH_CS[u]);
+  if(n>=100&&n<1000&&t===0&&u>0)o.push(TH_CS[Math.floor(n/100)]+' trăm '+TH_CS[u]);
   if(n%100>=10&&n%100<20)o.push(d.replace('mười','một mươi'));
   return o.filter(x=>x&&x!==d)}
 const TH_TEN=['Mai','Nam','Lan','Hoa','An','Bình','Minh','Hà','Hùng','Linh','Tú','Nga','Quân','Vy','Khang','My','Phúc','Ngọc'];
@@ -159,7 +182,7 @@ const thTL=(title,parts,sols,chk)=>({kind:'tl',title,parts:parts.map(h=>({pts:1,
 const thTLN=(stem,ans,sol,unit,chk)=>({kind:'tln',stem,ans,unit:unit||'',sol,chk:chk||(()=>true)});
 
 /* ---------- phép tính ---------- */
-const thV=(a,op,b)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b;
+const thV=(a,op,b)=>thRd(op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b);
 const thE=(a,op,b)=>`${thN(a)} ${op} ${thN(b)}`;
 /* bài toán có lời văn một phép tính: chọn mẫu hợp với số */
 const TH_WP={
@@ -170,9 +193,14 @@ const TH_WP={
     {ok:(a,b)=>a>=3&&b>=3&&a+b<=45,f:(a,b)=>({s:`Lớp em có ${a} bạn nam và ${b} bạn nữ. Hỏi lớp em có tất cả bao nhiêu bạn?`,q:'Lớp em có tất cả số bạn là',u:'bạn',n:'bạn'})},
     {ok:(a,b)=>a+b<=60,f:(a,b)=>({s:`Bến xe có ${a} ô tô, có thêm ${b} ô tô vào bến. Hỏi bến xe có tất cả bao nhiêu ô tô?`,q:'Bến xe có tất cả số ô tô là',u:'ô tô',n:'ô tô'})},
     {ok:(a,b)=>a+b<=100,f:(a,b)=>({s:`Vườn nhà bác Tư có ${a} cây cam và ${b} cây bưởi. Hỏi vườn nhà bác Tư có tất cả bao nhiêu cây cam và cây bưởi?`,q:'Vườn nhà bác Tư có tất cả số cây là',u:'cây',n:'cây'})},
-    {ok:(a,b)=>a>=20&&b>=20,f:(a,b)=>({s:`Thư viện trường có ${thN(a)} quyển truyện tranh và ${thN(b)} quyển sách khoa học. Hỏi thư viện có tất cả bao nhiêu quyển truyện tranh và sách khoa học?`,q:'Thư viện có tất cả số quyển là',u:'quyển',n:'quyển'})},
-    {kg:1,ok:(a,b)=>a>=20&&b>=10,f:(a,b)=>({s:`Buổi sáng cửa hàng bán được ${thN(a)} kg gạo, buổi chiều bán được ${thN(b)} kg gạo. Hỏi cả ngày cửa hàng bán được bao nhiêu ki-lô-gam gạo?`,q:'Cả ngày cửa hàng bán được số ki-lô-gam gạo là',u:'kg',n:'kg gạo'})},
-    {ok:(a,b)=>a>=100,f:(a,b)=>({s:`Trường Tiểu học Hoà Bình có ${thN(a)} học sinh. Năm nay trường nhận thêm ${thN(b)} học sinh. Hỏi năm nay trường có bao nhiêu học sinh?`,q:'Năm nay trường có số học sinh là',u:'học sinh',n:'học sinh'})}],
+    {ok:(a,b)=>a>=20&&b>=20&&a<20000,f:(a,b)=>({s:`Thư viện trường có ${thN(a)} quyển truyện tranh và ${thN(b)} quyển sách khoa học. Hỏi thư viện có tất cả bao nhiêu quyển truyện tranh và sách khoa học?`,q:'Thư viện có tất cả số quyển là',u:'quyển',n:'quyển'})},
+    {kg:1,ok:(a,b)=>a>=20&&b>=10&&a<20000,f:(a,b)=>({s:`Buổi sáng cửa hàng bán được ${thN(a)} kg gạo, buổi chiều bán được ${thN(b)} kg gạo. Hỏi cả ngày cửa hàng bán được bao nhiêu ki-lô-gam gạo?`,q:'Cả ngày cửa hàng bán được số ki-lô-gam gạo là',u:'kg',n:'kg gạo'})},
+    {ok:(a,b)=>a>=100&&a+b<2000,f:(a,b)=>({s:`Trường Tiểu học Hoà Bình có ${thN(a)} học sinh. Năm nay trường nhận thêm ${thN(b)} học sinh. Hỏi năm nay trường có bao nhiêu học sinh?`,q:'Năm nay trường có số học sinh là',u:'học sinh',n:'học sinh'})},
+    {ok:(a,b)=>a>=1000&&b>=100,f:(a,b)=>({s:`Tháng trước một nhà máy sản xuất được ${thN(a)} sản phẩm, tháng này sản xuất được ${thN(b)} sản phẩm. Hỏi cả hai tháng nhà máy sản xuất được bao nhiêu sản phẩm?`,q:'Cả hai tháng nhà máy sản xuất được số sản phẩm là',u:'sản phẩm',n:'sản phẩm'})},
+    {ok:(a,b)=>a>=1000&&b>=1000,f:(a,b)=>({s:`Khu rừng thứ nhất có ${thN(a)} cây, khu rừng thứ hai có ${thN(b)} cây. Hỏi cả hai khu rừng có tất cả bao nhiêu cây?`,q:'Cả hai khu rừng có tất cả số cây là',u:'cây',n:'cây'})},
+    {tp:1,ok:()=>true,f:(a,b)=>({s:`Tấm vải xanh dài ${thN(a)} m, tấm vải đỏ dài ${thN(b)} m. Hỏi cả hai tấm vải dài bao nhiêu mét?`,q:'Cả hai tấm vải dài là',u:'m',n:'m'})},
+    {tp:1,ok:()=>true,f:(a,b)=>({s:`Buổi sáng cửa hàng bán được ${thN(a)} kg gạo, buổi chiều bán được ${thN(b)} kg gạo. Hỏi cả ngày cửa hàng bán được bao nhiêu ki-lô-gam gạo?`,q:'Cả ngày cửa hàng bán được số ki-lô-gam gạo là',u:'kg',n:'kg gạo'})},
+    {tp:1,ok:()=>true,f:(a,b)=>({s:`Thùng thứ nhất có ${thN(a)} l dầu, thùng thứ hai có ${thN(b)} l dầu. Hỏi cả hai thùng có bao nhiêu lít dầu?`,q:'Cả hai thùng có số lít dầu là',u:'l',n:'l dầu'})}],
   '−':[
     {ok:(a,b)=>a<=100,f:(a,b,[X,Y],O)=>({s:`${X} có ${a} ${O.d}. ${X} cho ${Y} ${b} ${O.d}. Hỏi ${X} còn lại bao nhiêu ${O.d}?`,q:`${X} còn lại số ${O.d} là`,u:O.u,n:O.d})},
     {ok:(a,b)=>a<=40,f:(a,b)=>({s:`Trên cành có ${a} con chim, có ${b} con chim bay đi. Hỏi trên cành còn lại bao nhiêu con chim?`,q:'Trên cành còn lại số con chim là',u:'con',n:'con chim'})},
@@ -180,10 +208,15 @@ const TH_WP={
     {ok:(a,b)=>a<=60,f:(a,b)=>({s:`Bến xe có ${a} ô tô, sau đó có ${b} ô tô rời bến. Hỏi bến xe còn lại bao nhiêu ô tô?`,q:'Bến xe còn lại số ô tô là',u:'ô tô',n:'ô tô'})},
     {ok:(a,b)=>a<=100,f:(a,b)=>({s:`Mẹ hái được ${a} quả cam, mẹ đã biếu bà ${b} quả cam. Hỏi mẹ còn lại bao nhiêu quả cam?`,q:'Mẹ còn lại số quả cam là',u:'quả',n:'quả cam'})},
     {ok:(a,b)=>a>=3&&b>=1&&a<=45&&a-b>=2,f:(a,b)=>({s:`Lớp em có ${a} bạn, trong đó có ${b} bạn nữ. Hỏi lớp em có bao nhiêu bạn nam?`,q:'Lớp em có số bạn nam là',u:'bạn',n:'bạn nam'})},
-    {kg:1,ok:(a,b)=>a>=30,f:(a,b)=>({s:`Một cửa hàng có ${thN(a)} kg đường, đã bán được ${thN(b)} kg đường. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam đường?`,q:'Cửa hàng còn lại số ki-lô-gam đường là',u:'kg',n:'kg đường'})},
-    {ok:(a,b)=>a>=100,f:(a,b)=>({s:`Thư viện có ${thN(a)} quyển sách, các bạn học sinh đã mượn ${thN(b)} quyển. Hỏi thư viện còn lại bao nhiêu quyển sách?`,q:'Thư viện còn lại số quyển sách là',u:'quyển',n:'quyển sách'})}]};
+    {kg:1,ok:(a,b)=>a>=30&&a<50000,f:(a,b)=>({s:`Một cửa hàng có ${thN(a)} kg đường, đã bán được ${thN(b)} kg đường. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam đường?`,q:'Cửa hàng còn lại số ki-lô-gam đường là',u:'kg',n:'kg đường'})},
+    {ok:(a,b)=>a>=100&&a<20000,f:(a,b)=>({s:`Thư viện có ${thN(a)} quyển sách, các bạn học sinh đã mượn ${thN(b)} quyển. Hỏi thư viện còn lại bao nhiêu quyển sách?`,q:'Thư viện còn lại số quyển sách là',u:'quyển',n:'quyển sách'})},
+    {ok:(a,b)=>a>=1000,f:(a,b)=>({s:`Một nhà máy phải làm ${thN(a)} sản phẩm, đã làm được ${thN(b)} sản phẩm. Hỏi nhà máy còn phải làm bao nhiêu sản phẩm nữa?`,q:'Nhà máy còn phải làm số sản phẩm là',u:'sản phẩm',n:'sản phẩm'})},
+    {ok:(a,b)=>a>=1000&&b>=100,f:(a,b)=>({s:`Một trang trại trồng ${thN(a)} cây cam và cây bưởi, trong đó có ${thN(b)} cây cam. Hỏi trang trại trồng bao nhiêu cây bưởi?`,q:'Trang trại trồng số cây bưởi là',u:'cây',n:'cây bưởi'})},
+    {tp:1,ok:()=>true,f:(a,b)=>({s:`Một cuộn dây dài ${thN(a)} m, đã cắt đi ${thN(b)} m. Hỏi cuộn dây còn lại dài bao nhiêu mét?`,q:'Cuộn dây còn lại dài là',u:'m',n:'m'})},
+    {tp:1,ok:()=>true,f:(a,b)=>({s:`Trong thùng có ${thN(a)} l dầu, người ta lấy ra ${thN(b)} l dầu. Hỏi trong thùng còn lại bao nhiêu lít dầu?`,q:'Trong thùng còn lại số lít dầu là',u:'l',n:'l dầu'})},
+    {tp:1,ok:()=>true,f:(a,b)=>({s:`Bao thứ nhất nặng ${thN(a)} kg, bao thứ hai nhẹ hơn bao thứ nhất ${thN(b)} kg. Hỏi bao thứ hai nặng bao nhiêu ki-lô-gam?`,q:'Bao thứ hai nặng là',u:'kg',n:'kg'})}]};
 /* g = 1: bỏ bài toán có ki-lô-gam (lớp 2 mới học) */
-function thWP(r,a,op,b,g){const L=TH_WP[op].filter(t=>t.ok(a,b)&&!(g===1&&t.kg));const w=r.pick(L).f(a,b,thTen(r),thDo(r));return Object.assign(w,{a,op,b,c:thV(a,op,b)})}
+function thWP(r,a,op,b,g){const tp=!Number.isInteger(a)||!Number.isInteger(b),L=TH_WP[op].filter(t=>!!t.tp===tp&&t.ok(a,b)&&!(g===1&&t.kg));const w=r.pick(L).f(a,b,thTen(r),thDo(r));return Object.assign(w,{a,op,b,c:thV(a,op,b)})}
 /* lời giải bài toán có lời văn: lớp 1 viết phép tính, lớp 2 trình bày Bài giải */
 const thGiai=(g,w)=>g===1?[`Phép tính: ${thE(w.a,w.op,w.b)} = ${thN(w.c)}.`,`Đáp số: ${thN(w.c)} ${w.n}.`]
   :[`${w.q}:`,`${thE(w.a,w.op,w.b)} = ${thN(w.c)} (${w.u})`,`Đáp số: ${thN(w.c)} ${w.n}.`];
@@ -195,7 +228,7 @@ function thAri(g,p,l,gen,o={}){
   const G=r=>{for(let i=0;i<300;i++){const x=gen(r);if(x&&thV(...x)>=0&&thV(...x)<=MX&&ok(...x))return x}throw new Error('thAri '+p)};
   const Gs=(r,k)=>{const out=[],seen=new Set();for(let i=0;i<400&&out.length<k;i++){const x=G(r),e=thE(...x);if(!seen.has(e)){seen.add(e);out.push(x)}}if(out.length<k)throw new Error('thAri thiếu '+p);return out};
   const Gw=r=>{for(let i=0;i<300;i++){const x=G(r);if(x[0]>=1&&x[2]>=1)return x}return G(r)};/* bài toán có lời văn: không có số 0 */
-  const near=(a,op,b,c)=>[c+1,c-1,c+10,c-10,c+2,c-2,op==='+'?Math.abs(a-b):a+b].filter(v=>v>=0&&v!==c&&(MX>10||v<=10));
+  const near=(a,op,b,c)=>[c+1,c-1,c+10,c-10,c+2,c-2,op==='+'?Math.abs(a-b):a+b,...(c>=1000?[c+100,c-100,c+1000,c-1000]:[]),...(Number.isInteger(c)?[]:[c+.1,c-.1])].map(thRd).filter(v=>v>=0&&v!==c&&(MX>10||v<=10));
   const okV=v=>v>=0&&v<=TH_MX&&(MX>10||v<=10);/* bài trong phạm vi 10: phương án nhiễu cũng không quá 10 (học kì I lớp 1 chưa học số có hai chữ số) */
   const R=(kind,suf,lv,f)=>THR(kind,g,`${p}-${suf}`,(o.lv&&o.lv[suf])||lv,l,f);
   R('nlc','kq','NB',r=>{const [a,op,b]=G(r),c=thV(a,op,b);
@@ -237,12 +270,12 @@ function thAri(g,p,l,gen,o={}){
   R('nlc','gd','TH',r=>{for(let i=0;i<300;i++){const [a,op,b]=G(r),c=thV(a,op,b),[x,y,z]=op==='+'?[a,b,c]:[c,b,a];/* x + y = z */
       if(x===y||x<1||y<1)continue;
       const C=r.pick([`${thN(y)} + ${thN(x)} = ${thN(z)}`,`${thN(z)} − ${thN(x)} = ${thN(y)}`,`${thN(z)} − ${thN(y)} = ${thN(x)}`]);
-      return mkTxt(r,{stem:`Với ba số ${thN(x)}, ${thN(y)}, ${thN(z)}, phép tính nào dưới đây đúng?`,correct:C,wrongs:[`${thN(x)} + ${thN(z)} = ${thN(y)}`,`${thN(x)} − ${thN(y)} = ${thN(z)}`,`${thN(y)} − ${thN(z)} = ${thN(x)}`,`${thN(z)} + ${thN(y)} = ${thN(x)}`],
-        sol:`${thN(x)} + ${thN(y)} = ${thN(z)} nên ${thN(y)} + ${thN(x)} = ${thN(z)}; ${thN(z)} − ${thN(x)} = ${thN(y)}; ${thN(z)} − ${thN(y)} = ${thN(x)}.`,chk:()=>x+y===z})}
+      return mkTxt(r,{stem:`Với ba số ${[x,y,z].map(thN).join([x,y,z].every(Number.isInteger)?', ':'; ')}, phép tính nào dưới đây đúng?`,correct:C,wrongs:[`${thN(x)} + ${thN(z)} = ${thN(y)}`,`${thN(x)} − ${thN(y)} = ${thN(z)}`,`${thN(y)} − ${thN(z)} = ${thN(x)}`,`${thN(z)} + ${thN(y)} = ${thN(x)}`],
+        sol:`${thN(x)} + ${thN(y)} = ${thN(z)} nên ${thN(y)} + ${thN(x)} = ${thN(z)}; ${thN(z)} − ${thN(x)} = ${thN(y)}; ${thN(z)} − ${thN(y)} = ${thN(x)}.`,chk:()=>thRd(x+y)===z})}
     throw new Error('thAri gd '+p)});
 }
 /* phép cộng, trừ có nhớ hay không nhớ (theo từng hàng) */
-const thNho=(a,op,b)=>{for(let k=1;k<=100;k*=10){const da=Math.floor(a/k)%10,db=Math.floor(b/k)%10;if(op==='+'?da+db>=10:da<db)return true}return false};
+const thNho=(a,op,b)=>{for(let k=1;k<=1e8;k*=10){const da=Math.floor(a/k)%10,db=Math.floor(b/k)%10;if(op==='+'?da+db>=10:da<db)return true}return false};
 
 /* Họ dạng so sánh số: lo..hi, bước st (10 cho số tròn chục, 100 cho số tròn trăm) */
 function thSS(g,p,l,lo,hi,st){st=st||1;
@@ -315,6 +348,7 @@ function thBangNC(g,p,l,k,op){
     return thTLN(`Đếm thêm ${k}: ${A.map((v,i)=>i===h?'□':v).join(', ')}. Số thích hợp điền vào ô trống là`,A[h],`Đếm thêm ${k}: ${A.join(', ')}.`)});
   if(op==='×'){
     const CT=k===2?[['Mỗi con gà có 2 chân','con gà','chân'],['Mỗi đôi đũa có 2 chiếc','đôi đũa','chiếc đũa'],['Mỗi xe đạp có 2 bánh','xe đạp','bánh xe'],['Mỗi đĩa có 2 quả cam','đĩa','quả cam']]
+      :k!==5?[[`Mỗi hộp có ${k} cái bánh`,'hộp','cái bánh'],[`Mỗi bó có ${k} bông hoa`,'bó','bông hoa'],[`Mỗi bàn có ${k} bạn ngồi`,'bàn','bạn'],[`Mỗi túi có ${k} kg gạo`,'túi','kg gạo'],[`Mỗi hàng có ${k} cây`,'hàng','cây']]
       :[['Mỗi bàn tay có 5 ngón','bàn tay','ngón tay'],['Mỗi hộp có 5 cái bánh','hộp','cái bánh'],['Mỗi bó có 5 bông hoa','bó','bông hoa'],['Mỗi túi có 5 kg gạo','túi','kg gạo']];
     const W=r=>{const [t,a,b]=r.pick(CT),n=r.int(2,10);return{s:`${t}. Hỏi ${n} ${a} có bao nhiêu ${b.replace('kg gạo','ki-lô-gam gạo')}?`,n,a,b,c:k*n}};
     R('tln','lv','TH',r=>{const w=W(r);return thTLN(w.s,w.c,`${w.n} ${w.a} có số ${w.b.replace('kg ','ki-lô-gam ')} là: ${k} × ${w.n} = ${w.c} (${w.b.split(' ')[0]}).`,w.b.split(' ')[0],()=>w.c===k*w.n)});
