@@ -6,7 +6,7 @@
    – mỗi ô: số câu (Đúng – Sai tính theo ý) và số thứ tự câu trong đề.
    Chỉ dùng khai báo function (được nâng lên đầu) để ui.js gọi được ngay khi tải trang.
    ================================================================ */
-/* Môn của trang: trang Toán dùng giá trị mặc định dưới đây; trang môn khác (vat-li.html, xem src/ly/) khai báo MON_HOC trước file này */
+/* Môn của trang: trang Toán dùng giá trị mặc định dưới đây; trang môn khác (vat-li.html, hoa-hoc.html, xem src/ly/, src/hoa/) khai báo MON_HOC trước file này */
 const MON=typeof MON_HOC!=='undefined'?MON_HOC:{ten:'Toán',hoa:'TOÁN',file:'Toan',xuong:'Xưởng đề Toán',trang:'',ls:'',ev:'',
   NL:{TD:'TD',MH:'MH',GQ:'GQVĐ'},nlTxt:'TD – tư duy và lập luận toán học; MH – mô hình hoá toán học; GQVĐ – giải quyết vấn đề toán học',
   vdc:'“vận dụng cao” ở đây là bài hình học có thêm một bước suy luận, không phải bài thi học sinh giỏi',

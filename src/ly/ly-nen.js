@@ -2,20 +2,8 @@
    Xưởng đề Vật lí: phần nền, ghép sau core1.js, core2.js (đã bỏ các dạng Toán, xem tools/ghep-ly.js).
    Trang vat-li.html dùng chung bộ máy sinh đề, phiếu, ma trận, Word, làm bài online với trang Toán;
    mã đề của trang Toán không phụ thuộc vào các file trong thư mục này.
-   Cách đăng kí dạng câu (b: bài học, số hoặc mảng [bài chính, bài khác cũng dùng được]):
-     LT(b, hậu tố, mức, chủ đề, [[câu đúng, câu sai, giải thích], …])   kho phát biểu → “phát biểu đúng”, “phát biểu sai”, câu Đúng – Sai
-     HD(b, {hậu tố:[mức, câu hỏi, đáp án, [nhiễu…], giải thích]})       câu hỏi lí thuyết, nhiều lựa chọn
-     NX(b, {hậu tố:[mức, r=>({q, a, w, s})]})                           nhiều lựa chọn, phương án là chữ hoặc biểu thức
-     BT(b, {hậu tố:[mức, r=>({d, h, a, u, w, s, tr, k})]})              bài toán có đáp số → nhiều lựa chọn và trả lời ngắn
-        d dữ kiện, h đại lượng cần tìm, a đáp số, u đơn vị, w nhiễu, s lời giải, tr số chữ số thập phân cần làm tròn, k tự kiểm
-     DB(b, {hậu tố:[mức, r=>({d, i:[[đúng, sai, giải thích] × 4], k})]}) câu Đúng – Sai có số liệu
-     DEM(b, hậu tố, mức, chủ đề, [[câu đúng, câu sai, giải thích], …])  trả lời ngắn: đếm số phát biểu đúng trong 5 phát biểu
-     TA(b, {hậu tố:[mức, r=>({d, p:[[câu hỏi, [[bước, điểm], …]], …], k})]}) tự luận 1 điểm
+   Cách đăng kí dạng câu LT, HD, NX, BT, DB, DEM, TA: xem đầu file ../mon-nen.js.
    ================================================================ */
-/* ---- Phần của môn Toán mà bộ máy chung nhắc tới nhưng trang Vật lí không dùng ---- */
-const TH_KI={},TH_KIT={},TH_CHU={},TH_CHB={},TH_DE={},thKhung=()=>({}),thCh=()=>1,thHK=()=>1;
-const LES_CH_END={},chMaTran=q=>q.ch;
-
 /* ---- Tên bài, nhóm bài (SGK Vật lí 10, 11, 12, Kết nối tri thức với cuộc sống; SGK Khoa học tự nhiên 8, 9, phần Vật lí) ---- */
 const LESSON_TITLES={6:{1:'Giới thiệu về Khoa học tự nhiên',2:'An toàn trong phòng thực hành',3:'Sử dụng kính lúp',4:'Sử dụng kính hiển vi quang học',5:'Đo chiều dài',6:'Đo khối lượng',7:'Đo thời gian',8:'Đo nhiệt độ',
   40:'Lực là gì?',41:'Biểu diễn lực',42:'Biến dạng của lò xo',43:'Trọng lượng, lực hấp dẫn',44:'Lực ma sát',45:'Lực cản của nước',46:'Năng lượng và sự truyền năng lượng',47:'Một số dạng năng lượng',48:'Sự chuyển hoá năng lượng',49:'Năng lượng hao phí',50:'Năng lượng tái tạo',51:'Tiết kiệm năng lượng',
@@ -63,18 +51,12 @@ const CHL6={1:'Chương I. Mở đầu về Khoa học tự nhiên (Bài 1 – 4
 const NHOM10=[3,7,9,12,16,20,22,24,27,30,32,34],NHOM9=[1,4,6,10,12,13,15,17],NHOM8=[1,14,16,17,19,22,25,27,29],NHOM7=[1,9,11,13,14,15,17,19,20],NHOM6=[4,6,8,42,45,48,51,53,55];
 /* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12, ly10a.js đổi sang 10, ly9a.js đổi sang 9, ly8a.js đổi sang 8, ly7a.js, ly6a.js đổi sang 7, 6 (ghép theo thứ tự lớp 11, 12, 10, 9, 8, 7, 6) */
 let LY_G=11;
+const MA_MON='l';
 /* Bài cuối của học kì I; lớp 10: nhiều trường dạy Bài 21, 22 ở học kì II */
 const HK1_CUOI={6:8,7:14,8:19,9:10,10:20,11:15,12:13};
 const lNhom=b=>LY_G<=10?({6:NHOM6,7:NHOM7,8:NHOM8,9:NHOM9}[LY_G]||NHOM10).findIndex(x=>b<=x)+1:LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
 
-/* ---- Viết số, đơn vị, biểu thức ---- */
-const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(s))s=Math.abs(t).toFixed(12).replace(/0+$/,'').replace(/\.$/,'');return(t<0?MINUS:'')+s.replace('.',',').replace(/^\d{4,}/,m=>m.replace(/\B(?=(\d{3})+$)/g,'&nbsp;'))};
-const lam=(x,n)=>{const p=10**n;return Math.round((x+Number.EPSILON*Math.sign(x))*p)/p};
-const mu10=(a,n)=>`${a===1?'':so(a)+'·'}10${sup(n<0?MINUS+(-n):n)}`;
-const gan=(a,b,e=1e-6)=>Math.abs(a-b)<=e*Math.max(1e-12,Math.abs(a),Math.abs(b));
-const hoa1=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const DV=(x,u)=>so(x)+(u?(u==='°'||u==='%'||u[0]==='·'?'':' ')+u:'');
-const sub=s=>`<sub>${s}</sub>`;
+/* ---- Biểu thức dao động ---- */
 const PI='π',OM=I('ω'),LA=I('λ'),PH=I('φ');
 /* k·π: 1 → π; 4 → 4π; 0,5 → π/2 */
 const kpi=k=>{const n=Math.abs(k),g=k<0?MINUS:'';for(const d of[1,2,3,4,5,6,8,9,12])if(gan(n*d,Math.round(n*d))){const m=Math.round(n*d);if(!m)return'0';const t=(m===1?'':so(m))+PI;return g+(d===1?t:fr(t,d))}return g+so(n)+PI};
@@ -87,46 +69,6 @@ const cosn=(A,k,p,o={})=>`${A===1?'':so(A)}${o.f||'cos'}${phv(p)?'(':' '}${o.wso
 const ptr=(A,k,p,o={})=>`${I(o.x||'x')} = ${cosn(A,k,p,o)} (${o.u||'cm'})`;
 const cosPi=v=>{const c=Math.cos(v*Math.PI);return Math.abs(c)<1e-12?0:c};
 const sinPi=v=>{const c=Math.sin(v*Math.PI);return Math.abs(c)<1e-12?0:c};
-const TRON=['hàng đơn vị','hàng phần mười','hàng phần trăm','hàng phần nghìn'];
-
-/* ---- Đăng kí ---- */
-function lreg(kind,b,suf,lv,gen,grp,ex){
-  const les=[].concat(b);
-  const ma=`l${LY_G}-${les[0]}-${suf}`;if(T[kind][ma])throw new Error(`Mã dạng trùng: ${kind} ${ma} (dạng khai báo sau sẽ đè mất dạng trước)`);
-  reg(kind,ma,lNhom(les[0]),lv,gen,{g:LY_G,les,hk:les[0]>HK1_CUOI[LY_G]?2:1,gw:true,grp:grp||ma,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
-}
-/* nhiễu dạng số: lấy theo thứ tự, bỏ giá trị trùng hoặc quá sát đáp số, thiếu thì thêm bội của đáp số */
-function lNhieu(r,a,w,am,tr){
-  const out=[],g3=x=>tr!=null?lam(x,tr):+x.toPrecision(3),ok=x=>Number.isFinite(x)&&(am||x>0)&&!gan(x,a,.02)&&!out.some(y=>gan(x,y,.02));
-  for(const x of r.shuffle(w||[]).map(g3))if(out.length<3&&ok(x))out.push(x);
-  for(const x of r.shuffle([2*a,a/2,1.5*a,4*a,a/4,3*a,2.5*a]).map(g3))if(out.length<3&&ok(x))out.push(x);
-  return out;
-}
-function BT(b,o){
-  for(const [suf,[lv,f,only]] of Object.entries(o)){
-    const L=[].concat(lv),id=`l${LY_G}-${[].concat(b)[0]}-${suf}`,f0=r=>{const q=f(r);if(q.tr!=null&&gan(lam(q.a,q.tr),q.a))q.tr=null;return q}; /* đáp số vừa khít thì không nhắc làm tròn */
-    if(only!=='tln')lreg('nlc',b,suf,L[0],r=>{const q=f0(r),a=q.tr!=null?lam(q.a,q.tr):q.a,w=lNhieu(r,a,q.w,q.am,q.tr);
-      const all=[a,...w].sort((x,y)=>x-y);
-      return{kind:'nlc',stem:`${q.d} ${q.nq||hoa1(q.h)+(q.tr!=null?' xấp xỉ bằng':' là')}`,opts:all.map(x=>DV(x,q.u)),ans:all.indexOf(a),fixed:true,sol:q.s,chk:q.k}},id);
-    if(only!=='nlc')lreg('tln',b,suf+'t',L[1]||L[0],r=>{const q=f0(r),a=q.tr!=null?lam(q.a,q.tr):+q.a.toPrecision(9);
-      return{kind:'tln',stem:`${q.d} ${hoa1(q.h)} ${/bằng$/.test(q.h)?'là':'bằng'} bao nhiêu${q.u?' '+(q.u==='°'?'độ':q.u==='%'?'phần trăm':q.u):''}?${q.tr!=null?` (Làm tròn kết quả đến ${TRON[q.tr]}.)`:''}`,ans:a,unit:q.u||'',sol:q.s,chk:q.k}},id);
-  }
-}
-function NX(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('nlc',b,suf,lv,r=>{const q=f(r);return mkTxt(r,{stem:q.q,correct:q.a,wrongs:q.w,sol:q.s,chk:q.k})})}
-function HD(b,o){for(const [suf,[lv,q,a,w,s]] of Object.entries(o))lreg('nlc',b,suf,lv,r=>mkTxt(r,{stem:q,correct:a,wrongs:r.shuffle(w),sol:s}))}
-function LT(b,suf,lv,cd,P){
-  const id=`l${LY_G}-${[].concat(b)[0]}-${suf}`;
-  lreg('nlc',b,suf+'d',lv,r=>{const L=r.shuffle(P);return mkTxt(r,{stem:`Phát biểu nào sau đây về ${cd} là <b>đúng</b>?`,correct:L[0][0],wrongs:L.slice(1).map(p=>p[1]),sol:L[0][2]})},id);
-  lreg('nlc',b,suf+'s',lv,r=>{const L=r.shuffle(P);return mkTxt(r,{stem:`Phát biểu nào sau đây về ${cd} là <b>sai</b>?`,correct:L[0][1],wrongs:L.slice(1).map(p=>p[0]),sol:L[0][2]})},id);
-  lreg('ds',b,suf+'ds',lv,r=>mkDS(r,{stem:`Xét tính đúng, sai của các phát biểu sau về ${cd}:`,items:r.shuffle(P).slice(0,4).map(([t,f,why])=>({t,f,why}))}),id);
-}
-/* Trả lời ngắn cho bài nặng lí thuyết: đếm số phát biểu đúng trong 5 phát biểu (P như LT) */
-function DEM(b,suf,lv,cd,P){lreg('tln',b,suf,lv,r=>{const L=r.shuffle(P).slice(0,5),n=r.int(1,4),D=r.shuffle([0,1,2,3,4]).slice(0,n);
-  return{kind:'tln',stem:`Cho các phát biểu sau về ${cd}:${L.map((p,i)=>`<br>${i+1}. ${p[D.includes(i)?0:1]}`).join('')}<br>Có bao nhiêu phát biểu đúng?`,ans:n,unit:'',sol:`Các phát biểu đúng: ${D.slice().sort().map(i=>i+1).join(', ')}. ${L.map((p,i)=>D.includes(i)?'':`Phát biểu ${i+1} sai: ${p[2]}`).filter(Boolean).join(' ')}`}})}
-function DB(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('ds',b,suf,lv,r=>{const q=f(r);
-  return mkDS(r,{stem:`${q.d} Xét tính đúng, sai của các phát biểu sau:`,items:q.i.map(([t,f2,why,whyF])=>({t,f:f2,why,whyF})),chk:q.k})})}
-function TA(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('tl',b,suf,lv,r=>{const q=f(r),n=q.p.length;
-  return{kind:'tl',title:'Tự luận',parts:q.p.map(([h,st],i)=>({pts:+st.reduce((a,s)=>a+s[1],0).toFixed(3),html:(i===0?q.d+(n>1?'<br>':' '):'')+h})),sol:q.p.map(p=>stepsHTML(p[1])),chk:q.k}})}
 
 /* ---- Hình vẽ ---- */
 /* Đồ thị theo t hoặc x. o: {f|[f…], tm (hết trục ngang), ym, tx:[[giá trị, nhãn]], ty:[[giá trị, nhãn]], nx, ny, w, h, y0 (trục ngang ở đáy), bac (đồ thị bậc thang), diem:[[x,y]], ten:[…]} */
@@ -151,13 +93,7 @@ function hinhSD(n,dau2){
 
 /* ---- Điện: kí hiệu, chọn số liệu ---- */
 const E_=I('E'),q_=I('q'),Q_=I('Q'),U_=I('U'),C_=I('C'),R_=I('R'),I_=I('I'),r_=I('r'),EE=I('ℰ'),P_=I('P'),HS=I('H'),EPS=I('ε'),RO=I('ρ'),AL=I('α');
-const mu=n=>'10'+sup(n<0?MINUS+(-n):n);
-/* tích Descartes của các danh sách; ng4: số viết gọn không quá 4 kí tự (vừa ô trả lời ngắn) */
-const tich=(...L)=>L.reduce((a,l)=>a.flatMap(x=>l.map(y=>[...x,y])),[[]]);
-const ng4=x=>{const s=String(+Math.abs(x).toPrecision(9));return s.length<=4&&!/e/.test(s)&&x!==0};
-const tk=(...x)=>x.every(ng4);
 const dau=q=>(q>0?'+':MINUS)+so(Math.abs(q));
-const svgH=(W,H,ten,s)=>`<div class="figure"><svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${ten}">${s}</svg></div>`;
 const muiT=(x,y,a,k=5)=>{const f=t=>`${(x-k*1.6*Math.cos(a+t)).toFixed(1)},${(y-k*1.6*Math.sin(a+t)).toFixed(1)}`;return `<path d="M${f(.42)} L${x.toFixed(1)},${y.toFixed(1)} L${f(-.42)}" fill="none" stroke="#000" stroke-width="1.3"/>`};
 /* Điện tích, điểm trên một đường thẳng. P: [[vị trí 0–1, tên, dấu +1/−1 hoặc 0 (điểm)]], kc: [[từ, đến, chữ]]; ten: [[vị trí, tên điểm, hướng]] */
 function hinhTruc(P,kc){
