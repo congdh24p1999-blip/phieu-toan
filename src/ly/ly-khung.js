@@ -63,3 +63,23 @@ Object.assign(BLUEPRINT,{
     nlc:[6,6,7,7,8,8,8,9,9,9,9,9],ds:[[6,7],[8,9]],tln:[6,7,8,9],tl:[{role:'a',chs:[6,7]},{role:'a',chs:[8]},{role:'a',chs:[9]}]}
 });
 const YCCD={};
+/* Lớp 7 (phần Vật lí của Khoa học tự nhiên 7: Bài 1, Bài 8 – 20): giữa kì I hết Chương III, cuối kì I hết Chương IV; học kì II là Chương V, VI. Lớp 6 (Bài 1 – 8, Bài 40 – 55): học kì I là phần đo lường của Chương I, học kì II là Chương VIII, IX, X */
+const GL7={...GL11,grade:7,school:'THCS',mon:'Khoa học tự nhiên 7 (phần Vật lí)',chName:CHL7},GL6={...GL11,grade:6,school:'THCS',mon:'Khoa học tự nhiên 6 (phần Vật lí)',chName:CHL6};
+Object.assign(BLUEPRINT,{
+  '7gk1':{...GL7,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Bài 1, Chương III. Tốc độ (Bài 8 – 11)',chapters:[1,2,3],
+    nlc:[1,1,2,2,2,2,2,3,3,3,3,3],ds:[2,3],tln:[2,3,2,3],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[2,3]}]},
+  '7ck1':{...GL7,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Bài 1, Chương III, IV (Bài 8 – 14)',chapters:[1,2,3,4,5],
+    nlc:[1,2,2,3,3,4,4,4,4,5,5,5],ds:[[2,3],[4,5]],tln:[2,3,4,5],tl:[{role:'a',chs:[2,3]},{role:'a',chs:[4]},{role:'a',chs:[5]}]},
+  '7gk2':{...GL7,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương V. Ánh sáng (Bài 15 – 17)',chapters:[6,7],
+    nlc:[6,6,6,6,7,7,7,7,7,7,7,7],ds:[6,7],tln:[6,7,7,7],tl:[{role:'a',chs:[6]},{role:'a',chs:[7]},{role:'a',chs:[7]}]},
+  '7ck2':{...GL7,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương V, VI (Bài 15 – 20)',chapters:[6,7,8,9],
+    nlc:[6,6,7,7,7,8,8,8,8,9,9,9],ds:[[6,7],[8,9]],tln:[6,7,8,9],tl:[{role:'a',chs:[6,7]},{role:'a',chs:[8]},{role:'a',chs:[9]}]},
+  '6gk1':{...GL6,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I (Bài 1 – 6)',chapters:[1,2],
+    nlc:[1,1,1,1,1,1,2,2,2,2,2,2],ds:[1,2],tln:[1,2,2,2],tl:[{role:'a',chs:[1]},{role:'a',chs:[2]},{role:'a',chs:[2]}]},
+  '6ck1':{...GL6,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I (Bài 1 – 8)',chapters:[1,2,3],
+    nlc:[1,1,1,1,2,2,2,2,3,3,3,3],ds:[[1,2],3],tln:[1,2,3,3],tl:[{role:'a',chs:[1]},{role:'a',chs:[2]},{role:'a',chs:[3]}]},
+  '6gk2':{...GL6,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương VIII. Lực trong đời sống (Bài 40 – 45)',chapters:[4,5],
+    nlc:[4,4,4,4,4,4,5,5,5,5,5,5],ds:[4,5],tln:[4,5,4,5],tl:[{role:'a',chs:[4]},{role:'a',chs:[5]},{role:'a',chs:[4,5]}]},
+  '6ck2':{...GL6,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương VIII, IX, X (Bài 40 – 55)',chapters:[4,5,6,7,8,9],
+    nlc:[4,4,5,5,6,6,7,7,8,8,9,9],ds:[[4,5],[6,7,8,9]],tln:[[4,5],[6,7],8,9],tl:[{role:'a',chs:[4,5]},{role:'a',chs:[6,7]},{role:'a',chs:[8,9]}]}
+});
