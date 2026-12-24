@@ -123,7 +123,7 @@ EXTRA = '''
 .mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 '''
 
-def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1 – 12', stamp=True, jsonld=None, cuoi=''):
+def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1 – 12', stamp=True, jsonld=None, cuoi='', css=''):
     canon = BASE + ('' if fname == 'index.html' else fname)
     pre = '/phieu-toan/' if abs_links else ''
     toc_html = ''
@@ -163,7 +163,7 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<style>{STYLE}{EXTRA}</style>
+<style>{STYLE}{EXTRA}{css}</style>
 {FOOT_CSS}
 </head>
 <body>
@@ -371,7 +371,7 @@ GUIDE = f'''
       <h2 id="h-hoi-dap">Câu hỏi thường gặp</h2>
       <div class="faq">
         <details><summary>Dùng trang có mất phí không? Có cần tài khoản không?</summary><p>Không. Trang miễn phí, không quảng cáo, không cần đăng kí hay đăng nhập.</p></details>
-        <details><summary>Đề có theo cấu trúc mới không?</summary><p>Có. Cấu trúc mặc định gồm câu nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận; ma trận và bản đặc tả theo mẫu Công văn 7991. Thầy cô đổi được cấu trúc ở mục <i>Cấu trúc đề</i>. Chi tiết căn cứ xem tại <a href="can-cu.html">Căn cứ và phương pháp</a>.</p></details>
+        <details><summary>Đề có theo cấu trúc mới không?</summary><p>Có. Cấu trúc mặc định gồm câu nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận; ma trận và bản đặc tả theo mẫu Công văn 7991 (xem <a href="ma-tran-dac-ta-7991.html">cách lập ma trận, bản đặc tả kèm ví dụ Toán 8</a>). Thầy cô đổi được cấu trúc ở mục <i>Cấu trúc đề</i>. Chi tiết căn cứ xem tại <a href="can-cu.html">Căn cứ và phương pháp</a>.</p></details>
         <details><summary>Hai lần tạo đề có bị trùng câu không?</summary><p>Mỗi mã đề là một đề khác: số liệu, phương án và thứ tự đều thay đổi. Dòng dưới ô mã đề cho biết đề hiện tại trùng bao nhiêu câu với các đề thầy cô đã tạo trước đó trên máy này.</p></details>
         <details><summary>Tôi muốn sửa vài câu trong đề thì làm thế nào?</summary><p>Bấm <i>Word</i> để tải file .docx, mở bằng Microsoft Word hoặc Google Docs rồi sửa như văn bản bình thường. Công thức và hình vẽ đi kèm trong file.</p></details>
         <details><summary>Gửi đề đang xem cho đồng nghiệp thế nào?</summary><p>Bấm <i>Chép link đề này</i> phía trên đề rồi dán vào Zalo, Messenger hoặc Facebook. Người nhận mở link là thấy đúng lớp, kì, cấu trúc và mã đề đó, kèm đáp án. Muốn gửi cho học sinh làm bài thì dùng nút <i>Cho học sinh làm online</i>.</p></details>
@@ -891,6 +891,11 @@ ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán
     TANG, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
     og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
 
+# ---------- bài viết: ma trận và bản đặc tả theo Công văn 7991 (nội dung ở bai_7991.py) ----------
+import bai_7991 as B7
+_b7 = page(B7.FNAME, B7.TITLE, B7.DESC, B7.H1, B7.LEAD, B7.body(), toc=B7.TOC, jsonld=B7.jsonld(BASE), css=B7.CSS)
+ghi(B7.FNAME, _b7.replace('@@NGAYISO@@', ngay(B7.FNAME, _b7)))
+
 # ---------- trang viết tay: bổ sung thẻ chia sẻ còn thiếu (og:url, kích thước ảnh, twitter:card) ----------
 def bo_sung_og(fname):
     p = ROOT / fname
@@ -920,7 +925,7 @@ ngay('vat-li.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT /
 urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
         ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'),
         ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
-        ('thu-diem-email.html', 'thu-diem-email.html'), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')]
+        ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NGAY[f]["d"]}</lastmod></url>\n' for u, f in urls) + '</urlset>\n', encoding='utf8')
 NGAY_F.write_text(json.dumps(dict(sorted(NGAY.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8')
