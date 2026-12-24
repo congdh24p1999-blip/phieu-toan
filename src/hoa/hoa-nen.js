@@ -8,8 +8,12 @@
      H2SO4 → chỉ số dưới; SO4^2-, Na^+ → điện tích; _{n}, ^{…} → chỉ số tuỳ ý; -> , <-> → mũi tên; ->{t°} → mũi tên có điều kiện;
      --> → sơ đồ CHƯA cân bằng (bộ kiểm tra tools/kiem-tra-hoa.js xét mọi phương trình viết bằng -> hoặc <->, bỏ qua -->).
    ================================================================ */
-/* ---- Tên bài, nhóm bài (SGK Hoá học 10, 11, 12, Kết nối tri thức với cuộc sống) ---- */
+/* ---- Tên bài, nhóm bài (SGK Hoá học 10, 11, 12 và phần Hoá học của Khoa học tự nhiên 9, Kết nối tri thức với cuộc sống) ---- */
 const LESSON_TITLES={
+ 9:{18:'Tính chất chung của kim loại',19:'Dãy hoạt động hoá học',20:'Tách kim loại và việc sử dụng hợp kim',21:'Sự khác nhau cơ bản giữa phi kim và kim loại',
+  22:'Giới thiệu về hợp chất hữu cơ',23:'Alkane',24:'Alkene',25:'Nguồn nhiên liệu',26:'Ethylic alcohol',27:'Acetic acid',
+  28:'Lipid',29:'Carbohydrate. Glucose và saccharose',30:'Tinh bột và cellulose',31:'Protein',32:'Polymer',
+  33:'Sơ lược về hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất',34:'Khai thác đá vôi. Công nghiệp silicate',35:'Khai thác nhiên liệu hoá thạch. Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu'},
  10:{1:'Thành phần của nguyên tử',2:'Nguyên tố hoá học',3:'Cấu trúc lớp vỏ electron nguyên tử',4:'Ôn tập chương 1',
   5:'Cấu tạo của bảng tuần hoàn các nguyên tố hoá học',6:'Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một chu kì và trong một nhóm',7:'Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì',8:'Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hoá học',9:'Ôn tập chương 2',
   10:'Quy tắc octet',11:'Liên kết ion',12:'Liên kết cộng hoá trị',13:'Liên kết hydrogen và tương tác van der Waals',14:'Ôn tập chương 3',
@@ -25,17 +29,20 @@ const LESSON_TITLES={
   15:'Thế điện cực và nguồn điện hoá học',16:'Điện phân',17:'Ôn tập chương 5',
   18:'Cấu tạo và liên kết trong tinh thể kim loại',19:'Tính chất vật lí và tính chất hoá học của kim loại',20:'Kim loại trong tự nhiên và phương pháp tách kim loại',21:'Hợp kim',22:'Sự ăn mòn kim loại',23:'Ôn tập chương 6',
   24:'Nguyên tố nhóm IA',25:'Nguyên tố nhóm IIA',26:'Ôn tập chương 7',27:'Đại cương về kim loại chuyển tiếp dãy thứ nhất',28:'Sơ lược về phức chất',29:'Một số tính chất và ứng dụng của phức chất',30:'Ôn tập chương 8'}};
+const CHH9={1:'Chương VI. Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại (Bài 18 – 19)',2:'Chương VI. Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại (Bài 20 – 21)',
+  3:'Chương VII. Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu (Bài 22 – 23)',4:'Chương VII. Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu (Bài 24 – 25)',5:'Chương VIII. Ethylic alcohol và acetic acid (Bài 26 – 27)',
+  6:'Chương IX. Lipid. Carbohydrate. Protein. Polymer (Bài 28 – 30)',7:'Chương IX. Lipid. Carbohydrate. Protein. Polymer (Bài 31 – 32)',8:'Chương X. Khai thác tài nguyên từ vỏ Trái Đất (Bài 33 – 35)'};
 const CHH10={1:'Chương 1. Cấu tạo nguyên tử (Bài 1 – 2)',2:'Chương 1. Cấu tạo nguyên tử (Bài 3 – 4)',3:'Chương 2. Bảng tuần hoàn các nguyên tố hoá học (Bài 5 – 6)',4:'Chương 2. Bảng tuần hoàn các nguyên tố hoá học (Bài 7 – 9)',
   5:'Chương 3. Liên kết hoá học (Bài 10 – 11)',6:'Chương 3. Liên kết hoá học (Bài 12 – 14)',7:'Chương 4. Phản ứng oxi hoá – khử (Bài 15 – 16)',8:'Chương 5. Năng lượng hoá học (Bài 17 – 18)',9:'Chương 6. Tốc độ phản ứng (Bài 19 – 20)',10:'Chương 7. Nguyên tố nhóm halogen (Bài 21 – 23)'};
 const CHH11={1:'Chương 1. Cân bằng hoá học (Bài 1 – 3)',2:'Chương 2. Nitrogen – Sulfur (Bài 4 – 6)',3:'Chương 2. Nitrogen – Sulfur (Bài 7 – 9)',4:'Chương 3. Đại cương về hoá học hữu cơ (Bài 10 – 11)',5:'Chương 3. Đại cương về hoá học hữu cơ (Bài 12 – 14)',
   6:'Chương 4. Hydrocarbon (Bài 15 – 16)',7:'Chương 4. Hydrocarbon (Bài 17 – 18)',8:'Chương 5. Dẫn xuất halogen – Alcohol – Phenol (Bài 19 – 22)',9:'Chương 6. Hợp chất carbonyl – Carboxylic acid (Bài 23 – 25)'};
 const CHH12={1:'Chương 1. Ester – Lipid (Bài 1 – 3)',2:'Chương 2. Carbohydrate (Bài 4 – 7)',3:'Chương 3. Hợp chất chứa nitrogen (Bài 8 – 11)',4:'Chương 4. Polymer (Bài 12 – 14)',5:'Chương 5. Pin điện và điện phân (Bài 15 – 17)',
   6:'Chương 6. Đại cương về kim loại (Bài 18 – 20)',7:'Chương 6. Đại cương về kim loại (Bài 21 – 23)',8:'Chương 7. Nguyên tố nhóm IA và nhóm IIA (Bài 24 – 26)',9:'Chương 8. Kim loại chuyển tiếp dãy thứ nhất và phức chất (Bài 27 – 30)'};
-/* Bài cuối của từng nhóm; bài ôn tập chương dùng lại dạng của các bài trong chương */
-const NHOMH={10:[2,4,6,9,11,14,16,18,20,23],11:[3,6,9,11,14,16,18,22,25],12:[3,7,11,14,17,20,23,26,30]};
-const ONTAP={10:[4,9,14,16,18,20,23],11:[3,9,14,18,22,25],12:[3,7,11,14,17,23,26,30]};
+/* Bài cuối của từng nhóm; bài ôn tập chương dùng lại dạng của các bài trong chương (KHTN 9 không có bài ôn tập) */
+const NHOMH={9:[19,21,23,25,27,30,32,35],10:[2,4,6,9,11,14,16,18,20,23],11:[3,6,9,11,14,16,18,22,25],12:[3,7,11,14,17,20,23,26,30]};
+const ONTAP={9:[],10:[4,9,14,16,18,20,23],11:[3,9,14,18,22,25],12:[3,7,11,14,17,23,26,30]};
 let LY_G=10;
-const MA_MON='h',HK1_CUOI={10:16,11:14,12:17};
+const MA_MON='h',HK1_CUOI={9:25,10:16,11:14,12:17};
 const lNhom=b=>NHOMH[LY_G].findIndex(x=>b<=x)+1;
 const BAI=b=>{const L=[].concat(b),o=ONTAP[LY_G].find(x=>L[0]<=x);return o&&!L.includes(o)?[...L,o]:L};
 
@@ -132,6 +139,26 @@ function hinhBz(nhom){
   for(const k in nhom){const a=P(k-1),d=[a[0]-cx0,a[1]-cy],x=a[0]+d[0]*.5,y=a[1]+d[1]*.5;s+=ln_(a[0].toFixed(1),a[1].toFixed(1),x.toFixed(1),y.toFixed(1),1.4)+`<text x="${(x+Math.sign(Math.round(d[0]))*3).toFixed(1)}" y="${(y+(d[1]<-20?-4:d[1]>20?13:4)).toFixed(1)}" font-size="12" text-anchor="${Math.abs(d[0])<2?'middle':d[0]>0?'start':'end'}">${chu(nhom[k])}</text>`}
   return svgH(170,150,'Công thức cấu tạo có vòng benzene',s);
 }
+/* Công thức cấu tạo đầy đủ: A = [[kí hiệu, x, y], …] (đơn vị ô), B = [[i, j, bậc liên kết], …] */
+function hinhPT(A,B,o=32){
+  const mx=Math.max(...A.map(a=>a[1])),my=Math.max(...A.map(a=>a[2])),X=v=>18+v*o,Y=v=>16+v*o;let s='';
+  for(const [i,j,b=1] of B){const p=[X(A[i][1]),Y(A[i][2])],q=[X(A[j][1]),Y(A[j][2])],l=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/l,(q[1]-p[1])/l];
+    for(const d of b===2?[-2.2,2.2]:[0])s+=ln_(...[p[0]+9*u[0]-d*u[1],p[1]+9*u[1]+d*u[0],q[0]-9*u[0]-d*u[1],q[1]-9*u[1]+d*u[0]].map(v=>+v.toFixed(1)),1.3)}
+  for(const [t,x,y] of A)s+=tx_(X(x).toFixed(1),(Y(y)+4.5).toFixed(1),t,13);
+  return svgH(Math.round(36+mx*o),Math.round(32+my*o),'Công thức cấu tạo dạng đầy đủ',s);
+}
+/* Công thức cấu tạo đầy đủ của vài chất hữu cơ ở lớp 9; mạch n nguyên tử C nằm ngang, cuoi: phần nối thêm vào nguyên tử C cuối */
+const mach9=n=>{const A=[],B=[];for(let i=0;i<n;i++){A.push(['C',i+1,1]);if(i)B.push([i-1,i])}for(let i=0;i<n;i++){A.push(['H',i+1,0],['H',i+1,2]);B.push([i,A.length-2],[i,A.length-1])}return[A,B]};
+const PT9={
+  CH4:()=>{const [A,B]=mach9(1);A.push(['H',0,1],['H',2,1]);B.push([0,3],[0,4]);return hinhPT(A,B)},
+  C2H6:()=>{const [A,B]=mach9(2);A.push(['H',0,1],['H',3,1]);B.push([0,6],[1,7]);return hinhPT(A,B)},
+  C3H8:()=>{const [A,B]=mach9(3);A.push(['H',0,1],['H',4,1]);B.push([0,9],[2,10]);return hinhPT(A,B)},
+  C4H10:()=>{const [A,B]=mach9(4);A.push(['H',0,1],['H',5,1]);B.push([0,12],[3,13]);return hinhPT(A,B)},
+  C2H5OH:()=>{const [A,B]=mach9(2);A.push(['H',0,1],['O',3,1],['H',4,1]);B.push([0,6],[1,7],[7,8]);return hinhPT(A,B)},
+  CH3Cl:()=>{const [A,B]=mach9(1);A.push(['H',0,1],['Cl',2,1]);B.push([0,3],[0,4]);return hinhPT(A,B)},
+  C2H4:()=>hinhPT([['C',.8,.8],['C',2,.8],['H',0,0],['H',0,1.6],['H',2.8,0],['H',2.8,1.6]],[[0,1,2],[0,2],[0,3],[1,4],[1,5]]),
+  CH3COOH:()=>hinhPT([['C',1,1],['C',2,1],['H',1,0],['H',1,2],['H',0,1],['O',2,0],['O',3,1],['H',4,1]],[[0,1],[0,2],[0,3],[0,4],[1,5,2],[1,6],[6,7]])
+};
 /* Pin điện hoá: kim loại trái (anode), phải (cathode), ion */
 function hinhPin(a,b,ia,ib,an){
   const coc=(x,t)=>`<path d="M${x},62 V132 H${x+84} V62" fill="none" stroke="#000" stroke-width="1.4"/>`+ln_(x,84,x+84,84,.7,' stroke-dasharray="4 3"')+tx_(x+42,125,t,10.5);

@@ -22,7 +22,7 @@ for(const kind of ['nlc','ds','tln','tl'])for(const id in T[kind]){if(!id.starts
     const t=h.replace(/<\/?(?:sub|sup|b|i|br|ul|li|span|table|tr|td|th|div|p)\b[^>]*>/g,'¤');
     const m=t.match(/.{0,20}(?:->|<-|\^[\d{+\-−]|_\{|\b(?:H|O|N|C|S|Cl|Na|Fe|Cu|Al|K|P|Br|Mg|Ca)\d).{0,20}/);if(m)bad(id,'kí hiệu thô',m[0]);
   }}
-if(!DAU)for(const g of [10,11,12]){const L={},C={};for(const k in T)for(const id in T[k]){const t=T[k][id];if(t.g!==g)continue;t.les.forEach(l=>L[l]=(L[l]||0)+1);const c=C[t.ch]=C[t.ch]||{nlc:0,ds:0,tln:0,tl:0};c[k]++}
+if(!DAU)for(const g of [9,10,11,12]){const L={},C={};for(const k in T)for(const id in T[k]){const t=T[k][id];if(t.g!==g)continue;t.les.forEach(l=>L[l]=(L[l]||0)+1);const c=C[t.ch]=C[t.ch]||{nlc:0,ds:0,tln:0,tl:0};c[k]++}
   for(const l in LESSON_TITLES[g])if((L[l]||0)<15)bad('lớp '+g,`Bài ${l} chỉ có ${L[l]||0} dạng`,'');
   for(const c in C)if(C[c].nlc<12||C[c].ds<3||C[c].tln<6||C[c].tl<2)bad('lớp '+g,`nhóm ${c} thiếu dạng`,JSON.stringify(C[c]));
   console.log(`Lớp ${g}: số dạng theo bài ${JSON.stringify(L)}`)}
