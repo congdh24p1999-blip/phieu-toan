@@ -333,7 +333,7 @@ const TLN12CB=['TH','TH','VD','TH','VD','VD'],DIFFS12TN={
   chuan:{...DIFFS11.chuan,nb:8,tln:Array(6).fill('VD')},
   nang_cao:DIFFS11.nang_cao
 };
-const dOf=(term,diff,bp)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];if(bp&&!bp.mx&&oBon(bp))return DIFFS12TN[diff];return b.grade===8?DIFFS[diff]:DIFFS11[diff]};
+const dOf=(term,diff,bp)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];if(bp&&!bp.mx&&oBon(bp))return DIFFS12TN[diff];return b.grade===8&&!b.d11?DIFFS[diff]:DIFFS11[diff]};
 /* Gán mức cho 12 câu phần I: nb câu nhận biết, còn lại thông hiểu; câu thông hiểu ưu tiên cuối mỗi nhóm chương. */
 function nlcLevels(chs,nb){
   const size={},idx=[];

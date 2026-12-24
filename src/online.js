@@ -54,7 +54,7 @@ function qzBuild(P){
     const used=new Set(items.map(it=>it.q.id));
     w.tl.forEach((q,i)=>addTL(q,i,pool2,used,1));
     chName=WS_CH_NAMES[g]||{};
-    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập '+MON.ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
+    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập '+monL(g).ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{

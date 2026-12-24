@@ -45,7 +45,7 @@ def ghi(fname, html):
     y, m, d = ngay(fname, html).split('-')
     (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
-FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 11, 12'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
+FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 8, 9, 10, 11, 12'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
               ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]

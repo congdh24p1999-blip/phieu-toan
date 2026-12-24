@@ -26,4 +26,40 @@ Object.assign(BLUEPRINT,{
   '12ck2':{...GL12,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV (Bài 14 – 25)',chapters:[5,6,7,8],
     nlc:[5,5,6,6,7,7,7,7,8,8,8,8],ds:[[5,6],[7,8]],tln:[5,7,6,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
 });
+/* Lớp 10: giữa kì I hết Bài 9, cuối kì I hết Bài 20; Bài 21, 22 tính vào học kì II (theo cách chia của nhiều trường) */
+const GL10={...GL11,grade:10,mon:'Vật lí 10',chName:CHL10};
+Object.assign(BLUEPRINT,{
+  '10gk1':{...GL10,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I, II (Bài 1 – 9)',chapters:[1,2,3],
+    nlc:[1,1,1,2,2,2,2,2,3,3,3,3],ds:[2,3],tln:[1,2,3,3],tl:[{role:'a',chs:[1,2]},{role:'a',chs:[2]},{role:'a',chs:[3]}]},
+  '10ck1':{...GL10,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I, II, III (Bài 1 – 20)',chapters:[1,2,3,4,5,6],
+    nlc:[1,2,2,3,4,4,5,5,5,6,6,6],ds:[[2,3,4],[5,6]],tln:[3,4,5,6],tl:[{role:'a',chs:[3,4]},{role:'a',chs:[5]},{role:'a',chs:[6]}]},
+  '10gk2':{...GL10,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Bài 21 – 27 (Moment lực; Chương IV. Năng lượng, công, công suất)',chapters:[7,8,9],
+    nlc:[7,7,7,8,8,8,8,9,9,9,9,9],ds:[[7,8],9],tln:[7,8,9,9],tl:[{role:'a',chs:[7]},{role:'a',chs:[8]},{role:'a',chs:[9]}]},
+  '10ck2':{...GL10,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Bài 21 – 34',chapters:[7,8,9,10,11,12],
+    nlc:[7,8,9,9,10,10,10,11,11,11,12,12],ds:[[8,9],[10,11,12]],tln:[9,10,11,12],tl:[{role:'a',chs:[8,9]},{role:'a',chs:[10]},{role:'a',chs:[11,12]}]}
+});
+/* Lớp 9 (phần Vật lí của Khoa học tự nhiên 9): giữa kì I hết Bài 6, cuối kì I hết Chương II; học kì II từ Chương III. Các trường chia khác nhau, đây là cách chia theo chương */
+const GL9={...GL11,grade:9,school:'THCS',mon:'Khoa học tự nhiên 9 (phần Vật lí)',chName:CHL9};
+Object.assign(BLUEPRINT,{
+  '9gk1':{...GL9,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Bài 1 – 6 (Năng lượng cơ học; khúc xạ, phản xạ toàn phần)',chapters:[1,2,3],
+    nlc:[1,2,2,2,2,2,3,3,3,3,3,3],ds:[2,3],tln:[2,3,2,3],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[2,3]}]},
+  '9ck1':{...GL9,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I, II (Bài 1 – 10)',chapters:[1,2,3,4],
+    nlc:[1,2,2,2,3,3,3,4,4,4,4,4],ds:[[2,3],4],tln:[2,3,4,4],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[4]}]},
+  '9gk2':{...GL9,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương III. Điện (Bài 11 – 13)',chapters:[5,6],
+    nlc:[5,5,5,5,5,5,5,6,6,6,6,6],ds:[5,6],tln:[5,6,5,6],tl:[{role:'a',chs:[5]},{role:'a',chs:[6]},{role:'a',chs:[5,6]}]},
+  '9ck2':{...GL9,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV, V (Bài 11 – 17)',chapters:[5,6,7,8],
+    nlc:[5,5,6,6,7,7,7,7,8,8,8,8],ds:[[5,6],[7,8]],tln:[5,6,7,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
+});
+/* Lớp 8 (phần Vật lí của Khoa học tự nhiên 8, chỉ có Bài 1 và Bài 13 – 29): giữa kì I hết Bài 16, cuối kì I hết Chương IV; học kì II là Chương V, VI. Mã kì của lớp 8 không có số lớp ở đầu (như trang Toán); d11: dùng thang mức độ chung với các lớp khác của môn Vật lí */
+const GL8={...GL11,grade:8,school:'THCS',mon:'Khoa học tự nhiên 8 (phần Vật lí)',chName:CHL8,d11:true};
+Object.assign(BLUEPRINT,{
+  gk1:{...GL8,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Bài 1, Bài 13 – 16 (Khối lượng riêng; áp suất)',chapters:[1,2,3],
+    nlc:[1,2,2,2,2,2,3,3,3,3,3,3],ds:[2,3],tln:[2,3,2,3],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[2,3]}]},
+  ck1:{...GL8,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Bài 1, Chương III, IV (Bài 13 – 19)',chapters:[1,2,3,4,5],
+    nlc:[1,2,2,3,3,3,4,4,5,5,5,5],ds:[[2,3],[4,5]],tln:[2,3,4,5],tl:[{role:'a',chs:[2,3]},{role:'a',chs:[4]},{role:'a',chs:[5]}]},
+  gk2:{...GL8,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương V. Điện (Bài 20 – 25)',chapters:[6,7],
+    nlc:[6,6,6,6,6,6,7,7,7,7,7,7],ds:[6,7],tln:[6,7,6,7],tl:[{role:'a',chs:[6]},{role:'a',chs:[7]},{role:'a',chs:[6,7]}]},
+  ck2:{...GL8,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương V, VI (Bài 20 – 29)',chapters:[6,7,8,9],
+    nlc:[6,6,7,7,8,8,8,9,9,9,9,9],ds:[[6,7],[8,9]],tln:[6,7,8,9],tl:[{role:'a',chs:[6,7]},{role:'a',chs:[8]},{role:'a',chs:[9]}]}
+});
 const YCCD={};
