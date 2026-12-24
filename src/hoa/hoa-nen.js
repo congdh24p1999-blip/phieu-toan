@@ -8,8 +8,12 @@
      H2SO4 → chỉ số dưới; SO4^2-, Na^+ → điện tích; _{n}, ^{…} → chỉ số tuỳ ý; -> , <-> → mũi tên; ->{t°} → mũi tên có điều kiện;
      --> → sơ đồ CHƯA cân bằng (bộ kiểm tra tools/kiem-tra-hoa.js xét mọi phương trình viết bằng -> hoặc <->, bỏ qua -->).
    ================================================================ */
-/* ---- Tên bài, nhóm bài (SGK Hoá học 10, 11, 12 và phần Hoá học của Khoa học tự nhiên 9, Kết nối tri thức với cuộc sống) ---- */
+/* ---- Tên bài, nhóm bài (SGK Hoá học 10, 11, 12 và phần Hoá học của Khoa học tự nhiên 6 – 9, Kết nối tri thức với cuộc sống) ---- */
 const LESSON_TITLES={
+ 6:{9:'Sự đa dạng của chất',10:'Các thể của chất và sự chuyển thể',11:'Oxygen. Không khí',12:'Một số vật liệu',13:'Một số nguyên liệu',14:'Một số nhiên liệu',15:'Một số lương thực, thực phẩm',16:'Hỗn hợp các chất',17:'Tách chất khỏi hỗn hợp'},
+ 7:{2:'Nguyên tử',3:'Nguyên tố hoá học',4:'Sơ lược về bảng tuần hoàn các nguyên tố hoá học',5:'Phân tử – Đơn chất – Hợp chất',6:'Giới thiệu về liên kết hoá học',7:'Hoá trị và công thức hoá học'},
+ 8:{1:'Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm',2:'Phản ứng hoá học',3:'Mol và tỉ khối chất khí',4:'Dung dịch và nồng độ',5:'Định luật bảo toàn khối lượng và phương trình hoá học',6:'Tính theo phương trình hoá học',7:'Tốc độ phản ứng và chất xúc tác',
+  8:'Acid',9:'Base. Thang pH',10:'Oxide',11:'Muối',12:'Phân bón hoá học'},
  9:{18:'Tính chất chung của kim loại',19:'Dãy hoạt động hoá học',20:'Tách kim loại và việc sử dụng hợp kim',21:'Sự khác nhau cơ bản giữa phi kim và kim loại',
   22:'Giới thiệu về hợp chất hữu cơ',23:'Alkane',24:'Alkene',25:'Nguồn nhiên liệu',26:'Ethylic alcohol',27:'Acetic acid',
   28:'Lipid',29:'Carbohydrate. Glucose và saccharose',30:'Tinh bột và cellulose',31:'Protein',32:'Polymer',
@@ -29,6 +33,10 @@ const LESSON_TITLES={
   15:'Thế điện cực và nguồn điện hoá học',16:'Điện phân',17:'Ôn tập chương 5',
   18:'Cấu tạo và liên kết trong tinh thể kim loại',19:'Tính chất vật lí và tính chất hoá học của kim loại',20:'Kim loại trong tự nhiên và phương pháp tách kim loại',21:'Hợp kim',22:'Sự ăn mòn kim loại',23:'Ôn tập chương 6',
   24:'Nguyên tố nhóm IA',25:'Nguyên tố nhóm IIA',26:'Ôn tập chương 7',27:'Đại cương về kim loại chuyển tiếp dãy thứ nhất',28:'Sơ lược về phức chất',29:'Một số tính chất và ứng dụng của phức chất',30:'Ôn tập chương 8'}};
+const CHH6={1:'Chương II. Chất quanh ta (Bài 9 – 10)',2:'Chương II. Chất quanh ta (Bài 11)',3:'Chương III. Một số vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm thông dụng (Bài 12 – 15)',4:'Chương IV. Hỗn hợp. Tách chất ra khỏi hỗn hợp (Bài 16 – 17)'};
+const CHH7={1:'Chương I. Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hoá học (Bài 2 – 3)',2:'Chương I. Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hoá học (Bài 4)',3:'Chương II. Phân tử. Liên kết hoá học (Bài 5 – 6)',4:'Chương II. Phân tử. Liên kết hoá học (Bài 7)'};
+const CHH8={1:'Mở đầu và Chương I. Phản ứng hoá học (Bài 1 – 2)',2:'Chương I. Phản ứng hoá học (Bài 3 – 4)',3:'Chương I. Phản ứng hoá học (Bài 5 – 6)',4:'Chương I. Phản ứng hoá học (Bài 7)',
+  5:'Chương II. Một số hợp chất thông dụng (Bài 8 – 9)',6:'Chương II. Một số hợp chất thông dụng (Bài 10)',7:'Chương II. Một số hợp chất thông dụng (Bài 11)',8:'Chương II. Một số hợp chất thông dụng (Bài 12)'};
 const CHH9={1:'Chương VI. Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại (Bài 18 – 19)',2:'Chương VI. Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại (Bài 20 – 21)',
   3:'Chương VII. Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu (Bài 22 – 23)',4:'Chương VII. Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu (Bài 24 – 25)',5:'Chương VIII. Ethylic alcohol và acetic acid (Bài 26 – 27)',
   6:'Chương IX. Lipid. Carbohydrate. Protein. Polymer (Bài 28 – 30)',7:'Chương IX. Lipid. Carbohydrate. Protein. Polymer (Bài 31 – 32)',8:'Chương X. Khai thác tài nguyên từ vỏ Trái Đất (Bài 33 – 35)'};
@@ -38,11 +46,13 @@ const CHH11={1:'Chương 1. Cân bằng hoá học (Bài 1 – 3)',2:'Chương 2
   6:'Chương 4. Hydrocarbon (Bài 15 – 16)',7:'Chương 4. Hydrocarbon (Bài 17 – 18)',8:'Chương 5. Dẫn xuất halogen – Alcohol – Phenol (Bài 19 – 22)',9:'Chương 6. Hợp chất carbonyl – Carboxylic acid (Bài 23 – 25)'};
 const CHH12={1:'Chương 1. Ester – Lipid (Bài 1 – 3)',2:'Chương 2. Carbohydrate (Bài 4 – 7)',3:'Chương 3. Hợp chất chứa nitrogen (Bài 8 – 11)',4:'Chương 4. Polymer (Bài 12 – 14)',5:'Chương 5. Pin điện và điện phân (Bài 15 – 17)',
   6:'Chương 6. Đại cương về kim loại (Bài 18 – 20)',7:'Chương 6. Đại cương về kim loại (Bài 21 – 23)',8:'Chương 7. Nguyên tố nhóm IA và nhóm IIA (Bài 24 – 26)',9:'Chương 8. Kim loại chuyển tiếp dãy thứ nhất và phức chất (Bài 27 – 30)'};
-/* Bài cuối của từng nhóm; bài ôn tập chương dùng lại dạng của các bài trong chương (KHTN 9 không có bài ôn tập) */
-const NHOMH={9:[19,21,23,25,27,30,32,35],10:[2,4,6,9,11,14,16,18,20,23],11:[3,6,9,11,14,16,18,22,25],12:[3,7,11,14,17,20,23,26,30]};
-const ONTAP={9:[],10:[4,9,14,16,18,20,23],11:[3,9,14,18,22,25],12:[3,7,11,14,17,23,26,30]};
+/* Bài cuối của từng nhóm; bài ôn tập chương dùng lại dạng của các bài trong chương (KHTN 6 – 9 không có bài ôn tập) */
+const NHOMH={6:[10,11,15,17],7:[3,4,6,7],8:[2,4,6,7,9,10,11,12],9:[19,21,23,25,27,30,32,35],10:[2,4,6,9,11,14,16,18,20,23],11:[3,6,9,11,14,16,18,22,25],12:[3,7,11,14,17,20,23,26,30]};
+const ONTAP={6:[],7:[],8:[],9:[],10:[4,9,14,16,18,20,23],11:[3,9,14,18,22,25],12:[3,7,11,14,17,23,26,30]};
 let LY_G=10;
-const MA_MON='h',HK1_CUOI={9:25,10:16,11:14,12:17};
+/* dấu = hoặc ≈ tuỳ số viết ra có đúng bằng giá trị thật không; xi(v,n): viết luôn cả số làm tròn n chữ số thập phân */
+const dauB=(a,b)=>gan(a,b,1e-9)?'=':'≈',xi=(v,n)=>dauB(lam(v,n),v)+' '+so(lam(v,n));
+const MA_MON='h',HK1_CUOI={6:17,7:7,8:7,9:25,10:16,11:14,12:17};
 const lNhom=b=>NHOMH[LY_G].findIndex(x=>b<=x)+1;
 const BAI=b=>{const L=[].concat(b),o=ONTAP[LY_G].find(x=>L[0]<=x);return o&&!L.includes(o)?[...L,o]:L};
 
@@ -130,6 +140,16 @@ function hinhCt(L,tx=[],ny='Nồng độ',nx='Thời gian'){
   for(const [v,n] of tx)s+=ln_(X(v).toFixed(1),132,X(v).toFixed(1),24,.7,' stroke-dasharray="3 3"')+tx_(X(v).toFixed(1),145,n,10.5);
   return svgH(W,H,'Đồ thị theo thời gian',s);
 }
+/* Đồ thị có lưới, đọc được số. L = [{p:[[x, y], …], t: nhãn, cong: nối trơn}], o = {X, dx, Y, dy, nx, ny} */
+function hinhLuoi(L,o){
+  const x0=48,y0=150,W=216,H=122,X=v=>+(x0+W*v/o.X).toFixed(1),Y=v=>+(y0-H*v/o.Y).toFixed(1);let s='';
+  for(let v=0;v<=o.X+1e-9;v+=o.dx){if(v)s+=ln_(X(v),y0,X(v),y0-H,.5,' stroke-dasharray="2 2"');s+=tx_(X(v),y0+13,so(v),10)}
+  for(let v=o.dy;v<=o.Y+1e-9;v+=o.dy)s+=ln_(x0,Y(v),x0+W,Y(v),.5,' stroke-dasharray="2 2"')+tx_(x0-5,Y(v)+3.5,so(v),10,'end');
+  s+=ln_(x0,y0,x0+W+14,y0)+ln_(x0,y0,x0,y0-H-10)+ten_(x0+W+16,y0,0)+ten_(x0,y0-H-12,-Math.PI/2)+tx_(x0+6,y0-H-8,o.ny,10.5,'start')+tx_(x0+W+14,y0+27,o.nx,10.5,'end');
+  L.forEach((l,k)=>{const P=l.p.map(([a,b])=>[X(a),Y(b)]);let d='M'+P[0].join(',');for(let i=1;i<P.length;i++){if(l.cong){const a=P[i-2]||P[i-1],b=P[i-1],c=P[i],e=P[i+1]||c;d+=` C${[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6].map(z=>z.toFixed(1))} ${[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6].map(z=>z.toFixed(1))} ${c}`}else d+=' L'+P[i].join(',')}
+    s+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.7"${k?' stroke-dasharray="6 3"':''}/>`;if(l.cham)for(const q of P)s+=`<circle cx="${q[0]}" cy="${q[1]}" r="2.4" fill="#000"/>`;if(l.t){const q=P[P.length-1];s+=tx_(q[0]-2,q[1]+(l.duoi?14:-6),l.t,11,'end')}});
+  return svgH(290,182,'Đồ thị',s);
+}
 /* Vòng benzene: nhom = {vị trí 1–6: chữ}, vị trí 1 ở đỉnh trên, đánh số theo chiều kim đồng hồ */
 function hinhBz(nhom){
   const cx0=85,cy=74,R=28;let s='';const P=k=>[cx0+R*Math.sin(k*Math.PI/3),cy-R*Math.cos(k*Math.PI/3)];
@@ -169,6 +189,21 @@ function hinhPin(a,b,ia,ib,an){
 /* ---- Cấu hình electron, vị trí trong bảng tuần hoàn (Z = 1 – 36) ---- */
 const KH=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr'];
 const TENNT={H:'hydrogen',He:'helium',Li:'lithium',Be:'beryllium',B:'boron',C:'carbon',N:'nitrogen',O:'oxygen',F:'fluorine',Ne:'neon',Na:'sodium',Mg:'magnesium',Al:'aluminium',Si:'silicon',P:'phosphorus',S:'sulfur',Cl:'chlorine',Ar:'argon',K:'potassium',Ca:'calcium',Cr:'chromium',Mn:'manganese',Fe:'iron',Cu:'copper',Zn:'zinc',Br:'bromine',Ag:'silver',I:'iodine',Ba:'barium',Pb:'lead',Ni:'nickel',Co:'cobalt',Sn:'tin',Au:'gold',Hg:'mercury'};
+/* Lớp 7: vị trí trong bảng tuần hoàn (z ≤ 20), mô hình nguyên tử theo Bo, ô nguyên tố, ba chu kì đầu của bảng tuần hoàn */
+const viTri=z=>{const L=lopE(z),n=L[L.length-1];return{ck:L.length,nh:z===2?8:n}};
+function hinhVo(z,L=lopE(z),nhan){
+  const R=16+L.length*17+6,c=R+4;let s=`<circle cx="${c}" cy="${c}" r="13" fill="#ddd" stroke="#000"/>`+tx_(c,c+4,nhan||'+'+z,11);
+  L.forEach((n,i)=>{const r=13+(i+1)*17;s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#000" stroke-width=".9"/>`;for(let k=0;k<n;k++){const g=2*Math.PI*k/n-Math.PI/2+i*.35;s+=`<circle cx="${(c+r*Math.cos(g)).toFixed(1)}" cy="${(c+r*Math.sin(g)).toFixed(1)}" r="3.4" fill="#000"/>`}});
+  return svgH(2*c,2*c,'Mô hình nguyên tử theo Bo',s);
+}
+const hinhO=(z,kh,ten,m)=>svgH(110,92,'Ô nguyên tố',`<rect x="8" y="6" width="94" height="80" fill="#fff" stroke="#000" stroke-width="1.4"/>`+tx_(16,22,z,12,'start')+tx_(55,45,kh,22)+tx_(55,62,ten,11)+tx_(55,79,m,11));
+/* D: {z: chữ ghi trong ô}; các ô khác để trống */
+function hinhBang(D){
+  const w=34,h=24,x0=40,y0=22;let s='';for(let i=1;i<=8;i++)s+=tx_(x0+(i-.5)*w,15,LAMA[i]+'A',10);
+  for(let k=1;k<=3;k++)s+=tx_(16,y0+(k-.5)*h+4,k,11);
+  for(let z=1;z<=18;z++){const {ck,nh}=viTri(z),x=x0+(nh-1)*w,y=y0+(ck-1)*h;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${D[z]?'#eee':'#fff'}" stroke="#000" stroke-width="1"/>`;if(D[z])s+=tx_(x+w/2,y+h/2+4.5,D[z],13)}
+  return svgH(x0+8*w+6,y0+3*h+6,'Ba chu kì đầu của bảng tuần hoàn',s);
+}
 /* [[phân lớp, số e], …] theo thứ tự lớp */
 function cauHinh(z){const L=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6]],o=[];let n=z;for(const [t,m] of L){if(!n)break;const k=Math.min(n,m);o.push([t,k]);n-=k}
   if(z===24||z===29){o.find(x=>x[0]==='4s')[1]=1;o.find(x=>x[0]==='3d')[1]++}

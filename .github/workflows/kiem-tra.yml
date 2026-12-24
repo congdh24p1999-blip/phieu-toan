@@ -78,6 +78,7 @@ jobs:
           node tools/kiem-tra-hop-ly.js 40
           node tools/kiem-tra-hoa.js 40
           for d in co_ban chuan nang_cao; do for g in 9 10 11 12; do for c in chuan tn; do node src/test.js 200 $d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c; done; done; done
+          for d in co_ban chuan nang_cao; do for c in chuan tn; do node src/test.js 200 $d gk1,ck1,gk2,ck2 $c; node src/test.js 200 $d 6gk1,6ck1,7gk1,7ck1 $c; done; done
           node tools/thu-hoa-hoc.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
