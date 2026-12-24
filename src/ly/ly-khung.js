@@ -38,4 +38,16 @@ Object.assign(BLUEPRINT,{
   '10ck2':{...GL10,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Bài 21 – 34',chapters:[7,8,9,10,11,12],
     nlc:[7,8,9,9,10,10,10,11,11,11,12,12],ds:[[8,9],[10,11,12]],tln:[9,10,11,12],tl:[{role:'a',chs:[8,9]},{role:'a',chs:[10]},{role:'a',chs:[11,12]}]}
 });
+/* Lớp 9 (phần Vật lí của Khoa học tự nhiên 9): giữa kì I hết Bài 6, cuối kì I hết Chương II; học kì II từ Chương III. Các trường chia khác nhau, đây là cách chia theo chương */
+const GL9={...GL11,grade:9,school:'THCS',mon:'Khoa học tự nhiên 9 (phần Vật lí)',chName:CHL9};
+Object.assign(BLUEPRINT,{
+  '9gk1':{...GL9,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Bài 1 – 6 (Năng lượng cơ học; khúc xạ, phản xạ toàn phần)',chapters:[1,2,3],
+    nlc:[1,2,2,2,2,2,3,3,3,3,3,3],ds:[2,3],tln:[2,3,2,3],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[2,3]}]},
+  '9ck1':{...GL9,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I, II (Bài 1 – 10)',chapters:[1,2,3,4],
+    nlc:[1,2,2,2,3,3,3,4,4,4,4,4],ds:[[2,3],4],tln:[2,3,4,4],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[4]}]},
+  '9gk2':{...GL9,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương III. Điện (Bài 11 – 13)',chapters:[5,6],
+    nlc:[5,5,5,5,5,5,5,6,6,6,6,6],ds:[5,6],tln:[5,6,5,6],tl:[{role:'a',chs:[5]},{role:'a',chs:[6]},{role:'a',chs:[5,6]}]},
+  '9ck2':{...GL9,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV, V (Bài 11 – 17)',chapters:[5,6,7,8],
+    nlc:[5,5,6,6,7,7,7,7,8,8,8,8],ds:[[5,6],[7,8]],tln:[5,6,7,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
+});
 const YCCD={};

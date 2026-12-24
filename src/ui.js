@@ -56,7 +56,7 @@ if(!['gk1','ck1','gk2','ck2','tn'].includes(state.kind))state.kind='gk1';
 Object.defineProperty(state,'term',{get(){return state.grade===8?state.kind:state.grade+state.kind},enumerable:false});
 /* Chỉ lớp có đề học kì II mới chọn được kì II; các lớp khác quay về kì I tương ứng */
 const termOf=(g,k)=>g===8?k:g+k;
-const termOK=t=>!!BLUEPRINT[t]||t==='9tn';   /* 9tn: đề ôn thi vào lớp 10 (v10.js) */
+const termOK=t=>!!BLUEPRINT[t]||(t==='9tn'&&!MON.ls);   /* 9tn: đề ôn thi vào lớp 10 (v10.js) */
 function fixKind(){
   if(state.grade<=3){state.kind=/2$/.test(state.kind)?'ck2':'ck1';return}   /* lớp 1, 2, 3: cuối học kì I hoặc cuối năm */
   if(!termOK(state.term))state.kind=state.kind==='tn'?'ck1':state.kind.replace('2','1');if(!termOK(state.term))state.kind='gk1'}
@@ -108,7 +108,7 @@ function examHTML(v,bp,idx){
   </div><div class="r">
     <div class="title">${bp.title}</div>
     <div class="sub">NĂM HỌC ${esc(state.year||dots(8))}</div>
-    <div class="sub">${bp.v10?'MÔN: TOÁN':'MÔN: '+MON.hoa+' – LỚP '+bp.grade}</div>
+    <div class="sub">${bp.v10?'MÔN: TOÁN':'MÔN: '+monL(bp.grade).hoa+' – LỚP '+bp.grade}</div>
     <div><i>Thời gian làm bài: ${bp.v10&&state.time===90?120:state.time} phút (không kể thời gian phát đề)</i></div>
   </div></header>
   <div class="nameline"><span>Họ và tên: ${dots(18)}</span><span>Lớp: ${dots(6)}</span><span>SBD: ${dots(6)}</span></div>`;
@@ -191,7 +191,7 @@ function keyHTML(base,vs,bp){
   /* Đối chiếu câu hỏi với bài học trong SGK (theo mã đề đầu tiên) */
   const byL={};[...v0.nlc.map((q,i)=>[P.lab('nlc',i),q]),...v0.ds.map((q,i)=>[P.lab('ds',i),q]),...v0.tln.map((q,i)=>[P.lab('tln',i),q]),...v0.tl.map((q,i)=>[P.lab('tl',i),q])].forEach(([n,q])=>(q.les||[]).forEach(l=>{(byL[l]=byL[l]||[]).push(n)}));
   const ls=Object.keys(byL).map(Number).sort((a,b)=>a-b);
-  if(!bp.tn&&ls.length&&typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[bp.grade])h+=`<section class="ksec"><h3>Đối chiếu với bài học trong SGK ${MON.ten} ${bp.grade}</h3><p class="ksmall">Theo mã đề ${esc(v0.code)}; một câu có thể dùng kiến thức của nhiều bài.</p><table class="kt mx"><tr class="hi"><th class="l">Bài học</th><th class="l">Câu</th></tr>${ls.map(l=>`<tr><td class="l">Bài ${l}. ${LESSON_TITLES[bp.grade][l]}</td><td class="l">${[...new Set(byL[l])].join(', ')}</td></tr>`).join('')}</table></section>`;
+  if(!bp.tn&&ls.length&&typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[bp.grade])h+=`<section class="ksec"><h3>Đối chiếu với bài học trong SGK ${monL(bp.grade).ten} ${bp.grade}</h3><p class="ksmall">Theo mã đề ${esc(v0.code)}; một câu có thể dùng kiến thức của nhiều bài.</p><table class="kt mx"><tr class="hi"><th class="l">Bài học</th><th class="l">Câu</th></tr>${ls.map(l=>`<tr><td class="l">Bài ${l}. ${LESSON_TITLES[bp.grade][l]}</td><td class="l">${[...new Set(byL[l])].join(', ')}</td></tr>`).join('')}</table></section>`;
   return h+'</article>';
 }
 
@@ -259,7 +259,7 @@ function wsHTML(w){
     <div class="code">Mã phiếu: ${esc(w.code)}</div>
   </div><div class="r">
     <div class="title">${wsIsTN(w.lessons)?'PHIẾU ÔN THI TỐT NGHIỆP THPT':'PHIẾU BÀI TẬP'}</div>
-    <div class="sub">MÔN: ${MON.hoa} – LỚP ${g}</div>
+    <div class="sub">MÔN: ${monL(g).hoa} – LỚP ${g}</div>
     <div><i>${esc(wsTitleLes(g,w.lessons))}</i></div>
   </div></header>
   <div class="nameline"><span>Họ và tên: ${dots(18)}</span><span>Lớp: ${dots(6)}</span><span>Ngày: ${dots(6)}</span></div>`;
@@ -281,7 +281,7 @@ function wsHTML(w){
 }
 function wsKeyHTML(w){
   const g=w.grade,s2=w.nlc.length+1,s3=s2+w.ds.length,s4=s3+w.tln.length;
-  let h=`<article class="sheet key"><div class="kh"><h2>Đáp án phiếu bài tập</h2><p><b>${MON.ten} ${g}</b> · ${esc(wsTitleLes(g,w.lessons))} · Mã phiếu ${esc(w.code)}</p></div>`;
+  let h=`<article class="sheet key"><div class="kh"><h2>Đáp án phiếu bài tập</h2><p><b>${monL(g).ten} ${g}</b> · ${esc(wsTitleLes(g,w.lessons))} · Mã phiếu ${esc(w.code)}</p></div>`;
   if(w.nlc.length)h+=`<div class="ksmall"><b>Trắc nghiệm nhiều phương án</b></div><table class="kt"><tr class="hi"><th>Câu</th>${w.nlc.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><th>ĐA</th>${w.nlc.map(q=>`<td><b>${LET[q.ans]}</b></td>`).join('')}</tr></table>`;
   if(w.ds.length)h+=`<div class="ksmall"><b>Trắc nghiệm đúng sai</b></div><table class="kt"><tr class="hi"><th>Câu</th><th>a)</th><th>b)</th><th>c)</th><th>d)</th></tr>${w.ds.map((q,i)=>`<tr><th>${s2+i}</th>${q.items.map(it=>`<td><b>${it.truth?'Đ':'S'}</b></td>`).join('')}</tr>`).join('')}</table>`;
   if(w.tln.length)h+=`<div class="ksmall"><b>Trả lời ngắn</b></div><table class="kt"><tr class="hi"><th>Câu</th>${w.tln.map((_,i)=>`<th>${s3+i}</th>`).join('')}</tr><tr><th>ĐA</th>${w.tln.map(q=>`<td><b>${fmtAns(q.ans)}${UNIT_TXT(q.unit)}</b></td>`).join('')}</tr></table>`;
@@ -320,7 +320,7 @@ function renderWS(){
   if(w.repeats)ww.push(`Các bài đã chọn chưa đủ dạng câu khác nhau nên có ${w.repeats} câu cùng dạng với câu khác (khác số liệu). Chọn thêm bài${state.wsk==='mix'?' hoặc giảm số câu':', giảm số câu hoặc chọn “Trộn các loại”'} để ít lặp hơn.`);
   $('#wsWarn').textContent=ww.join(' ');
   $('#diffHint').textContent={co_ban:'Chủ yếu câu NB, TH.',chuan:'Câu NB, TH, VD.',nang_cao:'Câu TH, VD, VDC.'}[state.diff]+' Xếp từ dễ đến khó.';
-  const wsName=wsIsTN(les)?'Phiếu ôn thi TN THPT':`Phiếu bài tập ${MON.ten} ${state.grade}`;
+  const wsName=wsIsTN(les)?'Phiếu ôn thi TN THPT':`Phiếu bài tập ${monL(state.grade).ten} ${state.grade}`;
   setMeta(`${wsName} · ${got} câu · mã phiếu ${state.code}`);
   setPrintTitle(`${wsName} – mã ${state.code}`);
   $('#tagline').textContent='Tạo phiếu bài tập '+MON.ten+' theo từng bài học trong SGK, có đáp án và lời giải. Mỗi mã phiếu là một phiếu khác.';
