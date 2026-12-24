@@ -44,6 +44,8 @@ const RULES=[
   ['hệ số phân số chưa rút gọn',(t)=>{const re=/⟦(\d+)([a-z](?:\^\d)?)⁄(\d+)⟧/g;let m;while((m=re.exec(t)))if(gcd(+m[1],+m[3])>1)return true;return false}],
   ['"có 0 số", "khoảng 0"',(t)=>/có (?:đúng )?0 (?:số|giá trị|nghiệm|phần tử)|khoảng 0(?![,\d])/.test(t)],
   ['"x − (−3)" trong lời giải',(t,k)=>k==='lg'&&/(?<![\wà-ỹÀ-Ỹ′])[xyt](?:_\w+)? [+−] \(−\d+(?:,\d+)?\)(?![\d^²³·])/.test(t)],
+  /* số chia không hết in ra nguyên 9 chữ số (6,66666667 g): phải làm tròn hoặc chọn số liệu khác */
+  ['số thập phân quá dài',t=>(t.match(/\d+(?: \d{3})*,\d+/g)||[]).some(x=>/,\d{5}/.test(x)&&x.replace(/[ ,]/g,'').replace(/^0+/,'').length>=7)],
   ['tỉ số chưa tối giản',(t,k)=>{if(k!=='de')return false;const re=/[A-Z]{2} : [A-Z]{2} = (\d+) : (\d+)(?![\d,:])/g;let m;while((m=re.exec(t)))if(gcd(+m[1],+m[2])>1)return true;return false}],
 ];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -61,7 +63,7 @@ const RULES_DE=[
    phần lớn nhờ tidyTxt() trong core1.js tự làm gọn "x − 0", "(x)(…)", "+ (12)", "1(…)". Thêm mục vào đây chỉ khi cố ý chưa sửa. */
 const CHO_SUA=new Set([]);
 /* Cố ý: lớp 4, 5 học phân số bằng 1 (4/4 = 1), dùng làm phương án và số liệu; nước đá tan ở khoảng 0 °C (lớp 3) */
-const CO_Y=(id,k)=>(k==='phân số tử bằng mẫu'&&/^(th[45]-|de-[45])/.test(id))||(id==='th3-33-do'&&k==='"có 0 số", "khoảng 0"');
+const CO_Y=(id,k)=>(k==='phân số tử bằng mẫu'&&/^(th[45]-|de-[45])/.test(id))||(k==='số thập phân quá dài'&&!/^l\d+-/.test(id))/* chỉ bắt môn Vật lí; Toán có bài về số thập phân vô hạn */||(id==='th3-33-do'&&k==='"có 0 số", "khoảng 0"');
 const errs=new Map();const bad=(id,k,ex)=>{if(CO_Y(id,k))return;const key=id+' | '+k;if(!errs.has(key))errs.set(key,{n:0,ex});errs.get(key).n++};
 let cnt=0;
 for(const kind of ['nlc','ds','tln','tl'])for(const id in T[kind]){const t=T[kind][id];if(ONLY&&String(t.g)!==ONLY)continue;cnt++;

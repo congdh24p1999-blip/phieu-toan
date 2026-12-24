@@ -23,6 +23,7 @@ Dùng ngay: https://congdh24p1999-blip.github.io/phieu-toan/
 - `index.html?lop=9&ki=ck1`: mở sẵn đúng lớp, đúng kì (`ki`: gk1, ck1, gk2, ck2, tn); thêm `&ma=235` để ra đúng một đề, `&tu=zalo` để thống kê biết link đăng ở đâu. Danh sách tham số ở đầu `src/ui.js` (`linkState`).
 - `tu-luyen.html`: đường dẫn ngắn tới trang Tự luyện (`index.html?tuluyen=1`).
 - `huong-dan-thu-diem.html`: hướng dẫn từng bước tạo bảng Google Sheet nhận kết quả (bản mã cơ bản, `src/thu-diem-co-ban.gs`).
+- `ma-tran-dac-ta-7991.html`: bài viết về ma trận, bản đặc tả theo Công văn 7991, kèm ví dụ Toán 8 (nội dung ở `src/bai_7991.py`).
 - `thu-diem-email.html`: nâng cao, bản mã có email tổng hợp (`src/thu-diem.gs`). `src/gsgen.py` sinh bản cơ bản và chèn mã vào hai trang.
 - Toàn bộ chạy trên trình duyệt (HTML, CSS, JavaScript thuần), không cần máy chủ; bài tập tự soạn, không sao chép SGK.
 
