@@ -12,7 +12,7 @@ DESC = ('Cách lập ma trận, bản đặc tả đề kiểm tra Toán theo C�
         'ví dụ đề giữa kì I Toán 8 đủ đề và đáp án.')
 LEAD = ('Công văn quy định gì, phần nào để nhà trường tự quyết, và một ví dụ Toán 8 làm từng bước, '
         'có đủ ma trận, bản đặc tả, đề và đáp án.')
-DANG = '2026-12-22'
+DANG = '2026-12-24'
 
 # ---------- dữ liệu ví dụ ----------
 DANGCAU = [('nlc', 'Nhiều lựa chọn'), ('ds', 'Đúng – Sai'), ('tln', 'Trả lời ngắn'), ('tl', 'Tự luận')]
@@ -335,7 +335,7 @@ def body():
         <li><p>Bấm thẻ <i>Ma trận</i> phía trên đề. Ma trận và bản đặc tả lập từ chính đề đang xem, theo từng bài trong sách Kết nối tri thức.</p></li>
         <li><p>Chưa ưng thì bấm <i>Đổi đề khác</i>. Xong thì in hoặc tải Word cả ba phần: đề thi, đáp án, ma trận.</p></li>
       </ol>
-      <p style="margin-top:14px">Kết quả thử ngày 22/12/2026 trên 30 mã đề cho mỗi kì của lớp 6 – 12 với cấu trúc và độ khó này: điểm theo dạng câu luôn là <span class="nw">3 – 2 – 2 – 3</span>. Điểm theo mức độ là <span class="nw">4 – 3 – 3</span>, trừ đề cuối kì II lớp 12 là <span class="nw">3 – 4 – 3</span>.</p>
+      <p style="margin-top:14px">Kết quả thử ngày 24/12/2026 trên 30 mã đề cho mỗi kì của lớp 6 – 12 với cấu trúc và độ khó này: điểm theo dạng câu luôn là <span class="nw">3 – 2 – 2 – 3</span>. Điểm theo mức độ là <span class="nw">4 – 3 – 3</span>, trừ đề cuối kì II lớp 12 là <span class="nw">3 – 4 – 3</span>.</p>
       <p>Trước khi nộp tổ chuyên môn, thầy cô nên kiểm lại ba chỗ:</p>
       <ul class="plain">
         <li><b>Mức độ câu Đúng – Sai.</b> Công cụ xếp cả bốn ý vào cùng một mức. Muốn hai ý Biết, hai ý Hiểu như ví dụ trên thì sửa trong bản Word.</li>
