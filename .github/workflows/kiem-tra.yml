@@ -43,6 +43,8 @@ jobs:
         run: node tools/kiem-tra-ma-tran-truong.js 150
       - name: Kiểm tra thẻ Ma trận xếp đúng chương (lớp 6 – 12)
         run: node tools/kiem-tra-chuong-ma-tran.js 5
+      - name: Kiểm tra đề Toán 12 kiểu thi tốt nghiệp (đáp số vừa 4 ô, mức độ khớp gợi ý trên trang)
+        run: node tools/kiem-tra-kieu-tot-nghiep-12.js 60
       - name: Kiểm tra bản tách theo lớp sinh đề, phiếu giống bản một file
         run: node tools/kiem-tra-tach.js
       - name: Kiểm tra đề lớp 1 (điểm, mức, phạm vi số)

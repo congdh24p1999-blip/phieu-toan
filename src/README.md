@@ -112,6 +112,7 @@ node show.js tl:tl8-9-perp        # xem nhanh một câu (kind:id)
 node lst.js '^m7-'                # liệt kê các dạng
 node ../tools/kiem-tra-ma-tran-truong.js 150  # đề theo ma trận của trường: đúng chương, bài, mức độ, năng lực từng câu; khớp số liệu bản gốc
 node ../tools/kiem-tra-chuong-ma-tran.js 5 [lớp]   # thẻ Ma trận, bảng tóm tắt: mỗi bài đúng chương SGK (LES_CH_END trong les-fix.js), không câu nào bị rơi
+node ../tools/kiem-tra-kieu-tot-nghiep-12.js 60   # đề Toán 12 kiểu tốt nghiệp: đáp số Phần III vừa 4 ô (genO4 trong core3.js), tỉ lệ mức độ khớp gợi ý trên trang (DIFFS12TN, DIFF_HINT12TN)
 node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
 node ../tools/kiem-tra-dap-an.js 150 [lớp]  # đáp án trắc nghiệm: phương án nhiễu trùng giá trị đáp án, cùng đề mà khác đáp án, số làm tròn 2 chữ số bị ghi như số đúng, số thập phân kiểu máy (5.625, 0,30000000000000004)
 node ../tools/kiem-tra-hop-ly.js 40 [lớp]   # độ hợp lí: “x = 16 = 16”, dấu trừ “-”, “4/4”, “1x”, “lớp 7a”, “+ (5)”, “(x)(x + 1)”, tam giác không tồn tại, “6x²/2”, “có 0 số”, “x − (−3)” trong lời giải, tỉ số “4 : 2”, diện tích tam giác đều sai, chiều cao chóp ≥ trung đoạn, vận tốc phi thực tế; CHO_SUA rỗng (đã rà tay lớp 6–12)
