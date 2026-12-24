@@ -64,11 +64,11 @@ const lam=(x,n)=>{const p=10**n;return Math.round((x+Number.EPSILON*Math.sign(x)
 const mu10=(a,n)=>`${a===1?'':so(a)+'·'}10${sup(n<0?MINUS+(-n):n)}`;
 const gan=(a,b,e=1e-6)=>Math.abs(a-b)<=e*Math.max(1e-12,Math.abs(a),Math.abs(b));
 const hoa1=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const DV=(x,u)=>so(x)+(u?(u==='°'||u==='%'?'':' ')+u:'');
+const DV=(x,u)=>so(x)+(u?(u==='°'||u==='%'||u[0]==='·'?'':' ')+u:'');
 const sub=s=>`<sub>${s}</sub>`;
 const PI='π',OM=I('ω'),LA=I('λ'),PH=I('φ');
 /* k·π: 1 → π; 4 → 4π; 0,5 → π/2 */
-const kpi=k=>{const n=Math.abs(k),g=k<0?MINUS:'';for(const d of[1,2,3,4,5,6,8,9,12])if(gan(n*d,Math.round(n*d))){const m=Math.round(n*d);if(!m)return'0';const t=(m===1?'':m)+PI;return g+(d===1?t:fr(t,d))}return g+so(n)+PI};
+const kpi=k=>{const n=Math.abs(k),g=k<0?MINUS:'';for(const d of[1,2,3,4,5,6,8,9,12])if(gan(n*d,Math.round(n*d))){const m=Math.round(n*d);if(!m)return'0';const t=(m===1?'':so(m))+PI;return g+(d===1?t:fr(t,d))}return g+so(n)+PI};
 /* pha ban đầu: [n, d] = nπ/d */
 const PHA=[[0,1],[1,6],[1,4],[1,3],[1,2],[2,3],[3,4],[5,6],[1,1],[-1,6],[-1,4],[-1,3],[-1,2],[-2,3],[-3,4],[-5,6]];
 const phv=p=>p[0]/p[1];
@@ -83,7 +83,8 @@ const TRON=['hàng đơn vị','hàng phần mười','hàng phần trăm','hàn
 /* ---- Đăng kí ---- */
 function lreg(kind,b,suf,lv,gen,grp,ex){
   const les=[].concat(b);
-  reg(kind,`l${LY_G}-${les[0]}-${suf}`,lNhom(les[0]),lv,gen,{g:LY_G,les,hk:les[0]>HK1_CUOI[LY_G]?2:1,gw:true,grp:grp||`l${LY_G}-${les[0]}-${suf}`,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
+  const ma=`l${LY_G}-${les[0]}-${suf}`;if(T[kind][ma])throw new Error(`Mã dạng trùng: ${kind} ${ma} (dạng khai báo sau sẽ đè mất dạng trước)`);
+  reg(kind,ma,lNhom(les[0]),lv,gen,{g:LY_G,les,hk:les[0]>HK1_CUOI[LY_G]?2:1,gw:true,grp:grp||ma,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
 }
 /* nhiễu dạng số: lấy theo thứ tự, bỏ giá trị trùng hoặc quá sát đáp số, thiếu thì thêm bội của đáp số */
 function lNhieu(r,a,w,am,tr){

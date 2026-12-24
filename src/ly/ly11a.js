@@ -133,8 +133,8 @@ LT(3,'lt','NB','vận tốc và gia tốc trong dao động điều hoà',[
   ['Khi vật đi từ vị trí biên về vị trí cân bằng, tốc độ của vật tăng dần.','Khi vật đi từ vị trí biên về vị trí cân bằng, tốc độ của vật giảm dần.','Vật đi về vị trí cân bằng thì tốc độ tăng từ 0 đến giá trị cực đại ωA.'],
   ['Tại vị trí cân bằng, gia tốc của vật bằng 0.','Tại vị trí cân bằng, gia tốc của vật có độ lớn cực đại.','x = 0 nên a = −ω²x = 0.']]);
 HD(3,{
-  vm:['NB',`Một vật dao động điều hoà với biên độ ${A_}, tần số góc ${OM}. Tốc độ cực đại của vật là`,`${VM} = ${OM}${A_}.`,[`${VM} = ${OM}²${A_}.`,`${VM} = ${OM}${A_}².`,`${VM} = ${fr(A_,OM)}.`,`${VM} = ${fr(OM,A_)}.`],'Vận tốc v = −ωAsin(ωt + φ) nên tốc độ cực đại bằng ωA.'],
-  am:['NB',`Một vật dao động điều hoà với tần số góc ${OM}. Hệ thức liên hệ giữa gia tốc ${I('a')} và li độ ${X_} của vật là`,`${I('a')} = −${OM}²${X_}.`,[`${I('a')} = ${OM}²${X_}.`,`${I('a')} = −${OM}${X_}.`,`${I('a')} = −${OM}${X_}².`,`${I('a')} = ${OM}${X_}.`],'Gia tốc tỉ lệ và trái dấu với li độ: a = −ω²x.'],
+  hvm:['NB',`Một vật dao động điều hoà với biên độ ${A_}, tần số góc ${OM}. Tốc độ cực đại của vật là`,`${VM} = ${OM}${A_}.`,[`${VM} = ${OM}²${A_}.`,`${VM} = ${OM}${A_}².`,`${VM} = ${fr(A_,OM)}.`,`${VM} = ${fr(OM,A_)}.`],'Vận tốc v = −ωAsin(ωt + φ) nên tốc độ cực đại bằng ωA.'],
+  ham:['NB',`Một vật dao động điều hoà với tần số góc ${OM}. Hệ thức liên hệ giữa gia tốc ${I('a')} và li độ ${X_} của vật là`,`${I('a')} = −${OM}²${X_}.`,[`${I('a')} = ${OM}²${X_}.`,`${I('a')} = −${OM}${X_}.`,`${I('a')} = −${OM}${X_}².`,`${I('a')} = ${OM}${X_}.`],'Gia tốc tỉ lệ và trái dấu với li độ: a = −ω²x.'],
   lpv:['TH','Trong dao động điều hoà, vận tốc biến thiên',`sớm pha ${fr('π','2')} so với li độ.`,['cùng pha với li độ.','ngược pha với li độ.',`trễ pha ${fr('π','2')} so với li độ.`,`sớm pha ${fr('π','4')} so với li độ.`],'v = ωAcos(ωt + φ + π/2) nên vận tốc sớm pha π/2 so với li độ.'],
   lpa:['TH','Trong dao động điều hoà, gia tốc biến thiên','ngược pha với li độ.',['cùng pha với li độ.','cùng pha với vận tốc.','ngược pha với vận tốc.',`trễ pha ${fr('π','2')} so với li độ.`],'a = −ω²x = ω²Acos(ωt + φ + π) nên gia tốc ngược pha với li độ.'],
   nd:['TH','Một vật dao động điều hoà đang chuyển động từ vị trí biên âm về vị trí cân bằng. Khi đó','vận tốc và gia tốc của vật đều có giá trị dương.',['vận tốc và gia tốc của vật đều có giá trị âm.','vận tốc của vật dương, gia tốc của vật âm.','vận tốc của vật âm, gia tốc của vật dương.'],'Vật đi theo chiều dương nên v > 0; li độ âm nên a = −ω²x > 0.']
@@ -145,17 +145,17 @@ NX(3,{
 });
 BT(3,{
   vm:['NB',r=>{const A=r.pick([2,3,4,5,6,8,10]),w=r.pick([2,4,5,8,10,20]);return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm và tần số góc ${w} rad/s.`,h:'tốc độ cực đại của vật',a:A*w,u:'cm/s',w:[A*w*w,w/A,A*w/2,2*A*w],s:`v<sub>max</sub> = ωA = ${w}·${A} = ${A*w} cm/s.`}}],
-  am:['NB',r=>{const A=r.pick([2,3,4,5,6,8,10]),w=r.pick([2,4,5,10]);return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm và tần số góc ${w} rad/s.`,h:'độ lớn gia tốc cực đại của vật',a:A*w*w,u:'cm/s²',w:[A*w,A*A*w,2*A*w*w,A*w*w/2],s:`a<sub>max</sub> = ω²A = ${w}²·${A} = ${A*w*w} cm/s².`}}],
+  am:['NB',r=>{const A=r.pick([2,3,4,5,6,8,10]),w=r.pick([2,4,5,10]);return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm và tần số góc ${w} rad/s.`,h:'độ lớn gia tốc cực đại của vật',a:A*w*w,u:'cm/s²',w:[A*w,A*A*w,2*A*w*w,A*w*w/2],s:`a<sub>max</sub> = ω²A = ${w}²·${A} = ${so(A*w*w)} cm/s².`}}],
   ax:['TH',r=>{const w=r.pick([2,4,5,10]),x=r.pick([-4,-3,-2,-1.5,2,3,4,1.5]);return{d:`${r.pick(VAT)} dao động điều hoà với tần số góc ${w} rad/s. Xét thời điểm vật có li độ ${so(x)} cm.`,h:'gia tốc của vật khi đó',a:-w*w*x,u:'cm/s²',am:true,w:[w*w*x,-w*x,w*x,-2*w*w*x],s:`a = −ω²x = −${w}²·(${so(x)}) = ${so(-w*w*x)} cm/s².`}}],
   vx:['TH',r=>{const [x,y,A]=r.pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13]]),w=r.pick([2,4,5,10]);return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm và tần số góc ${w} rad/s.`,h:`tốc độ của vật khi qua vị trí có li độ ${x} cm`,a:w*y,u:'cm/s',w:[w*A,w*x,w*(A-x),w*w*y],s:`|v| = ω√(A² − x²) = ${w}√(${A}² − ${x}²) = ${w}·${y} = ${w*y} cm/s.`,k:()=>x*x+y*y===A*A}}],
   Avx:['VD',r=>{const [x,y,A]=r.pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13]]),w=r.pick([2,4,5,10]);return{d:`${r.pick(VAT)} dao động điều hoà với tần số góc ${w} rad/s. Khi vật có li độ ${x} cm thì tốc độ của vật là ${w*y} cm/s.`,h:'biên độ dao động của vật',a:A,u:'cm',w:[x+y,y,2*A,A+x],s:`A = √(x² + v²/ω²) = √(${x}² + (${w*y}/${w})²) = √(${x*x} + ${y*y}) = ${A} cm.`,k:()=>gan(Math.hypot(x,w*y/w),A)}}],
-  wva:['VD',r=>{const A=r.pick([2,4,5,8,10]),w=r.pick([2,4,5,8,10]);return{d:`${r.pick(VAT)} dao động điều hoà có tốc độ cực đại ${A*w} cm/s và độ lớn gia tốc cực đại ${A*w*w} cm/s².`,h:'biên độ dao động của vật',a:A,u:'cm',w:[w,A*w/2,2*A,A/2],s:`v<sub>max</sub> = ωA, a<sub>max</sub> = ω²A nên ω = a<sub>max</sub>/v<sub>max</sub> = ${w} rad/s và A = v<sub>max</sub>/ω = ${A} cm.`,k:()=>gan((A*w)**2/(A*w*w),A)}}]
+  wva:['VD',r=>{const A=r.pick([2,4,5,8,10]),w=r.pick([2,4,5,8,10]);return{d:`${r.pick(VAT)} dao động điều hoà có tốc độ cực đại ${A*w} cm/s và độ lớn gia tốc cực đại ${so(A*w*w)} cm/s².`,h:'biên độ dao động của vật',a:A,u:'cm',w:[w,A*w/2,2*A,A/2],s:`v<sub>max</sub> = ωA, a<sub>max</sub> = ω²A nên ω = a<sub>max</sub>/v<sub>max</sub> = ${w} rad/s và A = v<sub>max</sub>/ω = ${A} cm.`,k:()=>gan((A*w)**2/(A*w*w),A)}}]
 });
 DB(3,{
   d1:['TH',r=>{const A=r.pick([4,5,6,8,10]),w=r.pick([4,5,10,20]),p=r.pick([[1,3],[-1,3],[1,6]]);
     return{d:`${r.pick(VAT)} dao động điều hoà theo phương trình ${X_} = ${A}cos(${w}${t_}${cong(p)}) (cm), ${t_} tính bằng s.`,i:[
-      [`Tốc độ cực đại của vật là ${A*w} cm/s.`,`Tốc độ cực đại của vật là ${A*w*w} cm/s.`,`v<sub>max</sub> = ωA = ${w}·${A} = ${A*w} cm/s.`],
-      [`Độ lớn gia tốc cực đại của vật là ${so(A*w*w/100)} m/s².`,`Độ lớn gia tốc cực đại của vật là ${so(A*w/100)} m/s².`,`a<sub>max</sub> = ω²A = ${w}²·${A} = ${A*w*w} cm/s² = ${so(A*w*w/100)} m/s².`],
+      [`Tốc độ cực đại của vật là ${so(A*w)} cm/s.`,`Tốc độ cực đại của vật là ${so(A*w*w)} cm/s.`,`v<sub>max</sub> = ωA = ${w}·${A} = ${A*w} cm/s.`],
+      [`Độ lớn gia tốc cực đại của vật là ${so(A*w*w/100)} m/s².`,`Độ lớn gia tốc cực đại của vật là ${so(A*w/100)} m/s².`,`a<sub>max</sub> = ω²A = ${w}²·${A} = ${so(A*w*w)} cm/s² = ${so(A*w*w/100)} m/s².`],
       ['Khi vật qua vị trí cân bằng, gia tốc của vật bằng 0.','Khi vật qua vị trí cân bằng, vận tốc của vật bằng 0.','Tại vị trí cân bằng x = 0 nên a = −ω²x = 0, còn tốc độ đạt cực đại.'],
       [`Khi vật có li độ ${so(A/2)} cm, gia tốc của vật là ${so(-w*w*A/2)} cm/s².`,`Khi vật có li độ ${so(A/2)} cm, gia tốc của vật là ${so(w*w*A/2)} cm/s².`,`a = −ω²x = −${w}²·${so(A/2)} = ${so(-w*w*A/2)} cm/s².`]]}}],
   d2:['VD',r=>{const [x,y,A]=r.pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),w=r.pick([4,5,10]);
@@ -168,7 +168,7 @@ DB(3,{
 TA(3,{
   t1:['TH',r=>{const [x,y,A]=r.pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),w=r.pick([4,5,10]);
     return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm, tần số góc ${w} rad/s.`,p:[
-      ['Tính tốc độ cực đại và độ lớn gia tốc cực đại của vật.',[[`v<sub>max</sub> = ωA = ${w}·${A} = ${w*A} cm/s`,.25],[`a<sub>max</sub> = ω²A = ${w}²·${A} = ${w*w*A} cm/s²`,.25]]],
+      ['Tính tốc độ cực đại và độ lớn gia tốc cực đại của vật.',[[`v<sub>max</sub> = ωA = ${w}·${A} = ${w*A} cm/s`,.25],[`a<sub>max</sub> = ω²A = ${w}²·${A} = ${so(w*w*A)} cm/s²`,.25]]],
       [`Tính tốc độ và gia tốc của vật khi vật có li độ ${x} cm.`,[[`|v| = ω√(A² − x²) = ${w}√(${A}² − ${x}²) = ${w*y} cm/s`,.25],[`a = −ω²x = −${w}²·${x} = ${so(-w*w*x)} cm/s²`,.25]]]]}}],
   t2:['VD',r=>{const [x,y,A]=r.pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),w=r.pick([4,5,10]);
     return{d:`${r.pick(VAT)} dao động điều hoà. Khi vật có li độ ${x} cm thì tốc độ là ${w*y} cm/s và gia tốc là ${so(-w*w*x)} cm/s².`,p:[
@@ -188,7 +188,7 @@ BT(4,{
   lan:['VDC',r=>{const T=r.pick([.4,.8,1.2,2]),n=r.pick([5,7,9,11,15,16,21]),A=r.pick([4,5,6,8]);
     /* x = Acos(2πt/T): qua VTCB lần n tại t = T/4 + (n−1)T/2 */
     const t=T/4+(n-1)*T/2;return{d:`${r.pick(VAT)} dao động điều hoà theo phương trình ${X_} = ${A}cos ${kpi(2/T)}${t_} (cm), ${t_} tính bằng s.`,h:`thời điểm vật đi qua vị trí cân bằng lần thứ ${n} kể từ ${t_} = 0`,a:t,u:'s',w:[n*T/2,(n-1)*T/2,T/4+n*T/2,n*T],s:`T = ${so(T)} s. Tại t = 0 vật ở biên dương nên qua vị trí cân bằng lần đầu lúc T/4, sau đó cứ T/2 lại qua một lần: t = T/4 + ${n-1}·T/2 = ${so(t)} s.`}},'tln'],
-  smax:['VDC',r=>{const A=r.pick([4,6,8,10,12]),T=r.pick([.6,1.2,2,3]);const [n,mx]=r.pick([[3,1],[6,1]]);
+  smax:['VDC',r=>{const A=r.pick([4,6,8,10,12]),T=r.pick([.6,1.2,1.8,3]);const [n,mx]=r.pick([[3,1],[6,1]]);
     /* trong Δt = T/3 quãng đường lớn nhất A√3, T/6: A; nhỏ nhất T/3: A */
     return n===6?{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm và chu kì ${so(T)} s.`,h:`quãng đường lớn nhất vật đi được trong ${so(T/6)} s`,a:A,u:'cm',w:[A/2,2*A,A*1.73],s:`${so(T/6)} s = T/6. Quãng đường lớn nhất khi vật đi đối xứng quanh vị trí cân bằng: s<sub>max</sub> = 2Asin(Δφ/2) = 2·${A}·sin 30° = ${A} cm.`}
       :{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm và chu kì ${so(T)} s.`,h:`quãng đường nhỏ nhất vật đi được trong ${so(T/3)} s`,a:A,u:'cm',w:[A/2,2*A,A*1.73],s:`${so(T/3)} s = T/3. Quãng đường nhỏ nhất khi vật đi đối xứng quanh vị trí biên: s<sub>min</sub> = 2A(1 − cos(Δφ/2)) = 2·${A}·(1 − cos 60°) = ${A} cm.`}}],
@@ -209,7 +209,7 @@ DB([4],{
       [`Vật đến vị trí có li độ ${so(A/2)} cm lần đầu tiên lúc ${t_} = ${so(T/6)} s.`,`Vật đến vị trí có li độ ${so(A/2)} cm lần đầu tiên lúc ${t_} = ${so(T/8)} s.`,`Từ x = A đến x = A/2 góc quay là 60° nên Δt = T/6 = ${so(T/6)} s.`]]}}],
   dv:['VD',r=>{const A=r.pick([4,5,8,10]),w=r.pick([5,10,20]);
     return{d:`${r.pick(VAT)} dao động điều hoà có tốc độ cực đại ${A*w} cm/s và độ lớn gia tốc cực đại ${so(A*w*w/100)} m/s².`,i:[
-      [`Tần số góc của dao động là ${w} rad/s.`,`Tần số góc của dao động là ${so(w/10)} rad/s.`,`ω = a<sub>max</sub>/v<sub>max</sub> = ${A*w*w}/${A*w} = ${w} rad/s.`],
+      [`Tần số góc của dao động là ${w} rad/s.`,`Tần số góc của dao động là ${so(w/10)} rad/s.`,`ω = a<sub>max</sub>/v<sub>max</sub> = ${so(A*w*w)}/${A*w} = ${w} rad/s.`],
       [`Biên độ dao động là ${A} cm.`,`Biên độ dao động là ${2*A} cm.`,`A = v<sub>max</sub>/ω = ${A*w}/${w} = ${A} cm.`],
       ['Khi tốc độ của vật bằng 0 thì gia tốc của vật có độ lớn cực đại.','Khi tốc độ của vật bằng 0 thì gia tốc của vật cũng bằng 0.','Tốc độ bằng 0 ở vị trí biên, khi đó |a| = ω²A là cực đại.'],
       [`Tốc độ của vật khi có li độ ${so(.6*A)} cm là ${so(.8*A*w)} cm/s.`,`Tốc độ của vật khi có li độ ${so(.6*A)} cm là ${so(.6*A*w)} cm/s.`,`|v| = ω√(A² − x²) = ${w}·√(${A}² − ${so(.6*A)}²) = ${so(.8*A*w)} cm/s.`]]}}]
@@ -249,8 +249,8 @@ LT(5,'lx','TH','con lắc lò xo và con lắc đơn dao động điều hoà',[
   ['Cơ năng của con lắc lò xo nằm ngang bằng thế năng đàn hồi của lò xo khi vật ở vị trí biên.','Cơ năng của con lắc lò xo nằm ngang bằng thế năng đàn hồi của lò xo khi vật ở vị trí cân bằng.','Tại vị trí biên động năng bằng 0 nên W = ½kA².']]);
 HD(5,{
   cn:['NB',`Một vật khối lượng ${M_} dao động điều hoà với biên độ ${A_}, tần số góc ${OM}. Cơ năng của vật là`,`${W_} = ${fr('1','2')}${M_}${OM}²${A_}².`,[`${W_} = ${fr('1','2')}${M_}${OM}${A_}².`,`${W_} = ${M_}${OM}²${A_}².`,`${W_} = ${fr('1','2')}${M_}${OM}²${A_}.`,`${W_} = ${fr('1','2')}${M_}²${OM}${A_}.`],'Cơ năng bằng động năng cực đại: W = ½mv²<sub>max</sub> = ½mω²A².'],
-  Tlx:['NB',`Con lắc lò xo gồm vật nhỏ khối lượng ${M_} và lò xo nhẹ có độ cứng ${K_} dao động điều hoà với chu kì`,`${T_} = 2π√(${M_}/${K_}).`,[`${T_} = 2π√(${K_}/${M_}).`,`${T_} = ${fr('1','2π')}√(${M_}/${K_}).`,`${T_} = ${fr('1','2π')}√(${K_}/${M_}).`,`${T_} = 2π${M_}/${K_}.`],'ω = √(k/m) nên T = 2π/ω = 2π√(m/k).'],
-  Tcd:['NB',`Con lắc đơn có chiều dài dây treo ${L_} dao động điều hoà ở nơi có gia tốc trọng trường ${G_}. Chu kì dao động của con lắc là`,`${T_} = 2π√(${L_}/${G_}).`,[`${T_} = 2π√(${G_}/${L_}).`,`${T_} = ${fr('1','2π')}√(${L_}/${G_}).`,`${T_} = ${fr('1','2π')}√(${G_}/${L_}).`,`${T_} = 2π${L_}/${G_}.`],'ω = √(g/l) nên T = 2π/ω = 2π√(l/g).']
+  hTlx:['NB',`Con lắc lò xo gồm vật nhỏ khối lượng ${M_} và lò xo nhẹ có độ cứng ${K_} dao động điều hoà với chu kì`,`${T_} = 2π√(${M_}/${K_}).`,[`${T_} = 2π√(${K_}/${M_}).`,`${T_} = ${fr('1','2π')}√(${M_}/${K_}).`,`${T_} = ${fr('1','2π')}√(${K_}/${M_}).`,`${T_} = 2π${M_}/${K_}.`],'ω = √(k/m) nên T = 2π/ω = 2π√(m/k).'],
+  hTcd:['NB',`Con lắc đơn có chiều dài dây treo ${L_} dao động điều hoà ở nơi có gia tốc trọng trường ${G_}. Chu kì dao động của con lắc là`,`${T_} = 2π√(${L_}/${G_}).`,[`${T_} = 2π√(${G_}/${L_}).`,`${T_} = ${fr('1','2π')}√(${L_}/${G_}).`,`${T_} = ${fr('1','2π')}√(${G_}/${L_}).`,`${T_} = 2π${L_}/${G_}.`],'ω = √(g/l) nên T = 2π/ω = 2π√(l/g).']
 });
 /* con lắc lò xo có ω nguyên: [m (kg), k (N/m), ω] */
 const CLLX=[[.1,10,10],[.2,20,10],[.4,40,10],[.5,50,10],[.1,40,20],[.2,80,20],[.25,100,20],[.4,10,5],[1,100,10],[.05,20,20],[.8,20,5],[.25,25,10]];
@@ -269,7 +269,7 @@ DB(5,{
       [`Tần số góc của con lắc là ${w} rad/s.`,`Tần số góc của con lắc là ${2*w} rad/s.`,`ω = √(k/m) = √(${k}/${so(m)}) = ${w} rad/s.`],
       [`Cơ năng của con lắc là ${so(W)} J.`,`Cơ năng của con lắc là ${so(2*W)} J.`,`W = ½kA² = ½·${k}·${so(A/100)}² = ${so(W)} J.`],
       [`Khi vật có li độ ${so(A/2)} cm, thế năng của con lắc là ${so(W/4)} J.`,`Khi vật có li độ ${so(A/2)} cm, thế năng của con lắc là ${so(W/2)} J.`,`Wt = ½kx² = W·(x/A)² = W/4 = ${so(W/4)} J.`],
-      [`Tốc độ cực đại của vật là ${A*w} cm/s.`,`Tốc độ cực đại của vật là ${A*w*2} cm/s.`,`v<sub>max</sub> = ωA = ${w}·${A} = ${A*w} cm/s.`]]}}],
+      [`Tốc độ cực đại của vật là ${so(A*w)} cm/s.`,`Tốc độ cực đại của vật là ${A*w*2} cm/s.`,`v<sub>max</sub> = ωA = ${w}·${A} = ${A*w} cm/s.`]]}}],
   d2:['NB',r=>{const A=r.pick([4,5,6,8,10]);return{d:`${r.pick(VAT)} dao động điều hoà quanh vị trí cân bằng O với biên độ ${A} cm, bỏ qua ma sát, mốc thế năng ở O.`,i:[
       ['Động năng của vật cực đại khi vật qua O.','Động năng của vật bằng 0 khi vật qua O.','Tại O tốc độ của vật lớn nhất nên động năng cực đại.'],
       [`Thế năng của vật cực đại khi vật cách O một đoạn ${A} cm.`,`Thế năng của vật cực đại khi vật cách O một đoạn ${so(A/2)} cm.`,'Thế năng cực đại ở hai vị trí biên, cách O một đoạn bằng biên độ.'],
@@ -284,7 +284,7 @@ TA(5,{
   t2:['VD',r=>{const m=r.pick([.1,.2,.4,.5]),w=r.pick([10,20]),A=r.pick([4,5,10]),W=.5*m*w*w*A*A/1e4;
     return{d:`Một vật khối lượng ${so(m*1000)} g dao động điều hoà theo phương trình ${X_} = ${A}cos(${w}${t_} + ${fr('π','3')}) (cm), ${t_} tính bằng s.`,p:[
       ['Tính cơ năng của vật và tốc độ của vật khi qua vị trí cân bằng.',[[`v<sub>max</sub> = ωA = ${w}·${A} = ${w*A} cm/s = ${so(w*A/100)} m/s`,.25],[`W = ½mv²<sub>max</sub> = ½·${so(m)}·${so(w*A/100)}² = ${so(W)} J`,.25]]],
-      [`Tính động năng của vật tại thời điểm ${t_} = 0.`,[[`Tại t = 0: x = ${A}cos(π/3) = ${so(A/2)} cm nên Wt = W·(x/A)² = W/4`,.25],[`Wđ = 3W/4 = ${so(.75*W)} J`,.25]]]]}}]
+      [`Tính động năng của vật tại thời điểm ${t_} = 0.`,[[`Tại t = 0: x = ${A}cos(π/3) = ${so(A/2)} cm nên Wt = W·(x/A)² = W/4`,.25],[`Wđ = 3W/4 = ${so(.75*W*1000)} mJ`,.25]]]]}}]
 });
 
 /* ---------------- Bài 6. Tắt dần, cưỡng bức, cộng hưởng ---------------- */
@@ -348,7 +348,7 @@ BT(7,{
   xn:['VD',r=>{const n=r.pick([3,8,15]),h=Math.sqrt(n+1),A=h*r.pick([1,2,3]),x=A/h;return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${so(A)} cm, mốc thế năng ở vị trí cân bằng.`,h:`độ lớn li độ của vật khi động năng bằng ${n} lần thế năng`,a:x,u:'cm',w:[A/n,A/(n+1),A/2,A/Math.SQRT2],s:`Wđ = ${n}Wt nên W = ${n+1}Wt, suy ra A² = ${n+1}x² và |x| = A/${so(h)} = ${so(x)} cm.`,k:()=>gan((A*A-x*x)/(x*x),n)}}],
   tl:['VD',r=>{const [p,q]=r.pick([[1,2],[1,3],[1,4],[2,3],[1,5],[3,5],[4,5]]),A=q*r.pick([2,3,4]),x=p*A/q,t=100*p*p/q/q;return{d:`${r.pick(VAT)} dao động điều hoà với biên độ ${A} cm, mốc thế năng ở vị trí cân bằng.`,h:`tỉ lệ phần trăm của động năng so với cơ năng khi vật có li độ ${so(x)} cm`,a:100-t,tr:1,u:'%',w:[t,100*p/q,100-100*p/q],s:`Wt/W = (x/A)² = (${so(x)}/${A})² nên Wđ/W = 1 − (${so(x)}/${A})² ${gan(lam(100-t,1),100-t)?'=':'≈'} ${so(lam(100-t,1))}%.`}}],
   AW:['VD',r=>{const k=r.pick([20,40,50,80,100,200]),A=r.pick([4,5,6,8,10]),W=.5*k*A*A/10;return{d:`Con lắc lò xo có độ cứng ${k} N/m dao động điều hoà với cơ năng ${so(W)} mJ.`,h:'biên độ dao động của con lắc',a:A,u:'cm',w:[A/2,2*A,A*1.41,A+3],s:`W = ½kA² nên A = √(2W/k) = √(2·${so(W/1000)}/${k}) = ${so(A/100)} m = ${A} cm.`,k:()=>gan(Math.sqrt(2*W/1000/k)*100,A)}}],
-  mW:['VD',r=>{const m=r.pick([.1,.2,.25,.4,.5]),w=r.pick([5,10,20]),A=r.pick([4,5,8,10]),W=.5*m*w*w*A*A/10;return{d:`Một vật dao động điều hoà theo phương trình ${X_} = ${A}cos(${w}${t_} + ${fr('π','6')}) (cm), ${t_} tính bằng s. Cơ năng của vật là ${so(W)} mJ.`,h:'khối lượng của vật',a:m*1000,u:'g',w:[m*500,m*2000,m*100],s:`W = ½mω²A² nên m = 2W/(ω²A²) = 2·${so(W/1000)}/(${w}²·${so(A/100)}²) = ${so(m)} kg = ${so(m*1000)} g.`}}],
+  mW:['VD',r=>{const m=r.pick([.1,.2,.25,.4,.5]),w=r.pick(m===.25?[10,20]:[5,10,20]),A=r.pick([4,5,8,10]),W=.5*m*w*w*A*A/10;return{d:`Một vật dao động điều hoà theo phương trình ${X_} = ${A}cos(${w}${t_} + ${fr('π','6')}) (cm), ${t_} tính bằng s. Cơ năng của vật là ${so(W)} mJ.`,h:'khối lượng của vật',a:m*1000,u:'g',w:[m*500,m*2000,m*100],s:`W = ½mω²A² nên m = 2W/(ω²A²) = 2·${so(W/1000)}/(${w}²·${so(A/100)}²) = ${so(m)} kg = ${so(m*1000)} g.`}}],
   tWd:['VDC',r=>{const T=r.pick([.4,.8,1.2,1.6,2]);return{d:`${r.pick(VAT)} dao động điều hoà. Khoảng thời gian giữa hai lần liên tiếp động năng bằng thế năng là ${so(T/4)} s (mốc thế năng ở vị trí cân bằng).`,h:'chu kì dao động của vật',a:T,u:'s',w:[T/2,T/4,2*T],s:`Wđ = Wt khi |x| = A/√2; các vị trí này cách đều nhau 90° trên đường tròn nên thời gian giữa hai lần liên tiếp là T/4. Vậy T = 4·${so(T/4)} = ${so(T)} s.`}}],
   v3:['VDC',r=>{const m=r.pick([.1,.2,.4,.5]),vm=r.pick([40,60,80,100,120]),W=.5*m*(vm/100)**2*1000;return{d:`Một vật khối lượng ${so(m*1000)} g dao động điều hoà với cơ năng ${so(W)} mJ, mốc thế năng ở vị trí cân bằng.`,h:'tốc độ của vật khi thế năng bằng 3 lần động năng',a:vm/2,u:'cm/s',w:[vm,vm/4,vm*.866,vm*.707],s:`Wt = 3Wđ nên W = 4Wđ, Wđ = ${so(W/4)} mJ. Từ Wđ = ½mv²: v = √(2·${so(W/4000)}/${so(m)}) = ${so(vm/200)} m/s = ${so(vm/2)} cm/s.`,k:()=>gan(Math.sqrt(2*W/4000/m),vm/200)}}],
   dtE:['TH',r=>{const W=r.pick([20,40,60,80]),A=r.pick([4,5,6,8,10]);return{d:`Hình dưới là đồ thị thế năng (nét liền) và động năng (nét đứt) của một vật dao động điều hoà theo li độ, vẽ cho phần li độ không âm.${doThi({f:[x=>W*x*x/A/A,x=>W*(1-x*x/A/A)],tm:A*1.12,xm:A,ym:W,y0:true,nx:'x (cm)',ny:'W (mJ)',tx:[[A,so(A)]],ty:[[W,so(W)],[0,'0']]})}`,h:'cơ năng của vật',a:W,u:'mJ',w:[W/2,2*W,W/4],s:`Tại x = 0 động năng bằng cơ năng; tại biên x = ${A} cm thế năng bằng cơ năng. Từ đồ thị W = ${W} mJ.`}}]
@@ -365,7 +365,7 @@ DB(7,{
       [`Khi vật có li độ ${so(A/2)} cm, động năng gấp 3 lần thế năng.`,`Khi vật có li độ ${so(A/2)} cm, động năng bằng thế năng.`,'x = A/2 nên Wt = W/4, Wđ = 3W/4 = 3Wt.'],
       [`Tốc độ của vật khi qua vị trí cân bằng là ${so(A*w/100)} m/s.`,`Tốc độ của vật khi qua vị trí cân bằng là ${so(A*w/50)} m/s.`,`v<sub>max</sub> = ωA = ${w}·${A} = ${A*w} cm/s = ${so(A*w/100)} m/s.`],
       [`Nếu biên độ là ${2*A} cm thì cơ năng của con lắc là ${so(4*W)} mJ.`,`Nếu biên độ là ${2*A} cm thì cơ năng của con lắc là ${so(2*W)} mJ.`,`Biên độ tăng 2 lần thì cơ năng tăng 4 lần: ${so(4*W)} mJ.`]],k:()=>gan(w*w*m,k)}}],
-  d2:['VD',r=>{const m=r.pick([.1,.2,.4,.5]),w=r.pick([5,10,20]),A=r.pick([5,10]),W=.5*m*w*w*A*A/10;return{d:`Một vật khối lượng ${so(m*1000)} g dao động điều hoà theo phương trình ${X_} = ${A}cos ${w}${t_} (cm), ${t_} tính bằng s. Mốc thế năng ở vị trí cân bằng.`,i:[
+  d2:['VD',r=>{const m=r.pick([.1,.2,.4,.5]),w=r.pick([10,20]),A=r.pick([5,10]),W=.5*m*w*w*A*A/10;return{d:`Một vật khối lượng ${so(m*1000)} g dao động điều hoà theo phương trình ${X_} = ${A}cos ${w}${t_} (cm), ${t_} tính bằng s. Mốc thế năng ở vị trí cân bằng.`,i:[
       [`Cơ năng của vật là ${so(W)} mJ.`,`Cơ năng của vật là ${so(2*W)} mJ.`,`W = ½mω²A² = ½·${so(m)}·${w}²·${so(A/100)}² J = ${so(W)} mJ.`],
       [`Tại ${t_} = 0, thế năng của vật là ${so(W)} mJ.`,`Tại ${t_} = 0, thế năng của vật bằng 0.`,'Tại t = 0 vật ở vị trí biên nên thế năng bằng cơ năng.'],
       [`Khi vật có li độ ${so(.6*A)} cm, động năng của vật là ${so(.64*W)} mJ.`,`Khi vật có li độ ${so(.6*A)} cm, động năng của vật là ${so(.36*W)} mJ.`,`Wđ = W(1 − x²/A²) = ${so(W)}·(1 − 0,36) = ${so(.64*W)} mJ.`],

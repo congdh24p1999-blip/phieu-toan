@@ -90,7 +90,7 @@ BT(14,{
   xe:['VD',r=>{const [k,P]=r.pick(tich([.02,.03,.04,.05,.06,.08],[8000,10000,12000,15000,20000])),x=k*P;return{d:`Một ô tô có trọng lượng ${so(P)} N chạy thẳng đều trên đường nằm ngang. Tổng các lực cản bằng ${so(k)} lần trọng lượng của xe.`,h:'độ lớn lực kéo của động cơ',a:x,u:'N',w:[P,x/2,x*10],s:`Xe chạy thẳng đều nên lực kéo cân bằng lực cản: F = ${so(k)}·${so(P)} = ${so(x)} N.`}}]
 });
 NX(14,{
-  xe:['TH',r=>{const L=[['phanh gấp','ngả về phía trước.'],['tăng tốc đột ngột','ngả về phía sau.'],['rẽ gấp sang trái','nghiêng về bên phải.'],['rẽ gấp sang phải','nghiêng về bên trái.']],x=r.pick(L);return{q:`Ô tô đang chạy thẳng đều thì ${x[0]}. So với xe, người ngồi trên xe bị`,a:x[1],w:L.filter(y=>y!==x).map(y=>y[1]),s:'Do quán tính, người có xu hướng giữ nguyên vận tốc cũ cả về hướng và độ lớn.'}}],
+  nga:['TH',r=>{const L=[['phanh gấp','ngả về phía trước.'],['tăng tốc đột ngột','ngả về phía sau.'],['rẽ gấp sang trái','nghiêng về bên phải.'],['rẽ gấp sang phải','nghiêng về bên trái.']],x=r.pick(L);return{q:`Ô tô đang chạy thẳng đều thì ${x[0]}. So với xe, người ngồi trên xe bị`,a:x[1],w:L.filter(y=>y!==x).map(y=>y[1]),s:'Do quán tính, người có xu hướng giữ nguyên vận tốc cũ cả về hướng và độ lớn.'}}],
   hl:['TH',r=>{const T=['Vật đứng yên trên mặt bàn.','Xe chạy thẳng với tốc độ không đổi.','Thang máy đi lên đều.','Người nhảy dù rơi thẳng với tốc độ không đổi.'],S=['Viên bi rơi tự do.','Xe chạy đều trên đường vòng tròn.','Xe đang hãm phanh.','Quả bóng bị ném xiên đang bay.','Xe đang tăng tốc khi rời bến.'],k=r.pick([0,1]),[A,B]=k?[T,S]:[S,T];return{q:`Trường hợp nào sau đây hợp lực tác dụng lên vật <b>${k?'bằng 0':'khác 0'}</b>?`,a:r.pick(A),w:r.shuffle(B),s:'Hợp lực bằng 0 khi vận tốc của vật không đổi cả về hướng và độ lớn.'}}]
 });
 DEM(14,'dem','TH','định luật 1 Newton và quán tính',[
@@ -250,7 +250,7 @@ HD(17,{
   bt:['NB','Hệ thức liên hệ giữa trọng lượng và khối lượng của vật là',`${P_} = ${M_}${G_}.`,[`${P_} = ${fr(M_,G_)}.`,`${P_} = ${fr(G_,M_)}.`,`${M_} = ${P_}${G_}.`],'Trọng lượng bằng tích của khối lượng và gia tốc rơi tự do.'],
   lk:['NB','Dụng cụ dùng để đo trọng lượng của vật là','lực kế.',['nhiệt kế.','tốc kế.','thước kẹp.','áp kế.'],'Lực kế đo độ lớn của lực, trong đó có trọng lượng.'],
   tamh:['TH','Để xác định trọng tâm của một tấm bìa phẳng có hình dạng bất kì, có thể','treo tấm bìa ở hai điểm khác nhau, giao điểm của hai đường thẳng đứng qua điểm treo là trọng tâm.',['cân tấm bìa rồi lấy điểm ở mép nặng nhất.','đo chu vi tấm bìa rồi chia đôi.','treo tấm bìa ở một điểm, điểm treo chính là trọng tâm.'],'Khi treo cân bằng, trọng tâm nằm trên đường thẳng đứng qua điểm treo.'],
-  mt:['TH','Một nhà du hành mang theo hòn đá từ Mặt Trăng về Trái Đất. So với khi ở trên Mặt Trăng, hòn đá có','khối lượng không đổi, trọng lượng tăng.',['khối lượng tăng, trọng lượng không đổi.','khối lượng và trọng lượng đều tăng.','khối lượng và trọng lượng đều không đổi.'],'Gia tốc rơi tự do trên Trái Đất lớn hơn trên Mặt Trăng.']
+  hmt:['TH','Một nhà du hành mang theo hòn đá từ Mặt Trăng về Trái Đất. So với khi ở trên Mặt Trăng, hòn đá có','khối lượng không đổi, trọng lượng tăng.',['khối lượng tăng, trọng lượng không đổi.','khối lượng và trọng lượng đều tăng.','khối lượng và trọng lượng đều không đổi.'],'Gia tốc rơi tự do trên Trái Đất lớn hơn trên Mặt Trăng.']
 });
 BT(17,{
   P:['NB',r=>{const m=r.pick([.2,.5,1.5,2.5,4,12,25,45,50,60]);return{d:`Một vật có khối lượng ${so(m)} kg. Lấy ${G_} = 9,8 ${MS2}.`,h:'trọng lượng của vật',a:9.8*m,u:'N',tr:tk(9.8*m)?null:0,w:[m,m/9.8,98*m],s:`P = mg = ${so(m)}·9,8 = ${so(9.8*m)} N.`}}],
@@ -359,7 +359,7 @@ LT(19,'nang','TH','lực nâng của chất lưu',[
   ['Người nhảy dù rơi đều khi lực cản không khí cân bằng với trọng lực.','Người nhảy dù rơi đều khi không còn trọng lực tác dụng.','Hợp lực bằng 0 thì người rơi thẳng đều.']]);
 HD(19,{
   dang:['NB','Tàu ngầm, cá heo có dạng thuôn dài để','giảm lực cản của nước.',['tăng lực cản của nước.','tăng trọng lượng.','giảm quán tính.'],'Dạng khí động học làm giảm lực cản của chất lưu.'],
-  du:['TH','Khi mở dù, tốc độ rơi của người nhảy dù giảm vì','lực cản của không khí tăng lên lớn hơn trọng lực.',['trọng lực của người giảm đi.','khối lượng của người và dù giảm đi.','lực cản của không khí mất đi.'],'Dù có diện tích lớn làm lực cản tăng mạnh, gia tốc hướng lên nên người rơi chậm dần.'],
+  hdu:['TH','Khi mở dù, tốc độ rơi của người nhảy dù giảm vì','lực cản của không khí tăng lên lớn hơn trọng lực.',['trọng lực của người giảm đi.','khối lượng của người và dù giảm đi.','lực cản của không khí mất đi.'],'Dù có diện tích lớn làm lực cản tăng mạnh, gia tốc hướng lên nên người rơi chậm dần.'],
   gh:['TH','Viên bi thép rơi trong ống đựng dầu, sau một lúc rơi với tốc độ không đổi. Khi đó','trọng lực cân bằng với tổng lực cản và lực đẩy của dầu.',['viên bi không còn chịu tác dụng của trọng lực.','lực cản của dầu bằng 0.','trọng lực lớn hơn tổng lực cản và lực đẩy của dầu.'],'Tốc độ không đổi nên hợp lực bằng 0.'],
   cap:['TH','Bộ phận nào của xe tải dưới đây dùng để giảm lực cản của không khí?','Tấm hướng gió lắp trên nóc cabin.',['Lốp xe có rãnh sâu.','Thùng xe hình hộp cao.','Gương chiếu hậu to.'],'Tấm hướng gió làm dòng không khí đi qua thùng xe êm hơn.']
 });
@@ -395,9 +395,9 @@ DB(19,{
     ['Khi đang chìm xuống, vật còn chịu lực cản của nước hướng lên.','Khi đang chìm xuống, vật chịu lực cản của nước hướng xuống.','Lực cản ngược chiều chuyển động.']]}}]
 });
 TA(19,{
-  t1:['TH',r=>{const [m,T]=r.pick([[50,120],[75,180],[160,400],[60,150]]);return{d:`Một máy bay khối lượng ${m} tấn bay ngang với tốc độ không đổi. Lực đẩy của động cơ là ${T} kN. Lấy ${G_} = 10 m/s².`,p:[
+  t1:['TH',r=>{const [m,T]=r.pick([[50,120],[75,180],[160,400],[60,150]]);return{d:`Một máy bay khối lượng ${m} tấn bay ngang với tốc độ không đổi. Lực đẩy của động cơ là ${so(T)} kN. Lấy ${G_} = 10 m/s².`,p:[
     ['Kể tên bốn lực tác dụng lên máy bay và nêu các cặp lực cân bằng.',[['Lực nâng cân bằng với trọng lực',.25],['Lực đẩy của động cơ cân bằng với lực cản của không khí',.25]]],
-    ['Tính lực nâng và lực cản của không khí tác dụng lên máy bay.',[[`Lực nâng = P = ${m}·10³·10 N = ${10*m} kN`,.25],[`Lực cản = ${T} kN`,.25]]]]}}],
+    ['Tính lực nâng và lực cản của không khí tác dụng lên máy bay.',[[`Lực nâng = P = ${m}·10³·10 N = ${so(10*m)} kN`,.25],[`Lực cản = ${T} kN`,.25]]]]}}],
   t2:['VD',r=>{const [m,F]=r.pick([[80,320],[70,280],[60,300],[90,360]]);return{d:`Một người nhảy dù có tổng khối lượng ${m} kg đang rơi thẳng đứng khi chưa mở dù, lực cản của không khí lúc đó là ${F} N. Lấy ${G_} = 10 m/s².`,p:[
     ['Tính gia tốc của người lúc đó.',[[`P − F<sub>c</sub> = ma`,.25],[`a = (${10*m} − ${F})/${m} = ${so((10*m-F)/m)} m/s²`,.25]]],
     ['Vì sao sau khi rơi một thời gian, tốc độ của người không tăng nữa?',[['Tốc độ tăng làm lực cản của không khí tăng',.25],['Khi lực cản cân bằng với trọng lực thì hợp lực bằng 0, người rơi đều',.25]]]]}}]
@@ -420,7 +420,7 @@ LT(20,'ng','TH','vật trên mặt phẳng nghiêng góc α so với phương ng
   ['Khi có ma sát, gia tốc trượt xuống là a = g(sinα − μcosα).','Khi có ma sát, gia tốc trượt xuống là a = g(sinα + μcosα).','mgsinα − μmgcosα = ma.']]);
 HD(20,{
   tt:['TH','Một vật được kéo lên dốc bằng lực song song với mặt dốc. Các lực tác dụng lên vật (có ma sát) gồm','trọng lực, lực pháp tuyến, lực kéo, lực ma sát.',['trọng lực, lực kéo.','lực pháp tuyến, lực kéo, lực ma sát.','trọng lực, lực pháp tuyến, lực kéo, lực quán tính.'],'Phải kể đủ trọng lực, lực do mặt dốc (pháp tuyến, ma sát) và lực kéo.'],
-  xien:['TH','Kéo vật trượt trên sàn ngang bằng lực F hướng chếch lên trên hợp với phương ngang góc α. Lực pháp tuyến do sàn tác dụng lên vật là',`${N_} = ${M_}${G_} ${MINUS} ${LF}sinα.`,[`${N_} = ${M_}${G_}.`,`${N_} = ${M_}${G_} + ${LF}sinα.`,`${N_} = ${M_}${G_} ${MINUS} ${LF}cosα.`],'Theo phương thẳng đứng: N + Fsinα = mg.'],
+  hxien:['TH','Kéo vật trượt trên sàn ngang bằng lực F hướng chếch lên trên hợp với phương ngang góc α. Lực pháp tuyến do sàn tác dụng lên vật là',`${N_} = ${M_}${G_} ${MINUS} ${LF}sinα.`,[`${N_} = ${M_}${G_}.`,`${N_} = ${M_}${G_} + ${LF}sinα.`,`${N_} = ${M_}${G_} ${MINUS} ${LF}cosα.`],'Theo phương thẳng đứng: N + Fsinα = mg.'],
   ns:['NB','Vật trượt không ma sát trên mặt phẳng nghiêng góc α so với phương ngang có gia tốc',`${a_} = ${G_}sinα.`,[`${a_} = ${G_}cosα.`,`${a_} = ${G_}.`,`${a_} = ${G_}tanα.`],'mgsinα = ma.']
 });
 const HE20=tich([1,2,3,4,5,6],[1,2,3,4,5,6,8],[10,12,15,20,24,30,36,40]).map(([a,b,F])=>[a,b,F,F/(a+b)]).filter(x=>tk(x[3],x[1]*x[3])&&x[3]<=8);

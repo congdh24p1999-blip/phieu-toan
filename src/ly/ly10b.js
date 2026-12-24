@@ -52,7 +52,7 @@ TA(8,{
   t1:['TH',r=>{const [u,v,t,s]=r.pick([[5,17,4,6],[10,25,5,10],[8,20,6,4],[0,18,9,6]]),a=(v-u)/t;return{d:`Một xe máy đang chạy thẳng với vận tốc ${u} m/s thì tăng tốc đều, sau ${t} s đạt ${v} m/s. Sau đó xe hãm phanh và dừng lại sau ${s} s.`,p:[
     ['Tính gia tốc của xe khi tăng tốc.',[['a = Δv/Δt',.25],[`a = (${v} − ${u})/${t} = ${so(a)} m/s²`,.25]]],
     ['Tính gia tốc trung bình của xe khi hãm phanh và nêu ý nghĩa của dấu gia tốc.',[[`a = (0 − ${v})/${s} = −${so(+(v/s).toFixed(2))} m/s²`,.25],['Dấu trừ cho biết gia tốc ngược chiều chuyển động, xe chuyển động chậm dần',.25]]]]}}],
-  t2:['VD',r=>{const [u,t,v]=r.pick([[72,4,36],[54,3,18],[108,5,36],[90,5,36]]),x=(u-v)/3.6;return{d:`Một ô tô đang chạy thẳng với vận tốc ${u} km/h thì giảm tốc, sau ${t} s vận tốc còn ${v} km/h.`,p:[
+  t2:['VD',r=>{const [u,t,v]=r.pick([[72,4,36],[54,4,18],[108,5,36],[90,6,36]]),x=(u-v)/3.6;return{d:`Một ô tô đang chạy thẳng với vận tốc ${u} km/h thì giảm tốc, sau ${t} s vận tốc còn ${v} km/h.`,p:[
     ['Tính gia tốc trung bình của ô tô.',[[`${u} km/h = ${so(u/3.6)} m/s; ${v} km/h = ${so(v/3.6)} m/s`,.25],[`a = (${so(v/3.6)} − ${so(u/3.6)})/${t} = −${so(x/t)} m/s²`,.25]]],
     ['Nếu tiếp tục giảm tốc với gia tốc đó thì sau bao lâu nữa ô tô dừng lại?',[['Δt = Δv/a',.25],[`Δt = (0 − ${so(v/3.6)})/(−${so(x/t)}) = ${so(v/3.6/(x/t))} s`,.25]]]]}}]
 });
