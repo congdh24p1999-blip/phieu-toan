@@ -41,7 +41,7 @@ function qzBuild(P){
   const g=+P.get('g')||8,diff=DIFFS[P.get('d')]?P.get('d'):'chuan',code=(P.get('c')||'101').replace(/\D/g,'').slice(0,3)||'101';
   ALLOW_EXT=P.get('x')==='1';CUR_DIFF=diff;
   const PK=new URLSearchParams(P);PK.delete('xem');PK.delete('v');   /* link xem bài làm thêm xem=, v= nhưng vẫn là đúng đề đó */
-  const key=PK.toString(),keepTL=P.get('tl')==='g';let items=[],info={},chName={},tlOrig=[],tn4=false,VI=0;
+  const key=PK.toString(),keepTL=P.get('tl')==='g';let items=[],info={},chName={},tlOrig=[],tn4=null,VI=0;
   const push=(kind,arr,pts)=>arr.forEach(q=>items.push({kind,q,pts:typeof pts==='function'?pts(q):pts}));
   const addTL=(q,i,pool,used,p)=>{if(keepTL)items.push({kind:'tl',q,pts:p,orig:q});else{items.push({kind:'tln',q:qzPick(pool,q,used,key,i),pts:p,orig:q});tlOrig.push(q)}};
   if(P.get('m')==='ws'){
@@ -66,7 +66,7 @@ function qzBuild(P){
     }else{
       let st=STRUCTS[s]||STRUCTS.chuan;
       if(s==='custom'){const a=(P.get('cs')||'').split('_').map(Number),o={n1:a[0],p1:a[1],n2:a[2],n3:a[3],p3:a[4],n4:a[5]};if(!structCheck(o))st=o}
-      let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=!!bp.tn;
+      let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=oBon(bp)?bp:null;
       let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron'+MON.ls+':'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
       VI=vi;const v=makeVariant(ex,vi);
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
@@ -85,8 +85,7 @@ function qzBuild(P){
 function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
 function qzRegen(it,seed){
   const t=T[it.kind]&&T[it.kind][it.q.id];if(!t)return null;
-  let q=t.gen(new RNG(seed));
-  if(QZ.m.tn4&&it.kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(seed+'|re'+k));
+  const q=QZ.m.tn4&&it.kind==='tln'?genO4(QZ.m.tn4,k=>t.gen(new RNG(k<0?seed:seed+'|re'+k))):t.gen(new RNG(seed));
   q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.les)q.les=t.les;return q;
 }
 function qzApplyReps(){

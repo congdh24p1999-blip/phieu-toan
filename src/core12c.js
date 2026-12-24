@@ -227,7 +227,7 @@ DS12('ds12-7-pt',2,'NB',[7],r=>{
     chk:()=>z!==0});
 });
 TLN12('t12-7-room',2,'TH',[7],r=>{
-  const a=2*r.int(2,6),b=2*r.int(2,5),h=r.pick([3,3.2,3.5,4]);
+  const m=2*r.int(2,6),n=2*r.int(2,5),h=r.pick([3,3.2,3.5,4]),b=Math.min(m,n),a=m===n?m+2:Math.max(m,n);/* chiều dài luôn lớn hơn chiều rộng */
   return{kind:'tln',stem:`Một phòng học có dạng hình hộp chữ nhật với chiều dài ${a} m, chiều rộng ${b} m và chiều cao ${fmt(h)} m. Một chiếc đèn được treo tại chính giữa trần nhà. Chọn hệ trục ${I('Oxyz')} có gốc ${I('O')} là một góc phòng, mặt phẳng (Oxy) trùng mặt sàn, các trục Ox, Oy lần lượt dọc theo chiều dài, chiều rộng của phòng (đơn vị: mét). Giả sử đèn có toạ độ (${I('a')}; ${I('b')}; ${I('c')}). Tính ${I('a')} + ${I('b')} + ${I('c')}.`,ans:a/2+b/2+h,unit:'',
     sol:`Đèn ở chính giữa trần nên có toạ độ (${a/2}; ${b/2}; ${fmt(h)}). Tổng: ${fmt(a/2+b/2+h)}.`,chk:()=>true};
 });

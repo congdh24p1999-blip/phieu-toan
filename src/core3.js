@@ -219,6 +219,17 @@ let ALLOW_EXT=false,CUR_DIFF='chuan';
 const extOK=()=>ALLOW_EXT||CUR_DIFF==='nang_cao';
 /* Đề ôn thi tốt nghiệp: gom mẫu câu của nhiều lớp, gán mã chủ đề của BLUEPRINT['12tn'] */
 const MIX_CACHE={};
+/* Đề kiểm tra Toán 12 theo cấu trúc đề tốt nghiệp (12 + 4 đúng/sai + 6 trả lời ngắn, kể cả ma trận trường kiểu này):
+   phiếu trả lời có 4 ô cho mỗi câu Phần III nên đáp số cũng không quá 4 kí tự. */
+const oBon=bp=>!!bp.tn||(bp.mon==='Toán 12'&&(bp.sk===structKey(STRUCTS.tn)||!!(bp.mx&&bp.mx.phan)));
+/* O4 bật trong lúc sinh câu cho các đề đó: dạng có đáp số hầu như luôn dài thì hỏi làm tròn thô hơn (f4O: số chữ số thập phân) */
+let O4=false;
+const f4O=(k,k4)=>O4?k4:k,LTRON=['hàng đơn vị','hàng phần mười','hàng phần trăm'],tronK=(v,k)=>Math.round(v*10**k+1e-9)/10**k;
+/* Sinh câu trả lời ngắn vừa 4 ô: gen(k) sinh lại với hạt giống thứ k, k = −1 là lần đầu */
+function genO4(bp,gen){
+  O4=bp.mon==='Toán 12'&&!bp.tn;
+  try{let q=gen(-1);for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=gen(k);return q}finally{O4=false}
+}
 /* dạng trả lời ngắn hầu như luôn có đáp án dài quá 4 kí tự: không dùng trong đề ôn thi tốt nghiệp */
 const TN_EXCL=new Set(['t12-12-profit','t11-6-compound','t12mx-10-mean']);
 function mixPool(bp,kind){
@@ -314,7 +325,15 @@ const DIFFS_TN={
   chuan:{name:'Chuẩn',nb:6,ds:['TH','TH','TH','VD'],tln:['TH','VD','VD','VD','VD','VDC'],tl:[]},
   nang_cao:{name:'Nâng cao',nb:4,ds:['TH','VD','VD','VD'],tln:['VD','VD','VD','VD','VDC','VDC'],tl:[]}
 };
-const dOf=(term,diff)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];return b.grade===8?DIFFS[diff]:DIFFS11[diff]};
+/* Đề kiểm tra Toán 12 theo cấu trúc đề tốt nghiệp (không tự luận), tính theo điểm:
+   Cơ bản 45% Biết – 40% Hiểu – 15% Vận dụng; Chuẩn 40 – 30 – 30 như mẫu ma trận Công văn 7991; Nâng cao như DIFFS11.
+   tln của 12gk2 xen kẽ vì Chương IV chỉ có 3 dạng thông hiểu cho 4 câu. */
+const TLN12CB=['TH','TH','VD','TH','VD','VD'],DIFFS12TN={
+  co_ban:{...DIFFS11.co_ban,nb:10,tln:{'12gk1':TLN12CB,'12ck1':TLN12CB,'12gk2':['TH','VD','TH','VD','TH','VD'],'12ck2':TLN12CB}},
+  chuan:{...DIFFS11.chuan,nb:8,tln:Array(6).fill('VD')},
+  nang_cao:DIFFS11.nang_cao
+};
+const dOf=(term,diff,bp)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];if(bp&&!bp.mx&&oBon(bp))return DIFFS12TN[diff];return b.grade===8?DIFFS[diff]:DIFFS11[diff]};
 /* Gán mức cho 12 câu phần I: nb câu nhận biết, còn lại thông hiểu; câu thông hiểu ưu tiên cuối mỗi nhóm chương. */
 function nlcLevels(chs,nb){
   const size={},idx=[];
@@ -395,7 +414,7 @@ function buildTH(bp,term,base,diff){
 function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;
   if(BLUEPRINT[term].th)return buildTH(BLUEPRINT[term],term,base,diff);
-  const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
+  const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff,bp),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
   const pickT=(kind,pred,want,pref)=>{
     const all=poolOf(bp,kind).filter(pred);
     if(!all.length)throw new Error('không có mẫu câu cho '+kind);
@@ -421,9 +440,9 @@ function buildExam(term,base,diff,st){
     for(let a=0;a<25;a++){
       const X=a?'|qa'+a:'';
       rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd}|${t.id}${X}${S}`);
-      q=t.gen(rg);
-      /* đề ôn thi tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
-      if(bp.tn&&kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`));
+      /* đề theo cấu trúc tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
+      if(kind==='tln'&&oBon(bp))q=genO4(bp,k=>t.gen(k<0?rg:new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`)));
+      else q=t.gen(rg);
       qa=qaOf(kind,q);if(!qa.bad)break;
     }
     q.qa=qa;

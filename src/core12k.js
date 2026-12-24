@@ -127,9 +127,9 @@ TLN12('t12k-5-part',1,'VD',[5],r=>{
 
 /* ---------------- Bài 7: Hệ trục toạ độ trong không gian ---------------- */
 TLN12('t12k-7-radar',2,'TH',[7,8],r=>{
-  for(;;){const P=[r.nz(-30,30),r.nz(-30,30),-r.int(1,15)],R=r.pick([25,30,35,40]),d=Math.sqrt(vlen2(P)),ans=r2(d);if(nearHalf12(d,2))continue;
-    return{kind:'tln',stem:`Trong không gian Oxyz, gốc O trùng với vị trí một giàn khoan trên biển, mặt phẳng (Oxy) trùng với mặt biển, trục Oz hướng thẳng đứng lên trời, đơn vị đo là kilômét. Một chiếc radar đặt tại giàn khoan có phạm vi theo dõi ${R} km. Một tàu thám hiểm ở vị trí có toạ độ ${tup(P)}. Tính khoảng cách (km) từ giàn khoan đến tàu (làm tròn kết quả đến hàng phần trăm). Từ đó cho biết radar có phát hiện được tàu không.`,ans,unit:'km',
-      sol:`OM = ${rt(P.map(x=>x<0?`(${fmt(x)})²`:`${fmt(x)}²`).join(' + '))} = ${rt(vlen2(P))} ≈ ${fmt(ans)} (km) ${d<=R?'≤':'&gt;'} ${R} nên radar ${d<=R?'phát hiện được':'không phát hiện được'} tàu.`,chk:()=>Math.abs(ans-d)<=.005}}
+  for(;;){const P=[r.nz(-30,30),r.nz(-30,30),r.int(1,10)],k=f4O(2,1),d=Math.sqrt(vlen2(P)),ans=tronK(d,k);if(nearHalf12(d,k))continue;
+    return{kind:'tln',stem:`Trong không gian Oxyz, gốc O trùng với vị trí một giàn khoan trên biển, mặt phẳng (Oxy) trùng với mặt biển, trục Oz hướng thẳng đứng lên trời, đơn vị đo là kilômét. Một chiếc radar đặt tại giàn khoan phát hiện một máy bay ở vị trí có toạ độ ${tup(P)}. Tính khoảng cách từ radar đến máy bay (đơn vị: km, làm tròn kết quả đến ${LTRON[k]}).`,ans,unit:'km',
+      sol:`OM = ${rt(P.map(x=>x<0?`(${fmt(x)})²`:`${fmt(x)}²`).join(' + '))} = ${rt(vlen2(P))} ≈ ${fmt(ans)} (km).`,chk:()=>P[2]>0&&Math.abs(ans-d)<=.5/10**k}}
 });
 
 /* ---------------- Bài 9, 10: số đặc trưng đo mức độ phân tán ---------------- */

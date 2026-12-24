@@ -179,8 +179,10 @@ TLN12b('t12-19-total',6,'VD',[19],r=>{
     sol:`P(chuồng I) = ${fr(1,3)}, P(chuồng II) = ${fr(2,3)}. P(mái) = ${fr(1,3)}·${fr(m1,m1+f1)} + ${fr(2,3)}·${fr(m2,m2+f2)} = ${qfr(v)} ≈ ${fmt(vv)}.`,chk:()=>true};
 });
 TLN12b('t12-19-bayes',6,'VD',[19],r=>{
-  const spam=r.pick([0.03,0.05,0.1]),catchS=r.pick([0.95,0.9]),fp=r.pick([0.01,0.02]),ask=r.chance(.5);
-  const pB=spam*catchS+(1-spam)*fp,v=ask?spam*catchS/pB:(1-spam)*(1-fp)/(1-pB),vv=Math.round(v*100)/100;
+  const spam=r.pick([0.03,0.05,0.1]),catchS=r.pick([0.95,0.9]),fp=r.pick([0.01,0.02]);let ask=r.chance(.5);
+  const pB=spam*catchS+(1-spam)*fp,tinh=()=>ask?spam*catchS/pB:(1-spam)*(1-fp)/(1-pB);
+  if(Math.round(tinh()*100)===100)ask=true;/* xác suất làm tròn thành 1 thì hỏi thư rác */
+  const v=tinh(),vv=Math.round(v*100)/100;
   return{kind:'tln',stem:`Một bộ lọc thư rác chặn một thư rác với xác suất ${fmt(catchS)} và chặn nhầm một thư đúng (không phải thư rác) với xác suất ${fmt(fp)}. Tỉ lệ thư rác là ${fmt(spam*100)}%. ${ask?'Chọn ngẫu nhiên một thư bị chặn. Tính xác suất đó là thư rác':'Chọn ngẫu nhiên một thư không bị chặn. Tính xác suất đó là thư đúng'} (làm tròn đến hàng phần trăm).`,ans:vv,unit:'',
     sol:`A: “thư rác”, B: “thư bị chặn”. P(B) = ${fmt(spam)}·${fmt(catchS)} + ${fmt(1-spam)}·${fmt(fp)} = ${pct(pB)}. ${ask?`P(A | B) = ${fr(`${fmt(spam)}·${fmt(catchS)}`,pct(pB))}`:`P(${Ab} | ${Bb}) = ${fr(`${fmt(1-spam)}·${fmt(Math.round((1-fp)*100)/100)}`,pct(1-pB))}`} ≈ ${fmt(vv)}.`,chk:()=>true};
 });

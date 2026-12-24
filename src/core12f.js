@@ -107,10 +107,10 @@ TLN12b('t12-11-init',4,'VD',[11],r=>{
       sol:`${FX} là một nguyên hàm của ${P3(cs)}: ${FX} = ${qpoly(F0)}${PLUSC}. Từ ${I('f')}(${sg(x0)}) = ${sg(v0)} suy ra C = ${qh2(C)}. Vậy ${I('f')}(${sg(x1)}) = ${fmt(ans)}.`,chk:()=>qv(qpev(Fc,x0))===v0}}
 });
 TLN12b('t12-11-bullet',4,'VD',[11],r=>{
-  const v0=r.pick([100,120,150,160,196]),g=9.8,t1=r.int(3,8),ask=r.chance(.5);
-  const h1=Math.round((v0*t1-g/2*t1*t1)*10)/10,tm=v0/g,hm=Math.round((v0*tm-g/2*tm*tm)*10)/10;
-  return{kind:'tln',stem:`Một viên đạn được bắn thẳng đứng lên trên từ mặt đất. Vận tốc của viên đạn tại thời điểm ${I('t')} giây là ${I('v')}(${I('t')}) = ${v0} ${MINUS} 9,8${I('t')} (m/s). ${ask?`Tính độ cao của viên đạn sau ${t1} giây (đơn vị: mét, làm tròn đến hàng phần mười).`:`Tính độ cao lớn nhất của viên đạn (đơn vị: mét, làm tròn đến hàng phần mười).`}`,ans:ask?h1:hm,unit:'m',
-    sol:`Độ cao h(t) là nguyên hàm của v(t) với h(0) = 0: h(t) = ${v0}t − 4,9t². ${ask?`h(${t1}) = ${fmt(h1)} (m).`:`h đạt lớn nhất khi v(t) = 0 ⟺ t = ${fr(v0,'9,8')}; h<sub>max</sub> ≈ ${fmt(hm)} (m).`}`,chk:()=>true};
+  const v0=r.pick([100,120,150,160,196]),g=9.8,t1=r.int(3,8),ask=r.chance(.5),k=f4O(1,0),lt=LTRON[k];
+  const h1=tronK(v0*t1-g/2*t1*t1,k),tm=v0/g,hm=tronK(v0*tm-g/2*tm*tm,k);
+  return{kind:'tln',stem:`Một viên đạn được bắn thẳng đứng lên trên từ mặt đất. Vận tốc của viên đạn tại thời điểm ${I('t')} giây là ${I('v')}(${I('t')}) = ${v0} ${MINUS} 9,8${I('t')} (m/s). ${ask?`Tính độ cao của viên đạn sau ${t1} giây (đơn vị: mét, làm tròn đến ${lt}).`:`Tính độ cao lớn nhất của viên đạn (đơn vị: mét, làm tròn đến ${lt}).`}`,ans:ask?h1:hm,unit:'m',
+    sol:`Độ cao h(t) là nguyên hàm của v(t) với h(0) = 0: h(t) = ${v0}t − 4,9t². ${ask?`h(${t1}) ${k?'=':'≈'} ${fmt(h1)} (m).`:`h đạt lớn nhất khi v(t) = 0 ⟺ t = ${fr(v0,'9,8')}; h<sub>max</sub> ≈ ${fmt(hm)} (m).`}`,chk:()=>true};
 });
 TL12b('tl12-11-anti',4,'TH','a',[11],r=>{
   const cs=randPoly(r,2,-5,5),F0=pint(cs),a=r.nz(-3,3),x0=0,v0=r.int(-4,4);
@@ -214,9 +214,9 @@ TLN12b('t12-12-avg',4,'VD',[12],r=>{
 });
 TLN12b('t12-12-profit',4,'VD',[12],r=>{
   const a=r.pick([0.0005,0.001,0.002]),b=r.pick([10,12.2,15,20]),x1=r.pick([100,200]),dx=r.pick([10,20,50]),x2=x1+dx;
-  const v=Math.round((-(a/2)*(x2*x2-x1*x1)+b*dx)*100)/100;
-  return{kind:'tln',stem:`Lợi nhuận biên (triệu đồng) của một sản phẩm được mô hình hoá bởi ${I('P')}′(${I('x')}) = ${MINUS}${dsx(a)}${I('x')} + ${dsx(b)}, trong đó ${I('P')}(${I('x')}) là lợi nhuận khi bán được ${I('x')} đơn vị sản phẩm. Tính sự thay đổi của lợi nhuận khi doanh số tăng từ ${x1} lên ${x2} đơn vị sản phẩm (đơn vị: triệu đồng, làm tròn đến hàng phần trăm).`,ans:v,unit:'',
-    sol:`P(${x2}) − P(${x1}) = ${ig(x1,x2,`(${MINUS}${dsx(a)}${I('x')} + ${dsx(b)})${DX}`)} = ${MINUS}${dsx(a/2)}(${x2}² − ${x1}²) + ${dsx(b)}·${dx} ≈ ${fmt(v)}.`,chk:()=>Math.abs(numInt(x=>-a*x+b,x1,x2)-v)<0.006};
+  const k=f4O(2,0),v=tronK(-(a/2)*(x2*x2-x1*x1)+b*dx,k);
+  return{kind:'tln',stem:`Lợi nhuận biên (triệu đồng) của một sản phẩm được mô hình hoá bởi ${I('P')}′(${I('x')}) = ${MINUS}${dsx(a)}${I('x')} + ${dsx(b)}, trong đó ${I('P')}(${I('x')}) là lợi nhuận khi bán được ${I('x')} đơn vị sản phẩm. Tính sự thay đổi của lợi nhuận khi doanh số tăng từ ${x1} lên ${x2} đơn vị sản phẩm (đơn vị: triệu đồng, làm tròn đến ${LTRON[k]}).`,ans:v,unit:'',
+    sol:`P(${x2}) − P(${x1}) = ${ig(x1,x2,`(${MINUS}${dsx(a)}${I('x')} + ${dsx(b)})${DX}`)} = ${MINUS}${dsx(a/2)}(${x2}² − ${x1}²) + ${dsx(b)}·${dx} ≈ ${fmt(v)}.`,chk:()=>Math.abs(numInt(x=>-a*x+b,x1,x2)-v)<.6/10**k};
 });
 TL12b('tl12-12-int',4,'TH','a',[12],r=>{
   for(;;){const cs=randPoly(r,2,-5,5),a=0,b=r.int(1,3),v=pdefQ(cs,a,b),m=r.int(1,3),c=r.int(1,3),L=0,R=r.int(c+1,c+3);
@@ -291,14 +291,14 @@ TLN12b('t12-13-area',4,'VD',[13],r=>{
       sol:`Phương trình hoành độ giao điểm: ${P3(cs)} = 0 ⟺ x = ${sg(p)} hoặc x = ${sg(q)}. S = ${ig(p,q,`|${P3(cs)}|${DX}`)} = ${fmt(S)}.`,chk:()=>Math.abs(numInt(x=>Math.abs(pev(c2,x)-m*x-n),p,q,4000)-S)<1e-5}}
 });
 TLN12b('t12-13-vol',4,'VD',[13],r=>{
-  const k=r.int(0,2);
-  if(k===0){const a=r.int(1,3),b=a+r.int(1,3),V=Math.round(Math.PI*(b*b-a*a)/2*100)/100;
-    return{kind:'tln',stem:`Tính thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi các đường ${I('y')} = ${rt(I('x'))}, ${I('y')} = 0, ${I('x')} = ${a}, ${I('x')} = ${b} quanh trục ${I('Ox')} (làm tròn kết quả đến hàng phần trăm).`,ans:V,unit:'',sol:`V = π${ig(a,b,I('x')+DX)} = ${fr((b*b-a*a)+'π',2)} ≈ ${fmt(V)}.`,chk:()=>true}}
-  if(k===1){const R0=r.int(2,6),h=r.int(1,R0-1),V=Math.round(Math.PI*h*h*(R0-h/3)*100)/100;
-    return{kind:'tln',stem:`Một khối chỏm cầu có bán kính mặt cầu ${I('R')} = ${R0} cm và chiều cao ${I('h')} = ${h} cm được tạo ra khi quay hình phẳng giới hạn bởi cung tròn ${I('y')} = ${rt(`${R0*R0} ${MINUS} ${I('x')}${sup(2)}`)}, trục hoành và hai đường thẳng ${I('x')} = ${R0-h}, ${I('x')} = ${R0} quanh trục ${I('Ox')}. Tính thể tích khối chỏm cầu (đơn vị: cm³, làm tròn đến hàng phần trăm).`,ans:V,unit:'',
-      sol:`V = π${ig(R0-h,R0,`(${R0*R0} − ${I('x')}${sup(2)})${DX}`)} = πh²(R − ${fr('h',3)}) ≈ ${fmt(V)} (cm³).`,chk:()=>Math.abs(Math.PI*numInt(x=>R0*R0-x*x,R0-h,R0)-V)<0.006}}
-  const m=r.int(1,3),h=r.int(2,5),V=Math.round(Math.PI*m*m*h**3/3*100)/100;
-  return{kind:'tln',stem:`Tính thể tích khối nón tạo thành khi quay tam giác giới hạn bởi các đường ${I('y')} = ${m===1?'':m}${I('x')}, ${I('y')} = 0, ${I('x')} = ${h} quanh trục ${I('Ox')} (làm tròn kết quả đến hàng phần trăm).`,ans:V,unit:'',
+  const k=r.int(0,2),e=f4O(2,1),lt=LTRON[e];
+  if(k===0){const a=r.int(1,3),b=a+r.int(1,3),V=tronK(Math.PI*(b*b-a*a)/2,e);
+    return{kind:'tln',stem:`Tính thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi các đường ${I('y')} = ${rt(I('x'))}, ${I('y')} = 0, ${I('x')} = ${a}, ${I('x')} = ${b} quanh trục ${I('Ox')} (làm tròn kết quả đến ${lt}).`,ans:V,unit:'',sol:`V = π${ig(a,b,I('x')+DX)} = ${fr((b*b-a*a)+'π',2)} ≈ ${fmt(V)}.`,chk:()=>true}}
+  if(k===1){const R0=r.int(2,6),h=r.int(1,R0-1),V=tronK(Math.PI*h*h*(R0-h/3),e);
+    return{kind:'tln',stem:`Một khối chỏm cầu có bán kính mặt cầu ${I('R')} = ${R0} cm và chiều cao ${I('h')} = ${h} cm được tạo ra khi quay hình phẳng giới hạn bởi cung tròn ${I('y')} = ${rt(`${R0*R0} ${MINUS} ${I('x')}${sup(2)}`)}, trục hoành và hai đường thẳng ${I('x')} = ${R0-h}, ${I('x')} = ${R0} quanh trục ${I('Ox')}. Tính thể tích khối chỏm cầu (đơn vị: cm³, làm tròn đến ${lt}).`,ans:V,unit:'',
+      sol:`V = π${ig(R0-h,R0,`(${R0*R0} − ${I('x')}${sup(2)})${DX}`)} = πh²(R − ${fr('h',3)}) ≈ ${fmt(V)} (cm³).`,chk:()=>Math.abs(Math.PI*numInt(x=>R0*R0-x*x,R0-h,R0)-V)<.6/10**e}}
+  const m=r.int(1,3),h=r.int(2,5),V=tronK(Math.PI*m*m*h**3/3,e);
+  return{kind:'tln',stem:`Tính thể tích khối nón tạo thành khi quay tam giác giới hạn bởi các đường ${I('y')} = ${m===1?'':m}${I('x')}, ${I('y')} = 0, ${I('x')} = ${h} quanh trục ${I('Ox')} (làm tròn kết quả đến ${lt}).`,ans:V,unit:'',
     sol:`V = π${ig(0,h,`${m*m===1?'':m*m}${I('x')}${sup(2)}${DX}`)} = ${fr(m*m*h**3+'π',3)} ≈ ${fmt(V)}.`,chk:()=>true};
 });
 TL12b('tl12-13-app',4,'VD','a',[13],r=>{
