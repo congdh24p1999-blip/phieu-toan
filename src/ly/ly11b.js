@@ -31,7 +31,7 @@ HD(8,{
   pt:['TH',`Một nguồn O dao động với phương trình ${u_} = ${A_}cos ${OM}${t_}. Sóng truyền dọc theo chiều dương trục O${X_} với bước sóng ${LA}, chu kì ${T_}, biên độ không đổi. Phương trình sóng tại điểm M có toạ độ ${X_} là`,`${u_} = ${A_}cos(${fr('2π',T_)}${t_} − ${fr('2π',LA)}${X_}).`,[`${u_} = ${A_}cos(${fr('2π',T_)}${t_} + ${fr('2π',LA)}${X_}).`,`${u_} = ${A_}cos(${fr('2π',LA)}${t_} − ${fr('2π',T_)}${X_}).`,`${u_} = ${A_}cos(${fr('2π',T_)}${t_} − ${fr('π',LA)}${X_}).`],'Dao động tại M trễ hơn dao động tại O khoảng thời gian x/v nên u = Acos[2π(t − x/v)/T] = Acos(2πt/T − 2πx/λ).']
 });
 NX(8,{
-  lp:['TH',r=>{const L=r.pick([8,12,20,24,40,60]),[n,d]=r.pick([[1,2],[1,4],[1,3],[3,4],[1,6]]),x=L*n/d;return{q:`Một sóng cơ có bước sóng ${L} cm truyền trên một sợi dây. Hai điểm trên cùng một phương truyền sóng cách nhau ${so(x)} cm dao động lệch pha nhau`,a:`${kpi(2*n/d)} rad.`,w:r.shuffle([.25,1/3,.5,2/3,1,1.5,2].filter(v=>!gan(v,2*n/d))).slice(0,3).map(v=>`${kpi(v)} rad.`),s:`Δφ = 2πd/λ = 2π·${so(x)}/${L} = ${kpi(2*n/d)} rad.`}}],
+  lp:['TH',r=>{const [L,[n,d]]=r.pick(tich([8,12,20,24,40,60],[[1,2],[1,4],[1,3],[3,4],[1,6]]).filter(([L,[n,d]])=>tk(L*n/d))),x=L*n/d;return{q:`Một sóng cơ có bước sóng ${L} cm truyền trên một sợi dây. Hai điểm trên cùng một phương truyền sóng cách nhau ${so(x)} cm dao động lệch pha nhau`,a:`${kpi(2*n/d)} rad.`,w:r.shuffle([.25,1/3,.5,2/3,1,1.5,2].filter(v=>!gan(v,2*n/d))).slice(0,3).map(v=>`${kpi(v)} rad.`),s:`Δφ = 2πd/λ = 2π·${so(x)}/${L} = ${kpi(2*n/d)} rad.`}}],
   huong:['VD',r=>{const A=r.pick([2,3,4,5]),L=r.pick([20,40,60,80]);return{q:`Hình dưới là hình dạng của một sợi dây tại một thời điểm khi có sóng ngang truyền theo chiều từ trái sang phải.${dtSong(A,L,1.5,1)}Tại thời điểm này, phần tử dây ở vị trí ${X_} = ${so(L/2)} cm`,a:'qua vị trí cân bằng và đang đi lên.',w:['qua vị trí cân bằng và đang đi xuống.','đang ở vị trí cao nhất.','đang ở vị trí thấp nhất.'],s:`Sóng truyền sang phải: ngay sau đó hình dạng sóng dịch sang phải, đỉnh sóng ở x = ${so(L/4)} cm tiến về phía điểm x = ${so(L/2)} cm nên phần tử tại đó đang đi lên.`}}]
 });
 BT(8,{
@@ -67,8 +67,8 @@ TA(8,{
   t3:['VDC',r=>{const f=r.pick([10,20,25,50]),d=r.pick([10,12,15,20]),k=r.pick([2,3,4]);
     /* hai điểm cách d dao động ngược pha: v = df/(k+0,5); chọn khoảng để duy nhất */
     const vv=d*f/(k+.5),lo=Math.ceil((d*f/(k+1.5)+vv)/2),hi=Math.floor((d*f/(k-.5)+vv)/2),L=d/(k+.5),V=lam(vv,1);return{d:`Một sóng cơ có tần số ${f} Hz truyền trên mặt nước với tốc độ trong khoảng từ ${lo} cm/s đến ${hi} cm/s. Hai điểm M, N trên cùng một phương truyền sóng, cách nhau ${d} cm, luôn dao động ngược pha.`,p:[
-    [`Viết biểu thức tốc độ truyền sóng theo số nguyên ${K_}.`,[[`M, N ngược pha: MN = (k + 0,5)λ = (k + 0,5)v/f`,.25],[`v = ${d}·${f}/(k + 0,5) = ${d*f}/(k + 0,5) (cm/s)`,.25]]],
-    ['Tính tốc độ truyền sóng (làm tròn đến hàng phần mười, nếu cần).',[[`${lo} ≤ ${d*f}/(k + 0,5) ≤ ${hi} suy ra k = ${k}`,.25],[`v = ${d*f}/${so(k+.5)} ${gan(V,vv)?'=':'≈'} ${so(V)} cm/s`,.25]]]],
+    [`Viết biểu thức tốc độ truyền sóng theo số nguyên ${K_}.`,[[`M, N ngược pha: MN = (k + 0,5)λ = (k + 0,5)v/f`,.25],[`v = ${d}·${f}/(k + 0,5) = ${so(d*f)}/(k + 0,5) (cm/s)`,.25]]],
+    ['Tính tốc độ truyền sóng (làm tròn đến hàng phần mười, nếu cần).',[[`${lo} ≤ ${so(d*f)}/(k + 0,5) ≤ ${hi} suy ra k = ${k}`,.25],[`v = ${so(d*f)}/${so(k+.5)} ${gan(V,vv)?'=':'≈'} ${so(V)} cm/s`,.25]]]],
     k:()=>{let c=0;for(let j=0;j<50;j++){const v=d*f/(j+.5);if(v>=lo&&v<=hi)c++}return c===1}}}]
 });
 
@@ -158,7 +158,7 @@ DB(10,{
     ['Micrô đã biến dao động âm thành dao động điện cùng tần số.','Micrô đã làm tăng tần số của âm trước khi đưa vào dao động kí.','Micrô chỉ chuyển tín hiệu âm thành tín hiệu điện, giữ nguyên tần số.']]}}],
   d2:['VD',r=>{const f=r.pick([250,400,500]),T0=1000/f,d=r.pick([.05,.1]),L=[T0-d,T0,T0+d].map(x=>lam(x,2));return{d:`Bảng dưới ghi kết quả ba lần đo chu kì của một sóng âm.${tableHTML(['Lần đo','1','2','3'],[[`${T_} (ms)`,...L.map(so)]])}`,i:[
     [`Giá trị trung bình của chu kì là ${so(T0)} ms.`,`Giá trị trung bình của chu kì là ${so(T0+d)} ms.`,`(${L.map(so).join(' + ')})/3 = ${so(T0)} ms.`],
-    [`Tần số ứng với chu kì trung bình là ${f} Hz.`,`Tần số ứng với chu kì trung bình là ${2*f} Hz.`,`f = 1/(${so(T0)}·10⁻³) = ${f} Hz.`],
+    [`Tần số ứng với chu kì trung bình là ${f} Hz.`,`Tần số ứng với chu kì trung bình là ${so(2*f)} Hz.`,`f = 1/(${so(T0)}·10⁻³) = ${f} Hz.`],
     [`Sai số tuyệt đối của lần đo thứ hai so với giá trị trung bình bằng 0.`,`Sai số tuyệt đối của lần đo thứ hai so với giá trị trung bình là ${so(d)} ms.`,`Lần đo thứ hai cho đúng giá trị trung bình ${so(T0)} ms.`],
     ['Đo nhiều lần rồi lấy trung bình giúp giảm sai số ngẫu nhiên.','Đo nhiều lần rồi lấy trung bình giúp loại bỏ hoàn toàn mọi sai số.','Lấy trung bình chỉ giảm sai số ngẫu nhiên; sai số dụng cụ, sai số hệ thống vẫn còn.']]}}]
 });

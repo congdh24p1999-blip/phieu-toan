@@ -166,7 +166,7 @@ DB(10,{
   d3:['VD',r=>{const [d,f,x,h]=r.pick(tich(PK,[2,3,4,6]).map(([a,h])=>[...a,h]).filter(([d,f,x,h])=>tk(h*x/d)));return{d:deTK(1,d,f,h),i:[
     ['Ảnh của vật là ảnh ảo.','Ảnh của vật là ảnh thật.','Thấu kính phân kì luôn cho ảnh ảo của vật sáng.'],
     [`Ảnh cách thấu kính ${so(x)} cm.`,`Ảnh cách thấu kính ${so(x+f)} cm.`,gPK(d,f,x)],
-    [`Ảnh cao ${so(h*x/d)} cm.`,`Ảnh cao ${so(h*d/x)} cm.`,`${AB} = ${h}·${so(x)}/${d} = ${so(h*x/d)} cm.`],
+    [`Ảnh cao ${so(h*x/d)} cm.`,`Ảnh cao ${so(lam(h*d/x,1))} cm.`,`${AB} = ${h}·${so(x)}/${d} = ${so(h*x/d)} cm.`],
     ['Đưa vật lại gần thấu kính thì ảnh lớn dần nhưng vẫn nhỏ hơn vật.','Đưa vật lại gần thấu kính thì ảnh có lúc lớn hơn vật.','Ảnh qua thấu kính phân kì luôn nhỏ hơn vật.']]}}]
 });
 TA(10,{

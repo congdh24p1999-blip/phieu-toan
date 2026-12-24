@@ -39,7 +39,7 @@ NX(21,{
 });
 DB(21,{
   d1:['TH',r=>{const [p,d,q]=r.pick(BB21);return{d:`Bập bênh có trục quay ở chính giữa. Bạn An (trọng lượng ${p} N) ngồi bên trái, cách trục ${so(d)} m. Bạn Bình (trọng lượng ${q} N) ngồi bên phải.`,i:[
-    [`Moment trọng lực của An đối với trục quay là ${so(p*d)} N·m.`,`Moment trọng lực của An đối với trục quay là ${so(p/d+10)} N·m.`,`M = ${p}·${so(d)} = ${so(p*d)} N·m.`],
+    [`Moment trọng lực của An đối với trục quay là ${so(p*d)} N·m.`,`Moment trọng lực của An đối với trục quay là ${so(Math.round(p/d)+10)} N·m.`,`M = ${p}·${so(d)} = ${so(p*d)} N·m.`],
     [`Để bập bênh cân bằng nằm ngang, Bình phải ngồi cách trục ${so(p*d/q)} m.`,`Để bập bênh cân bằng nằm ngang, Bình phải ngồi cách trục ${so(p*d/q+.5)} m.`,`d₂ = ${so(p*d)}/${q} = ${so(p*d/q)} m.`],
     ['Khi Bình ngồi xa trục hơn vị trí cân bằng, bập bênh nghiêng về phía Bình.','Khi Bình ngồi xa trục hơn vị trí cân bằng, bập bênh nghiêng về phía An.','Moment trọng lực của Bình khi đó lớn hơn.'],
     ['Trọng lực của hai bạn làm bập bênh quay theo hai chiều ngược nhau.','Trọng lực của hai bạn làm bập bênh quay theo cùng một chiều.','Hai lực cùng hướng xuống nhưng ở hai phía của trục quay.']]}}],
@@ -75,7 +75,7 @@ LT(22,'tn2','TH','thí nghiệm tổng hợp hai lực song song cùng chiều',
   ['Trong thí nghiệm, treo các quả cân ở một vị trí sao cho thanh trở lại đúng vị trí ban đầu để tìm điểm đặt của hợp lực.','Trong thí nghiệm, điểm đặt của hợp lực luôn chọn tại đầu thanh.','Thanh trở lại vị trí đánh dấu thì lực thay thế có tác dụng như hai lực ban đầu.']]);
 HD(22,{
   dc:['NB','Dụng cụ nào sau đây <b>không</b> cần dùng trong thí nghiệm tổng hợp hai lực đồng quy?','Đồng hồ đo thời gian hiện số.',['Lực kế.','Thước đo góc.','Dây cao su và bảng thép.'],'Thí nghiệm đo lực và góc, không đo thời gian.'],
-  ss:['TH','Sau thí nghiệm, độ lớn hợp lực đo được khác một ít so với giá trị tính theo quy tắc hình bình hành. Nguyên nhân hợp lí nhất là','có sai số khi đọc lực kế và đo góc.',['quy tắc hình bình hành không đúng với lực.','lực là đại lượng vô hướng.','dây cao su làm hợp lực luôn tăng gấp đôi.'],'Phép đo nào cũng có sai số, kết quả chỉ trùng nhau trong phạm vi sai số.'],
+  hss:['TH','Sau thí nghiệm, độ lớn hợp lực đo được khác một ít so với giá trị tính theo quy tắc hình bình hành. Nguyên nhân hợp lí nhất là','có sai số khi đọc lực kế và đo góc.',['quy tắc hình bình hành không đúng với lực.','lực là đại lượng vô hướng.','dây cao su làm hợp lực luôn tăng gấp đôi.'],'Phép đo nào cũng có sai số, kết quả chỉ trùng nhau trong phạm vi sai số.'],
   ttu:['TH','Thứ tự hợp lí của thí nghiệm tổng hợp hai lực đồng quy là: (a) kéo dây cao su bằng hai lực kế, đánh dấu vị trí; (b) so sánh hợp lực đo được với giá trị tính; (c) kéo dây cao su bằng một lực kế đến vị trí đã đánh dấu.','(a), (c), (b).',['(b), (a), (c).','(c), (b), (a).','(a), (b), (c).'],'Đo hai lực thành phần, thay bằng một lực rồi so sánh.']
 });
 const SS22=tich([2,3,4,5,6,8,10],[1,2,3,4,5,6,8,10],[10,20,30,40,50,60]).filter(([a,b,d])=>a!==b&&tk(b*d/(a+b)));
@@ -98,7 +98,7 @@ DB(22,{
   ds2:['VD',r=>{const [a,b,d]=r.pick(SS22);return{d:`Trong thí nghiệm tổng hợp hai lực song song cùng chiều, người ta treo vào hai điểm A và B của một thanh nhẹ các quả cân có trọng lượng ${a} N và ${b} N, AB = ${d} cm.`,i:[
     [`Hợp lực có độ lớn ${a+b} N.`,`Hợp lực có độ lớn ${Math.abs(a-b)} N.`,`F = ${a} + ${b} = ${a+b} N.`],
     ['Hợp lực hướng thẳng đứng xuống dưới.','Hợp lực hướng nằm ngang.','Hợp lực cùng chiều hai lực thành phần.'],
-    [`Điểm đặt của hợp lực cách A ${so(b*d/(a+b))} cm.`,`Điểm đặt của hợp lực cách A ${so(lam(a*d/(a+b),2))} cm.`,`d₁ = ${b}·${d}/(${a+b}) = ${so(b*d/(a+b))} cm.`],
+    [`Điểm đặt của hợp lực cách A ${so(b*d/(a+b))} cm.`,`Điểm đặt của hợp lực cách A ${so(lam(a*d/(a+b),2))} cm.`,`d₁ = ${b}·${d}/${a+b} = ${so(b*d/(a+b))} cm.`],
     [`Điểm đặt của hợp lực gần ${a>b?'A':'B'} hơn.`,`Điểm đặt của hợp lực gần ${a>b?'B':'A'} hơn.`,'Điểm đặt của hợp lực gần lực lớn hơn.']]}}]
 });
 TA(22,{
@@ -127,7 +127,7 @@ LT(23,'dau','TH','công của lực trong thực tế',[
   ['Khi góc giữa lực và hướng dịch chuyển là góc nhọn, lực thực hiện công dương.','Khi góc giữa lực và hướng dịch chuyển là góc nhọn, lực thực hiện công âm.','cosα > 0 khi α &lt; 90°.']]);
 HD(23,{
   ct:['NB',`Lực không đổi F tác dụng lên vật làm vật dịch chuyển đoạn s theo hướng hợp với hướng của lực góc α. Công của lực là`,`${A_} = ${LF}${s_}cos${ALF}.`,[`${A_} = ${LF}${s_}sin${ALF}.`,`${A_} = ${fr(LF+'cosα',s_)}.`,`${A_} = ${LF}${s_}tan${ALF}.`],'Công bằng tích của lực, độ dịch chuyển và côsin góc giữa chúng.'],
-  goc:['TH','Với cùng độ lớn của lực và độ dịch chuyển, công của lực lớn nhất khi góc giữa lực và hướng dịch chuyển bằng','0°.',['45°.','90°.','180°.'],'cos0° = 1 là giá trị lớn nhất.'],
+  hgoc:['TH','Với cùng độ lớn của lực và độ dịch chuyển, công của lực lớn nhất khi góc giữa lực và hướng dịch chuyển bằng','0°.',['45°.','90°.','180°.'],'cos0° = 1 là giá trị lớn nhất.'],
   ch1:['TH','Khi quạt điện hoạt động, phần lớn năng lượng điện chuyển hoá thành','động năng của cánh quạt và không khí.',['năng lượng hoá học.','năng lượng ánh sáng.','thế năng đàn hồi.'],'Ngoài ra có một phần chuyển thành nhiệt năng hao phí.'],
   ch2:['TH','Trong quá trình pin Mặt Trời hoạt động, dạng năng lượng được chuyển hoá là','năng lượng ánh sáng thành năng lượng điện.',['năng lượng điện thành năng lượng ánh sáng.','năng lượng hoá học thành năng lượng điện.','động năng thành năng lượng điện.'],'Pin Mặt Trời nhận ánh sáng và tạo ra dòng điện.']
 });
@@ -148,8 +148,8 @@ DB(23,{
   d1:['TH',r=>{const [m,F,f,s]=r.pick([[10,40,20,5],[20,60,40,4],[8,30,16,10],[50,150,100,6],[5,20,10,8]]);return{d:`Một thùng hàng khối lượng ${m} kg được kéo trên sàn nằm ngang bằng lực ${F} N theo phương ngang, đi được ${s} m. Lực ma sát trượt là ${f} N.`,i:[
     [`Công của lực kéo là ${F*s} J.`,`Công của lực kéo là ${so(F/s)} J.`,`A = ${F}·${s} = ${F*s} J.`],
     [`Công của lực ma sát là −${f*s} J.`,`Công của lực ma sát là ${f*s} J.`,'Lực ma sát ngược hướng dịch chuyển nên công âm.'],
-    ['Công của trọng lực bằng 0.',`Công của trọng lực là ${10*m*s} J.`,'Trọng lực vuông góc với hướng dịch chuyển.'],
-    [`Tổng công của các lực tác dụng lên thùng là ${(F-f)*s} J.`,`Tổng công của các lực tác dụng lên thùng là ${(F+f)*s} J.`,`${F*s} − ${f*s} = ${(F-f)*s} J.`]]}}],
+    ['Công của trọng lực bằng 0.',`Công của trọng lực là ${so(10*m*s)} J.`,'Trọng lực vuông góc với hướng dịch chuyển.'],
+    [`Tổng công của các lực tác dụng lên thùng là ${so((F-f)*s)} J.`,`Tổng công của các lực tác dụng lên thùng là ${so((F+f)*s)} J.`,`${F*s} − ${f*s} = ${(F-f)*s} J.`]]}}],
   d2:['VD',r=>{const [m,h]=r.pick([[20,3],[15,4],[25,2],[30,5],[50,4]]);return{d:`Một người dùng dây kéo đều một thùng vữa khối lượng ${m} kg lên cao ${h} m theo phương thẳng đứng. Lấy ${G_} = 10 m/s², bỏ qua lực cản.`,i:[
     [`Lực kéo của người có độ lớn ${10*m} N.`,`Lực kéo của người có độ lớn ${m} N.`,`Kéo đều: F = mg = ${10*m} N.`],
     [`Công của lực kéo là ${so(10*m*h)} J.`,`Công của lực kéo là ${so(m*h)} J.`,`A = ${10*m}·${h} = ${so(10*m*h)} J.`],
@@ -190,7 +190,7 @@ BT(24,{
   nang:['TH',r=>{const [m,h,t]=r.pick(tich([10,20,40,50,100,200],[2,3,4,5,6,8],[4,5,8,10,20]).filter(([m,h,t])=>tk(10*m*h/t)));return{d:`Một người dùng ròng rọc kéo đều vật khối lượng ${m} kg lên cao ${h} m trong ${t} s. ${GT}`,h:'công suất của lực kéo',a:10*m*h/t,u:'W',w:[10*m*h,m*h/t,10*m*t/h],s:`P = mgh/t = ${m}·10·${h}/${t} = ${so(10*m*h/t)} W.`}}],
   Fv:['TH',r=>{const [F,v]=r.pick(tich([500,800,1000,1200,2000,2500],[36,54,72,90]).filter(([F,v])=>tk(F*v/3600)));return{d:`Ô tô chạy đều với tốc độ ${v} ${KMH}, lực kéo của động cơ là ${so(F)} N.`,h:'công suất của lực kéo',a:F*v/3600,u:'kW',w:[F*v/1000,F*v/7200,F/v],s:`v = ${so(v/3.6)} m/s; P = Fv = ${so(F)}·${so(v/3.6)} = ${so(F*v/3.6)} W = ${so(F*v/3600)} kW.`}}],
   t:['TH',r=>{const [P1,m,h]=r.pick(tich([200,400,500,800,1000],[20,50,100,200],[4,5,8,10]).filter(([P1,m,h])=>tk(10*m*h/P1)&&10*m*h/P1>=2));return{d:`Một động cơ có công suất ${so(P1)} W kéo đều một vật khối lượng ${m} kg lên cao ${h} m theo phương thẳng đứng. ${GT} Bỏ qua hao phí.`,h:'thời gian kéo vật lên',a:10*m*h/P1,u:'s',w:[m*h/P1,20*m*h/P1,P1/m],s:`t = mgh/P = ${m}·10·${h}/${so(P1)} = ${so(10*m*h/P1)} s.`}}],
-  bom:['VD',r=>{const [V,h,p]=r.pick([[6,10,10],[3,12,5],[9,10,15],[4.5,12,10],[12,5,8],[6,8,20]]);return{d:`Một máy bơm đưa ${so(V)} m³ nước lên bể ở độ cao ${h} m trong ${p} phút. Khối lượng riêng của nước là ${so(1000)} kg/m³, lấy ${G_} = 10 ${MS2}. Bỏ qua hao phí.`,h:'công suất của máy bơm',a:1e4*V*h/60/p,u:'W',tr:tk(1e4*V*h/60/p)?null:0,w:[1e4*V*h/p/600,1e3*V*h/60/p,1e4*V*h/30/p],s:`m = ${so(1000*V)} kg; P = mgh/t = ${so(1000*V)}·10·${h}/${60*p} = ${so(+(1e4*V*h/60/p).toFixed(1))} W.`}}],
+  bom:['VD',r=>{const [V,h,p]=r.pick([[6,10,10],[3,12,5],[9,10,15],[4.5,12,10],[12,5,8],[6,8,20]]);return{d:`Một máy bơm đưa ${so(V)} m³ nước lên bể ở độ cao ${h} m trong ${p} phút. Khối lượng riêng của nước là ${so(1000)} kg/m³, lấy ${G_} = 10 ${MS2}. Bỏ qua hao phí.`,h:'công suất của máy bơm',a:1e4*V*h/60/p,u:'W',tr:tk(1e4*V*h/60/p)?null:0,w:[1e4*V*h/p/600,1e3*V*h/60/p,1e4*V*h/30/p],s:`m = ${so(1000*V)} kg; P = mgh/t = ${so(1000*V)}·10·${h}/${so(60*p)} = ${so(+(1e4*V*h/60/p).toFixed(1))} W.`}}],
   len:['VD',r=>{const [m,F,v]=r.pick([[1000,500,10],[1200,400,15],[1500,500,10],[2000,1000,10],[800,400,20]]);const P1=(F+.05*m*10)*v/1000;return{d:`Ô tô khối lượng ${so(m)} kg lên dốc với tốc độ không đổi ${v} ${MS}. Lực cản tổng cộng là ${so(F)} N, thành phần trọng lực dọc theo mặt dốc bằng 0,05 lần trọng lượng xe. ${GT}`,h:'công suất của lực kéo',a:P1,u:'kW',w:[F*v/1000,.5*m*v/1000,10*P1],s:`F<sub>k</sub> = ${so(F)} + 0,05·${so(m*10)} = ${so(F+.5*m)} N; P = ${so(F+.5*m)}·${v} = ${so(P1*1000)} W = ${so(P1)} kW.`}}],
   vmax:['VDC',r=>{const [n,Pw,F]=r.pick([['ô tô',80,2000],['ô tô',90,3000],['ô tô',75,2500],['máy kéo',60,4000],['máy kéo',54,6000],['tàu thuỷ nhỏ',100,20000]]),v=Pw*1000/F;return{d:`Động cơ của một chiếc ${n} có công suất tối đa ${Pw} kW. Khi chuyển động với tốc độ lớn nhất theo phương ngang, tổng lực cản tác dụng lên ${n} là ${so(F)} N.`,h:`tốc độ lớn nhất của ${n}`,a:v,u:MS,w:[v/2,2*v,3.6*v],s:`Khi tốc độ lớn nhất và không đổi, lực kéo bằng lực cản: v = P/F = ${so(Pw*1000)}/${so(F)} = ${so(v)} m/s.`}}]
 });
@@ -337,7 +337,7 @@ HD(27,{
   ct:['NB',`Gọi W${sub('ci')}, W${sub('tp')}, W${sub('hp')} lần lượt là năng lượng có ích, năng lượng toàn phần và năng lượng hao phí. Biểu thức tính hiệu suất là`,`${HH_} = ${fr(W_+sub('ci'),W_+sub('tp'))}·100%.`,[`${HH_} = ${fr(W_+sub('tp'),W_+sub('ci'))}·100%.`,`${HH_} = ${fr(W_+sub('hp'),W_+sub('tp'))}·100%.`,`${HH_} = ${fr(W_+sub('hp'),W_+sub('ci'))}·100%.`],'Hiệu suất cho biết phần năng lượng có ích trong năng lượng cung cấp.'],
   den:['TH','Vì sao nên thay đèn sợi đốt bằng đèn LED?','Đèn LED có hiệu suất phát sáng cao hơn, tiết kiệm điện.',['Đèn LED có công suất lớn hơn khi cùng độ sáng.','Đèn sợi đốt không toả nhiệt.','Đèn LED không cần tiêu thụ điện năng.'],'Đèn sợi đốt biến phần lớn điện năng thành nhiệt.'],
   tang:['TH','Biện pháp nào sau đây làm tăng hiệu suất của máy cơ khí?','Tra dầu mỡ vào các chỗ tiếp xúc để giảm ma sát.',['Tăng khối lượng của vỏ máy.','Để các chi tiết bị gỉ sét.','Tăng ma sát ở các ổ trục.'],'Giảm ma sát thì giảm năng lượng hao phí.'],
-  hp:['NB','Khi động cơ điện kéo vật lên cao, năng lượng có ích là','phần năng lượng dùng để nâng vật lên.',['nhiệt năng làm nóng động cơ.','toàn bộ điện năng tiêu thụ.','năng lượng của tiếng ồn.'],'Mục đích sử dụng là nâng vật, phần còn lại là hao phí.']
+  hhp:['NB','Khi động cơ điện kéo vật lên cao, năng lượng có ích là','phần năng lượng dùng để nâng vật lên.',['nhiệt năng làm nóng động cơ.','toàn bộ điện năng tiêu thụ.','năng lượng của tiếng ồn.'],'Mục đích sử dụng là nâng vật, phần còn lại là hao phí.']
 });
 const H27=tich([200,400,500,600,800,1000,2000],[20,25,30,40,60,75,80,90]).map(([t,h])=>[t,h,t*h/100]);
 BT(27,{

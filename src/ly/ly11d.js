@@ -76,7 +76,7 @@ LT(23,'nd','TH','sự phụ thuộc của điện trở vào nhiệt độ',[
   ['Nguyên nhân gây ra điện trở của kim loại là sự cản trở chuyển động có hướng của electron bởi các ion ở nút mạng.','Nguyên nhân gây ra điện trở của kim loại là do trong kim loại không có electron dẫn.','Electron dẫn va chạm với các ion dương dao động ở nút mạng tinh thể.']]);
 HD(23,{
   ct:['NB',`Đặt hiệu điện thế ${U_} vào hai đầu vật dẫn có điện trở ${R_}. Cường độ dòng điện qua vật dẫn là`,`${I_} = ${fr(U_,R_)}.`,[`${I_} = ${U_+R_}.`,`${I_} = ${fr(R_,U_)}.`,`${I_} = ${fr(U_+'²',R_)}.`,`${I_} = ${fr(U_,R_+'²')}.`],'Định luật Ohm: I = U/R.'],
-  day:['NB',`Dây dẫn đồng chất dài ${L_}, tiết diện thẳng ${I('S')}, điện trở suất ${RO}. Điện trở của dây là`,`${R_} = ${RO}${fr(L_,I('S'))}.`,[`${R_} = ${RO}${fr(I('S'),L_)}.`,`${R_} = ${fr(L_,RO+I('S'))}.`,`${R_} = ${RO}${L_}${I('S')}.`],'R = ρl/S.'],
+  hday:['NB',`Dây dẫn đồng chất dài ${L_}, tiết diện thẳng ${I('S')}, điện trở suất ${RO}. Điện trở của dây là`,`${R_} = ${RO}${fr(L_,I('S'))}.`,[`${R_} = ${RO}${fr(I('S'),L_)}.`,`${R_} = ${fr(L_,RO+I('S'))}.`,`${R_} = ${RO}${L_}${I('S')}.`],'R = ρl/S.'],
   nhd:['NB',`Dây kim loại có điện trở ${R_+sub(0)} ở nhiệt độ ${t_+sub(0)}, hệ số nhiệt điện trở ${AL}. Điện trở của dây ở nhiệt độ ${t_} là`,`${R_} = ${R_+sub(0)}[1 + ${AL}(${t_} ${MINUS} ${t_+sub(0)})].`,[`${R_} = ${R_+sub(0)}[1 ${MINUS} ${AL}(${t_} ${MINUS} ${t_+sub(0)})].`,`${R_} = ${R_+sub(0)}${AL}(${t_} ${MINUS} ${t_+sub(0)}).`,`${R_} = ${R_+sub(0)} + ${AL}(${t_} ${MINUS} ${t_+sub(0)}).`],'Điện trở kim loại tăng theo nhiệt độ gần đúng theo hàm bậc nhất.'],
   ntc:['TH','Bộ phận cảm biến trong nhiệt kế điện tử thường dùng điện trở nhiệt vì điện trở của nó','thay đổi rõ rệt theo nhiệt độ.',['không phụ thuộc nhiệt độ.','luôn bằng 0 khi nhiệt độ tăng.','chỉ phụ thuộc hiệu điện thế.'],'Điện trở nhiệt có giá trị thay đổi nhiều khi nhiệt độ thay đổi, từ đó suy ra được nhiệt độ.']
 });
@@ -92,7 +92,7 @@ BT(23,{
 });
 const dtIU=(L,Um,ten)=>doThi({f:L.map(R=>u=>u/R),tm:Um*1.15,xm:Um*1.05,ym:Um/Math.min(...L)*1.08,y0:true,nx:'U (V)',ny:'I (A)',tx:[[Um/2,so(Um/2)],[Um,so(Um)]],ty:[...L.map(R=>[Um/R,so(Um/R)]),[0,'0']],diem:ten?L.map((R,i)=>[Um*.72,Um*.72/R,ten[i],i?14:-6]):[],w:300,h:165});
 NX(23,{
-  dtr:['TH',r=>{const [R,U]=r.pick([[5,10],[10,20],[4,8],[8,4],[20,10],[10,5],[12,6],[20,8],[5,4],[40,20]]);return{q:`Hình dưới là đường đặc trưng vôn – ampe của một điện trở.${dtIU([R],U)}Giá trị của điện trở là`,a:`${R} Ω.`,w:[`${so(1/R)} Ω.`,`${so(R*2)} Ω.`,`${so(R/2)} Ω.`,`${so(R+3)} Ω.`],s:`R = U/I = ${U}/${so(U/R)} = ${R} Ω.`}}],
+  dtr:['TH',r=>{const [R,U]=r.pick([[5,10],[10,20],[4,8],[8,4],[20,10],[10,5],[12,6],[20,8],[5,4],[40,20]]);return{q:`Hình dưới là đường đặc trưng vôn – ampe của một điện trở.${dtIU([R],U)}Giá trị của điện trở là`,a:`${R} Ω.`,w:[`${so(lam(1/R,3))} Ω.`,`${so(R*2)} Ω.`,`${so(R/2)} Ω.`,`${so(R+3)} Ω.`],s:`R = U/I = ${U}/${so(U/R)} = ${R} Ω.`}}],
   sost:['TH',r=>{const a=r.pick([5,10,20]),b=a*r.pick([2,2.5]);return{q:`Hình dưới là đường đặc trưng vôn – ampe của hai điện trở ${R_+sub(1)} (đường 1) và ${R_+sub(2)} (đường 2, nét đứt).${dtIU([a,b],10,['1','2'])}Kết luận nào sau đây đúng?`,a:`${R_+sub(1)} &lt; ${R_+sub(2)}.`,w:[`${R_+sub(1)} > ${R_+sub(2)}.`,`${R_+sub(1)} = ${R_+sub(2)}.`,`Cùng một hiệu điện thế, dòng điện qua ${R_+sub(2)} lớn hơn qua ${R_+sub(1)}.`],s:`Cùng U = 10 V: I₁ = ${so(10/a)} A lớn hơn I₂ = ${so(10/b)} A nên R₁ nhỏ hơn R₂. Đường càng dốc thì điện trở càng nhỏ.`}}],
   cat:['VD',r=>{const n=r.pick([2,3,4]);return{q:`Một dây dẫn đồng chất tiết diện đều có điện trở ${R_}. Cắt dây thành ${n} đoạn bằng nhau rồi mắc các đoạn đó song song với nhau. Điện trở của đoạn mạch là`,a:`${fr(R_,n*n)}.`,w:[`${fr(R_,n)}.`,`${n}${R_}.`,`${R_}.`,`${fr(R_,2*n*n)}.`],s:`Mỗi đoạn có điện trở R/${n}; ${n} đoạn song song: (R/${n})/${n} = R/${n*n}.`}}]
 });
@@ -101,14 +101,14 @@ const deDM=(a,b,c,U)=>`Cho đoạn mạch gồm ${R_+sub(1)} = ${a} Ω mắc n�
 const HH=RR.flatMap(([b,c,k])=>[2,3,4,6,8,10].flatMap(a=>[1,1.5,2,.5,3].map(J=>[a,b,c,k,J*(a+k),J]))).filter(([a,b,c,k,U,J])=>Number.isInteger(U)&&U<=48&&U>=6&&tk(J*k/b,J*k/c)&&b!==c);
 DB(23,{
   d1:['TH',r=>{const [R,U]=r.pick([[5,10],[10,20],[4,8],[20,10],[10,5],[12,6],[20,8]]);return{d:`Hình dưới là đường đặc trưng vôn – ampe của một dây dẫn kim loại ở nhiệt độ không đổi.${dtIU([R],U)}`,i:[
-    [`Điện trở của dây dẫn là ${R} Ω.`,`Điện trở của dây dẫn là ${so(1/R)} Ω.`,`R = U/I = ${U}/${so(U/R)} = ${R} Ω.`],
+    [`Điện trở của dây dẫn là ${R} Ω.`,`Điện trở của dây dẫn là ${so(lam(1/R,3))} Ω.`,`R = U/I = ${U}/${so(U/R)} = ${R} Ω.`],
     ['Cường độ dòng điện qua dây tỉ lệ thuận với hiệu điện thế giữa hai đầu dây.','Cường độ dòng điện qua dây tỉ lệ nghịch với hiệu điện thế giữa hai đầu dây.','Đồ thị là đường thẳng đi qua gốc toạ độ.'],
     [`Khi hiệu điện thế là ${so(1.5*U)} V thì cường độ dòng điện là ${so(1.5*U/R)} A.`,`Khi hiệu điện thế là ${so(1.5*U)} V thì cường độ dòng điện là ${so(U/R)} A.`,`I = U/R = ${so(1.5*U)}/${R} = ${so(1.5*U/R)} A.`],
     ['Nếu dây có điện trở lớn hơn thì đường đặc trưng nằm gần trục hiệu điện thế hơn.','Nếu dây có điện trở lớn hơn thì đường đặc trưng nằm gần trục cường độ dòng điện hơn.','Độ dốc của đồ thị I theo U bằng 1/R: R lớn thì đồ thị ít dốc.']]}}],
   d2:['VD',r=>{const [a,b,c,k,U,J]=r.pick(HH);return{d:deDM(a,b,c,U),i:[
     [`Điện trở tương đương của ${R_+sub(2)} và ${R_+sub(3)} là ${k} Ω.`,`Điện trở tương đương của ${R_+sub(2)} và ${R_+sub(3)} là ${b+c} Ω.`,`R₂₃ = ${b}·${c}/(${b} + ${c}) = ${k} Ω.`],
     [`Điện trở tương đương của đoạn mạch là ${a+k} Ω.`,`Điện trở tương đương của đoạn mạch là ${a+b+c} Ω.`,`R = R₁ + R₂₃ = ${a} + ${k} = ${a+k} Ω.`],
-    [`Cường độ dòng điện qua ${R_+sub(1)} là ${so(J)} A.`,`Cường độ dòng điện qua ${R_+sub(1)} là ${so(U/a)} A.`,`I₁ = I = U/R = ${so(U)}/${a+k} = ${so(J)} A.`],
+    [`Cường độ dòng điện qua ${R_+sub(1)} là ${so(J)} A.`,`Cường độ dòng điện qua ${R_+sub(1)} là ${so(lam(U/a,2))} A.`,`I₁ = I = U/R = ${so(U)}/${a+k} = ${so(J)} A.`],
     [`Hiệu điện thế giữa hai đầu ${R_+sub(2)} là ${so(J*k)} V.`,`Hiệu điện thế giữa hai đầu ${R_+sub(2)} là ${so(U)} V.`,`U₂ = IR₂₃ = ${so(J)}·${k} = ${so(J*k)} V.`]]}}]
 });
 TA(23,{
@@ -140,7 +140,7 @@ LT(24,'mk','TH','mạch điện kín gồm nguồn điện và điện trở m�
   ['Suất điện động của nguồn bằng tổng độ giảm thế ở mạch ngoài và mạch trong.','Suất điện động của nguồn luôn bằng độ giảm thế ở mạch trong.','ℰ = IR + Ir.']]);
 HD(24,{
   dn:['NB',`Gọi ${A_} là công của lực lạ làm dịch chuyển điện tích ${q_} > 0 bên trong nguồn điện từ cực âm đến cực dương. Suất điện động của nguồn là`,`${EE} = ${fr(A_,q_)}.`,[`${EE} = ${A_+q_}.`,`${EE} = ${fr(q_,A_)}.`,`${EE} = ${fr(A_,q_+'²')}.`],'Suất điện động bằng công của lực lạ khi dịch chuyển một đơn vị điện tích dương.'],
-  U:['NB',`Nguồn điện có suất điện động ${EE}, điện trở trong ${r_} đang phát dòng điện cường độ ${I_}. Hiệu điện thế giữa hai cực của nguồn là`,`${U_} = ${EE} ${MINUS} ${I_+r_}.`,[`${U_} = ${EE} + ${I_+r_}.`,`${U_} = ${I_+r_}.`,`${U_} = ${I_+r_} ${MINUS} ${EE}.`,`${U_} = ${fr(EE,I_+r_)}.`],'ℰ = U + Ir nên U = ℰ − Ir.'],
+  hU:['NB',`Nguồn điện có suất điện động ${EE}, điện trở trong ${r_} đang phát dòng điện cường độ ${I_}. Hiệu điện thế giữa hai cực của nguồn là`,`${U_} = ${EE} ${MINUS} ${I_+r_}.`,[`${U_} = ${EE} + ${I_+r_}.`,`${U_} = ${I_+r_}.`,`${U_} = ${I_+r_} ${MINUS} ${EE}.`,`${U_} = ${fr(EE,I_+r_)}.`],'ℰ = U + Ir nên U = ℰ − Ir.'],
   I:['NB',`Mạch điện kín gồm nguồn điện (${EE}, ${r_}) và điện trở mạch ngoài ${R_}. Cường độ dòng điện trong mạch là`,`${I_} = ${fr(EE,R_+' + '+r_)}.`,[`${I_} = ${fr(EE,R_)}.`,`${I_} = ${fr(EE,r_)}.`,`${I_} = ${EE}(${R_} + ${r_}).`,`${I_} = ${fr(EE,R_+' '+MINUS+' '+r_)}.`],'ℰ = I(R + r).'],
   cu:['TH','Một chiếc pin cũ khi chưa nối vào mạch vẫn có hiệu điện thế giữa hai cực gần 1,5 V nhưng khi lắp vào đèn pin thì đèn sáng rất yếu. Nguyên nhân chủ yếu là do','điện trở trong của pin đã tăng lên nhiều.',['suất điện động của pin đã bằng 0.','điện trở của bóng đèn đã giảm về 0.','pin cũ có điện trở trong bằng 0.'],'Pin cũ có r lớn nên I = ℰ/(R + r) nhỏ, độ giảm thế Ir trong pin lớn, đèn sáng yếu.']
 });
@@ -210,7 +210,7 @@ HD(25,{
 /* [P (W), U (V)] ghi trên dụng cụ */
 const DC=[['Một bóng đèn',60,220],['Một bàn là',1000,220],['Một ấm điện',1500,220],['Một nồi cơm điện',700,220],['Một bếp điện',1800,220],['Một máy sưởi',2000,220],['Một quạt sưởi',1200,220]];
 BT(25,{
-  W:['TH',r=>{const U=r.pick([6,9,12,24]),J=r.pick([.5,1,1.5,2]),p=r.pick([5,10,20,30]),W=U*J*p*60/1000;return{d:`Đặt hiệu điện thế ${U} V vào hai đầu một đoạn mạch thì cường độ dòng điện là ${so(J)} A.`,h:`năng lượng điện mà đoạn mạch tiêu thụ trong ${p} phút`,a:W,u:'kJ',w:[W/60,W/2,2*W,W*10],s:`W = UIt = ${U}·${so(J)}·${p*60} = ${so(W*1000)} J = ${so(W)} kJ.`}}],
+  W:['TH',r=>{const U=r.pick([6,9,12,24]),J=r.pick([.5,1,1.5,2]),p=r.pick([5,10,20,30]),W=U*J*p*60/1000;return{d:`Đặt hiệu điện thế ${U} V vào hai đầu một đoạn mạch thì cường độ dòng điện là ${so(J)} A.`,h:`năng lượng điện mà đoạn mạch tiêu thụ trong ${p} phút`,a:W,u:'kJ',w:[W/60,W/2,2*W,W*10],s:`W = UIt = ${U}·${so(J)}·${so(p*60)} = ${so(W*1000)} J = ${so(W)} kJ.`}}],
   P:['NB',r=>{const R=r.pick([2,4,5,8,10,20]),J=r.pick([.5,1,1.5,2,3]),P=R*J*J;return{d:`Cường độ dòng điện chạy qua điện trở ${R} Ω là ${so(J)} A.`,h:'công suất toả nhiệt của điện trở',a:P,u:'W',w:[R*J,R*R*J,2*P,P/2,R/J],s:`P = RI² = ${R}·${so(J)}² = ${so(P)} W.`}}],
   dmuc:['TH',r=>{const [P,U]=r.pick([[3,6],[6,12],[9,12],[12,12],[24,12],[36,12],[4.5,6],[18,6],[48,24],[24,24],[100,220],[40,220],[50,220]].filter(([P,U])=>tk(U*U/P)));return{d:`Một bóng đèn sợi đốt có ghi ${U} V – ${so(P)} W.`,h:'điện trở của bóng đèn khi sáng bình thường',a:U*U/P,u:'Ω',w:[P/U,U/P,U*U/P/2,2*U*U/P],s:`P = U²/R nên R = U²/P = ${U}²/${so(P)} = ${so(U*U/P)} Ω.`}}],
   kwh:['TH',r=>{const [ten,P]=r.pick(DC),h=r.pick([1,2,3,.5]),n=30,W=P*h*n/1000;return{d:`${ten} có công suất ${so(P)} W, mỗi ngày dùng ${so(h)} giờ.`,h:`năng lượng điện mà dụng cụ này tiêu thụ trong ${n} ngày`,a:W,u:'kW·h',w:[W/n,W*3.6,2*W,W/2],s:`W = Pt = ${so(P/1000)} kW·${so(h)} h·${n} = ${so(W)} kW·h.`}}],
@@ -225,7 +225,7 @@ NX(25,{
 });
 DB(25,{
   d1:['TH',r=>{const [P,U]=r.pick([[3,6],[6,12],[12,12],[24,12],[18,6],[24,24],[48,24]]),J=P/U,R=U/J;return{d:`Một bóng đèn sợi đốt có ghi ${U} V – ${P} W được mắc vào hiệu điện thế ${U} V.`,i:[
-    [`Cường độ dòng điện qua đèn là ${so(J)} A.`,`Cường độ dòng điện qua đèn là ${so(J===1?.5:1/J)} A.`,`I = P/U = ${P}/${U} = ${so(J)} A.`],
+    [`Cường độ dòng điện qua đèn là ${so(J)} A.`,`Cường độ dòng điện qua đèn là ${so(J===1?.5:lam(1/J,2))} A.`,`I = P/U = ${P}/${U} = ${so(J)} A.`],
     [`Điện trở của đèn khi đó là ${so(R)} Ω.`,`Điện trở của đèn khi đó là ${so(2*R)} Ω.`,`R = U²/P = ${U}²/${P} = ${so(R)} Ω.`],
     [`Năng lượng điện mà đèn tiêu thụ trong 10 phút là ${so(P*.6)} kJ.`,`Năng lượng điện mà đèn tiêu thụ trong 10 phút là ${so(P*.01)} kJ.`,`W = Pt = ${P}·600 = ${so(P*600)} J = ${so(P*.6)} kJ.`],
     [`Khi đèn được mắc vào hiệu điện thế ${U/2} V, đèn sáng yếu hơn bình thường.`,`Khi đèn được mắc vào hiệu điện thế ${U/2} V, đèn vẫn sáng bình thường.`,'Hiệu điện thế nhỏ hơn định mức nên công suất của đèn nhỏ hơn định mức.']]}}],

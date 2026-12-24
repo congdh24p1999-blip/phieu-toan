@@ -233,7 +233,7 @@ DB(23,{
     ['Dung dịch copper(II) sulfate dẫn điện.','Dung dịch copper(II) sulfate là chất cách điện.','Nếu nối thêm đèn vào mạch thì đèn sáng.'],
     ['Sau một thời gian, thỏi (2) được phủ một lớp đồng.','Sau một thời gian, thỏi (1) được phủ một lớp đồng.','Đồng bám vào thỏi than nối với cực âm.'],
     ['Thí nghiệm thể hiện tác dụng hoá học của dòng điện.','Thí nghiệm thể hiện tác dụng sinh lí của dòng điện.','Dòng điện tách đồng khỏi dung dịch muối.'],
-    ['Tác dụng này được ứng dụng trong mạ kim loại.','Tác dụng này được ứng dụng trong bàn là điện.','Bàn là dựa trên tác dụng nhiệt.']]})],
+    ['Tác dụng này được ứng dụng trong mạ kim loại.','Tác dụng này được ứng dụng trong bàn là điện.','Mạ kim loại: cho dòng điện qua dung dịch muối để kim loại bám vào vật nối với cực âm.','Bàn là dựa trên tác dụng nhiệt, không phải tác dụng hoá học.']]})],
   d2:['VD',()=>({d:'So sánh đèn dây tóc và đèn LED có độ sáng như nhau dùng trong gia đình.',i:[
     ['Đèn LED tiêu thụ ít điện năng hơn.','Đèn dây tóc tiêu thụ ít điện năng hơn.','Đèn LED ít hao phí do toả nhiệt.'],
     ['Đèn dây tóc khi sáng nóng hơn đèn LED.','Đèn LED khi sáng nóng hơn đèn dây tóc.','Dây tóc phải nóng tới hàng nghìn độ mới phát sáng.'],
@@ -243,7 +243,7 @@ DB(23,{
     ['Dòng điện qua cơ thể có thể làm các cơ co giật.','Dòng điện qua cơ thể chỉ làm da sáng lên.','Tác dụng sinh lí của dòng điện.'],
     ['Máy sốc tim dùng dòng điện trong thời gian rất ngắn để kích thích tim.','Máy sốc tim dùng dòng điện chạy liên tục nhiều giờ qua tim.','Mỗi lần sốc chỉ kéo dài phần nhỏ của giây.'],
     ['Khi thấy người bị điện giật phải ngắt nguồn điện trước.','Khi thấy người bị điện giật phải chạm tay kéo ra ngay.','Nếu chạm tay thì người cứu cũng có thể bị điện giật.'],
-    ['Khi sửa chữa điện cần ngắt nguồn điện và dùng dụng cụ cách điện.','Khi sửa chữa điện chỉ cần đứng trên nền nước là an toàn.','Nước dẫn điện, rất nguy hiểm.']]})]
+    ['Khi sửa chữa điện cần ngắt nguồn điện và dùng dụng cụ cách điện.','Khi sửa chữa điện chỉ cần đứng trên nền nước là an toàn.','Ngắt nguồn và cách điện thì không có dòng điện đi qua cơ thể.','Nước dẫn điện nên đứng trên nền nước càng nguy hiểm.']]})]
 });
 DEM(23,'dem','TH','tác dụng của dòng điện',[
   ['Nồi cơm điện hoạt động dựa trên tác dụng nhiệt.','Nồi cơm điện hoạt động dựa trên tác dụng hoá học.','Dây đốt toả nhiệt.'],
@@ -280,7 +280,7 @@ HD(24,{
   kh:['NB','Kí hiệu của cường độ dòng điện và hiệu điện thế lần lượt là',`${I_} và ${U_}.`,[`${U_} và ${I_}.`,`${R_} và ${I_}.`,`${U_} và ${R_}.`],'Cường độ dòng điện: I; hiệu điện thế: U.'],
   dc:['NB','Để đo hiệu điện thế giữa hai đầu bóng đèn, ta dùng','vôn kế mắc song song với bóng đèn.',['vôn kế mắc nối tiếp với bóng đèn.','ampe kế mắc song song với bóng đèn.','ampe kế mắc nối tiếp với bóng đèn.'],'Vôn kế đo hiệu điện thế, mắc song song.'],
   dct:['NB','Để đo cường độ dòng điện qua bóng đèn, ta dùng','ampe kế mắc nối tiếp với bóng đèn.',['ampe kế mắc song song với bóng đèn.','vôn kế mắc nối tiếp với bóng đèn.','vôn kế mắc song song với bóng đèn.'],'Ampe kế đo cường độ dòng điện, mắc nối tiếp.'],
-  pin:['TH','Trên vỏ một viên pin có ghi 1,5 V. Con số này cho biết','hiệu điện thế giữa hai cực của pin khi chưa mắc vào mạch là 1,5 V.',['cường độ dòng điện qua pin luôn là 1,5 A.','pin dùng được trong 1,5 giờ.','khối lượng của pin là 1,5 g.'],'V (vôn) là đơn vị của hiệu điện thế.'],
+  hpin:['TH','Trên vỏ một viên pin có ghi 1,5 V. Con số này cho biết','hiệu điện thế giữa hai cực của pin khi chưa mắc vào mạch là 1,5 V.',['cường độ dòng điện qua pin luôn là 1,5 A.','pin dùng được trong 1,5 giờ.','khối lượng của pin là 1,5 g.'],'V (vôn) là đơn vị của hiệu điện thế.'],
   manh:['TH','Cùng một bóng đèn dây tóc, khi cường độ dòng điện qua đèn tăng (không quá mức cho phép) thì đèn','sáng mạnh hơn.',['sáng yếu đi.','sáng như cũ.','tắt.'],'Dòng điện càng mạnh thì đèn càng sáng.'],
   anto:['TH','Cách làm nào sau đây <b>không</b> an toàn?','Cắm phích điện khi tay đang ướt.',['Ngắt cầu dao trước khi thay bóng đèn.','Dùng dây dẫn có vỏ bọc cách điện.','Thực hành với nguồn pin 3 V.'],'Tay ướt dễ dẫn điện vào cơ thể.'],
   ng:['TH','Dòng điện qua cơ thể người có cường độ từ khoảng 70 mA trở lên đi qua tim thì','rất nguy hiểm, có thể làm tim ngừng đập.',['không gây ảnh hưởng gì.','chỉ làm nóng nhẹ bàn tay.','giúp cơ thể khoẻ hơn.'],'Tác dụng sinh lí của dòng điện mạnh rất nguy hiểm.']
@@ -307,7 +307,7 @@ DB(24,{
     ['Khi mở công tắc thì ampe kế chỉ 0 A.',`Khi mở công tắc thì ampe kế vẫn chỉ ${so(I)} A.`,'Mạch hở thì không có dòng điện.']]}}],
   d2:['TH',()=>({d:'Trên một viên pin có ghi 1,5 V.',i:[
     ['1,5 V là hiệu điện thế giữa hai cực của pin khi chưa mắc vào mạch.','1,5 V là cường độ dòng điện do pin cung cấp.','Vôn là đơn vị của hiệu điện thế.'],
-    ['Có thể dùng vôn kế để kiểm tra giá trị này.','Có thể dùng ampe kế mắc trực tiếp vào hai cực để kiểm tra giá trị này.','Mắc ampe kế trực tiếp vào nguồn sẽ làm hỏng ampe kế.'],
+    ['Có thể dùng vôn kế để kiểm tra giá trị này.','Có thể dùng ampe kế mắc trực tiếp vào hai cực để kiểm tra giá trị này.','Mắc hai chốt vôn kế vào hai cực của pin, số chỉ là hiệu điện thế giữa hai cực.','Mắc ampe kế trực tiếp vào nguồn sẽ làm hỏng ampe kế.'],
     ['Viên pin này an toàn khi dùng cho học sinh thực hành.','Viên pin này gây điện giật chết người khi cầm trên tay.','1,5 V nhỏ hơn nhiều so với 40 V.'],
     ['Dùng hai pin như thế ghép nối tiếp thì đèn 3 V có thể sáng bình thường.','Dùng một pin như thế thì đèn 3 V sáng bình thường.','Hai pin nối tiếp có hiệu điện thế 3 V.']]})],
   d3:['VD',r=>{const [G,N,k]=r.pick([[3,30,12],[3,30,15],[1,20,8],[5,25,14],[6,30,21]]),q=G/N;return{d:`Một ampe kế có thang đo từ 0 đến ${G} A được chia thành ${N} khoảng bằng nhau. Kim ampe kế chỉ ở vạch thứ ${k} (không tính vạch 0).`,i:[

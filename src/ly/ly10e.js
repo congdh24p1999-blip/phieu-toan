@@ -75,7 +75,7 @@ LT(29,'ud','TH','ứng dụng của định luật bảo toàn động lượng'
 HD(29,{
   bth:['NB','Vật khối lượng m₁ chuyển động với vận tốc v₁ va chạm mềm với vật khối lượng m₂ đang đứng yên. Vận tốc của hai vật sau va chạm là',`${V_} = ${fr('m₁v₁','m₁ + m₂')}.`,[`${V_} = ${fr('m₁v₁','m₂')}.`,`${V_} = ${fr('(m₁ + m₂)v₁','m₁')}.`,`${V_} = ${fr('m₂v₁','m₁ + m₂')}.`],'m₁v₁ = (m₁ + m₂)v.'],
   he:['TH','Hệ nào sau đây có thể coi gần đúng là hệ kín theo phương ngang?','Hai viên bi va chạm trên mặt bàn nằm ngang rất nhẵn.',['Một viên bi lăn trên thảm rồi dừng lại.','Một ô tô đang tăng tốc trên đường.','Một chiếc xe đang phanh gấp.'],'Trọng lực và phản lực cân bằng, ma sát không đáng kể.'],
-  no:['TH','Một viên đạn đang nằm yên thì nổ thành hai mảnh. Ngay sau khi nổ, hai mảnh','bay theo hai hướng ngược nhau, có độ lớn động lượng bằng nhau.',['bay theo cùng một hướng.','luôn có tốc độ bằng nhau.','bay theo hai hướng vuông góc với nhau.'],'Tổng động lượng trước khi nổ bằng 0 nên p₁ + p₂ = 0.']
+  hno:['TH','Một viên đạn đang nằm yên thì nổ thành hai mảnh. Ngay sau khi nổ, hai mảnh','bay theo hai hướng ngược nhau, có độ lớn động lượng bằng nhau.',['bay theo cùng một hướng.','luôn có tốc độ bằng nhau.','bay theo hai hướng vuông góc với nhau.'],'Tổng động lượng trước khi nổ bằng 0 nên p₁ + p₂ = 0.']
 });
 const VM29=tich([1,2,3,4,5,.5],[1,2,3,4,5,.5],[2,3,4,5,6,8,10]).map(([a,b,v])=>[a,b,v,a*v/(a+b)]).filter(x=>tk(x[3])&&x[0]!==x[1]);
 BT(29,{
@@ -174,7 +174,7 @@ LT(31,'rd','TH','độ dịch chuyển góc, tốc độ và tốc độ góc',[
   ['Với cùng tốc độ góc, vật ở xa tâm quay hơn có tốc độ lớn hơn.','Với cùng tốc độ góc, vật ở xa tâm quay hơn có tốc độ nhỏ hơn.','v tỉ lệ thuận với r.'],
   ['Một radian là góc ở tâm chắn cung có độ dài bằng bán kính.','Một radian là góc ở tâm chắn cung có độ dài bằng đường kính.','θ = s/r = 1 khi s = r.']]);
 HD(31,{
-  om:['NB','Hệ thức liên hệ giữa tốc độ góc và chu kì trong chuyển động tròn đều là',`${OM} = ${fr('2π',T_)}.`,[`${OM} = 2π${T_}.`,`${OM} = ${fr(T_,'2π')}.`,`${OM} = ${fr('π',T_)}.`],'Trong một chu kì vật quét góc 2π rad.'],
+  hom:['NB','Hệ thức liên hệ giữa tốc độ góc và chu kì trong chuyển động tròn đều là',`${OM} = ${fr('2π',T_)}.`,[`${OM} = 2π${T_}.`,`${OM} = ${fr(T_,'2π')}.`,`${OM} = ${fr('π',T_)}.`],'Trong một chu kì vật quét góc 2π rad.'],
   vr:['NB','Hệ thức liên hệ giữa tốc độ và tốc độ góc trong chuyển động tròn đều là',`${V_} = ${OM}${r_}.`,[`${V_} = ${fr(OM,r_)}.`,`${V_} = ${OM}${r_}${sup(2)}.`,`${V_} = ${fr(r_,OM)}.`],'s = θr nên v = ωr.'],
   tw:['TH',`Vật M chuyển động tròn đều quanh tâm O như hình vẽ.${hinhTron(50,[[140,'(1)'],[230,'(2)'],[50,'(3)'],[185,'(4)']])}Mũi tên nào có thể biểu diễn vận tốc của vật?`,'Mũi tên (1).',['Mũi tên (2).','Mũi tên (3).','Mũi tên (4).'],'Vận tốc có phương tiếp tuyến, vuông góc với bán kính OM.']
 });
@@ -229,8 +229,8 @@ LT(32,'tt','TH','lực hướng tâm trong thực tế',[
   ['Khi buộc vật vào dây và quay trong mặt phẳng ngang nhẵn, lực căng dây là lực hướng tâm.','Khi buộc vật vào dây và quay trong mặt phẳng ngang nhẵn, trọng lực là lực hướng tâm.','Trọng lực cân bằng với phản lực của mặt phẳng.'],
   ['Khi dây đứt, vật đang chuyển động tròn sẽ văng theo phương tiếp tuyến.','Khi dây đứt, vật đang chuyển động tròn sẽ văng theo phương bán kính ra xa tâm.','Không còn lực hướng tâm, vật giữ nguyên vận tốc theo quán tính.']]);
 HD(32,{
-  a:['NB','Công thức nào sau đây tính độ lớn gia tốc hướng tâm?',`${AHT} = ${fr(V_+sup(2),r_)}.`,[`${AHT} = ${fr(V_,r_)}.`,`${AHT} = ${V_}${sup(2)}${r_}.`,`${AHT} = ${fr(OM+sup(2),r_)}.`],'aht = v²/r = ω²r.'],
-  F:['NB','Công thức nào sau đây tính độ lớn lực hướng tâm?',`${FHT} = ${M_}${OM}${sup(2)}${r_}.`,[`${FHT} = ${M_}${OM}${r_}.`,`${FHT} = ${M_}${V_}${r_}.`,`${FHT} = ${fr(M_+OM+sup(2),r_)}.`],'F = maht = mv²/r = mω²r.'],
+  hct:['NB','Công thức nào sau đây tính độ lớn gia tốc hướng tâm?',`${AHT} = ${fr(V_+sup(2),r_)}.`,[`${AHT} = ${fr(V_,r_)}.`,`${AHT} = ${V_}${sup(2)}${r_}.`,`${AHT} = ${fr(OM+sup(2),r_)}.`],'aht = v²/r = ω²r.'],
+  hFht:['NB','Công thức nào sau đây tính độ lớn lực hướng tâm?',`${FHT} = ${M_}${OM}${sup(2)}${r_}.`,[`${FHT} = ${M_}${OM}${r_}.`,`${FHT} = ${M_}${V_}${r_}.`,`${FHT} = ${fr(M_+OM+sup(2),r_)}.`],'F = maht = mv²/r = mω²r.'],
   hv:['TH',`Vật M chuyển động tròn đều quanh tâm O theo chiều ngược kim đồng hồ.${hinhTron(50,[[140,'(1)'],[230,'(2)'],[50,'(3)'],[320,'(4)']])}Mũi tên biểu diễn gia tốc của vật là`,'mũi tên (2).',['mũi tên (1).','mũi tên (3).','mũi tên (4).'],'Gia tốc hướng vào tâm O.']
 });
 const HT32=tich([1,2,3,4,5,6,10,15,20],[.5,1,2,4,5,10,20,50,100]).map(([v,R])=>[v,R,v*v/R]).filter(x=>tk(x[2])&&x[2]>=.2&&x[2]<=40&&x[0]!==x[1]&&x[0]*2!==x[1]*1&&(x[1]>=10)===(x[0]>=5));

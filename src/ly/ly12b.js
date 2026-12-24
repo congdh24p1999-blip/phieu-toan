@@ -294,11 +294,11 @@ DB(13,{
   d2:['VD',r=>{const [V,p,a]=r.pick(tich([10,20,40],[100,120,150],[27])),v=r.pick([4,5]),n=V*(p-1)/v;return{d:`Bình thép thể tích ${V} lít chứa khí helium ở áp suất ${p} atm, nhiệt độ 27 °C, dùng để bơm bóng bay. Mỗi quả bóng khi bơm xong có thể tích ${v} lít, áp suất 1 atm. Coi nhiệt độ không đổi.`,i:[
     [`Nếu ở áp suất 1 atm và 27 °C thì lượng khí trong bình có thể tích ${so(V*p)} lít.`,`Nếu ở áp suất 1 atm và 27 °C thì lượng khí trong bình có thể tích ${V} lít.`,`V' = pV/1 = ${p}·${V} = ${so(V*p)} lít.`],
     ['Khi áp suất trong bình giảm đến 1 atm thì khí không tự ra khỏi bình nữa.','Khí tự ra khỏi bình cho đến khi trong bình không còn phân tử khí nào.','Áp suất trong bình bằng áp suất trong bóng thì khí ngừng ra.'],
-    [`Số bóng bơm được nhiều nhất là ${Math.floor(n+1e-9)} quả.`,`Số bóng bơm được nhiều nhất là ${V*p/v+10} quả.`,`(${so(V*p)} − ${V})/${v} = ${so(n)} nên bơm được ${Math.floor(n+1e-9)} quả.`],
+    [`Số bóng bơm được nhiều nhất là ${so(Math.floor(n+1e-9))} quả.`,`Số bóng bơm được nhiều nhất là ${so(V*p/v+10)} quả.`,`(${so(V*p)} − ${V})/${v} = ${so(n)} nên bơm được ${so(Math.floor(n+1e-9))} quả.`],
     ['Để bình ngoài nắng nóng thì áp suất khí trong bình tăng.','Để bình ngoài nắng nóng thì áp suất khí trong bình giảm.','Thể tích không đổi, T tăng thì p tăng.']]}}]
 });
 TA(13,{
-  t1:['VD',r=>{const [p,V,T,k,m]=r.pick(tich([1,2],[2,3,4],[300,200,250],[2,3],[1.5,2]));return{d:`Một khối khí lí tưởng ở trạng thái 1 có ${p1} = ${p} atm, ${V1t} = ${V} lít, ${T1t} = ${T} K. Khí được đun nóng đẳng áp đến trạng thái 2 có thể tích ${so(V*k)} lít, sau đó nén đẳng nhiệt đến trạng thái 3 có thể tích ${so(V*k/m)} lít.`,p:[
+  t1:['VD',r=>{const [p,V,T,k,m]=r.pick(tich([1,2],[2,3,4],[300,200,250],[2,3],[1.5,2]).filter(([p,V,T,k,m])=>tk(V*k/m)));return{d:`Một khối khí lí tưởng ở trạng thái 1 có ${p1} = ${p} atm, ${V1t} = ${V} lít, ${T1t} = ${T} K. Khí được đun nóng đẳng áp đến trạng thái 2 có thể tích ${so(V*k)} lít, sau đó nén đẳng nhiệt đến trạng thái 3 có thể tích ${so(V*k/m)} lít.`,p:[
     ['Tính nhiệt độ của khí ở trạng thái 2.',[[`Đẳng áp: T₂ = T₁V₂/V₁`,.25],[`T₂ = ${T}·${so(V*k)}/${V} = ${so(T*k)} K`,.25]]],
     ['Tính áp suất của khí ở trạng thái 3.',[['Đẳng nhiệt: p₃ = p₂V₂/V₃',.25],[`p₃ = ${p}·${so(V*k)}/${so(V*k/m)} = ${so(p*m)} atm`,.25]]]]}}],
   t2:['VDC',r=>{const [V,p,a,b,m]=r.pick(tich([10,20,40],[50,60,80,100],[27],[17,7,12]).map(([V,p,a,b])=>[V,p,a,b,r.pick([.2,.25,.5])]));const n=p*101*V/8.31/300,q=p*(1-m)*(b+273)/300;return{d:`Bình thể tích ${V} lít chứa khí nitrogen (khối lượng mol 28 g/mol) ở áp suất ${p}·1,01·${mu(5)} Pa (${p} atm) và nhiệt độ 27 °C. Sau một thời gian sử dụng, ${so(m*100)}% lượng khí đã được lấy ra và nhiệt độ của khí còn lại là ${b} °C. Lấy ${cR}, ${cTK}.`,p:[
