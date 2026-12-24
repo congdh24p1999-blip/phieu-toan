@@ -46,8 +46,9 @@ Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đ�
 | `../tools/ghep-ly.js` | Ghép trang Vật lí: lấy phần hàm chung của `core1.js`, `core2.js`, `core3.js`, `core9ws.js` (bỏ dạng Toán), thêm `ly/`, đổi nhãn trong `head.html`. Ra `core-ly.js` và `../vat-li.html`. Các bộ kiểm tra dùng cho Vật lí bằng biến môi trường `CORE=core-ly.js`. File dùng chung (`ui.js`, `mx.js`, `docx.js`, `online.js`, `site.js`) đọc khác biệt giữa hai môn ở `MON` (đầu `mx.js`) |
 | `mon-nen.js`, `../tools/ghep-mon.js` | Phần dùng chung của trang Vật lí và Hoá học: cách khai báo dạng câu `LT/DEM/CH/PL/NX/BT/DB/TA` (mô tả ở đầu file), viết số, sinh phương án nhiễu; và cách ghép một trang môn. Thêm môn mới: viết `tools/ghep-<môn>.js` gọi `ghep-mon.js` |
 | `hoa/hoa-nen.js` | Trang Hoá học (`../hoa-hoc.html`): tên bài, viết công thức và phương trình (`H2SO4`, `SO4^2-`, `->{t°}`), nguyên tử khối, hình (sơ đồ enthalpy, ô orbital, biểu đồ cột, đồ thị nồng độ, vòng benzene, pin Galvani) |
+| `hoa/hoa6*.js`, `hoa/hoa7*.js`, `hoa/hoa8*.js` | Phần Hoá học của Khoa học tự nhiên 6 (Bài 9 – 17), 7 (Bài 2 – 7), 8 (Bài 1 – 12), mã dạng `h<lớp>-<bài>-…`; lớp 6, 7 chỉ có đề học kì I; khoá đề lớp 8 không có số lớp (`gk1` … `ck2`) |
 | `hoa/hoa9*.js`, `hoa/hoa10*.js`, `hoa/hoa11*.js`, `hoa/hoa12*.js` | Dạng câu phần Hoá học của Khoa học tự nhiên 9 (Bài 18 – 35), Hoá học 10 (Bài 1 – 23), 11 (Bài 1 – 25), 12 (Bài 1 – 30), mã dạng `h<lớp>-<bài>-…`; hậu tố bắt đầu bằng `tn` là câu về thí nghiệm. Bài ôn tập lấy câu của các bài trong chương |
-| `hoa/hoa-khung.js`, `hoa/hoa-yccd.js` | Khung đề Hoá học (`9gk1` … `12ck2`) và yêu cầu cần đạt theo bài |
+| `hoa/hoa-khung.js`, `hoa/hoa-yccd.js` | Khung đề Hoá học (`6gk1` … `12ck2`) và yêu cầu cần đạt theo bài |
 | `../tools/kiem-tra-hoa.js` | Kiểm tra riêng cho Hoá: phương trình cân bằng nguyên tố và điện tích (phương trình viết bằng `-->` thì bỏ qua), số dạng tối thiểu mỗi bài. Các bộ kiểm tra chung chạy với `CORE=core-hoa.js` |
 | `core1.js`, `core2.js` | Hàm dùng chung (số, đa thức, định dạng), Toán 8 học kì I |
 | `core11*.js` | Toán 11 (`core11k.js`: câu vận dụng cao bổ sung) |

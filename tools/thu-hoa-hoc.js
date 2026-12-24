@@ -1,4 +1,4 @@
-/* Thử trang Hoá học (hoa-hoc.html) qua trình duyệt thật: bốn lớp 9 – 12: đề bốn kì × ba độ khó × hai cấu trúc, phiếu từng bài, Word, in A4,
+/* Thử trang Hoá học (hoa-hoc.html) qua trình duyệt thật: các lớp 6 – 12: đề bốn kì (lớp 6, 7 chỉ học kì I) × ba độ khó × hai cấu trúc, phiếu từng bài, Word, in A4,
    link mở sẵn, làm bài online, điện thoại; không còn chữ của trang Toán lọt sang đề.
    Chạy: node tools/thu-hoa-hoc.js   (sau src/build.sh). Ảnh, PDF, Word lưu ở src/out/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs');
@@ -20,25 +20,25 @@ const les=(pg,l)=>pg.evaluate(l=>{document.querySelectorAll('#lesBox input').for
   const br=await chromium.launch(),ctx=await br.newContext({viewport:{width:1300,height:1000},acceptDownloads:true}),pg=await ctx.newPage();
   const errs=[];const nghe=p=>{p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/net::|Failed to load resource/.test(m.text()))errs.push(m.text())})};nghe(pg);
   await pg.goto(PAGE);await pg.waitForTimeout(500);
-  for(const g of [9,10,11,12]){
-  const MONG=g===9?'KHTN (PHẦN HOÁ HỌC)':'HOÁ HỌC';
+  for(const g of [6,7,8,9,10,11,12]){
+  const MONG=g<10?'KHTN (PHẦN HOÁ HỌC)':'HOÁ HỌC';
   await setRadio(pg,'mode','exam');if(!await setRadio(pg,'grade',g))fail('thiếu lớp '+g);await pg.waitForTimeout(200);
   console.log('Lớp '+g+': đề kiểm tra');
-  for(const [t,ten] of [['gk1','GIỮA HỌC KÌ I'],['ck1','CUỐI HỌC KÌ I'],['gk2','GIỮA HỌC KÌ II'],['ck2','CUỐI HỌC KÌ II']])for(const [s,n] of [['chuan',21],['tn',28]])for(const d of ['co_ban','chuan','nang_cao']){
+  for(const [t,ten] of [['gk1','GIỮA HỌC KÌ I'],['ck1','CUỐI HỌC KÌ I'],['gk2','GIỮA HỌC KÌ II'],['ck2','CUỐI HỌC KÌ II']])if(g>7||t.endsWith('1'))for(const [s,n] of [['chuan',21],['tn',28]])for(const d of ['co_ban','chuan','nang_cao']){
     if(!await setRadio(pg,'term',t))fail('thiếu kì '+t);await pg.selectOption('#struct',s);await setRadio(pg,'diff',d);await pg.waitForTimeout(200);
     const r=await pg.evaluate(()=>({q:document.querySelectorAll('#examOut .q').length,t:document.querySelector('#examOut').textContent,k:document.querySelector('#keyOut').textContent,mx:document.querySelectorAll('#mxOut table').length,m:document.querySelector('#mxOut').textContent}));
     if(r.q!==n||!r.t.includes(ten)||!r.t.includes('MÔN: '+MONG+' – LỚP '+g)||r.k.length<400||r.mx<2)fail(`đề ${g}${t} ${s} ${d}: ${r.q} câu, ${r.mx} bảng`);
     for(const [ten2,x] of [['đề',r.t],['đáp án',r.k],['ma trận',r.m]]){if(/Toán|TOÁN|Vật lí|VẬT LÍ|undefined|NaN(?!O)|\[object/.test(x))fail(`${ten2} ${g}${t} ${s} ${d}: lọt "${x.match(/.{20}(Toán|TOÁN|undefined|NaN(?!O)|\[object).{10}/)?.[0]}"`)}
     if(s==='chuan'){await pg.click('#tabExam');console.log('  ',g,t,s,d,await pdf(pg,`hoa${g}-de-${t}-${d}`),'trang A4')}
   }
-  for(const t of ['tn'])if(await setRadio(pg,'term',t))fail('chưa có kì '+t+' mà vẫn chọn được');
+  for(const t of g<8?['tn','gk2','ck2']:['tn'])if(await setRadio(pg,'term',t))fail('chưa có kì '+t+' mà vẫn chọn được');
   await setRadio(pg,'term','ck1');await pg.selectOption('#struct','chuan');await setRadio(pg,'diff','chuan');await pg.waitForTimeout(200);
   await word(pg,'wordExam','đề');await word(pg,'wordKey','đáp án');await word(pg,'wordMx','ma trận');
   await pg.click('#tabExam');await pg.screenshot({path:path.join(OUT,`hoa${g}-de.png`)});
   console.log('Lớp '+g+': phiếu bài tập');
   await setRadio(pg,'mode','ws');await setRadio(pg,'wsn',10);await pg.waitForTimeout(200);
-  const L=await pg.evaluate(()=>[...document.querySelectorAll('#lesBox input')].map(e=>e.value));if(L.length!==({9:18,10:23,11:25,12:30})[g])fail(`số bài lớp ${g}: ${L.length}`);
-  {const t=await pg.evaluate(()=>document.querySelector('#lesBox').innerText);if(!({9:/Chương VI\. Kim loại/,10:/Chương 1\. Cấu tạo nguyên tử/,11:/Chương 1\. Cân bằng hoá học/,12:/Chương 1\. Ester – Lipid/})[g].test(t)||!({9:/Chương X\./,10:/Chương 7\./,11:/Chương 6\./,12:/Chương 8\./})[g].test(t)||/lượng giác|Cấp số|dao động/i.test(t))fail('tên chương ở mục chọn bài: '+t.slice(0,120))}
+  const L=await pg.evaluate(()=>[...document.querySelectorAll('#lesBox input')].map(e=>e.value));if(L.length!==({6:9,7:6,8:12,9:18,10:23,11:25,12:30})[g])fail(`số bài lớp ${g}: ${L.length}`);
+  {const t=await pg.evaluate(()=>document.querySelector('#lesBox').innerText);if(!({6:/Chương II\. Chất quanh ta/,7:/Chương I\. Nguyên tử/,8:/Chương I\. Phản ứng hoá học/,9:/Chương VI\. Kim loại/,10:/Chương 1\. Cấu tạo nguyên tử/,11:/Chương 1\. Cân bằng hoá học/,12:/Chương 1\. Ester – Lipid/})[g].test(t)||!({6:/Chương IV\./,7:/Chương II\./,8:/Chương II\./,9:/Chương X\./,10:/Chương 7\./,11:/Chương 6\./,12:/Chương 8\./})[g].test(t)||/lượng giác|Cấp số|dao động/i.test(t))fail('tên chương ở mục chọn bài: '+t.slice(0,120))}
   let nt=[];for(const l of L){const n=await les(pg,l);if(n<10)fail(`phiếu bài ${l}: ${n} câu`);nt.push(await pdf(pg,`hoa${g}-phieu-${l}`))}console.log('   phiếu 10 câu, số trang A4 theo bài:',nt.join(' '));
   await word(pg,'wordExam','phiếu');await word(pg,'wordKey','đáp án phiếu');await pg.screenshot({path:path.join(OUT,`hoa${g}-phieu.png`)});
   }
