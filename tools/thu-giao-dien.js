@@ -92,10 +92,13 @@ async function word(pg,id,label){
 
   console.log('Kì theo ngày, link mở sẵn đề, lối tắt bộ đề ôn');
   {
+    /* phần này kiểm tra lựa chọn được giữ sau khi tải lại, nên mở qua http như trang thật: với file://, Chromium có lúc làm mất localStorage, sessionStorage khi tải lại trang */
+    const GOC=path.resolve(__dirname,'..'),sv=require('http').createServer((q,r)=>{const f=path.join(GOC,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png'})[path.extname(f)]||'application/octet-stream'});r.end(b)})});
+    await new Promise(ok=>sv.listen(0,'127.0.0.1',ok));sv.unref();const TRANG=`http://127.0.0.1:${sv.address().port}/index.html`;
     const mo=async(q,o={})=>{const c=await br.newContext({viewport:{width:1300,height:1000}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
       await p.clock.setFixedTime(new Date((o.ngay||'2026-12-22')+'T10:00:00'));
       if(o.luu)await p.addInitScript(s=>{if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('xuong-de-thi-v1',s)}},JSON.stringify(o.luu));
-      await p.goto(PAGE+q);await p.waitForTimeout(500);return p};
+      await p.goto(TRANG+q);await p.waitForTimeout(500);return p};
     const xem=p=>p.evaluate(()=>({g:state.grade,k:state.kind,d:state.diff,s:state.struct,c:state.code,nv:state.nv,m:state.mode,w:state.mode==='ws'?wsSel().join('.')+'/'+state.wsn+'/'+state.wsk:'',term:(document.querySelector('input[name=term]:checked')||{}).value,q:location.search,sc:state.school}));
     const dung=(ten,r,w)=>{for(const k in w)if(r[k]!==w[k])fail(`${ten}: ${k} = ${r[k]}, cần ${w[k]}`)};
     for(const [ngay,k] of [['2026-08-01','gk1'],['2026-11-14','gk1'],['2026-11-15','ck1'],['2027-01-17','ck1'],['2027-01-18','gk2'],['2027-03-31','gk2'],['2027-04-01','ck2'],['2027-07-31','ck2']]){
