@@ -9,25 +9,34 @@
      BT(b, {hậu tố:[mức, r=>({d, h, a, u, w, s, tr, k})]})              bài toán có đáp số → nhiều lựa chọn và trả lời ngắn
         d dữ kiện, h đại lượng cần tìm, a đáp số, u đơn vị, w nhiễu, s lời giải, tr số chữ số thập phân cần làm tròn, k tự kiểm
      DB(b, {hậu tố:[mức, r=>({d, i:[[đúng, sai, giải thích] × 4], k})]}) câu Đúng – Sai có số liệu
+     DEM(b, hậu tố, mức, chủ đề, [[câu đúng, câu sai, giải thích], …])  trả lời ngắn: đếm số phát biểu đúng trong 5 phát biểu
      TA(b, {hậu tố:[mức, r=>({d, p:[[câu hỏi, [[bước, điểm], …]], …], k})]}) tự luận 1 điểm
    ================================================================ */
 /* ---- Phần của môn Toán mà bộ máy chung nhắc tới nhưng trang Vật lí không dùng ---- */
 const TH_KI={},TH_KIT={},TH_CHU={},TH_CHB={},TH_DE={},thKhung=()=>({}),thCh=()=>1,thHK=()=>1;
 const LES_CH_END={},chMaTran=q=>q.ch;
 
-/* ---- Tên bài, nhóm bài (SGK Vật lí 11, Kết nối tri thức với cuộc sống) ---- */
+/* ---- Tên bài, nhóm bài (SGK Vật lí 11, Vật lí 12, Kết nối tri thức với cuộc sống) ---- */
 const LESSON_TITLES={11:{1:'Dao động điều hoà',2:'Mô tả dao động điều hoà',3:'Vận tốc, gia tốc trong dao động điều hoà',4:'Bài tập về dao động điều hoà',
   5:'Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà',6:'Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng',7:'Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà',
   8:'Mô tả sóng',9:'Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ',10:'Thực hành: Đo tần số của sóng âm',11:'Sóng điện từ',12:'Giao thoa sóng',13:'Sóng dừng',14:'Bài tập về sóng',15:'Thực hành: Đo tốc độ truyền âm',
   16:'Lực tương tác giữa hai điện tích',17:'Khái niệm điện trường',18:'Điện trường đều',19:'Thế năng điện',20:'Điện thế',21:'Tụ điện',
-  22:'Cường độ dòng điện',23:'Điện trở. Định luật Ohm',24:'Nguồn điện',25:'Năng lượng và công suất điện',26:'Thực hành: Đo suất điện động và điện trở trong của pin điện hoá'}};
+  22:'Cường độ dòng điện',23:'Điện trở. Định luật Ohm',24:'Nguồn điện',25:'Năng lượng và công suất điện',26:'Thực hành: Đo suất điện động và điện trở trong của pin điện hoá'},
+ 12:{1:'Cấu trúc của chất. Sự chuyển thể',2:'Nội năng. Định luật I của nhiệt động lực học',3:'Nhiệt độ. Thang nhiệt độ – nhiệt kế',4:'Nhiệt dung riêng',5:'Nhiệt nóng chảy riêng',6:'Nhiệt hoá hơi riêng',7:'Bài tập về vật lí nhiệt',
+  8:'Mô hình động học phân tử chất khí',9:'Định luật Boyle',10:'Định luật Charles',11:'Phương trình trạng thái của khí lí tưởng',12:'Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ',13:'Bài tập về khí lí tưởng',
+  14:'Từ trường',15:'Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ',16:'Từ thông. Hiện tượng cảm ứng điện từ',17:'Máy phát điện xoay chiều',18:'Ứng dụng hiện tượng cảm ứng điện từ',19:'Điện từ trường. Mô hình sóng điện từ',20:'Bài tập về từ trường',
+  21:'Cấu trúc hạt nhân',22:'Phản ứng hạt nhân và năng lượng liên kết',23:'Hiện tượng phóng xạ',24:'Công nghiệp hạt nhân',25:'Bài tập về vật lí hạt nhân'}};
 /* Mỗi chương chia hai nhóm bài để đề phủ đều nội dung */
 const CHL={1:'Chương I. Dao động (Bài 1 – 4)',2:'Chương I. Dao động (Bài 5 – 7)',3:'Chương II. Sóng (Bài 8 – 11)',4:'Chương II. Sóng (Bài 12 – 15)',
   5:'Chương III. Điện trường (Bài 16 – 18)',6:'Chương III. Điện trường (Bài 19 – 21)',7:'Chương IV. Dòng điện. Mạch điện (Bài 22 – 24)',8:'Chương IV. Dòng điện. Mạch điện (Bài 25 – 26)'};
-const lNhom=b=>b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
+const CHL12={1:'Chương I. Vật lí nhiệt (Bài 1 – 3)',2:'Chương I. Vật lí nhiệt (Bài 4 – 7)',3:'Chương II. Khí lí tưởng (Bài 8 – 10)',4:'Chương II. Khí lí tưởng (Bài 11 – 13)',
+  5:'Chương III. Từ trường (Bài 14 – 16)',6:'Chương III. Từ trường (Bài 17 – 20)',7:'Chương IV. Vật lí hạt nhân (Bài 21 – 22)',8:'Chương IV. Vật lí hạt nhân (Bài 23 – 25)'};
+/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12 (các file ghép theo thứ tự tên) */
+let LY_G=11;
+const lNhom=b=>LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
 
 /* ---- Viết số, đơn vị, biểu thức ---- */
-const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(s))s=Math.abs(t).toFixed(12).replace(/0+$/,'').replace(/\.$/,'');return(t<0?MINUS:'')+s.replace('.',',').replace(/^(\d+)(\d{3})(?=,|$)/,'$1&nbsp;$2')};
+const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(s))s=Math.abs(t).toFixed(12).replace(/0+$/,'').replace(/\.$/,'');return(t<0?MINUS:'')+s.replace('.',',').replace(/^\d{4,}/,m=>m.replace(/\B(?=(\d{3})+$)/g,'&nbsp;'))};
 const lam=(x,n)=>{const p=10**n;return Math.round((x+Number.EPSILON*Math.sign(x))*p)/p};
 const mu10=(a,n)=>`${a===1?'':so(a)+'·'}10${sup(n<0?MINUS+(-n):n)}`;
 const gan=(a,b,e=1e-6)=>Math.abs(a-b)<=e*Math.max(1e-12,Math.abs(a),Math.abs(b));
@@ -51,7 +60,7 @@ const TRON=['hàng đơn vị','hàng phần mười','hàng phần trăm','hàn
 /* ---- Đăng kí ---- */
 function lreg(kind,b,suf,lv,gen,grp,ex){
   const les=[].concat(b);
-  reg(kind,`l11-${les[0]}-${suf}`,lNhom(les[0]),lv,gen,{g:11,les,hk:les[0]>15?2:1,gw:true,grp:grp||`l11-${les[0]}-${suf}`,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
+  reg(kind,`l${LY_G}-${les[0]}-${suf}`,lNhom(les[0]),lv,gen,{g:LY_G,les,hk:les[0]>(LY_G===12?13:15)?2:1,gw:true,grp:grp||`l${LY_G}-${les[0]}-${suf}`,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
 }
 /* nhiễu dạng số: lấy theo thứ tự, bỏ giá trị trùng hoặc quá sát đáp số, thiếu thì thêm bội của đáp số */
 function lNhieu(r,a,w,am,tr){
@@ -62,7 +71,7 @@ function lNhieu(r,a,w,am,tr){
 }
 function BT(b,o){
   for(const [suf,[lv,f,only]] of Object.entries(o)){
-    const L=[].concat(lv),id=`l11-${[].concat(b)[0]}-${suf}`,f0=r=>{const q=f(r);if(q.tr!=null&&gan(lam(q.a,q.tr),q.a))q.tr=null;return q}; /* đáp số vừa khít thì không nhắc làm tròn */
+    const L=[].concat(lv),id=`l${LY_G}-${[].concat(b)[0]}-${suf}`,f0=r=>{const q=f(r);if(q.tr!=null&&gan(lam(q.a,q.tr),q.a))q.tr=null;return q}; /* đáp số vừa khít thì không nhắc làm tròn */
     if(only!=='tln')lreg('nlc',b,suf,L[0],r=>{const q=f0(r),a=q.tr!=null?lam(q.a,q.tr):q.a,w=lNhieu(r,a,q.w,q.am,q.tr);
       const all=[a,...w].sort((x,y)=>x-y);
       return{kind:'nlc',stem:`${q.d} ${q.nq||hoa1(q.h)+(q.tr!=null?' xấp xỉ bằng':' là')}`,opts:all.map(x=>DV(x,q.u)),ans:all.indexOf(a),fixed:true,sol:q.s,chk:q.k}},id);
@@ -73,11 +82,14 @@ function BT(b,o){
 function NX(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('nlc',b,suf,lv,r=>{const q=f(r);return mkTxt(r,{stem:q.q,correct:q.a,wrongs:q.w,sol:q.s,chk:q.k})})}
 function HD(b,o){for(const [suf,[lv,q,a,w,s]] of Object.entries(o))lreg('nlc',b,suf,lv,r=>mkTxt(r,{stem:q,correct:a,wrongs:r.shuffle(w),sol:s}))}
 function LT(b,suf,lv,cd,P){
-  const id=`l11-${[].concat(b)[0]}-${suf}`;
+  const id=`l${LY_G}-${[].concat(b)[0]}-${suf}`;
   lreg('nlc',b,suf+'d',lv,r=>{const L=r.shuffle(P);return mkTxt(r,{stem:`Phát biểu nào sau đây về ${cd} là <b>đúng</b>?`,correct:L[0][0],wrongs:L.slice(1).map(p=>p[1]),sol:L[0][2]})},id);
   lreg('nlc',b,suf+'s',lv,r=>{const L=r.shuffle(P);return mkTxt(r,{stem:`Phát biểu nào sau đây về ${cd} là <b>sai</b>?`,correct:L[0][1],wrongs:L.slice(1).map(p=>p[0]),sol:L[0][2]})},id);
   lreg('ds',b,suf+'ds',lv,r=>mkDS(r,{stem:`Xét tính đúng, sai của các phát biểu sau về ${cd}:`,items:r.shuffle(P).slice(0,4).map(([t,f,why])=>({t,f,why}))}),id);
 }
+/* Trả lời ngắn cho bài nặng lí thuyết: đếm số phát biểu đúng trong 5 phát biểu (P như LT) */
+function DEM(b,suf,lv,cd,P){lreg('tln',b,suf,lv,r=>{const L=r.shuffle(P).slice(0,5),n=r.int(1,4),D=r.shuffle([0,1,2,3,4]).slice(0,n);
+  return{kind:'tln',stem:`Cho các phát biểu sau về ${cd}:${L.map((p,i)=>`<br>${i+1}. ${p[D.includes(i)?0:1]}`).join('')}<br>Có bao nhiêu phát biểu đúng?`,ans:n,unit:'',sol:`Các phát biểu đúng: ${D.slice().sort().map(i=>i+1).join(', ')}. ${L.map((p,i)=>D.includes(i)?'':`Phát biểu ${i+1} sai: ${p[2]}`).filter(Boolean).join(' ')}`}})}
 function DB(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('ds',b,suf,lv,r=>{const q=f(r);
   return mkDS(r,{stem:`${q.d} Xét tính đúng, sai của các phát biểu sau:`,items:q.i.map(([t,f2,why,whyF])=>({t,f:f2,why,whyF})),chk:q.k})})}
 function TA(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('tl',b,suf,lv,r=>{const q=f(r),n=q.p.length;
@@ -154,4 +166,60 @@ function hinhMach(L,o={}){
     else{s+=ln(cur,bot,c,bot)+bien(c,bot,p);cur=c+20}});
   s+=ln(cur,bot,x1,bot);
   return svgH(W,H,'Sơ đồ mạch điện',s);
+}
+
+/* ---- Vật lí 12: đồ thị quá trình, từ trường ---- */
+/* Đồ thị không đi qua gốc: xm, ym (giá trị lớn nhất), L: [{f, a, b} hoặc {p: [[x, y], …]}] (gach: nét đứt, mui: mũi tên chỉ chiều), diem: [[x, y, tên, dx, dy]], giong: kẻ đường gióng từ các điểm, tx, ty: nhãn trục */
+function dtQT(o){
+  const W=o.w||290,H=o.h||185,l=46,rr=34,t=22,bt=28,pw=W-l-rr,ph=H-t-bt,X=v=>l+pw*v/(o.xm*1.1),Y=v=>t+ph*(1-v/(o.ym*1.1)),R=v=>v.toFixed(1);
+  let s='';const nd=(a,b,c,d)=>`<line x1="${R(a)}" y1="${R(b)}" x2="${R(c)}" y2="${R(d)}" stroke="#999" stroke-width="0.7" stroke-dasharray="3 3"/>`;
+  if(o.giong)for(const [x,y] of o.diem)s+=nd(X(x),Y(y),X(x),Y(0))+nd(X(x),Y(y),X(0),Y(y));
+  for(const [v,n] of o.tx||[])s+=`<text x="${R(X(v))}" y="${R(Y(0)+14)}" font-size="10.5" text-anchor="middle">${n}</text>`;
+  for(const [v,n] of o.ty||[])s+=`<text x="${l-5}" y="${R(Y(v)+3.5)}" font-size="10.5" text-anchor="end">${n}</text>`;
+  s+=`<text x="${l-6}" y="${R(Y(0)+13)}" font-size="10.5" text-anchor="end">O</text><line x1="${l}" y1="${R(Y(0))}" x2="${W-8}" y2="${R(Y(0))}" stroke="#000" stroke-width="1"/>${muiT(W-7,Y(0),0,4)}<line x1="${l}" y1="${R(Y(0))}" x2="${l}" y2="8" stroke="#000" stroke-width="1"/>${muiT(l,7,-Math.PI/2,4)}`;
+  s+=`<text x="${l+8}" y="14" font-size="11">${o.ny}</text><text x="${W-4}" y="${R(Y(0)-8)}" font-size="11" text-anchor="end">${o.nx}</text>`;
+  for(const c of o.L){const P=c.p||Array.from({length:61},(_,k)=>{const x=c.a+(c.b-c.a)*k/60;return[x,c.f(x)]});
+    s+=`<path d="${P.map(([x,y],k)=>(k?'L':'M')+R(X(x))+','+R(Y(y))).join(' ')}" fill="none" stroke="#000" stroke-width="${c.gach?1:1.7}"${c.gach?' stroke-dasharray="5 4"':''}/>`;
+    if(c.mui){const k=c.p?0:30,[a,b]=[P[k],P[k+1]],x=c.p?(X(a[0])+X(b[0]))/2:X(b[0]),y=c.p?(Y(a[1])+Y(b[1]))/2:Y(b[1]),g=Math.atan2(Y(b[1])-Y(a[1]),X(b[0])-X(a[0]));s+=muiT(x+4*Math.cos(g),y+4*Math.sin(g),g,5.5)}
+    if(c.ten){const [x,y]=P[P.length-1];s+=`<text x="${R(X(x)+4)}" y="${R(Y(y)+(c.dy||0))}" font-size="11">${c.ten}</text>`}}
+  for(const [x,y,n,dx,dy] of o.diem||[])s+=`<circle cx="${R(X(x))}" cy="${R(Y(y))}" r="2.8" fill="#000"/><text x="${R(X(x)+(dx??6))}" y="${R(Y(y)+(dy??-6))}" font-size="11.5" font-weight="bold">${n}</text>`;
+  return svgH(W,H,`Đồ thị ${strip(o.ny)} theo ${strip(o.nx)}`,s);
+}
+/* Chiều vuông góc mặt giấy: ⊙ hướng ra, ⊗ hướng vào */
+const kiVG=(x,y,ra,k=5)=>`<circle cx="${x}" cy="${y}" r="${k}" fill="#fff" stroke="#000" stroke-width="1"/>`+(ra?`<circle cx="${x}" cy="${y}" r="${k/3}" fill="#000"/>`:`<path d="M${x-k*.65},${y-k*.65} l${k*1.3},${k*1.3} M${x-k*.65},${y+k*.65} l${k*1.3},${-k*1.3}" stroke="#000" stroke-width="1"/>`);
+/* Dây dẫn thẳng nằm ngang trong từ trường đều vuông góc với mặt giấy. ra: cảm ứng từ hướng ra; phai: dòng điện sang phải; F: vẽ lực (+1 lên, −1 xuống) */
+function hinhDayB(ra,phai,F){
+  let s='';for(let i=0;i<6;i++)for(const y of [22,106])s+=kiVG(35+46*i,y,ra);
+  s+=`<text x="294" y="26" font-size="12" font-style="italic">B</text><line x1="28" y1="64" x2="272" y2="64" stroke="#000" stroke-width="3"/>${muiT(phai?200:100,64,phai?0:Math.PI,8)}<text x="${phai?196:100}" y="52" font-size="12" font-style="italic">I</text>`;
+  if(F)s+=`<line x1="150" y1="64" x2="150" y2="${F>0?32:96}" stroke="#000" stroke-width="1.6"/>${muiT(150,F>0?31:97,F>0?-Math.PI/2:Math.PI/2,5)}<text x="157" y="${F>0?44:92}" font-size="12" font-style="italic">F</text>`;
+  return svgH(310,126,'Dây dẫn mang dòng điện trong từ trường đều',s);
+}
+/* Khung dây phẳng nhìn ngang trong từ trường đều nằm ngang; a: góc (độ) giữa pháp tuyến n và cảm ứng từ B */
+function hinhKhungB(a){
+  let s='';for(const y of [24,60,96])s+=`<line x1="20" y1="${y}" x2="280" y2="${y}" stroke="#777" stroke-width="0.9"/>${muiT(276,y,0,4)}`;
+  const g=-a*Math.PI/180,cx=140,cy=60,k=46,ux=Math.sin(g),uy=-Math.cos(g),R=v=>v.toFixed(1);
+  s+=`<line x1="${R(cx-k*ux)}" y1="${R(cy-k*uy)}" x2="${R(cx+k*ux)}" y2="${R(cy+k*uy)}" stroke="#000" stroke-width="4"/><line x1="${cx}" y1="${cy}" x2="${R(cx+52*Math.cos(g))}" y2="${R(cy+52*Math.sin(g))}" stroke="#000" stroke-width="1.5"/>${muiT(cx+53*Math.cos(g),cy+53*Math.sin(g),g,5)}<text x="${R(cx+62*Math.cos(g))}" y="${R(cy+62*Math.sin(g)+(a?-2:-7))}" font-size="12" font-style="italic">n</text><text x="284" y="28" font-size="12" font-style="italic">B</text>`;
+  if(a)s+=`<path d="M${cx+22},${cy} A22,22 0 0 0 ${R(cx+22*Math.cos(g))},${R(cy+22*Math.sin(g))}" fill="none" stroke="#000" stroke-width="1"/><text x="${R(cx+30*Math.cos(g/2))}" y="${R(cy+30*Math.sin(g/2)+4)}" font-size="11">${a}°</text>`;
+  return svgH(310,122,'Khung dây phẳng trong từ trường đều',s);
+}
+/* Đường sức từ quanh dây dẫn thẳng vuông góc mặt giấy; nguoc: đường sức ngược chiều kim đồng hồ; dong: 1 dòng điện hướng ra, −1 hướng vào, 0 không vẽ chiều dòng điện (chỉ ghi I) */
+function hinhDayTron(nguoc,dong,anMui){
+  let s='';const x=85,y=75;for(const R of [24,42,62]){s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#000" stroke-width="1"/>`;if(!anMui)s+=muiT(x+(nguoc?-4:4),y-R,nguoc?Math.PI:0,4)+muiT(x+(nguoc?4:-4),y+R,nguoc?0:Math.PI,4)}
+  s+=dong?kiVG(x,y,dong>0,8):`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="${x}" y="${y+4}" font-size="11" font-style="italic" text-anchor="middle">I</text>`;
+  return svgH(170,150,'Đường sức từ quanh dây dẫn thẳng',s);
+}
+/* Ống dây nằm ngang; len: dòng điện ở mặt trước của ống hướng lên (khi đó cực Bắc ở đầu bên trái) */
+function hinhOng(len){
+  let s=`<rect x="60" y="28" width="180" height="52" fill="none" stroke="#777" stroke-width="0.9"/>`;
+  for(let i=0;i<8;i++){const a=72+i*22;s+=`<line x1="${a-5}" y1="80" x2="${a+5}" y2="28" stroke="#000" stroke-width="2"/>`;if(i%2)s+=len?muiT(a+1,49,-1.38,5):muiT(a-1,59,1.76,5)}
+  s+=`<line x1="67" y1="80" x2="67" y2="104" stroke="#000" stroke-width="1.4"/><line x1="231" y1="28" x2="231" y2="104" stroke="#000" stroke-width="1.4" stroke-dasharray="3 2"/><text x="46" y="59" font-size="13" font-weight="bold" text-anchor="middle">P</text><text x="254" y="59" font-size="13" font-weight="bold" text-anchor="middle">Q</text>`;
+  return svgH(300,110,'Ống dây có dòng điện chạy qua',s);
+}
+/* Nam châm thẳng và vòng dây. cuc: cực gần vòng dây ('N' hoặc 'S'), lai: nam châm chuyển động lại gần vòng dây */
+function hinhNC(cuc,lai){
+  const k=cuc==='N'?'S':'N';
+  let s=`<rect x="30" y="38" width="55" height="26" fill="#fff" stroke="#000" stroke-width="1.3"/><rect x="85" y="38" width="55" height="26" fill="#ccc" stroke="#000" stroke-width="1.3"/><text x="57" y="56" font-size="13" text-anchor="middle">${k}</text><text x="112" y="56" font-size="13" text-anchor="middle">${cuc}</text>`;
+  s+=lai?`<line x1="60" y1="24" x2="112" y2="24" stroke="#000" stroke-width="1.3"/>${muiT(113,24,0,5)}`:`<line x1="60" y1="24" x2="112" y2="24" stroke="#000" stroke-width="1.3"/>${muiT(59,24,Math.PI,5)}`;
+  s+=`<text x="86" y="17" font-size="12" font-style="italic" text-anchor="middle">v</text><ellipse cx="210" cy="51" rx="13" ry="34" fill="none" stroke="#000" stroke-width="2.4"/><line x1="146" y1="51" x2="270" y2="51" stroke="#999" stroke-width="0.7" stroke-dasharray="4 3"/>`;
+  return svgH(290,96,'Nam châm và vòng dây dẫn kín',s);
 }
