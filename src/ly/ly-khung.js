@@ -50,4 +50,16 @@ Object.assign(BLUEPRINT,{
   '9ck2':{...GL9,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV, V (Bài 11 – 17)',chapters:[5,6,7,8],
     nlc:[5,5,6,6,7,7,7,7,8,8,8,8],ds:[[5,6],[7,8]],tln:[5,6,7,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
 });
+/* Lớp 8 (phần Vật lí của Khoa học tự nhiên 8, chỉ có Bài 1 và Bài 13 – 29): giữa kì I hết Bài 16, cuối kì I hết Chương IV; học kì II là Chương V, VI. Mã kì của lớp 8 không có số lớp ở đầu (như trang Toán); d11: dùng thang mức độ chung với các lớp khác của môn Vật lí */
+const GL8={...GL11,grade:8,school:'THCS',mon:'Khoa học tự nhiên 8 (phần Vật lí)',chName:CHL8,d11:true};
+Object.assign(BLUEPRINT,{
+  gk1:{...GL8,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Bài 1, Bài 13 – 16 (Khối lượng riêng; áp suất)',chapters:[1,2,3],
+    nlc:[1,2,2,2,2,2,3,3,3,3,3,3],ds:[2,3],tln:[2,3,2,3],tl:[{role:'a',chs:[2]},{role:'a',chs:[3]},{role:'a',chs:[2,3]}]},
+  ck1:{...GL8,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Bài 1, Chương III, IV (Bài 13 – 19)',chapters:[1,2,3,4,5],
+    nlc:[1,2,2,3,3,3,4,4,5,5,5,5],ds:[[2,3],[4,5]],tln:[2,3,4,5],tl:[{role:'a',chs:[2,3]},{role:'a',chs:[4]},{role:'a',chs:[5]}]},
+  gk2:{...GL8,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Chương V. Điện (Bài 20 – 25)',chapters:[6,7],
+    nlc:[6,6,6,6,6,6,7,7,7,7,7,7],ds:[6,7],tln:[6,7,6,7],tl:[{role:'a',chs:[6]},{role:'a',chs:[7]},{role:'a',chs:[6,7]}]},
+  ck2:{...GL8,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương V, VI (Bài 20 – 29)',chapters:[6,7,8,9],
+    nlc:[6,6,7,7,8,8,8,9,9,9,9,9],ds:[[6,7],[8,9]],tln:[6,7,8,9],tl:[{role:'a',chs:[6,7]},{role:'a',chs:[8]},{role:'a',chs:[9]}]}
+});
 const YCCD={};

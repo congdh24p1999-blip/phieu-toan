@@ -16,8 +16,11 @@
 const TH_KI={},TH_KIT={},TH_CHU={},TH_CHB={},TH_DE={},thKhung=()=>({}),thCh=()=>1,thHK=()=>1;
 const LES_CH_END={},chMaTran=q=>q.ch;
 
-/* ---- Tên bài, nhóm bài (SGK Vật lí 10, 11, 12, Kết nối tri thức với cuộc sống; SGK Khoa học tự nhiên 9, phần Vật lí) ---- */
-const LESSON_TITLES={9:{1:'Nhận biết một số dụng cụ, hoá chất. Thuyết trình một vấn đề khoa học',2:'Động năng. Thế năng',3:'Cơ năng',4:'Công và công suất',5:'Khúc xạ ánh sáng',6:'Phản xạ toàn phần',7:'Lăng kính',8:'Thấu kính',
+/* ---- Tên bài, nhóm bài (SGK Vật lí 10, 11, 12, Kết nối tri thức với cuộc sống; SGK Khoa học tự nhiên 8, 9, phần Vật lí) ---- */
+const LESSON_TITLES={8:{1:'Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm',13:'Khối lượng riêng',14:'Thực hành xác định khối lượng riêng',15:'Áp suất trên một bề mặt',16:'Áp suất chất lỏng. Áp suất khí quyển',17:'Lực đẩy Archimedes',
+  18:'Tác dụng làm quay của lực. Moment lực',19:'Đòn bẩy và ứng dụng',20:'Hiện tượng nhiễm điện do cọ xát',21:'Dòng điện, nguồn điện',22:'Mạch điện đơn giản',23:'Tác dụng của dòng điện',24:'Cường độ dòng điện và hiệu điện thế',
+  25:'Thực hành đo cường độ dòng điện và hiệu điện thế',26:'Năng lượng nhiệt và nội năng',27:'Thực hành đo năng lượng nhiệt bằng joulemeter',28:'Sự truyền nhiệt',29:'Sự nở vì nhiệt'},
+ 9:{1:'Nhận biết một số dụng cụ, hoá chất. Thuyết trình một vấn đề khoa học',2:'Động năng. Thế năng',3:'Cơ năng',4:'Công và công suất',5:'Khúc xạ ánh sáng',6:'Phản xạ toàn phần',7:'Lăng kính',8:'Thấu kính',
   9:'Thực hành đo tiêu cự của thấu kính hội tụ',10:'Kính lúp. Bài tập thấu kính',11:'Điện trở. Định luật Ohm',12:'Đoạn mạch nối tiếp, song song',13:'Năng lượng của dòng điện và công suất điện',14:'Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều',
   15:'Tác dụng của dòng điện xoay chiều',16:'Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch',17:'Một số dạng năng lượng tái tạo'},
  10:{1:'Làm quen với Vật lí',2:'Các quy tắc an toàn trong phòng thực hành Vật lí',3:'Thực hành tính sai số trong phép đo. Ghi kết quả đo',
@@ -45,13 +48,15 @@ const CHL10={1:'Chương I. Mở đầu (Bài 1 – 3)',2:'Chương II. Động 
   10:'Chương V. Động lượng (Bài 28 – 30)',11:'Chương VI. Chuyển động tròn đều (Bài 31 – 32)',12:'Chương VII. Biến dạng của vật rắn. Áp suất chất lỏng (Bài 33 – 34)'};
 const CHL9={1:'Mở đầu (Bài 1)',2:'Chương I. Năng lượng cơ học (Bài 2 – 4)',3:'Chương II. Ánh sáng (Bài 5 – 6)',4:'Chương II. Ánh sáng (Bài 7 – 10)',5:'Chương III. Điện (Bài 11 – 12)',6:'Chương III. Điện (Bài 13)',
   7:'Chương IV. Điện từ (Bài 14 – 15)',8:'Chương V. Năng lượng với cuộc sống (Bài 16 – 17)'};
-/* Bài cuối của từng nhóm (lớp 10, lớp 9) */
-const NHOM10=[3,7,9,12,16,20,22,24,27,30,32,34],NHOM9=[1,4,6,10,12,13,15,17];
-/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12, ly10a.js đổi sang 10, ly9a.js đổi sang 9 (ghép theo thứ tự lớp 11, 12, 10, 9) */
+const CHL8={1:'Mở đầu (Bài 1)',2:'Chương III. Khối lượng riêng và áp suất (Bài 13 – 14)',3:'Chương III. Khối lượng riêng và áp suất (Bài 15 – 16)',4:'Chương III. Khối lượng riêng và áp suất (Bài 17)',5:'Chương IV. Tác dụng làm quay của lực (Bài 18 – 19)',
+  6:'Chương V. Điện (Bài 20 – 22)',7:'Chương V. Điện (Bài 23 – 25)',8:'Chương VI. Nhiệt (Bài 26 – 27)',9:'Chương VI. Nhiệt (Bài 28 – 29)'};
+/* Bài cuối của từng nhóm (lớp 10, 9, 8); lớp 8 không có Bài 2 – 12 (Hoá học) */
+const NHOM10=[3,7,9,12,16,20,22,24,27,30,32,34],NHOM9=[1,4,6,10,12,13,15,17],NHOM8=[1,14,16,17,19,22,25,27,29];
+/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12, ly10a.js đổi sang 10, ly9a.js đổi sang 9, ly8a.js đổi sang 8 (ghép theo thứ tự lớp 11, 12, 10, 9, 8) */
 let LY_G=11;
 /* Bài cuối của học kì I; lớp 10: nhiều trường dạy Bài 21, 22 ở học kì II */
-const HK1_CUOI={9:10,10:20,11:15,12:13};
-const lNhom=b=>LY_G<=10?(LY_G===9?NHOM9:NHOM10).findIndex(x=>b<=x)+1:LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
+const HK1_CUOI={8:19,9:10,10:20,11:15,12:13};
+const lNhom=b=>LY_G<=10?(LY_G===8?NHOM8:LY_G===9?NHOM9:NHOM10).findIndex(x=>b<=x)+1:LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
 
 /* ---- Viết số, đơn vị, biểu thức ---- */
 const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(s))s=Math.abs(t).toFixed(12).replace(/0+$/,'').replace(/\.$/,'');return(t<0?MINUS:'')+s.replace('.',',').replace(/^\d{4,}/,m=>m.replace(/\B(?=(\d{3})+$)/g,'&nbsp;'))};
@@ -348,4 +353,66 @@ function hinhTia(pk,kieu,S){
   if(kieu==='ss'){const e=pk?22:34,yy=y-e;s+=tiaS(40,yy,x,yy);const m=e/f,c=pk?[-m,0,m,m*.35]:[m,0,-m*.4,m*.35];c.forEach((g,i)=>ra(yy,g,S[i]))}
   else{s+=tiaS(x-100,y-30,x,y);[.3,.52,-.1,-.32].forEach((g,i)=>ra(y,g,S[i]))}
   return svgH(320,140,'Tia sáng truyền qua thấu kính',s);
+}
+
+/* ---- Vật lí 8: áp lực, máy nén thuỷ lực, vật trong chất lỏng, đòn bẩy, nhiễm điện, mạch điện, băng kép ---- */
+const netS=(x1,x2,y)=>dT(x1,y,x2,y,1.4)+Array.from({length:Math.floor((x2-x1)/12)},(_,i)=>dT(x1+8+i*12,y,x1+2+i*12,y+6,.7)).join('');
+/* Các vật hình hộp đặt trên mặt bàn. L: [[rộng, cao, tên]] (px) */
+function hinhHop(L){
+  const d=300/L.length;let s=netS(6,304,96);
+  L.forEach(([w,h,n],i)=>{const x=5+d*(i+.5);s+=`<rect x="${(x-w/2).toFixed(1)}" y="${96-h}" width="${w}" height="${h}" fill="#ddd" stroke="#000" stroke-width="1.3"/>`+nX(x,118,n,nG)});
+  return svgH(310,124,'Các khối hộp đặt trên mặt bàn nằm ngang',s);
+}
+/* Máy nén thuỷ lực: pit-tông nhỏ bên trái, pit-tông lớn bên phải */
+function hinhTL(a='F₁',b='F₂',s1='S₁',s2='S₂'){
+  const f=(x,w,y)=>`<rect x="${x}" y="${y}" width="${w}" height="8" fill="#999" stroke="#000" stroke-width="1.1"/>`;
+  return svgH(290,150,'Máy nén thuỷ lực',`<path d="M60,40 V128 H240 V40 M90,40 V108 H160 V40" fill="none" stroke="#000" stroke-width="1.8"/><path d="M61,66 H89 V109 H161 V66 H239 V127 H61 Z" fill="#e6e6e6"/>${f(61,28,58)}${f(161,78,58)}${mT(75,22,-90,30,'')}${nX(84,34,a)}${mT(200,56,90,34,'')}${nX(208,34,b)}${nX(52,66,s1,'text-anchor="end"')}${nX(248,66,s2)}`);
+}
+/* Ống đong đo thể tích vật rắn: mực nước v1 (chưa thả), v2 (đã thả vật), GHĐ m, ĐCNN c, đơn vị cm³ */
+function hinhOD(v1,v2,m,c){
+  const H=110,y0=136,Y=v=>y0-H*v/m,ong=(x,v,da)=>{let s=`<rect x="${x+1}" y="${Y(v).toFixed(1)}" width="38" height="${(H*v/m).toFixed(1)}" fill="#e4e4e4"/><path d="M${x},16 V${y0} H${x+40} V16" fill="none" stroke="#000" stroke-width="1.6"/>${dT(x,Y(v),x+40,Y(v),1.2)}`;
+    for(let k=c;k<=m;k+=c){const to=k%(5*c)===0;s+=dT(x,Y(k),x+(to?14:8),Y(k),to?1.1:.6)+(k%(10*c)===0||(m/c<=20&&to)?nX(x-4,Y(k)+4,k,'text-anchor="end" style="font-size:10px"'):'')}
+    return s+(da?`<ellipse cx="${x+22}" cy="${y0-9}" rx="11" ry="8" fill="#888" stroke="#000"/>${dT(x+22,y0-17,x+22,8,.7)}`:'')};
+  return svgH(290,158,'Đo thể tích vật rắn bằng ống đong',ong(60,v1,0)+ong(190,v2,1)+nX(80,152,'Trước khi thả',nG)+nX(210,152,'Sau khi thả',nG)+nX(60,11,'cm³',nG+' style="font-size:10px"')+nX(190,11,'cm³',nG+' style="font-size:10px"'));
+}
+/* Vật trong bình chất lỏng. L: [[x 0–1, độ sâu của tâm vật 0–1, tên, bán kính]] */
+function hinhNoi(L){
+  let s=`<path d="M50,14 V130 H240 V14" fill="none" stroke="#000" stroke-width="2"/><rect x="51" y="38" width="188" height="91" fill="#eee"/>${dT(50,38,240,38,1)}`;
+  for(const [x,h,n,k] of L){const X=50+190*x,Y=38+91*h;s+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${k||13}" fill="#fff" stroke="#000" stroke-width="1.3"/>`+nX(X,Y+4,n,nG+' font-weight="bold"')}
+  return svgH(290,138,'Các vật thả trong chất lỏng',s);
+}
+/* Đòn bẩy: O điểm tựa, L: [[vị trí 0–1, tên lực, hướng]], ten: tên điểm đặt lực; dùng lại hinhDon */
+const hinhDB=(O,L,kc)=>hinhDon({O,L,kc});
+/* Hai quả cầu nhẹ treo cạnh nhau. kieu: 'day' đẩy nhau, 'hut' hút nhau; a, b: chữ ghi trên quả cầu */
+function hinhCau(kieu,a='',b=''){
+  const g=kieu==='day'?20:-8,P=(x,k)=>{const X=x+k*70*sinD(g),Y=18+70*Math.cos(g*Math.PI/180);return dT(x,18,x+k*58*sinD(g),18+58*Math.cos(g*Math.PI/180),1)+dT(x,18,x,96,.6,' stroke-dasharray="3 3"')+`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/>`+nX(X,Y+4,k<0?a:b,nG)};
+  return svgH(220,108,kieu==='day'?'Hai quả cầu đẩy nhau':'Hai quả cầu hút nhau',dT(50,18,170,18,2)+P(86,-1)+P(134,1));
+}
+/* Kí hiệu một bộ phận của mạch điện, tâm (x, y), đặt trên dây nằm ngang; trả về [nửa bề rộng, hình]. Theo Bảng 22.1 SGK Khoa học tự nhiên 8 */
+function kiMD(t,x,y){
+  const tron=(k,c)=>`<circle cx="${x}" cy="${y}" r="${k}" fill="#fff" stroke="#000" stroke-width="1.3"/>`+c;
+  if(t==='den')return[11,tron(11,`<path d="M${x-7.8},${y-7.8} l15.6,15.6 M${x-7.8},${y+7.8} l15.6,-15.6" stroke="#000" stroke-width="1.2"/>`)];
+  if(t==='A'||t==='V')return[12,tron(12,nX(x,y+4.5,t,nG))];
+  if(t==='R'||t==='bt')return[18,`<rect x="${x-18}" y="${y-6}" width="36" height="12" fill="#fff" stroke="#000" stroke-width="1.3"/>`+(t==='bt'?dT(x-14,y+13,x+14,y-13)+muiT(x+14,y-13,-.75,4):'')];
+  if(t==='diot'||t==='led'||t==='diotN'||t==='ledN'){const k=/N$/.test(t)?-1:1;return[9,`<path d="M${x-7*k},${y-8} V${y+8} L${x+7*k},${y} Z" fill="#fff" stroke="#000" stroke-width="1.3"/>${dT(x-9,y,x+9,y,1)}${dT(x+7*k,y-8,x+7*k,y+8,1.6)}`+(/^led/.test(t)?dT(x-1,y-9,x+6,y-17,.9)+muiT(x+6,y-17,-.85,3.2)+dT(x+5,y-8,x+12,y-16,.9)+muiT(x+12,y-16,-.85,3.2):'')]}
+  if(t==='kd')return[12,dT(x-12,y,x+12,y,1.2)+[-12,12].map(k=>`<circle cx="${x+k}" cy="${y}" r="2.2" fill="#000"/>`).join('')];
+  if(t==='kmo')return[12,dT(x-12,y,x+10,y-11,1.2)+[-12,12].map(k=>`<circle cx="${x+k}" cy="${y}" r="2.2" fill="#000"/>`).join('')];
+  if(t==='chuong')return[7,`<path d="M${x-7},${y} V${y-11} M${x+7},${y} V${y-11} M${x-12},${y-11} A12,12 0 0 1 ${x+12},${y-11} Z" fill="#fff" stroke="#000" stroke-width="1.3"/>`];
+  if(t==='nguon'||t==='nguonN'){const k=t==='nguon'?1:-1;return[4,dT(x-4*k,y-12,x-4*k,y+12,1.3)+dT(x+4*k,y-6,x+4*k,y+6,3)+nX(x-12*k,y-6,'+',nG)+nX(x+13*k,y-6,MINUS,nG)]}
+  return[0,''];
+}
+const hinhKH=t=>{const [w,s]=kiMD(t,60,26);return svgH(120,50,'Kí hiệu trong sơ đồ mạch điện',dT(20,26,60-w,26)+dT(60+w,26,100,26)+s)};
+/* Mạch điện kín hình chữ nhật. tren, duoi: [[kí hiệu, chữ, chỉ số chỗ mắc vôn kế]…]; o.V: [i, chữ] vôn kế mắc song song với phần tử thứ i ở cạnh dưới; o.I: vẽ mũi tên chiều dòng điện (1: theo chiều kim đồng hồ) */
+function hinhMD(tren,duoi,o={}){
+  const W=300,x0=34,x1=266,y0=34,y1=104,H=o.V?154:136;let s=dT(x0,y0,x0,y1)+dT(x1,y0,x1,y1),vt=[];
+  const canh=(L,y,d)=>{const n=L.length,q=(x1-x0)/n;let cur=x0;L.forEach(([t,c],i)=>{const x=x0+q*(i+.5),[w,h]=kiMD(t,x,y);s+=dT(cur,y,x-w,y)+h+(c?nX(x,(/^(bt|led|chuong)/.test(t)||d)&&!(d&&o.V&&o.V[0]===i)?y+(/^bt/.test(t)?26:24):y-16,c,nG):'');cur=x+w;if(d)vt.push(x)});s+=dT(cur,y,x1,y)};
+  canh(tren,y0,0);canh(duoi,y1,1);
+  if(o.V){const x=vt[o.V[0]],k=30;s+=dT(x-k,y1,x-k,y1+36)+dT(x+k,y1,x+k,y1+36)+dT(x-k,y1+36,x-12,y1+36)+dT(x+12,y1+36,x+k,y1+36)+kiMD('V',x,y1+36)[1]+[-k,k].map(z=>`<circle cx="${x+z}" cy="${y1}" r="2.2" fill="#000"/>`).join('')+(o.V[1]?nX(x+k+6,y1+40,o.V[1]):'')}
+  if(o.I)s+=muiT(x1,o.I>0?74:64,o.I>0?Math.PI/2:-Math.PI/2,6)+nX(x1+8,73,'I','font-style="italic"');
+  return svgH(W,H,'Sơ đồ mạch điện',s);
+}
+/* Băng kép: tr, du: tên kim loại ở trên, ở dưới; cong: 0 thẳng, 1 cong lên (hai đầu vênh lên), −1 cong xuống (hai đầu cụp xuống) */
+function hinhBK(tr,du,cong=0,den=true){
+  const f=(y,c)=>`<path d="M50,${y-cong*16} Q130,${y+cong*16} 210,${y-cong*16}" fill="none" stroke="${c}" stroke-width="9"/>`;
+  return svgH(290,den?118:84,'Băng kép',f(40,'#bbb')+f(49,'#555')+nX(220,40-cong*16,tr)+nX(220,56-cong*16,du)+(den?`<path d="M122,112 h16 v-14 h-16 z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M130,72 q9,14 0,24 q-9,-10 0,-24" fill="#fff" stroke="#000" stroke-width="1.1"/>`+nX(146,110,'đèn cồn'):''));
 }
