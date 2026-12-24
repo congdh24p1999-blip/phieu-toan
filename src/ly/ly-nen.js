@@ -17,7 +17,12 @@ const TH_KI={},TH_KIT={},TH_CHU={},TH_CHB={},TH_DE={},thKhung=()=>({}),thCh=()=>
 const LES_CH_END={},chMaTran=q=>q.ch;
 
 /* ---- Tên bài, nhóm bài (SGK Vật lí 10, 11, 12, Kết nối tri thức với cuộc sống; SGK Khoa học tự nhiên 8, 9, phần Vật lí) ---- */
-const LESSON_TITLES={8:{1:'Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm',13:'Khối lượng riêng',14:'Thực hành xác định khối lượng riêng',15:'Áp suất trên một bề mặt',16:'Áp suất chất lỏng. Áp suất khí quyển',17:'Lực đẩy Archimedes',
+const LESSON_TITLES={6:{1:'Giới thiệu về Khoa học tự nhiên',2:'An toàn trong phòng thực hành',3:'Sử dụng kính lúp',4:'Sử dụng kính hiển vi quang học',5:'Đo chiều dài',6:'Đo khối lượng',7:'Đo thời gian',8:'Đo nhiệt độ',
+  40:'Lực là gì?',41:'Biểu diễn lực',42:'Biến dạng của lò xo',43:'Trọng lượng, lực hấp dẫn',44:'Lực ma sát',45:'Lực cản của nước',46:'Năng lượng và sự truyền năng lượng',47:'Một số dạng năng lượng',48:'Sự chuyển hoá năng lượng',49:'Năng lượng hao phí',50:'Năng lượng tái tạo',51:'Tiết kiệm năng lượng',
+  52:'Chuyển động nhìn thấy của Mặt Trời. Thiên thể',53:'Mặt Trăng',54:'Hệ Mặt Trời',55:'Ngân Hà'},
+7:{1:'Phương pháp và kĩ năng học tập môn Khoa học tự nhiên',8:'Tốc độ chuyển động',9:'Đo tốc độ',10:'Đồ thị quãng đường – thời gian',11:'Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông',
+  12:'Sóng âm',13:'Độ to và độ cao của âm',14:'Phản xạ âm, chống ô nhiễm tiếng ồn',15:'Năng lượng ánh sáng. Tia sáng, vùng tối',16:'Sự phản xạ ánh sáng',17:'Ảnh của vật qua gương phẳng',18:'Nam châm',19:'Từ trường',20:'Chế tạo nam châm điện đơn giản'},
+8:{1:'Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm',13:'Khối lượng riêng',14:'Thực hành xác định khối lượng riêng',15:'Áp suất trên một bề mặt',16:'Áp suất chất lỏng. Áp suất khí quyển',17:'Lực đẩy Archimedes',
   18:'Tác dụng làm quay của lực. Moment lực',19:'Đòn bẩy và ứng dụng',20:'Hiện tượng nhiễm điện do cọ xát',21:'Dòng điện, nguồn điện',22:'Mạch điện đơn giản',23:'Tác dụng của dòng điện',24:'Cường độ dòng điện và hiệu điện thế',
   25:'Thực hành đo cường độ dòng điện và hiệu điện thế',26:'Năng lượng nhiệt và nội năng',27:'Thực hành đo năng lượng nhiệt bằng joulemeter',28:'Sự truyền nhiệt',29:'Sự nở vì nhiệt'},
  9:{1:'Nhận biết một số dụng cụ, hoá chất. Thuyết trình một vấn đề khoa học',2:'Động năng. Thế năng',3:'Cơ năng',4:'Công và công suất',5:'Khúc xạ ánh sáng',6:'Phản xạ toàn phần',7:'Lăng kính',8:'Thấu kính',
@@ -50,13 +55,17 @@ const CHL9={1:'Mở đầu (Bài 1)',2:'Chương I. Năng lượng cơ học (B�
   7:'Chương IV. Điện từ (Bài 14 – 15)',8:'Chương V. Năng lượng với cuộc sống (Bài 16 – 17)'};
 const CHL8={1:'Mở đầu (Bài 1)',2:'Chương III. Khối lượng riêng và áp suất (Bài 13 – 14)',3:'Chương III. Khối lượng riêng và áp suất (Bài 15 – 16)',4:'Chương III. Khối lượng riêng và áp suất (Bài 17)',5:'Chương IV. Tác dụng làm quay của lực (Bài 18 – 19)',
   6:'Chương V. Điện (Bài 20 – 22)',7:'Chương V. Điện (Bài 23 – 25)',8:'Chương VI. Nhiệt (Bài 26 – 27)',9:'Chương VI. Nhiệt (Bài 28 – 29)'};
-/* Bài cuối của từng nhóm (lớp 10, 9, 8); lớp 8 không có Bài 2 – 12 (Hoá học) */
-const NHOM10=[3,7,9,12,16,20,22,24,27,30,32,34],NHOM9=[1,4,6,10,12,13,15,17],NHOM8=[1,14,16,17,19,22,25,27,29];
-/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12, ly10a.js đổi sang 10, ly9a.js đổi sang 9, ly8a.js đổi sang 8 (ghép theo thứ tự lớp 11, 12, 10, 9, 8) */
+const CHL7={1:'Mở đầu (Bài 1)',2:'Chương III. Tốc độ (Bài 8 – 9)',3:'Chương III. Tốc độ (Bài 10 – 11)',4:'Chương IV. Âm thanh (Bài 12 – 13)',5:'Chương IV. Âm thanh (Bài 14)',
+  6:'Chương V. Ánh sáng (Bài 15)',7:'Chương V. Ánh sáng (Bài 16 – 17)',8:'Chương VI. Từ (Bài 18 – 19)',9:'Chương VI. Từ (Bài 20)'};
+const CHL6={1:'Chương I. Mở đầu về Khoa học tự nhiên (Bài 1 – 4)',2:'Chương I. Mở đầu về Khoa học tự nhiên (Bài 5 – 6)',3:'Chương I. Mở đầu về Khoa học tự nhiên (Bài 7 – 8)',4:'Chương VIII. Lực trong đời sống (Bài 40 – 42)',5:'Chương VIII. Lực trong đời sống (Bài 43 – 45)',
+  6:'Chương IX. Năng lượng (Bài 46 – 48)',7:'Chương IX. Năng lượng (Bài 49 – 51)',8:'Chương X. Trái Đất và bầu trời (Bài 52 – 53)',9:'Chương X. Trái Đất và bầu trời (Bài 54 – 55)'};
+/* Bài cuối của từng nhóm (lớp 10, 9, 8, 7, 6); lớp 8 không có Bài 2 – 12, lớp 7 không có Bài 2 – 7, lớp 6 không có Bài 9 – 39 (Hoá học, Sinh học) */
+const NHOM10=[3,7,9,12,16,20,22,24,27,30,32,34],NHOM9=[1,4,6,10,12,13,15,17],NHOM8=[1,14,16,17,19,22,25,27,29],NHOM7=[1,9,11,13,14,15,17,19,20],NHOM6=[4,6,8,42,45,48,51,53,55];
+/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12, ly10a.js đổi sang 10, ly9a.js đổi sang 9, ly8a.js đổi sang 8, ly7a.js, ly6a.js đổi sang 7, 6 (ghép theo thứ tự lớp 11, 12, 10, 9, 8, 7, 6) */
 let LY_G=11;
 /* Bài cuối của học kì I; lớp 10: nhiều trường dạy Bài 21, 22 ở học kì II */
-const HK1_CUOI={8:19,9:10,10:20,11:15,12:13};
-const lNhom=b=>LY_G<=10?(LY_G===8?NHOM8:LY_G===9?NHOM9:NHOM10).findIndex(x=>b<=x)+1:LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
+const HK1_CUOI={6:8,7:14,8:19,9:10,10:20,11:15,12:13};
+const lNhom=b=>LY_G<=10?({6:NHOM6,7:NHOM7,8:NHOM8,9:NHOM9}[LY_G]||NHOM10).findIndex(x=>b<=x)+1:LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
 
 /* ---- Viết số, đơn vị, biểu thức ---- */
 const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(s))s=Math.abs(t).toFixed(12).replace(/0+$/,'').replace(/\.$/,'');return(t<0?MINUS:'')+s.replace('.',',').replace(/^\d{4,}/,m=>m.replace(/\B(?=(\d{3})+$)/g,'&nbsp;'))};
@@ -416,4 +425,126 @@ function hinhMD(tren,duoi,o={}){
 function hinhBK(tr,du,cong=0,den=true){
   const f=(y,c)=>`<path d="M50,${y-cong*16} Q130,${y+cong*16} 210,${y-cong*16}" fill="none" stroke="${c}" stroke-width="9"/>`;
   return svgH(290,den?118:84,'Băng kép',f(40,'#bbb')+f(49,'#555')+nX(220,40-cong*16,tr)+nX(220,56-cong*16,du)+(den?`<path d="M122,112 h16 v-14 h-16 z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M130,72 q9,14 0,24 q-9,-10 0,-24" fill="#fff" stroke="#000" stroke-width="1.1"/>`+nX(146,110,'đèn cồn'):''));
+}
+
+/* ---- Khoa học tự nhiên 6, 7: dao động kí, gương phẳng, chùm sáng, vùng tối, nam châm, dụng cụ đo, biểu diễn lực, lò xo, Mặt Trăng ---- */
+/* Màn hình dao động kí đặt cạnh nhau. L: [[biên độ 0–1, số dao động, tên]] */
+function hinhDK(L){
+  const n=L.length,w=n>3?72:96,g=12,W=Math.max(n*(w+g)+g,130);let s='';
+  L.forEach(([a,k,t],i)=>{const x=(n===1?(W-w)/2:g+i*(w+g)),y=48;let d='';for(let j=0;j<=200;j++)d+=(j?'L':'M')+(x+w*j/200).toFixed(1)+','+(y-34*a*Math.sin(2*Math.PI*k*j/200)).toFixed(1)+' ';
+    s+=`<rect x="${x}" y="8" width="${w}" height="80" fill="none" stroke="#000" stroke-width="1.1"/>`+dT(x,y,x+w,y,.7,' stroke-dasharray="3 3"')+`<path d="${d}" fill="none" stroke="#000" stroke-width="1.5"/>`+(t?nX(x+w/2,104,t,nG):'')});
+  return svgH(W,L.some(x=>x[2])?110:96,'Đường biểu diễn sóng âm trên màn hình dao động kí',s);
+}
+/* Phản xạ trên gương phẳng nằm ngang, góc tới i (độ). o.gt, o.gp, o.gm: chữ ghi góc tới, góc phản xạ, góc giữa tia tới và gương; o.an: không vẽ tia phản xạ; o.so: [[góc, nhãn]] các tia để chọn */
+function hinhPX(i,o={}){
+  const x=140,y=106,L=84,c=g=>Math.cos(g*Math.PI/180),X=(g,R=L)=>x+R*sinD(g),Y=(g,R=L)=>y-R*c(g),cung=(a,b,R)=>`<path d="M${X(a,R).toFixed(1)},${Y(a,R).toFixed(1)} A${R},${R} 0 0 1 ${X(b,R).toFixed(1)},${Y(b,R).toFixed(1)}" fill="none" stroke="#000" stroke-width="0.9"/>`,nh=(g,R,t)=>nX(X(g,R),Y(g,R)+4,t,nG+' font-size="11"');
+  let s=dT(30,y,250,y,1.8)+Array.from({length:18},(_,k)=>dT(40+k*12,y,34+k*12,y+6,.7)).join('')+dT(x,12,x,y,.9,' stroke-dasharray="5 4"')+((o.so||[]).some(z=>z[0]>0&&z[0]<20)?nX(x-6,18,'N','text-anchor="end"'):nX(x+6,18,'N'))+nX(x,y+20,'I',nG)+tiaS(X(-i),Y(-i),x,y)+nX(X(-i)-9,Y(-i)+4,'S',nG);
+  if(!o.an&&!o.so)s+=tiaS(x,y,X(i),Y(i))+nX(X(i)+10,Y(i)+4,'R',nG);
+  for(const [g,n] of o.so||[])s+=tiaS(x,y,X(g),Y(g))+nX(X(g,L+11),Y(g,L+9)+4,n,nG);
+  if(o.gt)s+=cung(-i,0,24)+nh(-i/2,i<35?46:37,o.gt);if(o.gp)s+=cung(0,i,28)+nh(i/2,i<35?50:41,o.gp);if(o.gm)s+=cung(-90,-i,24)+nh(-(90+i)/2,40,o.gm);
+  return svgH(280,130,'Tia sáng phản xạ trên gương phẳng',s);
+}
+/* Vật AB trước gương phẳng thẳng đứng trên lưới ô vuông. d: khoảng cách (ô), h: chiều cao (ô); o.anh: vẽ ảnh; o.so: [[khoảng cách, chiều cao, nhãn]] các mũi tên để chọn */
+function hinhAG(d,h,o={}){
+  const k=13,n=10,x=n*k+10,H=6,y=H*k+8;let s='';
+  for(let i=0;i<=2*n;i++)s+=dT(10+i*k,8,10+i*k,y,.35,' opacity=".5"');for(let j=0;j<=H;j++)s+=dT(10,8+j*k,10+2*n*k,8+j*k,.35,' opacity=".5"');
+  const mt=(X,h2,da)=>dT(X,y,X,y-h2*k,2,da?' stroke-dasharray="4 3"':'')+muiT(X,y-h2*k,-Math.PI/2,4.5);
+  s+=dT(x,2,x,y+6,2.4)+Array.from({length:7},(_,j)=>dT(x,8+j*13,x+6,2+j*13,.7)).join('')+nX(x,y+20,'Gương',nG)+mt(x-d*k,h)+nX(x-d*k,y+14,'A',nG)+nX(x-d*k-9,y-h*k+4,'B',nG);
+  if(o.anh)s+=mt(x+d*k,h,1)+nX(x+d*k,y+14,'A′',nG)+nX(x+d*k+11,y-h*k+4,'B′',nG);
+  for(const [d2,h2,t] of o.so||[])s+=mt(x+d2*k,h2,1)+nX(x+d2*k,y+14,t,nG);
+  return svgH(2*n*k+20,y+26,'Vật trước gương phẳng',s);
+}
+/* Các chùm sáng. L: [['s' song song | 'h' hội tụ | 'p' phân kì, tên]] */
+function hinhChum(L){
+  const w=300/L.length;let s='';
+  L.forEach(([k,t],i)=>{const x=5+w*i+12,X=x+w-26,a=k==='p'?3:22,b=k==='h'?3:k==='s'?22:22;for(const d of [-1,1])s+=tiaS(x,34+d*a,X,34+d*b);if(t)s+=nX((x+X)/2,78,t,nG)});
+  return svgH(310,L.some(x=>x[1])?86:68,'Chùm sáng',s);
+}
+/* Vùng tối sau vật cản sáng, màn chắn bên phải; rong: nguồn sáng rộng. Nhãn 1: vùng tối, 2: vùng tối không hoàn toàn (hoặc vùng sáng), 3: vùng sáng */
+function hinhVT(rong,nh=['1','2','3']){
+  const y=74,xs=26,xv=106,xm=236,r=16,q=rong?10:0,f=(xm-xv)/(xv-xs),t=r+(r-q)*f,p=r+(r+q)*f;let s='';
+  if(rong)s+=`<path d="M${xv},${y-r} L${xm},${(y-p).toFixed(1)} V${(y+p).toFixed(1)} L${xv},${y+r} Z" fill="#ddd"/>`;
+  s+=`<path d="M${xv},${y-r} L${xm},${(y-t).toFixed(1)} V${(y+t).toFixed(1)} L${xv},${y+r} Z" fill="#999"/>`;
+  for(const d of [-1,1]){s+=dT(xs,y+d*q,xm,y+d*t,1);if(rong)s+=dT(xs,y-d*q,xm,y+d*p,.8)}
+  s+=(rong?`<rect x="${xs-6}" y="${y-q}" width="6" height="${2*q}" fill="#fff" stroke="#000" stroke-width="1.2"/>`:`<circle cx="${xs}" cy="${y}" r="3" fill="#000"/>`)+`<circle cx="${xv}" cy="${y}" r="${r}" fill="#444" stroke="#000"/>`+dT(xm,4,xm,144,2.6)+nX(xm+16,y+4,nh[0],nG+' font-weight="bold"');
+  s+=rong?nX(xm+16,y-(t+p)/2+4,nh[1],nG+' font-weight="bold"')+nX(xm+16,14,nh[2]||'',nG+' font-weight="bold"'):nX(xm+16,18,nh[1],nG+' font-weight="bold"');
+  s+=nX(xs-4,y+(rong?26:20),'Nguồn',nG+' style="font-size:10px"')+nX(xv,y+34,'Vật cản',nG+' style="font-size:10px"')+nX(xm-4,156,'Màn chắn',nG+' style="font-size:10px"');
+  return svgH(276,162,rong?'Vùng tối do nguồn sáng rộng':'Vùng tối do nguồn sáng hẹp',s);
+}
+/* Các thanh nam châm thẳng đặt nối tiếp trên một đường thẳng. L: [[chữ đầu trái, chữ đầu phải]] */
+function hinhTNC(L){
+  const w=96,g=26,W=L.length*(w+g)+g;let s='';
+  L.forEach(([a,b],i)=>{const x=g+i*(w+g);s+=`<rect x="${x}" y="14" width="${w/2}" height="26" fill="#fff" stroke="#000" stroke-width="1.3"/><rect x="${x+w/2}" y="14" width="${w/2}" height="26" fill="#fff" stroke="#000" stroke-width="1.3"/>`+nX(x+w/4,31.5,a,nG)+nX(x+3*w/4,31.5,b,nG)});
+  return svgH(W,54,'Các thanh nam châm',s);
+}
+/* Đường sức từ của nam châm thẳng. a, b: chữ ở đầu trái, đầu phải; phai: đường sức đi ra từ đầu bên phải; o.diem: [[x, y, tên]] */
+function hinhST(a,b,phai,o={}){
+  const y=80,x1=105,x2=195;let s='';
+  for(const [e,h] of [[14,26],[34,52],[60,84]])for(const d of [-1,1]){s+=`<path d="M${x2},${y+d*7} C${x2+e},${y+d*h} ${x1-e},${y+d*h} ${x1},${y+d*7}" fill="none" stroke="#000" stroke-width="1"/>`;const m=y+d*(7*.25+h*.75);s+=muiT(150+(phai?-4:4),m,phai?Math.PI:0,4.2)}
+  s+=dT(x2,y,280,y,1)+dT(20,y,x1,y,1)+muiT(phai?244:234,y,phai?0:Math.PI,4.2)+muiT(phai?66:56,y,phai?0:Math.PI,4.2);
+  s+=`<rect x="${x1}" y="${y-13}" width="45" height="26" fill="#fff" stroke="#000" stroke-width="1.4"/><rect x="150" y="${y-13}" width="45" height="26" fill="#fff" stroke="#000" stroke-width="1.4"/>`+nX(127,y+4.5,a,nG+' font-weight="bold"')+nX(173,y+4.5,b,nG+' font-weight="bold"');
+  for(const [x,Y,n] of o.diem||[])s+=`<circle cx="${x}" cy="${Y}" r="3" fill="#000"/>`+nX(x+8,Y-4,n);
+  return svgH(300,160,'Đường sức từ của nam châm thẳng',s);
+}
+/* Nam châm điện đơn giản: ống dây (1), lõi sắt (2), nguồn điện (3), công tắc (4); dong: công tắc đóng */
+function hinhNCD(dong,nh=['1','2','3','4']){
+  let s=`<rect x="52" y="34" width="176" height="16" fill="#ccc" stroke="#000" stroke-width="1.2"/>`;
+  for(let i=0;i<9;i++)s+=dT(86+i*13,56,92+i*13,28,2.2);
+  s+=dT(86,56,86,104)+dT(196,28,208,28,1.4)+dT(208,28,208,33)+dT(208,51,208,104)+dT(86,104,112,104)+dT(120,104,160,104)+dT(112,92,112,116,1.3)+dT(120,98,120,110,3)+`<circle cx="160" cy="104" r="2.2"/><circle cx="184" cy="104" r="2.2"/>`+(dong?dT(160,104,184,104,1.6):dT(160,104,181,93,1.6))+dT(184,104,208,104);
+  s+=nX(140,20,nh[0],nG)+nX(240,46,nh[1],nG)+nX(116,132,nh[2],nG)+nX(172,124,nh[3],nG);
+  return svgH(270,138,'Sơ đồ nam châm điện đơn giản',s);
+}
+/* Cân đồng hồ: giới hạn đo m, độ chia nhỏ nhất c, ghi số mỗi q, kim chỉ v */
+function hinhCDH(m,c,q,v,u='kg'){
+  const x=80,y=82,R=58,P=(t,r)=>{const g=2*Math.PI*t/m;return[x+r*Math.sin(g),y-r*Math.cos(g)]};let s=`<path d="M40,16 H120 M80,16 V24" stroke="#000" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#000" stroke-width="1.6"/>`;
+  const n=Math.round(m/c),k=Math.round(q/c);for(let i=0;i<n;i++){const to=i%k===0,[a,b]=P(i*c,R),[d,e]=P(i*c,R-(to?9:5));s+=dT(a,b,d,e,to?1.4:.7);if(to){const [f,g]=P(i*c,R-17);s+=nX(f,g+4,so(i*c),nG+' style="font-size:10.5px"')}}
+  const [a,b]=P(v,R-6);s+=dT(x,y,a,b,1.8)+`<circle cx="${x}" cy="${y}" r="3.4"/>`+nX(x,y+20,u,nG+' style="font-size:10.5px"');
+  return svgH(160,146,'Mặt cân đồng hồ',s);
+}
+/* Nhiệt kế thẳng đứng từ a đến b (°C), độ chia nhỏ nhất c, ghi số mỗi q, mực chất lỏng ở v */
+function hinhNKe(a,b,c,q,v){
+  const n=Math.round((b-a)/c),y0=164,H=140,Y=t=>y0-H*(t-a)/(b-a);let s=`<rect x="66" y="12" width="12" height="${y0}" rx="6" fill="#fff" stroke="#000" stroke-width="1.3"/><circle cx="72" cy="182" r="11" fill="#777" stroke="#000" stroke-width="1.3"/><rect x="69" y="${Y(v).toFixed(1)}" width="6" height="${(180-Y(v)).toFixed(1)}" fill="#777"/>`;
+  for(let i=0;i<=n;i++){const t=a+i*c,to=Math.abs(t/q-Math.round(t/q))<1e-6;s+=dT(82,Y(t),to?96:90,Y(t),to?1.2:.7);if(to)s+=nX(101,Y(t)+4,so(+t.toFixed(3)),'style="font-size:10.5px"')}
+  return svgH(150,198,'Nhiệt kế',s+nX(100,12,'°C','style="font-size:10.5px"'));
+}
+/* Đồng hồ kim. L: [[giờ, phút, chú thích]] */
+function hinhDHo(L){
+  const w=120,W=w*L.length+10;let s='';
+  L.forEach(([h,m,t],i)=>{const x=5+w*(i+.5),y=54,P=(g,r)=>[x+r*Math.sin(g*Math.PI/180),y-r*Math.cos(g*Math.PI/180)];s+=`<circle cx="${x}" cy="${y}" r="46" fill="#fff" stroke="#000" stroke-width="1.6"/>`;
+    for(let k=0;k<60;k++){const [a,b]=P(k*6,46),[c,d]=P(k*6,k%5?43:40);s+=dT(a,b,c,d,k%5?.6:1.3);if(k%5===0){const [e,f]=P(k*6,32);s+=nX(e,f+4,k?k/5:12,nG+' style="font-size:10px"')}}
+    const [a,b]=P(h%12*30+m/2,22),[c,d]=P(m*6,37);s+=dT(x,y,a,b,3.2)+dT(x,y,c,d,1.6)+`<circle cx="${x}" cy="${y}" r="2.6"/>`+nX(x,118,t||'',nG)});
+  return svgH(W,124,'Đồng hồ',s);
+}
+/* Biểu diễn lực bằng mũi tên theo tỉ xích. L: [[hướng độ (0 phải, 90 lên, 180 trái, 270 xuống), số đoạn, tên]]; k: chữ ghi độ lớn của một đoạn */
+function hinhBDL(L,k){
+  const u=17,x=150,co=a=>L.filter(z=>z[0]===a).reduce((m,z)=>Math.max(m,z[1]),0),len=co(90)*u,y=Math.max(24,len+20),H=Math.max(y+20,y+co(270)*u+18,56);let s=`<rect x="${x-10}" y="${y-8}" width="20" height="16" fill="#ddd" stroke="#000" stroke-width="1.2"/>`;
+  for(const [a,n,t] of L){s+=mT(x,y,a,n*u,'',2);const c=Math.round(Math.cos(a*Math.PI/180)),d=-Math.round(Math.sin(a*Math.PI/180));for(let i=1;i<n;i++)s+=dT(x+c*i*u-d*4,y+d*i*u-c*4,x+c*i*u+d*4,y+d*i*u+c*4,1);if(t)s+=c?nX(x+c*(n<2?u+10:n*u-4),n<2?y+4:y-9,t,nG):nX(x+9,y+d*(n*u-6)+4,t)}
+  s+=dT(14,H-10,14+u,H-10,1.8)+dT(14,H-14,14,H-6)+dT(14+u,H-14,14+u,H-6)+nX(18+u,H-6,k);
+  return svgH(300,H,'Biểu diễn lực theo tỉ xích',s);
+}
+/* Lò xo treo thẳng đứng cạnh thước (cm). L: [[chiều dài, chú thích, có vật nặng]] */
+function hinhLXo(L){
+  const k=6.4,m=Math.max(...L.map(z=>z[0])),n=Math.ceil((m+1)/5)*5,W=80+L.length*70,y0=14;let s=dT(20,y0,W-10,y0,2.4)+`<rect x="28" y="${y0}" width="18" height="${(n*k+4).toFixed(1)}" fill="#fff" stroke="#000" stroke-width="1"/>`;
+  for(let i=0;i<=n;i++)s+=dT(46,y0+i*k,46-(i%5?5:9),y0+i*k,i%5?.6:1.2)+(i%5?'':nX(24,y0+i*k+(i?4:11),i,'text-anchor="end" style="font-size:10px"'));
+  L.forEach(([l,t,v],i)=>{const x=95+i*70,q=9,e=l*k;let d=`M${x},${y0} v3`;const b=(e-6)/q;for(let j=0;j<q;j++)d+=` L${x+9},${(y0+3+b*(j+.25)).toFixed(1)} L${x-9},${(y0+3+b*(j+.75)).toFixed(1)}`;d+=` L${x},${(y0+e-3).toFixed(1)} v3`;
+    s+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.3"/>`+dT(50,y0+e,x+14,y0+e,.7,' stroke-dasharray="3 3"')+(v?`<rect x="${x-11}" y="${(y0+e).toFixed(1)}" width="22" height="16" fill="#999" stroke="#000"/>`:'')+nX(x,y0+n*k+32,t,nG+' style="font-size:11px"')});
+  return svgH(W,Math.ceil(y0+n*k+38),'Lò xo treo cạnh thước đo',s);
+}
+/* Hình dạng nhìn thấy của Mặt Trăng (phần sáng để trắng). L: [[phần sáng 0–1, tên, 1 sáng bên phải | −1 sáng bên trái]] */
+function hinhTrang(L){
+  const w=74,R=25;let s='';
+  L.forEach(([p,t,d=1],i)=>{const x=5+w*(i+.5),y=32;s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="#555" stroke="#000" stroke-width="1.2"/>`;if(p>=1)s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#000" stroke-width="1.2"/>`;else if(p>0){const q=Math.abs(1-2*p)*R,k=d>0?1:0;s+=`<path d="M${x},${y-R} A${R},${R} 0 0 ${k} ${x},${y+R} A${q.toFixed(1)},${R} 0 0 ${p<.5?1-k:k} ${x},${y-R} Z" fill="#fff" stroke="#000" stroke-width="1"/>`}s+=nX(x,y+42,t,nG)});
+  return svgH(w*L.length+10,80,'Hình dạng nhìn thấy của Mặt Trăng',s);
+}
+/* Trái Đất được Mặt Trời chiếu sáng từ bên trái. L: [[góc (độ, 180 là phía Mặt Trời), tên]] */
+function hinhND(L){
+  const x=170,y=62,R=44;let s=Array.from({length:5},(_,i)=>tiaS(14,22+i*20,104,22+i*20)).join('')+`<circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M${x},${y-R} A${R},${R} 0 0 1 ${x},${y+R} Z" fill="#888" stroke="#000" stroke-width="1"/>`;
+  for(const [g,n] of L){const a=g*Math.PI/180,X=x+R*Math.cos(a),Y=y-R*Math.sin(a);s+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.2"/>`+nX(X+13*Math.cos(a),Y-13*Math.sin(a)+4,n,nG+' font-weight="bold"')}
+  return svgH(250,130,'Trái Đất được Mặt Trời chiếu sáng',s+nX(12,14,'Ánh sáng mặt trời','style="font-size:10.5px"'));
+}
+/* Hệ Mặt Trời: tám hành tinh theo thứ tự từ Mặt Trời ra xa, đánh số 1 – 8 */
+function hinhHMT(){
+  const r=[4,6,6,5,14,12,9,9];let s=`<path d="M0,8 A48,48 0 0 1 0,92 Z" fill="#ddd" stroke="#000" stroke-width="1.2"/>`+nX(4,54,'MT','style="font-size:10px"'),x=34;
+  r.forEach((k,i)=>{x+=k+7;s+=`<circle cx="${x}" cy="50" r="${k}" fill="#fff" stroke="#000" stroke-width="1.3"/>`+(i===5?`<ellipse cx="${x}" cy="50" rx="${k+6}" ry="4" fill="none" stroke="#000" stroke-width="1"/>`:'')+nX(x,86,i+1,nG);x+=k+9});
+  return svgH(330,96,'Các hành tinh trong hệ Mặt Trời',s);
 }
