@@ -229,7 +229,9 @@ function qaOf(kind,q){
 }
 /* Tổng hợp kết quả tự kiểm của một đề/phiếu */
 const qaSum=qs=>({n:qs.length,deep:qs.filter(q=>q.qa&&q.qa.deep).length,bad:qs.filter(q=>!q.qa||q.qa.bad).length});
-function reg(kind,id,ch,lv,gen,extra){T[kind][id]=Object.assign({id,ch,lv,gen:r=>deepFixMinus(gen(r)),grp:id},extra||{})}
+let T_LOP={};/* dạng theo lớp, dựng lại sau mỗi lần đăng kí thêm (lop/*.js tải sau) */
+const tLop=(kind,g)=>{const c=T_LOP[kind]||(T_LOP[kind]=Object.values(T[kind]).reduce((m,t)=>((m[t.g||8]=m[t.g||8]||[]).push(t),m),{}));return c[g]||[]};
+function reg(kind,id,ch,lv,gen,extra){T_LOP={};T[kind][id]=Object.assign({id,ch,lv,gen:r=>deepFixMinus(gen(r)),grp:id},extra||{})}
 const NLC=(id,ch,lv,gen,grp)=>reg('nlc',id,ch,lv,gen,grp?{grp}:null);
 
 /* ---------- Chương I: Đa thức nhiều biến ---------- */

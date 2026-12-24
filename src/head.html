@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Tạo đề kiểm tra giữa kì, cuối kì Toán lớp 6 – 12 và đề ôn thi tốt nghiệp THPT, có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.">
-<title>Xưởng đề Toán – tạo đề kiểm tra Toán lớp 6 – 12</title>
+<meta name="description" content="Tạo đề kiểm tra giữa kì, cuối kì, phiếu bài tập Toán lớp 1 – 12 và đề ôn thi tốt nghiệp THPT, có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.">
+<title>Xưởng đề Toán – tạo đề kiểm tra Toán lớp 1 – 12</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://congdh24p1999-blip.github.io/phieu-toan/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xưởng đề Toán">
-<meta property="og:title" content="Xưởng đề Toán – tạo đề kiểm tra Toán lớp 6 – 12">
-<meta property="og:description" content="Tạo đề kiểm tra giữa kì, cuối kì Toán lớp 6 – 12 và đề ôn thi tốt nghiệp THPT, có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.">
+<meta property="og:title" content="Xưởng đề Toán – tạo đề kiểm tra Toán lớp 1 – 12">
+<meta property="og:description" content="Tạo đề kiểm tra giữa kì, cuối kì, phiếu bài tập Toán lớp 1 – 12 và đề ôn thi tốt nghiệp THPT, có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.">
 <meta property="og:url" content="https://congdh24p1999-blip.github.io/phieu-toan/">
 <meta property="og:image" content="https://congdh24p1999-blip.github.io/phieu-toan/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="vi_VN">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Xưởng đề Toán", "url": "https://congdh24p1999-blip.github.io/phieu-toan/", "description": "Tạo đề kiểm tra Toán lớp 6 – 12 có đáp án, hướng dẫn chấm, ma trận, bản đặc tả theo Công văn 7991; xuất Word, in A4; học sinh tự luyện online.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@type": "Person", "name": "Thầy Công", "url": "https://congdh24p1999-blip.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Xưởng đề Toán", "url": "https://congdh24p1999-blip.github.io/phieu-toan/", "description": "Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án, hướng dẫn chấm, ma trận, bản đặc tả theo Công văn 7991; xuất Word, in A4; học sinh tự luyện online.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@type": "Person", "name": "Thầy Công", "url": "https://congdh24p1999-blip.github.io/"}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f6f5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,6 +213,17 @@ body[data-view=quiz] .qzfoot{display:block}
 .ys{list-style:none;margin:3px 0 0;padding:0 0 0 14px}
 .ys li{margin:2px 0}
 .tl-part{margin:3px 0 3px 14px}
+/* đề kiểm tra lớp 1: chữ to, ô viết số, khung điểm và nhận xét */
+.sheet.th1{font-size:13.5pt}
+.sheet.th1.th2{font-size:12.5pt}/* lớp 2 – 5 */
+.th1 .thdiem{width:100%;margin:6px 0 8px}
+.obox{font-size:1.45em;line-height:1;vertical-align:-.08em;letter-spacing:.06em}
+.thluoi{margin:4px 0;gap:8px 14px}
+.th1 .opts.thluoi.c4 div{line-height:1.75}
+.th1 .tl-part{margin:5px 0 5px 14px}
+.th1 .q{margin:6px 0 9px}
+.th1 .thv{vertical-align:middle;margin-top:2px;margin-bottom:2px}
+.th1 .opts .thv{max-width:calc(100% - 2em)}
 /* chỗ làm bài tự luận trên phiếu (chỉ khi in, xem wsPrintFit) và bản sao ẩn để đo khổ in */
 .wsp{display:none}
 /* phiếu bài tập gọn hơn đề: lời dặn của mỗi phần viết cùng dòng với tên phần */
@@ -485,6 +496,10 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .layout{display:block}
   .app{max-width:none;display:block}
   .sheet{max-width:none;width:auto;margin:0;padding:0;border:0;box-shadow:none;font-size:12pt}
+  .sheet.th1{font-size:13pt;line-height:1.34}/* để đề lớp 1 vừa hai mặt một tờ A4 */
+  .sheet.th1.th2{font-size:12pt;line-height:1.36}
+  .sheet.th1.th4{font-size:11.5pt;line-height:1.3}
+  .sheet.th1.th4 .q{margin:4px 0 6px}
   .sheet.ws{font-size:var(--fs,12pt);line-height:var(--lh,1.38)}
   .sheet.ws .endmark{margin:6px 0 0}.sheet.ws .brandline{margin-top:2px}
   .wsp{display:block;margin:4px 0 0 14px;background-image:radial-gradient(circle,#666 .7px,transparent .9px);background-size:5px 1.6em;background-position:0 calc(1.6em - 3px);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -525,8 +540,8 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   <header class="topbar">
     <h1 class="brand">Xưởng <span>đề</span> Toán</h1>
     <span class="sign">Thầy Công</span>
-    <nav class="toplinks" aria-label="Trang khác"><a class="toplink" href="?tuluyen=1">Học sinh tự luyện</a><a class="toplink" href="huong-dan.html">Hướng dẫn</a><a class="toplink" href="can-cu.html">Căn cứ và phương pháp</a><a class="toplink" href="de-on-hk1.html">Đề ôn thi học kì I</a><a class="toplink" href="de-on-hk2.html">Đề ôn thi học kì II</a><a class="toplink" href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a class="toplink" href="ban-phieu.html">Phiếu ôn thi có lời giải</a></nav>
-    <p class="tagline" id="tagline">Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
+    <nav class="toplinks" aria-label="Trang khác"><a class="toplink" href="?tuluyen=1">Học sinh tự luyện</a><a class="toplink" href="huong-dan.html">Hướng dẫn</a><a class="toplink" href="can-cu.html">Căn cứ và phương pháp</a><a class="toplink" href="de-on-hk1.html">Đề ôn thi học kì I</a><a class="toplink" href="de-on-hk2.html">Đề ôn thi học kì II</a><a class="toplink" href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a class="toplink" href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a class="toplink" href="vat-li.html">Đề Vật lí 11</a></nav>
+    <p class="tagline" id="tagline">Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
   </header>
   <div class="layout">
     <aside class="panel" aria-label="Thiết lập đề">
@@ -542,8 +557,11 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
       <div class="field">
         <span class="lbl">Lớp</span>
         <div class="seg" id="gradeSeg" aria-label="Chọn lớp">
-          <label title="Lớp 1: phiếu bài tập"><input type="radio" name="grade" value="1">1</label>
-          <label title="Lớp 2: phiếu bài tập"><input type="radio" name="grade" value="2">2</label>
+          <label><input type="radio" name="grade" value="1">1</label>
+          <label><input type="radio" name="grade" value="2">2</label>
+          <label><input type="radio" name="grade" value="3">3</label>
+          <label><input type="radio" name="grade" value="4">4</label>
+          <label><input type="radio" name="grade" value="5">5</label>
           <label><input type="radio" name="grade" value="6">6</label>
           <label><input type="radio" name="grade" value="7">7</label>
           <label><input type="radio" name="grade" value="8">8</label>
@@ -583,7 +601,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
           <label><input type="radio" name="term" value="gk1">Giữa kì I</label>
           <label><input type="radio" name="term" value="ck1">Cuối kì I</label>
           <label><input type="radio" name="term" value="gk2">Giữa kì II</label>
-          <label><input type="radio" name="term" value="ck2">Cuối kì II</label>
+          <label><input type="radio" name="term" value="ck2"><span id="ck2Lbl">Cuối kì II</span></label>
           <label><input type="radio" name="term" value="tn"><span id="tnLbl">Ôn thi TN THPT</span></label>
         </div>
         <p class="hint" id="boDe" hidden></p>
@@ -701,7 +719,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
           <span id="qzTLrow" class="qzopt" hidden><label class="lbl" for="qzTL">Câu tự luận</label>
           <select id="qzTL"><option value="tln">Thay bằng câu trả lời ngắn, máy chấm</option><option value="g">Giữ nguyên, học sinh làm ra giấy rồi tự chấm</option></select></span>
           <label class="lbl" for="qzT">Thời gian làm bài</label>
-          <select id="qzT"><option value="0">Không giới hạn (luyện tập)</option><option value="15">15 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option><option value="120">120 phút</option></select>
+          <select id="qzT"><option value="0">Không giới hạn (luyện tập)</option><option value="15">15 phút</option><option value="35">35 phút</option><option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option><option value="120">120 phút</option></select>
           <label class="switch"><input type="checkbox" id="qzSol" checked><span>Cho xem đáp án, lời giải sau khi nộp</span></label>
           <label class="switch"><input type="checkbox" id="qzMix"><span>Đảo thứ tự câu, phương án cho mỗi học sinh</span></label>
         </div>

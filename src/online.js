@@ -8,7 +8,7 @@
               (mặc định: thay bằng câu trả lời ngắn cùng chương, cùng mức độ, giữ số điểm)
      gs=<id>  gửi kết quả về Google Sheet của giáo viên (mã triển khai Apps Script)
    ================================================================ */
-const QZ_BASE='https://congdh24p1999-blip.github.io/phieu-toan/';
+const QZ_BASE='https://congdh24p1999-blip.github.io/phieu-toan/'+MON.trang;
 const QZ_LV={NB:0,TH:1,VD:2,VDC:3};
 const DS_SCORE=[0,.1,.25,.5,1];
 const QZ_ROM=['I','II','III','IV','V','VI'];
@@ -30,7 +30,8 @@ function qzLink(o){return QZ_BASE+'?'+qzLinkParams(o).toString()}
 /* ---------- Dựng bài làm từ tham số ---------- */
 function qzPick(pool,q,used,key,i){
   const cand=pool.filter(t=>!used.has(t.id));
-  let arr=cand.filter(t=>t.ch===q.ch);if(!arr.length)arr=cand;if(!arr.length)arr=pool;
+  const tieuHoc=l=>(l.g||8)<=5&&!!q.les&&l.les.some(x=>q.les.includes(x));   /* tiểu học: ưu tiên đúng bài học của câu tự luận */
+  let arr=cand.filter(tieuHoc);if(!arr.length)arr=cand.filter(t=>t.ch===q.ch);if(!arr.length)arr=cand;if(!arr.length)arr=pool;
   const d=t=>Math.abs((QZ_LV[t.lv]??1)-(QZ_LV[q.lv]??1)),m=Math.min(...arr.map(d));arr=arr.filter(t=>d(t)===m);
   const r=new RNG(`online|${key}|${i}`),t=arr[r.int(0,arr.length-1)];used.add(t.id);
   let n=t.gen(new RNG(`online|gen|${key}|${i}|${t.id}`));n.id=t.id;n.ch=t.ch;n.lv=t.lv;n.les=t.les||[];return n;
@@ -40,7 +41,7 @@ function qzBuild(P){
   const g=+P.get('g')||8,diff=DIFFS[P.get('d')]?P.get('d'):'chuan',code=(P.get('c')||'101').replace(/\D/g,'').slice(0,3)||'101';
   ALLOW_EXT=P.get('x')==='1';CUR_DIFF=diff;
   const PK=new URLSearchParams(P);PK.delete('xem');PK.delete('v');   /* link xem bài làm thêm xem=, v= nhưng vẫn là đúng đề đó */
-  const key=PK.toString(),keepTL=P.get('tl')==='g';let items=[],info={},chName={},tlOrig=[],tn4=false,VI=0;
+  const key=PK.toString(),keepTL=P.get('tl')==='g';let items=[],info={},chName={},tlOrig=[],tn4=null,VI=0;
   const push=(kind,arr,pts)=>arr.forEach(q=>items.push({kind,q,pts:typeof pts==='function'?pts(q):pts}));
   const addTL=(q,i,pool,used,p)=>{if(keepTL)items.push({kind:'tl',q,pts:p,orig:q});else{items.push({kind:'tln',q:qzPick(pool,q,used,key,i),pts:p,orig:q});tlOrig.push(q)}};
   if(P.get('m')==='ws'){
@@ -53,7 +54,7 @@ function qzBuild(P){
     const used=new Set(items.map(it=>it.q.id));
     w.tl.forEach((q,i)=>addTL(q,i,pool2,used,1));
     chName=WS_CH_NAMES[g]||{};
-    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập Toán '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
+    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập '+monL(g).ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
@@ -65,11 +66,11 @@ function qzBuild(P){
     }else{
       let st=STRUCTS[s]||STRUCTS.chuan;
       if(s==='custom'){const a=(P.get('cs')||'').split('_').map(Number),o={n1:a[0],p1:a[1],n2:a[2],n3:a[3],p3:a[4],n4:a[5]};if(!structCheck(o))st=o}
-      let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=!!bp.tn;
-      let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron:'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
+      let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=oBon(bp)?bp:null;
+      let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron'+MON.ls+':'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
       VI=vi;const v=makeVariant(ex,vi);
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
-      const pool=poolOf(bp,'tln'),used=new Set(items.map(it=>it.q.id));
+      const pool=poolOf(bp.th?{...bp,hk:0}:bp,'tln'),used=new Set(items.map(it=>it.q.id));
       v.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
       chName=bp.chName;info={title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon,code:v.code,base:code};
     }
@@ -77,15 +78,14 @@ function qzBuild(P){
   const practice=P.get('luyen')==='1',time=practice?0:Math.min(180,Math.max(0,+P.get('t')||0));
   const gm=(P.get('gs')||'').match(/^[\w-]{20,120}$/);
   const mdOk=/^\d{4}-\d\d-\d\d$/.test(P.get('md')||'')?P.get('md'):'';
-  const tag=`${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
+  const tag=`${MON.ev}${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
   return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI};
 }
 /* câu khác cùng dạng (chế độ luyện tập): sinh lại từ đúng dạng câu đó với hạt giống mới */
 function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
 function qzRegen(it,seed){
   const t=T[it.kind]&&T[it.kind][it.q.id];if(!t)return null;
-  let q=t.gen(new RNG(seed));
-  if(QZ.m.tn4&&it.kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(seed+'|re'+k));
+  const q=QZ.m.tn4&&it.kind==='tln'?genO4(QZ.m.tn4,k=>t.gen(new RNG(k<0?seed:seed+'|re'+k))):t.gen(new RNG(seed));
   q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.les)q.les=t.les;return q;
 }
 function qzApplyReps(){
@@ -137,19 +137,19 @@ function qzScore(){
 
 /* ---------- Đếm lượt dùng (không gửi họ tên, bài làm) và lịch sử làm bài trên máy ---------- */
 function qzTrack(n,once){if(QZ.view&&!/^gv-/.test(n))return;if(once){QZ.once=QZ.once||{};if(QZ.once[n])return;QZ.once[n]=1}if(typeof trackEv==='function')trackEv(`${n}/${QZ.m.tag}`)}
-function qzHist(){try{const L=JSON.parse(localStorage.getItem('xdt-hist')||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
+function qzHist(){try{const L=JSON.parse(localStorage.getItem('xdt-hist'+MON.ls)||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
 function qzHistPut(extra){
   if(QZ.view)return;
   try{const m=QZ.m,L=qzHist().filter(x=>x.k!==m.key);
     L.unshift(Object.assign({k:m.key,q:location.search,t:m.info.title,s:m.info.sub,c:m.info.code,p:m.practice?1:0,at:Date.now()},extra));
-    localStorage.setItem('xdt-hist',JSON.stringify(L.slice(0,12)))}catch(e){}
+    localStorage.setItem('xdt-hist'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
   if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
 function qzHistDone(){const S=qzScore();qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:r2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
 
 /* ---------- Giao diện học sinh ---------- */
 const QZ={};
-function qzStoreKey(){return 'xdt-lam:'+QZ.m.key}
+function qzStoreKey(){return 'xdt-lam'+MON.ls+':'+QZ.m.key}
 function qzLoad(){try{return JSON.parse(localStorage.getItem(qzStoreKey())||'null')}catch(e){return null}}
 function qzSave(){if(QZ.view)return;try{localStorage.setItem(qzStoreKey(),JSON.stringify(QZ.s))}catch(e){}}
 function qzNewState(nm){return Object.assign({ans:{},start:Date.now(),chk:{},rep:{},tick:{},aid:Date.now().toString(36)+Math.random().toString(36).slice(2,7)},nm||{})}
@@ -171,7 +171,8 @@ function qzPartTitle(p){
 /* đề bài câu tự luận: tách phần dẫn chung nếu ý a) mở đầu bằng đoạn chung */
 function qzTLStem(q){
   const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
-  return{lead:sp?sp[0]:'',parts:q.parts.map((p,j)=>j===0&&sp?sp.slice(1).join('<br>'):p.html)};
+  const bo=h=>h.replace(/(<br>…+)+(?=<|$)/g,'');   /* đề tiểu học: bỏ các dòng chấm để viết trên giấy */
+  return{lead:sp?sp[0]:'',parts:q.parts.map((p,j)=>bo(j===0&&sp?'<br>'+sp.slice(1).join('<br>'):p.html).replace(/^<br>/,''))};
 }
 function qzTLBody(q,withPts){
   const s=qzTLStem(q);
@@ -259,7 +260,7 @@ function qzStartView(){
   if(tlg)what.push(`${tlg} câu tự luận làm ra giấy${m.sol?', nộp xong tự chấm theo hướng dẫn chấm':''}`);
   const how=m.practice?'Làm câu nào bấm Kiểm tra câu đó để biết đúng sai và xem lời giải ngay; câu nào sai có thể làm thêm câu khác cùng dạng.':'Nộp bài là có điểm'+(m.sol?' và lời giải':'')+' ngay.';
   qzEl().innerHTML=`<div class="qzwrap">${m.tu?'<a class="qzback" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzstart">
-    <p class="qzbrand">Xưởng đề Toán · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
+    <p class="qzbrand">${MON.xuong} · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <ul class="qzfacts"><li><b>${n}</b> câu</li><li><b>${m.time?m.time+' phút':'Không giới hạn'}</b> thời gian</li><li><b>${pts(tot)}</b> điểm</li></ul>
     <p class="qzsmall">${what.join(', ')}. ${how}</p>
@@ -365,7 +366,7 @@ function qzKeyTxt(it){
   if(it.kind==='ds')return it.q.items.map((x,j)=>`${'abcd'[j]}) ${x.truth?'Đ':'S'}`).join(' ');
   return fmtAns(it.q.ans)+UNIT_TXT(it.q.unit);
 }
-function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=2?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
+function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=5?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
 function qzScoreBoxHTML(){
   const m=QZ.m,S=qzScore(),parts=qzPartsOf(m.items);
   const byCh={};m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(byCh[c]=byCh[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;byCh[c].tot+=it.pts;byCh[c].n++});
@@ -385,7 +386,7 @@ function qzScoreBoxRender(){const b=document.getElementById('qzScoreBox');if(b)b
 function qzResultView(){
   const m=QZ.m,used=Math.round(((QZ.s.end||Date.now())-QZ.s.start)/60000),hasTLg=m.items.some(it=>it.kind==='tl');
   let h=`<div class="qzwrap">${m.tu?'<a class="qzback noprint" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzres">
-    <p class="qzbrand">Xưởng đề Toán · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
+    <p class="qzbrand">${MON.xuong} · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <p class="qzwho">${QZ.s.name?`Học sinh: <b>${esc(QZ.s.name)}</b>`:'Học sinh: ……………………'}${QZ.s.cls?` · Lớp <b>${esc(QZ.s.cls)}</b>`:''} · ${m.practice?'Kết thúc':'Nộp'} lúc ${new Date(QZ.s.end).toLocaleString('vi-VN')}${QZ.s.auto?' (hết giờ, tự nộp)':''} · Thời gian làm ${used<1?'dưới 1':used} phút</p>
     <div id="qzScoreBox">${qzScoreBoxHTML()}</div>
@@ -487,7 +488,7 @@ function qzInit(){
 function qzGsGet(){try{return localStorage.getItem('xdt-gs')||''}catch(e){return''}}
 function qzShareOpen(){
   const dlg=document.getElementById('qzShare');
-  const defT=state.mode==='ws'?0:(isVao10()&&state.time===90?120:state.time);
+  const defT=state.mode==='ws'?0:(isTH()?thTime(BLUEPRINT[state.term]):isVao10()&&state.time===90?120:state.time);
   dlg.querySelector('#qzT').value=String(defT);
   dlg.querySelector('#qzMix').closest('label').hidden=state.mode==='ws'||isV10();
   let hasTL=false;try{hasTL=qzBuild(qzLinkParams({time:0,sol:true})).items.some(it=>it.orig)}catch(e){}

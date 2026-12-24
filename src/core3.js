@@ -24,6 +24,11 @@ const CHTN={101:'Ứng dụng đạo hàm, khảo sát hàm số (lớp 11, 12)'
   105:'Thống kê: mẫu số liệu ghép nhóm (lớp 11, 12)',106:'Đại số tổ hợp và xác suất (lớp 10, 11, 12)',107:'Hàm số lượng giác, phương trình lượng giác (lớp 11)',108:'Dãy số, cấp số cộng, cấp số nhân (lớp 11)',109:'Hàm số mũ và hàm số lôgarit (lớp 11)',110:'Bất phương trình, hệ bất phương trình bậc nhất hai ẩn; hàm số bậc hai; đường conic (lớp 10)'};
 const TN_MIX={101:[[12,1],[11,9],['tn',101]],102:[[12,4],['tn',102]],103:[[12,2],[12,5],['tn',103]],104:[[11,4],[11,7],['tn',104]],105:[[11,3],[12,3]],106:[[10,8],[10,9],[11,8],[12,6],['tn',106]],107:[[11,1]],108:[[11,2]],109:[[11,6]],110:[[10,2],[10,6],['tn',110]]};
 const BLUEPRINT={
+  /* Lớp 1: chỉ có cuối học kì I và cuối năm học (Thông tư 27/2020), khung riêng ở core01de.js */
+  '1ck1':thKhung('1ck1',{hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Bài 1 – 20',chapters:[1,2,3,4]}),
+  '1ck2':thKhung('1ck2',{hk:2,short:'Cuối năm học',title:'ĐỀ KIỂM TRA CUỐI NĂM HỌC',scope:'Cả năm, trọng tâm Bài 21 – 41',chapters:[2,6,7,8,9]}),
+  /* lớp 2 – 5: phạm vi bài ở TH_KI (core25de.js); lớp 4, 5 có thêm giữa kì */
+  ...Object.fromEntries(Object.entries(TH_KI).map(([t,o])=>[t,thKhung(t,{hk:o.hk,short:TH_KIT[t.slice(1)][0],title:TH_KIT[t.slice(1)][1],scope:o.scope,chapters:Object.keys(TH_CHU[t[0]]).map(Number).filter(c=>o.hk===2||thHK(+t[0],TH_CHB[t[0]][c-1])===1)})])),
   '9gk1':{...G9,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I – III',chapters:[1,2,3],
     nlc:[1,1,1,1,2,2,2,2,3,3,3,3],ds:[1,3],tln:[1,2,3,3],
     tl:[{role:'alg',chs:[1,2]},{role:'real',chs:[1,2]},{role:'rad',chs:[3]}]},
@@ -137,7 +142,7 @@ const BLUEPRINT={
 
 /* ===== Cấu trúc đề: khung có sẵn và tuỳ chỉnh =====
    Mỗi câu đúng/sai có 4 ý, tổng 1 đ; mỗi câu tự luận 1 đ (các ý và bước điểm đã gắn trong từng dạng câu). */
-Object.values(BLUEPRINT).forEach(b=>{b.pn=PTS.nlc;b.pt=PTS.tln;b.sk=''});
+Object.values(BLUEPRINT).forEach(b=>{b.pn=b.th?.5:PTS.nlc;b.pt=PTS.tln;b.sk=''});
 const STRUCTS={
   chuan:{name:'12 nhiều lựa chọn + 2 đúng/sai + 4 trả lời ngắn + 3 tự luận',n1:12,p1:.25,n2:2,n3:4,p3:.5,n4:3},
   tn:{name:'Kiểu thi tốt nghiệp THPT: 12 + 4 đúng/sai + 6 trả lời ngắn',n1:12,p1:.25,n2:4,n3:6,p3:.5,n4:0},
@@ -214,6 +219,17 @@ let ALLOW_EXT=false,CUR_DIFF='chuan';
 const extOK=()=>ALLOW_EXT||CUR_DIFF==='nang_cao';
 /* Đề ôn thi tốt nghiệp: gom mẫu câu của nhiều lớp, gán mã chủ đề của BLUEPRINT['12tn'] */
 const MIX_CACHE={};
+/* Đề kiểm tra Toán 12 theo cấu trúc đề tốt nghiệp (12 + 4 đúng/sai + 6 trả lời ngắn, kể cả ma trận trường kiểu này):
+   phiếu trả lời có 4 ô cho mỗi câu Phần III nên đáp số cũng không quá 4 kí tự. */
+const oBon=bp=>!!bp.tn||(bp.mon==='Toán 12'&&(bp.sk===structKey(STRUCTS.tn)||!!(bp.mx&&bp.mx.phan)));
+/* O4 bật trong lúc sinh câu cho các đề đó: dạng có đáp số hầu như luôn dài thì hỏi làm tròn thô hơn (f4O: số chữ số thập phân) */
+let O4=false;
+const f4O=(k,k4)=>O4?k4:k,LTRON=['hàng đơn vị','hàng phần mười','hàng phần trăm'],tronK=(v,k)=>Math.round(v*10**k+1e-9)/10**k;
+/* Sinh câu trả lời ngắn vừa 4 ô: gen(k) sinh lại với hạt giống thứ k, k = −1 là lần đầu */
+function genO4(bp,gen){
+  O4=bp.mon==='Toán 12'&&!bp.tn;
+  try{let q=gen(-1);for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=gen(k);return q}finally{O4=false}
+}
 /* dạng trả lời ngắn hầu như luôn có đáp án dài quá 4 kí tự: không dùng trong đề ôn thi tốt nghiệp */
 const TN_EXCL=new Set(['t12-12-profit','t11-6-compound','t12mx-10-mean']);
 function mixPool(bp,kind){
@@ -221,7 +237,7 @@ function mixPool(bp,kind){
   if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&!t.mxo&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
   return MIX_CACHE[ck].filter(t=>!t.ext||extOK());
 }
-const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):Object.values(T[kind]).filter(t=>(t.g||8)===bp.grade&&(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
+const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
 /* Chia n câu cho các chương theo tỉ trọng, không vượt số dạng câu khác nhau của chương nếu còn chỗ ở chương khác. */
 function apportion(n,w,cap){
   const chs=Object.keys(cap).map(Number).filter(c=>cap[c]>0),out={};
@@ -247,7 +263,7 @@ const BP_CACHE={};
 function bpOf(term,st){
   const base=BLUEPRINT[term],s=st||STRUCTS.chuan,sk=structKey(s);
   const fx=base.fixed&&base.fixed[sk];
-  if((sk===DEF_SK&&!fx)||base.tn)return base;
+  if((sk===DEF_SK&&!fx)||base.tn||base.th)return base;
   const ck=term+'|'+sk;if(BP_CACHE[ck])return BP_CACHE[ck];
   /* ma trận riêng của trường: chương của mỗi câu lấy theo bài học */
   const M=s.mx&&SCHOOL_MX[s.mx];
@@ -309,7 +325,15 @@ const DIFFS_TN={
   chuan:{name:'Chuẩn',nb:6,ds:['TH','TH','TH','VD'],tln:['TH','VD','VD','VD','VD','VDC'],tl:[]},
   nang_cao:{name:'Nâng cao',nb:4,ds:['TH','VD','VD','VD'],tln:['VD','VD','VD','VD','VDC','VDC'],tl:[]}
 };
-const dOf=(term,diff)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];return b.grade===8?DIFFS[diff]:DIFFS11[diff]};
+/* Đề kiểm tra Toán 12 theo cấu trúc đề tốt nghiệp (không tự luận), tính theo điểm:
+   Cơ bản 45% Biết – 40% Hiểu – 15% Vận dụng; Chuẩn 40 – 30 – 30 như mẫu ma trận Công văn 7991; Nâng cao như DIFFS11.
+   tln của 12gk2 xen kẽ vì Chương IV chỉ có 3 dạng thông hiểu cho 4 câu. */
+const TLN12CB=['TH','TH','VD','TH','VD','VD'],DIFFS12TN={
+  co_ban:{...DIFFS11.co_ban,nb:10,tln:{'12gk1':TLN12CB,'12ck1':TLN12CB,'12gk2':['TH','VD','TH','VD','TH','VD'],'12ck2':TLN12CB}},
+  chuan:{...DIFFS11.chuan,nb:8,tln:Array(6).fill('VD')},
+  nang_cao:DIFFS11.nang_cao
+};
+const dOf=(term,diff,bp)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];if(bp&&!bp.mx&&oBon(bp))return DIFFS12TN[diff];return b.grade===8&&!b.d11?DIFFS[diff]:DIFFS11[diff]};
 /* Gán mức cho 12 câu phần I: nb câu nhận biết, còn lại thông hiểu; câu thông hiểu ưu tiên cuối mỗi nhóm chương. */
 function nlcLevels(chs,nb){
   const size={},idx=[];
@@ -357,9 +381,40 @@ function deBoLv(P,sl,lv){
     const b=a.slice();[b[i],b[j]]=[b[j],b[i]];const c=cost(b);if(c<best){best=c;a=b;imp=true}}}
   return a;
 }
+/* Đề tiểu học. Lớp 1: mỗi vị trí câu có danh sách dạng chọn sẵn theo độ khó (TH_DE, core01de.js).
+   Lớp 2 – 5 (core25de.js): trắc nghiệm chọn bài trong s.bai rồi chọn dạng đúng mức; tự luận chọn trong các dạng de-<kì>-<câu>-<mức>-….
+   Ưu tiên bài chưa dùng trong đề. */
+function thDeChon(term,s,diff){const lv=s.lv[DIFFS[diff]?['co_ban','chuan','nang_cao'].indexOf(diff):1];
+  if(s.k==='tl')return Object.values(T.tl).filter(t=>t.id.startsWith(`de-${term}-${s.cau}-${lv}`));
+  return Object.values(T.nlc).filter(t=>t.g===+term[0]&&t.role==='th'&&!t.mxo&&t.lv===lv&&(diff==='co_ban'&&s.cb||s.bai).includes(t.les[0]))}
+/* kiểu hỏi: bỏ số, chữ trong ngoặc kép và hình */
+const thMau=q=>String(q.stem||'').replace(/“[^”]*”/g,'').replace(/<[^>]*>/g,' ').replace(/[\d\s]+/g,' ').trim();
+function buildTH(bp,term,base,diff){
+  const used=new Set(),dung=new Set(),out={nlc:[],tl:[]},g=bp.grade,S=TH_DE[term],Q=[];
+  /* tự luận chọn trước (ít dạng hơn), trắc nghiệm chọn sau và tránh các bài đã có ở phần tự luận */
+  const thu=S.map((s,i)=>i);if(g>1)thu.sort((a,b)=>(S[a].k==='nlc')-(S[b].k==='nlc')||a-b);
+  const bo=(L,f)=>{if(!DE_BO)return L;const n=x=>DE_BO.seen[f(x)]||0,m=Math.min(...L.map(n));return L.filter(x=>n(x)===m)};/* bộ nhiều đề: ưu tiên dạng ít dùng ở các đề trước */
+  thu.forEach(i=>{const s=S[i],rp=new RNG(`pick|${term}|${base}|${diff}|${i}`);let t,q,qa,mau;
+    /* bốc dạng; trắc nghiệm trùng kiểu hỏi với câu đã có thì bốc lại */
+    for(let lan=0;lan<5;lan++){
+    if(g===1){const ids=thDeIds(s,diff).filter(x=>!used.has(x));t=T[s.k][rp.pick(bo(ids,x=>x))]}
+    else{const all=thDeChon(term,s,diff).filter(t=>!used.has(t.id)&&!used.has(t.id.replace(/^de-\w+-\d+-\w\w-/,'')));
+      const moi=all.filter(t=>!dung.has(t.les[0])),P=bo(moi.length?moi:all,t=>t.grp),L=[...new Set(P.map(t=>t.les[0]))],l=rp.pick(L);t=rp.pick(P.filter(t=>t.les[0]===l));
+      if(s.cau!==7)dung.add(t.les[0]);used.add(t.id.replace(/^de-\w+-\d+-\w\w-/,''))}
+    used.add(t.id);
+    for(let a=0;a<25;a++){q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${i}|${t.id}${a?'|qa'+a:''}`));qa=qaOf(s.k,q);if(!qa.bad)break}
+    mau=thMau(q);if(g===1||s.k!=='nlc'||!dung.has(mau))break}
+    dung.add(mau);
+    if(g>1&&s.k==='nlc')q.stem=q.stem.replace(/^Đặt tính rồi tính: /,'Tính: ');
+    q.qa=qa;q.id=t.id;q.ch=t.ch;q.lv=t.lv;q.les=t.role==='de'?t.les:[t.les[0]];q.yc=g===1?TH_YC[TH_YCQ[t.id]||s.yc]:[...new Set(q.les.map(l=>thYcB(g,l)))].join(' ');
+    if(g>1)q.m=t.m!==undefined?t.m:thMachB(g,t.les[0]);if(t.role)q.role=t.role;Q[i]=q});
+  S.forEach((s,i)=>out[s.k].push(Q[i]));
+  return{term,base,diff,grade:g,nlc:out.nlc,ds:[],tln:[],tl:out.tl,bp,sk:'',qa:qaSum([...out.nlc,...out.tl])};
+}
 function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;
-  const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
+  if(BLUEPRINT[term].th)return buildTH(BLUEPRINT[term],term,base,diff);
+  const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff,bp),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
   const pickT=(kind,pred,want,pref)=>{
     const all=poolOf(bp,kind).filter(pred);
     if(!all.length)throw new Error('không có mẫu câu cho '+kind);
@@ -385,9 +440,9 @@ function buildExam(term,base,diff,st){
     for(let a=0;a<25;a++){
       const X=a?'|qa'+a:'';
       rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd}|${t.id}${X}${S}`);
-      q=t.gen(rg);
-      /* đề ôn thi tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
-      if(bp.tn&&kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`));
+      /* đề theo cấu trúc tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
+      if(kind==='tln'&&oBon(bp))q=genO4(bp,k=>t.gen(k<0?rg:new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`)));
+      else q=t.gen(rg);
       qa=qaOf(kind,q);if(!qa.bad)break;
     }
     q.qa=qa;
@@ -482,10 +537,10 @@ function matrixOf(exam){
   const bp=exam.bp||BLUEPRINT[exam.term],rows={};
   bp.chapters.forEach(c=>rows[c]={nlc:0,ds:0,tln:0,tl:0,pts:0});
   const lv={NB:0,TH:0,VD:0,VDC:0};
-  exam.nlc.forEach(q=>{rows[q.ch].nlc++;rows[q.ch].pts+=bp.pn;lv[q.lv]++});
-  exam.ds.forEach(q=>{rows[q.ch].ds+=4;rows[q.ch].pts+=4*PTS.dsItem;(q.lvs||[q.lv,q.lv,q.lv,q.lv]).forEach(l=>lv[l]++)});
-  exam.tln.forEach(q=>{rows[q.ch].tln++;rows[q.ch].pts+=bp.pt;lv[q.lv]++});
-  exam.tl.forEach(q=>{rows[q.ch].tl++;rows[q.ch].pts+=qPts(q);lv[q.lv]++});
+  exam.nlc.forEach(q=>{rows[chMaTran(q,bp)].nlc++;rows[chMaTran(q,bp)].pts+=bp.pn;lv[q.lv]++});
+  exam.ds.forEach(q=>{rows[chMaTran(q,bp)].ds+=4;rows[chMaTran(q,bp)].pts+=4*PTS.dsItem;(q.lvs||[q.lv,q.lv,q.lv,q.lv]).forEach(l=>lv[l]++)});
+  exam.tln.forEach(q=>{rows[chMaTran(q,bp)].tln++;rows[chMaTran(q,bp)].pts+=bp.pt;lv[q.lv]++});
+  exam.tl.forEach(q=>{rows[chMaTran(q,bp)].tl++;rows[chMaTran(q,bp)].pts+=qPts(q);lv[q.lv]++});
   return{rows,lv,pt:lvPts(exam)};
 }
 function lvPts(exam){

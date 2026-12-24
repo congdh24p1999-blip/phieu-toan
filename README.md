@@ -1,6 +1,8 @@
 # Xưởng đề Toán — Thầy Công
 
-Công cụ miễn phí tạo đề kiểm tra Toán cấp 2, cấp 3 (hiện có lớp 6 đến lớp 12, cả học kì I và học kì II; lớp 12 có thêm đề "Ôn thi TN THPT" theo cấu trúc đề chính thức năm 2025; lớp 9 có thêm đề "Ôn thi vào 10", chọn được cấu trúc 100% tự luận hoặc có trắc nghiệm như đề các tỉnh năm 2026): chọn lớp, kì kiểm tra, cấu trúc đề, độ khó; mỗi lần bấm là một đề mới kèm đáp án, hướng dẫn chấm, nhiều mã đề, in khổ A4; có ma trận và bản đặc tả theo mẫu Công văn 7991, tải được file Word khổ ngang.
+Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 1 đến lớp 12 (cả học kì I và học kì II; lớp 12 có thêm đề "Ôn thi TN THPT" theo cấu trúc đề chính thức năm 2025; lớp 9 có thêm đề "Ôn thi vào 10", chọn được cấu trúc 100% tự luận hoặc có trắc nghiệm như đề các tỉnh năm 2026): chọn lớp, kì kiểm tra, cấu trúc đề, độ khó; mỗi lần bấm là một đề mới kèm đáp án, hướng dẫn chấm, nhiều mã đề, in khổ A4; có ma trận và bản đặc tả theo mẫu Công văn 7991, tải được file Word khổ ngang.
+
+**Tiểu học (lớp 1 – 5):** đề kiểm tra định kì theo ba mức của Thông tư 27/2020, học sinh viết thẳng vào đề: lớp 1, 2, 3 có cuối học kì I và cuối năm học; lớp 4, 5 thêm giữa học kì I và giữa học kì II. Phiếu bài tập theo từng bài trong SGK Kết nối tri thức: 345 bài, mỗi bài ít nhất 15 dạng câu, tên bài và phạm vi đã đối chiếu với sách. Trang đề ôn học kì I, học kì II có 10 đề mỗi lớp.
 
 Câu hỏi bám theo SGK của khối lớp. Một số câu dùng kiến thức ngoài SGK (ví dụ đồng biến, nghịch biến ở lớp 8) được đánh dấu là câu mở rộng: chỉ xuất hiện ở mức Nâng cao hoặc khi bật tùy chọn "Cho phép câu mở rộng", và trang đáp án ghi rõ câu nào là câu mở rộng.
 
