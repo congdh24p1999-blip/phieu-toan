@@ -402,7 +402,7 @@ function qzResultView(){
       h+=`<h2 class="qzpart">${m.tu||m.md?'Câu tự luận gốc':'Phần tự luận trong đề in'}<small>Các câu dưới đây là câu tự luận gốc của đề, kèm lời giải mẫu và thang điểm. Em đọc để biết bài thi thật cần trình bày thế nào.</small></h2><div class="sheet qzsheet">`;
       m.tlOrig.forEach((q,k)=>{const s=qzTLStem(q);
         h+=`<section class="qzq rv"><div class="qzq-h"><span class="qzn">Câu tự luận ${k+1}</span><span class="qzp">${pts(qPts(q))} điểm</span></div>${s.lead?`<div class="qzs">${s.lead}</div>`:''}`;
-        q.parts.forEach((p,j)=>{h+=`<div class="qzs">${q.parts.length>1?`<b>${'abc'[j]})</b> `:''}${s.parts[j]}</div><div class="qzwhy"><b>Lời giải${q.parts.length>1?' '+'abc'[j]+')':''} (${pts(p.pts)} điểm).</b> ${q.sol[j]}</div>`});
+        q.parts.forEach((p,j)=>{h+=`<div class="qzs">${q.parts.length>1?`<b>${'abcd'[j]})</b> `:''}${s.parts[j]}</div><div class="qzwhy"><b>Lời giải${q.parts.length>1?' '+'abcd'[j]+')':''} (${pts(p.pts)} điểm).</b> ${q.sol[j]}</div>`});
         h+='</section>'});
       h+='</div>';
     }

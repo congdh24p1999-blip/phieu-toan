@@ -206,7 +206,7 @@ const tidyTxt=s=>s.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:p
   .replace(/([^\s(;:=+−±]) \+ −(?=[\d(πα-ω√]|<span class="fr">|<i>)/g,'$1 − ')
   .replace(/([^\s(;:=+−±]) − −(\d+(?:,\d+)?)(?![\d,.])/g,'$1 − (−$2)')
   .replace(RE_ZERO2,'$1')
-  .replace(/(^|[\s(=+−·;:⟺⇒\[{]|<span>|<i>)1(?=<i>[a-zα-ω]<\/i>|[a-z](?![a-zA-Zà-ỹ]))/g,'$1')
+  .replace(/(^|[\s(=+−·;:⟺⇒\[{]|<span>|<i>)1(?=<i>[a-zα-ω]<\/i>|[a-z](?![a-zA-Zà-ỹ]))/g,(m,d)=>typeof MA_MON!=='undefined'&&MA_MON==='h'?m:d) /* trang Hoá giữ số 1: phân lớp 1s, nhường 1e */
   .split(/(<[^>]*>)/).map((q,j)=>j%2?q:q.replace(/(^|[^\d.,\w])(\d+)\.(\d{1,2})(?!\d|\.\d)/g,'$1$2,$3').replace(/(^|[^\d.,\w])0\.(\d+)(?!\d|\.\d)/g,'$10,$2')).join('')).join('');
 const fixMinus=s=>tidyTxt(fixMinus0(s));
 const SOL_KEYS=new Set(['sol','why','whyF']),solTidy=s=>s.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:p.replace(RE_VNEG,(m,v,op,n)=>`${v} ${op==='+'?'−':'+'} ${n}`)).join('');
@@ -217,7 +217,7 @@ const deepFixMinus=(o,key)=>{if(typeof o==='string'){const t=fixMinus(o);return 
      trả lời ngắn: đáp số là một số;
    – hàm chk() của dạng câu (nếu có) phải trả về true. deep = true khi chk() tính lại đáp án bằng cách khác
      (không tính các hàm chk() luôn trả về true). Trả về {bad: '' nếu đạt, deep}. */
-const QA_BAD=/NaN|undefined|Infinity|\[object/;
+const QA_BAD=/NaN(?!O)|undefined|Infinity|\[object/;
 function qaOf(kind,q){
   let bad='',deep=false;
   if(QA_BAD.test(JSON.stringify(q).replace(/<svg[\s\S]*?<\/svg>/g,'')))bad='số liệu';

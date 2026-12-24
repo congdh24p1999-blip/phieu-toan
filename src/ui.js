@@ -135,7 +135,7 @@ function examHTML(v,bp,idx){
     n++;
     const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
     h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b> (${pts(q.parts.reduce((a,p)=>a+p.pts,0))} điểm)${sp?' '+sp[0]:''}</div>`;
-    q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;h+=q.parts.length>1?`<div class="tl-part"><b>${'abc'[j]})</b> ${ph} <i>(${pts(p.pts)} điểm)</i></div>`:`<div class="tl-part">${ph}</div>`});
+    q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;h+=q.parts.length>1?`<div class="tl-part"><b>${'abcd'[j]})</b> ${ph} <i>(${pts(p.pts)} điểm)</i></div>`:`<div class="tl-part">${ph}</div>`});
     h+='</div>';
   });
   h+=`<div class="endmark">— HẾT —</div><p class="endnote">Thí sinh không được sử dụng tài liệu. Cán bộ coi thi không giải thích gì thêm.</p><div class="brandline">${MON.xuong} · Mã đề ${esc(v.code)}</div></article>`;
@@ -160,7 +160,7 @@ function keyHTML(base,vs,bp){
   if(P.nL)h+=`<section class="ksec"><h3>Phần ${P.rom.tl}. Tự luận (${pts(P.p4)} điểm)</h3><p class="ksmall">Mọi cách giải đúng khác đều cho điểm tối đa của ý đó. Điểm toàn bài không làm tròn.</p>`;
   v0.tl.forEach((q,i)=>{
     h+=`<div class="lg"><div class="qs"><b>Câu ${P.s4+i}</b> (${pts(q.parts.reduce((a,p)=>a+p.pts,0))} điểm)</div>`;
-    q.parts.forEach((p,j)=>{h+=q.parts.length>1?`<div class="why"><b>${'abc'[j]})</b> (${pts(p.pts)} điểm) ${q.sol[j]}</div>`:`<div class="why">${q.sol[j]}</div>`});
+    q.parts.forEach((p,j)=>{h+=q.parts.length>1?`<div class="why"><b>${'abcd'[j]})</b> (${pts(p.pts)} điểm) ${q.sol[j]}</div>`:`<div class="why">${q.sol[j]}</div>`});
     h+='</div>';
   });
   if(P.nL)h+='</section>';
@@ -276,7 +276,7 @@ function wsHTML(w){
     w.tl.forEach(q=>{n++;
       const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
       h+=`<div class="q" data-id="${q.id||''}"><div class="qs"><b>Câu ${n}.</b>${sp?' '+sp[0]:''}</div>`;
-      q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;h+=q.parts.length>1?`<div class="tl-part"><b>${'abc'[j]})</b> ${ph}</div>`:`<div class="tl-part">${ph}</div>`});
+      q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;h+=q.parts.length>1?`<div class="tl-part"><b>${'abcd'[j]})</b> ${ph}</div>`:`<div class="tl-part">${ph}</div>`});
       h+='</div>'})}
   h+=`<div class="endmark">— HẾT —</div><div class="brandline">${MON.xuong} · Phiếu ${esc(w.code)}</div></article>`;
   return h;
@@ -290,7 +290,7 @@ function wsKeyHTML(w){
   const exts=[...w.nlc.map((q,i)=>[i+1,q]),...w.ds.map((q,i)=>[s2+i,q]),...w.tln.map((q,i)=>[s3+i,q]),...w.tl.map((q,i)=>[s4+i,q])].filter(([,q])=>q.ext);
   if(exts.length)h+=`<p class="ksmall"><b>Lưu ý câu mở rộng:</b> ${exts.map(([n,q])=>`Câu ${n} – ${q.ext}`).join('; ')}.</p>`;
   if(w.tl.length){h+=`<section class="ksec"><h3>Hướng dẫn giải phần tự luận</h3>`;
-    w.tl.forEach((q,i)=>{h+=`<div class="lg"><div class="qs"><b>Câu ${s4+i}</b></div>`;q.parts.forEach((p,j)=>{h+=q.parts.length>1?`<div class="why"><b>${'abc'[j]})</b> ${q.sol[j]}</div>`:`<div class="why">${q.sol[j]}</div>`});h+='</div>'});
+    w.tl.forEach((q,i)=>{h+=`<div class="lg"><div class="qs"><b>Câu ${s4+i}</b></div>`;q.parts.forEach((p,j)=>{h+=q.parts.length>1?`<div class="why"><b>${'abcd'[j]})</b> ${q.sol[j]}</div>`:`<div class="why">${q.sol[j]}</div>`});h+='</div>'});
     h+='</section>'}
   if(state.sol&&w.nlc.length+w.ds.length+w.tln.length>0){
     h+=`<section class="ksec"><h3>Lời giải chi tiết phần trắc nghiệm</h3>`;
@@ -456,7 +456,7 @@ function setTab(t){
 }
 function update(){saveState();render()}
 /* Thanh in/tải: nhắc lại đề đang chọn (lấy từ dòng #meta) + tóm tắt phần Thông tin đầu đề khi thu gọn */
-new MutationObserver(()=>{const m=$('#meta').textContent;$('#pick').textContent=(/Toán|Vật lí|lớp/i.test(m)?'':MON.ten+' '+state.grade+' · ')+m}).observe($('#meta'),{childList:true,characterData:true,subtree:true});
+new MutationObserver(()=>{const m=$('#meta').textContent;$('#pick').textContent=(/Toán|Vật lí|Hoá học|lớp/i.test(m)?'':MON.ten+' '+state.grade+' · ')+m}).observe($('#meta'),{childList:true,characterData:true,subtree:true});
 function hdSum(){const t=isTH()?thTime(BLUEPRINT[state.term]):state.time,a=[state.school&&('Trường '+state.school),state.year,t&&(t+' phút')].filter(Boolean);$('#hdSum').textContent=a.join(', ')}
 ['#dept','#school','#year','#time'].forEach(id=>$(id).addEventListener('input',hdSum));
 $('#hdDet').open=!!state.hdOpen;

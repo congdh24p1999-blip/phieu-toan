@@ -70,7 +70,7 @@ for(const kind of ['nlc','ds','tln'])for(const id in T[kind]){const t=T[kind][id
     const vis=kind==='nlc'?[q.stem,q.opts[q.ans]]:kind==='ds'?[q.stem,...q.items.filter(i=>i.truth).map(i=>i.text)]:[q.stem];
     const all=kind==='nlc'?[q.stem,...q.opts]:kind==='ds'?[q.stem,...q.items.map(i=>i.text)]:[q.stem];
     /* 5 */ const raw=all.map(x=>plain(x)).join(' ¦ ');
-    if(/\d\.\d{1,2}(?!\d)|[.,]\d*[1-9]0{6,}[1-9]|[1-9][.,]0{6,}[1-9]|\d[.,]\d*9{6,}/.test(raw.replace(/\d+\.\d+\.\d+/g,'')))bad(id,'số viết kiểu máy tính (dấu chấm thập phân hoặc quá nhiều chữ số)',raw.slice(0,200));
+    if(/\d\.\d{1,2}(?!\d)|[.,]\d*[1-9]0{6,}[1-9]|[1-9][.,]0{6,}[1-9]|\d[.,]\d*9{6,}/.test(raw.replace(/\d+\.\d+\.\d+|_\d+/g,'')))bad(id,'số viết kiểu máy tính (dấu chấm thập phân hoặc quá nhiều chữ số)',raw.slice(0,200));
     /* 3 */ if(hidden.length){const V=vis.map(x=>plain(x)).join(' ¦ ');const h=hidden.filter(x=>!exact.has(x)&&shows(V,x));if(h.length)bad(id,'số bị làm tròn hiện trong đề/đáp án: '+h[0],V.slice(0,200))}
     if(kind==='nlc'){
       /* 1 */ if(!SAME_VALUE_OK.has(id)){const ps=q.opts.map(o=>plain(o,true).match(/^([a-zA-Z]\s*=\s*)/));const pre=ps.every(m=>m&&m[1]===ps[0][1])?ps[0][1]:'';
