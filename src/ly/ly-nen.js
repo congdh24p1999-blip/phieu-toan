@@ -438,7 +438,7 @@ function hinhDK(L){
 /* Phản xạ trên gương phẳng nằm ngang, góc tới i (độ). o.gt, o.gp, o.gm: chữ ghi góc tới, góc phản xạ, góc giữa tia tới và gương; o.an: không vẽ tia phản xạ; o.so: [[góc, nhãn]] các tia để chọn */
 function hinhPX(i,o={}){
   const x=140,y=106,L=84,c=g=>Math.cos(g*Math.PI/180),X=(g,R=L)=>x+R*sinD(g),Y=(g,R=L)=>y-R*c(g),cung=(a,b,R)=>`<path d="M${X(a,R).toFixed(1)},${Y(a,R).toFixed(1)} A${R},${R} 0 0 1 ${X(b,R).toFixed(1)},${Y(b,R).toFixed(1)}" fill="none" stroke="#000" stroke-width="0.9"/>`,nh=(g,R,t)=>nX(X(g,R),Y(g,R)+4,t,nG+' font-size="11"');
-  let s=dT(30,y,250,y,1.8)+Array.from({length:18},(_,k)=>dT(40+k*12,y,34+k*12,y+6,.7)).join('')+dT(x,12,x,y,.9,' stroke-dasharray="5 4"')+nX(x+6,18,'N')+nX(x,y+20,'I',nG)+tiaS(X(-i),Y(-i),x,y)+nX(X(-i)-9,Y(-i)+4,'S',nG);
+  let s=dT(30,y,250,y,1.8)+Array.from({length:18},(_,k)=>dT(40+k*12,y,34+k*12,y+6,.7)).join('')+dT(x,12,x,y,.9,' stroke-dasharray="5 4"')+((o.so||[]).some(z=>z[0]>0&&z[0]<20)?nX(x-6,18,'N','text-anchor="end"'):nX(x+6,18,'N'))+nX(x,y+20,'I',nG)+tiaS(X(-i),Y(-i),x,y)+nX(X(-i)-9,Y(-i)+4,'S',nG);
   if(!o.an&&!o.so)s+=tiaS(x,y,X(i),Y(i))+nX(X(i)+10,Y(i)+4,'R',nG);
   for(const [g,n] of o.so||[])s+=tiaS(x,y,X(g),Y(g))+nX(X(g,L+11),Y(g,L+9)+4,n,nG);
   if(o.gt)s+=cung(-i,0,24)+nh(-i/2,i<35?46:37,o.gt);if(o.gp)s+=cung(0,i,28)+nh(i/2,i<35?50:41,o.gp);if(o.gm)s+=cung(-90,-i,24)+nh(-(90+i)/2,40,o.gm);
@@ -517,15 +517,15 @@ function hinhDHo(L){
 }
 /* Biểu diễn lực bằng mũi tên theo tỉ xích. L: [[hướng độ (0 phải, 90 lên, 180 trái, 270 xuống), số đoạn, tên]]; k: chữ ghi độ lớn của một đoạn */
 function hinhBDL(L,k){
-  const u=17,x=150,co=a=>L.filter(z=>z[0]===a).reduce((m,z)=>Math.max(m,z[1]),0),len=co(90)*u,y=Math.max(24,len+20),H=Math.max(y+20,y+co(270)*u+18,56);let s=`<rect x="${x-14}" y="${y-11}" width="28" height="22" fill="#ddd" stroke="#000" stroke-width="1.2"/>`;
-  for(const [a,n,t] of L){s+=mT(x,y,a,n*u,'',2);const c=Math.round(Math.cos(a*Math.PI/180)),d=-Math.round(Math.sin(a*Math.PI/180));for(let i=1;i<n;i++)s+=dT(x+c*i*u-d*4,y+d*i*u-c*4,x+c*i*u+d*4,y+d*i*u+c*4,1);if(t)s+=c?nX(x+c*(n*u-4),y-9,t,nG):nX(x+9,y+d*(n*u-6)+4,t)}
+  const u=17,x=150,co=a=>L.filter(z=>z[0]===a).reduce((m,z)=>Math.max(m,z[1]),0),len=co(90)*u,y=Math.max(24,len+20),H=Math.max(y+20,y+co(270)*u+18,56);let s=`<rect x="${x-10}" y="${y-8}" width="20" height="16" fill="#ddd" stroke="#000" stroke-width="1.2"/>`;
+  for(const [a,n,t] of L){s+=mT(x,y,a,n*u,'',2);const c=Math.round(Math.cos(a*Math.PI/180)),d=-Math.round(Math.sin(a*Math.PI/180));for(let i=1;i<n;i++)s+=dT(x+c*i*u-d*4,y+d*i*u-c*4,x+c*i*u+d*4,y+d*i*u+c*4,1);if(t)s+=c?nX(x+c*(n<2?u+10:n*u-4),n<2?y+4:y-9,t,nG):nX(x+9,y+d*(n*u-6)+4,t)}
   s+=dT(14,H-10,14+u,H-10,1.8)+dT(14,H-14,14,H-6)+dT(14+u,H-14,14+u,H-6)+nX(18+u,H-6,k);
   return svgH(300,H,'Biểu diễn lực theo tỉ xích',s);
 }
 /* Lò xo treo thẳng đứng cạnh thước (cm). L: [[chiều dài, chú thích, có vật nặng]] */
 function hinhLXo(L){
   const k=6.4,m=Math.max(...L.map(z=>z[0])),n=Math.ceil((m+1)/5)*5,W=80+L.length*70,y0=14;let s=dT(20,y0,W-10,y0,2.4)+`<rect x="28" y="${y0}" width="18" height="${(n*k+4).toFixed(1)}" fill="#fff" stroke="#000" stroke-width="1"/>`;
-  for(let i=0;i<=n;i++)s+=dT(46,y0+i*k,46-(i%5?5:9),y0+i*k,i%5?.6:1.2)+(i%5?'':nX(24,y0+i*k+(i?4:8),i,'text-anchor="end" style="font-size:10px"'));
+  for(let i=0;i<=n;i++)s+=dT(46,y0+i*k,46-(i%5?5:9),y0+i*k,i%5?.6:1.2)+(i%5?'':nX(24,y0+i*k+(i?4:11),i,'text-anchor="end" style="font-size:10px"'));
   L.forEach(([l,t,v],i)=>{const x=95+i*70,q=9,e=l*k;let d=`M${x},${y0} v3`;const b=(e-6)/q;for(let j=0;j<q;j++)d+=` L${x+9},${(y0+3+b*(j+.25)).toFixed(1)} L${x-9},${(y0+3+b*(j+.75)).toFixed(1)}`;d+=` L${x},${(y0+e-3).toFixed(1)} v3`;
     s+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.3"/>`+dT(50,y0+e,x+14,y0+e,.7,' stroke-dasharray="3 3"')+(v?`<rect x="${x-11}" y="${(y0+e).toFixed(1)}" width="22" height="16" fill="#999" stroke="#000"/>`:'')+nX(x,y0+n*k+32,t,nG+' style="font-size:11px"')});
   return svgH(W,Math.ceil(y0+n*k+38),'Lò xo treo cạnh thước đo',s);
@@ -544,7 +544,7 @@ function hinhND(L){
 }
 /* Hệ Mặt Trời: tám hành tinh theo thứ tự từ Mặt Trời ra xa, đánh số 1 – 8 */
 function hinhHMT(){
-  const r=[4,6,6,5,14,12,9,9];let s=`<path d="M0,8 A60,60 0 0 1 0,92 Z" fill="#ddd" stroke="#000" stroke-width="1.2"/>`+nX(3,54,'MT','style="font-size:10px"'),x=34;
+  const r=[4,6,6,5,14,12,9,9];let s=`<path d="M0,8 A48,48 0 0 1 0,92 Z" fill="#ddd" stroke="#000" stroke-width="1.2"/>`+nX(4,54,'MT','style="font-size:10px"'),x=34;
   r.forEach((k,i)=>{x+=k+7;s+=`<circle cx="${x}" cy="50" r="${k}" fill="#fff" stroke="#000" stroke-width="1.3"/>`+(i===5?`<ellipse cx="${x}" cy="50" rx="${k+6}" ry="4" fill="none" stroke="#000" stroke-width="1"/>`:'')+nX(x,86,i+1,nG);x+=k+9});
   return svgH(330,96,'Các hành tinh trong hệ Mặt Trời',s);
 }

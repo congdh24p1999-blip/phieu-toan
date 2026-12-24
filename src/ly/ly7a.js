@@ -20,7 +20,7 @@ const DCH=[
   ['Cổng quang điện có vai trò như công tắc điều khiển đóng, mở đồng hồ đo thời gian hiện số.','Cổng quang điện dùng để đo khối lượng của vật.','Cổng quang điện điều khiển đồng hồ đo thời gian hiện số.'],
   ['Cổng quang điện có một bộ phận phát tia hồng ngoại và một bộ phận thu tia hồng ngoại.','Cổng quang điện chỉ có bộ phận phát ra âm thanh.','Vật đi qua chắn tia hồng ngoại nên cổng quang gửi tín hiệu tới đồng hồ.'],
   ['Ở chế độ A ↔ B, đồng hồ đo thời gian vật đi từ cổng quang A đến cổng quang B.','Ở chế độ A ↔ B, đồng hồ đo thời gian vật đi hết cả máng, kể cả ngoài hai cổng quang.','Đồng hồ mở khi vật qua cổng A và đóng khi vật qua cổng B.'],
-  ['Nút RESET đưa số hiển thị của đồng hồ về 0.','Nút RESET dùng để chọn chế độ làm việc của đồng hồ.','Nút MODE dùng để chọn chế độ làm việc.'],
+  ['Nút RESET đưa số hiển thị về 0 trước khi đo.','Nút RESET dùng để chọn chế độ làm việc của đồng hồ.','Nút MODE dùng để chọn chế độ làm việc.'],
   ['Thang đo 99,99 s – 0,01 s có giới hạn đo 99,99 s và độ chia nhỏ nhất 0,01 s.','Thang đo 99,99 s – 0,01 s có giới hạn đo 0,01 s và độ chia nhỏ nhất 99,99 s.','Số lớn là giới hạn đo, số nhỏ là độ chia nhỏ nhất.'],
   ['Khi thời gian cần đo lớn hơn 10 s phải chọn thang đo 99,99 s – 0,01 s.','Khi thời gian cần đo lớn hơn 10 s phải chọn thang đo 9,999 s – 0,001 s.','Thang 9,999 s chỉ đo được thời gian nhỏ hơn 10 s.']];
 LT(1,'kn','NB','các kĩ năng học tập môn Khoa học tự nhiên',KN);
@@ -123,7 +123,7 @@ DEM(8,'dem','TH','tốc độ chuyển động',[
   ['Đi với tốc độ 12 km/h trong nửa giờ thì được 6 km.','Đi với tốc độ 12 km/h trong nửa giờ thì được 24 km.','12·0,5 = 6 km.']]);
 DB(8,{
   d1:['TH',r=>{const [a,ta,b,tb]=r.pick([[120,30,150,50],[180,30,200,40],[200,50,150,30],[100,25,120,24],[240,40,250,50]]),va=a/ta,vb=b/tb,n=va>vb;return{d:`Bạn A chạy ${a} m hết ${ta} s, bạn B chạy ${b} m hết ${tb} s.`,i:[
-    [`Tốc độ của bạn A là ${so(va)} m/s.`,`Tốc độ của bạn A là ${so(ta/a)} m/s.`,`${a}/${ta} = ${so(va)} m/s.`],
+    [`Tốc độ của bạn A là ${so(va)} m/s.`,`Tốc độ của bạn A là ${so(va*3.6)} m/s.`,`${a}/${ta} = ${so(va)} m/s.`],
     [`Tốc độ của bạn B là ${so(vb*3.6)} km/h.`,`Tốc độ của bạn B là ${so(vb)} km/h.`,`${b}/${tb} = ${so(vb)} m/s = ${so(vb*3.6)} km/h.`],
     [`Bạn ${n?'A':'B'} chạy nhanh hơn.`,`Bạn ${n?'B':'A'} chạy nhanh hơn.`,`${so(va)} m/s ${n?'>':'<'} ${so(vb)} m/s.`],
     [`Nếu giữ nguyên tốc độ, trong 60 s bạn A chạy được ${so(va*60)} m.`,`Nếu giữ nguyên tốc độ, trong 60 s bạn A chạy được ${so(va*30)} m.`,`s = v·t = ${so(va)}·60 = ${so(va*60)} m.`]]}}],
@@ -145,7 +145,7 @@ TA(8,{
   t2:['VD',r=>{const [v,s]=r.pick([[4.8,2.4],[4,2],[5,2.5],[4,1],[5,1]]),h=r.pick([7,8]),m=r.pick([5,10,15,20]),p=Math.round(s/v*60),m2=m+p;return{d:`Lúc ${gio(h,m)}, bạn A đi bộ từ nhà đến siêu thị với tốc độ ${so(v)} km/h. Quãng đường dài ${so(s)} km.`,p:[
     ['Tính thời gian bạn A đi từ nhà đến siêu thị.',[['t = s/v',.25],[`t = ${so(s)}/${so(v)} = ${so(s/v)} giờ = ${p} phút`,.25]]],
     ['Bạn A đến siêu thị lúc mấy giờ?',[[`${gio(h,m)} + ${p} phút`,.25],[`= ${gio(h+Math.floor(m2/60),m2%60)}`,.25]]]]}}],
-  t3:['VDC',r=>{const [v1,v2]=r.pick([[12,15],[10,15],[12,18],[30,45]]),t=r.pick([.5,1,1.5]),s=2*v1*v2*t/(v1+v2);const S=v1*v2/r.pick([3,6].filter(k=>v1*v2/k%1===0));return{d:`Một người đi từ A đến B dài ${so(S)} km với tốc độ ${v1} km/h, rồi đi ngay từ B về A với tốc độ ${v2} km/h.`,p:[
+  t3:['VDC',r=>{const [v1,v2,S]=r.pick([[20,30,60],[20,30,30],[10,15,30],[10,15,15],[12,18,36],[12,18,18],[30,45,90],[30,45,45]]);return{d:`Một người đi từ A đến B dài ${so(S)} km với tốc độ ${v1} km/h, rồi đi ngay từ B về A với tốc độ ${v2} km/h.`,p:[
     ['Tính thời gian đi và thời gian về.',[[`Thời gian đi: ${so(S)}/${v1} = ${so(S/v1)} giờ`,.25],[`Thời gian về: ${so(S)}/${v2} = ${so(S/v2)} giờ`,.25]]],
     ['Tính tốc độ trung bình trên cả quãng đường đi và về.',[[`Tổng quãng đường ${so(2*S)} km, tổng thời gian ${so(S/v1+S/v2)} giờ`,.25],[`v = ${so(2*S)}/${so(S/v1+S/v2)} = ${so(2*v1*v2/(v1+v2))} km/h`,.25]]]],k:()=>gan(2*S/(S/v1+S/v2),2*v1*v2/(v1+v2))}}]
 });

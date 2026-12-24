@@ -31,7 +31,7 @@ HD(5,{
   mh:['NB','Màn hình ti vi, điện thoại thường được đo bằng đơn vị','inch.',['năm ánh sáng.','dặm.','mét khối.'],'1 inch = 2,54 cm.']
 });
 const VTH=[['chiều dài quyển sách giáo khoa','thước kẻ có GHĐ 30 cm, ĐCNN 1 mm'],['chiều dài phòng học','thước cuộn có GHĐ 10 m, ĐCNN 1 cm'],['vòng ngực của cơ thể','thước dây có GHĐ 1,5 m, ĐCNN 1 mm'],['đường kính ngoài của ống nhỏ','thước kẹp có GHĐ 150 mm, ĐCNN 0,1 mm']];
-const UL=[['chiều cao cửa ra vào phòng học','2 m',['2 cm','20 m','200 m']],['chiều dài bút chì mới','17 cm',['17 mm','17 dm','17 m']],['bề dày đồng xu','2 mm',['2 cm','2 dm','2 m']],['chiều dài sân bóng đá','100 m',['100 cm','100 km','10 dm']],['quãng đường từ Hà Nội đến Hải Phòng','120 km',['120 m','120 dm','12 m']]];
+const UL=[['chiều cao cửa ra vào phòng học','2 m',['20 cm','9 m','30 m']],['chiều dài bút chì mới','17 cm',['5 mm','2 m','9 dm']],['bề dày đồng xu','2 mm',['4 cm','1 dm','3 m']],['chiều dài sân bóng đá','100 m',['50 cm','3 km','20 dm']],['quãng đường từ Hà Nội đến Hải Phòng','120 km',['900 m','5 km','4 000 km']]];
 NX(5,{
   ch:['TH',r=>{const x=r.pick(VTH);return{q:`Để đo ${x[0]}, thước nào phù hợp nhất?`,a:hoa1(x[1])+'.',w:VTH.filter(y=>y!==x).map(y=>hoa1(y[1])+'.'),s:`Chọn thước có giới hạn đo lớn hơn kích thước cần đo, độ chia nhỏ nhất và hình dạng phù hợp: ${x[1]}.`}}],
   ul:['NB',r=>{const x=r.pick(UL);return{q:`Giá trị nào sau đây gần đúng nhất với ${x[0]}?`,a:x[1]+'.',w:x[2].map(y=>y+'.'),s:`${hoa1(x[0])} vào khoảng ${x[1]}.`}}],
@@ -82,11 +82,11 @@ LT(6,'dv','NB','đơn vị và dụng cụ đo khối lượng',[
   ['1 lạng bằng 100 g.','1 lạng bằng 10 g.','1 kg = 10 lạng nên 1 lạng = 100 g.'],
   ['Khối lượng là số đo lượng chất của một vật.','Khối lượng là số đo độ dài của một vật.','Khối lượng đo bằng cân; độ dài đo bằng thước.']]);
 const CCD=[
-  ['Trước khi cân phải điều chỉnh để kim cân chỉ đúng vạch số 0.','Trước khi cân không cần quan tâm đến vị trí của kim cân.','Kim lệch khỏi vạch 0 thì kết quả cân sai.'],
+  ['Trước khi cân phải chỉnh kim về đúng vạch số 0 của cân.','Trước khi cân không cần quan tâm đến vị trí của kim cân.','Kim lệch khỏi vạch 0 thì kết quả cân sai.'],
   ['Cần ước lượng khối lượng vật để chọn cân có GHĐ phù hợp.','Có thể cân vật nặng hơn GHĐ của cân.','Cân quá giới hạn đo làm hỏng cân.'],
   ['Mắt nhìn vuông góc với mặt cân ở chỗ đầu kim khi đọc kết quả.','Mắt nhìn xiên vào mặt cân khi đọc kết quả.','Nhìn xiên thì đọc sai số chỉ.'],
   ['Phải để cân ở vị trí bằng phẳng, vững chắc.','Có thể để cân nghiêng khi cân.','Cân nghiêng cho kết quả sai.'],
-  ['Nút TARE trên cân điện tử dùng để đưa số chỉ về 0, trừ khối lượng của bát đựng.','Nút TARE trên cân điện tử dùng để tắt cân.','Nhấn TARE khi đã đặt bát lên thì cân chỉ khối lượng thứ cho thêm vào.'],
+  ['Nút TARE trên cân điện tử dùng để đưa số chỉ về 0 và trừ khối lượng của bát đựng.','Nút TARE trên cân điện tử dùng để tắt cân.','Nhấn TARE khi đã đặt bát lên thì cân chỉ khối lượng thứ cho thêm vào.'],
   ['Khi cân hoá chất cần đựng trong giấy hoặc cốc, không đổ trực tiếp lên đĩa cân.','Khi cân hoá chất nên đổ trực tiếp lên đĩa cân.','Hoá chất làm hỏng, bẩn đĩa cân.']];
 LT(6,'cd','TH','cách dùng cân',CCD);
 HD(6,{
@@ -101,7 +101,7 @@ HD(6,{
 const CAN=[['một viên thuốc','cân điện tử có GHĐ 200 g, ĐCNN 0,01 g'],['một túi cam khoảng 3 kg','cân đồng hồ có GHĐ 5 kg, ĐCNN 20 g'],['một học sinh lớp 6','cân y tế có GHĐ 120 kg, ĐCNN 100 g'],['một xe tải chở hàng','cân ô tô có GHĐ 60 tấn, ĐCNN 10 kg']];
 NX(6,{
   ch:['TH',r=>{const x=r.pick(CAN);return{q:`Để đo khối lượng của ${x[0]}, cân nào phù hợp nhất?`,a:hoa1(x[1])+'.',w:CAN.filter(y=>y!==x).map(y=>hoa1(y[1])+'.'),s:'Chọn cân có giới hạn đo lớn hơn khối lượng cần đo và độ chia nhỏ nhất phù hợp.'}}],
-  ul:['NB',r=>{const T=[['quả trứng gà','60 g',['60 mg','6 kg','60 kg']],['một học sinh lớp 6','38 kg',['38 g','3,8 kg','38 tạ']],['quyển sách Khoa học tự nhiên 6','350 g',['350 mg','35 kg','350 kg']],['chiếc xe máy','110 kg',['110 g','11 tấn','1,1 kg']],['bao gạo lớn','50 kg',['50 g','5 tấn','50 mg']]],x=r.pick(T);return{q:`Khối lượng của ${x[0]} khoảng bao nhiêu?`,a:x[1]+'.',w:x[2].map(y=>y+'.'),s:`${hoa1(x[0])} có khối lượng vào khoảng ${x[1]}.`}}],
+  ul:['NB',r=>{const T=[['quả trứng gà','60 g',['50 mg','3 kg','2 g']],['một học sinh lớp 6','38 kg',['500 g','4 kg','3 tạ']],['quyển sách Khoa học tự nhiên 6','350 g',['20 mg','8 kg','5 g']],['chiếc xe máy','110 kg',['900 g','6 tấn','8 kg']],['bao gạo lớn','50 kg',['500 g','4 tấn','30 mg']]],x=r.pick(T);return{q:`Khối lượng của ${x[0]} khoảng bao nhiêu?`,a:x[1]+'.',w:x[2].map(y=>y+'.'),s:`${hoa1(x[0])} có khối lượng vào khoảng ${x[1]}.`}}],
   ss:['TH',r=>{const T=[['0,5 kg',500],['4 lạng',400],['650 g',650],['0,3 kg',300],['7 lạng',700],['850 g',850]],L=duoi(4,T,r),to=r.chance(.5),x=L.slice().sort((a,b)=>a[1]-b[1])[to?3:0];return{q:`Khối lượng nào sau đây ${to?'lớn':'nhỏ'} nhất?`,a:x[0]+'.',w:L.filter(y=>y!==x).map(y=>y[0]+'.'),s:`Đổi ra gam: ${L.map(y=>`${y[0]} = ${y[1]} g`).filter(z=>!/^(\d+ g) = \1$/.test(z)).join('; ')||'các số đã cùng đơn vị'}. ${to?'Lớn':'Nhỏ'} nhất là ${x[0]}.`}}]
 });
 const DKL=[['kg','g',1000],['tấn','kg',1000],['tạ','kg',100],['lạng','g',100],['g','mg',1000],['kg','lạng',10]];
@@ -147,7 +147,7 @@ LT(7,'dv','NB','đơn vị và dụng cụ đo thời gian',[
   ['Đồng hồ bấm giây thích hợp để đo thời gian chạy 100 m.','Đồng hồ treo tường không có kim giây thích hợp để đo thời gian chạy 100 m.','Cần đồng hồ có độ chia nhỏ nhất nhỏ, dễ bấm bắt đầu và dừng.'],
   ['1 phút bằng 60 giây.','1 phút bằng 100 giây.','Phút, giây đổi theo 60.']]);
 const DT=[
-  ['Trước khi đo bằng đồng hồ bấm giây phải nhấn nút Reset để đưa về số 0.','Đồng hồ bấm giây luôn tự về số 0 khi bắt đầu đo.','Không đưa về 0 thì kết quả bị cộng thêm lần đo trước.'],
+  ['Trước khi đo bằng đồng hồ bấm giây cần nhấn nút Reset để số chỉ về 0 rồi mới đo.','Đồng hồ bấm giây luôn tự về số 0 khi bắt đầu đo.','Không đưa về 0 thì kết quả bị cộng thêm lần đo trước.'],
   ['Nhấn nút Start để bắt đầu, nhấn nút Stop để kết thúc phép đo.','Nhấn nút Stop để bắt đầu, nhấn nút Start để kết thúc phép đo.','Start: bắt đầu, Stop: dừng.'],
   ['Cần ước lượng khoảng thời gian cần đo để chọn đồng hồ thích hợp.','Loại đồng hồ nào cũng dùng được cho mọi phép đo thời gian.','Đồng hồ có GHĐ, ĐCNN khác nhau.'],
   ['Bấm đồng hồ chậm so với lúc bắt đầu thì thời gian đo được ngắn hơn thực tế.','Bấm đồng hồ chậm so với lúc bắt đầu thì thời gian đo được dài hơn thực tế.','Đồng hồ bắt đầu chạy muộn nên đo thiếu.'],
@@ -162,7 +162,7 @@ HD(7,{
   tt:['TH','Các thao tác dùng đồng hồ bấm giây: (1) nhấn Stop khi kết thúc; (2) nhấn Reset đưa về 0; (3) nhấn Start khi bắt đầu. Thứ tự đúng là','(2), (3), (1).',['(1), (2), (3).','(3), (2), (1).','(1), (3), (2).'],'Đưa về 0, bắt đầu, kết thúc.'],
   cn:['TH','Trong cuộc đua xe đạp, trọng tài bấm đồng hồ muộn hơn lúc xuất phát. Thời gian ghi được','ngắn hơn thời gian thực.',['dài hơn thời gian thực.','bằng thời gian thực.','gấp đôi thời gian thực.'],'Đồng hồ bắt đầu chạy muộn nên thiếu khoảng thời gian đầu.']
 });
-const KTG=[['chạy 60 m','10 giây',['10 phút','10 giờ','10 ngày']],['một tiết học','45 phút',['45 giây','45 giờ','4 giờ 5 phút']],['đánh răng','3 phút',['3 giây','3 giờ','3 ngày']],['ngủ ban đêm','8 giờ',['8 phút','8 giây','8 ngày']],['nấu chín cơm bằng nồi điện','40 phút',['40 giây','4 giây','40 giờ']]];
+const KTG=[['chạy 60 m','10 giây',['5 phút','2 giờ','1 giây']],['một tiết học','45 phút',['30 giây','4 giờ','5 phút']],['đánh răng','3 phút',['4 giây','2 giờ','50 phút']],['ngủ ban đêm','8 giờ',['30 phút','50 giây','3 ngày']],['nấu chín cơm bằng nồi điện','40 phút',['20 giây','2 phút','9 giờ']]];
 const CDN=[['đun sôi ấm nước','đồng hồ đeo tay'],['bơi 50 m của vận động viên','đồng hồ bấm giây'],['tan hết viên thuốc sủi trong nước','đồng hồ bấm giây'],['làm hết bài kiểm tra 45 phút','đồng hồ treo tường']];
 NX(7,{
   ul:['NB',r=>{const x=r.pick(KTG);return{q:`Thời gian để ${x[0]==='một tiết học'?'học một tiết ở trường':x[0]} khoảng bao nhiêu?`,a:x[1]+'.',w:x[2].map(y=>y+'.'),s:`Ước lượng trong thực tế: khoảng ${x[1]}.`}}],
