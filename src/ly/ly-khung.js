@@ -26,4 +26,16 @@ Object.assign(BLUEPRINT,{
   '12ck2':{...GL12,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương III, IV (Bài 14 – 25)',chapters:[5,6,7,8],
     nlc:[5,5,6,6,7,7,7,7,8,8,8,8],ds:[[5,6],[7,8]],tln:[5,7,6,8],tl:[{role:'a',chs:[5,6]},{role:'a',chs:[7]},{role:'a',chs:[8]}]}
 });
+/* Lớp 10: giữa kì I hết Bài 9, cuối kì I hết Bài 20; Bài 21, 22 tính vào học kì II (theo cách chia của nhiều trường) */
+const GL10={...GL11,grade:10,mon:'Vật lí 10',chName:CHL10};
+Object.assign(BLUEPRINT,{
+  '10gk1':{...GL10,hk:1,short:'Giữa học kì I',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ I',scope:'Chương I, II (Bài 1 – 9)',chapters:[1,2,3],
+    nlc:[1,1,1,2,2,2,2,2,3,3,3,3],ds:[2,3],tln:[1,2,3,3],tl:[{role:'a',chs:[1,2]},{role:'a',chs:[2]},{role:'a',chs:[3]}]},
+  '10ck1':{...GL10,hk:1,short:'Cuối học kì I',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ I',scope:'Chương I, II, III (Bài 1 – 20)',chapters:[1,2,3,4,5,6],
+    nlc:[1,2,2,3,4,4,5,5,5,6,6,6],ds:[[2,3,4],[5,6]],tln:[3,4,5,6],tl:[{role:'a',chs:[3,4]},{role:'a',chs:[5]},{role:'a',chs:[6]}]},
+  '10gk2':{...GL10,hk:2,short:'Giữa học kì II',title:'ĐỀ KIỂM TRA GIỮA HỌC KÌ II',scope:'Bài 21 – 27 (Moment lực; Chương IV. Năng lượng, công, công suất)',chapters:[7,8,9],
+    nlc:[7,7,7,8,8,8,8,9,9,9,9,9],ds:[[7,8],9],tln:[7,8,9,9],tl:[{role:'a',chs:[7]},{role:'a',chs:[8]},{role:'a',chs:[9]}]},
+  '10ck2':{...GL10,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Bài 21 – 34',chapters:[7,8,9,10,11,12],
+    nlc:[7,8,9,9,10,10,10,11,11,11,12,12],ds:[[8,9],[10,11,12]],tln:[9,10,11,12],tl:[{role:'a',chs:[8,9]},{role:'a',chs:[10]},{role:'a',chs:[11,12]}]}
+});
 const YCCD={};
