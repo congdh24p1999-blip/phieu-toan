@@ -36,7 +36,9 @@ Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đ�
 | `ly/ly11c.js`, `ly/ly11d.js` | Vật lí 11 học kì II: Chương III Điện trường (Bài 16 – 21), Chương IV Dòng điện, mạch điện (Bài 22 – 26) |
 | `ly/ly12a.js`, `ly/ly12b.js` | Vật lí 12 học kì I: Chương I Vật lí nhiệt (Bài 1 – 7), Chương II Khí lí tưởng (Bài 8 – 13), mã dạng `l12-<bài>-…`; hậu tố bắt đầu bằng `tn` là câu về thí nghiệm, thực hành (năng lực TH trong ma trận) |
 | `ly/ly12c.js`, `ly/ly12d.js` | Vật lí 12 học kì II: Chương III Từ trường (Bài 14 – 20), Chương IV Vật lí hạt nhân (Bài 21 – 25) |
-| `ly/ly-khung.js`, `ly/ly-yccd.js` | Khung đề Vật lí (`gk1`, `ck1`, `gk2`, `ck2` của lớp 11, 12, kiểu thi tốt nghiệp 18 + 4 + 6) và yêu cầu cần đạt theo bài |
+| `ly/ly10a.js`, `ly/ly10b.js`, `ly/ly10c.js` | Vật lí 10 học kì I: Chương I Mở đầu (Bài 1 – 3), Chương II Động học (Bài 4 – 12), Chương III Động lực học (Bài 13 – 20), mã dạng `l10-<bài>-…`; ghép sau các file lớp 11, 12 để dùng chung kí hiệu |
+| `ly/ly10d.js`, `ly/ly10e.js` | Vật lí 10 học kì II: Bài 21, 22, Chương IV Năng lượng (Bài 23 – 27), Chương V Động lượng (Bài 28 – 30), Chương VI Chuyển động tròn đều (Bài 31, 32), Chương VII Biến dạng, áp suất chất lỏng (Bài 33, 34) |
+| `ly/ly-khung.js`, `ly/ly-yccd.js` | Khung đề Vật lí (`gk1`, `ck1`, `gk2`, `ck2` của lớp 10, 11, 12, kiểu thi tốt nghiệp 18 + 4 + 6) và yêu cầu cần đạt theo bài |
 | `../tools/ghep-ly.js` | Ghép trang Vật lí: lấy phần hàm chung của `core1.js`, `core2.js`, `core3.js`, `core9ws.js` (bỏ dạng Toán), thêm `ly/`, đổi nhãn trong `head.html`. Ra `core-ly.js` và `../vat-li.html`. Các bộ kiểm tra dùng cho Vật lí bằng biến môi trường `CORE=core-ly.js`. File dùng chung (`ui.js`, `mx.js`, `docx.js`, `online.js`, `site.js`) đọc khác biệt giữa hai môn ở `MON` (đầu `mx.js`) |
 | `core1.js`, `core2.js` | Hàm dùng chung (số, đa thức, định dạng), Toán 8 học kì I |
 | `core11*.js` | Toán 11 (`core11k.js`: câu vận dụng cao bổ sung) |

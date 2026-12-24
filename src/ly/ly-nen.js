@@ -16,8 +16,14 @@
 const TH_KI={},TH_KIT={},TH_CHU={},TH_CHB={},TH_DE={},thKhung=()=>({}),thCh=()=>1,thHK=()=>1;
 const LES_CH_END={},chMaTran=q=>q.ch;
 
-/* ---- Tên bài, nhóm bài (SGK Vật lí 11, Vật lí 12, Kết nối tri thức với cuộc sống) ---- */
-const LESSON_TITLES={11:{1:'Dao động điều hoà',2:'Mô tả dao động điều hoà',3:'Vận tốc, gia tốc trong dao động điều hoà',4:'Bài tập về dao động điều hoà',
+/* ---- Tên bài, nhóm bài (SGK Vật lí 10, 11, 12, Kết nối tri thức với cuộc sống) ---- */
+const LESSON_TITLES={10:{1:'Làm quen với Vật lí',2:'Các quy tắc an toàn trong phòng thực hành Vật lí',3:'Thực hành tính sai số trong phép đo. Ghi kết quả đo',
+  4:'Độ dịch chuyển và quãng đường đi được',5:'Tốc độ và vận tốc',6:'Thực hành: Đo tốc độ của vật chuyển động',7:'Đồ thị độ dịch chuyển – thời gian',8:'Chuyển động biến đổi. Gia tốc',9:'Chuyển động thẳng biến đổi đều',10:'Sự rơi tự do',11:'Thực hành: Đo gia tốc rơi tự do',12:'Chuyển động ném',
+  13:'Tổng hợp và phân tích lực. Cân bằng lực',14:'Định luật 1 Newton',15:'Định luật 2 Newton',16:'Định luật 3 Newton',17:'Trọng lực và lực căng',18:'Lực ma sát',19:'Lực cản và lực nâng',20:'Một số ví dụ về cách giải các bài toán thuộc phần động lực học',21:'Moment lực. Cân bằng của vật rắn',22:'Thực hành: Tổng hợp lực',
+  23:'Năng lượng. Công cơ học',24:'Công suất',25:'Động năng, thế năng',26:'Cơ năng và định luật bảo toàn cơ năng',27:'Hiệu suất',
+  28:'Động lượng',29:'Định luật bảo toàn động lượng',30:'Thực hành: Xác định động lượng của vật trước và sau va chạm',
+  31:'Động học của chuyển động tròn đều',32:'Lực hướng tâm và gia tốc hướng tâm',33:'Biến dạng của vật rắn',34:'Khối lượng riêng. Áp suất chất lỏng'},
+ 11:{1:'Dao động điều hoà',2:'Mô tả dao động điều hoà',3:'Vận tốc, gia tốc trong dao động điều hoà',4:'Bài tập về dao động điều hoà',
   5:'Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà',6:'Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng',7:'Bài tập về sự chuyển hoá năng lượng trong dao động điều hoà',
   8:'Mô tả sóng',9:'Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ',10:'Thực hành: Đo tần số của sóng âm',11:'Sóng điện từ',12:'Giao thoa sóng',13:'Sóng dừng',14:'Bài tập về sóng',15:'Thực hành: Đo tốc độ truyền âm',
   16:'Lực tương tác giữa hai điện tích',17:'Khái niệm điện trường',18:'Điện trường đều',19:'Thế năng điện',20:'Điện thế',21:'Tụ điện',
@@ -31,9 +37,16 @@ const CHL={1:'Chương I. Dao động (Bài 1 – 4)',2:'Chương I. Dao động
   5:'Chương III. Điện trường (Bài 16 – 18)',6:'Chương III. Điện trường (Bài 19 – 21)',7:'Chương IV. Dòng điện. Mạch điện (Bài 22 – 24)',8:'Chương IV. Dòng điện. Mạch điện (Bài 25 – 26)'};
 const CHL12={1:'Chương I. Vật lí nhiệt (Bài 1 – 3)',2:'Chương I. Vật lí nhiệt (Bài 4 – 7)',3:'Chương II. Khí lí tưởng (Bài 8 – 10)',4:'Chương II. Khí lí tưởng (Bài 11 – 13)',
   5:'Chương III. Từ trường (Bài 14 – 16)',6:'Chương III. Từ trường (Bài 17 – 20)',7:'Chương IV. Vật lí hạt nhân (Bài 21 – 22)',8:'Chương IV. Vật lí hạt nhân (Bài 23 – 25)'};
-/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12 (các file ghép theo thứ tự tên) */
+const CHL10={1:'Chương I. Mở đầu (Bài 1 – 3)',2:'Chương II. Động học (Bài 4 – 7)',3:'Chương II. Động học (Bài 8 – 9)',4:'Chương II. Động học (Bài 10 – 12)',
+  5:'Chương III. Động lực học (Bài 13 – 16)',6:'Chương III. Động lực học (Bài 17 – 20)',7:'Chương III. Động lực học (Bài 21 – 22)',8:'Chương IV. Năng lượng, công, công suất (Bài 23 – 24)',9:'Chương IV. Năng lượng, công, công suất (Bài 25 – 27)',
+  10:'Chương V. Động lượng (Bài 28 – 30)',11:'Chương VI. Chuyển động tròn đều (Bài 31 – 32)',12:'Chương VII. Biến dạng của vật rắn. Áp suất chất lỏng (Bài 33 – 34)'};
+/* Bài cuối của từng nhóm (lớp 10) */
+const NHOM10=[3,7,9,12,16,20,22,24,27,30,32,34];
+/* LY_G: lớp của các dạng đang đăng kí; ly12a.js đổi sang 12, ly10a.js đổi sang 10 (ghép theo thứ tự lớp 11, 12, 10) */
 let LY_G=11;
-const lNhom=b=>LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
+/* Bài cuối của học kì I; lớp 10: nhiều trường dạy Bài 21, 22 ở học kì II */
+const HK1_CUOI={10:20,11:15,12:13};
+const lNhom=b=>LY_G===10?NHOM10.findIndex(x=>b<=x)+1:LY_G===12?(b<=3?1:b<=7?2:b<=10?3:b<=13?4:b<=16?5:b<=20?6:b<=22?7:8):b<=4?1:b<=7?2:b<=11?3:b<=15?4:b<=18?5:b<=21?6:b<=24?7:8;
 
 /* ---- Viết số, đơn vị, biểu thức ---- */
 const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(s))s=Math.abs(t).toFixed(12).replace(/0+$/,'').replace(/\.$/,'');return(t<0?MINUS:'')+s.replace('.',',').replace(/^\d{4,}/,m=>m.replace(/\B(?=(\d{3})+$)/g,'&nbsp;'))};
@@ -60,7 +73,7 @@ const TRON=['hàng đơn vị','hàng phần mười','hàng phần trăm','hàn
 /* ---- Đăng kí ---- */
 function lreg(kind,b,suf,lv,gen,grp,ex){
   const les=[].concat(b);
-  reg(kind,`l${LY_G}-${les[0]}-${suf}`,lNhom(les[0]),lv,gen,{g:LY_G,les,hk:les[0]>(LY_G===12?13:15)?2:1,gw:true,grp:grp||`l${LY_G}-${les[0]}-${suf}`,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
+  reg(kind,`l${LY_G}-${les[0]}-${suf}`,lNhom(les[0]),lv,gen,{g:LY_G,les,hk:les[0]>HK1_CUOI[LY_G]?2:1,gw:true,grp:grp||`l${LY_G}-${les[0]}-${suf}`,...(kind==='tl'?{role:'a'}:{}),...(ex||{})});
 }
 /* nhiễu dạng số: lấy theo thứ tự, bỏ giá trị trùng hoặc quá sát đáp số, thiếu thì thêm bội của đáp số */
 function lNhieu(r,a,w,am,tr){
@@ -126,7 +139,7 @@ const tk=(...x)=>x.every(ng4);
 const dau=q=>(q>0?'+':MINUS)+so(Math.abs(q));
 const svgH=(W,H,ten,s)=>`<div class="figure"><svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${ten}">${s}</svg></div>`;
 const muiT=(x,y,a,k=5)=>{const f=t=>`${(x-k*1.6*Math.cos(a+t)).toFixed(1)},${(y-k*1.6*Math.sin(a+t)).toFixed(1)}`;return `<path d="M${f(.42)} L${x.toFixed(1)},${y.toFixed(1)} L${f(-.42)}" fill="none" stroke="#000" stroke-width="1.3"/>`};
-/* Điện tích, điểm trên một đường thẳng. P: [[vị trí 0–1, tên, dấu +1/−1 hoặc 0 (điểm)]], kc: [[từ, đến, chữ]] */
+/* Điện tích, điểm trên một đường thẳng. P: [[vị trí 0–1, tên, dấu +1/−1 hoặc 0 (điểm)]], kc: [[từ, đến, chữ]]; ten: [[vị trí, tên điểm, hướng]] */
 function hinhTruc(P,kc){
   const W=320,H=78,l=30,pw=260,y=36,X=v=>l+pw*v;
   let s=`<line x1="${l-18}" y1="${y}" x2="${l+pw+18}" y2="${y}" stroke="#999" stroke-width="0.8" stroke-dasharray="4 3"/>`;
@@ -223,3 +236,59 @@ function hinhNC(cuc,lai){
   s+=`<text x="86" y="17" font-size="12" font-style="italic" text-anchor="middle">v</text><ellipse cx="210" cy="51" rx="13" ry="34" fill="none" stroke="#000" stroke-width="2.4"/><line x1="146" y1="51" x2="270" y2="51" stroke="#999" stroke-width="0.7" stroke-dasharray="4 3"/>`;
   return svgH(290,96,'Nam châm và vòng dây dẫn kín',s);
 }
+
+/* ---- Vật lí 10: vectơ, lực, chuyển động ---- */
+const vt=s=>`<span class="vc">${I(s)}</span>`;
+const nX=(x,y,t,o='')=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" ${o}>${t}</text>`,nG='text-anchor="middle"';
+const dT=(a,b,c,d,w=1.2,o='')=>`<line x1="${(+a).toFixed(1)}" y1="${(+b).toFixed(1)}" x2="${(+c).toFixed(1)}" y2="${(+d).toFixed(1)}" stroke="#000" stroke-width="${w}"${o}/>`;
+/* mũi tên từ (x, y), góc a (độ, ngược chiều kim đồng hồ so với phương ngang), dài l, tên n */
+const mT=(x,y,a,l,n,w=1.8)=>{const g=-a*Math.PI/180,X=x+l*Math.cos(g),Y=y+l*Math.sin(g);return dT(x,y,X,Y,w)+muiT(X,Y,g,5)+(n?nX(X+11*Math.cos(g),Y+11*Math.sin(g)+4,n,nG+' font-style="italic"'):'')};
+/* Các lực đặt lên một vật. L: [[góc (độ), độ dài, tên], …]; o.nen: vẽ mặt sàn nằm ngang, o.goc: [góc 1, góc 2, chữ] */
+function hinhLuc(L,o={}){
+  const x=130,y=o.nen?84:78;let s=o.nen?dT(20,y+16,240,y+16,1.2)+Array.from({length:14},(_,i)=>dT(26+i*16,y+16,20+i*16,y+22,.7)).join('')+`<rect x="${x-24}" y="${y-16}" width="48" height="32" fill="#fff" stroke="#000" stroke-width="1.3"/>`:'';
+  for(const [a,l,n] of L)s+=mT(x,y,a,l,n);
+  if(o.goc){const [a,b,c]=o.goc,f=(g,R)=>`${(x+R*Math.cos(g*Math.PI/180)).toFixed(1)},${(y-R*Math.sin(g*Math.PI/180)).toFixed(1)}`;s+=`<path d="M${f(a,20)} A20,20 0 0 0 ${f(b,20)}" fill="none" stroke="#000" stroke-width="0.9"/>`;const [u,v]=f((a+b)/2,o.nen?42:34).split(',');s+=nX(u,+v+4,c,nG+' font-size="11"')}
+  s+=`<circle cx="${x}" cy="${y}" r="3" fill="#000"/>`;
+  return svgH(260,L.some(([a])=>a>180&&a<360)?156:o.nen?112:96,'Các lực tác dụng lên vật',s);
+}
+/* Vật trên mặt phẳng nghiêng; a: góc nghiêng (độ, chỉ để vẽ), chu: chữ ghi góc, o.h, o.l: chữ ghi chiều cao, chiều dài */
+function hinhNghieng(a,chu,o={}){
+  const g=a*Math.PI/180,w=Math.min(200,96/Math.tan(g)),h=w*Math.tan(g),x0=40,y0=122,X=x0+w,k=.62,cx=x0+w*k,cy=y0-h*k,c=Math.cos(g),n=Math.sin(g),P=(u,v)=>`${(cx+u*c-v*n).toFixed(1)},${(cy-u*n-v*c).toFixed(1)}`;
+  let s=`<path d="M${x0},${y0} L${X.toFixed(1)},${y0} L${X.toFixed(1)},${(y0-h).toFixed(1)} Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M${P(-15,0)} L${P(15,0)} L${P(15,19)} L${P(-15,19)} Z" fill="#ddd" stroke="#000" stroke-width="1.3"/>`;
+  s+=`<path d="M${x0+30},${y0} A30,30 0 0 0 ${(x0+30*c).toFixed(1)},${(y0-30*n).toFixed(1)}" fill="none" stroke="#000" stroke-width="0.9"/>`+nX(x0+42*Math.cos(g/2),y0-42*Math.sin(g/2)+4,chu,nG);
+  if(o.h)s+=nX(X+8,y0-h/2+4,o.h);if(o.l)s+=nX(x0+w*.3-10,y0-h*.3-14,o.l,nG);
+  return svgH(280,134,'Vật trên mặt phẳng nghiêng',s);
+}
+/* Thanh có trục quay O. o.O: vị trí trục 0–1; L: [[vị trí 0–1, tên lực, hướng (−1 xuống, +1 lên)]]; kc: [[từ, đến, chữ]]; ten: [[vị trí, tên điểm, hướng]] */
+function hinhDon(o){
+  const l=30,w=240,y=60,X=v=>l+w*v;let s=`<rect x="${l}" y="${y-4}" width="${w}" height="8" fill="#ddd" stroke="#000" stroke-width="1.2"/>`;
+  if(o.O!=null)s+=`<path d="M${X(o.O)},${y+4} l-10,18 h20 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>`+nX(X(o.O),y-9,'O',nG);
+  for(const [v,n,d] of o.L)s+=mT(X(v),d<0?y+4:y-4,d<0?-90:90,30,n);
+  for(const [v,n,d] of o.ten||[])s+=nX(X(v),d<0?y+18:y-9,n,nG); /* tên điểm, d < 0: ghi dưới thanh */
+  for(const [a,b,n] of o.kc||[])s+=dT(X(a)+2,129,X(b)-2,129,.8)+muiT(X(a)+1,129,Math.PI,3.5)+muiT(X(b)-1,129,0,3.5)+nX((X(a)+X(b))/2,144,n,nG)+dT(X(a),119,X(a),133,.5,' stroke-dasharray="2 3"')+dT(X(b),119,X(b),133,.5,' stroke-dasharray="2 3"');
+  return svgH(300,o.kc?150:112,'Thanh chịu tác dụng của các lực',s);
+}
+/* Quỹ đạo chuyển động ném ngang, chữ ghi tốc độ đầu, độ cao, tầm xa */
+function hinhNem(v,h,L){
+  let d='';for(let k=0;k<=24;k++){const x=k/24;d+=(k?'L':'M')+(56+170*x).toFixed(1)+','+(26+92*x*x).toFixed(1)+' '}
+  return svgH(280,146,'Quỹ đạo của vật ném ngang',`<path d="M24,26 H56 V118" fill="none" stroke="#000" stroke-width="1.5"/>${dT(24,118,262,118,1.5)}<path d="${d}" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="5 3"/><circle cx="56" cy="26" r="4" fill="#000"/>${mT(60,26,0,40,v)}${nX(48,76,h,'text-anchor="end"')}${dT(58,130,224,130,.8)}${muiT(57,130,Math.PI,3.5)}${muiT(225,130,0,3.5)}${nX(141,143,L,nG)}`);
+}
+/* Vật chuyển động tròn đều ngược chiều kim đồng hồ, vị trí M ở góc a; L: [[góc so với phương ngang, tên]] các mũi tên vẽ tại M */
+function hinhTron(a,L){
+  const x=130,y=100,R=62,g=a*Math.PI/180,mx=x+R*Math.cos(g),my=y-R*Math.sin(g);
+  return svgH(260,170,'Vật chuyển động tròn đều',`<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#000" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="2.5" fill="#000"/>${nX(x-10,y+14,'O')}${L.map(([b,n])=>mT(mx,my,b,28,n)).join('')}<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4" fill="#000"/>`);
+}
+/* Bình đựng chất lỏng, các điểm ở độ sâu khác nhau. D: [[x 0–1, độ sâu 0–1, tên]] */
+function hinhBinh(D,chu){
+  let s=`<path d="M60,16 V130 H220 V16" fill="none" stroke="#000" stroke-width="2"/>${dT(60,32,220,32,1)}`;for(let i=0;i<5;i++)for(let j=0;j<8;j++)s+=dT(68+j*19+(i%2)*8,44+i*18,76+j*19+(i%2)*8,44+i*18,.4);
+  for(const [x,h,n] of D)s+=`<circle cx="${60+160*x}" cy="${32+98*h}" r="3.2" fill="#000"/>${nX(60+160*x+6,32+98*h-5,n,'font-weight="bold"')}`;
+  return svgH(280,140,'Bình đựng chất lỏng',s+(chu?nX(228,36,chu):''));
+}
+/* Thước thẳng chia đến 1 mm hoặc 0,5 cm, đo vật từ vạch 0 đến vạch x (cm) */
+function hinhThuoc(x,mm){
+  const l=20,u=26,n=10;let s=`<rect x="${l-6}" y="46" width="${n*u+12}" height="34" fill="#fff" stroke="#000" stroke-width="1.2"/><rect x="${l}" y="26" width="${(x*u).toFixed(1)}" height="18" fill="#ccc" stroke="#000" stroke-width="1.1"/>`;
+  const k=mm?10:2;for(let i=0;i<=n*k;i++){const big=i%k===0,half=mm&&i%5===0;s+=dT(l+i*u/k,46,l+i*u/k,46+(big?13:half?10:6),big?1:.6);if(big)s+=nX(l+i*u/k,73,i/k,nG+' style="font-size:10px"')}
+  return svgH(310,90,'Đo chiều dài bằng thước',s+nX(l+n*u+8,42,'cm'));
+}
+/* Đồ thị gồm các đoạn thẳng: P: [[t, y], …] (y ≥ 0), nhãn trục đứng ny */
+const dtGap=(P,ny,o={})=>{const u=[...new Set(P.map(p=>p[0]).filter(x=>x))],v=[...new Set(P.map(p=>p[1]).filter(x=>x))];return dtQT({xm:Math.max(...u),ym:Math.max(...v),nx:o.nx||'t (s)',ny,giong:true,L:[{p:P}],diem:P.map(([x,y],i)=>[x,y,(o.ten||[])[i]||'',5,-6]),tx:u.map(x=>[x,so(x)]),ty:v.map(x=>[x,so(x)])})};
