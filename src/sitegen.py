@@ -433,7 +433,7 @@ def _hk1_sec(g):
     for d in ds:
         f = f'de-on-hk1/Toan{g}_De{d["so"]}'
         if d.get('tay'):
-            cards += (f'        <div class="card"><b>Đề số {d["so"]}</b><p>Soạn tay, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
+            cards += (f'        <div class="card"><b>Đề số {d["so"]}</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
                       f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
                       f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
         else:
@@ -459,7 +459,7 @@ def _gom(g):
     sinh = [d for d in ds if not d.get('tay') and not d.get('mx')]
     cnt = [f'{sum(1 for d in sinh if d["diff"] == k)} {v}' for k, v in DIFF_VI.items()]
     parts = []
-    if tay: parts.append(f'{len(tay)} soạn tay')
+    if tay: parts.append(f'{len(tay)} soạn riêng')
     parts.append(', '.join(cnt))
     for k in sorted({d['mx'] for d in mx}):
         m = [d for d in mx if d['mx'] == k]
@@ -702,7 +702,7 @@ BAN12 = f"""    <section id="toan-12">
         <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 8 câu nhiều lựa chọn, 2 câu đúng sai (mỗi câu 4 ý), 4 câu trả lời ngắn, thời gian gợi ý 50 phút.</li>
         <li>Theo cấu trúc đề thi tốt nghiệp THPT môn Toán từ năm 2025 và chương trình Toán 12 sách Kết nối tri thức.</li>
         <li>Đáp án tách riêng (2 trang mỗi phiếu): bảng đáp án nhanh, lời giải chi tiết, mục “Lỗi hay sai” chỉ phương án nhiễu học sinh hay chọn.</li>
-        <li>Khác với 15 đề ôn tốt nghiệp miễn phí trên trang: bộ phiếu soạn tay theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+        <li>Khác với 15 đề ôn tốt nghiệp miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
       </ul>
       <h3 class="sec-h3">Xem trước trang 1</h3>
       <div class="cards">
@@ -738,7 +738,7 @@ BAN8 = f"""    <section id="toan-8">
         <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 phút.</li>
         <li>Bám chương VI và chương VII sách Toán 8 Kết nối tri thức: phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất và đồ thị.</li>
         <li>Đáp án tách riêng (2 – 3 trang mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.</li>
-        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn tay theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
       </ul>
       <h3 class="sec-h3">Xem trước trang 1</h3>
       <div class="cards">
@@ -827,7 +827,7 @@ def _ban_hk2(g):
         <li>{b['mau_y'][0]}</li>
         <li>{b['bam']}</li>
         <li>{b['mau_y'][1] % b['da']}</li>
-        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn tay theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
       </ul>
       <h3 class="sec-h3">Xem trước trang 1</h3>
       <div class="cards">
@@ -884,7 +884,7 @@ BAN = BAN12 + _ban_hk2(11) + _ban_hk2(10) + f"""    <section id="gia">
         <li><p>Nhận file PDF và Word của 3 phiếu và 3 bản đáp án qua Zalo.</p></li>
       </ol>
       <p>{BAN_NUT}</p>
-      <p class="note">Giá {BAN_GIA} cho mỗi bộ. Công cụ tạo đề trên trang vẫn miễn phí như cũ; các bộ phiếu là sản phẩm riêng, soạn tay, có lời giải chi tiết, không phải đề sinh tự động.</p>
+      <p class="note">Giá {BAN_GIA} cho mỗi bộ. Công cụ tạo đề trên trang vẫn miễn phí như cũ; các bộ phiếu là sản phẩm riêng, soạn riêng theo chủ đề, có lời giải chi tiết, không phải đề sinh tự động.</p>
       <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi.</p>
     </section>
 """
@@ -942,8 +942,8 @@ BAN_LD = {'@context': 'https://schema.org', '@graph': [
     + [_sp(f'Bộ 3 phiếu Toán {g} học kỳ II', BAN_HK2[g]['ld'], [f'toan{g}-phieu{i}' for i in (1, 2, 3)], f'toan-{g}') for g in (11, 10, 7, 6)]}
 
 _ban = page('ban-phieu.html', 'Phiếu ôn Toán 6 – 12 có lời giải, PDF và Word',
-    f'Phiếu ôn thi vào 10, ôn tốt nghiệp THPT môn Toán và phiếu học kỳ II lớp 6, 7, 8, 10, 11 có lời giải. Soạn tay, có PDF và Word, giá {BAN_GIA} mỗi bộ.',
-    'Phiếu ôn thi có lời giải chi tiết', f'Bảy bộ phiếu soạn tay theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027, Toán 9 ôn thi vào lớp 10 và Toán 6, 7, 8, 10, 11 học kỳ II. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
+    f'Phiếu ôn thi vào 10, ôn tốt nghiệp THPT môn Toán và phiếu học kỳ II lớp 6, 7, 8, 10, 11 có lời giải. Soạn riêng, có PDF và Word, giá {BAN_GIA} mỗi bộ.',
+    'Phiếu ôn thi có lời giải chi tiết', f'Bảy bộ phiếu soạn riêng theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027, Toán 9 ôn thi vào lớp 10 và Toán 6, 7, 8, 10, 11 học kỳ II. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
     BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-11', 'Toán 11 học kỳ II'), ('toan-10', 'Toán 10 học kỳ II'), ('toan-9', 'Toán 9 ôn vào 10'), ('toan-8', 'Toán 8 học kỳ II'), ('toan-7', 'Toán 7 học kỳ II'), ('toan-6', 'Toán 6 học kỳ II'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
     og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
 _ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
