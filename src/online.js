@@ -19,7 +19,7 @@ const gsUrl=id=>`https://script.google.com/macros/s/${id}/exec`;
 function qzLinkParams(o){
   const p=new URLSearchParams({lam:'1'});
   if(state.mode==='ws'){p.set('m','ws');p.set('g',state.grade);p.set('les',wsSel().join('.'));p.set('n',state.wsn);p.set('wk',state.wsk)}
-  else{p.set('g',state.grade);p.set('k',state.kind);p.set('s',state.struct);if(state.struct==='custom')p.set('cs',['n1','p1','n2','n3','p3','n4'].map(k=>state.cs[k]).join('_'))}
+  else{p.set('g',state.grade);p.set('k',state.kind);if(pvDang())p.set('bk',pvDang().join('-'));p.set('s',state.struct);if(state.struct==='custom')p.set('cs',['n1','p1','n2','n3','p3','n4'].map(k=>state.cs[k]).join('_'))}
   p.set('d',state.diff);p.set('c',state.code);if(state.ext)p.set('x','1');
   if(o.practice)p.set('luyen','1');else p.set('t',o.time);
   p.set('sol',o.sol?'1':'0');if(o.mix)p.set('tron','1');if(o.keepTL)p.set('tl','g');if(o.gs)p.set('gs',o.gs);
@@ -58,7 +58,7 @@ function qzBuild(P){
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
-    const kind=P.get('k')||'gk1',term=termOf(g,kind),s=P.get('s')||'chuan';
+    const kind=P.get('k')||'gk1',bk=/^(\d+)-(\d+)$/.exec(MON.ls&&P.get('bk')||''),term=bk?pvTerm(termOf(g,kind),+bk[1],+bk[2]):termOf(g,kind),s=P.get('s')||'chuan';
     if(g===9&&kind==='tn'&&V10LAYOUT[s]){
       const ex=buildV10(code,diff,s),bp=v10BP(),pool=poolOf(BLUEPRINT['9tn'],'tln'),used=new Set();
       ex.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
@@ -72,7 +72,7 @@ function qzBuild(P){
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
       const pool=poolOf(bp.th?{...bp,hk:0}:bp,'tln'),used=new Set(items.map(it=>it.q.id));
       v.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
-      chName=bp.chName;info={title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon,code:v.code,base:code};
+      chName=bp.chName;info={title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon+(bp.pv?' · '+bp.scope:''),code:v.code,base:code};
     }
   }
   const practice=P.get('luyen')==='1',time=practice?0:Math.min(180,Math.max(0,+P.get('t')||0));

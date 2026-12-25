@@ -12,15 +12,17 @@ function kiTheoNgay(d=new Date()){const n=(d.getMonth()+1)*100+d.getDate();retur
 /* Link mở sẵn đề (nút “Chép link đề này”):
      ?lop=9&ki=ck1                  đủ để mở đúng lớp, đúng kì
      thêm kho= (co_ban|nang_cao), ct= (cấu trúc), cs= (cấu trúc tự chọn: n1_p1_n2_n3_p3_n4), ma= (mã đề), nv= (số mã hoán vị), rong=1 (câu mở rộng)
+     bk= (phạm vi bài của đề ở trang Vật lí, Hoá học, ví dụ 1-6)
      phiếu bài tập: ?lop=7&phieu=1&bai=3.4&so=10&loai=mix
      tu= nơi đăng link (zalo, fb1…), chỉ để thống kê.
    Mục không ghi trong link lấy giá trị mặc định, để ai mở cũng thấy cùng một đề. Giá trị sai được sửa ở phần kiểm tra ngay bên dưới. */
-const LINK_KEYS=['lop','ki','kho','ct','cs','ma','nv','rong','phieu','bai','so','loai','tu'];
+const LINK_KEYS=['lop','ki','bk','kho','ct','cs','ma','nv','rong','phieu','bai','so','loai','tu'];
 function linkState(q){
   const P=new URLSearchParams(q);if(!P.has('lop')||P.get('lam')==='1'||P.get('tuluyen')==='1'||P.has('moingay'))return null;
   const o={grade:+P.get('lop'),kind:P.get('ki')||kiTheoNgay(),diff:P.get('kho')||'chuan',struct:P.get('ct')||'chuan',code:P.get('ma')||'101',nv:+P.get('nv')||1,ext:P.get('rong')==='1',
     mode:P.get('phieu')==='1'?'ws':'exam',wsn:+P.get('so')||10,wsk:P.get('loai')||'mix',tab:'exam'};
   if(P.get('cs')){const v=P.get('cs').split('_').map(Number);o.cs={};['n1','p1','n2','n3','p3','n4'].forEach((k,i)=>o.cs[k]=v[i])}
+  {const m=/^(\d+)-(\d+)$/.exec(P.get('bk')||'');o.bk=m?[+m[1],+m[2]]:null}
   if(P.get('bai'))o.bai=P.get('bai').split('.').map(Number).filter(n=>n>0);
   return o;
 }
@@ -28,7 +30,7 @@ function linkState(q){
 function linkParams(){
   const p=new URLSearchParams({lop:state.grade});
   if(state.mode==='ws'){p.set('phieu','1');p.set('bai',wsSel().join('.'));if(state.wsn!==10)p.set('so',state.wsn);if(state.wsk!=='mix')p.set('loai',state.wsk)}
-  else{p.set('ki',state.kind);if(state.struct!=='chuan')p.set('ct',state.struct);if(state.struct==='custom')p.set('cs',['n1','p1','n2','n3','p3','n4'].map(k=>state.cs[k]).join('_'));if(state.nv>1)p.set('nv',state.nv)}
+  else{p.set('ki',state.kind);if(pvDang())p.set('bk',pvDang().join('-'));if(state.struct!=='chuan')p.set('ct',state.struct);if(state.struct==='custom')p.set('cs',['n1','p1','n2','n3','p3','n4'].map(k=>state.cs[k]).join('_'));if(state.nv>1)p.set('nv',state.nv)}
   if(state.diff!=='chuan')p.set('kho',state.diff);if(state.ext)p.set('rong','1');
   p.set('ma',state.code);return p;
 }
@@ -37,6 +39,9 @@ const state=Object.assign({grade:8,kind:'gk1',code:'101',nv:1,dept:'',school:'',
 if(!['exam','ws'].includes(state.mode))state.mode='exam';
 if(!state.les||typeof state.les!=='object')state.les={};
 if(LINK){if(LINK.bai)state.les[LINK.grade]=LINK.bai;delete state.bai}
+/* pv: phạm vi bài tự chọn theo từng lớp, kì ({'11gk1':[1,6]}); link không ghi phạm vi thì dùng phạm vi mặc định */
+if(!state.pv||typeof state.pv!=='object')state.pv={};
+if(LINK){const k=''+LINK.grade+LINK.kind;if(LINK.bk)state.pv[k]=LINK.bk;else delete state.pv[k];delete state.bk}
 if(![10,15,20,30].includes(+state.wsn))state.wsn=10;state.wsn=+state.wsn;
 if(!['mix','nlc','ds','tln','tl'].includes(state.wsk))state.wsk='mix';
 if(state.term&&!loadState().kind){state.kind=/ck1/.test(state.term)?'ck1':'gk1'}   /* tương thích bản cũ */
@@ -53,7 +58,8 @@ if(LINK)try{const u=new URL(location.href);LINK_KEYS.forEach(k=>u.searchParams.d
 if(!(state.grade>=1&&state.grade<=12))state.grade=8;
 if(MON.lop&&!MON.lop.includes(state.grade))state.grade=MON.lop[0];   /* môn chỉ có một số lớp */
 if(!['gk1','ck1','gk2','ck2','tn'].includes(state.kind))state.kind='gk1';
-Object.defineProperty(state,'term',{get(){return state.grade===8?state.kind:state.grade+state.kind},enumerable:false});
+Object.defineProperty(state,'term',{get(){const t=state.grade===8?state.kind:state.grade+state.kind,v=MON.ls&&state.pv[''+state.grade+state.kind];return Array.isArray(v)?pvTerm(t,+v[0],+v[1]):t},enumerable:false});
+function pvDang(){const b=MON.ls&&BLUEPRINT[state.term];return b&&b.pv||null}   /* [bài đầu, bài cuối] nếu đang dùng phạm vi tự chọn */
 /* Chỉ lớp có đề học kì II mới chọn được kì II; các lớp khác quay về kì I tương ứng */
 const termOf=(g,k)=>g===8?k:g+k;
 const termOK=t=>!!BLUEPRINT[t]||(t==='9tn'&&!MON.ls);   /* 9tn: đề ôn thi vào lớp 10 (v10.js) */
@@ -376,7 +382,7 @@ function lopWait(){const g=state.grade;if(typeof lopHas!=='function'||lopHas(g))
 function render(){
   setModeLabels();
   if(lopWait())return;
-  structOpts();
+  structOpts();pvOpts();
   if(state.mode==='ws'){renderLessonBox();renderWS();return}
   if(isV10()){renderV10();return}
   const err=state.struct==='custom'?structCheck(state.cs):'';
@@ -392,8 +398,8 @@ function render(){
   $('#mxOut').innerHTML=prettyMath(bp.th?thMxHTML(ex,vs[0],bp):mxHTML(ex,vs[0],bp));
   $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.th?DIFF_HINT_TH[state.diff]:bp.tn?DIFF_HINT_TN[state.diff]:(oBon(bp)?DIFF_HINT12TN:bp.grade===8&&!bp.d11?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
   setHist(histNote(ex));
-  {const cs=vs.map(v=>v.code),run=cs.length>2&&cs.every((c,i)=>+c===+cs[0]+i);setMeta(`${bp.short} · ${DIFFS[state.diff].name} · mã đề ${run?cs[0]+'–'+cs[cs.length-1]:cs.join(', ')}`)}
-  setPrintTitle(`Đề ${bp.mon} ${bp.short} – mã ${vs[0].code}`);
+  {const cs=vs.map(v=>v.code),run=cs.length>2&&cs.every((c,i)=>+c===+cs[0]+i);setMeta(`${bp.short}${bp.pv?' · '+bp.scope:''} · ${DIFFS[state.diff].name} · mã đề ${run?cs[0]+'–'+cs[cs.length-1]:cs.join(', ')}`)}
+  setPrintTitle(`Đề ${bp.mon} ${bp.short}${bp.pv?` (${bp.scope})`:''} – mã ${vs[0].code}`);
   $('#tagline').textContent=(bp.th?`Tạo đề kiểm tra Toán lớp ${bp.grade} ${bp.grade>3?'giữa kì, cuối kì':'cuối học kì I, cuối năm'}`:MON.de)+' có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const sh=$('#structHint'),sw=$('#structWarn');
   sh.textContent=(bp.mx?(bp.mx.phan?`Ma trận cuối kì I của ${bp.mx.name}: ${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length} câu (${bp.mx.nlc.length+4*bp.mx.ds.length+bp.mx.tln.length} lệnh hỏi) đúng chương, mức độ, năng lực. `:`Ma trận cuối kì I của ${bp.mx.name}: câu C1 – C${bp.mx.nlc.length+bp.mx.ds.length+bp.mx.tln.length+bp.mx.tl.length} đúng bài, đúng mức độ. `):state.struct==='custom'?'Tự chọn: ':'')+structParts(st)+'.'+(bp.g3?' Bài hình (3 ý) 2 đ thay 2 câu tự luận.':'')+(isVao10()&&v10Prov(state.struct)?` Như đề ${v10Prov(state.struct)}.`:'');
@@ -514,6 +520,18 @@ function structOpts(){
   el.classList.toggle('mxsel',!!(STRUCTS[state.struct]&&STRUCTS[state.struct].mx));
 }
 structOpts();
+/* Phạm vi bài của đề (chỉ có ở trang Vật lí, Hoá học): hai ô chọn bài đầu, bài cuối; chưa chọn thì theo kì */
+function pvOpts(){
+  const A=$('#pvA'),B=$('#pvB');if(!A||state.mode==='ws')return;
+  const g=state.grade,t0=termOf(g,state.kind);if(!BLUEPRINT[t0])return;
+  if(A.dataset.g!==String(g)){const h=pvBai(g).map(l=>`<option value="${l}">Bài ${l}. ${esc(LESSON_TITLES[g][l])}</option>`).join('');A.innerHTML=B.innerHTML=h;A.dataset.g=g}
+  const v=pvDang()||pvMac(t0);A.value=v[0];B.value=v[1];$('#pvMac').hidden=!pvDang();
+}
+if($('#pvA')){
+  const doi=e=>{let a=+$('#pvA').value,b=+$('#pvB').value;if(a>b){if(e.target.id==='pvA')b=a;else a=b}state.pv[''+state.grade+state.kind]=[a,b];state.kp=1;update()};
+  $('#pvA').addEventListener('change',doi);$('#pvB').addEventListener('change',doi);
+  $('#pvMac').addEventListener('click',()=>{delete state.pv[''+state.grade+state.kind];update();$('#pvA').focus()});
+}
 $('#struct').addEventListener('change',e=>{
   const v=e.target.value;
   if(v==='custom'&&state.struct!=='custom')state.cs={...curStruct()};
@@ -560,7 +578,7 @@ async function doWord(what,btn){
   try{
     if(state.mode!=='ws')try{recordHist(buildExam(state.term,state.code,state.diff,curStruct()))}catch(e){}
     const kindTxt=isVao10()?'OnThiVao10':{gk1:'GK1',ck1:'CK1',gk2:'GK2',ck2:'CK2',tn:'OnThiTN'}[state.kind]||state.kind;
-    const nm=state.mode==='ws'?`${what==='exam'?'Phieu':'DapAnPhieu'}_${MON.file}${state.grade}_${wsIsTN(wsSel())?'OnThiTN_ChuyenDe'+wsSel().map(n=>n-100).join('-'):'Bai'+wsSel().join('-')}_ma${state.code}.docx`:`${{exam:'De',key:'DapAn',mx:'MaTran_DacTa'}[what]}_${MON.file}${state.grade}_${kindTxt}_ma${state.code}.docx`;
+    const nm=state.mode==='ws'?`${what==='exam'?'Phieu':'DapAnPhieu'}_${MON.file}${state.grade}_${wsIsTN(wsSel())?'OnThiTN_ChuyenDe'+wsSel().map(n=>n-100).join('-'):'Bai'+wsSel().join('-')}_ma${state.code}.docx`:`${{exam:'De',key:'DapAn',mx:'MaTran_DacTa'}[what]}_${MON.file}${state.grade}_${kindTxt}${pvDang()?'_Bai'+pvDang().join('-'):''}_ma${state.code}.docx`;
     await DOCX.save($({exam:'#examOut',key:'#keyOut',mx:'#mxOut'}[what]),nm,{landscape:what==='mx'});
   }catch(e){alert('Chưa tạo được file Word: '+e.message)}
   finally{btn.disabled=false;btn.textContent=old}

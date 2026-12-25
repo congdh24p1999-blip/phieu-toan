@@ -49,6 +49,15 @@ const les=(pg,l)=>pg.evaluate(l=>{document.querySelectorAll('#lesBox input').for
   {await setRadio(pg,'mode','exam');await setRadio(pg,'term','gk1');await pg.waitForTimeout(200);const u=await pg.evaluate(()=>qzLink({time:45,sol:true}));
     if(u){if(!/hoa-hoc\.html\?/.test(u))fail('link online: '+u);const c=await br.newContext({...devices['iPhone 13']}),p=await c.newPage();nghe(p);await p.goto(PAGE+u.slice(u.indexOf('?')));await p.waitForTimeout(600);
       const t=await p.evaluate(()=>document.body.innerText);if(!/Hoá học/.test(t)||/Toán/.test(t.replace(/Xưởng đề Toán/g,'')))fail('trang làm bài: '+t.slice(0,200));await p.screenshot({path:path.join(OUT,'hoa-online.png')});console.log('  trang làm bài mở được');await c.close()}else fail('không lấy được link làm bài online')}
+  console.log('Chọn phạm vi bài khi ra đề');
+  {const c=await br.newContext({viewport:{width:1300,height:1000}}),p=await c.newPage();nghe(p);await p.goto(PAGE+'?lop=11&ki=gk1');await p.waitForTimeout(400);
+    const tt=q=>q.evaluate(()=>({a:document.querySelector('#pvA').value,b:document.querySelector('#pvB').value,t:document.querySelector('#examOut').textContent,q:document.querySelectorAll('#examOut .q').length})),goc=await tt(p);
+    await p.selectOption('#pvA','1');await p.selectOption('#pvB','6');await p.waitForTimeout(300);const r=await tt(p),u=await p.evaluate(()=>[deLink(),qzLink({time:45,sol:true})]);
+    if(r.a!=='1'||r.b!=='6'||r.q!==21||r.t===goc.t)fail('đổi phạm vi bài mà đề không đổi theo');
+    if(!/bk=1-6/.test(u[0]))fail('link đề thiếu phạm vi bài: '+u[0]);
+    for(const [i,x] of u.entries()){const d=await br.newContext(),q=await d.newPage();nghe(q);await q.goto(PAGE+x.slice(x.indexOf('?')));await q.waitForTimeout(500);
+      if(i){if(!(await q.evaluate(()=>document.body.innerText)).includes('Bài 1 – 6'))fail('trang làm bài online không ghi phạm vi bài')}else if((await tt(q)).t!==r.t)fail('mở link phạm vi bài ra đề khác');await d.close()}
+    await p.click('#pvMac');await p.waitForTimeout(300);const v=await tt(p);if(v.a!==goc.a||v.b!==goc.b||v.t!==goc.t)fail('nút về phạm vi của kì không trả lại đề gốc');await c.close()}
   console.log('Điện thoại');
   {const c=await br.newContext({...devices['iPhone 13']}),m=await c.newPage();nghe(m);
     await m.goto(PAGE);await m.waitForTimeout(400);

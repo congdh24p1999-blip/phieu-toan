@@ -21,6 +21,7 @@ Dùng ngay: https://congdh24p1999-blip.github.io/phieu-toan/
 - `de-thi.html`, `phieu-lop-1.html`: chỉ chuyển hướng về trang chính, để link cũ vẫn dùng được (phiếu lớp 1 đã gỡ khỏi trang; bản cũ còn trong lịch sử git).
 - `index.html?lam=1&...`: chế độ làm bài online (đề được tạo lại từ tham số trên đường dẫn).
 - `index.html?lop=9&ki=ck1`: mở sẵn đúng lớp, đúng kì (`ki`: gk1, ck1, gk2, ck2, tn); thêm `&ma=235` để ra đúng một đề, `&tu=zalo` để thống kê biết link đăng ở đâu. Danh sách tham số ở đầu `src/ui.js` (`linkState`).
+- `vat-li.html?lop=11&ki=gk1&bk=1-6`: đề Vật lí, Hoá học chỉ lấy câu từ Bài 1 đến Bài 6
 - `tu-luyen.html`: đường dẫn ngắn tới trang Tự luyện (`index.html?tuluyen=1`).
 - `huong-dan-thu-diem.html`: hướng dẫn từng bước tạo bảng Google Sheet nhận kết quả (bản mã cơ bản, `src/thu-diem-co-ban.gs`).
 - `ma-tran-dac-ta-7991.html`: bài viết về ma trận, bản đặc tả theo Công văn 7991, kèm ví dụ Toán 8 (nội dung ở `src/bai_7991.py`).

@@ -237,7 +237,7 @@ function mixPool(bp,kind){
   if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&!t.mxo&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
   return MIX_CACHE[ck].filter(t=>!t.ext||extOK());
 }
-const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK()));
+const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK())&&(!bp.pv||pvCo(bp,t)));
 /* Chia n câu cho các chương theo tỉ trọng, không vượt số dạng câu khác nhau của chương nếu còn chỗ ở chương khác. */
 function apportion(n,w,cap){
   const chs=Object.keys(cap).map(Number).filter(c=>cap[c]>0),out={};
@@ -262,6 +262,7 @@ const BP_CACHE={};
 /* Bản thiết kế đề theo cấu trúc đã chọn. Cấu trúc mặc định trả về đúng bản gốc, nên đề cũ không đổi. */
 function bpOf(term,st){
   const base=BLUEPRINT[term],s=st||STRUCTS.chuan,sk=structKey(s);
+  if(base.pv)return pvBp(base,s);   /* phạm vi bài tự chọn (trang Vật lí, Hoá học): mon-pham-vi.js */
   const fx=base.fixed&&base.fixed[sk];
   if((sk===DEF_SK&&!fx)||base.tn||base.th)return base;
   const ck=term+'|'+sk;if(BP_CACHE[ck])return BP_CACHE[ck];
@@ -415,23 +416,24 @@ function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;
   if(BLUEPRINT[term].th)return buildTH(BLUEPRINT[term],term,base,diff);
   const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff,bp),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
+  const uid=(t,kind)=>bp.pv?kind+t.id:t.id; /* phạm vi tự chọn có thể rất hẹp: mã dạng xét riêng từng loại câu */
   const pickT=(kind,pred,want,pref)=>{
     const all=poolOf(bp,kind).filter(pred);
     if(!all.length)throw new Error('không có mẫu câu cho '+kind);
-    if(pref&&pref.length&&!(want==='VDC'&&all.some(t=>t.lv==='VDC'))){const pp=all.filter(t=>pref.includes(t.id)&&!usedId.has(t.id)),rp=new RNG(`pref|${term}|${base}|${diff}|${kind}|${used.size}${S}`);
-      if(pp.length&&rp.chance(diff==='co_ban'?.35:.6)){const t=pp[rp.int(0,pp.length-1)];used.add(t.grp);usedId.add(t.id);return t}}
+    if(pref&&pref.length&&!(want==='VDC'&&all.some(t=>t.lv==='VDC'))){const pp=all.filter(t=>pref.includes(t.id)&&!usedId.has(uid(t,kind))),rp=new RNG(`pref|${term}|${base}|${diff}|${kind}|${used.size}${S}`);
+      if(pp.length&&rp.chance(diff==='co_ban'?.35:.6)){const t=pp[rp.int(0,pp.length-1)];used.add(t.grp);usedId.add(uid(t,kind));return t}}
     /* Chọn như cũ (đúng mức, ưu tiên chủ đề chưa dùng). Nếu trúng một dạng đã dùng trong đề thì chọn lại: đúng mức mà chưa dùng dạng, rồi khác mức mà chưa dùng dạng. */
     const w=LV_RANK[want],dist=t=>Math.abs(LV_RANK[t.lv]-w),best=Math.min(...all.map(dist));
     const near=all.filter(t=>dist(t)===best),fresh=near.filter(t=>!used.has(t.grp));let pool=fresh.length?fresh:near;
     if(DE_BO){const m=Math.min(...pool.map(deBoN));pool=pool.filter(t=>deBoN(t)===m)}
     const rr=new RNG(`pick|${term}|${base}|${diff}|${kind}|${used.size}${S}`);
     let t=pool[rr.int(0,pool.length-1)];
-    if(usedId.has(t.id)){
-      let p2=near.filter(x=>!usedId.has(x.id));
-      if(!p2.length){const rest=all.filter(x=>!usedId.has(x.id));if(rest.length){const b=Math.min(...rest.map(dist));p2=rest.filter(x=>dist(x)===b)}}
+    if(usedId.has(uid(t,kind))){
+      let p2=near.filter(x=>!usedId.has(uid(x,kind)));
+      if(!p2.length){const rest=all.filter(x=>!usedId.has(uid(x,kind)));if(rest.length){const b=Math.min(...rest.map(dist));p2=rest.filter(x=>dist(x)===b)}}
       if(p2.length){const r2=new RNG(`pick2|${term}|${base}|${diff}|${kind}|${used.size}${S}`);t=p2[r2.int(0,p2.length-1)]}
     }
-    used.add(t.grp);usedId.add(t.id);return t;
+    used.add(t.grp);usedId.add(uid(t,kind));return t;
   };
   let seq=0;
   const make=(kind,t)=>{
