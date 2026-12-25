@@ -3,9 +3,11 @@
 
 Chạy tay khi đổi đề hoặc phiếu (không chạy trong build.sh vì cần pdftoppm và Pillow):
     python3 tools/og-anh.py
-Ghi ra og-ban-phieu.png, og-tang-phieu.png, og-de-on-hk1.png, og-de-on-hk2.png, og-de-on-tn.png, og-de-on-vao-10.png ở thư mục gốc.
+    python3 tools/og-anh.py mon <thư mục>    chỉ làm ảnh ba môn Vật lí, Hoá học, Khoa học tự nhiên
+<thư mục> chứa đề mẫu PDF tải từ trang (tên file xem MON_PDF); ghi ra og-vat-li.png, og-hoa-hoc.png, og-khoa-hoc-tu-nhien.png.
+Không có đối số thì ghi ra og-ban-phieu.png, og-tang-phieu.png, og-de-on-hk1.png, og-de-on-hk2.png, og-de-on-tn.png, og-de-on-vao-10.png ở thư mục gốc.
 """
-import pathlib, subprocess, tempfile
+import pathlib, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,7 +32,7 @@ def wrap(d, text, font, width):
     return lines + [cur]
 
 
-def ve(out, tieu_de, phu, chips, trang, nhan_gia=None):
+def ve(out, tieu_de, phu, chips, trang, nhan_gia=None, mon='Toán'):
     im = Image.new('RGB', (1200, 630), BG)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((40, 40, 1160, 590), 28, fill=CARD)
@@ -57,7 +59,7 @@ def ve(out, tieu_de, phu, chips, trang, nhan_gia=None):
     x = 80 + d.textlength('Xưởng ', font=f1)
     d.text((x, 78), 'đề ', font=f1, fill=RED)
     x += d.textlength('đề ', font=f1)
-    d.text((x, 78), 'Toán', font=f1, fill=GREEN)
+    d.text((x, 78), mon, font=f1, fill=GREEN)
     y = 140
     for ln in wrap(d, tieu_de, f2, 500):
         d.text((80, y), ln, font=f2, fill=INK); y += 58
@@ -81,7 +83,28 @@ def ve(out, tieu_de, phu, chips, trang, nhan_gia=None):
     print(out, (ROOT / out).stat().st_size)
 
 
+MON_PDF = [
+    ('og-vat-li.png', 'Vật lí', 'Tạo đề kiểm tra Vật lí lớp 6 – 12', ['Giữa kì, cuối kì', 'Ôn tốt nghiệp'], 'vat-li-{}/De-cuoi-ki-1-ma-101.pdf', (11, 12)),
+    ('og-hoa-hoc.png', 'Hoá học', 'Tạo đề kiểm tra Hoá học lớp 6 – 12', ['Giữa kì, cuối kì', 'Ôn tốt nghiệp'], 'hoa-{}/De-cuoi-ki-1-ma-101.pdf', (10, 11, 12)),
+    ('og-khoa-hoc-tu-nhien.png', 'Khoa học tự nhiên', 'Tạo đề Khoa học tự nhiên lớp 6 – 9', ['Giữa kì, cuối kì', 'Lí, Hoá, Sinh'], 'khtn-{0}/De-cuoi-ki-1-lop-{0}.pdf', (7, 8, 9)),
+]
+
+
+def ve_mon(goc):
+    with tempfile.TemporaryDirectory() as tmp:
+        for out, mon, tieu_de, chips, mau, lop in MON_PDF:
+            trang = []
+            for g in lop:
+                con = pathlib.Path(tmp) / f'{out}-{g}'
+                con.mkdir()
+                trang.append(pdf_trang1(goc / mau.format(g), con))
+            ve(out, tieu_de, 'Sách Kết nối tri thức, có đáp án, ma trận, xuất Word', chips, trang, mon=mon)
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['mon']:
+        ve_mon(pathlib.Path(sys.argv[2]))
+        sys.exit()
     wp = lambda n: Image.open(ROOT / 'ban-phieu' / f'{n}-trang1.webp').convert('RGB')
     with tempfile.TemporaryDirectory() as tmp:
         ve('og-ban-phieu.png', 'Phiếu ôn thi Toán có lời giải chi tiết',

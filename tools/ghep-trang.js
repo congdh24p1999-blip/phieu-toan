@@ -36,6 +36,7 @@ for(const o of MON){
     [/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${tieuDe(o)}">`],
     [`<link rel="canonical" href="${U}">`,`<link rel="canonical" href="${U}${o.trang}">`],
     [`<meta property="og:url" content="${U}">`,`<meta property="og:url" content="${U}${o.trang}">`],
+    [`<meta property="og:image" content="${U}og.png">`,`<meta property="og:image" content="${U}og-${o.trang.replace('.html','.png')}">`],   /* ảnh hiện khi dán link vào Zalo, Facebook; làm lại bằng tools/og-anh.py mon */
     ['<meta property="og:site_name" content="Xưởng đề Toán">',`<meta property="og:site_name" content="${X}">`],
     [/<script type="application\/ld\+json">[\s\S]*?<\/script>/,`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:X,url:U+o.trang,description:o.moTa,applicationCategory:'EducationalApplication',operatingSystem:'Mọi trình duyệt',inLanguage:'vi',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'VND'},author:{'@type':'Person',name:'Thầy Công',url:'https://congdh24p1999-blip.github.io/'}})}</script>`],
     ['<b class="tenmon">Toán</b>',`<b class="tenmon">${o.ten}</b>`],
