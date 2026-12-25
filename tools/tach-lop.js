@@ -1,9 +1,9 @@
 /* Tách mã các dạng câu theo lớp để trang chỉ tải lớp đang dùng.
    Đầu vào: src/core.js (build.sh ghép từ các file core*.js).
    Đầu ra:
-     src/core-chung.js  phần dùng chung (hàm trợ giúp, cấu trúc đề, các dạng gắn nhiều lớp…), nằm sẵn trong index.html
+     src/core-chung.js  phần dùng chung (hàm trợ giúp, cấu trúc đề, các dạng gắn nhiều lớp…), ghép vào mon/toan.js
      lop/<k>.js         các lệnh đăng kí dạng câu của lớp k (6…12, tn = ôn thi tốt nghiệp), trang tải khi cần
-     src/lop-nap.js     đoạn mã nhỏ chèn vào index.html: tải sẵn lớp đang chọn lúc mở trang
+     src/lop-nap.js     đoạn mã nhỏ chèn vào trang: tải sẵn lớp đang chọn lúc mở trang (chỉ khi đang ở môn Toán)
    Cách tách: chạy core.js một lần, ghi lại câu lệnh cấp ngoài cùng nào đăng kí dạng nào. Câu lệnh chỉ đăng kí
    dạng của đúng một lớp (và không khai báo gì) chuyển sang lop/<lớp>.js; mọi câu lệnh khác giữ ở phần chung.
    Các vòng lặp chỉnh lại dạng sau khi đăng kí (gắn bài học, câu mở rộng, sửa bài học) không chạy được khi
@@ -107,12 +107,12 @@ fs.writeFileSync(path.join(SRC,'core-chung.js'),PRE+parts.chung.join('\n')+`\n;l
 fs.writeFileSync(path.join(SRC,'lop-nap.js'),`/* Tải dạng câu theo lớp (tools/tach-lop.js sinh ra) */
 const LOP_V=${JSON.stringify(ver)};
 const lopNeed=g=>+g===12?['12','10','11','tn']:[String(g)];
-function lopHas(g){return lopNeed(g).every(k=>LOP_HAS[k])}
+function lopHas(g){return MON_MD!=='toan'||lopNeed(g).every(k=>LOP_HAS[k])}
 const LOP_WAIT={};
 function lopLoad(g){return Promise.all(lopNeed(g).map(k=>LOP_HAS[k]?null:LOP_WAIT[k]||(LOP_WAIT[k]=new Promise((ok,no)=>{
   const s=document.createElement('script');s.src='lop/'+k+'.js?v='+LOP_V[k];s.onload=()=>LOP_HAS[k]?ok():no(new Error('lop '+k));s.onerror=()=>{delete LOP_WAIT[k];no(new Error('Không tải được dữ liệu lớp '+k))};document.head.appendChild(s)}))))}
 /* Lúc mở trang: tải sẵn (chặn) lớp mà trang sẽ dùng ngay, để mọi phần khởi động chạy như bản một file */
-(function(){const P=new URLSearchParams(location.search),st=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},ok=g=>g>=1&&g<=12;let g;
+(function(){if(MON_MD!=='toan')return;const P=new URLSearchParams(location.search),st=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},ok=g=>g>=1&&g<=12;let g;
   if(P.has('moingay')){g=+P.get('moingay');if(!ok(g))g=+st('xdt-tuluyen').g;if(!ok(g))g=9}
   else if(P.get('lam')==='1'){g=+P.get('g')||8}
   else if(P.get('tuluyen')==='1'){g=+st('xdt-tuluyen').g;if(!ok(g))g=9}

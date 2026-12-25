@@ -125,7 +125,7 @@ ul.plain li{max-width:66ch}
 .tcnav a[aria-current]{color:var(--ink);font-weight:600;background:linear-gradient(var(--fill),var(--fill)) bottom/100% 2px no-repeat}
 .tcnen{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface,var(--paper));color:var(--ink);cursor:pointer}
 .tcnen:hover{border-color:var(--accent)}
-.tcbar a:focus-visible,.tcnen:focus-visible,.mon a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.tcbar a:focus-visible,.tcnen:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .tcsun,:root[data-theme="dark"] .tcmoon{display:none}
 :root[data-theme="dark"] .tcsun{display:inline}
 @media (max-width:640px){.tcbar{padding-bottom:0}.tcnav{order:3;flex-basis:100%;justify-content:space-between}.tcnav a{font-size:.92rem}}
@@ -280,7 +280,9 @@ ul.plain li{max-width:66ch}
       <h2 id="h-nhat-ky">Nhật ký cập nhật</h2>
       <div class="log">
         <div class="day"><time datetime="2026-12-25">25/12/2026</time><ul>
-          <li>Giao diện mới, dùng chung logo, màu, phông chữ và menu với trang chủ; có nút chuyển Toán, Vật lí, Hoá học và nút đổi nền sáng, tối. Nội dung đề, bản in và file Word không đổi.</li>
+          <li>Giao diện mới, dùng chung logo, màu, phông chữ và menu với trang chủ, có nút đổi nền sáng, tối. Nội dung đề, bản in và file Word không đổi.</li>
+          <li>Toán, Vật lí, Hoá học, Khoa học tự nhiên gom về <a href="./">một trang</a>: chọn môn bằng bốn nút lớn ở đầu trang, đổi môn vẫn giữ lớp, kì, tên trường đang chọn, trang nhớ môn dùng lần trước. Đề ôn thi Toán soạn sẵn xếp chung một hàng. Các link đã chia sẻ trước đây vẫn mở đúng đề.</li>
+          <li>Thêm trang <a href="khoa-hoc-tu-nhien.html">Đề Khoa học tự nhiên 6 – 9</a>: Lí, Hoá, Sinh trong cùng một đề 90 phút, sách Kết nối tri thức. Chọn phạm vi theo cách trường dạy: song song, nối tiếp hoặc tự chọn bài từng phân môn; điểm mỗi phân môn chia theo số bài. Phần Sinh soạn mới 812 dạng câu. Phạm vi từng kì là gợi ý, thầy cô chỉnh theo kế hoạch của trường.</li>
           <li>Trang <a href="vat-li.html?lop=12&amp;ki=tn">Vật lí</a> và <a href="hoa-hoc.html?lop=12&amp;ki=tn">Hoá học</a>, lớp 12: thêm lựa chọn “Ôn thi TN THPT”. Đề 50 phút theo cấu trúc thi tốt nghiệp từ năm 2025: 18 câu nhiều lựa chọn, 4 câu đúng/sai, 6 câu trả lời ngắn, có lời giải, ma trận, Word, làm bài online. Nội dung lớp 12 là chính (Vật lí khoảng 95%, Hoá học khoảng 80% số lệnh hỏi), còn lại là lớp 10, 11. Số câu từng chủ đề Vật lí dựa theo đề chính thức năm 2026; phần Hoá học ước lượng theo các bài nhận định đề 2025, 2026 vì chưa đối chiếu được từng câu, thầy cô xem thẻ Ma trận trước khi dùng.</li>
           <li>Trang <a href="vat-li.html">Xưởng đề Vật lí</a> và <a href="hoa-hoc.html">Xưởng đề Hoá học</a>: khi ra đề có thêm ô chọn từ bài nào đến bài nào, dùng khi trường dạy nhanh, chậm hoặc theo thứ tự khác với phạm vi có sẵn của kì. Link đề và link làm bài online giữ đúng phạm vi đã chọn.</li>
           <li>Bổ sung dạng câu còn thiếu so với sách giáo khoa và đề các trường. Hoá học 10: công thức electron, công thức Lewis có hình, nồng độ theo thời gian đọc từ đồ thị, bộ dụng cụ điều chế chlorine, thêm câu tự luận ở 11 bài; Hoá học 8, 11, 12: tinh thể ngậm nước, mưa acid, hiệu suất tổng hợp ammonia, aspirin, xăng E5, điều chế aniline, phức chất nickel. Vật lí 10: vật nổi, tàu lượn, con lắc, kim đồng hồ; Vật lí 11: mạch vừa nối tiếp vừa song song; Vật lí 12: đổi thang nhiệt độ, viên đạn nóng lên, kì nén của động cơ diesel. Đề có mã cũ của các lớp này có thể khác bản đã in.</li>
@@ -406,6 +408,7 @@ ul.plain li{max-width:66ch}
     <a href="./">Tạo đề</a>
     <a href="vat-li.html">Đề Vật lí 6 – 12</a>
     <a href="hoa-hoc.html">Đề Hoá học 6 – 12</a>
+    <a href="khoa-hoc-tu-nhien.html">Đề Khoa học tự nhiên 6 – 9</a>
     <a href="./?tuluyen=1">Học sinh tự luyện</a>
     <a href="huong-dan.html">Hướng dẫn, hỏi đáp</a>
     <a href="gioi-thieu.html">Giới thiệu</a>

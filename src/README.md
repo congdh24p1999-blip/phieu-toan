@@ -1,17 +1,19 @@
 # Mã nguồn Xưởng đề Toán
 
-`index.html` ở thư mục gốc được **ghép tự động** từ các file trong thư mục này. Không sửa trực tiếp `index.html`; sửa file nguồn rồi chạy lại `build.sh`.
+`index.html`, `vat-li.html`, `hoa-hoc.html`, `khoa-hoc-tu-nhien.html`, thư mục `mon/` và `lop/` ở thư mục gốc được **ghép tự động** từ các file trong thư mục này. Không sửa trực tiếp; sửa file nguồn rồi chạy lại `build.sh`.
 
 ## Ghép trang
 
 ```bash
 cd src
-./build.sh        # tạo core.js, ../index.html, ../lop/*.js và page.js, kiểm tra cú pháp
+./build.sh        # tạo core*.js, ../index.html và trang từng môn, ../mon/*.js, ../lop/*.js, kiểm tra cú pháp
 ```
 
 Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-save acorn esbuild`).
 
-**Tách theo lớp (12/2026).** Trang không chứa sẵn mọi dạng câu: `../tools/tach-lop.js` đọc `core.js`, đưa các lệnh đăng kí dạng của từng lớp sang `../lop/<lớp>.js` (1…12, `tn` = ôn thi tốt nghiệp), phần còn lại thành `core-chung.js` nằm trong `index.html`. Lúc mở trang, đoạn `lop-nap.js` tải sẵn lớp đang chọn (theo lựa chọn lần trước hoặc đường dẫn `?lam=1&g=…`, `?tuluyen=1`, `?moingay=…`); đổi lớp thì trang tải thêm (lớp 12 tải kèm 10, 11, `tn`). Các vòng lặp chỉnh dạng sau đăng kí (`core9les.js`, `core9ext.js`, `les-fix.js`, đầu `core-les.js`) không chạy trên trang mà kết quả của chúng được ghi thành bảng sửa ở cuối mỗi file lớp. Vì vậy dạng mới cứ viết như cũ trong `core*.js`; `node ../tools/kiem-tra-tach.js` kiểm tra đề, phiếu của bản tách giống hệt bản một file (`core.js`, các bộ kiểm tra khác vẫn dùng file này). Thư mục `../lop/` phải được commit cùng `index.html`.
+**Một trang cho mọi môn (12/2026).** `../tools/ghep-trang.js` dựng một khung chung từ `head.html`; ngân hàng câu hỏi từng môn ở `../mon/<toan|ly|hoa|khtn>.js`, giao diện và bộ máy ra đề ở `../mon/chung.js`. `mon-chon.js` (ngay sau phần đầu trang) quyết định môn: `?mon=` → trang riêng của môn → link Toán cũ → môn dùng lần trước → Toán, rồi trang chỉ tải file của môn đó. `mon-dung.js` chỉnh ô chọn lớp, phạm vi bài theo môn và mang lớp, kì, tên trường sang khi đổi môn. Thử bằng `node ../tools/thu-chon-mon.js`. Thêm môn mới: viết `../tools/ghep-<môn>.js`, thêm vào `MON` trong `ghep-trang.js` và thêm nút ở `#monBar` trong `head.html`.
+
+**Tách theo lớp (12/2026).** Trang không chứa sẵn mọi dạng câu: `../tools/tach-lop.js` đọc `core.js`, đưa các lệnh đăng kí dạng của từng lớp sang `../lop/<lớp>.js` (1…12, `tn` = ôn thi tốt nghiệp), phần còn lại thành `core-chung.js`, ghép vào `../mon/toan.js`. Lúc mở trang, đoạn `lop-nap.js` tải sẵn lớp đang chọn (theo lựa chọn lần trước hoặc đường dẫn `?lam=1&g=…`, `?tuluyen=1`, `?moingay=…`); đổi lớp thì trang tải thêm (lớp 12 tải kèm 10, 11, `tn`). Các vòng lặp chỉnh dạng sau đăng kí (`core9les.js`, `core9ext.js`, `les-fix.js`, đầu `core-les.js`) không chạy trên trang mà kết quả của chúng được ghi thành bảng sửa ở cuối mỗi file lớp. Vì vậy dạng mới cứ viết như cũ trong `core*.js`; `node ../tools/kiem-tra-tach.js` kiểm tra đề, phiếu của bản tách giống hệt bản một file (`core.js`, các bộ kiểm tra khác vẫn dùng file này). Thư mục `../lop/` phải được commit cùng `index.html`.
 
 ## Đề ôn thi cuối học kì I (`../de-on-hk1/`)
 
@@ -48,8 +50,8 @@ Trang `de-on-vao-10.html` do `sitegen.py` dựng từ `../de-on-vao-10/ds.json`:
 | `ly/ly9a.js` … `ly/ly9e.js` | Phần Vật lí của Khoa học tự nhiên 9: mở đầu, Chương I Năng lượng cơ học (`a`, Bài 1 – 4), Chương II Ánh sáng (`b`, `c`, Bài 5 – 10), Chương III Điện (`d`, Bài 11 – 13), Chương IV Điện từ, Chương V Năng lượng với cuộc sống (`e`, Bài 14 – 17), mã dạng `l9-<bài>-…`; tên môn in trên đề khai báo ở `monLop` trong `ghep-ly.js` |
 | `ly/ly10f.js`, `ly/ly11e.js`, `ly/ly12e.js` | Dạng bù sau lần rà soát 12/2026: vật nổi, tàu lượn (`hinhTau`), con lắc, kim đồng hồ; mạch hai nhánh song song (`hinhNhanh`); đổi thang nhiệt độ, viên đạn nóng lên, kì nén động cơ diesel |
 | `ly/ly-khung.js`, `ly/ly-yccd.js` | Khung đề Vật lí (`gk1`, `ck1`, `gk2`, `ck2` của lớp 6, 7, 9, 10, 11, 12, kiểu thi tốt nghiệp 18 + 4 + 6) và yêu cầu cần đạt theo bài |
-| `../tools/ghep-ly.js` | Ghép trang Vật lí: lấy phần hàm chung của `core1.js`, `core2.js`, `core3.js`, `core9ws.js` (bỏ dạng Toán), thêm `ly/`, đổi nhãn trong `head.html`. Ra `core-ly.js` và `../vat-li.html`. Các bộ kiểm tra dùng cho Vật lí bằng biến môi trường `CORE=core-ly.js`. File dùng chung (`ui.js`, `mx.js`, `docx.js`, `online.js`, `site.js`) đọc khác biệt giữa hai môn ở `MON` (đầu `mx.js`) |
-| `mon-nen.js`, `../tools/ghep-mon.js` | Phần dùng chung của trang Vật lí và Hoá học: cách khai báo dạng câu `LT/DEM/CH/PL/NX/BT/DB/TA` (mô tả ở đầu file), viết số, sinh phương án nhiễu; và cách ghép một trang môn. Thêm môn mới: viết `tools/ghep-<môn>.js` gọi `ghep-mon.js` |
+| `../tools/ghep-ly.js` | Ghép trang Vật lí: lấy phần hàm chung của `core1.js`, `core2.js`, `core3.js`, `core9ws.js` (bỏ dạng Toán), thêm `ly/`. Ra `core-ly.js` và `../mon/ly.js`. Các bộ kiểm tra dùng cho Vật lí bằng biến môi trường `CORE=core-ly.js`. File dùng chung (`ui.js`, `mx.js`, `docx.js`, `online.js`, `site.js`) đọc khác biệt giữa hai môn ở `MON` (đầu `mx.js`) |
+| `mon-nen.js`, `../tools/ghep-mon.js` | Phần dùng chung của trang Vật lí và Hoá học: cách khai báo dạng câu `LT/DEM/CH/PL/NX/BT/DB/TA` (mô tả ở đầu file), viết số, sinh phương án nhiễu; và cách ghép một trang môn. Các file `ghep-<môn>.js` do `ghep-trang.js` gọi |
 | `hoa/hoa-nen.js` | Trang Hoá học (`../hoa-hoc.html`): tên bài, viết công thức và phương trình (`H2SO4`, `SO4^2-`, `->{t°}`), nguyên tử khối, hình (sơ đồ enthalpy, ô orbital, biểu đồ cột, đồ thị nồng độ, vòng benzene, pin Galvani) |
 | `hoa/hoa6*.js`, `hoa/hoa7*.js`, `hoa/hoa8*.js` | Phần Hoá học của Khoa học tự nhiên 6 (Bài 9 – 17), 7 (Bài 2 – 7), 8 (Bài 1 – 12), mã dạng `h<lớp>-<bài>-…`; lớp 6, 7 chỉ có đề học kì I; khoá đề lớp 8 không có số lớp (`gk1` … `ck2`) |
 | `hoa/hoa9*.js`, `hoa/hoa10*.js`, `hoa/hoa11*.js`, `hoa/hoa12*.js` | Dạng câu phần Hoá học của Khoa học tự nhiên 9 (Bài 18 – 35), Hoá học 10 (Bài 1 – 23), 11 (Bài 1 – 25), 12 (Bài 1 – 30), mã dạng `h<lớp>-<bài>-…`; hậu tố bắt đầu bằng `tn` là câu về thí nghiệm. Bài ôn tập lấy câu của các bài trong chương |
@@ -57,6 +59,10 @@ Trang `de-on-vao-10.html` do `sitegen.py` dựng từ `../de-on-vao-10/ds.json`:
 | `mon-pham-vi.js`, `../tools/kiem-tra-pham-vi.js` | Trang Vật lí, Hoá học: đề theo phạm vi bài tự chọn (từ Bài a đến Bài b). Mỗi phạm vi là một mã kì riêng, ví dụ `11gk1@1-6`; trong link ghi `bk=1-6`. Bộ kiểm tra chạy với `CORE=core-ly.js` hoặc `CORE=core-hoa.js` |
 | `hoa/hoa-khung.js`, `hoa/hoa-yccd.js` | Khung đề Hoá học (`6gk1` … `12ck2`) và yêu cầu cần đạt theo bài |
 | `../tools/kiem-tra-hoa.js` | Kiểm tra riêng cho Hoá: phương trình cân bằng nguyên tố và điện tích (phương trình viết bằng `-->` thì bỏ qua), số dạng tối thiểu mỗi bài. Các bộ kiểm tra chung chạy với `CORE=core-hoa.js` |
+| `sinh/sinh-nen.js`, `sinh/sinh6*.js` … `sinh/sinh9*.js`, `sinh/sinh-yccd.js` | Phần Sinh học của Khoa học tự nhiên 6 (Bài 18 – 39), 7 (Bài 21 – 42), 8 (Bài 30 – 47), 9 (Bài 36 – 51): dạng câu mã `s<lớp>-<bài>-…`, cách khai báo như `mon-nen.js`, và yêu cầu cần đạt. Chỉ dùng ở trang Khoa học tự nhiên |
+| `khtn/khtn-nen.js`, `khtn/khtn-khung.js`, `khtn/khtn-ui.js` | Trang Khoa học tự nhiên 6 – 9 (`../khoa-hoc-tu-nhien.html`): bài nào thuộc phân môn nào (`khPM`), phạm vi từng kì khi dạy song song, nối tiếp (`KH_KI`), chia số câu và điểm theo số bài của mỗi phân môn (`pvBp`), cấu trúc `ds3`, ô “Phạm vi bài”. Mã phạm vi: `L8-14.H1-4.S21-33` |
+| `../tools/ghep-khtn.js` | Ghép trang Khoa học tự nhiên từ `ly/`, `hoa/` (lớp 6 – 9) và `sinh/`; ra `core-khtn.js`. Mỗi phân môn nằm trong một hàm riêng nên tên trùng nhau không va chạm; kí hiệu Lí, Hoá khai báo ở file lớp 10 – 12 được tự kéo sang |
+| `../tools/kiem-tra-khtn.js`, `../tools/thu-khtn.js` | `kiem-tra-khtn.js [N] [lớp]`: đề ở mọi phạm vi có đúng bài, đủ điểm, điểm mỗi phân môn sát tỉ lệ số bài; phiếu từng bài. `thu-khtn.js [lớp]`: thử giao diện, in, Word, làm online |
 | `core1.js`, `core2.js` | Hàm dùng chung (số, đa thức, định dạng), Toán 8 học kì I |
 | `core11*.js` | Toán 11 (`core11k.js`: câu vận dụng cao bổ sung) |
 | `core12a.js` … `core12e.js` | Toán 12 học kì I (a: Bài 1–2 và hàm vẽ đồ thị, bảng biến thiên; b: Bài 3–5; c: Chương II vectơ, toạ độ; d: Chương III; e: dạng bổ sung) |

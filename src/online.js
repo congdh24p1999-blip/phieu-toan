@@ -58,7 +58,7 @@ function qzBuild(P){
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
-    const kind=P.get('k')||'gk1',bk=/^(\d+)-(\d+)$/.exec(MON.ls&&P.get('bk')||''),term=bk?pvTerm(termOf(g,kind),+bk[1],+bk[2]):termOf(g,kind),s=P.get('s')||'chuan';
+    const kind=P.get('k')||'gk1',bk=MON.ls&&pvDoc(P.get('bk')),term=bk?pvTerm(termOf(g,kind),...bk):termOf(g,kind),s=P.get('s')||'chuan';
     if(g===9&&kind==='tn'&&V10LAYOUT[s]){
       const ex=buildV10(code,diff,s),bp=v10BP(),pool=poolOf(BLUEPRINT['9tn'],'tln'),used=new Set();
       ex.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
@@ -504,7 +504,7 @@ function qzShareUpdate(){
   if(gm||!gv){try{gv?localStorage.setItem('xdt-gs',gv):localStorage.removeItem('xdt-gs')}catch(e){}}
   $d('#qzT').disabled=practice;$d('#qzSol').disabled=practice;if(practice)$d('#qzSol').checked=true;
   const o={time:+$d('#qzT').value||0,sol:$d('#qzSol').checked,mix:$d('#qzMix').checked&&state.mode!=='ws'&&!isV10(),practice,keepTL:hasTL&&$d('#qzTL').value==='g',gs:gm?gm[1]:''};
-  const url=qzLink(o);$d('#qzLink').value=url;$d('#qzOpen').href=url.replace(QZ_BASE,location.origin+location.pathname);
+  const url=qzLink(o);$d('#qzLink').value=url;$d('#qzOpen').href=url.replace(QZ_BASE,new URL(MON.trang||(document.documentElement.dataset.mon?'./':location.pathname),location.href).href.split('?')[0]);
   try{$d('#qzQR').innerHTML=QR.svg(url,180)}catch(e){$d('#qzQR').textContent=e.message}
   const tlTxt=!hasTL?'':o.keepTL?(o.sol?' Phần tự luận giữ nguyên: học sinh làm ra giấy, nộp xong tự chấm theo hướng dẫn chấm.':' Phần tự luận giữ nguyên: học sinh làm ra giấy, nộp cho thầy cô chấm.'):' Phần tự luận được thay bằng câu trả lời ngắn cùng nội dung.';
   $d('#qzWhat').textContent=(state.mode==='ws'?`Phiếu đang xem (mã ${state.code}).`:`Đề đang xem (mã ${state.code}${isV10()?'':', mã hoán vị đầu tiên'}).`)+(practice?' Chế độ luyện tập: học sinh kiểm tra từng câu, xem lời giải ngay, làm thêm câu cùng dạng.':'')+tlTxt;

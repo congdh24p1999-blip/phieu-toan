@@ -12,7 +12,7 @@ function kiTheoNgay(d=new Date()){const n=(d.getMonth()+1)*100+d.getDate();retur
 /* Link mở sẵn đề (nút “Chép link đề này”):
      ?lop=9&ki=ck1                  đủ để mở đúng lớp, đúng kì
      thêm kho= (co_ban|nang_cao), ct= (cấu trúc), cs= (cấu trúc tự chọn: n1_p1_n2_n3_p3_n4), ma= (mã đề), nv= (số mã hoán vị), rong=1 (câu mở rộng)
-     bk= (phạm vi bài của đề ở trang Vật lí, Hoá học, ví dụ 1-6)
+     bk= (phạm vi bài của đề ở trang Vật lí, Hoá học, ví dụ 1-6; trang Khoa học tự nhiên L1-6.H18-19.S36-38)
      phiếu bài tập: ?lop=7&phieu=1&bai=3.4&so=10&loai=mix
      tu= nơi đăng link (zalo, fb1…), chỉ để thống kê.
    Mục không ghi trong link lấy giá trị mặc định, để ai mở cũng thấy cùng một đề. Giá trị sai được sửa ở phần kiểm tra ngay bên dưới. */
@@ -22,7 +22,7 @@ function linkState(q){
   const o={grade:+P.get('lop'),kind:P.get('ki')||kiTheoNgay(),diff:P.get('kho')||'chuan',struct:P.get('ct')||'chuan',code:P.get('ma')||'101',nv:+P.get('nv')||1,ext:P.get('rong')==='1',
     mode:P.get('phieu')==='1'?'ws':'exam',wsn:+P.get('so')||10,wsk:P.get('loai')||'mix',tab:'exam'};
   if(P.get('cs')){const v=P.get('cs').split('_').map(Number);o.cs={};['n1','p1','n2','n3','p3','n4'].forEach((k,i)=>o.cs[k]=v[i])}
-  {const m=/^(\d+)-(\d+)$/.exec(P.get('bk')||'');o.bk=m?[+m[1],+m[2]]:null}
+  o.bk=MON.ls?pvDoc(P.get('bk')):null;
   if(P.get('bai'))o.bai=P.get('bai').split('.').map(Number).filter(n=>n>0);
   return o;
 }
@@ -39,9 +39,9 @@ const state=Object.assign({grade:8,kind:'gk1',code:'101',nv:1,dept:'',school:'',
 if(!['exam','ws'].includes(state.mode))state.mode='exam';
 if(!state.les||typeof state.les!=='object')state.les={};
 if(LINK){if(LINK.bai)state.les[LINK.grade]=LINK.bai;delete state.bai}
-/* pv: phạm vi bài tự chọn theo từng lớp, kì ({'11gk1':[1,6]}); link không ghi phạm vi thì dùng phạm vi mặc định */
+/* pv: phạm vi bài tự chọn theo từng lớp, kì ({'11gk1':[1,6]}; trang Khoa học tự nhiên: {'9gk1':['L1-6.H18-19']}, day: 'ss' dạy song song, 'nt' nối tiếp); link không ghi phạm vi thì dùng phạm vi mặc định */
 if(!state.pv||typeof state.pv!=='object')state.pv={};
-if(LINK){const k=''+LINK.grade+LINK.kind;if(LINK.bk)state.pv[k]=LINK.bk;else delete state.pv[k];delete state.bk}
+if(LINK){const k=''+LINK.grade+LINK.kind;if(LINK.bk)state.pv[k]=LINK.bk;else if(MON.day)state.pv[k]=['ss'];else delete state.pv[k];delete state.bk}
 if(![10,15,20,30].includes(+state.wsn))state.wsn=10;state.wsn=+state.wsn;
 if(!['mix','nlc','ds','tln','tl'].includes(state.wsk))state.wsk='mix';
 if(state.term&&!loadState().kind){state.kind=/ck1/.test(state.term)?'ck1':'gk1'}   /* tương thích bản cũ */
@@ -58,7 +58,7 @@ if(LINK)try{const u=new URL(location.href);LINK_KEYS.forEach(k=>u.searchParams.d
 if(!(state.grade>=1&&state.grade<=12))state.grade=8;
 if(MON.lop&&!MON.lop.includes(state.grade))state.grade=MON.lop[0];   /* môn chỉ có một số lớp */
 if(!['gk1','ck1','gk2','ck2','tn'].includes(state.kind))state.kind='gk1';
-Object.defineProperty(state,'term',{get(){const t=state.grade===8?state.kind:state.grade+state.kind,v=MON.ls&&state.pv[''+state.grade+state.kind];return Array.isArray(v)?pvTerm(t,+v[0],+v[1]):t},enumerable:false});
+Object.defineProperty(state,'term',{get(){const t=state.grade===8?state.kind:state.grade+state.kind,v=MON.ls&&(state.pv[''+state.grade+state.kind]||(MON.day&&[state.day]));return Array.isArray(v)?pvTerm(t,...v):t},enumerable:false});
 function pvDang(){const b=MON.ls&&BLUEPRINT[state.term];return b&&b.pv||null}   /* [bài đầu, bài cuối] nếu đang dùng phạm vi tự chọn */
 /* Chỉ lớp có đề học kì II mới chọn được kì II; các lớp khác quay về kì I tương ứng */
 const termOf=(g,k)=>g===8?k:g+k;
@@ -468,7 +468,7 @@ function setTab(t){
 }
 function update(){saveState();render()}
 /* Thanh in/tải: nhắc lại đề đang chọn (lấy từ dòng #meta) + tóm tắt phần Thông tin đầu đề khi thu gọn */
-new MutationObserver(()=>{const m=$('#meta').textContent;$('#pick').textContent=(/Toán|Vật lí|Hoá học|lớp/i.test(m)?'':MON.ten+' '+state.grade+' · ')+m}).observe($('#meta'),{childList:true,characterData:true,subtree:true});
+new MutationObserver(()=>{const m=$('#meta').textContent;$('#pick').textContent=(/Toán|Vật lí|Hoá học|Khoa học tự nhiên|lớp/i.test(m)?'':MON.ten+' '+state.grade+' · ')+m}).observe($('#meta'),{childList:true,characterData:true,subtree:true});
 function hdSum(){const t=isTH()?thTime(BLUEPRINT[state.term]):gioDe(state.mode!=='ws'&&BLUEPRINT[state.term]),a=[state.school&&('Trường '+state.school),state.year,t&&(t+' phút')].filter(Boolean);$('#hdSum').textContent=a.join(', ')}
 ['#dept','#school','#year','#time'].forEach(id=>$(id).addEventListener('input',hdSum));
 $('#hdDet').open=!!state.hdOpen;
@@ -501,7 +501,7 @@ function setQA(qa){const el=$('#qaNote');if(!el)return;if(!qa||!qa.n){el.textCon
   el.innerHTML=`<b>✓ Đã tự kiểm tra ${qa.n}/${qa.n} câu:</b> số liệu hợp lệ, phương án không trùng${qa.deep?`; ${qa.deep} câu được tính lại đáp án bằng cách độc lập`:''}.${more}`}
 const V10_HIDE=new Set(['tn55']);
 /* nhãn ngắn trong ô Cấu trúc đề (vừa một dòng); chi tiết số câu, điểm hiện ở dòng gợi ý bên dưới */
-const STRUCT_SHORT={chuan:'Trắc nghiệm 7 đ + tự luận 3 đ',tn:'Kiểu thi tốt nghiệp THPT',tn46:'Trắc nghiệm 4 đ + tự luận 6 đ',tn55:'Trắc nghiệm 5 đ + tự luận 5 đ',tn37:'Trắc nghiệm 3 đ + tự luận 7 đ',ct:'Trắc nghiệm 6 đ + tự luận 4 đ',mc40:'Toàn trắc nghiệm, 40 câu',ls8:'Trắc nghiệm 2 đ + tự luận 8 đ'};
+const STRUCT_SHORT={chuan:'Trắc nghiệm 7 đ + tự luận 3 đ',tn:'Kiểu thi tốt nghiệp THPT',tn46:'Trắc nghiệm 4 đ + tự luận 6 đ',ds3:'Trắc nghiệm 4 đ + đúng/sai 3 đ + tự luận 3 đ',tn55:'Trắc nghiệm 5 đ + tự luận 5 đ',tn37:'Trắc nghiệm 3 đ + tự luận 7 đ',ct:'Trắc nghiệm 6 đ + tự luận 4 đ',mc40:'Toàn trắc nghiệm, 40 câu',ls8:'Trắc nghiệm 2 đ + tự luận 8 đ'};
 const V10_SHORT={tn:'Toàn trắc nghiệm (12 + 4 + 6)'};
 function v10Prov(k){const m=/\(như ([^)]*?)( \d{4})?\)/.exec(V10_STRUCT_NAME[k]||'');return m?m[1].split(', ')[0]+(m[2]||''):''}
 function structParts(st){const a=[];
@@ -528,6 +528,7 @@ function structOpts(){
 structOpts();
 /* Phạm vi bài của đề (chỉ có ở trang Vật lí, Hoá học): hai ô chọn bài đầu, bài cuối; chưa chọn thì theo kì */
 function pvOpts(){
+  if(MON.day){pvKhtn();return}   /* trang Khoa học tự nhiên: ba khoảng bài, khtn/khtn-ui.js */
   const A=$('#pvA'),B=$('#pvB');if(!A||state.mode==='ws')return;
   const g=state.grade,t0=termOf(g,state.kind);if(!BLUEPRINT[t0])return;
   $('#pvField').hidden=!!BLUEPRINT[t0].tn;if(BLUEPRINT[t0].tn)return;

@@ -11,6 +11,7 @@ function pvBai(g){return PV_BAI[g]||(PV_BAI[g]=[...new Set(['nlc','ds','tln','tl
 function pvMac(term){const b=BLUEPRINT[term],L=[...new Set(['nlc','ds','tln','tl'].flatMap(k=>Object.values(T[k])).filter(t=>t.g===b.grade&&t.hk===b.hk&&b.chapters.includes(t.ch)).map(t=>t.les[0]))];return[Math.min(...L),Math.max(...L)]}
 /* mã kì theo phạm vi; phạm vi sai hoặc trùng mặc định thì trả về đúng kì gốc */
 function pvTerm(term,a,b){
+  a=+a;b=+b;
   const o=BLUEPRINT[term];if(!o||o.pv||o.tn)return term;
   const L=pvBai(o.grade),[x,y]=pvMac(term);if(!L.includes(a)||!L.includes(b)||a>b||(a===x&&b===y))return term;
   const k=`${term}@${a}-${b}`;if(BLUEPRINT[k])return k;
@@ -21,6 +22,8 @@ function pvTerm(term,a,b){
   BLUEPRINT[k]={...o,hk:0,pv:[a,b],scope:a===b?`Bài ${a}`:`Bài ${a} – ${b}`,chapters,chName,pvW:Object.fromEntries(chapters.map(c=>[c,nhom[c].length]))};
   return k;
 }
+/* phạm vi ghi ở link (bk=1-6) */
+const pvDoc=s=>{const m=/^(\d+)-(\d+)$/.exec(s||'');return m?[+m[1],+m[2]]:null};
 const pvCo=(bp,t)=>t.les[0]>=bp.pv[0]&&t.les[0]<=bp.pv[1];
 /* n câu chia cho các nhóm bài: đủ câu thì mỗi câu một nhóm, thiếu câu thì gộp các nhóm liền nhau */
 function pvChia(C,w,cap,n){

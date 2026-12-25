@@ -61,6 +61,8 @@ jobs:
         run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
+      - name: Thử chọn môn trên trang chung (Toán, Vật lí, Hoá học, Khoa học tự nhiên; link cũ vẫn mở đúng đề)
+        run: node tools/thu-chon-mon.js
       - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
         run: |
           export CORE=core-ly.js
@@ -84,6 +86,15 @@ jobs:
           node tools/kiem-tra-pham-vi.js 1
           node tools/kiem-tra-tot-nghiep-mon.js 150
           node tools/thu-hoa-hoc.js
+      - name: Kiểm tra trang Khoa học tự nhiên 6 – 9 (từng dạng câu, đáp án, đề song song và nối tiếp, giao diện)
+        run: |
+          export CORE=core-khtn.js
+          node tools/kiem-tra-mau.js 300
+          node tools/kiem-tra-dap-an.js 100
+          node tools/kiem-tra-hop-ly.js 30
+          for c in chuan ds3; do node src/test.js 100 chuan 6gk1,6ck1,6gk2,6ck2,7gk1,7ck1,7gk2,7ck2,gk1,ck1,gk2,ck2,9gk1,9ck1,9gk2,9ck2 $c; done
+          printf '6\n7\n8\n9\n' | xargs -P4 -I{} node tools/kiem-tra-khtn.js 1 {}
+          node tools/thu-khtn.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
         if: github.event_name != 'pull_request'
@@ -95,6 +106,7 @@ jobs:
           mkdir -p _site
           cp *.html *.png *.svg *.xml _site/ 2>/dev/null || true
           cp -r lop _site/
+          cp -r mon _site/
           cp -r de-on-hk1 _site/
           cp -r de-on-hk2 _site/
           cp -r de-on-tn _site/

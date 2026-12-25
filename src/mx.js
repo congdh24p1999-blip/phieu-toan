@@ -168,7 +168,7 @@ function mxHTML(base,v0,bp){
   h+=`<section class="mxnote"><p><b>Ghi chú</b></p><ul>
 <li>${bp.v10?'Mỗi ô ghi số ý; dòng dưới là vị trí trong đề, ví dụ II.1 là ý 1) của Bài II.':d.P.pp?'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý); dòng dưới là vị trí trong đề, mỗi phần đánh số từ câu 1: I.5 là câu 5 Phần I, II.1a là ý a) câu 1 Phần II, III.2 là câu 2 Phần III.':'Mỗi ô ghi số câu hỏi (phần “Đúng – Sai” ghi số ý, mỗi câu gồm 4 ý); dòng dưới là số thứ tự câu trong đề, ví dụ C5 là câu 5.'}</li>
 <li>Tỉ lệ điểm của đề này theo mức độ: ${lvTxt}; theo dạng câu: ${kTxt}. Mẫu của Bộ gợi ý khoảng 40% – 30% – 30% theo mức độ và 30% – 20% – 20% – 30% theo dạng câu; nhà trường được điều chỉnh cho phù hợp.</li>
-<li>Mức “Vận dụng” gồm cả các câu vận dụng cao. Mức độ do người soạn gán cho từng dạng câu, có thể khác cách phân loại của tổ chuyên môn.</li>
+${MON.ghiMx?MON.ghiMx(bp)+'\n':''}<li>Mức “Vận dụng” gồm cả các câu vận dụng cao. Mức độ do người soạn gán cho từng dạng câu, có thể khác cách phân loại của tổ chuyên môn.</li>
 <li>Dòng cuối mỗi ô của bản đặc tả ghi năng lực chủ yếu (gợi ý): ${monL(bp.grade).nlTxt}.</li>
 <li>${typeof YCCD!=='undefined'&&YCCD[bp.grade]&&(!bp.tn||MON.ls)?'Cột “Yêu cầu cần đạt” viết theo từng bài, dựa trên yêu cầu cần đạt lớp '+(bp.tn?'10, 11, 12':bp.grade)+' của Chương trình môn '+(monL(bp.grade).ct||MON.ten)+' 2018; thầy cô có thể chỉnh cho khớp kế hoạch dạy học của trường (tải bản Word để sửa).':'Cột “Yêu cầu cần đạt” được viết khái quát theo tên bài học. Thầy cô đối chiếu Chương trình môn '+(monL(bp.grade).ct||MON.ten)+' 2018 và kế hoạch dạy học của trường để chỉnh lại trước khi nộp; tải bản Word để sửa trực tiếp.'}</li>
 </ul></section>`;

@@ -1,6 +1,6 @@
-/* Ghép trang Vật lí (../vat-li.html) từ bộ máy chung của trang Toán và ngân hàng câu hỏi trong src/ly/ (phần ghép chung ở ghep-mon.js).
-   Chạy trong build.sh, sau tach-lop.js. Đầu ra: src/core-ly.js (cho các bộ kiểm tra: đặt biến môi trường CORE=core-ly.js) và vat-li.html (chưa nén). */
-require('./ghep-mon.js')({
+/* Ghép phần Vật lí (../mon/ly.js, dùng ở mọi trang và ở ../vat-li.html) từ bộ máy chung của trang Toán và ngân hàng câu hỏi trong src/ly/ (phần ghép chung ở ghep-mon.js).
+   ghep-trang.js gọi file này. Đầu ra: src/core-ly.js (cho các bộ kiểm tra: đặt biến môi trường CORE=core-ly.js) và mon/ly.js. */
+module.exports=require('./ghep-mon.js')({
   ma:'ly',thuMuc:'ly',trang:'vat-li.html',ten:'Vật lí',dai:'6 – 12',nutLop:[6,7,8,9,10,11,12],
   lop:[11,12,10,9,8,7,6], /* lớp 11, 12 trước, lớp 10, 9, 8, 7, 6 sau (dùng lại các kí hiệu khai báo ở lớp 11, 12) */
   nen:['ly-nen.js'],cuoi:['ly-khung.js','ly-yccd.js'],

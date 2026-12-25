@@ -1,6 +1,5 @@
 # Sinh ra khi chạy src/build.sh hoặc các script kiểm tra
 src/core.js
-src/page.js
 src/core_prev.js
 src/out/
 src/figs.html
@@ -10,3 +9,4 @@ src/core-chung.js
 src/lop-nap.js
 src/core-ly.js
 src/core-hoa.js
+src/core-khtn.js
