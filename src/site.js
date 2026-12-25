@@ -78,9 +78,9 @@ function trackEv(path){
 }
 (function(){
   if(!SITE_CFG.goat)return;
-  /* lượt xem trang: bỏ phần ?… của đường dẫn (có thể chứa địa chỉ thu điểm của giáo viên), chỉ ghi loại trang */
+  /* lượt xem trang: bỏ phần ?… của đường dẫn (có thể chứa địa chỉ thu điểm của giáo viên), chỉ ghi loại trang; môn khác Toán ghi theo tên trang của môn, kể cả khi mở bằng ?mon= */
   const Q=new URLSearchParams(location.search),view=Q.get('lam')==='1'?(Q.get('luyen')==='1'?'luyen':'lam-bai'):Q.get('tuluyen')==='1'?'tu-luyen':'';
-  window.goatcounter=Object.assign(window.goatcounter||{},{path:p=>p.split('?')[0]+view});
+  window.goatcounter=Object.assign(window.goatcounter||{},{path:p=>(MON.trang?p.split('?')[0].replace(/[^/]*$/,MON.trang):p.split('?')[0])+view});
   const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
   s.dataset.goatcounter=`https://${SITE_CFG.goat}.goatcounter.com/count`;document.head.appendChild(s);
   /* mở từ link chia sẻ: đếm theo lớp, kì và nơi đăng (tu=), không gửi gì khác */

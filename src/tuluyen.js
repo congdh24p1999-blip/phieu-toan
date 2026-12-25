@@ -62,7 +62,7 @@ function tuRender(){
   else if(g===9)body=`<div class="tuf"><span class="tul">Hình thức đề</span>${tuCards('s',TU_V10,TU.s)}</div>`;
   const P=tuParams(),showTL=P?!(P.get('k')==='tn'&&(g===12||P.get('s')==='mc40'))&&!(g===12&&TU.what==='bai'&&tuLes(g).every(n=>n>100)):true;
   root.innerHTML=`<div class="qzwrap tuwrap">
-    <header class="tutop"><a class="tubrand" href="./">Xưởng <span>đề</span> Toán</a><a class="tuteach" href="./">Thầy cô tạo đề</a></header>
+    <header class="tutop"><a class="tubrand" href="./?mon=toan">Xưởng <span>đề</span> Toán</a><a class="tuteach" href="./?mon=toan">Thầy cô tạo đề</a></header>
     <div class="qzcard">
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp và nội dung rồi làm ngay trên điện thoại hoặc máy tính. Làm câu nào biết đúng sai câu đó, có lời giải từng câu. Không cần tài khoản.</p>

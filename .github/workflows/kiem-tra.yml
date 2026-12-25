@@ -61,6 +61,8 @@ jobs:
         run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
+      - name: Thử chọn môn trên trang chung (Toán, Vật lí, Hoá học, Khoa học tự nhiên; link cũ vẫn mở đúng đề)
+        run: node tools/thu-chon-mon.js
       - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
         run: |
           export CORE=core-ly.js
@@ -104,6 +106,7 @@ jobs:
           mkdir -p _site
           cp *.html *.png *.svg *.xml _site/ 2>/dev/null || true
           cp -r lop _site/
+          cp -r mon _site/
           cp -r de-on-hk1 _site/
           cp -r de-on-hk2 _site/
           cp -r de-on-tn _site/

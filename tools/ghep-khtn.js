@@ -1,6 +1,6 @@
-/* Ghép trang Khoa học tự nhiên 6 – 9 (../khoa-hoc-tu-nhien.html): đề chung ba phân môn Lí, Hoá, Sinh.
+/* Ghép phần Khoa học tự nhiên 6 – 9 (../mon/khtn.js): đề chung ba phân môn Lí, Hoá, Sinh.
    Lấy phần lớp 6 – 9 của src/ly/, src/hoa/ và phần Sinh học ở src/sinh/; khung đề, phạm vi, giao diện riêng ở src/khtn/.
-   Chạy trong build.sh, sau ghep-hoa.js. Đầu ra: src/core-khtn.js (cho các bộ kiểm tra: CORE=core-khtn.js) và khoa-hoc-tu-nhien.html (chưa nén). */
+   ghep-trang.js gọi file này. Đầu ra: src/core-khtn.js (cho các bộ kiểm tra: CORE=core-khtn.js) và mon/khtn.js. */
 const vm=require('vm');
 /* yêu cầu cần đạt lớp 6 – 9 của ba phân môn gộp theo bài */
 function yccd(rd){
@@ -31,13 +31,12 @@ function core({rd,ds,boDang,acorn}){
     rd('figtidy.js')].join('\n');
 }
 const hang=p=>`<div class="pvh"><span>${{L:'Lí',H:'Hoá',S:'Sinh'}[p]}</span><select id="pvA${p}" aria-label="${{L:'Lí',H:'Hoá',S:'Sinh'}[p]}: từ bài"></select><select id="pvB${p}" aria-label="${{L:'Lí',H:'Hoá',S:'Sinh'}[p]}: đến bài"></select></div>`;
-require('./ghep-mon.js')({
+module.exports=require('./ghep-mon.js')({
   ma:'khtn',trang:'khoa-hoc-tu-nhien.html',ten:'Khoa học tự nhiên',dai:'6 – 9',nutLop:[6,7,8,9],core,giaoDien:['khtn/khtn-ui.js'],
   oPhamVi:`<span class="lbl" id="pvLbl">Phạm vi bài</span>
         <select id="pvDay" aria-labelledby="pvLbl"><option value="ss">Trường dạy song song Lí, Hoá, Sinh</option><option value="nt">Trường dạy nối tiếp theo sách</option><option value="tc">Tự chọn từng phần</option></select>
         <div id="pvHang" hidden>${['L','H','S'].map(hang).join('')}</div>
         <p class="hint" id="pvDiem"></p>`,
-  css:'.pvh{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;font-size:.9rem;margin-top:6px}\n.pvh select{text-overflow:ellipsis}\n.pvh.mo #pvBL,.pvh.mo #pvBH,.pvh.mo #pvBS{opacity:.45}',
   moTa:'Tạo đề kiểm tra Khoa học tự nhiên 6, 7, 8, 9 (Kết nối tri thức) gồm cả Lí, Hoá, Sinh trong một đề, có đáp án, ma trận, xuất Word, in khổ A4. Miễn phí.',
   MON:`const MON_HOC={ten:'Khoa học tự nhiên',hoa:'KHOA HỌC TỰ NHIÊN',file:'KHTN',xuong:'Xưởng đề Khoa học tự nhiên',trang:'khoa-hoc-tu-nhien.html',ls:'-khtn',ev:'khtn-',lop:[6,7,8,9],phut:90,chDu:true,day:true,
   /* dòng phạm vi dưới ô chọn lớp, hiện theo lớp đang chọn */
