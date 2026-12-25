@@ -86,7 +86,7 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as tmp:
         ve('og-ban-phieu.png', 'Phiếu ôn thi Toán có lời giải chi tiết',
            'Toán 12 ôn tốt nghiệp THPT 2027 · Toán 9 ôn thi vào lớp 10', ['PDF và Word', 'Lời giải từng câu'],
-           [wp('toan12-phieu1'), wp('phieu2'), wp('toan12-phieu3')], nhan_gia='50.000 đ / bộ')
+           [wp('toan12-phieu1'), wp('phieu2'), wp('toan12-phieu3')], nhan_gia='Từ 50.000 đ / bộ')
         ve('og-tang-phieu.png', 'Nhận 1 phiếu Toán 9 miễn phí qua Zalo',
            'Căn bậc hai và rút gọn biểu thức chứa căn, kèm lời giải chi tiết, bản PDF và Word', ['Miễn phí', 'Gửi qua Zalo'],
            [Image.open(ROOT / 'ban-phieu' / 'qua-phieu-tang-can-bac-hai.webp').convert('RGB')])
