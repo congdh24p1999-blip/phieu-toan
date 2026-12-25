@@ -72,7 +72,7 @@ function qzBuild(P){
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
       const pool=poolOf(bp.th?{...bp,hk:0}:bp,'tln'),used=new Set(items.map(it=>it.q.id));
       v.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
-      chName=bp.chName;info={title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon+(bp.pv?' · '+bp.scope:''),code:v.code,base:code};
+      chName=bp.chName;info={cho:bp.cho,title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon+(bp.pv?' · '+bp.scope:''),code:v.code,base:code};
     }
   }
   const practice=P.get('luyen')==='1',time=practice?0:Math.min(180,Math.max(0,+P.get('t')||0));
@@ -280,7 +280,7 @@ function qzFix(){const s=QZ.s;s.ans=s.ans||{};s.chk=s.chk||{};s.rep=s.rep||{};s.
 function qzTestView(){
   const m=QZ.m,parts=qzPartsOf(m.items);
   let h=`<div class="qzbar" role="toolbar" aria-label="Thanh làm bài"><span class="qzt" id="qzTime" aria-live="off"></span><span class="qzc" id="qzCount"></span><button type="button" class="btn alt sm" id="qzNavBtn" aria-expanded="false" aria-controls="qzNav"><span class="qznb-l">Danh sách câu</span><span class="qznb-s">Câu</span></button><button type="button" class="btn sm" id="qzSubmit">${m.practice?'Kết thúc':'Nộp bài'}</button></div>
-  <nav class="qznav" id="qzNav" hidden aria-label="Chuyển nhanh đến câu">${m.items.map((_,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('')}</nav><div class="qzwrap"><div class="qzhead"><b>${esc(m.info.title)}</b> · ${esc(m.info.sub)} · Mã ${esc(m.info.code)}${QZ.s.name?` · ${esc(QZ.s.name)}`:''}</div>`;
+  <nav class="qznav" id="qzNav" hidden aria-label="Chuyển nhanh đến câu">${m.items.map((_,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('')}</nav><div class="qzwrap"><div class="qzhead"><b>${esc(m.info.title)}</b> · ${esc(m.info.sub)} · Mã ${esc(m.info.code)}${QZ.s.name?` · ${esc(QZ.s.name)}`:''}</div>${m.info.cho?`<p class="qzsmall">${m.info.cho}</p>`:''}`;
   parts.forEach((p,pi)=>{const [t,s]=qzPartTitle(p);h+=`<h2 class="qzpart">Phần ${QZ_ROM[pi]}. ${t}<small>${s}</small></h2>`;h+=`<div class="sheet qzsheet">${p.idx.map(i=>qzQuestionHTML(m.items[i],i,false)).join('')}</div>`});
   h+=`<div class="qzend"><button type="button" class="btn" id="qzSubmit2">${m.practice?'Kết thúc và xem tổng kết':'Nộp bài'}</button></div></div>`;
   qzEl().innerHTML=prettyMath(h);window.scrollTo(0,0);
@@ -488,7 +488,7 @@ function qzInit(){
 function qzGsGet(){try{return localStorage.getItem('xdt-gs')||''}catch(e){return''}}
 function qzShareOpen(){
   const dlg=document.getElementById('qzShare');
-  const defT=state.mode==='ws'?0:(isTH()?thTime(BLUEPRINT[state.term]):isVao10()&&state.time===90?120:state.time);
+  const defT=state.mode==='ws'?0:(isTH()?thTime(BLUEPRINT[state.term]):isVao10()&&state.time===90?120:gioDe(BLUEPRINT[state.term]));
   dlg.querySelector('#qzT').value=String(defT);
   dlg.querySelector('#qzMix').closest('label').hidden=state.mode==='ws'||isV10();
   let hasTL=false;try{hasTL=qzBuild(qzLinkParams({time:0,sol:true})).items.some(it=>it.orig)}catch(e){}

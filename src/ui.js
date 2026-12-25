@@ -93,13 +93,15 @@ function optClass(opts){
   const m=Math.max(...opts.map(o=>strip(o).length));
   return m<=12?'c4':m<=34?'c2':'c1';
 }
+/* bp.phut: thời gian riêng của kì (đề ôn tốt nghiệp Vật lí, Hoá học: 50 phút), dùng khi thầy cô chưa sửa ô thời gian */
+function gioDe(bp){return bp&&bp.phut&&state.time===MON.phut?bp.phut:state.time}
 function partTitles(bp){
   const nN=bp.nlc.length,nD=bp.ds.length,nT=bp.tln.length,nL=bp.tl.length;
   const p1=nN*bp.pn,p2=nD*4*PTS.dsItem,p3=nT*bp.pt,p4=tlTotal(bp);
   const rom={},R=['I','II','III','IV'];let r=0;
   [['nlc',nN],['ds',nD],['tln',nT],['tl',nL]].forEach(([k,n])=>{if(n>0)rom[k]=R[r++]});
   /* ma trận trường kiểu đề tốt nghiệp (pp): mỗi phần đánh số lại từ câu 1, nhãn câu dạng I.3, II.1, III.2 */
-  const pp=!!(bp.mx&&bp.mx.phan),s2=pp?1:nN+1,s3=pp?1:nN+nD+1,s4=pp?1:nN+nD+nT+1,st={nlc:1,ds:s2,tln:s3,tl:s4};
+  const pp=!!(bp.phan||bp.mx&&bp.mx.phan),s2=pp?1:nN+1,s3=pp?1:nN+nD+1,s4=pp?1:nN+nD+nT+1,st={nlc:1,ds:s2,tln:s3,tl:s4};
   return{nN,nD,nT,nL,p1,p2,p3,p4,rom,s2,s3,s4,pp,lab:(k,i)=>pp?`${rom[k]}.${i+1}`:st[k]+i};
 }
 function examHTML(v,bp,idx){
@@ -114,10 +116,11 @@ function examHTML(v,bp,idx){
   </div><div class="r">
     <div class="title">${bp.title}</div>
     <div class="sub">NĂM HỌC ${esc(state.year||dots(8))}</div>
-    <div class="sub">${bp.v10?'MÔN: TOÁN':'MÔN: '+monL(bp.grade).hoa+' – LỚP '+bp.grade}</div>
-    <div><i>Thời gian làm bài: ${bp.v10&&state.time===90?120:state.time} phút (không kể thời gian phát đề)</i></div>
+    <div class="sub">${bp.v10?'MÔN: TOÁN':'MÔN: '+monL(bp.grade).hoa+(bp.phut?'':' – LỚP '+bp.grade)}</div>
+    <div><i>Thời gian làm bài: ${bp.v10&&state.time===90?120:gioDe(bp)} phút (không kể thời gian phát đề)</i></div>
   </div></header>
   <div class="nameline"><span>Họ và tên: ${dots(18)}</span><span>Lớp: ${dots(6)}</span><span>SBD: ${dots(6)}</span></div>`;
+  if(bp.cho)h+=`<p class="cho"><i>${bp.cho}</i></p>`;
   if(P.nN)h+=`<div class="part">PHẦN ${P.rom.nlc}. Câu trắc nghiệm nhiều phương án lựa chọn. (${pts(P.p1)} điểm)<small>Thí sinh trả lời từ câu 1 đến câu ${P.nN}. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</small></div>`;
   v.nlc.forEach(q=>{
     n++;
@@ -396,7 +399,7 @@ function render(){
   $('#examOut').innerHTML=prettyMath(vs.map((v,i)=>examHTML(v,bp,i)).join(''));
   $('#keyOut').innerHTML=prettyMath(keyHTML(ex,vs,bp));
   $('#mxOut').innerHTML=prettyMath(bp.th?thMxHTML(ex,vs[0],bp):mxHTML(ex,vs[0],bp));
-  $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.th?DIFF_HINT_TH[state.diff]:bp.tn?DIFF_HINT_TN[state.diff]:(oBon(bp)?DIFF_HINT12TN:bp.grade===8&&!bp.d11?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
+  $('#diffHint').textContent=bp.mx?'Mức độ từng câu cố định theo ma trận của trường; đổi độ khó chỉ đổi số liệu.':bp.th?DIFF_HINT_TH[state.diff]:bp.tn?(MON.hintTN||DIFF_HINT_TN)[state.diff]:(oBon(bp)?DIFF_HINT12TN:bp.grade===8&&!bp.d11?DIFF_HINT:bp.grade===6||bp.grade===7||bp.grade===9?DIFF_HINT7:DIFF_HINT11)[state.diff];
   setHist(histNote(ex));
   {const cs=vs.map(v=>v.code),run=cs.length>2&&cs.every((c,i)=>+c===+cs[0]+i);setMeta(`${bp.short}${bp.pv?' · '+bp.scope:''} · ${DIFFS[state.diff].name} · mã đề ${run?cs[0]+'–'+cs[cs.length-1]:cs.join(', ')}`)}
   setPrintTitle(`Đề ${bp.mon} ${bp.short}${bp.pv?` (${bp.scope})`:''} – mã ${vs[0].code}`);
@@ -423,7 +426,9 @@ function termRadios(){
   boDe();
   document.querySelectorAll('input[name=term]').forEach(i=>{const ok=termOK(termOf(state.grade,i.value));i.disabled=!ok;i.parentElement.classList.toggle('off',!ok)});
   $('#ck2Lbl').textContent=state.grade<=5?'Cuối năm':'Cuối kì II';
-  $('#tnLbl').textContent=state.grade===9?'Ôn thi vào 10':'Ôn thi TN THPT';
+  $('#tnLbl').textContent=state.grade===9&&!MON.ls?'Ôn thi vào 10':'Ôn thi TN THPT';
+  if(MON.ls){$('#tnLbl').parentElement.hidden=!termOK(termOf(state.grade,'tn'));   /* Vật lí, Hoá học: chỉ lớp 12 có đề ôn tốt nghiệp */
+    if(document.activeElement!==$('#time')){$('#time').value=gioDe(state.mode!=='ws'&&BLUEPRINT[state.term]);hdSum()}}
 }
 function renderV10(){
   const ex=buildV10(state.code,state.diff,state.struct),bp=v10BP();setQA(ex.qa);
@@ -446,7 +451,7 @@ function syncInputs(){
   document.querySelectorAll('input[name=term]').forEach(i=>i.checked=i.value===state.kind);
   document.querySelectorAll('input[name=diff]').forEach(i=>i.checked=i.value===state.diff);
   document.querySelectorAll('input[name=nv]').forEach(i=>i.checked=+i.value===state.nv);
-  $('#dept').value=state.dept;$('#school').value=state.school;$('#year').value=state.year;$('#time').value=isTH()?thTime(BLUEPRINT[state.term]):state.time;hdSum();
+  $('#dept').value=state.dept;$('#school').value=state.school;$('#year').value=state.year;$('#time').value=isTH()?thTime(BLUEPRINT[state.term]):gioDe(state.mode!=='ws'&&BLUEPRINT[state.term]);hdSum();
   $('#code').value=state.code;$('#sol').checked=!!state.sol;$('#ext').checked=!!state.ext;
   structOpts();
   document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===state.mode);
@@ -464,7 +469,7 @@ function setTab(t){
 function update(){saveState();render()}
 /* Thanh in/tải: nhắc lại đề đang chọn (lấy từ dòng #meta) + tóm tắt phần Thông tin đầu đề khi thu gọn */
 new MutationObserver(()=>{const m=$('#meta').textContent;$('#pick').textContent=(/Toán|Vật lí|Hoá học|Khoa học tự nhiên|lớp/i.test(m)?'':MON.ten+' '+state.grade+' · ')+m}).observe($('#meta'),{childList:true,characterData:true,subtree:true});
-function hdSum(){const t=isTH()?thTime(BLUEPRINT[state.term]):state.time,a=[state.school&&('Trường '+state.school),state.year,t&&(t+' phút')].filter(Boolean);$('#hdSum').textContent=a.join(', ')}
+function hdSum(){const t=isTH()?thTime(BLUEPRINT[state.term]):gioDe(state.mode!=='ws'&&BLUEPRINT[state.term]),a=[state.school&&('Trường '+state.school),state.year,t&&(t+' phút')].filter(Boolean);$('#hdSum').textContent=a.join(', ')}
 ['#dept','#school','#year','#time'].forEach(id=>$(id).addEventListener('input',hdSum));
 $('#hdDet').open=!!state.hdOpen;
 /* Màn rộng: khung thiết lập luôn vừa chiều cao còn lại của cửa sổ để thanh In/Word ở đáy luôn nhìn thấy */
@@ -514,9 +519,10 @@ function structOpts(){
   if(!v&&(state.struct==='tl100'||state.struct==='tlhcm'||state.struct==='mc40'||state.struct==='ls8'))state.struct='chuan';
   if(v&&V10_HIDE.has(state.struct))state.struct='chuan';
   const html=(v?'<option value="tl100">100% tự luận, 5 bài (Hà Nội)</option><option value="tlhcm">100% tự luận, 8 bài (TP.HCM)</option><option value="mc40">'+STRUCT_SHORT.mc40+'</option><option value="ls8">'+STRUCT_SHORT.ls8+'</option>':'')+STRUCT_ORDER.filter(k=>!(v&&V10_HIDE.has(k))).map(k=>`<option value="${k}">${esc(v&&V10_SHORT[k]||STRUCT_SHORT[k]||STRUCTS[k].name)}</option>`).join('')+mo.map(k=>`<option value="${k}">Ma trận ${esc(SCHOOL_MX[k].name)}</option>`).join('')+'<option value="custom">Tự chọn số câu và điểm…</option>';
-  const key=v+'|'+mo.join(',');
-  const el=$('#struct');if(el.dataset.v!==key){el.innerHTML=html;el.dataset.v=key}
-  el.value=state.struct;
+  const tnM=!!MON.ls&&state.mode!=='ws'&&state.kind==='tn'&&state.grade===12; /* Vật lí, Hoá học: đề ôn tốt nghiệp chỉ có một cấu trúc */
+  const key=v+'|'+mo.join(',')+(tnM?'|tn':'');
+  const el=$('#struct');if(el.dataset.v!==key){el.innerHTML=tnM?'<option value="">18 + 4 đúng/sai + 6 trả lời ngắn</option>':html;el.dataset.v=key}
+  el.value=tnM?'':state.struct;
   el.classList.toggle('mxsel',!!(STRUCTS[state.struct]&&STRUCTS[state.struct].mx));
 }
 structOpts();
@@ -525,6 +531,7 @@ function pvOpts(){
   if(MON.day){pvKhtn();return}   /* trang Khoa học tự nhiên: ba khoảng bài, khtn/khtn-ui.js */
   const A=$('#pvA'),B=$('#pvB');if(!A||state.mode==='ws')return;
   const g=state.grade,t0=termOf(g,state.kind);if(!BLUEPRINT[t0])return;
+  $('#pvField').hidden=!!BLUEPRINT[t0].tn;if(BLUEPRINT[t0].tn)return;
   if(A.dataset.g!==String(g)){const h=pvBai(g).map(l=>`<option value="${l}">Bài ${l}. ${esc(LESSON_TITLES[g][l])}</option>`).join('');A.innerHTML=B.innerHTML=h;A.dataset.g=g}
   const v=pvDang()||pvMac(t0);A.value=v[0];B.value=v[1];$('#pvMac').hidden=!pvDang();
 }

@@ -5,7 +5,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const c={console};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',process.env.CORE||'core-ly.js'),'utf8')+'\n;Object.assign(this,{T,BLUEPRINT,STRUCTS,buildExam,bpOf,pvBai,pvMac,pvTerm,matrixOf,examFP,RNG});',c);
 const N=+process.argv[2]||2,loi=[];let n=0,lap=0;const r=new c.RNG('pham-vi');
-for(const term of Object.keys(c.BLUEPRINT)){
+for(const term of Object.keys(c.BLUEPRINT)){if(c.BLUEPRINT[term].tn)continue; /* đề ôn tốt nghiệp không chọn phạm vi bài */
   const bp0=c.BLUEPRINT[term],L=c.pvBai(bp0.grade),[x,y]=c.pvMac(term);
   if(c.pvTerm(term,x,y)!==term)loi.push(`${term}: phạm vi mặc định ${x}–${y} không trả về kì gốc`);
   if(c.pvTerm(term,y,x)!==term&&x!==y)loi.push(`${term}: nhận phạm vi ngược`);

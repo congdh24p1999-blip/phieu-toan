@@ -19,7 +19,7 @@ const doi=(s,L)=>{for(const [a,b] of L){const n=typeof a==='string'?s.split(a).l
 const U='https://congdh24p1999-blip.github.io/phieu-toan/';
 module.exports=function ghepMon(o){
   const ds=(tm,ma,g)=>fs.readdirSync(path.join(SRC,tm)).filter(f=>new RegExp(`^${ma}${g}[a-z]\\.js$`).test(f)).sort(); /* các file dạng câu của một lớp */
-  const core=o.core?o.core({rd,ds,boDang,acorn}):[boDang(rd('core1.js')),boDang(rd('core2.js')),rd('mon-nen.js'),...o.nen.map(f=>rd(o.thuMuc+'/'+f)),...o.lop.flatMap(g=>ds(o.thuMuc,o.ma,g)).map(f=>rd(o.thuMuc+'/'+f)),rd('core3.js'),rd('mon-pham-vi.js'),...o.cuoi.map(f=>rd(o.thuMuc+'/'+f)),rd('core9ws.js'),o.chuong,rd('figtidy.js')].join('\n');
+  const core=o.core?o.core({rd,ds,boDang,acorn}):[boDang(rd('core1.js')),boDang(rd('core2.js')),rd('mon-nen.js'),...o.nen.map(f=>rd(o.thuMuc+'/'+f)),...o.lop.flatMap(g=>ds(o.thuMuc,o.ma,g)).map(f=>rd(o.thuMuc+'/'+f)),rd('core3.js'),rd('mon-pham-vi.js'),rd('mon-tot-nghiep.js'),...o.cuoi.map(f=>rd(o.thuMuc+'/'+f)),rd('core9ws.js'),o.chuong,rd('figtidy.js')].join('\n');
   fs.writeFileSync(path.join(SRC,`core-${o.ma}.js`),core);
   const X=`Xưởng đề ${o.ten}`;
   let h=doi(rd('head.html'),[
@@ -37,7 +37,6 @@ module.exports=function ghepMon(o){
     [/<nav aria-label="Liên kết cuối trang">[\s\S]*?<\/nav>/,`<nav aria-label="Liên kết cuối trang">\n      <a href="${o.trang}">Tạo đề ${o.ten}</a><a href="./">Xưởng đề Toán</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a>\n    </nav>`],
     ['© 2026 Xưởng đề Toán ·',`© 2026 ${X} ·`],
     [/<noscript>[\s\S]*?<\/noscript>/,'<noscript><p class="nojs">Trang tạo đề cần bật JavaScript. Bật JavaScript trong trình duyệt rồi tải lại trang.</p></noscript>'],
-    [/<label><input type="radio" name="term" value="tn">[\s\S]*?<\/label>/,'<span hidden id="tnLbl"></span>'],
     ['        <p class="hint" id="boDe" hidden></p>\n      </div>\n',`        <p class="hint" id="boDe" hidden></p>
       </div>
       <div class="field only-exam" id="pvField" role="group" aria-labelledby="pvLbl">
@@ -46,7 +45,7 @@ module.exports=function ghepMon(o){
         <button type="button" class="linkbtn" id="pvMac" hidden>Về phạm vi mặc định của kì</button>`}
       </div>
 `],
-    ['.sbox[hidden]{display:none}','.sbox[hidden]{display:none}\n.pvbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;font-size:.9rem}\n.pvbox select{text-overflow:ellipsis}'+(o.css?'\n'+o.css:'')],
+    ['.sbox[hidden]{display:none}','.sbox[hidden],.seg label[hidden],.field[hidden]{display:none}\n.pvbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;font-size:.9rem}\n.pvbox select{text-overflow:ellipsis}'+(o.css?'\n'+o.css:'')],
     ['<label class="switch"><input type="checkbox" id="ext">','<label class="switch" style="display:none"><input type="checkbox" id="ext">'],
     ['<a href="./?tuluyen=1">Tự luyện</a> · <a href="gioi-thieu.html">Giới thiệu Xưởng đề Toán</a>','<a href="gioi-thieu.html">Giới thiệu</a>'],
     ['Phòng/Sở GD&ĐT, ví dụ: Phòng GD&ĐT Quận 1','Sở GD&ĐT, ví dụ: Sở GD&ĐT Nghệ An'],

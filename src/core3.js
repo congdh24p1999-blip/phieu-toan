@@ -235,7 +235,7 @@ const TN_EXCL=new Set(['t12-12-profit','t11-6-compound','t12mx-10-mean']);
 function mixPool(bp,kind){
   const ck=bp.title+'|'+kind;
   if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&!t.mxo&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
-  return MIX_CACHE[ck].filter(t=>!t.ext||extOK());
+  return MIX_CACHE[ck].filter(t=>(!t.ext||extOK())&&!(t.lt&&bp.boLt&&bp.boLt.includes(kind)));
 }
 const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK())&&(!(bp.pv||bp.chia)||pvCo(bp,t)));
 /* Chia n câu cho các chương theo tỉ trọng, không vượt số dạng câu khác nhau của chương nếu còn chỗ ở chương khác. */
@@ -415,7 +415,7 @@ function buildTH(bp,term,base,diff){
 function buildExam(term,base,diff,st){
   diff=DIFFS[diff]?diff:'chuan';CUR_DIFF=diff;
   if(BLUEPRINT[term].th)return buildTH(BLUEPRINT[term],term,base,diff);
-  const bp=bpOf(term,st),used=new Set(),usedId=new Set(),D=dOf(term,diff,bp),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
+  const bp=bpOf(term,st),used=new Set(),usedId=new Set(),baiCo=new Set(),D=dOf(term,diff,bp),G=bp.grade,S=bp.sk?'|'+bp.sk:'';
   const uid=(t,kind)=>bp.pv?kind+t.id:t.id; /* phạm vi tự chọn có thể rất hẹp: mã dạng xét riêng từng loại câu */
   const pickT=(kind,pred,want,pref)=>{
     const all=poolOf(bp,kind).filter(pred);
@@ -425,6 +425,8 @@ function buildExam(term,base,diff,st){
     /* Chọn như cũ (đúng mức, ưu tiên chủ đề chưa dùng). Nếu trúng một dạng đã dùng trong đề thì chọn lại: đúng mức mà chưa dùng dạng, rồi khác mức mà chưa dùng dạng. */
     const w=LV_RANK[want],dist=t=>Math.abs(LV_RANK[t.lv]-w),best=Math.min(...all.map(dist));
     const near=all.filter(t=>dist(t)===best),fresh=near.filter(t=>!used.has(t.grp));let pool=fresh.length?fresh:near;
+    /* đề ôn tốt nghiệp Vật lí, Hoá học (rai): ưu tiên bài học chưa có câu ở phần này, rồi bài chưa có câu trong đề */
+    if(bp.rai)for(const k of ['',kind]){const p=pool.filter(t=>!baiCo.has(k+t.g+'-'+t.les[0]));if(p.length)pool=p}
     if(DE_BO){const m=Math.min(...pool.map(deBoN));pool=pool.filter(t=>deBoN(t)===m)}
     const rr=new RNG(`pick|${term}|${base}|${diff}|${kind}|${used.size}${S}`);
     let t=pool[rr.int(0,pool.length-1)];
@@ -433,8 +435,9 @@ function buildExam(term,base,diff,st){
       if(!p2.length){const rest=all.filter(x=>!usedId.has(uid(x,kind)));if(rest.length){const b=Math.min(...rest.map(dist));p2=rest.filter(x=>dist(x)===b)}}
       if(p2.length){const r2=new RNG(`pick2|${term}|${base}|${diff}|${kind}|${used.size}${S}`);t=p2[r2.int(0,p2.length-1)]}
     }
-    used.add(t.grp);usedId.add(uid(t,kind));return t;
+    used.add(t.grp);usedId.add(uid(t,kind));if(bp.rai)for(const k of ['',kind])baiCo.add(k+t.g+'-'+t.les[0]);return t;
   };
+  const rai=(a,k)=>bp.rai?new RNG(`rai|${term}|${base}|${diff}|${k}`).shuffle(a):a;
   let seq=0;
   const make=(kind,t)=>{
     const sd=seq++;let rg,q,qa;
@@ -480,7 +483,7 @@ function buildExam(term,base,diff,st){
     const vdG={};poolOf(bp,'nlc').filter(t=>t.lv==='VD').forEach(t=>(vdG[t.ch]=vdG[t.ch]||new Set()).add(t.grp));
     const byCh={};nl.forEach((l,i)=>{const c=bp.nlc[i];if(l==='TH'&&vdG[c])(byCh[c]=byCh[c]||[]).push(i)});
     let left=nVD;const take={};
-    for(let rd=0;left>0&&rd<10;rd++)for(const c of Object.keys(byCh)){if(left<=0)break;const u=take[c]||0;if(u<byCh[c].length&&u<vdG[c].size){nl[byCh[c][byCh[c].length-1-u]]='VD';take[c]=u+1;left--}}
+    for(let rd=0;left>0&&rd<10;rd++)for(const c of rai(Object.keys(byCh),'nlc')){if(left<=0)break;const u=take[c]||0;if(u<byCh[c].length&&u<vdG[c].size){nl[byCh[c][byCh[c].length-1-u]]='VD';take[c]=u+1;left--}}
   }
   const byT=x=>Array.isArray(x)?x:x[term];
   const inCh=ch=>t=>Array.isArray(ch)?ch.includes(t.ch):t.ch===ch,slOf=a=>a.map(ch=>({key:String(ch),pred:inCh(ch)}));
@@ -490,10 +493,10 @@ function buildExam(term,base,diff,st){
   nlc.sort((a,b)=>(mcVD?(a.lv==='VD')-(b.lv==='VD'):0)||order.indexOf(a.ch)-order.indexOf(b.ch)||LV_RANK[a.lv]-LV_RANK[b.lv]);
   const PF=bp.prefer||{};
   /* Ôn thi vào 10 có từ 4 câu Đúng – Sai (Hải Phòng, Lào Cai 2026): các câu này ở mức Hiểu – Vận dụng như đề thật. */
-  const dsLv=bp.v10&&bp.ds.length>=4?lvProp({co_ban:['NB','TH','TH','VD'],chuan:['TH','TH','VD','VD'],nang_cao:['TH','VD','VD','VD']}[diff]||['TH','TH','VD','VD'],bp.ds.length):lvProp(byT(D.ds),bp.ds.length);
+  const dsLv=bp.v10&&bp.ds.length>=4?lvProp({co_ban:['NB','TH','TH','VD'],chuan:['TH','TH','VD','VD'],nang_cao:['TH','VD','VD','VD']}[diff]||['TH','TH','VD','VD'],bp.ds.length):rai(lvProp(byT(D.ds),bp.ds.length),'ds');
   const dsLvB=DE_BO?deBoLv(poolOf(bp,'ds'),slOf(bp.ds),dsLv):dsLv;
   const ds=bp.ds.map((ch,i)=>make('ds',pickT('ds',inCh(ch),dsLvB[i],PF.ds&&PF.ds[i])));
-  const tlnLv=[...(bp.v10&&bp.tln.length>=6?lvProp({co_ban:['TH','TH','TH','VD','VD','VD'],chuan:['TH','VD','TH','VD','VD','VD'],nang_cao:['VD','VD','VD','VD','VD','VDC']}[diff]||['TH','VD','TH','VD','VD','VD'],bp.tln.length):lvProp(byT(D.tln),bp.tln.length))];
+  const tlnLv=[...(bp.v10&&bp.tln.length>=6?lvProp({co_ban:['TH','TH','TH','VD','VD','VD'],chuan:['TH','VD','TH','VD','VD','VD'],nang_cao:['VD','VD','VD','VD','VD','VDC']}[diff]||['TH','VD','TH','VD','VD','VD'],bp.tln.length):rai(lvProp(byT(D.tln),bp.tln.length),'tln'))];
   /* Nâng cao: câu trả lời ngắn vận dụng cao đặt ở một vị trí có chương có dạng vận dụng cao, chọn ngẫu nhiên theo mã đề
      (trước 12/2026 luôn ở vị trí sau cùng có dạng VDC, nên mọi mã đề ra cùng một dạng) */
   if(diff==='nang_cao'&&!bp.tn){

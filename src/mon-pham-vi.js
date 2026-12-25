@@ -12,7 +12,7 @@ function pvMac(term){const b=BLUEPRINT[term],L=[...new Set(['nlc','ds','tln','tl
 /* mã kì theo phạm vi; phạm vi sai hoặc trùng mặc định thì trả về đúng kì gốc */
 function pvTerm(term,a,b){
   a=+a;b=+b;
-  const o=BLUEPRINT[term];if(!o||o.pv)return term;
+  const o=BLUEPRINT[term];if(!o||o.pv||o.tn)return term;
   const L=pvBai(o.grade),[x,y]=pvMac(term);if(!L.includes(a)||!L.includes(b)||a>b||(a===x&&b===y))return term;
   const k=`${term}@${a}-${b}`;if(BLUEPRINT[k])return k;
   const trong=L.filter(l=>l>=a&&l<=b),nhom={};LY_G=o.grade;trong.forEach(l=>(nhom[lNhom(l)]=nhom[lNhom(l)]||[]).push(l));
