@@ -884,7 +884,7 @@ BAN = BAN12 + _ban_hk2(11) + _ban_hk2(10) + f"""    <section id="gia">
         <li><p>Nhận file PDF và Word của 3 phiếu và 3 bản đáp án qua Zalo.</p></li>
       </ol>
       <p>{BAN_NUT}</p>
-      <p class="note">Giá {BAN_GIA} cho mỗi bộ. Công cụ tạo đề trên trang vẫn miễn phí như cũ; các bộ phiếu là sản phẩm riêng, soạn riêng theo chủ đề, có lời giải chi tiết, không phải đề sinh tự động.</p>
+      <p class="note">Giá {BAN_GIA} cho mỗi bộ. Công cụ tạo đề trên trang vẫn miễn phí như cũ; các bộ phiếu là sản phẩm riêng, soạn riêng theo chủ đề, có lời giải chi tiết, không lấy từ công cụ tạo đề trên trang.</p>
       <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi.</p>
     </section>
 """
