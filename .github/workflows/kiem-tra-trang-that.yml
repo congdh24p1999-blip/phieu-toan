@@ -1,0 +1,36 @@
+name: Kiểm tra trang đã xuất bản
+# Mỗi tối khoảng 20:47 giờ Việt Nam (13:47 UTC; GitHub có thể chạy trễ vài phút đến vài chục phút):
+# đọc bản công khai của trang chủ và Xưởng đề Toán, kiểm link, file tải, sitemap, robots.txt,
+# thẻ SEO, chữ giữ chỗ, nút Zalo, mã GoatCounter. Không cần AI, không cần khóa bí mật.
+# Có lỗi: mở (hoặc cập nhật) MỘT issue "Trang web có N lỗi"; hết lỗi: tự đóng issue đó.
+# GitHub gửi mail cho chủ kho khi có issue mới; nếu chính lần chạy bị hỏng, GitHub cũng báo "failed" qua mail.
+on:
+  schedule:
+    - cron: '47 13 * * *'
+  workflow_dispatch: {}          # bấm "Run workflow" trong tab Actions để chạy tay
+  pull_request:                  # chạy thử khi sửa công cụ này (không đụng tới issue)
+    paths:
+      - .github/workflows/kiem-tra-trang-that.yml
+      - tools/kiem-tra-trang-that.py
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: kiem-tra-trang-that, cancel-in-progress: false }
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/kiem-tra-trang-that.py
+          sparse-checkout-cone-mode: false
+      - name: Kiểm tra trang thật
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/kiem-tra-trang-that.py
+          else
+            python3 tools/kiem-tra-trang-that.py --issue
+          fi

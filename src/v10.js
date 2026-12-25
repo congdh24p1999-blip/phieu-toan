@@ -75,7 +75,7 @@ function v10Item(q,ii,withPts){
   let h=ii<0?(sp?`<div class="tl-part">${sp[0]}</div>`:''):`<div class="tl-part v10i"><b>${ii+1})</b> ${sp?sp[0]:''}</div>`;
   if(q.parts.length===1)return (ii<0?'':h.replace(/<\/div>$/,''))+`${ii<0?'<div class="tl-part">':' '}${q.parts[0].html}${withPts?` <i>(${pts(q.parts[0].pts)} điểm)</i>`:''}</div>`;
   q.parts.forEach((p,j)=>{const ph=j===0&&sp?sp.slice(1).join('<br>'):p.html;
-    h+=`<div class="tl-part${ii<0?'':' v10s'}"><b>${'abc'[j]})</b> ${ph}${withPts?` <i>(${pts(p.pts)} điểm)</i>`:''}</div>`});
+    h+=`<div class="tl-part${ii<0?'':' v10s'}"><b>${'abcd'[j]})</b> ${ph}${withPts?` <i>(${pts(p.pts)} điểm)</i>`:''}</div>`});
   return h;
 }
 function v10HTML(ex){
@@ -107,7 +107,7 @@ function v10KeyHTML(ex){
     h+=`<div class="lg"><div class="qs"><b>Bài ${V10_ROM[bi]}</b> (${v10P(b.pts)} điểm) – ${esc(b.t)}</div>`;
     b.items.forEach((q,ii)=>{
       if(b.items.length>1)h+=`<div class="qs" style="margin-top:4px"><b>${ii+1})</b> <i>(${v10P(qPts(q))} điểm)</i></div>`;
-      q.parts.forEach((p,j)=>{h+=q.parts.length>1?`<div class="why"><b>${'abc'[j]})</b> (${pts(p.pts)} điểm) ${q.sol[j]}</div>`:`<div class="why">${q.sol[j]}</div>`});
+      q.parts.forEach((p,j)=>{h+=q.parts.length>1?`<div class="why"><b>${'abcd'[j]})</b> (${pts(p.pts)} điểm) ${q.sol[j]}</div>`:`<div class="why">${q.sol[j]}</div>`});
     });
     h+='</div>';
   });

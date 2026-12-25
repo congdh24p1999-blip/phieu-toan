@@ -18,7 +18,7 @@ concurrency: { group: 'kiem-tra-${{ github.event_name }}-${{ github.ref }}', can
 jobs:
   kiem-tra:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
     steps:
@@ -41,8 +41,16 @@ jobs:
           node test.js 200 chuan 12ck1 ql1
       - name: Kiểm tra đề theo ma trận của trường (đúng chương, bài, mức độ, năng lực; khớp bản gốc)
         run: node tools/kiem-tra-ma-tran-truong.js 150
+      - name: Kiểm tra thẻ Ma trận xếp đúng chương (lớp 6 – 12)
+        run: node tools/kiem-tra-chuong-ma-tran.js 5
+      - name: Kiểm tra đề Toán 12 kiểu thi tốt nghiệp (đáp số vừa 4 ô, mức độ khớp gợi ý trên trang)
+        run: node tools/kiem-tra-kieu-tot-nghiep-12.js 60
       - name: Kiểm tra bản tách theo lớp sinh đề, phiếu giống bản một file
         run: node tools/kiem-tra-tach.js
+      - name: Kiểm tra đề lớp 1 (điểm, mức, phạm vi số)
+        run: node tools/kiem-tra-de-lop-1.js 300
+      - name: Kiểm tra đề lớp 2 – 5 (điểm, mức, phạm vi bài, phép tính trong lời giải)
+        run: node tools/kiem-tra-de-tieu-hoc.js 200
       - name: Kiểm tra câu mở rộng
         run: cd src && node exttest.js
       - name: Kiểm tra từng dạng câu
@@ -53,6 +61,25 @@ jobs:
         run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
+      - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
+        run: |
+          export CORE=core-ly.js
+          node tools/kiem-tra-mau.js 500
+          node tools/kiem-tra-dap-an.js 150
+          node tools/kiem-tra-hop-ly.js 40
+          for d in co_ban chuan nang_cao; do for g in 6 7 9 10 11 12; do for c in chuan tn; do node src/test.js 200 $d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c; done; done; done
+          for d in co_ban chuan nang_cao; do for c in chuan tn; do node src/test.js 200 $d gk1,ck1,gk2,ck2 $c; done; done
+          node tools/thu-vat-li.js
+      - name: Kiểm tra trang Hoá học (từng dạng câu, cân bằng phương trình, đáp án, đề, giao diện)
+        run: |
+          export CORE=core-hoa.js
+          node tools/kiem-tra-mau.js 500
+          node tools/kiem-tra-dap-an.js 150
+          node tools/kiem-tra-hop-ly.js 40
+          node tools/kiem-tra-hoa.js 40
+          for d in co_ban chuan nang_cao; do for g in 9 10 11 12; do for c in chuan tn; do node src/test.js 200 $d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c; done; done; done
+          for d in co_ban chuan nang_cao; do for c in chuan tn; do node src/test.js 200 $d gk1,ck1,gk2,ck2 $c; node src/test.js 200 $d 6gk1,6ck1,7gk1,7ck1 $c; done; done
+          node tools/thu-hoa-hoc.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
         if: github.event_name != 'pull_request'
@@ -65,8 +92,10 @@ jobs:
           cp *.html *.png *.svg *.xml _site/ 2>/dev/null || true
           cp -r lop _site/
           cp -r de-on-hk1 _site/
+          cp -r de-on-hk2 _site/
           cp -r de-on-tn _site/
           cp -r de-on-vao-10 _site/
+          cp -r ban-phieu _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }

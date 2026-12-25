@@ -1,6 +1,6 @@
 const fs=require('fs');
 const vm=require('vm');
-const src=fs.readFileSync(__dirname+'/core.js','utf8');
+const src=fs.readFileSync(__dirname+'/'+(process.env.CORE||'core.js'),'utf8');
 vm.runInThisContext(src+`
 ;globalThis.__api={T,buildExam,makeVariant,matrixOf,BLUEPRINT,Pl,RNG,STRUCTS,bpOf,structCheck};`);
 const {T,buildExam,makeVariant,matrixOf,BLUEPRINT,STRUCTS,bpOf,structCheck}=globalThis.__api;
@@ -23,7 +23,7 @@ for(const term of (process.argv[4]||'gk1,ck1,11gk1,11ck1').split(',')){
       stat[q.id]=(stat[q.id]||0)+1;
       const tag=term+' '+base+' '+q.id;
       const html=JSON.stringify(q);
-      if(/NaN|undefined|Infinity|\[object/.test(html))bad(tag+' có NaN/undefined: '+html.match(/.{30}(NaN|undefined|Infinity|\[object).{30}/));
+      if(/NaN(?!O)|undefined|Infinity|\[object/.test(html))bad(tag+' có NaN/undefined: '+html.match(/.{30}(NaN|undefined|Infinity|\[object).{30}/));
       if(q.chk){let ok=false;try{ok=q.chk()}catch(e){ok='ERR '+e.message}; if(ok!==true)bad(tag+' chk='+ok)}
       if(q.kind==='nlc'){
         if(q.opts.length!==4||new Set(q.opts).size!==4)bad(tag+' options trùng '+JSON.stringify(q.opts));

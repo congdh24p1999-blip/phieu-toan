@@ -53,3 +53,14 @@ const LES_FIX={
 for(const g in LES_FIX)for(const id in LES_FIX[g]){let hit=0;
   for(const k in T){const t=T[k][id];if(t&&(t.g||8)===+g){t.les=[...LES_FIX[g][id]];hit=1}}
   if(!hit&&typeof console!=='undefined')console.warn('LES_FIX: không thấy dạng',g,id)}
+/* Bài cuối của từng chương trong SGK Kết nối tri thức (chương I, II, …), để biết một bài thuộc chương nào. */
+const LES_CH_END={6:[7,12,17,20,22,27,31,37,43],7:[4,7,11,16,19,23,28,30,35,37],8:[5,9,14,17,20,24,29,32,37,39],9:[3,6,10,12,17,21,24,26,30,32],
+  10:[2,4,6,11,14,18,22,25,27],11:[4,7,9,14,17,21,27,30,33],12:[5,8,10,13,17,19]};
+/* Chương để xếp một câu vào ma trận: theo bài học chính của câu (les[0]), không theo t.ch.
+   t.ch là chương của ô trong khung đề, chỉ dùng để CHỌN dạng. LES_FIX có thể chuyển một dạng sang bài của chương sau
+   (ví dụ 'tl8n2-12-third': ô hình chương III, cần Bài 16 của chương IV). Không sửa t.ch vì sẽ làm mã đề cũ ra đề khác.
+   Bài ngoài phạm vi đề, lớp không có bảng (tiểu học, ôn tốt nghiệp theo chủ đề) thì giữ q.ch. */
+function chMaTran(q,bp){
+  const E=!bp.tn&&LES_CH_END[bp.grade],c=E&&q.les&&q.les.length?E.findIndex(b=>q.les[0]<=b)+1:0;
+  return c&&bp.chapters.includes(c)?c:q.ch;
+}

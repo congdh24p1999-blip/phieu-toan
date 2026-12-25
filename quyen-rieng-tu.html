@@ -6,13 +6,20 @@
 <meta name="description" content="Xưởng đề Toán thu những dữ liệu nào, lưu ở đâu: không cần tài khoản, không có máy chủ lưu dữ liệu, điểm học sinh chỉ về Google Sheet của thầy cô.">
 <title>Quyền riêng tư – Xưởng đề Toán</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://congdh24p1999-blip.github.io/phieu-toan/quyen-rieng-tu.html">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/phieu-toan/quyen-rieng-tu.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Xưởng đề Toán", "item": "https://congdh24p1999-blip.github.io/phieu-toan/"}, {"@type": "ListItem", "position": 2, "name": "Quyền riêng tư", "item": "https://congdh24p1999-blip.github.io/phieu-toan/quyen-rieng-tu.html"}]}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Xưởng đề Toán">
 <meta property="og:title" content="Quyền riêng tư – Xưởng đề Toán">
 <meta property="og:description" content="Xưởng đề Toán thu những dữ liệu nào, lưu ở đâu: không cần tài khoản, không có máy chủ lưu dữ liệu, điểm học sinh chỉ về Google Sheet của thầy cô.">
 <meta property="og:image" content="https://congdh24p1999-blip.github.io/phieu-toan/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1 – 12">
 <meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f6f5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,6 +143,16 @@ ul.plain li{max-width:66ch}
 .faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
 .faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .faq details p{margin:8px 0 2px}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:16px 0}
+.price b{font-family:var(--font-display);font-size:2rem;line-height:1}
+.price .btnlink{margin:0}
+.btnlink.off{opacity:.55;pointer-events:none}
+.prev{margin:0}
+.prev img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.prev figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+.mau{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg)}
+.mau p{margin:6px 0}
+.mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 </style>
 <style id="sitefoot-css">
 .sitefoot{margin:26px auto 0;max-width:820px;padding:16px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}
@@ -165,6 +182,7 @@ ul.plain li{max-width:66ch}
         <li>Lựa chọn tạo đề, bài làm dở, lịch sử tự luyện chỉ lưu trong trình duyệt trên máy của chính người dùng.</li>
         <li>Khi thầy cô bật thu điểm, bài nộp của học sinh được gửi thẳng vào Google Sheet của chính thầy cô; trang không giữ bản sao.</li>
         <li>Trang đếm lượt truy cập bằng GoatCounter, không dùng cookie, không ghi họ tên hay bài làm.</li>
+        <li>Khi bạn nhắn Zalo để mua phiếu hoặc nhận phiếu tặng, cuộc trò chuyện diễn ra trên Zalo giữa bạn và thầy Công; trang web không nhận hay lưu số điện thoại của bạn.</li>
       </ul>
     </section>
 
@@ -205,7 +223,7 @@ ul.plain li{max-width:66ch}
 
     <section id="dem-luot" aria-labelledby="h-dem-luot">
       <h2 id="h-dem-luot">Đếm lượt truy cập</h2>
-      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
+      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến, tải đề ôn, chép hoặc mở link chia sẻ đề, bấm nút nhắn Zalo ở trang phiếu ôn thi). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
     </section>
 
     <section id="gop-y" aria-labelledby="h-gop-y">
@@ -220,6 +238,7 @@ ul.plain li{max-width:66ch}
         <li>Google Fonts: phông chữ hiển thị.</li>
         <li>GoatCounter: đếm lượt truy cập.</li>
         <li>Google Forms: phiếu báo lỗi, góp ý.</li>
+        <li>Zalo: chỉ khi bạn bấm nút nhắn Zalo để mua phiếu hoặc nhận phiếu tặng.</li>
         <li>Google Sheets và Google Apps Script trong tài khoản của thầy cô: chỉ khi thầy cô bật thu điểm.</li>
       </ul>
       <p class="muted">Mỗi dịch vụ có chính sách quyền riêng tư riêng của nhà cung cấp.</p>
@@ -228,7 +247,7 @@ ul.plain li{max-width:66ch}
     <section id="lien-he-rieng-tu" aria-labelledby="h-lien-he-rieng-tu">
       <h2 id="h-lien-he-rieng-tu">Liên hệ</h2>
       <p>Có câu hỏi về dữ liệu, xin gửi qua <a href="gioi-thieu.html#lien-he">phiếu góp ý</a>.</p>
-      <p class="stamp">Cập nhật lần cuối: 27/11/2026.</p>
+      <p class="stamp">Cập nhật lần cuối: 20/12/2026.</p>
     </section>
 
   </main>
@@ -236,13 +255,17 @@ ul.plain li{max-width:66ch}
 <footer class="sitefoot">
   <nav aria-label="Liên kết cuối trang">
     <a href="./">Tạo đề</a>
+    <a href="vat-li.html">Đề Vật lí 6 – 12</a>
+    <a href="hoa-hoc.html">Đề Hoá học 6 – 12</a>
     <a href="./?tuluyen=1">Học sinh tự luyện</a>
     <a href="huong-dan.html">Hướng dẫn, hỏi đáp</a>
     <a href="gioi-thieu.html">Giới thiệu</a>
     <a href="can-cu.html">Căn cứ và phương pháp</a>
     <a href="de-on-hk1.html">Đề ôn thi học kì I</a>
+    <a href="de-on-hk2.html">Đề ôn thi học kì II</a>
     <a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a>
-    <a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a>
+    <a href="ban-phieu.html">Phiếu ôn thi có lời giải</a>
+    <a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a>
     <a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a>
     <a href="quyen-rieng-tu.html">Quyền riêng tư</a>
     <a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a>

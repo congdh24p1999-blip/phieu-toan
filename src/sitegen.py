@@ -1,22 +1,52 @@
 #!/usr/bin/env python3
 """Sinh các trang phụ dùng chung giao diện với can-cu.html và chèn chân trang thống nhất.
 
-- Tạo: gioi-thieu.html, quyen-rieng-tu.html, 404.html, sitemap.xml (ở thư mục gốc dự án)
+- Tạo: gioi-thieu.html, quyen-rieng-tu.html, 404.html, tang-phieu.html, sitemap.xml (ở thư mục gốc dự án)
+- Ngày "Cập nhật" cuối mỗi trang và lastmod trong sitemap: lấy từ src/ngay-cap-nhat.json, chỉ đổi khi nội dung
+  phần <main> của trang đổi (sửa thẻ meta, chân trang không làm đổi ngày). Chạy build.sh trước khi commit để file này cập nhật.
 - Chèn chân trang chung vào: can-cu.html, huong-dan-thu-diem.html, thu-diem-email.html, thongke.html
   (giữa hai dấu <!--SITEFOOT--> ... <!--/SITEFOOT-->), và CSS chân trang trước </head>.
 Chạy lại an toàn nhiều lần (build.sh gọi tự động).
 """
-import re, pathlib, datetime
+import re, pathlib, datetime, json, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://congdh24p1999-blip.github.io/phieu-toan/'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScG0zNoYADPOzP44gIzj9ZEDqCIFE1xIKhIAtqUeOQQf_vBPw/viewform'
 # Thông tin liên hệ công khai: điền vào thì trang Giới thiệu tự hiện, để trống thì ẩn.
-CONTACT = {'email': '', 'fanpage': '', 'zalo': ''}
-UPDATED = '27/11/2026'
+# Số Zalo dùng chung cho nút mua phiếu, nhận phiếu tặng và mục Liên hệ (chỉ chữ số, ví dụ '09xxxxxxxx').
+BAN_ZALO = '0978686740'
+CONTACT = {'email': '', 'fanpage': '', 'zalo': BAN_ZALO}
+UPDATED = '20/12/2026'
 
-FOOT_LINKS = [('./', 'Tạo đề'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+# ---------- ngày cập nhật từng trang ----------
+NGAY_F = ROOT / 'src' / 'ngay-cap-nhat.json'
+NGAY = json.loads(NGAY_F.read_text(encoding='utf8')) if NGAY_F.exists() else {}
+HOM_NAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).date().isoformat()  # giờ Việt Nam
+
+def _main(html):
+    m = re.search(r'<main.*?</main>', html, re.S)
+    if m:
+        html = m.group(0)
+    else:  # trang viết tay không có <main>: bỏ phần <head> và chân trang chung
+        html = re.sub(r'<head>.*?</head>|<!--SITEFOOT-->.*?<!--/SITEFOOT-->', '', html, flags=re.S)
+    return re.sub(r'<p class="stamp">[^<]*</p>', '', html)
+
+def ngay(fname, html_hay_noi_dung):
+    """Trả về ngày (YYYY-MM-DD) nội dung trang đổi lần cuối; nội dung khác lần trước thì lấy hôm nay."""
+    h = hashlib.sha1(_main(html_hay_noi_dung).encode('utf8')).hexdigest()[:16]
+    e = NGAY.get(fname)
+    if not e or e.get('h') != h:
+        e = NGAY[fname] = {'h': h, 'd': HOM_NAY}
+    return e['d']
+
+def ghi(fname, html):
+    """Ghi trang do page() tạo, thay @@NGAY@@ bằng ngày cập nhật dạng dd/mm/yyyy."""
+    y, m, d = ngay(fname, html).split('-')
+    (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
+
+FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -81,16 +111,35 @@ EXTRA = '''
 .faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
 .faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .faq details p{margin:8px 0 2px}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:16px 0}
+.price b{font-family:var(--font-display);font-size:2rem;line-height:1}
+.price .btnlink{margin:0}
+.btnlink.off{opacity:.55;pointer-events:none}
+.prev{margin:0}
+.prev img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.prev figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+.mau{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg)}
+.mau p{margin:6px 0}
+.mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 '''
 
-def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False):
+def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1 – 12', stamp=True, jsonld=None, cuoi='', css=''):
     canon = BASE + ('' if fname == 'index.html' else fname)
     pre = '/phieu-toan/' if abs_links else ''
     toc_html = ''
     if toc:
         toc_html = '<nav class="toc" aria-label="Mục lục">' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in toc) + '</nav>'
     foot = foot_html(pre).replace('href="/phieu-toan/"', 'href="/phieu-toan/"')
-    head_extra = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n'
+    head_extra = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n'
+    if jsonld:
+        head_extra += '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + '</script>\n'
+    if not noindex and fname != 'index.html':
+        # đường dẫn "Xưởng đề Toán › <trang>" cho kết quả tìm kiếm của Google
+        bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Xưởng đề Toán', 'item': BASE},
+            {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': canon}]}
+        head_extra += '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + '</script>\n'
+    stamp_html = '\n    <p class="stamp">Cập nhật: @@NGAY@@</p>' if stamp else ''
     return f'''<!doctype html>
 <html lang="vi">
 <head>
@@ -99,17 +148,22 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
 <meta name="description" content="{desc}">
 <title>{title}</title>
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 {head_extra}<meta property="og:type" content="article">
 <meta property="og:site_name" content="Xưởng đề Toán">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image" content="{BASE}{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f6f5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<style>{STYLE}{EXTRA}</style>
+<style>{STYLE}{EXTRA}{css}</style>
 {FOOT_CSS}
 </head>
 <body>
@@ -122,11 +176,11 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     {toc_html}
-{body}
+{body}{stamp_html}
   </main>
 {foot}
 </div>
-</body>
+{cuoi}</body>
 </html>
 '''
 
@@ -137,15 +191,16 @@ if CONTACT['email']:
 if CONTACT['fanpage']:
     contact_items.append(f'<li>Fanpage: <a href="{CONTACT["fanpage"]}" rel="noopener" target="_blank">{CONTACT["fanpage"].split("//")[-1]}</a></li>')
 if CONTACT['zalo']:
-    contact_items.append(f'<li>Zalo: {CONTACT["zalo"]}</li>')
+    _zc = ''.join(ch for ch in CONTACT['zalo'] if ch.isdigit())
+    contact_items.append(f'<li>Zalo: <a href="https://zalo.me/{_zc}" target="_blank" rel="noopener">{CONTACT["zalo"]}</a></li>')
 contact_list = ('<ul class="plain">' + ''.join(contact_items) + '</ul>') if contact_items else ''
 
 ABOUT = f'''
     <section id="la-gi" aria-labelledby="h-la-gi">
       <h2 id="h-la-gi">Xưởng đề Toán là gì</h2>
-      <p>Một công cụ miễn phí giúp thầy cô Toán lớp 6 – 12 tạo đề kiểm tra và phiếu bài tập bám chương trình hiện hành: có đáp án, hướng dẫn chấm, ma trận và bản đặc tả theo mẫu của Bộ, in thẳng ra khổ A4 hoặc tải file Word để chỉnh sửa. Học sinh dùng cùng trang để làm bài trực tuyến và tự luyện.</p>
+      <p>Một công cụ miễn phí giúp thầy cô dạy Toán lớp 1 – 12 tạo đề kiểm tra và phiếu bài tập bám chương trình hiện hành: có đáp án, hướng dẫn chấm, ma trận và bản đặc tả theo mẫu của Bộ, in thẳng ra khổ A4 hoặc tải file Word để chỉnh sửa. Học sinh dùng cùng trang để làm bài trực tuyến và tự luyện.</p>
       <div class="facts">
-        <div class="fact"><b>6 – 12</b><span>bảy khối lớp, hai học kì</span></div>
+        <div class="fact"><b>1 – 12</b><span>mười hai khối lớp, hai học kì</span></div>
         <div class="fact"><b>230</b><span>bài học được gắn dạng câu</span></div>
         <div class="fact"><b>gần 2.000</b><span>dạng câu, mỗi dạng sinh nhiều đề khác nhau</span></div>
         <div class="fact"><b>0 đồng</b><span>không quảng cáo, không cần tài khoản</span></div>
@@ -195,6 +250,7 @@ PRIV = f'''
         <li>Lựa chọn tạo đề, bài làm dở, lịch sử tự luyện chỉ lưu trong trình duyệt trên máy của chính người dùng.</li>
         <li>Khi thầy cô bật thu điểm, bài nộp của học sinh được gửi thẳng vào Google Sheet của chính thầy cô; trang không giữ bản sao.</li>
         <li>Trang đếm lượt truy cập bằng GoatCounter, không dùng cookie, không ghi họ tên hay bài làm.</li>
+        <li>Khi bạn nhắn Zalo để mua phiếu hoặc nhận phiếu tặng, cuộc trò chuyện diễn ra trên Zalo giữa bạn và thầy Công; trang web không nhận hay lưu số điện thoại của bạn.</li>
       </ul>
     </section>
 
@@ -235,7 +291,7 @@ PRIV = f'''
 
     <section id="dem-luot" aria-labelledby="h-dem-luot">
       <h2 id="h-dem-luot">Đếm lượt truy cập</h2>
-      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
+      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến, tải đề ôn, chép hoặc mở link chia sẻ đề, bấm nút nhắn Zalo ở trang phiếu ôn thi). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
     </section>
 
     <section id="gop-y" aria-labelledby="h-gop-y">
@@ -250,6 +306,7 @@ PRIV = f'''
         <li>Google Fonts: phông chữ hiển thị.</li>
         <li>GoatCounter: đếm lượt truy cập.</li>
         <li>Google Forms: phiếu báo lỗi, góp ý.</li>
+        <li>Zalo: chỉ khi bạn bấm nút nhắn Zalo để mua phiếu hoặc nhận phiếu tặng.</li>
         <li>Google Sheets và Google Apps Script trong tài khoản của thầy cô: chỉ khi thầy cô bật thu điểm.</li>
       </ul>
       <p class="muted">Mỗi dịch vụ có chính sách quyền riêng tư riêng của nhà cung cấp.</p>
@@ -265,6 +322,14 @@ PRIV = f'''
 NOTFOUND = '''
     <p>Có thể đường dẫn bị gõ sai, hoặc trang đã được chuyển sang địa chỉ khác.</p>
     <p><a class="btnlink" href="/phieu-toan/">Về trang tạo đề</a><a class="btnlink alt" href="/phieu-toan/?tuluyen=1">Học sinh tự luyện</a></p>
+    <p>Hoặc mở các trang hay dùng:</p>
+    <ul class="plain">
+      <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 1 – 12, có đáp án</li>
+      <li><a href="/phieu-toan/de-on-tn.html">Đề ôn thi tốt nghiệp THPT 2027</a>, có lời giải</li>
+      <li><a href="/phieu-toan/de-on-vao-10.html">Đề ôn thi vào lớp 10 năm 2027</a>, có lời giải</li>
+      <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 6 đến Toán 12</li>
+      <li><a href="/phieu-toan/huong-dan.html">Hướng dẫn và hỏi đáp</a></li>
+    </ul>
     <p class="muted">Nếu thầy cô mở từ một đường dẫn bài làm học sinh, hãy kiểm tra đường dẫn đã được chép đầy đủ (đường dẫn bài làm luôn bắt đầu bằng …/phieu-toan/?lam=1).</p>
 '''
 
@@ -307,9 +372,10 @@ GUIDE = f'''
       <h2 id="h-hoi-dap">Câu hỏi thường gặp</h2>
       <div class="faq">
         <details><summary>Dùng trang có mất phí không? Có cần tài khoản không?</summary><p>Không. Trang miễn phí, không quảng cáo, không cần đăng kí hay đăng nhập.</p></details>
-        <details><summary>Đề có theo cấu trúc mới không?</summary><p>Có. Cấu trúc mặc định gồm câu nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận; ma trận và bản đặc tả theo mẫu Công văn 7991. Thầy cô đổi được cấu trúc ở mục <i>Cấu trúc đề</i>. Chi tiết căn cứ xem tại <a href="can-cu.html">Căn cứ và phương pháp</a>.</p></details>
+        <details><summary>Đề có theo cấu trúc mới không?</summary><p>Có. Cấu trúc mặc định gồm câu nhiều lựa chọn, đúng – sai, trả lời ngắn và tự luận; ma trận và bản đặc tả theo mẫu Công văn 7991 (xem <a href="ma-tran-dac-ta-7991.html">cách lập ma trận, bản đặc tả kèm ví dụ Toán 8</a>). Thầy cô đổi được cấu trúc ở mục <i>Cấu trúc đề</i>. Chi tiết căn cứ xem tại <a href="can-cu.html">Căn cứ và phương pháp</a>.</p></details>
         <details><summary>Hai lần tạo đề có bị trùng câu không?</summary><p>Mỗi mã đề là một đề khác: số liệu, phương án và thứ tự đều thay đổi. Dòng dưới ô mã đề cho biết đề hiện tại trùng bao nhiêu câu với các đề thầy cô đã tạo trước đó trên máy này.</p></details>
         <details><summary>Tôi muốn sửa vài câu trong đề thì làm thế nào?</summary><p>Bấm <i>Word</i> để tải file .docx, mở bằng Microsoft Word hoặc Google Docs rồi sửa như văn bản bình thường. Công thức và hình vẽ đi kèm trong file.</p></details>
+        <details><summary>Gửi đề đang xem cho đồng nghiệp thế nào?</summary><p>Bấm <i>Chép link đề này</i> phía trên đề rồi dán vào Zalo, Messenger hoặc Facebook. Người nhận mở link là thấy đúng lớp, kì, cấu trúc và mã đề đó, kèm đáp án. Muốn gửi cho học sinh làm bài thì dùng nút <i>Cho học sinh làm online</i>.</p></details>
         <details><summary>Câu “mở rộng” là gì?</summary><p>Là câu vượt phạm vi sách giáo khoa của khối lớp, dùng cho học sinh khá giỏi. Mặc định tắt (trừ mức Nâng cao); khi bật, đáp án ghi rõ câu nào là câu mở rộng.</p></details>
         <details><summary>Thấy câu sai hoặc đáp án sai thì báo ở đâu?</summary><p>Bấm <i>Báo lỗi đề này</i> phía trên đề; lớp, kì, mã đề được điền sẵn. Lỗi đã sửa được ghi trong <a href="can-cu.html#nhat-ky">nhật ký cập nhật</a>.</p></details>
         <details><summary>Học sinh đang làm thì mất mạng có sao không?</summary><p>Không mất bài: bài làm được lưu ngay trên máy học sinh. Khi nộp mà chưa gửi được điểm cho thầy cô, trang báo rõ và có nút <i>Gửi lại kết quả</i> khi có mạng trở lại.</p></details>
@@ -320,27 +386,32 @@ GUIDE = f'''
       <p class="muted" style="margin-top:12px">Chưa thấy câu trả lời thầy cô cần? Gửi câu hỏi qua <a href="gioi-thieu.html#lien-he">phiếu góp ý</a>.</p>
     </section>
 '''
-(ROOT / 'huong-dan.html').write_text(page('huong-dan.html', 'Hướng dẫn và hỏi đáp – Xưởng đề Toán',
-    'Hướng dẫn nhanh dùng Xưởng đề Toán: tạo đề kiểm tra trong 1 phút, in và tải Word, phiếu bài tập, cho học sinh làm bài trên điện thoại, nhận điểm về Google Sheet, và các câu hỏi thường gặp.',
+ghi('huong-dan.html', page('huong-dan.html', 'Hướng dẫn và hỏi đáp – Xưởng đề Toán',
+    'Cách dùng Xưởng đề Toán: tạo đề kiểm tra trong 1 phút, in, tải Word, phiếu bài tập, cho học sinh làm bài trên điện thoại, thu điểm về Google Sheet, hỏi đáp.',
     'Hướng dẫn và hỏi đáp', 'Những việc thầy cô và học sinh hay làm nhất trên trang, kèm câu trả lời cho các thắc mắc thường gặp.',
-    GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]), encoding='utf8')
-(ROOT / 'gioi-thieu.html').write_text(page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
-    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán lớp 6 – 12 có đáp án, ma trận, bản đặc tả; ai làm, giữ chất lượng câu hỏi thế nào, liên hệ góp ý.',
-    'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 6 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
-    ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]), encoding='utf8')
-(ROOT / 'quyen-rieng-tu.html').write_text(page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
+    GUIDE, toc=[('tao-de', 'Tạo đề'), ('phieu', 'Phiếu bài tập'), ('online', 'Làm bài online'), ('hoc-sinh', 'Học sinh tự luyện'), ('hoi-dap', 'Hỏi đáp')]))
+ghi('gioi-thieu.html', page('gioi-thieu.html', 'Giới thiệu – Xưởng đề Toán',
+    'Xưởng đề Toán: công cụ miễn phí tạo đề kiểm tra, phiếu bài tập Toán 1 – 12 có đáp án, ma trận, bản đặc tả; ai làm, kiểm tra chất lượng thế nào, liên hệ.',
+    'Giới thiệu', 'Công cụ miễn phí tạo đề kiểm tra và phiếu bài tập Toán lớp 1 – 12, có đáp án, hướng dẫn chấm, ma trận và bản đặc tả.',
+    ABOUT, toc=[('la-gi', 'Xưởng đề Toán là gì'), ('danh-cho', 'Dành cho ai'), ('tac-gia', 'Người thực hiện'), ('chat-luong', 'Chất lượng câu hỏi'), ('lien-he', 'Liên hệ, góp ý')]))
+ghi('quyen-rieng-tu.html', page('quyen-rieng-tu.html', 'Quyền riêng tư – Xưởng đề Toán',
     'Xưởng đề Toán thu những dữ liệu nào, lưu ở đâu: không cần tài khoản, không có máy chủ lưu dữ liệu, điểm học sinh chỉ về Google Sheet của thầy cô.',
     'Quyền riêng tư', 'Trang thu những dữ liệu nào, lưu ở đâu và thầy cô cần lưu ý gì khi nhận điểm của học sinh.',
-    PRIV, toc=[('tom-tat', 'Tóm tắt'), ('tren-may', 'Dữ liệu trên máy'), ('lam-bai', 'Làm bài trực tuyến'), ('gv', 'Lưu ý cho thầy cô'), ('dem-luot', 'Đếm lượt truy cập'), ('ben-thu-ba', 'Dịch vụ bên ngoài')]), encoding='utf8')
-(ROOT / '404.html').write_text(page('404.html', 'Không tìm thấy trang – Xưởng đề Toán',
+    PRIV, toc=[('tom-tat', 'Tóm tắt'), ('tren-may', 'Dữ liệu trên máy'), ('lam-bai', 'Làm bài trực tuyến'), ('gv', 'Lưu ý cho thầy cô'), ('dem-luot', 'Đếm lượt truy cập'), ('ben-thu-ba', 'Dịch vụ bên ngoài')], stamp=False))
+ghi('404.html', page('404.html', 'Không tìm thấy trang – Xưởng đề Toán',
     'Không tìm thấy trang bạn cần trên Xưởng đề Toán.', 'Không tìm thấy trang', 'Trang bạn mở không tồn tại hoặc đã đổi địa chỉ.',
-    NOTFOUND, noindex=True, abs_links=True), encoding='utf8')
+    NOTFOUND, noindex=True, abs_links=True, stamp=False))
 
 # ---------- đề ôn thi cuối học kì I (thư mục de-on-hk1/) ----------
-# Đề số 1, 2 lớp 6 – 9: soạn tay (PR #17). Các đề còn lại do tools/xuat-de-on.js xuất từ bộ sinh đề của trang,
+# Lớp 1 – 5: đề kiểm tra định kì tiểu học (thêm 23/12/2026). Đề số 1, 2 lớp 6 – 9: soạn tay (PR #17). Các đề còn lại do tools/xuat-de-on.js xuất từ bộ sinh đề của trang,
 # danh sách ở de-on-hk1/ds.json; mỗi lớp có file nén Toan<lớp>_HK1_tron-bo.zip chứa đủ đề, đáp án bản PDF và Word.
 import json
 HK1_CH = {
+    1: 'Các số từ 0 đến 10; Làm quen với một số hình phẳng; Phép cộng, phép trừ trong phạm vi 10; Làm quen với một số hình khối; Ôn tập học kì 1',
+    2: 'Ôn tập và bổ sung; Phép cộng, phép trừ trong phạm vi 20; Làm quen với khối lượng, dung tích; Phép cộng, phép trừ (có nhớ) trong phạm vi 100; Làm quen với hình phẳng; Ngày – giờ, giờ – phút, ngày – tháng',
+    3: 'Ôn tập và bổ sung; Bảng nhân, bảng chia; Làm quen với hình phẳng, hình khối; Phép nhân, phép chia trong phạm vi 100; Một số đơn vị đo độ dài, khối lượng, dung tích, nhiệt độ; Phép nhân, phép chia trong phạm vi 1000',
+    4: 'Ôn tập và bổ sung; Góc và đơn vị đo góc; Số có nhiều chữ số; Một số đơn vị đo đại lượng; Phép cộng và phép trừ; Đường thẳng vuông góc, đường thẳng song song',
+    5: 'Ôn tập và bổ sung; Số thập phân; Một số đơn vị đo diện tích; Các phép tính với số thập phân; Một số hình phẳng, chu vi và diện tích',
     6: 'Tập hợp các số tự nhiên; Tính chia hết; Số nguyên; Hình phẳng trong thực tiễn; Tính đối xứng của hình phẳng',
     7: 'Số hữu tỉ; Số thực; Góc và đường thẳng song song; Tam giác bằng nhau; Thu thập và biểu diễn dữ liệu',
     8: 'Đa thức; Hằng đẳng thức đáng nhớ và ứng dụng; Tứ giác; Định lí Thalès trong tam giác; Dữ liệu và biểu đồ',
@@ -355,26 +426,28 @@ DIFF_VI = {'co_ban': 'Cơ bản', 'chuan': 'Chuẩn', 'nang_cao': 'Nâng cao'}
 MX_VI = {'ql1': 'Ma trận THPT Quỳnh Lưu 1'}
 def _kb(f):
     return f'{(ROOT / f).stat().st_size / 1048576:.1f}'.replace('.', ',') + ' MB'
+# lời mời xem bộ phiếu có lời giải, đặt cuối phần từng lớp 6 – 12 ở trang đề ôn học kì
+_MOI_PHIEU = {6: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-6">bộ 3 phiếu Toán 6 (phân số, số thập phân và phần trăm, đoạn thẳng và góc), có lời giải từng bước</a>.</p>\n', 7: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-7">bộ 3 phiếu Toán 7 (tỉ lệ thức, đại lượng tỉ lệ, đa thức một biến), có lời giải từng bước</a>.</p>\n', 10: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-10">bộ 3 phiếu Toán 10 (hàm số bậc hai, tam thức bậc hai, đường thẳng trong mặt phẳng tọa độ), có lời giải từng bước</a>.</p>\n', 11: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-11">bộ 3 phiếu Toán 11 (hàm số mũ và lôgarit, phương trình mũ và lôgarit, quan hệ vuông góc), có lời giải từng bước</a>.</p>\n', 8: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-8">bộ 3 phiếu Toán 8 (phân thức, phương trình bậc nhất, hàm số bậc nhất), có lời giải từng bước</a>.</p>\n', 9: '      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>\n', 12: '      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>\n'}
 def _hk1_sec(g):
     ds = HK1_DS[str(g)]
     cards = ''
     for d in ds:
         f = f'de-on-hk1/Toan{g}_De{d["so"]}'
         if d.get('tay'):
-            cards += (f'        <div class="card"><b>Đề số {d["so"]}</b><p>Soạn tay, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
+            cards += (f'        <div class="card"><b>Đề số {d["so"]}</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
                       f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
                       f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
         else:
             cards += (f'        <div class="card"><b>Đề số {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
                       f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n')
     z = f'de-on-hk1/Toan{g}_HK1_tron-bo.zip'
-    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">Chương I – {"V" if g != 12 else "III"}: {HK1_CH[g]}.</p>\n'
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">{"Chủ đề" if g < 6 else "Chương I – " + ("V" if g != 12 else "III")}: {HK1_CH[g]}.</p>\n'
             f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
+            f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 N_DE = sum(len(v) for v in HK1_DS.values())
 # số câu từng phần theo kiểu đề; kiểm tra khớp với số câu ghi trong ds.json để bảng không lệch đề thật
-HK1_CT = {'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
-def _kieu(g): return 'tl' if g <= 9 else 'tn'
+HK1_CT = {'th1': (6, 0, 0, 6), 'th': (6, 0, 0, 5), 'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
+def _kieu(g): return 'th1' if g == 1 else 'th' if g <= 5 else 'tl' if g <= 9 else 'tn'
 for g in HK1_G:
     for d in HK1_DS[str(g)]:
         assert d.get('tay') or int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
@@ -387,7 +460,7 @@ def _gom(g):
     sinh = [d for d in ds if not d.get('tay') and not d.get('mx')]
     cnt = [f'{sum(1 for d in sinh if d["diff"] == k)} {v}' for k, v in DIFF_VI.items()]
     parts = []
-    if tay: parts.append(f'{len(tay)} soạn tay')
+    if tay: parts.append(f'{len(tay)} soạn riêng')
     parts.append(', '.join(cnt))
     for k in sorted({d['mx'] for d in mx}):
         m = [d for d in mx if d['mx'] == k]
@@ -406,15 +479,28 @@ HK1_ROWS = ''.join(
 _tl, _tn = HK1_CT['tl'], HK1_CT['tn']
 _gtl = [g for g in HK1_G if _kieu(g) == 'tl']; _gtn = [g for g in HK1_G if _kieu(g) == 'tn']
 def _o(n, dv, d): return f'{n} {dv}<small>{d} điểm</small>' if n else '<span class="muted">không có</span>'
-HK1 = f"""    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
-      <div class="facts f4">
-        <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
-        <div class="fact"><b>{min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</b><span>3 – 4 phần</span></div>
+# phần cấu trúc đề dùng chung cho hai trang đề ôn học kì (dữ liệu: ds.json, thời gian và điểm theo TH_DE, thKhung trong core01de.js)
+CT_FACTS = f'''      <div class="facts f4">
+        <div class="fact"><b>Lớp 1 – 5</b><span>35 – 40 phút, {sum(HK1_CT['th'])} – {sum(HK1_CT['th1'])} câu</span></div>
+        <div class="fact"><b>Lớp 6 – 12</b><span>90 phút, {min(sum(_tl), sum(_tn))} – {max(sum(_tl), sum(_tn))} câu</span></div>
         <div class="fact"><b>3 mức độ</b><span>xếp dễ đến khó</span></div>
         <div class="fact"><b>Có Word</b><span>để sửa đề</span></div>
       </div>
-      <h3 class="sec-h3">Số câu và điểm từng phần</h3>
+'''
+CT_TH = f'''      <h3 class="sec-h3">Số câu và điểm, lớp 1 – 5</h3>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Lớp 1<small>35 phút</small></th><th>Lớp <span class="nw">2 – 5</span><small>40 phút</small></th></tr></thead>
+        <tbody>
+          <tr><td>I. Trắc nghiệm<small>0,5 đ mỗi câu</small></td><td>{_o(HK1_CT['th1'][0], 'câu', 3)}</td><td>{_o(HK1_CT['th'][0], 'câu', 3)}</td></tr>
+          <tr><td>II. Tự luận<small>1 – 2 đ mỗi câu</small></td><td>{_o(HK1_CT['th1'][3], 'câu', 7)}</td><td>{_o(HK1_CT['th'][3], 'câu', 7)}</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>{sum(HK1_CT['th1'])} câu<small>10 điểm</small></td><td>{sum(HK1_CT['th'])} câu<small>10 điểm</small></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Thông tư 27/2020 quy định ba mức và thang điểm 10 cho tiểu học, không ấn định số câu hay tỉ lệ điểm từng phần. Khung trên do Xưởng đề chọn, trường có ma trận riêng thì sửa trên bản Word.</p>
+'''
+HK1 = f"""    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+{CT_FACTS}      <h3 class="sec-h3">Số câu và điểm, lớp 6 – 12</h3>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Lớp {_dai(_gtl)}<small>có tự luận</small></th><th>Lớp {_dai(_gtn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
         <tbody>
@@ -425,7 +511,7 @@ HK1 = f"""    <section id="cau-truc">
           <tr class="tong"><td>Cả đề</td><td>{sum(_tl)} câu<small>10 điểm</small></td><td>{sum(_tn)} câu<small>10 điểm</small></td></tr>
         </tbody>
       </table></div>
-      <h3 class="sec-h3">Số đề từng lớp</h3>
+{CT_TH}      <h3 class="sec-h3">Số đề từng lớp</h3>
       <div class="tblwrap"><table class="ctab ctab-ds">
         <thead><tr><th>Lớp</th><th>Số đề</th><th>Gồm</th></tr></thead>
         <tbody>
@@ -434,11 +520,27 @@ HK1 = f"""    <section id="cau-truc">
       <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_hk1_sec(g) for g in HK1_G)
-_gl = ', '.join(str(g) for g in HK1_G[:-1]) + ' và ' + str(HK1_G[-1])
-(ROOT / 'de-on-hk1.html').write_text(page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 6 – 12 có đáp án – Xưởng đề Toán',
-    f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 6 đến lớp 12 sách Kết nối tri thức, 90 phút, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
-    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán lớp {_gl} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
-    HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G]), encoding='utf8')
+# Đếm lượt mở các trang đề ôn và lượt tải theo loại file, lớp, kì (không cookie, không gửi thông tin cá nhân):
+# tai-pdf/9-ck1, tai-word/6-ck1, tai-zip/12-tn … cùng kiểu đường dẫn sự kiện với trang tạo đề để trang Thống kê đọc được.
+GC_ON = """<script>
+(function(){
+  window.goatcounter={path:function(p){return p.split('?')[0]}};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;
+    var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn|vao-10)\\/(?:Toan(\\d+)_)?.*\\.(pdf|docx|zip)$/.exec(h);if(!m)return;
+    var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn','vao-10':'tn'}[m[1]];
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||(m[1]==='vao-10'?9:12))+'-'+ki,title:loai,event:true})}catch(_){}
+  });
+})();
+</script>
+"""
+ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 1 – 12 có đáp án – Xưởng đề Toán',
+    f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
+    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán từ lớp {HK1_G[0]} đến lớp {HK1_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
+    HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G],
+    og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 3, 9, 12', cuoi=GC_ON))
 
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
 # Xuất từ bộ sinh đề (đề 12tn) bằng Playwright, sửa đầu đề thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n".
@@ -470,6 +572,7 @@ TN = f"""    <section id="tai-ve">
       </div>
       <p><a class="btnlink" href="{TN_BOOK}" download>Tải sách {_n} đề (PDF, {TN_TRANG_SACH} trang, {_kb(TN_BOOK)})</a><a class="btnlink alt" href="{TN_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(TN_ZIP)})</a></p>
       <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+      <p class="note">Muốn luyện chắc 3 chủ đề nặng điểm? Xem <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 hàm số, tích phân, xác suất có lời giải từng bước</a>.</p>
     </section>
     <section id="cau-truc">
       <h2>Cấu trúc đề</h2>
@@ -486,10 +589,417 @@ TN = f"""    <section id="tai-ve">
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (228 dạng khác nhau, không câu nào lặp lại nguyên văn), phủ các chủ đề của đề thi: ứng dụng đạo hàm, nguyên hàm – tích phân, toạ độ và hình học không gian, thống kê, tổ hợp – xác suất, lượng giác, dãy số, mũ – lôgarit. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 12, Ôn thi TN THPT rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_tn_sec(*m) for m in TN_MUC)
-(ROOT / 'de-on-tn.html').write_text(page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải – Xưởng đề Toán',
-    f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán theo cấu trúc đề thi từ năm 2025 (12 + 4 + 6 câu), xếp từ Cơ bản đến Nâng cao, có đáp án và lời giải chi tiết, bản PDF và Word.',
+ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải',
+    f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, cấu trúc mới 12 + 4 + 6 câu, từ Cơ bản đến Nâng cao, có lời giải chi tiết, bản PDF và Word.',
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC]), encoding='utf8')
+    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC],
+    og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán', cuoi=GC_ON))
+
+# ---------- đề ôn thi cuối học kì II (thư mục de-on-hk2/) ----------
+# Do tools/xuat-de-on-hk2.js xuất từ bộ sinh đề của trang (kì "Cuối kì II"), danh sách ở de-on-hk2/ds.json; mỗi lớp có file nén
+# Toan<lớp>_HK2_tron-bo.zip chứa đủ đề, đáp án bản PDF và Word. Cấu trúc đề như học kì I (HK1_CT, _kieu).
+HK2_CH = {
+    1: ('', 'Các số trong phạm vi 100; Độ dài và đo độ dài; Phép cộng, phép trừ (không nhớ) trong phạm vi 100; Thời gian, giờ và lịch; Ôn tập cuối năm'),
+    2: ('', 'Phép nhân, phép chia; Làm quen với hình khối; Các số trong phạm vi 1000; Độ dài và đơn vị đo độ dài, tiền Việt Nam; Phép cộng, phép trừ trong phạm vi 1000; Làm quen với yếu tố thống kê, xác suất'),
+    3: ('', 'Các số đến 10 000; Chu vi, diện tích một số hình phẳng; Cộng, trừ, nhân, chia trong phạm vi 10 000; Các số đến 100 000; Cộng, trừ, nhân, chia trong phạm vi 100 000; Xem đồng hồ, tháng – năm, tiền Việt Nam; Làm quen với yếu tố thống kê, xác suất'),
+    4: ('', 'Phép nhân và phép chia; Làm quen với yếu tố thống kê, xác suất; Phân số; Phép cộng, phép trừ phân số; Phép nhân, phép chia phân số'),
+    5: ('', 'Tỉ số và các bài toán liên quan; Thể tích, đơn vị đo thể tích; Diện tích và thể tích của một số hình khối; Số đo thời gian, vận tốc, các bài toán liên quan đến chuyển động đều; Một số yếu tố thống kê và xác suất'),
+    6: ('VI – IX', 'Phân số; Số thập phân; Những hình hình học cơ bản; Dữ liệu và xác suất thực nghiệm'),
+    7: ('VI – X', 'Tỉ lệ thức và đại lượng tỉ lệ; Biểu thức đại số và đa thức một biến; Làm quen với biến cố và xác suất của biến cố; Quan hệ giữa các yếu tố trong một tam giác; Một số hình khối trong thực tiễn'),
+    8: ('VI – X', 'Phân thức đại số; Phương trình bậc nhất và hàm số bậc nhất; Mở đầu về tính xác suất của biến cố; Tam giác đồng dạng; Một số hình khối trong thực tiễn'),
+    9: ('VI – X', 'Hàm số y = ax² (a ≠ 0), phương trình bậc hai một ẩn; Tần số và tần số tương đối; Xác suất của biến cố trong một số mô hình xác suất đơn giản; Đường tròn ngoại tiếp và đường tròn nội tiếp; Một số hình khối trong thực tiễn'),
+    10: ('VI – IX', 'Hàm số, đồ thị và ứng dụng; Phương pháp toạ độ trong mặt phẳng; Đại số tổ hợp; Tính xác suất theo định nghĩa cổ điển'),
+    11: ('VI – IX', 'Hàm số mũ và hàm số lôgarit; Quan hệ vuông góc trong không gian; Các quy tắc tính xác suất; Đạo hàm'),
+    12: ('IV – VI', 'Nguyên hàm và tích phân; Phương pháp toạ độ trong không gian; Xác suất có điều kiện'),
+}
+HK2_DS = json.loads((ROOT / 'de-on-hk2' / 'ds.json').read_text(encoding='utf8'))
+HK2_G = sorted(int(g) for g in HK2_DS)
+for g in HK2_G:
+    for d in HK2_DS[str(g)]:
+        assert int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
+def _hk2_sec(g):
+    ds = HK2_DS[str(g)]
+    cards = ''.join(
+        f'        <div class="card"><b>Đề số {d["so"]} · {DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
+        f'          <p><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
+        for d in ds)
+    z = f'de-on-hk2/Toan{g}_HK2_tron-bo.zip'
+    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">{"Chương " + HK2_CH[g][0] if HK2_CH[g][0] else "Chủ đề"}: {HK2_CH[g][1]}.</p>\n'
+            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
+            f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
+N_DE2 = sum(len(v) for v in HK2_DS.values())
+_g2tl = [g for g in HK2_G if _kieu(g) == 'tl']; _g2tn = [g for g in HK2_G if _kieu(g) == 'tn']
+def _gom2(g):
+    ds = HK2_DS[str(g)]
+    return len(ds), ', '.join(f'{sum(1 for d in ds if d["diff"] == k)} {v}' for k, v in DIFF_VI.items())
+_rows2 = []
+for g in HK2_G:
+    if _rows2 and _rows2[-1][1] == _gom2(g):
+        _rows2[-1][0].append(g)
+    else:
+        _rows2.append(([g], _gom2(g)))
+HK2_ROWS = ''.join(f'          <tr><td>{_dai(gs)}</td><td>{n} đề</td><td>{gom}</td></tr>\n' for gs, (n, gom) in _rows2)
+HK2 = f"""    <section id="cau-truc">
+      <h2>Cấu trúc đề</h2>
+{CT_FACTS}      <p>Phạm vi: các chương (tiểu học: chủ đề) học trong học kì II (sách tập hai) theo sách Kết nối tri thức, ghi ở đầu mỗi lớp bên dưới.</p>
+      <h3 class="sec-h3">Số câu và điểm, lớp 6 – 12</h3>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Lớp {_dai(_g2tl)}<small>có tự luận</small></th><th>Lớp {_dai(_g2tn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
+        <tbody>
+          <tr><td>I. Nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>{_o(_tl[0], 'câu', 3)}</td><td>{_o(_tn[0], 'câu', 3)}</td></tr>
+          <tr><td>II. Đúng sai<small>1 đ mỗi câu, 4 ý</small></td><td>{_o(_tl[1], 'câu', _tl[1])}</td><td>{_o(_tn[1], 'câu', _tn[1])}</td></tr>
+          <tr><td>III. Trả lời ngắn<small>0,5 đ mỗi câu</small></td><td>{_o(_tl[2], 'câu', _tl[2] // 2)}</td><td>{_o(_tn[2], 'câu', _tn[2] // 2)}</td></tr>
+          <tr><td>IV. Tự luận</td><td>{_o(_tl[3], 'bài', 3)}</td><td>{_o(_tn[3], 'bài', 3)}</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>{sum(_tl)} câu<small>10 điểm</small></td><td>{sum(_tn)} câu<small>10 điểm</small></td></tr>
+        </tbody>
+      </table></div>
+{CT_TH}      <h3 class="sec-h3">Số đề từng lớp</h3>
+      <div class="tblwrap"><table class="ctab ctab-ds">
+        <thead><tr><th>Lớp</th><th>Số đề</th><th>Gồm</th></tr></thead>
+        <tbody>
+{HK2_ROWS}        </tbody>
+      </table></div>
+      <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì II (lớp 1 – 5: Cuối năm) rồi đổi mã đề. Đề học kì I ở trang <a href="de-on-hk1.html">Đề ôn thi học kì I</a>.</p>
+    </section>
+""" + ''.join(_hk2_sec(g) for g in HK2_G)
+ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 1 – 12 có đáp án – Xưởng đề Toán',
+    f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
+    'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II (cuối năm) môn Toán từ lớp {HK2_G[0]} đến lớp {HK2_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
+    HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G],
+    og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 4, 9, 11', cuoi=GC_ON))
+
+# ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp, bộ Toán 9 ôn thi vào 10, các bộ Toán 6, 7, 8, 10, 11 học kỳ II (thư mục ban-phieu/) ----------
+# Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
+# (ban-phieu/phieu*-trang1.webp, đóng dấu "Bản xem trước") và một câu lời giải mẫu viết sẵn dưới đây.
+# SỐ ZALO: sửa BAN_ZALO ở đầu file rồi chạy lại build.sh. Để trống thì nút mua bị mờ.
+BAN_GIA = '50.000 đ'
+_zl = ''.join(ch for ch in BAN_ZALO if ch.isdigit())
+BAN_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo để mua</a>' if _zl
+           else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo để mua (chưa gắn số Zalo)</a>')
+BAN_PHIEU = [('phieu1', 'Phiếu 1', 'Giải bài toán bằng cách lập phương trình, hệ phương trình', 'Chuyển động, năng suất, vòi nước, phần trăm tăng giảm, bài doanh thu tìm giá trị lớn nhất.'),
+             ('phieu2', 'Phiếu 2', 'Phương trình bậc hai và hệ thức Vi-ét', 'Công thức nghiệm, nhẩm nghiệm, biểu thức đối xứng, tìm tham số m, giao điểm parabol và đường thẳng.'),
+             ('phieu3', 'Phiếu 3', 'Đường tròn: góc, tứ giác nội tiếp, tiếp tuyến', 'Độ dài cung, diện tích hình quạt, tứ giác nội tiếp, hai tiếp tuyến, chuỗi câu chứng minh có hình vẽ trong lời giải.')]
+_bp = ''.join(
+    f'        <figure class="prev"><a href="ban-phieu/{k}-trang1.webp" target="_blank" rel="noopener"><img src="ban-phieu/{k}-trang1.webp" width="910" height="1287" loading="lazy" alt="Trang 1 của {t}: {ten}"></a>\n'
+    f'          <figcaption><b>{t}. {ten}.</b> {mota} Ảnh là trang 1/2, trang 2 có trong bộ đầy đủ.</figcaption></figure>\n'
+    for k, t, ten, mota in BAN_PHIEU)
+BAN12_PHIEU = [('toan12-phieu1', 'Phiếu 1', 'Ứng dụng đạo hàm để khảo sát hàm số', 'Đơn điệu, cực trị, giá trị lớn nhất và nhỏ nhất, tiệm cận đứng, ngang, xiên, nhận dạng đồ thị, bài hộp thể tích lớn nhất.'),
+               ('toan12-phieu2', 'Phiếu 2', 'Nguyên hàm, tích phân và ứng dụng', 'Bảng nguyên hàm, tính chất tích phân, diện tích hình phẳng, thể tích khối tròn xoay, bài ô tô phanh, bài cổng parabol.'),
+               ('toan12-phieu3', 'Phiếu 3', 'Xác suất có điều kiện và công thức Bayes', 'Xác suất có điều kiện, công thức nhân, công thức xác suất toàn phần, Bayes, bài dây chuyền phế phẩm, bộ lọc thư rác.')]
+_bp12 = ''.join(
+    f'        <figure class="prev"><a href="ban-phieu/{k}-trang1.webp" target="_blank" rel="noopener"><img src="ban-phieu/{k}-trang1.webp" width="910" height="1287" loading="lazy" alt="Trang 1 của {t} Toán 12: {ten}"></a>\n'
+    f'          <figcaption><b>{t}. {ten}.</b> {mota} Ảnh là trang 1/2, trang 2 có trong bộ đầy đủ.</figcaption></figure>\n'
+    for k, t, ten, mota in BAN12_PHIEU)
+BAN12 = f"""    <section id="toan-12">
+      <h2>Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027</h2>
+      <div class="facts f4">
+        <div class="fact"><b>3 phiếu</b><span>hàm số, tích phân, xác suất</span></div>
+        <div class="fact"><b>42 câu</b><span>14 câu mỗi phiếu</span></div>
+        <div class="fact"><b>3 phần</b><span>như đề thi tốt nghiệp</span></div>
+        <div class="fact"><b>6 trang</b><span>lời giải từng câu, từng ý</span></div>
+      </div>
+      <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu Toán 12, bản PDF và Word</span>{BAN_NUT}</div>
+      <ul class="plain">
+        <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 8 câu nhiều lựa chọn, 2 câu đúng sai (mỗi câu 4 ý), 4 câu trả lời ngắn, thời gian gợi ý 50 phút.</li>
+        <li>Theo cấu trúc đề thi tốt nghiệp THPT môn Toán từ năm 2025 và chương trình Toán 12 sách Kết nối tri thức.</li>
+        <li>Đáp án tách riêng (2 trang mỗi phiếu): bảng đáp án nhanh, lời giải chi tiết, mục “Lỗi hay sai” chỉ phương án nhiễu học sinh hay chọn.</li>
+        <li>Khác với 15 đề ôn tốt nghiệp miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+      </ul>
+      <h3 class="sec-h3">Xem trước trang 1</h3>
+      <div class="cards">
+{_bp12}      </div>
+      <h3 class="sec-h3">Một câu lời giải mẫu</h3>
+      <p class="muted">Câu 3 Phần III, Phiếu 3 (công thức xác suất toàn phần). Lời giải các câu khác trình bày cùng cách này.</p>
+      <div class="mau">
+        <p><b>Đề.</b> Hộp I có 3 bi đỏ và 2 bi xanh, hộp II có 2 bi đỏ và 3 bi xanh. Lấy ngẫu nhiên 1 bi từ hộp I bỏ sang hộp II, sau đó lấy ngẫu nhiên 1 bi từ hộp II. Tính xác suất để bi lấy từ hộp II là bi đỏ (làm tròn đến hàng phần trăm).</p>
+        <p><b>Lời giải.</b> Gọi <i>D</i><sub>1</sub> là biến cố “Bi chuyển sang là bi đỏ”, <i>D</i> là biến cố “Bi lấy từ hộp II là bi đỏ”. Ta có <i>P</i>(<i>D</i><sub>1</sub>) = 3/5, <i>P</i>(<span style="text-decoration:overline"><i>D</i><sub>1</sub></span>) = 2/5.</p>
+        <p>Nếu chuyển bi đỏ, hộp II có 3 đỏ, 3 xanh nên <i>P</i>(<i>D</i> | <i>D</i><sub>1</sub>) = 1/2. Nếu chuyển bi xanh, hộp II có 2 đỏ, 4 xanh nên <i>P</i>(<i>D</i> | <span style="text-decoration:overline"><i>D</i><sub>1</sub></span>) = 1/3.</p>
+        <p>Theo công thức xác suất toàn phần: <i>P</i>(<i>D</i>) = 3/5 · 1/2 + 2/5 · 1/3 = 3/10 + 2/15 = 13/30 ≈ <b>0,43</b>.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> quên rằng sau khi chuyển, hộp II có 6 bi, vẫn chia cho 5.</p>
+      </div>
+    </section>
+"""
+BAN8_PHIEU = [('toan8-phieu1', 'Phiếu 1', 'Phân thức đại số', 'Điều kiện xác định, rút gọn, quy đồng, cộng trừ nhân chia phân thức, tìm x nguyên để phân thức nguyên, bài vòi nước.'),
+              ('toan8-phieu2', 'Phiếu 2', 'Phương trình bậc nhất một ẩn và giải bài toán bằng cách lập phương trình', 'Quy tắc chuyển vế, phương trình có mẫu số, tham số m, bài tuổi, chuyển động, giảm giá hai lần, nồng độ muối.'),
+              ('toan8-phieu3', 'Phiếu 3', 'Hàm số bậc nhất và đồ thị', 'Giá trị hàm số, vẽ đồ thị, hệ số góc, hai đường thẳng song song và cắt nhau, điểm cố định, bài chọn gói cước.')]
+_bp8 = ''.join(
+    f'        <figure class="prev"><a href="ban-phieu/{k}-trang1.webp" target="_blank" rel="noopener"><img src="ban-phieu/{k}-trang1.webp" width="910" height="1287" loading="lazy" alt="Trang 1 của {t} Toán 8: {ten}"></a>\n'
+    f'          <figcaption><b>{t}. {ten}.</b> {mota} Ảnh là trang 1/2, trang 2 có trong bộ đầy đủ.</figcaption></figure>\n'
+    for k, t, ten, mota in BAN8_PHIEU)
+BAN8 = f"""    <section id="toan-8">
+      <h2>Bộ 3 phiếu Toán 8 học kỳ II</h2>
+      <div class="facts f4">
+        <div class="fact"><b>3 phiếu</b><span>3 chủ đề đầu học kỳ II</span></div>
+        <div class="fact"><b>45 câu</b><span>15 câu mỗi phiếu, 3 mức độ</span></div>
+        <div class="fact"><b>8 trang</b><span>lời giải từng bước</span></div>
+        <div class="fact"><b>Sách KNTT</b><span>Toán 8 tập hai, bài 21 – 29</span></div>
+      </div>
+      <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu Toán 8, bản PDF và Word</span>{BAN_NUT}</div>
+      <ul class="plain">
+        <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 phút.</li>
+        <li>Bám chương VI và chương VII sách Toán 8 Kết nối tri thức: phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất và đồ thị.</li>
+        <li>Đáp án tách riêng (2 – 3 trang mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.</li>
+        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+      </ul>
+      <h3 class="sec-h3">Xem trước trang 1</h3>
+      <div class="cards">
+{_bp8}      </div>
+      <h3 class="sec-h3">Một câu lời giải mẫu</h3>
+      <p class="muted">Câu 13, Phiếu 2 (mức vận dụng cao). Lời giải các câu khác trình bày cùng cách này.</p>
+      <div class="mau">
+        <p><b>Đề.</b> Có 200 g dung dịch nước muối nồng độ 10%. Cần pha thêm bao nhiêu gam muối để được dung dịch nồng độ 20%?</p>
+        <p><b>Lời giải.</b> Lượng muối ban đầu: 200 · 10% = 20 (g). Gọi lượng muối pha thêm là <i>x</i> (g, <i>x</i> &gt; 0). Khi đó dung dịch nặng 200 + <i>x</i> (g) và chứa 20 + <i>x</i> (g) muối.</p>
+        <p>Nồng độ 20% nên 20 + <i>x</i> = 0,2(200 + <i>x</i>), tức là 20 + <i>x</i> = 40 + 0,2<i>x</i>, nên 0,8<i>x</i> = 20, <i>x</i> = 25.</p>
+        <p>Cần pha thêm <b>25 g muối</b>. Thử lại: 45 g muối trong 225 g dung dịch, 45 : 225 = 0,2 = 20%.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> nghĩ “tăng gấp đôi nồng độ thì thêm gấp đôi muối” và trả lời 20 g. Khi thêm muối, khối lượng dung dịch cũng tăng.</p>
+      </div>
+    </section>
+"""
+# Các bộ học kỳ II thêm 24/12/2026: lớp 6, 7 theo mẫu bộ Toán 8 (tự luận 3 mức), lớp 10, 11 có 4 phần như đề kiểm tra định kì.
+_LOP_TU_LUAN = ['Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 phút.',
+                '%s mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.']
+_LOP_4_PHAN = ['Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 6 câu nhiều lựa chọn, 2 câu đúng sai (mỗi câu 4 ý), 4 câu trả lời ngắn, 3 câu tự luận, thời gian gợi ý 60 phút.',
+               '%s mỗi phiếu): bảng đáp án nhanh kèm mức độ từng câu, lời giải chi tiết, mục “Lỗi hay sai” chỉ phương án nhiễu học sinh hay chọn.']
+BAN_HK2 = {
+    11: {'bai': 'bài 18 – 24', 'trang': 6, 'da': 'Đáp án tách riêng (2 trang', 'mau_y': _LOP_4_PHAN,
+         'bam': 'Bám chương VI và phần đầu chương VII sách Toán 11 Kết nối tri thức: hàm số mũ và hàm số lôgarit, phương trình và bất phương trình mũ, lôgarit, đường thẳng vuông góc với mặt phẳng.',
+         'ld': 'Ba phiếu hàm số mũ và lôgarit, phương trình và bất phương trình mũ, lôgarit, quan hệ vuông góc trong không gian theo sách Kết nối tri thức; lời giải chi tiết, bản PDF và Word.',
+         'phieu': [('Lũy thừa, lôgarit, hàm số mũ và hàm số lôgarit', 'Tính chất lũy thừa và lôgarit, đổi cơ số, tập xác định, chiều biến thiên, so sánh hai lũy thừa, bài độ lớn động đất, bài lượng caffeine.'),
+                   ('Phương trình, bất phương trình mũ và lôgarit', 'Đưa về cùng cơ số, đặt ẩn phụ, đối chiếu điều kiện, đổi chiều bất phương trình, bài gửi tiết kiệm, bài cốc cà phê nguội dần.'),
+                   ('Quan hệ vuông góc trong không gian', 'Góc giữa hai đường thẳng, đường thẳng vuông góc với mặt phẳng, góc giữa đường thẳng và mặt phẳng, bài cột ăng-ten; hình vẽ trong đề và lời giải.')],
+         'cau': 'Câu 11, Phiếu 2 (trả lời ngắn, mức vận dụng)',
+         'mau': """<p><b>Đề.</b> Tính tích các nghiệm của phương trình log<sub>2</sub>(<i>x</i><sup>2</sup> − 1) = log<sub>2</sub>(<i>x</i> + 5).</p>
+        <p><b>Lời giải.</b> <i>x</i><sup>2</sup> − 1 = <i>x</i> + 5, tức là <i>x</i><sup>2</sup> − <i>x</i> − 6 = 0, <i>x</i> = 3 hoặc <i>x</i> = −2.</p>
+        <p>Kiểm tra điều kiện: <i>x</i> = 3 thì <i>x</i><sup>2</sup> − 1 = <i>x</i> + 5 = 8 &gt; 0; <i>x</i> = −2 thì <i>x</i><sup>2</sup> − 1 = <i>x</i> + 5 = 3 &gt; 0. Cả hai đều là nghiệm, tích bằng <b>−6</b>.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> loại <i>x</i> = −2 vì là số âm. Điều kiện là biểu thức trong lôgarit dương, không phải <i>x</i> dương.</p>"""},
+    10: {'bai': 'bài 15 – 20', 'trang': 6, 'da': 'Đáp án tách riêng (2 trang', 'mau_y': _LOP_4_PHAN,
+         'bam': 'Bám chương VI và nửa đầu chương VII sách Toán 10 Kết nối tri thức: hàm số bậc hai, dấu của tam thức bậc hai, phương trình quy về phương trình bậc hai, đường thẳng trong mặt phẳng tọa độ.',
+         'ld': 'Ba phiếu hàm số bậc hai, tam thức bậc hai và phương trình chứa căn, đường thẳng trong mặt phẳng tọa độ theo sách Kết nối tri thức; lời giải chi tiết, bản PDF và Word.',
+         'phieu': [('Hàm số và hàm số bậc hai', 'Tập xác định, đỉnh, trục đối xứng, chiều biến thiên, nhận dạng và vẽ parabol, bài cước giao hàng, bài quán trà sữa tìm lợi nhuận lớn nhất.'),
+                   ('Tam thức bậc hai và phương trình chứa căn', 'Dấu tam thức, bất phương trình bậc hai, tham số m, phương trình chứa căn và bước thử lại nghiệm, bài đặt đường ống từ giàn khai thác vào bờ.'),
+                   ('Đường thẳng trong mặt phẳng tọa độ', 'Phương trình tổng quát, tham số, góc, khoảng cách, hình chiếu, đường cao, trung trực, bài tàu và đèn biển, bài đặt trạm y tế.')],
+         'cau': 'Câu 15, Phiếu 1 (tự luận, mức vận dụng)',
+         'mau': """<p><b>Đề.</b> Một quán trà sữa bán mỗi ngày 200 ly với giá 30 nghìn đồng/ly, chi phí cho mỗi ly là 10 nghìn đồng. Cứ tăng giá thêm 1 nghìn đồng/ly thì mỗi ngày bán ít đi 5 ly. Quán nên bán giá bao nhiêu một ly để lợi nhuận mỗi ngày lớn nhất?</p>
+        <p><b>Lời giải.</b> Gọi <i>x</i> (nghìn đồng) là số tiền tăng thêm cho mỗi ly, 0 ≤ <i>x</i> ≤ 40. Lãi mỗi ly là 30 + <i>x</i> − 10 = 20 + <i>x</i>, số ly bán được là 200 − 5<i>x</i>.</p>
+        <p><i>L</i>(<i>x</i>) = (20 + <i>x</i>)(200 − 5<i>x</i>) = −5<i>x</i><sup>2</sup> + 100<i>x</i> + 4000, đạt giá trị lớn nhất tại <i>x</i> = 100 : 10 = 10.</p>
+        <p><i>L</i>(10) = 30 · 150 = 4500 (nghìn đồng). Quán nên bán <b>40 nghìn đồng một ly</b>, lợi nhuận mỗi ngày là 4,5 triệu đồng.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> trả lời giá bán 10 nghìn đồng. Số 10 chỉ là phần tăng thêm.</p>"""},
+    7: {'bai': 'bài 20 – 28', 'trang': 7, 'da': 'Đáp án tách riêng (2 – 3 trang', 'mau_y': _LOP_TU_LUAN,
+        'bam': 'Bám chương VI và chương VII sách Toán 7 Kết nối tri thức: tỉ lệ thức và dãy tỉ số bằng nhau, đại lượng tỉ lệ thuận và tỉ lệ nghịch, biểu thức đại số và đa thức một biến.',
+        'ld': 'Ba phiếu tỉ lệ thức và dãy tỉ số bằng nhau, đại lượng tỉ lệ thuận và tỉ lệ nghịch, đa thức một biến theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.',
+        'phieu': [('Tỉ lệ thức và dãy tỉ số bằng nhau', 'Lập tỉ lệ thức, tìm x, y, z, bài đồng thau, bài ba góc tam giác, chứng minh tỉ lệ thức.'),
+                  ('Đại lượng tỉ lệ thuận, tỉ lệ nghịch', 'Nhận biết từ bảng số liệu, công thức, bánh răng, máy bơm, năng suất có thêm người, giảm giá, vận tốc tăng 20%.'),
+                  ('Biểu thức đại số và đa thức một biến', 'Giá trị biểu thức, bậc và hệ số, cộng trừ nhân chia đa thức, tìm nghiệm, phép chia có dư, bài lối đi quanh vườn.')],
+        'cau': 'Câu 14, Phiếu 2 (mức vận dụng cao)',
+        'mau': """<p><b>Đề.</b> Một ô tô dự định đi từ A đến B với vận tốc không đổi. Nếu vận tốc tăng thêm 20% thì ô tô đến B sớm hơn dự định 30 phút. Tính thời gian ô tô dự định đi từ A đến B.</p>
+        <p><b>Lời giải.</b> Gọi thời gian dự định là <i>t</i><sub>1</sub> (giờ), thời gian đi với vận tốc mới là <i>t</i><sub>2</sub> (giờ). Đổi 30 phút = 0,5 giờ.</p>
+        <p>Vận tốc mới bằng 120% = 6/5 vận tốc dự định. Trên cùng quãng đường, vận tốc và thời gian tỉ lệ nghịch nên <i>t</i><sub>1</sub>/<i>t</i><sub>2</sub> = 6/5, tức là <i>t</i><sub>1</sub>/6 = <i>t</i><sub>2</sub>/5.</p>
+        <p><i>t</i><sub>1</sub>/6 = <i>t</i><sub>2</sub>/5 = (<i>t</i><sub>1</sub> − <i>t</i><sub>2</sub>)/(6 − 5) = 0,5. Suy ra <i>t</i><sub>1</sub> = 6 · 0,5 = 3. Thời gian dự định là <b>3 giờ</b>.</p>"""},
+    6: {'bai': 'bài 23 – 37', 'trang': 8, 'da': 'Đáp án tách riêng (2 – 3 trang', 'mau_y': _LOP_TU_LUAN,
+        'bam': 'Bám chương VI, VII và VIII sách Toán 6 Kết nối tri thức: phân số, số thập phân và tỉ số phần trăm, điểm, đường thẳng, đoạn thẳng và góc.',
+        'ld': 'Ba phiếu phân số, số thập phân và tỉ số phần trăm, đường thẳng, đoạn thẳng và góc theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.',
+        'phieu': [('Phân số', 'Rút gọn, so sánh, bốn phép tính, tính hợp lí, tìm x, hai bài toán về phân số, tìm n để phân số nguyên, bài bán trứng.'),
+                  ('Số thập phân và tỉ số phần trăm', 'Tính toán, làm tròn, ước lượng, tỉ lệ bản đồ, thuế và giảm giá, rang cà phê, phơi thóc, tiền nước theo bậc.'),
+                  ('Điểm, đường thẳng, đoạn thẳng và góc', 'Tia, trung điểm, đọc thước đo góc có hình vẽ, góc giữa hai kim đồng hồ, bài trồng cây, số trận đấu, bài hai trường hợp.')],
+        'cau': 'Câu 14, Phiếu 2 (mức vận dụng cao)',
+        'mau': """<p><b>Đề.</b> Thóc mới gặt chứa 20% nước. Đem phơi 172 kg thóc đó thì được thóc khô chứa 14% nước. Hỏi thu được bao nhiêu ki-lô-gam thóc khô?</p>
+        <p><b>Lời giải.</b> Khi phơi, lượng nước giảm nhưng phần chất khô không đổi.</p>
+        <p>Thóc mới gặt có 100% − 20% = 80% chất khô: 172 · 80% = 137,6 (kg).</p>
+        <p>Trong thóc khô, chất khô chiếm 100% − 14% = 86%. Khối lượng thóc khô: 137,6 : 86% = <b>160 (kg)</b>.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> lấy 20% − 14% = 6% rồi tính 172 − 172 · 6%.</p>"""},
+}
+def _ban_hk2(g):
+    b = BAN_HK2[g]
+    hinh = ''.join(
+        f'        <figure class="prev"><a href="ban-phieu/toan{g}-phieu{i}-trang1.webp" target="_blank" rel="noopener"><img src="ban-phieu/toan{g}-phieu{i}-trang1.webp" width="910" height="1287" loading="lazy" alt="Trang 1 của Phiếu {i} Toán {g}: {ten}"></a>\n'
+        f'          <figcaption><b>Phiếu {i}. {ten}.</b> {mota} Ảnh là trang 1/2, trang 2 có trong bộ đầy đủ.</figcaption></figure>\n'
+        for i, (ten, mota) in enumerate(b['phieu'], 1))
+    kieu = '15 câu mỗi phiếu, 3 mức độ' if b['mau_y'] is _LOP_TU_LUAN else '15 câu mỗi phiếu, 4 phần'
+    return f"""    <section id="toan-{g}">
+      <h2>Bộ 3 phiếu Toán {g} học kỳ II</h2>
+      <div class="facts f4">
+        <div class="fact"><b>3 phiếu</b><span>3 chủ đề đầu học kỳ II</span></div>
+        <div class="fact"><b>45 câu</b><span>{kieu}</span></div>
+        <div class="fact"><b>{b['trang']} trang</b><span>lời giải từng bước</span></div>
+        <div class="fact"><b>Sách KNTT</b><span>Toán {g} tập hai, {b['bai']}</span></div>
+      </div>
+      <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu Toán {g}, bản PDF và Word</span>{BAN_NUT}</div>
+      <ul class="plain">
+        <li>{b['mau_y'][0]}</li>
+        <li>{b['bam']}</li>
+        <li>{b['mau_y'][1] % b['da']}</li>
+        <li>Khác với đề ôn học kì II miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.</li>
+      </ul>
+      <h3 class="sec-h3">Xem trước trang 1</h3>
+      <div class="cards">
+{hinh}      </div>
+      <h3 class="sec-h3">Một câu lời giải mẫu</h3>
+      <p class="muted">{b['cau']}. Lời giải các câu khác trình bày cùng cách này.</p>
+      <div class="mau">
+        {b['mau']}
+      </div>
+    </section>
+"""
+BAN = BAN12 + _ban_hk2(11) + _ban_hk2(10) + f"""    <section id="gia">
+      <h2 id="toan-9">Bộ 3 phiếu Toán 9 ôn thi vào lớp 10</h2>
+      <div class="facts f4">
+        <div class="fact"><b>3 phiếu</b><span>3 chủ đề hay ra nhất</span></div>
+        <div class="fact"><b>45 câu</b><span>15 câu mỗi phiếu, 3 mức độ</span></div>
+        <div class="fact"><b>8 trang</b><span>lời giải từng bước</span></div>
+        <div class="fact"><b>15 mục</b><span>“Lỗi hay sai”</span></div>
+      </div>
+      <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu Toán 9, bản PDF và Word</span>{BAN_NUT}</div>
+      </section>
+    <section id="co-gi">
+      <h3 class="sec-h3">Trong bộ Toán 9 có gì</h3>
+      <ul class="plain">
+        <li>Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 – 75 phút.</li>
+        <li>Đáp án tách riêng (2 – 3 trang mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.</li>
+        <li>Bám cấu trúc đề tuyển sinh lớp 10 năm 2026 (phần phương trình, hệ phương trình, bài toán thực tế, hình học đường tròn).</li>
+        <li>Bản PDF để in ngay, bản Word để thầy cô sửa số liệu, ghép vào đề của lớp.</li>
+      </ul>
+    </section>
+    <section id="xem-truoc">
+      <h3 class="sec-h3">Xem trước trang 1</h3>
+      <div class="cards">
+{_bp}      </div>
+    </section>
+    <section id="loi-giai-mau">
+      <h3 class="sec-h3">Một câu lời giải mẫu</h3>
+      <p class="muted">Câu 12, Phiếu 2 (mức vận dụng). Lời giải các câu khác trình bày cùng cách này.</p>
+      <div class="mau">
+        <p><b>Đề.</b> Cho phương trình <i>x</i><sup>2</sup> − 2(<i>m</i> + 1)<i>x</i> + <i>m</i><sup>2</sup> + 3 = 0 (<i>m</i> là tham số). Tìm <i>m</i> để phương trình có hai nghiệm <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> thỏa mãn <i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup> = 22.</p>
+        <p><b>Lời giải.</b> Ta có <i>b</i>′ = −(<i>m</i> + 1), Δ′ = (<i>m</i> + 1)<sup>2</sup> − (<i>m</i><sup>2</sup> + 3) = 2<i>m</i> − 2. Phương trình có hai nghiệm khi Δ′ ≥ 0, tức là <i>m</i> ≥ 1.</p>
+        <p>Theo Vi-ét: <i>S</i> = <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = 2(<i>m</i> + 1), <i>P</i> = <i>x</i><sub>1</sub><i>x</i><sub>2</sub> = <i>m</i><sup>2</sup> + 3.</p>
+        <p><i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup> = <i>S</i><sup>2</sup> − 2<i>P</i> = 4(<i>m</i> + 1)<sup>2</sup> − 2(<i>m</i><sup>2</sup> + 3) = 2<i>m</i><sup>2</sup> + 8<i>m</i> − 2.</p>
+        <p>Điều kiện 2<i>m</i><sup>2</sup> + 8<i>m</i> − 2 = 22, hay <i>m</i><sup>2</sup> + 4<i>m</i> − 12 = 0, (<i>m</i> − 2)(<i>m</i> + 6) = 0, nên <i>m</i> = 2 hoặc <i>m</i> = −6.</p>
+        <p>Đối chiếu <i>m</i> ≥ 1: chỉ nhận <b><i>m</i> = 2</b>. Thử lại: <i>x</i><sup>2</sup> − 6<i>x</i> + 7 = 0 có <i>S</i> = 6, <i>P</i> = 7, 36 − 14 = 22.</p>
+        <p class="sai"><b>Lỗi hay sai:</b> giữ cả <i>m</i> = −6. Khi <i>m</i> = −6 thì Δ′ = −14 &lt; 0, phương trình vô nghiệm.</p>
+      </div>
+    </section>
+    <section id="cach-mua">
+      <h2>Cách mua</h2>
+      <ol class="steps">
+        <li><p>Bấm <b>Nhắn Zalo để mua</b>, gửi lời nhắn tên bộ cần mua: ví dụ “Mua bộ phiếu Toán 12 ôn thi tốt nghiệp”, “Mua bộ phiếu Toán 9 ôn vào 10” hoặc “Mua bộ phiếu Toán 7 học kỳ II”.</p></li>
+        <li><p>Nhận số tài khoản qua Zalo, chuyển khoản {BAN_GIA} cho mỗi bộ.</p></li>
+        <li><p>Nhận file PDF và Word của 3 phiếu và 3 bản đáp án qua Zalo.</p></li>
+      </ol>
+      <p>{BAN_NUT}</p>
+      <p class="note">Giá {BAN_GIA} cho mỗi bộ. Công cụ tạo đề trên trang vẫn miễn phí như cũ; các bộ phiếu là sản phẩm riêng, soạn riêng theo chủ đề, có lời giải chi tiết, không lấy từ công cụ tạo đề trên trang.</p>
+      <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi.</p>
+    </section>
+"""
+# ---------- quà tặng thu khách: nhận 1 phiếu miễn phí qua Zalo (trang tang-phieu.html, ô ở trang bán phiếu) ----------
+# Không dùng phiếu đang bán làm quà. Đổi quà: sửa QUA (ảnh xem trước đặt trong ban-phieu/), chạy lại build.sh;
+# ảnh chia sẻ og-tang-phieu.png làm lại bằng tools/og-anh.py.
+QUA = {
+    'ten': 'Phiếu tặng Toán 9: Căn bậc hai và rút gọn biểu thức chứa căn',
+    'ngan': 'phiếu Căn bậc hai và rút gọn biểu thức chứa căn',
+    'mota': '12 câu chia 3 mức, từ tính căn, trục căn thức đến bài rút gọn biểu thức và tìm x để biểu thức nhận giá trị nguyên, dạng thường gặp ở câu đầu đề thi vào lớp 10.',
+    'kem': 'lời giải chi tiết 2 trang và mục “Lỗi hay sai”',
+    'anh': 'ban-phieu/qua-phieu-tang-can-bac-hai.webp',
+    'loi_nhan': 'Nhận phiếu tặng Toán 9',
+}
+QUA_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo nhận phiếu tặng</a>' if _zl
+           else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo nhận phiếu tặng (chưa gắn số Zalo)</a>')
+QUA_BOX = f"""    <section id="tang-phieu">
+      <h2>Chưa chắc? Nhận trước 1 phiếu tặng</h2>
+      <p>Nhắn Zalo lời nhắn “{QUA['loi_nhan']}” để nhận miễn phí {QUA['ngan']} (Toán 9) kèm {QUA['kem']}, bản PDF và Word. Phiếu tặng chỉ gửi qua Zalo, trình bày cùng cách với bộ phiếu bán, để thầy cô và các em xem trước khi quyết định mua.</p>
+      <p>{QUA_NUT}<a class="btnlink alt" href="tang-phieu.html">Xem phiếu tặng</a></p>
+    </section>
+"""
+BAN = BAN.replace('    <section id="cach-mua">', BAN8 + _ban_hk2(7) + _ban_hk2(6) + QUA_BOX + '    <section id="cach-mua">', 1)
+assert all(f'id="toan-{g}"' in BAN for g in (6, 7, 8, 9, 10, 11, 12))
+assert 'id="tang-phieu"' in BAN
+
+# Đếm lượt xem và lượt bấm nút Zalo bằng GoatCounter (không cookie, không gửi thông tin cá nhân), như PR #27.
+GC = """<script>
+/* Đếm lượt xem trang và lượt bấm nút nhắn Zalo bằng GoatCounter (không cookie, không gửi thông tin cá nhân). */
+(function(){
+  window.goatcounter={path:function(p){return p.split('?')[0]}};
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
+  document.querySelectorAll('a[href^="https://zalo.me/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var sec=a.closest('section'),id=sec?sec.id:'khac';
+      var bo=/^toan-\\d+$/.test(id)?id:id==='gia'?'toan-9':(id==='tang-phieu'||id==='nhan-de')?'tang-phieu':'cach-mua';
+      var t=bo==='tang-phieu'?'Nhắn Zalo nhận phiếu tặng':'Nhắn Zalo để mua';
+      try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'nhan-zalo/'+bo,title:t,event:true})}catch(e){}
+    });
+  });
+})();
+</script>
+"""
+
+_gia_so = ''.join(ch for ch in BAN_GIA if ch.isdigit())
+def _sp(ten, mota, anh, neo):
+    return {'@type': 'Product', 'name': ten, 'description': mota, 'image': [BASE + f'ban-phieu/{k}-trang1.webp' for k in anh],
+            'brand': {'@type': 'Brand', 'name': 'Xưởng đề Toán'},
+            'offers': {'@type': 'Offer', 'price': _gia_so, 'priceCurrency': 'VND', 'availability': 'https://schema.org/InStock', 'url': BASE + 'ban-phieu.html#' + neo}}
+BAN_LD = {'@context': 'https://schema.org', '@graph': [
+    _sp('Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027', 'Ba phiếu hàm số, tích phân, xác suất theo cấu trúc đề thi tốt nghiệp từ năm 2025, có lời giải chi tiết, bản PDF và Word.', [k for k, *_ in BAN12_PHIEU], 'toan-12'),
+    _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9'),
+    _sp('Bộ 3 phiếu Toán 8 học kỳ II', 'Ba phiếu phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN8_PHIEU], 'toan-8')]
+    + [_sp(f'Bộ 3 phiếu Toán {g} học kỳ II', BAN_HK2[g]['ld'], [f'toan{g}-phieu{i}' for i in (1, 2, 3)], f'toan-{g}') for g in (11, 10, 7, 6)]}
+
+_ban = page('ban-phieu.html', 'Phiếu ôn Toán 6 – 12 có lời giải, PDF và Word',
+    f'Phiếu ôn thi vào 10, ôn tốt nghiệp THPT môn Toán và phiếu học kỳ II lớp 6, 7, 8, 10, 11 có lời giải. Soạn riêng, có PDF và Word, giá {BAN_GIA} mỗi bộ.',
+    'Phiếu ôn thi có lời giải chi tiết', f'Bảy bộ phiếu soạn riêng theo chủ đề: Toán 12 ôn thi tốt nghiệp THPT 2027, Toán 9 ôn thi vào lớp 10 và Toán 6, 7, 8, 10, 11 học kỳ II. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
+    BAN, toc=[('toan-12', 'Toán 12 ôn tốt nghiệp'), ('toan-11', 'Toán 11 học kỳ II'), ('toan-10', 'Toán 10 học kỳ II'), ('toan-9', 'Toán 9 ôn vào 10'), ('toan-8', 'Toán 8 học kỳ II'), ('toan-7', 'Toán 7 học kỳ II'), ('toan-6', 'Toán 6 học kỳ II'), ('tang-phieu', 'Nhận phiếu tặng'), ('cach-mua', 'Cách mua')],
+    og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
+_ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
+    '<p>© 2026 Xưởng đề Toán · Công cụ tạo đề miễn phí, không quảng cáo. Bộ phiếu trên trang này là sản phẩm trả phí riêng · Bảo lưu mọi quyền.</p>', 1)
+assert 'sản phẩm trả phí riêng' in _ban
+ghi('ban-phieu.html', _ban)
+
+TANG = f"""    <section id="de-tang">
+      <h2>Phiếu tặng</h2>
+      <div class="cards">
+        <figure class="prev"><a href="{QUA['anh']}" target="_blank" rel="noopener"><img src="{QUA['anh']}" width="910" height="1287" loading="lazy" alt="Ảnh xem trước {QUA['ten']}"></a>
+          <figcaption>Phiếu 1 trang A4. Bản gửi qua Zalo không có dấu “Bản xem trước” và kèm lời giải.</figcaption></figure>
+        <div class="card"><b>{QUA['ten']}</b><p>{QUA['mota']}</p><p style="margin-top:8px">Kèm {QUA['kem']}. Bản PDF để in ngay, bản Word để thầy cô sửa số liệu.</p></div>
+      </div>
+    </section>
+    <section id="nhan-de">
+      <h2>Cách nhận</h2>
+      <ol class="steps">
+        <li><p>Bấm <b>Nhắn Zalo nhận phiếu tặng</b>.</p></li>
+        <li><p>Gửi lời nhắn: “{QUA['loi_nhan']}”.</p></li>
+        <li><p>Nhận file PDF và Word của phiếu và lời giải qua Zalo.</p></li>
+      </ol>
+      <p>{QUA_NUT}</p>
+      <p class="note">Khi bạn nhắn, thầy Công thấy tên Zalo của bạn để gửi file và báo khi có phiếu, đề mới. Không muốn nhận tin nữa, nhắn “Dừng”.</p>
+      <p class="note">Phiếu tặng chỉ gửi qua Zalo, không có trên trang. Muốn luyện chắc từng chủ đề thi vào 10, xem <a href="ban-phieu.html">bộ phiếu ôn thi có lời giải chi tiết</a>.</p>
+    </section>
+"""
+ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán 9 có lời giải qua Zalo – Xưởng đề Toán',
+    f'Nhắn Zalo nhận miễn phí {QUA["ngan"]} (Toán 9 ôn vào 10), kèm lời giải chi tiết, bản PDF và Word.',
+    'Nhận 1 phiếu Toán 9 miễn phí qua Zalo', f'Nhắn Zalo cho thầy Công để nhận {QUA["ngan"]} kèm {QUA["kem"]}, bản PDF để in và bản Word để sửa.',
+    TANG, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
+    og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
+
+# ---------- bài viết: ma trận và bản đặc tả theo Công văn 7991 (nội dung ở bai_7991.py) ----------
+import bai_7991 as B7
+_b7 = page(B7.FNAME, B7.TITLE, B7.DESC, B7.H1, B7.LEAD, B7.body(), toc=B7.TOC, jsonld=B7.jsonld(BASE), css=B7.CSS)
+ghi(B7.FNAME, _b7.replace('@@NGAYISO@@', ngay(B7.FNAME, _b7)))
+
+# ---------- trang viết tay: bổ sung thẻ chia sẻ còn thiếu (og:url, kích thước ảnh, twitter:card) ----------
+def bo_sung_og(fname):
+    p = ROOT / fname
+    s = p.read_text(encoding='utf8')
+    head = s[:s.find('</head>')]
+    them = ''
+    if 'property="og:url"' not in head and 'rel="canonical"' in head:
+        them += f'<meta property="og:url" content="{BASE + ("" if fname == "index.html" else fname)}">\n'
+    if 'og:image:width' not in head:
+        them += '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+    if 'twitter:card' not in head:
+        them += '<meta name="twitter:card" content="summary_large_image">\n'
+    if them:
+        s = s.replace('</head>', them + '</head>', 1)
+        p.write_text(s, encoding='utf8')
+for f in ('can-cu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html'):
+    bo_sung_og(f)
 
 # ---------- bộ 15 đề ôn thi vào lớp 10 (thư mục de-on-vao-10/) ----------
 # Xuất từ bộ sinh đề (đề 9tn, cấu trúc tn37: 12 câu nhiều lựa chọn + tự luận 7 điểm) bằng Playwright, đầu đề "BỘ 15 ĐỀ ÔN THI / VÀO LỚP 10 NĂM 2027", "ĐỀ SỐ n".
@@ -521,6 +1031,7 @@ V10 = f"""    <section id="tai-ve">
       </div>
       <p><a class="btnlink" href="{V10_BOOK}" download>Tải sách {_n} đề (PDF, {V10_TRANG_SACH} trang, {_kb(V10_BOOK)})</a><a class="btnlink alt" href="{V10_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(V10_ZIP)})</a></p>
       <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+      <p class="note">Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>
     </section>
     <section id="cau-truc">
       <h2>Cấu trúc đề</h2>
@@ -537,16 +1048,28 @@ V10 = f"""    <section id="tai-ve">
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (113 dạng khác nhau, không câu nào lặp lại nguyên văn). Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 9, Ôn thi vào 10, cấu trúc “Trắc nghiệm 3 đ + tự luận 7 đ” rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_v10_sec(*m) for m in V10_MUC)
-(ROOT / 'de-on-vao-10.html').write_text(page('de-on-vao-10.html', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán có lời giải – Xưởng đề Toán',
-    f'Tải miễn phí {_n} đề ôn thi vào lớp 10 năm 2027 môn Toán (12 câu trắc nghiệm + tự luận 7 điểm, 120 phút), xếp từ Cơ bản đến Nâng cao, có đáp án, lời giải và thang điểm chi tiết, bản PDF và Word.',
+ghi('de-on-vao-10.html', page('de-on-vao-10.html', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán có lời giải',
+    f'Tải miễn phí {_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, 12 câu trắc nghiệm và tự luận 7 điểm, từ Cơ bản đến Nâng cao, có lời giải, bản PDF và Word.',
     'Đề ôn thi vào lớp 10', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC]), encoding='utf8')
+    V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC],
+    og_img='og-de-on-vao-10.png', og_alt='Trang 1 của đề ôn thi vào lớp 10 năm 2027 môn Toán', cuoi=GC_ON))
 
 # ---------- sitemap (gửi qua Google Search Console) ----------
-today = datetime.date.today().isoformat()
-urls = ['', '?tuluyen=1', 'huong-dan.html', 'gioi-thieu.html', 'can-cu.html', 'de-on-hk1.html', 'de-on-tn.html', 'de-on-vao-10.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'quyen-rieng-tu.html']
+# Không ghi trang tự luyện: tu-luyen.html chuyển hướng sang ./?tuluyen=1, mà trang đó có canonical là trang chính,
+# nên Search Console sẽ báo "trang chuyển hướng" hoặc "trang trùng". Trang chính đã đại diện cho cả hai.
+for f in ('can-cu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'tu-luyen.html'):
+    ngay(f, (ROOT / f).read_text(encoding='utf8'))
+_src = ''.join((ROOT / 'src' / f).read_text(encoding='utf8') for f in sorted(['head.html'] + [q.name for q in (ROOT / 'src').glob('*.js') if q.name not in ('core.js', 'page.js', 'core-chung.js', 'lop-nap.js', 'core_prev.js', 'core-ly.js', 'core-hoa.js')]))
+ngay('index.html', _src)
+ngay('vat-li.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'ly').glob('*.js'))))
+ngay('hoa-hoc.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'hoa').glob('*.js'))))
+urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
+        ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), ('de-on-vao-10.html', 'de-on-vao-10.html'),
+        ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
+        ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{BASE}{u.replace("&", "&amp;")}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf8')
+    ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NGAY[f]["d"]}</lastmod></url>\n' for u, f in urls) + '</urlset>\n', encoding='utf8')
+NGAY_F.write_text(json.dumps(dict(sorted(NGAY.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
 # ---------- chân trang chung cho các trang phụ có sẵn ----------
 inject('can-cu.html', r'<p class="foot">.*?</p>')

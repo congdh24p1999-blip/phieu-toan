@@ -13,7 +13,7 @@ const SITE_CFG={
 /* ---------- Báo lỗi ---------- */
 function bugInfo(){
   const st=state.struct==='custom'?'tự chọn '+['n1','n2','n3','n4'].map(k=>state.cs[k]).join('-'):state.struct;
-  return `Lớp ${state.grade} · ${$('#meta').textContent} · cấu trúc ${st}${state.ext?' · có câu mở rộng':''}${state.mode==='ws'?' · số câu '+state.wsn+' · loại '+state.wsk:''}`;
+  return `${MON.ls?MON.ten+' · ':''}Lớp ${state.grade} · ${$('#meta').textContent} · cấu trúc ${st}${state.ext?' · có câu mở rộng':''}${state.mode==='ws'?' · số câu '+state.wsn+' · loại '+state.wsk:''}`;
 }
 function bugUrl(){
   if(!SITE_CFG.form)return '';
@@ -22,7 +22,7 @@ function bugUrl(){
 }
 (function(){
   if(!SITE_CFG.form)return;
-  const mk=(cls,txt)=>{const a=document.createElement('a');a.className=cls;a.textContent=txt;a.target='_blank';a.rel='noopener';
+  const mk=(cls,txt)=>{const a=document.createElement('a');a.className=cls;a.textContent=txt;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',txt.replace(/\s*→$/,'')+' (mở tab mới)');
     a.addEventListener('click',()=>{a.href=bugUrl();track('bao-loi');if(!SITE_CFG.formInfo)copyInfo()});a.href=bugUrl();return a};
   $('.stagehead').appendChild(mk('buglink','Báo lỗi đề này'));
   const f=$('.foot');if(f){const s=document.createElement('span');s.className='footsep';s.textContent='Thấy câu sai hoặc chưa hợp lý?';f.appendChild(s);f.appendChild(mk('','Gửi báo lỗi →'))}
@@ -39,6 +39,8 @@ function qBugLinks(){
   document.querySelectorAll('#examOut .q[data-id]').forEach(q=>{
     if(!q.dataset.id||q.querySelector('.qbug'))return;
     const a=document.createElement('a');a.className='qbug noprint';a.textContent='Báo lỗi câu này';a.target='_blank';a.rel='noopener';a.href=SITE_CFG.form;
+    /* mỗi link một tên riêng cho trình đọc màn hình (21 link cùng chữ "Báo lỗi câu này" không phân biệt được) */
+    {const b=q.querySelector('.qs b'),n=b?b.textContent.replace(/[^\d]/g,''):'';a.setAttribute('aria-label',`Báo lỗi câu ${n||'này'} (mở tab mới)`)}
     a.addEventListener('click',()=>{const t=qBugInfo(q);const u=new URLSearchParams({usp:'pp_url'});if(SITE_CFG.formInfo)u.set(SITE_CFG.formInfo,t);a.href=SITE_CFG.form+'?'+u.toString();track('bao-loi-cau');if(!SITE_CFG.formInfo)copyInfo(t)});
     const qs=q.querySelector(".qs")||q;qs.insertBefore(a,qs.firstChild);
   });
@@ -47,15 +49,27 @@ function qBugLinks(){
 /* Form chưa có ô điền sẵn: chép thông tin đề vào bộ nhớ tạm để người dùng dán vào form */
 function copyInfo(info){
   const t=info||bugInfo();
-  let n=$('#bugToast');if(!n){n=document.createElement('div');n.id='bugToast';n.className='bugtoast noprint';document.body.appendChild(n)}
-  const show=m=>{n.textContent=m;n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),9000)};
-  show('Thông tin đề: '+t+'. Hãy ghi vào ô đầu tiên của form.');
-  try{navigator.clipboard.writeText(t).then(()=>show('Đã chép thông tin đề: '+t+'. Hãy dán vào ô đầu tiên của form.'),()=>{})}catch(e){}
+  toast('Thông tin đề: '+t+'. Hãy ghi vào ô đầu tiên của form.');
+  try{navigator.clipboard.writeText(t).then(()=>toast('Đã chép thông tin đề: '+t+'. Hãy dán vào ô đầu tiên của form.'),()=>{})}catch(e){}
 }
+/* Dòng báo ngắn ở đáy màn hình */
+function toast(m){
+  let n=$('#bugToast');if(!n){n=document.createElement('div');n.id='bugToast';n.className='bugtoast noprint';n.setAttribute('role','status');document.body.appendChild(n)}
+  n.textContent=m;n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),9000);
+}
+/* ---------- Chép link mở lại đúng đề hoặc phiếu đang xem ---------- */
+const deLink=()=>QZ_BASE+'?'+linkParams().toString();
+$('#copyLink').addEventListener('click',()=>{
+  const u=deLink(),ok=()=>toast(`Đã chép link ${state.mode==='ws'?'phiếu':'đề'} này. Dán vào Zalo, Messenger hoặc Facebook để gửi.`);
+  const cu=()=>{const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();let r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();r?ok():toast('Trình duyệt không cho chép. Link: '+u)};
+  track('chep-link');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,cu);else cu();
+});
+$('#boDe').addEventListener('click',e=>{if(e.target.closest('#boDeZip'))track('tai-zip')});
 /* ---------- Thống kê (GoatCounter: không dùng cookie) ---------- */
 function track(name){
   if(!SITE_CFG.goat||!window.goatcounter||!window.goatcounter.count)return;
-  try{window.goatcounter.count({path:`${name}/${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}`,title:name,event:true})}catch(e){}
+  try{window.goatcounter.count({path:`${name}/${MON.ev}${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}`,title:name,event:true})}catch(e){}
 }
 /* sự kiện tự đặt đường dẫn (trang làm bài, tự luyện); không gửi họ tên hay bài làm */
 function trackEv(path){
@@ -69,5 +83,7 @@ function trackEv(path){
   window.goatcounter=Object.assign(window.goatcounter||{},{path:p=>p.split('?')[0]+view});
   const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
   s.dataset.goatcounter=`https://${SITE_CFG.goat}.goatcounter.com/count`;document.head.appendChild(s);
+  /* mở từ link chia sẻ: đếm theo lớp, kì và nơi đăng (tu=), không gửi gì khác */
+  if(LINK)s.addEventListener('load',()=>{const tu=(Q.get('tu')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);trackEv(`mo-link/${MON.ev}${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}${tu?'/'+tu:''}`)});
   [['#printExam','in-de'],['#printKey','in-dap-an'],['#wordExam','word-de'],['#wordKey','word-dap-an'],['#printMx','in-ma-tran'],['#wordMx','word-ma-tran']].forEach(([id,n])=>{const b=$(id);if(b)b.addEventListener('click',()=>track(n))});
 })();

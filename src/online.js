@@ -8,7 +8,7 @@
               (mặc định: thay bằng câu trả lời ngắn cùng chương, cùng mức độ, giữ số điểm)
      gs=<id>  gửi kết quả về Google Sheet của giáo viên (mã triển khai Apps Script)
    ================================================================ */
-const QZ_BASE='https://congdh24p1999-blip.github.io/phieu-toan/';
+const QZ_BASE='https://congdh24p1999-blip.github.io/phieu-toan/'+MON.trang;
 const QZ_LV={NB:0,TH:1,VD:2,VDC:3};
 const DS_SCORE=[0,.1,.25,.5,1];
 const QZ_ROM=['I','II','III','IV','V','VI'];
@@ -30,7 +30,8 @@ function qzLink(o){return QZ_BASE+'?'+qzLinkParams(o).toString()}
 /* ---------- Dựng bài làm từ tham số ---------- */
 function qzPick(pool,q,used,key,i){
   const cand=pool.filter(t=>!used.has(t.id));
-  let arr=cand.filter(t=>t.ch===q.ch);if(!arr.length)arr=cand;if(!arr.length)arr=pool;
+  const tieuHoc=l=>(l.g||8)<=5&&!!q.les&&l.les.some(x=>q.les.includes(x));   /* tiểu học: ưu tiên đúng bài học của câu tự luận */
+  let arr=cand.filter(tieuHoc);if(!arr.length)arr=cand.filter(t=>t.ch===q.ch);if(!arr.length)arr=cand;if(!arr.length)arr=pool;
   const d=t=>Math.abs((QZ_LV[t.lv]??1)-(QZ_LV[q.lv]??1)),m=Math.min(...arr.map(d));arr=arr.filter(t=>d(t)===m);
   const r=new RNG(`online|${key}|${i}`),t=arr[r.int(0,arr.length-1)];used.add(t.id);
   let n=t.gen(new RNG(`online|gen|${key}|${i}|${t.id}`));n.id=t.id;n.ch=t.ch;n.lv=t.lv;n.les=t.les||[];return n;
@@ -40,7 +41,7 @@ function qzBuild(P){
   const g=+P.get('g')||8,diff=DIFFS[P.get('d')]?P.get('d'):'chuan',code=(P.get('c')||'101').replace(/\D/g,'').slice(0,3)||'101';
   ALLOW_EXT=P.get('x')==='1';CUR_DIFF=diff;
   const PK=new URLSearchParams(P);PK.delete('xem');PK.delete('v');   /* link xem bài làm thêm xem=, v= nhưng vẫn là đúng đề đó */
-  const key=PK.toString(),keepTL=P.get('tl')==='g';let items=[],info={},chName={},tlOrig=[],tn4=false,VI=0;
+  const key=PK.toString(),keepTL=P.get('tl')==='g';let items=[],info={},chName={},tlOrig=[],tn4=null,VI=0;
   const push=(kind,arr,pts)=>arr.forEach(q=>items.push({kind,q,pts:typeof pts==='function'?pts(q):pts}));
   const addTL=(q,i,pool,used,p)=>{if(keepTL)items.push({kind:'tl',q,pts:p,orig:q});else{items.push({kind:'tln',q:qzPick(pool,q,used,key,i),pts:p,orig:q});tlOrig.push(q)}};
   if(P.get('m')==='ws'){
@@ -53,7 +54,7 @@ function qzBuild(P){
     const used=new Set(items.map(it=>it.q.id));
     w.tl.forEach((q,i)=>addTL(q,i,pool2,used,1));
     chName=WS_CH_NAMES[g]||{};
-    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập Toán '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
+    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập '+monL(g).ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
@@ -65,11 +66,11 @@ function qzBuild(P){
     }else{
       let st=STRUCTS[s]||STRUCTS.chuan;
       if(s==='custom'){const a=(P.get('cs')||'').split('_').map(Number),o={n1:a[0],p1:a[1],n2:a[2],n3:a[3],p3:a[4],n4:a[5]};if(!structCheck(o))st=o}
-      let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=!!bp.tn;
-      let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron:'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
+      let bp=bpOf(term,st);const ex=buildExam(term,code,diff,st);if(ex.bp)bp=ex.bp;tn4=oBon(bp)?bp:null;
+      let vi=0;if(/^[0-3]$/.test(P.get('v')||''))vi=+P.get('v');else if(P.get('tron')==='1'){const k='xdt-tron'+MON.ls+':'+key;try{vi=+localStorage.getItem(k);if(!(vi>=0&&vi<=3)||localStorage.getItem(k)===null){vi=Math.floor(Math.random()*4);localStorage.setItem(k,vi)}}catch(e){vi=Math.floor(Math.random()*4)}}
       VI=vi;const v=makeVariant(ex,vi);
       push('nlc',v.nlc,bp.pn);push('ds',v.ds,1);push('tln',v.tln,bp.pt);
-      const pool=poolOf(bp,'tln'),used=new Set(items.map(it=>it.q.id));
+      const pool=poolOf(bp.th?{...bp,hk:0}:bp,'tln'),used=new Set(items.map(it=>it.q.id));
       v.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));
       chName=bp.chName;info={title:(bp.tn||kind==='tn'?'Đề ':'Đề kiểm tra ')+bp.short.charAt(0).toLowerCase()+bp.short.slice(1),sub:bp.mon,code:v.code,base:code};
     }
@@ -77,15 +78,14 @@ function qzBuild(P){
   const practice=P.get('luyen')==='1',time=practice?0:Math.min(180,Math.max(0,+P.get('t')||0));
   const gm=(P.get('gs')||'').match(/^[\w-]{20,120}$/);
   const mdOk=/^\d{4}-\d\d-\d\d$/.test(P.get('md')||'')?P.get('md'):'';
-  const tag=`${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
+  const tag=`${MON.ev}${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
   return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI};
 }
 /* câu khác cùng dạng (chế độ luyện tập): sinh lại từ đúng dạng câu đó với hạt giống mới */
 function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
 function qzRegen(it,seed){
   const t=T[it.kind]&&T[it.kind][it.q.id];if(!t)return null;
-  let q=t.gen(new RNG(seed));
-  if(QZ.m.tn4&&it.kind==='tln')for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=t.gen(new RNG(seed+'|re'+k));
+  const q=QZ.m.tn4&&it.kind==='tln'?genO4(QZ.m.tn4,k=>t.gen(new RNG(k<0?seed:seed+'|re'+k))):t.gen(new RNG(seed));
   q.id=t.id;q.ch=t.ch;q.lv=t.lv;if(t.les)q.les=t.les;return q;
 }
 function qzApplyReps(){
@@ -137,19 +137,19 @@ function qzScore(){
 
 /* ---------- Đếm lượt dùng (không gửi họ tên, bài làm) và lịch sử làm bài trên máy ---------- */
 function qzTrack(n,once){if(QZ.view&&!/^gv-/.test(n))return;if(once){QZ.once=QZ.once||{};if(QZ.once[n])return;QZ.once[n]=1}if(typeof trackEv==='function')trackEv(`${n}/${QZ.m.tag}`)}
-function qzHist(){try{const L=JSON.parse(localStorage.getItem('xdt-hist')||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
+function qzHist(){try{const L=JSON.parse(localStorage.getItem('xdt-hist'+MON.ls)||'[]');return Array.isArray(L)?L:[]}catch(e){return[]}}
 function qzHistPut(extra){
   if(QZ.view)return;
   try{const m=QZ.m,L=qzHist().filter(x=>x.k!==m.key);
     L.unshift(Object.assign({k:m.key,q:location.search,t:m.info.title,s:m.info.sub,c:m.info.code,p:m.practice?1:0,at:Date.now()},extra));
-    localStorage.setItem('xdt-hist',JSON.stringify(L.slice(0,12)))}catch(e){}
+    localStorage.setItem('xdt-hist'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
   if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
 function qzHistDone(){const S=qzScore();qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:r2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
 
 /* ---------- Giao diện học sinh ---------- */
 const QZ={};
-function qzStoreKey(){return 'xdt-lam:'+QZ.m.key}
+function qzStoreKey(){return 'xdt-lam'+MON.ls+':'+QZ.m.key}
 function qzLoad(){try{return JSON.parse(localStorage.getItem(qzStoreKey())||'null')}catch(e){return null}}
 function qzSave(){if(QZ.view)return;try{localStorage.setItem(qzStoreKey(),JSON.stringify(QZ.s))}catch(e){}}
 function qzNewState(nm){return Object.assign({ans:{},start:Date.now(),chk:{},rep:{},tick:{},aid:Date.now().toString(36)+Math.random().toString(36).slice(2,7)},nm||{})}
@@ -161,7 +161,9 @@ function qzPartsOf(items){
 }
 function qzPartTitle(p){
   if(p.k==='tlg')return['Tự luận',QZ.m.sol?'Em làm các câu này ra giấy. Nộp bài xong, em tự chấm theo hướng dẫn chấm bằng cách đánh dấu từng bước em làm đúng.':'Em làm các câu này ra giấy và nộp cho thầy cô chấm. Điểm online chưa tính phần này.'];
-  if(p.k==='tl')return['Trả lời ngắn (thay cho phần tự luận)','Mỗi câu thay một câu tự luận của đề in, cùng chương, cùng mức độ và cùng số điểm. Gõ đáp số; số thập phân dùng dấu phẩy hoặc dấu chấm đều được.'];
+  /* học sinh tự luyện, 5 câu mỗi ngày: không có đề in nào trong tay, nên không nhắc "đề in" */
+  if(p.k==='tl')return QZ.m.tu||QZ.m.md?['Trả lời ngắn (thay cho câu tự luận)','Mỗi câu thay cho một câu tự luận cùng chương, cùng mức độ và cùng số điểm, để em gõ đáp số và được chấm ngay. Số thập phân dùng dấu phẩy hoặc dấu chấm đều được.']
+    :['Trả lời ngắn (thay cho phần tự luận)','Mỗi câu thay một câu tự luận của đề in, cùng chương, cùng mức độ và cùng số điểm. Gõ đáp số; số thập phân dùng dấu phẩy hoặc dấu chấm đều được.'];
   if(p.k==='nlc')return[KIND_NAME.nlc,'Chạm vào phương án em chọn.'];
   if(p.k==='ds')return[KIND_NAME.ds,'Với mỗi ý a), b), c), d), chọn Đúng hoặc Sai.'];
   return[KIND_NAME.tln,'Gõ đáp số; số thập phân dùng dấu phẩy hoặc dấu chấm đều được.'];
@@ -169,7 +171,8 @@ function qzPartTitle(p){
 /* đề bài câu tự luận: tách phần dẫn chung nếu ý a) mở đầu bằng đoạn chung */
 function qzTLStem(q){
   const sp=q.parts.length>1&&q.parts[0].html.includes('<br>')?q.parts[0].html.split('<br>'):null;
-  return{lead:sp?sp[0]:'',parts:q.parts.map((p,j)=>j===0&&sp?sp.slice(1).join('<br>'):p.html)};
+  const bo=h=>h.replace(/(<br>…+)+(?=<|$)/g,'');   /* đề tiểu học: bỏ các dòng chấm để viết trên giấy */
+  return{lead:sp?sp[0]:'',parts:q.parts.map((p,j)=>bo(j===0&&sp?'<br>'+sp.slice(1).join('<br>'):p.html).replace(/^<br>/,''))};
 }
 function qzTLBody(q,withPts){
   const s=qzTLStem(q);
@@ -187,7 +190,8 @@ function qzQuestionHTML(it,i,ro){
     const arr=a||[];
     h+=`<ol class="qzys">${q.items.map((x,j)=>`<li><div class="qzy"><b>${'abcd'[j]})</b> ${x.text}</div><div class="qztf" role="radiogroup" aria-label="Ý ${'abcd'[j]}"><button type="button" class="qzb${arr[j]===true?' on':''}" data-j="${j}" data-v="1" aria-pressed="${arr[j]===true}"${ro?' disabled':''}>Đúng</button><button type="button" class="qzb${arr[j]===false?' on':''}" data-j="${j}" data-v="0" aria-pressed="${arr[j]===false}"${ro?' disabled':''}>Sai</button></div></li>`).join('')}</ol>`;
   }else if(it.kind==='tln'){
-    h+=`<label class="qzin"><span>Đáp số</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${a!=null?esc(a):''}" data-i="${i}"${ro?' disabled':''}>${q.unit?`<em>${UNIT_TXT(q.unit).trim()}</em>`:''}</label>`;
+    /* bàn phím số trên iPhone (inputmode=decimal) không có dấu trừ: nút ± cạnh ô để gõ được đáp số âm */
+    h+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label class="qzin"><span>Đáp số</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${a!=null?esc(a):''}" data-i="${i}"${ro?' disabled':''}>${q.unit?`<em>${UNIT_TXT(q.unit).trim()}</em>`:''}</label>${ro?'':`<button type="button" class="qzb qzsgn" data-sgn="${i}" style="flex:0 0 auto;min-width:44px" aria-label="Đổi dấu đáp số câu ${i+1} (âm, dương)">±</button>`}</div>`;
   }
   if(QZ.m.practice&&!ro)h+=`<div class="qzact"><button type="button" class="btn sm" data-act="chk">${it.kind==='tl'?'Làm xong, xem hướng dẫn chấm':'Kiểm tra'}</button></div>`;
   return h+'</section>';
@@ -225,7 +229,7 @@ function qzBugUrl(it,i){
   const q=new URLSearchParams({usp:'pp_url'});if(SITE_CFG.formInfo)q.set(SITE_CFG.formInfo,info);
   return SITE_CFG.form+'?'+q.toString();
 }
-function qzBugLink(it,i){const u=qzBugUrl(it,i);return u?`<p class="qzbugp noprint"><a class="qzbug" href="${esc(u)}" target="_blank" rel="noopener">Báo câu này sai</a></p>`:''}
+function qzBugLink(it,i){const u=qzBugUrl(it,i);return u?`<p class="qzbugp noprint"><a class="qzbug" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Báo câu ${i+1} sai (mở tab mới)">Báo câu này sai</a></p>`:''}
 function qzTLLive(it,i){   /* chế độ luyện tập: câu tự luận đã xem hướng dẫn chấm vẫn có nút câu khác */
   return qzCanRegen(it)?`<div class="qzact"><button type="button" class="btn alt sm" data-act="new">Làm câu khác cùng dạng</button></div>`:'';
 }
@@ -241,6 +245,9 @@ function qzClock(){
   const el=document.getElementById('qzTime');if(!el||!QZ.m.time||QZ.s.done)return;
   const left=Math.max(0,QZ.s.start+QZ.m.time*60000-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
   el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;el.classList.toggle('low',left<5*60000);
+  /* trình đọc màn hình không đọc đồng hồ (aria-live tắt để khỏi đọc mỗi giây): báo một lần lúc còn 5 phút và 1 phút */
+  [[5,'Còn 5 phút làm bài.'],[1,'Còn 1 phút, bài sẽ tự nộp khi hết giờ.']].forEach(([mm,t])=>{const k=mm*60000;
+    if(QZ.m.time>mm&&left<k&&left>k-5000&&!(QZ.said||(QZ.said={}))[mm]){QZ.said[mm]=1;qzSay(t)}});
   if(left<=0){qzSubmit(true)}
 }
 function qzStartView(){
@@ -249,11 +256,11 @@ function qzStartView(){
   const counts=['nlc','ds','tln'].map(k=>[k,m.items.filter(it=>it.kind===k&&(m.md||!it.orig)).length]).filter(x=>x[1]);
   const tl=m.md?0:m.items.filter(it=>it.orig&&it.kind!=='tl').length,tlg=m.items.filter(it=>it.kind==='tl').length;
   const what=counts.map(([k,c])=>`${c} câu ${KIND_NAME[k].toLowerCase()}`);
-  if(tl)what.push(`${tl} câu trả lời ngắn thay cho phần tự luận của đề in`);
+  if(tl)what.push(`${tl} câu trả lời ngắn thay cho ${m.tu?'câu tự luận':'phần tự luận của đề in'}`);
   if(tlg)what.push(`${tlg} câu tự luận làm ra giấy${m.sol?', nộp xong tự chấm theo hướng dẫn chấm':''}`);
   const how=m.practice?'Làm câu nào bấm Kiểm tra câu đó để biết đúng sai và xem lời giải ngay; câu nào sai có thể làm thêm câu khác cùng dạng.':'Nộp bài là có điểm'+(m.sol?' và lời giải':'')+' ngay.';
   qzEl().innerHTML=`<div class="qzwrap">${m.tu?'<a class="qzback" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzstart">
-    <p class="qzbrand">Xưởng đề Toán · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
+    <p class="qzbrand">${MON.xuong} · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <ul class="qzfacts"><li><b>${n}</b> câu</li><li><b>${m.time?m.time+' phút':'Không giới hạn'}</b> thời gian</li><li><b>${pts(tot)}</b> điểm</li></ul>
     <p class="qzsmall">${what.join(', ')}. ${how}</p>
@@ -279,7 +286,7 @@ function qzTestView(){
   qzEl().innerHTML=prettyMath(h);window.scrollTo(0,0);
   m.items.forEach((it,i)=>{if(m.practice&&QZ.s.chk[i]&&it.kind==='tl')qzAppendTLLive(i)});
   const root=qzEl();
-  root.onclick=qzClick;root.oninput=qzInput;root.onchange=qzTick;
+  root.onclick=qzClick;root.oninput=qzInput;root.onchange=qzTick;root.onkeydown=qzKey;
   document.getElementById('qzSubmit').onclick=()=>qzSubmit(false);document.getElementById('qzSubmit2').onclick=()=>qzSubmit(false);
   const nb=document.getElementById('qzNavBtn'),nav=document.getElementById('qzNav');
   nb.onclick=()=>{nav.hidden=!nav.hidden;nb.setAttribute('aria-expanded',String(!nav.hidden))};
@@ -293,20 +300,39 @@ function qzRenderQ(i){
   const n=tmp.firstElementChild;sec.replaceWith(n);
   if(QZ.m.practice&&QZ.s.chk[i]&&it.kind==='tl')qzAppendTLLive(i);
 }
+/* đọc kết quả câu vừa kiểm tra (Đúng, Chưa đúng, điểm) cho trình đọc màn hình: vùng thông báo ẩn */
+function qzSay(t){let n=document.getElementById('qzSay');
+  if(!n){n=document.createElement('div');n.id='qzSay';n.setAttribute('role','status');n.className='noprint';
+    n.style.cssText='position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';document.body.appendChild(n)}
+  n.textContent='';setTimeout(()=>{n.textContent=t},50);
+}
 function qzClick(e){
   if(QZ.s.done)return;
   const act=e.target.closest('[data-act]');
   if(act){const sec=act.closest('.qzq'),i=+sec.dataset.i;
-    if(act.dataset.act==='chk'){qzTrack('hs-kiem-tra',1);QZ.s.chk[i]=1;qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){const b=s2.querySelector('[data-act],input[type=checkbox]');if(b)b.focus({preventScroll:true})}}
+    if(act.dataset.act==='chk'){qzTrack('hs-kiem-tra',1);QZ.s.chk[i]=1;qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){const b=s2.querySelector('[data-act],input[type=checkbox]');if(b)b.focus({preventScroll:true});qzSay(`Câu ${i+1}: ${(s2.querySelector('.qzq-h .qzp')||{}).textContent||''}`)}}
     if(act.dataset.act==='new'){qzTrack('hs-cau-khac',1);QZ.s.rep[i]=(QZ.s.rep[i]||0)+1;delete QZ.s.chk[i];delete QZ.s.ans[i];delete QZ.s.tick[i];
       try{const q=qzRegen(QZ.m.items[i],`luyen|${QZ.m.key}|${i}|${QZ.s.rep[i]}`);if(q){QZ.m.items[i].q=q;if(QZ.m.items[i].kind==='tl')QZ.m.items[i].orig=q}}catch(err){console.error(err)}
       qzSave();qzRenderQ(i);qzUpdateBar();const s2=document.getElementById('qzq'+i);if(s2){s2.scrollIntoView({block:'start'});const f=s2.querySelector('button,input');if(f)f.focus({preventScroll:true})}}
     return}
+  const sg=e.target.closest('[data-sgn]');
+  if(sg){const inp=document.querySelector(`.qzin input[data-i="${sg.dataset.sgn}"]`);if(!inp||inp.disabled)return;
+    const v=inp.value.trim().replace(/^[−–]/,'-');inp.value=v.startsWith('-')?v.slice(1):'-'+v;
+    qzInput({target:inp});inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}return}
   const o=e.target.closest('.qzo'),b=e.target.closest('.qzb');
   if(o&&!o.disabled&&!o.classList.contains('ro')){const sec=o.closest('.qzq'),i=+sec.dataset.i,j=+o.dataset.a;QZ.s.ans[i]=QZ.s.ans[i]===j?undefined:j;if(QZ.s.ans[i]===undefined)delete QZ.s.ans[i];
     sec.querySelectorAll('.qzo').forEach(x=>{const on=+x.dataset.a===QZ.s.ans[i];x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});qzSave();qzUpdateBar()}
   if(b&&!b.disabled){const sec=b.closest('.qzq'),i=+sec.dataset.i,j=+b.dataset.j,v=b.dataset.v==='1';const arr=QZ.s.ans[i]||[null,null,null,null];arr[j]=arr[j]===v?null:v;QZ.s.ans[i]=arr;
     sec.querySelectorAll(`.qzb[data-j="${j}"]`).forEach(x=>{const on=arr[j]===(x.dataset.v==='1');x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});qzSave();qzUpdateBar()}
+}
+/* Enter (nút "Đi", "Xong" trên bàn phím điện thoại) trong ô Đáp số: luyện tập thì kiểm tra câu đó,
+   làm bài thì chuyển sang ô đáp số tiếp theo, không gửi gì đi */
+function qzKey(e){
+  const t=e.target;if(e.key!=='Enter'||e.isComposing||!t.matches('.qzin input')||QZ.s.done)return;
+  e.preventDefault();const sec=t.closest('.qzq');
+  if(QZ.m.practice){const b=sec&&sec.querySelector('[data-act="chk"]');if(b&&t.value.trim())b.click();return}
+  const all=[...document.querySelectorAll('.qzin input:not([disabled])')],nx=all[all.indexOf(t)+1];
+  if(nx){nx.focus();nx.scrollIntoView({block:'center'})}else t.blur();
 }
 function qzInput(e){
   const t=e.target;if(!t.matches('.qzin input')||QZ.s.done)return;const i=+t.dataset.i;
@@ -340,7 +366,7 @@ function qzKeyTxt(it){
   if(it.kind==='ds')return it.q.items.map((x,j)=>`${'abcd'[j]}) ${x.truth?'Đ':'S'}`).join(' ');
   return fmtAns(it.q.ans)+UNIT_TXT(it.q.unit);
 }
-function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100?`Chủ đề ${c-100}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
+function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=5?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
 function qzScoreBoxHTML(){
   const m=QZ.m,S=qzScore(),parts=qzPartsOf(m.items);
   const byCh={};m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(byCh[c]=byCh[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;byCh[c].tot+=it.pts;byCh[c].n++});
@@ -360,12 +386,12 @@ function qzScoreBoxRender(){const b=document.getElementById('qzScoreBox');if(b)b
 function qzResultView(){
   const m=QZ.m,used=Math.round(((QZ.s.end||Date.now())-QZ.s.start)/60000),hasTLg=m.items.some(it=>it.kind==='tl');
   let h=`<div class="qzwrap">${m.tu?'<a class="qzback noprint" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzres">
-    <p class="qzbrand">Xưởng đề Toán · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
+    <p class="qzbrand">${MON.xuong} · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <p class="qzwho">${QZ.s.name?`Học sinh: <b>${esc(QZ.s.name)}</b>`:'Học sinh: ……………………'}${QZ.s.cls?` · Lớp <b>${esc(QZ.s.cls)}</b>`:''} · ${m.practice?'Kết thúc':'Nộp'} lúc ${new Date(QZ.s.end).toLocaleString('vi-VN')}${QZ.s.auto?' (hết giờ, tự nộp)':''} · Thời gian làm ${used<1?'dưới 1':used} phút</p>
     <div id="qzScoreBox">${qzScoreBoxHTML()}</div>
     ${hasTLg&&m.sol?`<p class="qznote noprint">Phần tự luận: em đối chiếu bài làm trên giấy với hướng dẫn chấm ở cuối trang, đánh dấu các bước em làm đúng. Điểm ở trên tự cập nhật.</p>`:''}
-    ${m.tlOrig.length?`<p class="qzsmall muted">Điểm trên là điểm của bài làm online, trong đó phần tự luận của đề in được thay bằng câu trả lời ngắn; thi thật còn chấm cả cách trình bày.</p>`:''}
+    ${m.tlOrig.length?`<p class="qzsmall muted">Điểm trên là điểm của bài làm online, trong đó ${m.tu||m.md?'các câu tự luận':'phần tự luận của đề in'} được thay bằng câu trả lời ngắn; thi thật còn chấm cả cách trình bày.</p>`:''}
     ${m.practice?`<p class="qzsmall muted">Trong chế độ luyện tập, câu em đổi sang câu khác cùng dạng được tính theo câu làm sau cùng.</p>`:''}
     ${m.gs?`<p class="qzsend" id="qzSend" role="status"></p>`:''}
     <div class="qzbtns noprint">${m.gs?`<button class="btn alt" id="qzSendBtn" type="button" hidden>Gửi lại kết quả</button>`:''}${m.practice&&Object.keys(QZ.s.chk).length<m.items.length?'<button class="btn" id="qzMore" type="button">Luyện tiếp</button>':''}<button class="btn${m.practice&&Object.keys(QZ.s.chk).length<m.items.length?' alt':''}" id="qzPrint" type="button">In / lưu PDF phiếu kết quả</button><button class="btn alt" id="qzAgain" type="button">Làm lại bài này</button><button class="btn alt" id="qzNew" type="button">Làm đề khác cùng loại</button></div>
@@ -373,10 +399,10 @@ function qzResultView(){
   if(m.sol||QZ.view){
     h+=`<h2 class="qzpart">Xem lại từng câu</h2><div class="sheet qzsheet">${m.items.map((it,i)=>qzReviewHTML(it,i,false)).join('')}</div>`;
     if(m.tlOrig.length){
-      h+=`<h2 class="qzpart">Phần tự luận trong đề in<small>Các câu dưới đây là câu tự luận gốc của đề, kèm lời giải mẫu và thang điểm. Em đọc để biết bài thi thật cần trình bày thế nào.</small></h2><div class="sheet qzsheet">`;
+      h+=`<h2 class="qzpart">${m.tu||m.md?'Câu tự luận gốc':'Phần tự luận trong đề in'}<small>Các câu dưới đây là câu tự luận gốc của đề, kèm lời giải mẫu và thang điểm. Em đọc để biết bài thi thật cần trình bày thế nào.</small></h2><div class="sheet qzsheet">`;
       m.tlOrig.forEach((q,k)=>{const s=qzTLStem(q);
         h+=`<section class="qzq rv"><div class="qzq-h"><span class="qzn">Câu tự luận ${k+1}</span><span class="qzp">${pts(qPts(q))} điểm</span></div>${s.lead?`<div class="qzs">${s.lead}</div>`:''}`;
-        q.parts.forEach((p,j)=>{h+=`<div class="qzs">${q.parts.length>1?`<b>${'abc'[j]})</b> `:''}${s.parts[j]}</div><div class="qzwhy"><b>Lời giải${q.parts.length>1?' '+'abc'[j]+')':''} (${pts(p.pts)} điểm).</b> ${q.sol[j]}</div>`});
+        q.parts.forEach((p,j)=>{h+=`<div class="qzs">${q.parts.length>1?`<b>${'abcd'[j]})</b> `:''}${s.parts[j]}</div><div class="qzwhy"><b>Lời giải${q.parts.length>1?' '+'abcd'[j]+')':''} (${pts(p.pts)} điểm).</b> ${q.sol[j]}</div>`});
         h+='</section>'});
       h+='</div>';
     }
@@ -462,7 +488,7 @@ function qzInit(){
 function qzGsGet(){try{return localStorage.getItem('xdt-gs')||''}catch(e){return''}}
 function qzShareOpen(){
   const dlg=document.getElementById('qzShare');
-  const defT=state.mode==='ws'?0:(isVao10()&&state.time===90?120:state.time);
+  const defT=state.mode==='ws'?0:(isTH()?thTime(BLUEPRINT[state.term]):isVao10()&&state.time===90?120:state.time);
   dlg.querySelector('#qzT').value=String(defT);
   dlg.querySelector('#qzMix').closest('label').hidden=state.mode==='ws'||isV10();
   let hasTL=false;try{hasTL=qzBuild(qzLinkParams({time:0,sol:true})).items.some(it=>it.orig)}catch(e){}

@@ -12,16 +12,21 @@
    5. Không có số thập phân viết kiểu máy tính (2.5, 50.00000000000023) trong đề, phương án, ý đúng/sai.
    Chạy: node tools/kiem-tra-dap-an.js [N] [lớp]   (sau src/build.sh). Thoát mã 1 nếu có lỗi. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
-vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src/core.js'),'utf8')+';globalThis.__a={T,RNG,fmt,fmtAns};');
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src',process.env.CORE||'core.js'),'utf8')+';globalThis.__a={T,RNG,fmt,fmtAns};');
 const {T,RNG,fmtAns}=globalThis.__a,N=+process.argv[2]||150,ONLY=process.argv[3];
 const fmt0=globalThis.__a.fmt;
 /* Các dạng cố ý có phương án cùng giá trị nhưng khác cách viết: bài quy tròn (7,590 khác 7,59 vì cho biết độ chính xác),
    bài hỏi cách viết (phân tích ra thừa số nguyên tố: 2·45 không phải; kí hiệu khoa học: 51·10⁵ không đúng dạng a·10ᵐ) */
-const SAME_VALUE_OK=new Set(['k10-12-prec','k10-12-round','m6g-30-dec','m6f-10-fix','k11p-18-sci']);
+const SAME_VALUE_OK=new Set(['k10-12-prec','k10-12-round','m6g-30-dec','m6f-10-fix','k11p-18-sci',
+  /* lớp 2: chọn đơn vị đo phù hợp (3 m, 3 km, 3 cm); hỏi cách viết thành phép nhân, không hỏi giá trị */
+  'th2-57-uoc','th2-37-sai',
+  /* lớp 3 – 5: chọn đơn vị đo phù hợp (50 g, 50 kg); kí hiệu đơn vị; hỏi dạng viết: phân số tối giản, phân số thập phân */
+  'th3-30-vat','th3-31-vat','th3-51-doc','th4-7-ki','th4-17-vat','th5-15-vat','th5-46-chon','th5-47-chon','th4-56-tg','th5-4-la']);
 
 /* ---- HTML → chữ thường; phân số giữ ngoặc để tính ---- */
 function plain(h,forEval){
-  let s=String(h==null?'':h).replace(/<svg[\s\S]*?<\/svg>/g,' ');
+  /* hình vẽ: thay bằng mã băm để phương án là hình khác nhau thì chữ cũng khác nhau */
+  let s=String(h==null?'':h).replace(/<svg[\s\S]*?<\/svg>/g,m=>{if(forEval)return ' ';let x=5381;for(let i=0;i<m.length;i++)x=(x*33^m.charCodeAt(i))>>>0;return ' [hình '+x.toString(36)+'] '});
   s=s.replace(/<span class="fr"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/g,forEval?'(($1)/($2))':'[$1]/[$2]');
   if(forEval)s=s.replace(/(\d)\(\(/g,'$1+(('); /* hỗn số 3 2/5 */
   return s.replace(/<sup>([\s\S]*?)<\/sup>/g,'^($1)').replace(/<sub>([\s\S]*?)<\/sub>/g,'_$1').replace(/<\/?[a-zA-Z][^>]*>/g,'')
@@ -65,7 +70,7 @@ for(const kind of ['nlc','ds','tln'])for(const id in T[kind]){const t=T[kind][id
     const vis=kind==='nlc'?[q.stem,q.opts[q.ans]]:kind==='ds'?[q.stem,...q.items.filter(i=>i.truth).map(i=>i.text)]:[q.stem];
     const all=kind==='nlc'?[q.stem,...q.opts]:kind==='ds'?[q.stem,...q.items.map(i=>i.text)]:[q.stem];
     /* 5 */ const raw=all.map(x=>plain(x)).join(' ¦ ');
-    if(/\d\.\d{1,2}(?!\d)|[.,]\d*[1-9]0{6,}[1-9]|[1-9][.,]0{6,}[1-9]|\d[.,]\d*9{6,}/.test(raw.replace(/\d+\.\d+\.\d+/g,'')))bad(id,'số viết kiểu máy tính (dấu chấm thập phân hoặc quá nhiều chữ số)',raw.slice(0,200));
+    if(/\d\.\d{1,2}(?!\d)|[.,]\d*[1-9]0{6,}[1-9]|[1-9][.,]0{6,}[1-9]|\d[.,]\d*9{6,}/.test(raw.replace(/\d+\.\d+\.\d+|_\d+/g,'')))bad(id,'số viết kiểu máy tính (dấu chấm thập phân hoặc quá nhiều chữ số)',raw.slice(0,200));
     /* 3 */ if(hidden.length){const V=vis.map(x=>plain(x)).join(' ¦ ');const h=hidden.filter(x=>!exact.has(x)&&shows(V,x));if(h.length)bad(id,'số bị làm tròn hiện trong đề/đáp án: '+h[0],V.slice(0,200))}
     if(kind==='nlc'){
       /* 1 */ if(!SAME_VALUE_OK.has(id)){const ps=q.opts.map(o=>plain(o,true).match(/^([a-zA-Z]\s*=\s*)/));const pre=ps.every(m=>m&&m[1]===ps[0][1])?ps[0][1]:'';

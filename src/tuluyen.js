@@ -12,7 +12,7 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
 let TU={};
 function tuLoad(){let o={};try{o=JSON.parse(localStorage.getItem(TU_KEY)||'{}')||{}}catch(e){}
   TU=Object.assign({g:9,what:'bai',les:{},n:10,d:'chuan',mode:'luyen',tl:'tln',k:'gk1',s:'chuan'},o);
-  if(!(TU.g>=6&&TU.g<=12))TU.g=9}
+  if(!(TU.g>=1&&TU.g<=12))TU.g=9}
 function tuSave(){try{localStorage.setItem(TU_KEY,JSON.stringify(TU))}catch(e){}}
 function tuHasTN(g){return g===9||g===12}
 function tuTerms(g){return Object.keys(TU_KT).filter(k=>termOK(termOf(g,k)))}
@@ -23,7 +23,7 @@ function tuParams(){
   if(TU.what==='bai'){const les=tuLes(g);if(!les.length)return null;
     P.set('m','ws');P.set('g',g);P.set('les',les.join('.'));P.set('n',TU.n);P.set('wk','mix');time=TU.n*3;hasTL=!(g===12&&les.every(n=>n>100))}
   else if(TU.what==='tn'&&tuHasTN(g)){P.set('g',g);P.set('k','tn');const s=g===9?TU.s:'chuan';P.set('s',s);time=g===9?120:90;hasTL=g===9&&s!=='mc40'}
-  else{const ks=tuTerms(g),k=ks.includes(TU.k)?TU.k:ks[0];P.set('g',g);P.set('k',k);P.set('s','chuan')}
+  else{const ks=tuTerms(g),k=ks.includes(TU.k)?TU.k:ks[0];P.set('g',g);P.set('k',k);P.set('s','chuan');if(g<=5)time=g===1?35:40}
   P.set('d',TU.d);P.set('c',String(100+Math.floor(Math.random()*900)));
   if(TU.mode==='luyen')P.set('luyen','1');else P.set('t',time);
   P.set('sol','1');if(hasTL&&TU.tl==='g')P.set('tl','g');
@@ -38,7 +38,7 @@ function tuCards(name,opts,val){
 function tuLesBox(){
   const g=TU.g,L=wsLessons(g),sel=new Set(tuLes(g)),names=WS_CH_NAMES[g]||{},chs=[...new Set(L.map(l=>l.ch))];
   return`<div class="tules">${chs.map(c=>{const ls=L.filter(l=>l.ch===c),on=ls.some(l=>sel.has(l.n));
-    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp theo chuyên đề':`Chương ${ROM10[c]}. ${esc(names[c]||'')}`}${on?` <span class="tucnt">${ls.filter(l=>sel.has(l.n)).length} bài</span>`:''}</summary>${ls.map(l=>`<label><input type="checkbox" name="les" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)}</span></label>`).join('')}</details>`}).join('')}</div>`;
+    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp theo chuyên đề':`${g<=5?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c]||'')}`}${on?` <span class="tucnt">${ls.filter(l=>sel.has(l.n)).length} bài</span>`:''}</summary>${ls.map(l=>`<label><input type="checkbox" name="les" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)}</span></label>`).join('')}</details>`}).join('')}</div>`;
 }
 function tuHistHTML(){
   const L=qzHist();if(!L.length)return'';
@@ -58,7 +58,7 @@ function tuRender(){
   if(TU.what==='bai'){const nSel=tuLes(g).length;
     body=`<div class="tuf"><span class="tul" id="tuLesL">Chọn bài${nSel?` (đã chọn ${nSel})`:''}</span>${tuLesBox()}</div>
       <div class="tuf"><span class="tul">Số câu</span>${tuSeg('n',[[10,'10 câu'],[15,'15 câu'],[20,'20 câu']],TU.n)}</div>`}
-  else if(TU.what==='kt')body=`<div class="tuf"><span class="tul">Kì kiểm tra</span>${tuSeg('k',Object.keys(TU_KT).map(k=>[k,TU_KT[k],!ks.includes(k)]),TU.k)}</div>`;
+  else if(TU.what==='kt')body=`<div class="tuf"><span class="tul">Kì kiểm tra</span>${tuSeg('k',Object.keys(TU_KT).map(k=>[k,g<=5&&k==='ck2'?'Cuối năm':TU_KT[k],!ks.includes(k)]),TU.k)}</div>`;
   else if(g===9)body=`<div class="tuf"><span class="tul">Hình thức đề</span>${tuCards('s',TU_V10,TU.s)}</div>`;
   const P=tuParams(),showTL=P?!(P.get('k')==='tn'&&(g===12||P.get('s')==='mc40'))&&!(g===12&&TU.what==='bai'&&tuLes(g).every(n=>n>100)):true;
   root.innerHTML=`<div class="qzwrap tuwrap">
@@ -67,7 +67,7 @@ function tuRender(){
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp và nội dung rồi làm ngay trên điện thoại hoặc máy tính. Làm câu nào biết đúng sai câu đó, có lời giải từng câu. Không cần tài khoản.</p>
       <p class="qznote">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>
-      <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
+      <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
       <div class="tuf"><span class="tul">Em muốn luyện</span>${tuCards('what',whats,TU.what)}</div>
       ${body}
       <div class="tuf"><span class="tul">Mức độ</span>${tuSeg('d',[['co_ban','Cơ bản'],['chuan','Chuẩn'],['nang_cao','Nâng cao']],TU.d)}</div>
@@ -76,10 +76,14 @@ function tuRender(){
       <p class="qzerr" id="tuErr" role="alert" hidden>Em chọn ít nhất một bài học nhé.</p>
       <div class="qzbtns"><button type="button" class="btn tugo" id="tuGo">Bắt đầu</button></div>
       <p class="qzsmall muted">Mỗi lần bấm Bắt đầu là một bộ câu hỏi mới. Bài làm và lịch sử chỉ lưu trên máy này.</p>
+      ${g===9||g===12?`<p class="qzsmall">Muốn có thêm phiếu in ra giấy, có lời giải chi tiết? Xem <a href="ban-phieu.html#toan-${g}">phiếu ôn thi ${g===9?'vào lớp 10':'tốt nghiệp THPT'} có lời giải</a>.</p>`:''}
     </div>
     ${tuHistHTML()}
   </div>`;
   document.title='Tự luyện Toán – Xưởng đề Toán';
+  /* gắn tên nhóm (Lớp, Em muốn luyện, Mức độ…) cho từng nhóm lựa chọn để trình đọc màn hình đọc được */
+  root.querySelectorAll('.tuf').forEach((f,k)=>{const l=f.querySelector('.tul'),g=f.querySelector('[role="radiogroup"],.tules');if(!l||!g)return;
+    if(!l.id)l.id='tuL'+k;if(!g.getAttribute('role'))g.setAttribute('role','group');g.setAttribute('aria-labelledby',l.id)});
 }
 function tuInit(){
   const Q=new URLSearchParams(location.search);if(Q.get('tuluyen')!=='1')return false;
@@ -97,7 +101,7 @@ function tuInit(){
     if(e.target.id==='tuGo'){const P=tuParams();if(!P){const er=document.getElementById('tuErr');er.hidden=false;er.scrollIntoView({block:'center'});return}
       if(typeof trackEv==='function')trackEv(`tu-luyen-bat-dau/${TU.mode}-${TU.g}-${TU.what==='kt'?P.get('k'):TU.what}${P.get('tl')?'-tlg':''}`);
       location.search=P.toString()}
-    if(e.target.id==='tuClr'){try{localStorage.removeItem('xdt-hist')}catch(_){}const h=document.querySelector('.tuhist');if(h)h.remove()}
+    if(e.target.id==='tuClr'){if(!confirm('Xoá danh sách bài em đã làm gần đây trên máy này? Không lấy lại được.'))return;try{localStorage.removeItem('xdt-hist')}catch(_){}const h=document.querySelector('.tuhist');if(h)h.remove()}
   });
   return true;
 }
