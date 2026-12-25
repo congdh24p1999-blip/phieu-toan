@@ -57,6 +57,10 @@ Trang `de-on-vao-10.html` do `sitegen.py` dựng từ `../de-on-vao-10/ds.json`:
 | `mon-pham-vi.js`, `../tools/kiem-tra-pham-vi.js` | Trang Vật lí, Hoá học: đề theo phạm vi bài tự chọn (từ Bài a đến Bài b). Mỗi phạm vi là một mã kì riêng, ví dụ `11gk1@1-6`; trong link ghi `bk=1-6`. Bộ kiểm tra chạy với `CORE=core-ly.js` hoặc `CORE=core-hoa.js` |
 | `hoa/hoa-khung.js`, `hoa/hoa-yccd.js` | Khung đề Hoá học (`6gk1` … `12ck2`) và yêu cầu cần đạt theo bài |
 | `../tools/kiem-tra-hoa.js` | Kiểm tra riêng cho Hoá: phương trình cân bằng nguyên tố và điện tích (phương trình viết bằng `-->` thì bỏ qua), số dạng tối thiểu mỗi bài. Các bộ kiểm tra chung chạy với `CORE=core-hoa.js` |
+| `sinh/sinh-nen.js`, `sinh/sinh6*.js` … `sinh/sinh9*.js`, `sinh/sinh-yccd.js` | Phần Sinh học của Khoa học tự nhiên 6 (Bài 18 – 39), 7 (Bài 21 – 42), 8 (Bài 30 – 47), 9 (Bài 36 – 51): dạng câu mã `s<lớp>-<bài>-…`, cách khai báo như `mon-nen.js`, và yêu cầu cần đạt. Chỉ dùng ở trang Khoa học tự nhiên |
+| `khtn/khtn-nen.js`, `khtn/khtn-khung.js`, `khtn/khtn-ui.js` | Trang Khoa học tự nhiên 6 – 9 (`../khoa-hoc-tu-nhien.html`): bài nào thuộc phân môn nào (`khPM`), phạm vi từng kì khi dạy song song, nối tiếp (`KH_KI`), chia số câu và điểm theo số bài của mỗi phân môn (`pvBp`), cấu trúc `ds3`, ô “Phạm vi bài”. Mã phạm vi: `L8-14.H1-4.S21-33` |
+| `../tools/ghep-khtn.js` | Ghép trang Khoa học tự nhiên từ `ly/`, `hoa/` (lớp 6 – 9) và `sinh/`; ra `core-khtn.js`. Mỗi phân môn nằm trong một hàm riêng nên tên trùng nhau không va chạm; kí hiệu Lí, Hoá khai báo ở file lớp 10 – 12 được tự kéo sang |
+| `../tools/kiem-tra-khtn.js`, `../tools/thu-khtn.js` | `kiem-tra-khtn.js [N] [lớp]`: đề ở mọi phạm vi có đúng bài, đủ điểm, điểm mỗi phân môn sát tỉ lệ số bài; phiếu từng bài. `thu-khtn.js [lớp]`: thử giao diện, in, Word, làm online |
 | `core1.js`, `core2.js` | Hàm dùng chung (số, đa thức, định dạng), Toán 8 học kì I |
 | `core11*.js` | Toán 11 (`core11k.js`: câu vận dụng cao bổ sung) |
 | `core12a.js` … `core12e.js` | Toán 12 học kì I (a: Bài 1–2 và hàm vẽ đồ thị, bảng biến thiên; b: Bài 3–5; c: Chương II vectơ, toạ độ; d: Chương III; e: dạng bổ sung) |

@@ -237,7 +237,7 @@ function mixPool(bp,kind){
   if(!MIX_CACHE[ck]){MIX_CACHE[ck]=[];for(const [top,L] of Object.entries(bp.mix))for(const t of Object.values(T[kind]))if(!TN_EXCL.has(t.id)&&!t.mxo&&L.some(([g,ch])=>(t.g||8)===g&&t.ch===ch))MIX_CACHE[ck].push({...t,ch:+top})}
   return MIX_CACHE[ck].filter(t=>!t.ext||extOK());
 }
-const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK())&&(!bp.pv||pvCo(bp,t)));
+const poolOf=(bp,kind)=>bp.mix?mixPool(bp,kind):tLop(kind,bp.grade).filter(t=>(!t.mxo||bp.mx)&&(!t.hk||!bp.hk||t.hk===bp.hk)&&!(bp.excl&&bp.excl.includes(t.sec))&&(!t.ext||extOK())&&(!(bp.pv||bp.chia)||pvCo(bp,t)));
 /* Chia n câu cho các chương theo tỉ trọng, không vượt số dạng câu khác nhau của chương nếu còn chỗ ở chương khác. */
 function apportion(n,w,cap){
   const chs=Object.keys(cap).map(Number).filter(c=>cap[c]>0),out={};
@@ -262,7 +262,7 @@ const BP_CACHE={};
 /* Bản thiết kế đề theo cấu trúc đã chọn. Cấu trúc mặc định trả về đúng bản gốc, nên đề cũ không đổi. */
 function bpOf(term,st){
   const base=BLUEPRINT[term],s=st||STRUCTS.chuan,sk=structKey(s);
-  if(base.pv)return pvBp(base,s);   /* phạm vi bài tự chọn (trang Vật lí, Hoá học): mon-pham-vi.js */
+  if(base.pv||base.chia)return pvBp(base,s);   /* phạm vi bài tự chọn (trang Vật lí, Hoá học): mon-pham-vi.js; đề ba phân môn (chia): khtn/khtn-khung.js */
   const fx=base.fixed&&base.fixed[sk];
   if((sk===DEF_SK&&!fx)||base.tn||base.th)return base;
   const ck=term+'|'+sk;if(BP_CACHE[ck])return BP_CACHE[ck];

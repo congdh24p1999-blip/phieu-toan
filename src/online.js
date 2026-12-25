@@ -58,7 +58,7 @@ function qzBuild(P){
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
-    const kind=P.get('k')||'gk1',bk=/^(\d+)-(\d+)$/.exec(MON.ls&&P.get('bk')||''),term=bk?pvTerm(termOf(g,kind),+bk[1],+bk[2]):termOf(g,kind),s=P.get('s')||'chuan';
+    const kind=P.get('k')||'gk1',bk=MON.ls&&pvDoc(P.get('bk')),term=bk?pvTerm(termOf(g,kind),...bk):termOf(g,kind),s=P.get('s')||'chuan';
     if(g===9&&kind==='tn'&&V10LAYOUT[s]){
       const ex=buildV10(code,diff,s),bp=v10BP(),pool=poolOf(BLUEPRINT['9tn'],'tln'),used=new Set();
       ex.tl.forEach((q,i)=>addTL(q,i,pool,used,qPts(q)));

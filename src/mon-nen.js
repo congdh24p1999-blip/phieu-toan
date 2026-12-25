@@ -21,7 +21,7 @@ const so=x=>{const t=+(+x).toPrecision(9);let s=String(Math.abs(t));if(/e/.test(
 const lam=(x,n)=>{const p=10**n;return Math.round((x+Number.EPSILON*Math.sign(x))*p)/p};
 const mu10=(a,n)=>`${a===1?'':so(a)+'·'}10${sup(n<0?MINUS+(-n):n)}`;
 const gan=(a,b,e=1e-6)=>Math.abs(a-b)<=e*Math.max(1e-12,Math.abs(a),Math.abs(b));
-const hoa1=s=>/^pH\b/.test(s)?s:s.charAt(0).toUpperCase()+s.slice(1);
+const hoa1=s=>/^(pH|[mrt]RNA)\b/.test(s)?s:s.charAt(0).toUpperCase()+s.slice(1);
 const DV=(x,u)=>so(x)+(u?(u==='°'||u==='%'||u[0]==='·'?'':' ')+u:'');
 const sub=s=>`<sub>${s}</sub>`;
 const mu=n=>'10'+sup(n<0?MINUS+(-n):n);
