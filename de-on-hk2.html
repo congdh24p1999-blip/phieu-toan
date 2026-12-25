@@ -559,6 +559,7 @@ ul.plain li{max-width:66ch}
     <a href="de-on-hk1.html">Đề ôn thi học kì I</a>
     <a href="de-on-hk2.html">Đề ôn thi học kì II</a>
     <a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a>
+    <a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a>
     <a href="ban-phieu.html">Phiếu ôn thi có lời giải</a>
     <a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a>
     <a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a>
@@ -577,9 +578,9 @@ ul.plain li{max-width:66ch}
   s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;
-    var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn)\/(?:Toan(\d+)_)?.*\.(pdf|docx|zip)$/.exec(h);if(!m)return;
-    var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn'}[m[1]];
-    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||12)+'-'+ki,title:loai,event:true})}catch(_){}
+    var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn|vao-10)\/(?:Toan(\d+)_)?.*\.(pdf|docx|zip)$/.exec(h);if(!m)return;
+    var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn','vao-10':'tn'}[m[1]];
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||(m[1]==='vao-10'?9:12))+'-'+ki,title:loai,event:true})}catch(_){}
   });
 })();
 </script>

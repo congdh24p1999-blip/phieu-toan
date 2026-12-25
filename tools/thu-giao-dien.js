@@ -122,7 +122,6 @@ async function word(pg,id,label){
     const ROOT=path.resolve(__dirname,'..');
     for(const g of [1,2,3,4,5,6,7,8,9,10,11,12]){await setRadio(p,'grade',g);for(const t of ['ck1','ck2','tn']){if(!await setRadio(p,'term',t))continue;await p.waitForTimeout(120);
       const L=await p.evaluate(()=>{const e=document.querySelector('#boDe');return e.hidden?null:[...e.querySelectorAll('a')].map(a=>a.getAttribute('href'))});
-      if(t==='tn'&&g===9){if(L)fail('lối tắt không nên hiện ở đề vào 10');continue}
       if(!L||L.length!==2){fail(`lối tắt lớp ${g} ${t}: thiếu`);continue}
       if(!fs.existsSync(path.join(ROOT,L[0])))fail(`lối tắt lớp ${g} ${t}: không có ${L[0]}`);
       const [h,n]=L[1].split('#'),s=fs.readFileSync(path.join(ROOT,h),'utf8');if(n&&!s.includes(`id="${n}"`))fail(`lối tắt lớp ${g} ${t}: ${L[1]} không có mục này`);}}
