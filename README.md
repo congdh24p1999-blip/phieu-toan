@@ -16,7 +16,7 @@ Trang đáp án có bảng đối chiếu mỗi câu với bài học trong SGK 
 
 Dùng ngay: https://congdh24p1999-blip.github.io/phieu-toan/
 
-- `index.html`: Xưởng đề Toán (trang chính).
+- `index.html`: trang tạo đề chung của Toán, Vật lí, Hoá học, Khoa học tự nhiên; mở môn bằng `?mon=toan|ly|hoa|khtn`, không ghi thì theo môn dùng lần trước (lần đầu là Toán). `vat-li.html`, `hoa-hoc.html`, `khoa-hoc-tu-nhien.html` là cùng trang đó mở sẵn từng môn, giữ cho link cũ và để Google, Zalo hiện đúng tên môn.
 - `can-cu.html`: Căn cứ và phương pháp (văn bản căn cứ, cách tạo và kiểm tra đề, giới hạn, nhật ký cập nhật).
 - `de-thi.html`, `phieu-lop-1.html`: chỉ chuyển hướng về trang chính, để link cũ vẫn dùng được (phiếu lớp 1 đã gỡ khỏi trang; bản cũ còn trong lịch sử git).
 - `index.html?lam=1&...`: chế độ làm bài online (đề được tạo lại từ tham số trên đường dẫn).

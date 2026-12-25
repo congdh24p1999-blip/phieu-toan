@@ -1,6 +1,6 @@
-/* Ghép trang Hoá học (../hoa-hoc.html) từ bộ máy chung của trang Toán và ngân hàng câu hỏi trong src/hoa/ (phần ghép chung ở ghep-mon.js).
-   Chạy trong build.sh, sau ghep-ly.js. Đầu ra: src/core-hoa.js (cho các bộ kiểm tra: đặt biến môi trường CORE=core-hoa.js) và hoa-hoc.html (chưa nén). */
-require('./ghep-mon.js')({
+/* Ghép phần Hoá học (../mon/hoa.js, dùng ở mọi trang và ở ../hoa-hoc.html) từ bộ máy chung của trang Toán và ngân hàng câu hỏi trong src/hoa/ (phần ghép chung ở ghep-mon.js).
+   ghep-trang.js gọi file này. Đầu ra: src/core-hoa.js (cho các bộ kiểm tra: đặt biến môi trường CORE=core-hoa.js) và mon/hoa.js. */
+module.exports=require('./ghep-mon.js')({
   ma:'hoa',thuMuc:'hoa',trang:'hoa-hoc.html',ten:'Hoá học',dai:'6 – 12',nutLop:[6,7,8,9,10,11,12],lop:[6,7,8,9,10,11,12],
   nen:['hoa-nen.js'],cuoi:['hoa-khung.js','hoa-yccd.js'],
   chuong:'WS_CH_NAMES[6]=CHH6;WS_CH_NAMES[7]=CHH7;WS_CH_NAMES[8]=CHH8;WS_CH_NAMES[9]=CHH9;WS_CH_NAMES[10]=CHH10;WS_CH_NAMES[11]=CHH11;WS_CH_NAMES[12]=CHH12;',

@@ -504,7 +504,7 @@ function qzShareUpdate(){
   if(gm||!gv){try{gv?localStorage.setItem('xdt-gs',gv):localStorage.removeItem('xdt-gs')}catch(e){}}
   $d('#qzT').disabled=practice;$d('#qzSol').disabled=practice;if(practice)$d('#qzSol').checked=true;
   const o={time:+$d('#qzT').value||0,sol:$d('#qzSol').checked,mix:$d('#qzMix').checked&&state.mode!=='ws'&&!isV10(),practice,keepTL:hasTL&&$d('#qzTL').value==='g',gs:gm?gm[1]:''};
-  const url=qzLink(o);$d('#qzLink').value=url;$d('#qzOpen').href=url.replace(QZ_BASE,location.origin+location.pathname);
+  const url=qzLink(o);$d('#qzLink').value=url;$d('#qzOpen').href=url.replace(QZ_BASE,new URL(MON.trang||(document.documentElement.dataset.mon?'./':location.pathname),location.href).href.split('?')[0]);
   try{$d('#qzQR').innerHTML=QR.svg(url,180)}catch(e){$d('#qzQR').textContent=e.message}
   const tlTxt=!hasTL?'':o.keepTL?(o.sol?' Phần tự luận giữ nguyên: học sinh làm ra giấy, nộp xong tự chấm theo hướng dẫn chấm.':' Phần tự luận giữ nguyên: học sinh làm ra giấy, nộp cho thầy cô chấm.'):' Phần tự luận được thay bằng câu trả lời ngắn cùng nội dung.';
   $d('#qzWhat').textContent=(state.mode==='ws'?`Phiếu đang xem (mã ${state.code}).`:`Đề đang xem (mã ${state.code}${isV10()?'':', mã hoán vị đầu tiên'}).`)+(practice?' Chế độ luyện tập: học sinh kiểm tra từng câu, xem lời giải ngay, làm thêm câu cùng dạng.':'')+tlTxt;

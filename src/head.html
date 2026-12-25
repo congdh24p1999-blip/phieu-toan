@@ -61,7 +61,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 .toplink:hover{text-decoration:underline}
 .toplinks{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
 .toplinks .toplink{margin-left:0}
-@media (max-width:640px){.toplinks{margin-left:0;flex-basis:100%;order:5}}
+.brand b{font-weight:inherit}
+/* thanh chọn môn, hàng đề soạn sẵn */
+.monbar{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 2px}
+.monbar a{display:grid;align-content:center;gap:1px;min-height:58px;padding:7px 14px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.25}
+.monbar b{font-family:var(--font-display);font-size:1.15rem;font-weight:700}
+.monbar small{color:var(--muted);font-size:.82rem}
+.monbar a:hover{border-color:var(--accent)}
+.monbar a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.monbar a[aria-current] small{color:inherit}
+.monbar a:focus-visible,.sanbar a:focus-visible,.toplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.monbar .ngan{display:none}
+.sanbar{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.9rem}
+.sanlb{color:var(--muted);font-weight:600;margin-right:2px}
+.sanbar a{color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:4px 13px}
+.sanbar a:hover{border-color:var(--accent);text-decoration:underline}
+body:not([data-mon=toan]) .chi-toan{display:none}
+@media (max-width:760px){.monbar{gap:6px}.monbar a{padding:7px 4px;text-align:center;min-height:54px}.monbar b{font-size:1.05rem}.monbar small{font-size:.76rem}.monbar .dai{display:none}.monbar .ngan{display:inline}.sanlb{flex-basis:100%}.sanbar a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px){.tagline{display:none}}
+/* đổi môn là tải lại cùng một trang: chuyển mờ dần cho đỡ chớp */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (max-width:640px){.toplinks{margin-left:0;flex-basis:100%}}
 
 .layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:960px){
@@ -92,6 +112,10 @@ input[type=text],input[type=number],select{width:100%;font:inherit;color:var(--i
 input:focus-visible,select:focus-visible,button:focus-visible,.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .sbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sbox[hidden]{display:none}
+.pvbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;font-size:.9rem}
+.pvbox select,.pvh select{text-overflow:ellipsis}
+.pvh{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;font-size:.9rem;margin-top:6px}
+.pvh.mo #pvBL,.pvh.mo #pvBH,.pvh.mo #pvBS{opacity:.45}
 .sbox label{display:grid;align-content:end;gap:3px;font-size:.8rem;color:var(--muted);font-weight:600}
 .hint.warn{color:#a05a00}
 .hint.warn:empty{display:none}
@@ -539,11 +563,17 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 <noscript><p class="nojs">Trang tạo đề cần bật JavaScript. Bật JavaScript trong trình duyệt rồi tải lại trang, hoặc tải đề có sẵn: <a href="de-on-hk1.html">đề ôn học kì I</a>, <a href="de-on-hk2.html">học kì II</a>, <a href="de-on-tn.html">ôn thi tốt nghiệp</a>, <a href="de-on-vao-10.html">ôn thi vào lớp 10</a>.</p></noscript>
 <div class="app">
   <header class="topbar">
-    <h1 class="brand">Xưởng <span>đề</span> Toán</h1>
+    <h1 class="brand">Xưởng <span>đề</span> <b class="tenmon">Toán</b></h1>
     <span class="sign">Thầy Công</span>
-    <nav class="toplinks" aria-label="Trang khác"><a class="toplink" href="?tuluyen=1">Học sinh tự luyện</a><a class="toplink" href="huong-dan.html">Hướng dẫn</a><a class="toplink" href="can-cu.html">Căn cứ và phương pháp</a><a class="toplink" href="de-on-hk1.html">Đề ôn thi học kì I</a><a class="toplink" href="de-on-hk2.html">Đề ôn thi học kì II</a><a class="toplink" href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a class="toplink" href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a class="toplink" href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a class="toplink" href="vat-li.html">Đề Vật lí 11</a><a class="toplink" href="khoa-hoc-tu-nhien.html">Đề Khoa học tự nhiên 6 – 9</a></nav>
+    <nav class="toplinks" aria-label="Trang khác"><a class="toplink chi-toan" href="?tuluyen=1">Học sinh tự luyện</a><a class="toplink" href="huong-dan.html">Hướng dẫn</a><a class="toplink chi-toan" href="can-cu.html">Căn cứ và phương pháp</a></nav>
+    <!-- chọn môn: cùng một trang, đổi ngân hàng câu hỏi theo ?mon= (xem mon-chon.js) -->
+    <nav class="monbar" id="monBar" aria-label="Chọn môn"><a href="./?mon=toan" data-mon="toan"><b>Toán</b><small>Lớp 1 – 12</small></a><a href="./?mon=ly" data-mon="ly"><b>Vật lí</b><small>Lớp 6 – 12</small></a><a href="./?mon=hoa" data-mon="hoa"><b>Hoá học</b><small>Lớp 6 – 12</small></a><a href="./?mon=khtn" data-mon="khtn" aria-label="Khoa học tự nhiên, lớp 6 – 9, đề chung Lí, Hoá, Sinh"><b><span class="dai">Khoa học tự nhiên</span><span class="ngan">KHTN</span></b><small>Lớp 6 – 9<span class="dai">, đề chung Lí, Hoá, Sinh</span></small></a></nav>
+    <nav class="sanbar chi-toan" aria-label="Đề ôn thi Toán soạn sẵn"><span class="sanlb">Đề ôn thi Toán soạn sẵn:</span><a href="de-on-hk1.html">Học kì I</a><a href="de-on-hk2.html">Học kì II</a><a href="de-on-vao-10.html">Vào lớp 10</a><a href="de-on-tn.html">Tốt nghiệp THPT</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a></nav>
     <p class="tagline" id="tagline">Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
   </header>
+<script>
+/*@MON-CHON@*/
+</script>
   <div class="layout">
     <aside class="panel" aria-label="Thiết lập đề">
       <section class="grp" aria-labelledby="sec1">
@@ -703,9 +733,9 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   <footer class="foot"></footer>
   <footer class="sitefoot noprint">
     <nav aria-label="Liên kết cuối trang">
-      <a href="./">Tạo đề</a><a href="./?tuluyen=1">Học sinh tự luyện</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="can-cu.html">Căn cứ và phương pháp</a><a href="de-on-hk1.html">Đề ôn thi học kì I</a><a href="de-on-hk2.html">Đề ôn thi học kì II</a><a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a><a href="can-cu.html#nhat-ky">Nhật ký cập nhật</a>
+      <a href="./?mon=toan">Đề Toán</a><a href="./?mon=ly">Đề Vật lí</a><a href="./?mon=hoa">Đề Hoá học</a><a href="./?mon=khtn">Đề Khoa học tự nhiên</a><a href="./?tuluyen=1">Học sinh tự luyện</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="can-cu.html">Căn cứ và phương pháp</a><a href="de-on-hk1.html">Đề ôn thi học kì I</a><a href="de-on-hk2.html">Đề ôn thi học kì II</a><a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a><a href="can-cu.html#nhat-ky">Nhật ký cập nhật</a>
     </nav>
-    <p class="copy">© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền. Không sao chép mã nguồn, phát hành lại khi chưa được đồng ý.</p>
+    <p class="copy">© 2026 Xưởng đề <span class="tenmon">Toán</span> · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền. Không sao chép mã nguồn, phát hành lại khi chưa được đồng ý.</p>
   </footer>
 </div>
 <div class="qzshare" id="qzShare" role="dialog" aria-modal="true" aria-labelledby="qzShareT" hidden>
@@ -739,5 +769,4 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
     </div>
   </div>
   <div id="qz" class="qz" hidden></div>
-  <footer class="qzfoot noprint"><a href="./?tuluyen=1">Tự luyện</a> · <a href="gioi-thieu.html">Giới thiệu Xưởng đề Toán</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
-<script>
+  <footer class="qzfoot noprint"><span class="chi-toan"><a href="./?tuluyen=1">Tự luyện</a> · </span><a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
