@@ -44,3 +44,10 @@ khungHoa(12,CHH12,[
   ['ck1','Chương 1 – 5 (Bài 1 – 17)',[1,2,3,4,5],[1,1,2,2,3,3,4,4,4,5,5,5],[[1,2,3],[4,5]],[[1,2],3,4,5],[[1,2],[3],[5]]],
   ['gk2','Chương 6 (Bài 18 – 23)',[6,7],[6,6,6,6,6,6,6,7,7,7,7,7],[6,7],[6,6,6,7],[[6],[6],[7]]],
   ['ck2','Chương 6, 7, 8 (Bài 18 – 30)',[6,7,8,9],[6,6,7,7,8,8,8,8,9,9,9,9],[8,9],[[6,7],8,8,9],[[6,7],[8],[9]]]]);
+/* Đề ôn thi tốt nghiệp: lớp 12 là chính như đề chính thức năm 2025, 2026; lớp 10, 11 khoảng 20% số lệnh hỏi
+   (đề minh hoạ 10%; đề năm 2026 nhiều hơn, có câu cân bằng hoá học, chuẩn độ, tổng hợp ammonia) */
+khungTN({mon:'Hoá học',cho:'Cho biết nguyên tử khối: '+['H','Li','C','N','O','F','Na','Mg','Al','P','S','Cl','K','Ca','Cr','Mn','Fe','Co','Ni','Cu','Zn','Br','Ag','Ba','Pt'].map(e=>`${e}\u00a0=\u00a0${so(NTK[e])}`).join('; ')+'.',scope:'Lớp 12 là chính (khoảng 80% số lệnh hỏi), có lớp 10 và lớp 11',boLt:['ds'],
+  chuDe:{101:'Ester – lipid. Carbohydrate',102:'Hợp chất chứa nitrogen. Polymer',103:'Pin điện và điện phân',104:'Đại cương về kim loại. Nguyên tố nhóm IA, IIA',105:'Kim loại chuyển tiếp dãy thứ nhất và phức chất',
+    106:'Cân bằng hoá học. Nitrogen – sulfur (lớp 11)',107:'Đại cương hoá học hữu cơ. Hydrocarbon, alcohol, phenol, hợp chất carbonyl, carboxylic acid (lớp 11)',108:'Cấu tạo nguyên tử, bảng tuần hoàn, liên kết, năng lượng và tốc độ phản ứng, halogen (lớp 10)'},
+  mix:{101:[[12,1],[12,2]],102:[[12,3],[12,4]],103:[[12,5]],104:[[12,6],[12,7],[12,8]],105:[[12,9]],106:[[11,1],[11,2],[11,3]],107:[[11,4],[11,5],[11,6],[11,7],[11,8],[11,9]],108:[[10,1],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[10,9],[10,10]]},
+  nlc:[101,101,101,101,102,102,102,102,103,103,104,104,104,105,105,106,107,108],ds:[[101,102],[103,104],[104,105],[101,102,106,107]],tln:[101,102,103,104,105,[106,107,108]]});

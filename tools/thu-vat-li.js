@@ -31,7 +31,7 @@ const les=(pg,l)=>pg.evaluate(l=>{document.querySelectorAll('#lesBox input').for
     for(const [ten2,x] of [['đề',r.t],['đáp án',r.k],['ma trận',r.m]]){if(/Toán|TOÁN|undefined|NaN|\[object/.test(x))fail(`${ten2} ${g}${t} ${s} ${d}: lọt "${x.match(/.{20}(Toán|TOÁN|undefined|NaN|\[object).{10}/)?.[0]}"`)}
     if(s==='chuan'){await pg.click('#tabExam');console.log('  ',g,t,s,d,await pdf(pg,`vl${g}-de-${t}-${d}`),'trang A4')}
   }
-  for(const t of ['tn'])if(await setRadio(pg,'term',t))fail('chưa có kì '+t+' mà vẫn chọn được');
+  for(const t of g<12?['tn']:[])if(await setRadio(pg,'term',t))fail('chưa có kì '+t+' mà vẫn chọn được');
   await setRadio(pg,'term','ck1');await pg.selectOption('#struct','chuan');await setRadio(pg,'diff','chuan');await pg.waitForTimeout(200);
   await word(pg,'wordExam','đề');await word(pg,'wordKey','đáp án');await word(pg,'wordMx','ma trận');
   await pg.click('#tabExam');await pg.screenshot({path:path.join(OUT,`vl${g}-de.png`)});
@@ -42,6 +42,7 @@ const les=(pg,l)=>pg.evaluate(l=>{document.querySelectorAll('#lesBox input').for
   let nt=[];for(const l of L){const n=await les(pg,l);if(n<10)fail(`phiếu bài ${l}: ${n} câu`);nt.push(await pdf(pg,`vl${g}-phieu-${l}`))}console.log('   phiếu 10 câu, số trang A4 theo bài:',nt.join(' '));
   await word(pg,'wordExam','phiếu');await word(pg,'wordKey','đáp án phiếu');await pg.screenshot({path:path.join(OUT,`vl${g}-phieu.png`)});
   }
+  await require('./thu-tot-nghiep.js')(br,'ly',fail);
   console.log('Link mở sẵn, làm bài online');
   {const u=await pg.evaluate(()=>deLink());if(!/vat-li\.html\?/.test(u))fail('link đề: '+u);
     const a=await pg.evaluate(()=>document.querySelector('#examOut').textContent.length),p=await (await br.newContext()).newPage();nghe(p);await p.goto(PAGE+u.slice(u.indexOf('?')));await p.waitForTimeout(500);
