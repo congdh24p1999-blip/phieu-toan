@@ -62,11 +62,11 @@ function tuRender(){
   else if(g===9)body=`<div class="tuf"><span class="tul">Hình thức đề</span>${tuCards('s',TU_V10,TU.s)}</div>`;
   const P=tuParams(),showTL=P?!(P.get('k')==='tn'&&(g===12||P.get('s')==='mc40'))&&!(g===12&&TU.what==='bai'&&tuLes(g).every(n=>n>100)):true;
   root.innerHTML=`<div class="qzwrap tuwrap">
-    <header class="tutop"><a class="tubrand" href="./">Xưởng <span>đề</span> Toán</a><a class="tuteach" href="./">Thầy cô tạo đề</a></header>
+    ${tuBar()}
     <div class="qzcard">
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp và nội dung rồi làm ngay trên điện thoại hoặc máy tính. Làm câu nào biết đúng sai câu đó, có lời giải từng câu. Không cần tài khoản.</p>
-      <p class="qznote">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>
+      <p class="qznote goiy">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
       <div class="tuf"><span class="tul">Em muốn luyện</span>${tuCards('what',whats,TU.what)}</div>
       ${body}
@@ -108,3 +108,5 @@ function tuInit(){
 tuInit();
 /* ở chế độ làm bài, tự luyện: tiêu đề chính là tên bài; tên trang (đang ẩn) không còn là thẻ h1 */
 if(document.body.dataset.view==='quiz'){const h=document.querySelector('h1.brand');if(h){const d=document.createElement('div');d.className=h.className;d.innerHTML=h.innerHTML;h.replaceWith(d)}}
+/* thanh đầu trang chung, đánh dấu mục Tự luyện */
+function tuBar(){const b=document.querySelector('.app .tcbar');if(!b)return'';const c=b.cloneNode(true);c.querySelectorAll('.tcnav a').forEach(a=>{a.removeAttribute('aria-current');if(/tuluyen=1/.test(a.getAttribute('href')))a.setAttribute('aria-current','page')});return c.outerHTML}

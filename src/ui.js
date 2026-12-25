@@ -439,7 +439,7 @@ function renderV10(){
   setHist('');
   setMeta(`Ôn thi vào lớp 10 · ${DIFFS[state.diff].name} · mã đề ${ex.code}`);
   setPrintTitle(`Đề ôn thi vào lớp 10 môn Toán – mã ${ex.code}`);
-  $('#tagline').textContent='Tạo đề kiểm tra Toán cấp 2, cấp 3 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
+  $('#tagline').textContent='Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.';
   const hcm=state.struct==='tlhcm';$('#structHint').textContent=(hcm?'8 bài như đề TP.HCM 2026: hàm số y = ax², Viète, thống kê – xác suất, 3 bài thực tế, hình khối, hình phẳng.':'5 bài như đề Hà Nội 2026: thống kê – xác suất, căn thức, phương trình và Viète, hình học, câu vận dụng.')+' 120 phút.';$('#structWarn').textContent='';
   $('#csBox').hidden=true;$('#struct').disabled=$('#struct').hidden=false;
   $('#noteTxt').textContent=(hcm?'Theo mẫu đề tuyển sinh lớp 10 TP.HCM 2026':'Theo mẫu đề tuyển sinh lớp 10 Hà Nội 2026')+'. Đề do máy tạo, thầy cô đọc lướt trước khi in.';

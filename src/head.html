@@ -19,32 +19,23 @@
 <meta property="og:locale" content="vi_VN">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Xưởng đề Toán", "url": "https://congdh24p1999-blip.github.io/phieu-toan/", "description": "Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án, hướng dẫn chấm, ma trận, bản đặc tả theo Công văn 7991; xuất Word, in A4; học sinh tự luyện online.", "applicationCategory": "EducationalApplication", "operatingSystem": "Mọi trình duyệt", "inLanguage": "vi", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "author": {"@type": "Person", "name": "Thầy Công", "url": "https://congdh24p1999-blip.github.io/"}}</script>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f6f5c">
+<meta name="theme-color" content="#f7f2e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<!-- chữ ký "Thầy Công": chỉ tải đúng các chữ cần dùng của phông Dancing Script -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&text=Th%E1%BA%A7y%20C%C3%B4ng&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --bg:#e7ebf0; --surface:#f8fafc; --ink:#1b2531; --muted:#586677; --line:#ccd5df;
-  --accent:#1f6f5c; --accent-soft:#dff1ec; --on-accent:#fff; --pen:#c9302c;
-  --warn-bg:#fbefd9; --warn-ink:#7a4a05;
-  --font-display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+  --bg:#f7f2e8; --surface:#fffdf8; --ink:#18161c; --muted:#5f5b63; --line:#e2d9c8;
+  --accent:#95530b; --fill:#eaa543; --on-fill:#1a1206; --ok:#1b7350; --accent-soft:#f8e8cd; --on-accent:#fff; --pen:#c2382b;
+  --warn-bg:#fbe5da; --warn-ink:#86330f;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
   --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --radius:10px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:#12171e; --surface:#1b222b; --ink:#e5eaf0; --muted:#9ba7b5; --line:#2d3743;
-    --accent:#59c2a5; --accent-soft:#183a31; --on-accent:#08241c; --pen:#ff7a70;
-    --warn-bg:#3a2c12; --warn-ink:#f3c779; color-scheme:dark;
-  }
-}
 :root[data-theme="dark"] {
-  --bg:#12171e; --surface:#1b222b; --ink:#e5eaf0; --muted:#9ba7b5; --line:#2d3743;
-  --accent:#59c2a5; --accent-soft:#183a31; --on-accent:#08241c; --pen:#ff7a70;
-  --warn-bg:#3a2c12; --warn-ink:#f3c779; color-scheme:dark;
+  --bg:#0a0e1a; --surface:#131826; --ink:#eeebe3; --muted:#a0a6b8; --line:#2a3042;
+  --accent:#f3b65b; --fill:#f3b65b; --on-fill:#1a1206; --ok:#5fd3a0; --accent-soft:#35291a; --on-accent:#1a1206; --pen:#ff7a70;
+  --warn-bg:#3a1f16; --warn-ink:#f6b89d; color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -53,15 +44,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
   padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .app{max-width:1240px;margin:0 auto;display:grid;gap:18px}
 .topbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.brand{font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1.1;margin:0;letter-spacing:-.01em}
+.brand{font-family:var(--font-display);font-weight:600;font-size:2rem;line-height:1.1;margin:0;letter-spacing:-.01em}
 .brand span{color:var(--accent)}
-.sign{font-family:"Dancing Script","Segoe Script",cursive;font-weight:700;font-size:1.7rem;line-height:1;color:var(--accent);transform:rotate(-4deg);display:inline-block}
 .tagline{margin:0;color:var(--muted);flex-basis:100%}
-.toplink{margin-left:auto;color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none}
-.toplink:hover{text-decoration:underline}
-.toplinks{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
-.toplinks .toplink{margin-left:0}
-@media (max-width:640px){.toplinks{margin-left:0;flex-basis:100%;order:5}}
+.topbar{align-items:center}
+.mon{margin-left:auto;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mon a{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:9px;color:var(--muted);font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.mon a:hover{color:var(--ink)}
+.mon a[aria-current]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--fill)}
+@media (max-width:640px){.mon{margin-left:0;flex-basis:100%;order:5}.mon a{flex:1;justify-content:center;min-height:44px}}
 
 .layout{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:960px){
@@ -72,7 +63,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 .grp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 .grp>*{min-width:0}
 .grp+.grp{border-top:1px solid var(--line);padding-top:14px}
-.sec{display:flex;align-items:center;gap:8px;margin:0;font-size:.95rem;font-weight:700;font-family:var(--font-display)}
+.sec{display:flex;align-items:center;gap:8px;margin:0;font-size:.95rem;font-weight:700}
 .sec b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-family:var(--font-body)}
 .switch .hint{display:block;margin-top:2px}
 /* min-width:0 để tên trường/phòng dài không kéo giãn cả khung chọn đề (chữ dài tự rút gọn bằng dấu …) */
@@ -110,15 +101,15 @@ body[data-mode=ws] .only-exam,body[data-mode=exam] .only-ws{display:none}
 .seg label{position:relative;min-width:0}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 
-.seg label:has(input:checked){background:var(--accent);color:var(--on-accent)}
+.seg label:has(input:checked){background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--fill)}
 .seg.dis label,.seg label.off{opacity:.4;cursor:not-allowed}
 #termSeg{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;gap:2px}
 #gradeSeg label{padding:6px 0}
 .codebox{display:grid;grid-template-columns:1fr auto;gap:8px}
-.btn{font:inherit;font-weight:700;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:10px 14px;cursor:pointer;min-height:42px}
+.btn{font:inherit;font-weight:700;border-radius:9px;border:1px solid var(--fill);background:var(--fill);color:var(--on-fill);padding:10px 14px;cursor:pointer;min-height:42px}
 .linkbtn{font:inherit;font-size:.82rem;background:none;border:0;padding:2px 0;color:var(--muted);text-decoration:underline;cursor:pointer;justify-self:start}
 .linkbtn:hover{color:var(--accent)}
-.btn.alt{background:transparent;color:var(--accent)}
+.btn.alt{background:var(--surface);border-color:var(--accent);color:var(--accent)}
 .btn:hover{filter:brightness(1.07)}
 .switch{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer}
 .switch input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px}
@@ -154,7 +145,7 @@ body[data-mode=ws] .actions{grid-template-columns:auto repeat(2,minmax(0,1fr))}
 .qzfoot{display:none;text-align:center;font-size:.82rem;color:var(--muted);margin:18px 0 8px}
 body[data-view=quiz] .qzfoot{display:block}
 .qanote{margin:2px 0 10px;font-size:.84rem;color:var(--muted);line-height:1.45}
-.qanote b{color:var(--accent);font-weight:600}
+.qanote b{color:var(--ok);font-weight:600}
 .qanote.warn{color:#9a3412}
 .qanote.warn b{color:#9a3412}
 .qanote a{color:inherit}
@@ -162,7 +153,7 @@ body[data-view=quiz] .qzfoot{display:block}
 .stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0}
 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 .tab{font:inherit;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 16px;border-radius:999px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.tab[aria-selected=true]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--fill)}
 .meta{color:var(--muted);font-size:.85rem}
 .buglink{margin-left:auto;font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
 .buglink:hover{text-decoration:underline}
@@ -170,7 +161,7 @@ body[data-view=quiz] .qzfoot{display:block}
 .q:hover .qbug,.qbug:focus{opacity:1}.qbug:hover{color:#b3261e}
 @media (hover:none){.qbug{opacity:.75}}
 .footsep{margin-left:0}
-.bugtoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,620px);background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.bugtoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,620px);background:var(--fill);color:var(--on-fill);padding:10px 16px;border-radius:10px;font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .bugtoast.on{opacity:1}
 [data-tab=exam] #keyOut,[data-tab=exam] #mxOut,[data-tab=key] #mxOut{display:none}
 [data-tab=key] #examOut,[data-tab=mx] #examOut,[data-tab=mx] #keyOut{display:none}
@@ -321,7 +312,7 @@ body[data-view=quiz] .qzfoot{display:block}
 .qzgs .hint{margin:0}
 .qzerr{color:var(--pen);font-size:.85rem;margin:2px 0}
 .qzerr[hidden],.qzok[hidden]{display:none}
-.qzok{color:var(--accent);font-size:.85rem;margin:2px 0}
+.qzok{color:var(--ok);font-size:.85rem;margin:2px 0}
 .qzshare{position:fixed;inset:0;z-index:60;background:rgba(10,18,28,.55);display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px 12px;overflow:auto}
 .qzshare[hidden]{display:none}
 .qzbox{background:var(--surface);color:var(--ink);border-radius:14px;max-width:560px;width:100%;padding:16px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
@@ -351,6 +342,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qznote{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:8px 10px;font-size:.9rem}
 /* link trong ô ghi chú vàng và dòng chữ nhỏ (Tự luyện, trang làm bài): theo màu chữ của trang, đọc rõ cả chế độ tối (màu link mặc định xanh dương gần như không đọc được trên nền tối) */
 .qznote a{color:inherit;font-weight:700}
+.qznote.goiy{background:var(--accent-soft);color:var(--ink)}
 .qzsmall a{color:var(--accent);font-weight:600}
 .qzform{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:12px 0}
 .qzform label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
@@ -363,7 +355,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qznav{position:sticky;top:50px;z-index:19;display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
 .qznav[hidden]{display:none}
 .qznav button{font:inherit;font-size:.85rem;width:38px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
-.qznav button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.qznav button.on{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
 .qzhead{font-size:.85rem;color:var(--muted);margin:10px 2px 0}
 .qzpart{font-family:var(--font-display);font-size:1.15rem;margin:18px 2px 8px}
 .qzpart small{display:block;font-family:var(--font-body);font-size:.82rem;font-weight:400;color:var(--muted);margin-top:2px}
@@ -379,15 +371,15 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 @media (max-width:560px){.qzopts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.qzopts.c2{grid-template-columns:1fr}}
 .qzo{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:#000;background:#fff;border:1.5px solid #c9ced6;border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;width:100%}
 .qzo b{font-family:var(--font-body);min-width:1.2em}
-.qzo:hover{border-color:#1f6f5c}
-.qzo.on{border-color:#1f6f5c;background:#dff1ec;box-shadow:inset 0 0 0 1px #1f6f5c}
-.qzo:focus-visible,.qzb:focus-visible,.qzin input:focus-visible,.qznav button:focus-visible{outline:3px solid #1f6f5c;outline-offset:2px}
+.qzo:hover{border-color:#95530b}
+.qzo.on{border-color:#95530b;background:#fdf1dc;box-shadow:inset 0 0 0 1px #95530b}
+.qzo:focus-visible,.qzb:focus-visible,.qzin input:focus-visible,.qznav button:focus-visible{outline:3px solid #95530b;outline-offset:2px}
 .qzys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .qzys li{border:1px solid #e2e2e2;border-radius:10px;padding:8px 10px}
 .qzy{margin-bottom:6px}
 .qztf{display:flex;gap:6px}
 .qzb{font:inherit;font-family:var(--font-body);font-weight:600;flex:1;max-width:120px;min-height:40px;border-radius:9px;border:1.5px solid #c9ced6;background:#fff;color:#000;cursor:pointer}
-.qzb.on{background:#1f6f5c;border-color:#1f6f5c;color:#fff}
+.qzb.on{background:#95530b;border-color:#95530b;color:#fff}
 .qzin{display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:.9rem;font-weight:600;color:#333}
 .qzin input{width:150px;background:#fff;color:#000;border-color:#b9c0ca}
 .qzin em{font-style:normal;font-weight:400}
@@ -401,7 +393,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qztbl td:not(:first-child),.qztbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qzh2{font-size:1rem;margin:12px 0 4px}
 .qzweak{margin:0;padding-left:20px;font-size:.92rem}
-.qzgood{color:var(--accent);font-weight:600}
+.qzgood{color:var(--ok);font-weight:600}
 .qzq.rv .qzq-h .qzp{font-weight:600}
 .qzq.rv.ok .qzq-h .qzp{color:#1f6f5c}
 .qzq.rv.part .qzq-h .qzp{color:#8a5a00}
@@ -409,6 +401,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qzo.ro{cursor:default}
 .qzo.key{border-color:#1f6f5c;background:#dff1ec}
 .qzo.wrong{border-color:#b3261e;background:#fbe9e7}
+.qzo.key.on{box-shadow:inset 0 0 0 1px #1f6f5c}.qzo.wrong.on{box-shadow:inset 0 0 0 1px #b3261e}
 .qzys li.ok{border-color:#9fd3c3}
 .qzys li.bad{border-color:#e7a29b;background:#fdf3f2}
 .qzv{font-family:var(--font-body);font-size:.9rem;margin:4px 0}
@@ -417,11 +410,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 /* ---------- Tự luyện ---------- */
 .qzback{display:inline-block;margin:10px 2px 0;font-weight:600;font-size:.9rem;color:var(--accent);text-decoration:none}
 .qzback:hover{text-decoration:underline}
-.tutop{display:flex;align-items:baseline;gap:12px;margin:8px 2px 0}
-.tubrand{font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none}
-.tubrand span{color:var(--accent)}
-.tuteach{margin-left:auto;font-weight:600;font-size:.88rem;color:var(--accent);text-decoration:none}
-.tuteach:hover{text-decoration:underline}
+.tuwrap>.tcbar{margin-top:4px}
 .tuf{margin:16px 0 0}
 .tul{display:block;font-weight:700;font-size:.92rem;margin:0 0 6px}
 .tuseg label{padding:9px 6px;font-size:.92rem}
@@ -438,7 +427,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .tules summary{cursor:pointer;font-weight:600;font-size:.92rem;padding:10px 0}
 .tules label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;padding:8px 0 8px 4px;cursor:pointer;line-height:1.35}
 .tules label input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--accent)}
-.tucnt{font-weight:600;font-size:.78rem;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:1px 8px;margin-left:4px}
+.tucnt{font-weight:600;font-size:.78rem;color:var(--on-fill);background:var(--fill);border-radius:999px;padding:1px 8px;margin-left:4px}
 .tugo{min-width:180px;font-size:1.05rem}
 .tuhist ul{list-style:none;margin:6px 0 8px;padding:0}
 .tuhist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
@@ -455,6 +444,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qzpaper{display:inline-block;font-family:var(--font-body);font-size:.82rem;font-weight:600;color:#555;border:1px dashed #9aa3ae;border-radius:999px;padding:2px 10px;margin:2px 0 0}
 .qzact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-family:var(--font-body)}
 .qzact .btn{min-height:40px}
+.sheet .btn.alt{background:#fff;border-color:#95530b;color:#95530b}
 .qzq.rv.self .qzq-h .qzp{color:#1f4f8a}
 .qzrb{border:1px solid #d7dce3;border-radius:10px;padding:6px 10px 8px;margin:6px 0 10px;font-family:var(--font-body)}
 .qzrb legend{float:left;width:100%;font-size:.85rem;font-weight:600;color:#333;padding:2px 0 4px}
@@ -462,16 +452,16 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .qzst{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:7px 2px;border-top:1px solid #eceff3;cursor:pointer}
 .qzst:first-of-type{border-top:0}
 .qzst0{padding:6px 2px 6px 30px;border-top:1px solid #eceff3;color:#333}
-.qzst input{width:20px;height:20px;margin:2px 0 0;accent-color:#1f6f5c;cursor:pointer}
-.qzst b{font-family:var(--font-body);font-size:.85rem;color:#1f6f5c;white-space:nowrap}
-.qzst:has(input:checked){background:#eef7f4;border-radius:6px}
-.qzst:has(input:focus-visible){outline:3px solid #1f6f5c;outline-offset:1px;border-radius:6px}
+.qzst input{width:20px;height:20px;margin:2px 0 0;accent-color:#95530b;cursor:pointer}
+.qzst b{font-family:var(--font-body);font-size:.85rem;color:#95530b;white-space:nowrap}
+.qzst:has(input:checked){background:#fdf1dc;border-radius:6px}
+.qzst:has(input:focus-visible){outline:3px solid #95530b;outline-offset:1px;border-radius:6px}
 .qzwh{display:block;margin-top:4px;color:#333}
 .qzbugp{margin:6px 0 0;text-align:right;font-family:var(--font-body);font-size:.8rem}
 .qzbug{color:#6b7480;text-decoration:underline;text-underline-offset:2px}
 .qzbug:hover{color:#b3261e}
 .qzsend{font-size:.9rem;margin:8px 0 0;padding:7px 10px;border-radius:8px;background:var(--accent-soft);color:var(--ink)}
-.qzsend.ok{color:var(--accent)}
+.qzsend.ok{color:var(--ok)}
 .qzsend.bad{background:var(--warn-bg);color:var(--warn-ink)}
 .qzt:empty{display:none}
 .qzbar .btn{white-space:nowrap;flex:none}
@@ -520,8 +510,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 /* Màn hình cảm ứng (điện thoại, máy tính bảng): nút, link, ô chọn cao tối thiểu 44 px cho dễ bấm.
    Link nằm giữa câu chữ (.qanote) giữ nguyên dòng, chỉ nới vùng bấm bằng ::after. */
 @media (pointer:coarse){
-  .toplink,.sitefoot nav a,.foot a,.buglink{display:inline-flex;align-items:center;min-height:44px}
-  .toplinks{gap:0 18px}
+  .mon a,.sitefoot nav a,.foot a,.buglink{display:inline-flex;align-items:center;min-height:44px}
   .sitefoot nav{row-gap:0}
   .seg label{display:flex;align-items:center;justify-content:center;min-height:44px}
   .btn.sm,.codebox .btn.sm,.tab,.linkbtn{min-height:44px}
@@ -534,14 +523,40 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .qanote a::after{content:"";position:absolute;inset:-14px -6px}
 }
 </style>
+<style id="dau-trang">
+/* Đầu trang chung với trang chủ. sitegen.py chép khối này sang các trang con; chỉ sửa ở src/head.html. */
+.tcbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:0 0 12px;margin:0 0 18px;border-bottom:1px solid var(--line);font-family:var(--font-body);line-height:1.4}
+.app>.tcbar{margin-bottom:0}
+.tchome{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.tchome b{color:var(--accent);font-weight:700}
+.tcmark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#f3b65b,#ef7d5a);color:#1a1206;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:1rem}
+.tcnav{display:flex;gap:4px 24px}
+.tcnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:500;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.tcnav a:hover{color:var(--ink)}
+.tcnav a[aria-current]{color:var(--ink);font-weight:600;background:linear-gradient(var(--fill),var(--fill)) bottom/100% 2px no-repeat}
+.tcnen{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface,var(--paper));color:var(--ink);cursor:pointer}
+.tcnen:hover{border-color:var(--accent)}
+.tcbar a:focus-visible,.tcnen:focus-visible,.mon a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.tcsun,:root[data-theme="dark"] .tcmoon{display:none}
+:root[data-theme="dark"] .tcsun{display:inline}
+@media (max-width:640px){.tcbar{padding-bottom:0}.tcnav{order:3;flex-basis:100%;justify-content:space-between}.tcnav a{font-size:.92rem}}
+@media print{.tcbar{display:none}}
+</style>
+<script id="nen">try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body data-tab="exam" data-print="exam" data-mode="exam">
 <noscript><p class="nojs">Trang tạo đề cần bật JavaScript. Bật JavaScript trong trình duyệt rồi tải lại trang, hoặc tải đề có sẵn: <a href="de-on-hk1.html">đề ôn học kì I</a>, <a href="de-on-hk2.html">học kì II</a>, <a href="de-on-tn.html">ôn thi tốt nghiệp</a>, <a href="de-on-vao-10.html">ôn thi vào lớp 10</a>.</p></noscript>
 <div class="app">
+  <!--DAUTRANG-->
+  <div class="tcbar noprint">
+    <a class="tchome" href="/"><span class="tcmark" aria-hidden="true">tc</span><span>Thành <b>Công</b></span></a>
+    <nav class="tcnav" aria-label="Trang chính"><a href="./" aria-current="true">Tạo đề</a><a href="./?tuluyen=1">Tự luyện</a><a href="/#on-thi">Đề ôn thi</a><a href="huong-dan.html">Hướng dẫn</a></nav>
+    <button type="button" class="tcnen" aria-label="Đổi nền sáng, nền tối" title="Đổi nền sáng, nền tối" onclick="var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tcmoon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/><g class="tcsun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+  </div>
+  <!--/DAUTRANG-->
   <header class="topbar">
     <h1 class="brand">Xưởng <span>đề</span> Toán</h1>
-    <span class="sign">Thầy Công</span>
-    <nav class="toplinks" aria-label="Trang khác"><a class="toplink" href="?tuluyen=1">Học sinh tự luyện</a><a class="toplink" href="huong-dan.html">Hướng dẫn</a><a class="toplink" href="can-cu.html">Căn cứ và phương pháp</a><a class="toplink" href="de-on-hk1.html">Đề ôn thi học kì I</a><a class="toplink" href="de-on-hk2.html">Đề ôn thi học kì II</a><a class="toplink" href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a class="toplink" href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a class="toplink" href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a class="toplink" href="vat-li.html">Đề Vật lí 11</a></nav>
+    <nav class="mon" aria-label="Chọn môn"><a href="./" aria-current="page">Toán</a><a href="vat-li.html">Vật lí</a><a href="hoa-hoc.html">Hoá học</a></nav>
     <p class="tagline" id="tagline">Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
   </header>
   <div class="layout">

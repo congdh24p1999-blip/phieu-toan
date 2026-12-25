@@ -10,7 +10,7 @@
 const MON=typeof MON_HOC!=='undefined'?MON_HOC:{ten:'Toán',hoa:'TOÁN',file:'Toan',xuong:'Xưởng đề Toán',trang:'',ls:'',ev:'',
   NL:{TD:'TD',MH:'MH',GQ:'GQVĐ'},nlTxt:'TD – tư duy và lập luận toán học; MH – mô hình hoá toán học; GQVĐ – giải quyết vấn đề toán học',
   vdc:'“vận dụng cao” ở đây là bài hình học có thêm một bước suy luận, không phải bài thi học sinh giỏi',
-  de:'Tạo đề kiểm tra Toán cấp 2, cấp 3'};
+  de:'Tạo đề kiểm tra Toán lớp 1 – 12'};
 /* Tên chương ở ma trận, danh sách bài: môn khác có thể ghi sẵn cả số chương trong chName */
 /* Tên môn theo lớp: lớp 9 ở trang Vật lí là Khoa học tự nhiên (phần Vật lí) */
 function monL(g){return{...MON,...((MON.monLop||{})[g]||{})}}

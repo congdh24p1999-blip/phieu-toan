@@ -29,7 +29,7 @@ def _main(html):
     if m:
         html = m.group(0)
     else:  # trang viết tay không có <main>: bỏ phần <head> và chân trang chung
-        html = re.sub(r'<head>.*?</head>|<!--SITEFOOT-->.*?<!--/SITEFOOT-->', '', html, flags=re.S)
+        html = re.sub(r'<head>.*?</head>|<!--(SITEFOOT|DAUTRANG)-->.*?<!--/\1-->', '', html, flags=re.S)
     return re.sub(r'<p class="stamp">[^<]*</p>', '', html)
 
 def ngay(fname, html_hay_noi_dung):
@@ -65,6 +65,21 @@ FOOT_CSS = '''<style id="sitefoot-css">
 @media print{.sitefoot{display:none}}
 </style>'''
 
+# ---------- đầu trang chung (logo, menu, nút nền sáng/tối): bản gốc ở src/head.html ----------
+_HEAD = (ROOT / 'src' / 'head.html').read_text(encoding='utf8')
+DAU_CSS = re.search(r'<style id="dau-trang">.*?</script>', _HEAD, re.S).group(0)
+_DAU = re.search(r'<!--DAUTRANG-->.*?<!--/DAUTRANG-->', _HEAD, re.S).group(0).replace(' aria-current="true"', '')
+
+def dau_html(fname='', prefix=''):
+    """Thanh đầu trang; prefix '/phieu-toan/' cho trang 404 (đường dẫn tuyệt đối)."""
+    s = _DAU
+    cur = 'huong-dan.html' if fname.startswith('huong-dan') else '/#on-thi' if fname.startswith('de-on-') else None
+    if cur:
+        s = s.replace(f'href="{cur}"', f'href="{cur}" aria-current="page"')
+    if prefix:
+        s = re.sub(r'href="(?!/|https?:)(?:\./)?', f'href="{prefix}', s)
+    return s
+
 def inject(path, old_pat, keep=''):
     p = ROOT / path
     s = p.read_text(encoding='utf8')
@@ -75,6 +90,11 @@ def inject(path, old_pat, keep=''):
         assert n == 1, (path, 'không tìm thấy chân trang cũ')
     if 'id="sitefoot-css"' not in s:
         s = s.replace('</head>', FOOT_CSS + '\n</head>', 1)
+    s = re.sub(r'<!--DAUTRANG-->.*?<!--/DAUTRANG-->', lambda m: dau_html(path), s, count=1, flags=re.S)
+    if 'id="dau-trang"' in s:
+        s = re.sub(r'<style id="dau-trang">.*?</script>', lambda m: DAU_CSS, s, count=1, flags=re.S)
+    else:
+        s = s.replace('</head>', DAU_CSS + '\n</head>', 1)
     p.write_text(s, encoding='utf8')
 
 # ---------- khung trang dùng chung, lấy CSS của can-cu.html ----------
@@ -89,9 +109,7 @@ EXTRA = '''
 .fact{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
 .fact b{display:block;font-family:var(--font-display);font-size:1.6rem;line-height:1.1}
 .fact span{color:var(--muted);font-size:.9rem}
-.btnlink{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 18px;margin:4px 8px 4px 0}
-:root[data-theme="dark"] .btnlink{color:#10241e}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btnlink{color:#10241e}}
+.btnlink{display:inline-block;background:var(--fill);color:var(--on-fill);border:1px solid var(--fill);font-weight:600;text-decoration:none;border-radius:10px;padding:9px 18px;margin:4px 8px 4px 0}
 .btnlink.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .stamp{color:var(--muted);font-size:.9rem;margin-top:6px}
 .faq{border-top:1px solid var(--line)}
@@ -159,19 +177,17 @@ def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=
 <meta property="og:image:alt" content="{og_alt}">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f6f5c">
+<meta name="theme-color" content="#f7f2e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>{STYLE}{EXTRA}{css}</style>
 {FOOT_CSS}
+{DAU_CSS}
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="brand" href="{pre or './'}">Xưởng <span>đề</span> Toán</a>
-    <a class="back" href="{pre or './'}">← Về trang tạo đề</a>
-  </header>
+  {dau_html(fname, pre)}
   <main class="sheet">
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
