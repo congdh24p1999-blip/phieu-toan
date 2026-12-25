@@ -51,6 +51,10 @@ const les=(pg,l)=>pg.evaluate(l=>{document.querySelectorAll('#lesBox input').for
       const t=await p.evaluate(()=>document.body.innerText);if(!/Vật lí/.test(t)||/Toán/.test(t.replace(/Xưởng đề Toán/g,'')))fail('trang làm bài: '+t.slice(0,200));await p.screenshot({path:path.join(OUT,'vl-online.png')});console.log('  trang làm bài mở được');await c.close()}else fail('không lấy được link làm bài online')}
   console.log('Điện thoại');
   {const c=await br.newContext({...devices['iPhone 13']}),m=await c.newPage();nghe(m);
+    await m.goto(PAGE);await m.waitForTimeout(400);
+    for(const g of [6,7,8,9,10,11,12]){await setRadio(m,'grade',g);await m.waitForTimeout(100);
+      const h=await m.evaluate(()=>{const e=document.querySelector('#gradeHint'),r=document.createRange();r.selectNodeContents(e);return{t:e.textContent,d:new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size}});
+      if(!new RegExp(` ${g}[,:].*Bài \\d`).test(h.t)||h.d!==1)fail(`dòng phạm vi lớp ${g}: "${h.t}", ${h.d} dòng`)}
     for(const mode of ['exam','ws']){await m.goto(PAGE);await m.waitForTimeout(400);await setRadio(m,'mode',mode);await m.waitForTimeout(300);
       if(await m.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))fail(`điện thoại (${mode}): tràn ngang`);await m.screenshot({path:path.join(OUT,`vl-dien-thoai-${mode}.png`)})}}
   if(errs.length)fail('lỗi JavaScript: '+[...new Set(errs)].slice(0,5).join(' | '));
