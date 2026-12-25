@@ -11,8 +11,10 @@ node ../tools/tach-lop.js
 node ../tools/ghep-ly.js
 # Trang Hoá học (../hoa-hoc.html): cách ghép như trang Vật lí, ngân hàng câu hỏi trong hoa/
 node ../tools/ghep-hoa.js
+# Trang Khoa học tự nhiên 6 – 9 (../khoa-hoc-tu-nhien.html): đề chung Lí, Hoá, Sinh; dùng lại câu lớp 6 – 9 của ly/, hoa/, thêm sinh/ và khtn/
+node ../tools/ghep-khtn.js
 python3 gsgen.py && python3 sitegen.py
-node --check core.js && node --check core-ly.js && node --check core-hoa.js && echo "core ok"
+node --check core.js && node --check core-ly.js && node --check core-hoa.js && node --check core-khtn.js && echo "core ok"
 node ../tools/bang-dang.js
 python3 - <<'PY'
 import re
@@ -24,4 +26,5 @@ node --check page.js && echo "page ok"
 node minify.mjs ../index.html
 node minify.mjs ../vat-li.html
 node minify.mjs ../hoa-hoc.html
-wc -c ../index.html ../vat-li.html ../hoa-hoc.html
+node minify.mjs ../khoa-hoc-tu-nhien.html
+wc -c ../index.html ../vat-li.html ../hoa-hoc.html ../khoa-hoc-tu-nhien.html
