@@ -1,8 +1,8 @@
 /* Phần chung để ghép trang của một môn khác Toán từ bộ máy của trang Toán (dùng trong ghep-ly.js, ghep-hoa.js).
    core1.js, core2.js: giữ hàm dùng chung, bỏ các lệnh đăng kí dạng Toán 8.
-   ghepMon({ma, thuMuc, lop, nen, cuoi, trang, ten, moTa, dai, ghiChu, MON}):
+   ghepMon({ma, thuMuc, lop, nen, cuoi, trang, ten, moTa, dai, MON}):
      ma: chữ đặt tên file core-<ma>.js; thuMuc: thư mục trong src/; lop: thứ tự ghép file dạng câu theo lớp; nen, cuoi: file ghép trước, sau các file dạng câu;
-     trang: tên file html; ten: tên môn; moTa: thẻ description; dai: chữ chỉ lớp ("6 – 12"); nutLop: các lớp hiện ở ô chọn; ghiChu: dòng phạm vi dưới ô chọn lớp; MON: khai báo MON_HOC (xem mx.js) */
+     trang: tên file html; ten: tên môn; moTa: thẻ description; dai: chữ chỉ lớp ("6 – 12"); nutLop: các lớp hiện ở ô chọn; MON: khai báo MON_HOC (xem mx.js; phamVi: dòng phạm vi bài học theo lớp đang chọn) */
 const fs=require('fs'),path=require('path');
 const SRC=path.join(__dirname,'../src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8');
 let acorn;for(const p of ['acorn','/opt/npm-tools/node_modules/acorn'])try{acorn=require(p);break}catch(e){}
@@ -32,7 +32,7 @@ module.exports=function ghepMon(o){
     ['<h1 class="brand">Xưởng <span>đề</span> Toán</h1>',`<h1 class="brand">Xưởng <span>đề</span> ${o.ten}</h1>`],
     [/<nav class="toplinks"[\s\S]*?<\/nav>/,'<nav class="toplinks" aria-label="Trang khác"><a class="toplink" href="./">Xưởng đề Toán</a><a class="toplink" href="huong-dan.html">Hướng dẫn</a></nav>'],
     [/(<p class="tagline" id="tagline">)[^<]*/,`$1Tạo đề kiểm tra ${o.ten} ${o.dai} có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.`],
-    [/(<div class="seg" id="gradeSeg"[^>]*>)[\s\S]*?<\/div>/,`$1\n          ${o.nutLop.map(g=>`<label><input type="radio" name="grade" value="${g}">${g}</label>`).join('')}\n        </div>\n        <p class="hint">${o.ghiChu}</p>`],
+    [/(<div class="seg" id="gradeSeg"[^>]*>)[\s\S]*?<\/div>/,`$1\n          ${o.nutLop.map(g=>`<label><input type="radio" name="grade" value="${g}">${g}</label>`).join('')}\n        </div>\n        <p class="hint" id="gradeHint"></p>`],
     [/<nav aria-label="Liên kết cuối trang">[\s\S]*?<\/nav>/,`<nav aria-label="Liên kết cuối trang">\n      <a href="${o.trang}">Tạo đề ${o.ten}</a><a href="./">Xưởng đề Toán</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a>\n    </nav>`],
     ['© 2026 Xưởng đề Toán ·',`© 2026 ${X} ·`],
     [/<noscript>[\s\S]*?<\/noscript>/,'<noscript><p class="nojs">Trang tạo đề cần bật JavaScript. Bật JavaScript trong trình duyệt rồi tải lại trang.</p></noscript>'],
