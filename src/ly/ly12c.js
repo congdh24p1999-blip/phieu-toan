@@ -174,7 +174,7 @@ TA(16,{
 });
 
 /* ---------------- Bài 17. Máy phát điện xoay chiều ---------------- */
-const c2v=v=>`${so(v)}√2`,dtAC=(A,T,n,ny,s=1)=>doThi({f:t=>s*A*Math.cos(2*Math.PI*t/T),tm:n*T*1.05,xm:n*T,ym:A,nx:'t (s)',ny,ty:[[A,so(A)],[0,'0'],[-A,so(-A)]],tx:[T/2,T].map(v=>[v,so(v)])});
+const c2v=v=>`${v===1?'':so(v)}√2`,dtAC=(A,T,n,ny,s=1)=>doThi({f:t=>s*A*Math.cos(2*Math.PI*t/T),tm:n*T*1.05,xm:n*T,ym:A,nx:'t (s)',ny,ty:[[A,so(A)],[0,'0'],[-A,so(-A)]],tx:[T/2,T].map(v=>[v,so(v)])});
 LT(17,'may','NB','máy phát điện xoay chiều',[
   ['Máy phát điện xoay chiều hoạt động dựa trên hiện tượng cảm ứng điện từ.','Máy phát điện xoay chiều hoạt động dựa trên tác dụng nhiệt của dòng điện.','Từ thông qua khung dây biến thiên tạo ra suất điện động cảm ứng.'],
   ['Máy phát điện xoay chiều biến đổi cơ năng thành điện năng.','Máy phát điện xoay chiều biến đổi điện năng thành cơ năng.','Động cơ điện mới biến đổi điện năng thành cơ năng.'],

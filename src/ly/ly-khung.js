@@ -83,3 +83,9 @@ Object.assign(BLUEPRINT,{
   '6ck2':{...GL6,hk:2,short:'Cuối học kì II',title:'ĐỀ KIỂM TRA CUỐI HỌC KÌ II',scope:'Chương VIII, IX, X (Bài 40 – 55)',chapters:[4,5,6,7,8,9],
     nlc:[4,4,5,5,6,6,7,7,8,8,9,9],ds:[[4,5],[6,7,8,9]],tln:[[4,5],[6,7],8,9],tl:[{role:'a',chs:[4,5]},{role:'a',chs:[6,7]},{role:'a',chs:[8,9]}]}
 });
+/* Đề ôn thi tốt nghiệp: phân bố chủ đề theo đề chính thức năm 2026 (mã 0211: nhiệt 4, khí 6, từ 5, hạt nhân 3 câu Phần I; mỗi mạch 1 câu Phần II; từ, khí, hạt nhân mỗi mạch 2 câu Phần III),
+   thêm 1 câu lớp 11 và 1 câu lớp 10 ở Phần I vì đề năm 2025 và đề minh hoạ có một ít kiến thức hai lớp này */
+khungTN({mon:'Vật lí',scope:'Lớp 12 là chính (khoảng 95% số lệnh hỏi), có lớp 10 và lớp 11',boLt:['ds','tln'],
+  chuDe:{101:'Vật lí nhiệt',102:'Khí lí tưởng',103:'Từ trường',104:'Vật lí hạt nhân',105:'Dao động, sóng, điện trường, dòng điện (lớp 11)',106:'Động học, động lực học, năng lượng (lớp 10)'},
+  mix:{101:[[12,1],[12,2]],102:[[12,3],[12,4]],103:[[12,5],[12,6]],104:[[12,7],[12,8]],105:[[11,1],[11,2],[11,3],[11,4],[11,5],[11,6],[11,7],[11,8]],106:[[10,2],[10,3],[10,4],[10,5],[10,6],[10,8],[10,9],[10,10],[10,11]]},
+  nlc:[101,101,101,101,102,102,102,102,102,103,103,103,103,104,104,104,105,106],ds:[101,102,103,104],tln:[101,102,102,103,[103,104],104]});

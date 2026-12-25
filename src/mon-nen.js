@@ -68,11 +68,11 @@ function LT(b,suf,lv,cd,P){
   const id=`${MA_MON}${LY_G}-${[].concat(b)[0]}-${suf}`;
   lreg('nlc',b,suf+'d',lv,r=>{const L=r.shuffle(P);return mkTxt(r,{stem:`Phát biểu nào sau đây về ${cd} là <b>đúng</b>?`,correct:L[0][0],wrongs:L.slice(1).map(p=>p[1]),sol:L[0][2]})},id);
   lreg('nlc',b,suf+'s',lv,r=>{const L=r.shuffle(P);return mkTxt(r,{stem:`Phát biểu nào sau đây về ${cd} là <b>sai</b>?`,correct:L[0][1],wrongs:L.slice(1).map(p=>p[0]),sol:L[0][2]})},id);
-  lreg('ds',b,suf+'ds',lv,r=>mkDS(r,{stem:`Xét tính đúng, sai của các phát biểu sau về ${cd}:`,items:r.shuffle(P).slice(0,4).map(([t,f,why])=>({t,f,why}))}),id);
+  lreg('ds',b,suf+'ds',lv,r=>mkDS(r,{stem:`Xét tính đúng, sai của các phát biểu sau về ${cd}:`,items:r.shuffle(P).slice(0,4).map(([t,f,why])=>({t,f,why}))}),id,{lt:true}); /* lt: chỉ gồm phát biểu lí thuyết rời */
 }
 /* Trả lời ngắn cho bài nặng lí thuyết: đếm số phát biểu đúng trong 5 phát biểu (P như LT) */
 function DEM(b,suf,lv,cd,P){lreg('tln',b,suf,lv,r=>{const L=r.shuffle(P).slice(0,5),n=r.int(1,4),D=r.shuffle([0,1,2,3,4]).slice(0,n);
-  return{kind:'tln',stem:`Cho các phát biểu sau về ${cd}:${L.map((p,i)=>`<br>${i+1}. ${p[D.includes(i)?0:1]}`).join('')}<br>Có bao nhiêu phát biểu đúng?`,ans:n,unit:'',sol:`Các phát biểu đúng: ${D.slice().sort().map(i=>i+1).join(', ')}. ${L.map((p,i)=>D.includes(i)?'':`Phát biểu ${i+1} sai: ${p[2]}`).filter(Boolean).join(' ')}`}})}
+  return{kind:'tln',stem:`Cho các phát biểu sau về ${cd}:${L.map((p,i)=>`<br>${i+1}. ${p[D.includes(i)?0:1]}`).join('')}<br>Có bao nhiêu phát biểu đúng?`,ans:n,unit:'',sol:`Các phát biểu đúng: ${D.slice().sort().map(i=>i+1).join(', ')}. ${L.map((p,i)=>D.includes(i)?'':`Phát biểu ${i+1} sai: ${p[2]}`).filter(Boolean).join(' ')}`}},undefined,{lt:true})}
 function DB(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('ds',b,suf,lv,r=>{const q=f(r);
   return mkDS(r,{stem:`${q.d} Xét tính đúng, sai của các phát biểu sau:`,items:q.i.map(([t,f2,why,whyF])=>({t,f:f2,why,whyF})),chk:q.k})})}
 function TA(b,o){for(const [suf,[lv,f]] of Object.entries(o))lreg('tl',b,suf,lv,r=>{const q=f(r),n=q.p.length;

@@ -54,7 +54,7 @@ function mxData(v,bp){
     const LTg=bp.tn?(typeof LESSON_TITLES!=='undefined'&&LESSON_TITLES[tg])||{}:LT;
     const ln=it.q.les&&it.q.les.length&&LTg[it.q.les[0]]?it.q.les[0]:0;
     const les=ln?(bp.tn?(+tg)*100+ln:ln):0;
-    const r=ch.rows[les]=ch.rows[les]||Object.assign(blank(),{les,title:ln?`Bài ${ln}. ${LTg[ln]}${bp.tn?` (Toán ${tg})`:''}`:bp.chName[cq]});
+    const r=ch.rows[les]=ch.rows[les]||Object.assign(blank(),{les,title:ln?`Bài ${ln}. ${LTg[ln]}${bp.tn?` (${MON.ten} ${tg})`:''}`:bp.chName[cq]});
     const c=r.cell[it.kind][it.l];c.n+=it.cnt;c.qs.push(it.n);c.nl.add(mxNL(it.q,it.l));
     r.pts+=it.pts;r.lv[it.l]+=it.cnt;
   });
@@ -136,7 +136,7 @@ function mxHTML(base,v0,bp){
   let h=`<article class="sheet mxs"><header class="mxh">${school?`<p class="mxsc">${school}</p>`:''}
 <h2>MA TRẬN VÀ BẢN ĐẶC TẢ ${esc(bp.title)}</h2>
 <p><b>MÔN: ${monL(bp.grade).hoa} – LỚP ${bp.grade} – NĂM HỌC ${esc(state.year)}</b></p>
-<p class="mxn">Theo mẫu tại Phụ lục kèm theo Công văn số 7991/BGDĐT-GDTrH ngày 17/12/2024 của Bộ GDĐT. Số thứ tự câu ghi theo mã đề ${esc(v0.code)}; thời gian làm bài ${bp.v10&&state.time===90?V10.time:esc(state.time)} phút.</p></header>`;
+<p class="mxn">Theo mẫu tại Phụ lục kèm theo Công văn số 7991/BGDĐT-GDTrH ngày 17/12/2024 của Bộ GDĐT. Số thứ tự câu ghi theo mã đề ${esc(v0.code)}; thời gian làm bài ${bp.v10&&state.time===90?V10.time:esc(gioDe(bp))} phút.</p></header>`;
 
   if(SM)h+=`<h3>Ma trận theo mẫu của ${esc(SM.name)}</h3><p class="mxn">Ô ghi vị trí câu trong đề (I.3 là câu 3 Phần I, II.1a là ý a câu 1 Phần II); thứ tự câu theo mã đề ${esc(v0.code)}, các mã đề khác đảo thứ tự câu Phần I.</p>`+mxSchoolHTML(SM,bp)+`<p class="mxn mxpb">Dưới đây là cùng đề đó trình bày theo mẫu Công văn 7991 (theo bài học, dạng câu), kèm bản đặc tả.</p>`;
   /* ---------- I. Ma trận ---------- */
@@ -154,8 +154,8 @@ function mxHTML(base,v0,bp){
   d.used.forEach((ch,ci)=>ch.list.forEach((r,ri)=>{
     const lv=[0,1,2].filter(l=>K.some(k=>r.cell[k][l].n));
     /* lớp có bảng yêu cầu cần đạt theo từng bài (yccd9.js) thì dùng bảng đó, các lớp khác viết khái quát theo tên bài */
-    const YT=!bp.tn&&typeof YCCD!=='undefined'&&YCCD[bp.grade]&&YCCD[bp.grade][r.les];
-    const yc=lv.map(l=>`<b>– ${['Biết','Hiểu','Vận dụng'][l]}:</b> ${esc(YT?YT[l]:mxYC(r.title.replace(/^Bài \d+\.\s*/,'').replace(/\s*\((Toán \d+|lớp[^)]*)\)\s*$/,''),l))}`).join('<br>');
+    const YT=typeof YCCD!=='undefined'&&(bp.tn?MON.ls&&(YCCD[Math.floor(r.les/100)]||{})[r.les%100]:YCCD[bp.grade]&&YCCD[bp.grade][r.les]);
+    const yc=lv.map(l=>`<b>– ${['Biết','Hiểu','Vận dụng'][l]}:</b> ${esc(YT?YT[l]:mxYC(r.title.replace(/^Bài \d+\.\s*/,'').replace(/\s*\(((?:Toán|Vật lí|Hoá học) \d+|lớp[^)]*)\)\s*$/,''),l))}`).join('<br>');
     h+='<tr>';
     if(ri===0)h+=`<td rowspan="${ch.list.length}">${ci+1}</td><td class="l" rowspan="${ch.list.length}">${esc(ch.name)}</td>`;
     h+=`<td class="l">${esc(r.title)}</td><td class="l yc">${yc}</td>${K.map(k=>r.cell[k].map(c=>mxCell(c,true)).join('')).join('')}</tr>`;
@@ -170,7 +170,7 @@ function mxHTML(base,v0,bp){
 <li>Tỉ lệ điểm của đề này theo mức độ: ${lvTxt}; theo dạng câu: ${kTxt}. Mẫu của Bộ gợi ý khoảng 40% – 30% – 30% theo mức độ và 30% – 20% – 20% – 30% theo dạng câu; nhà trường được điều chỉnh cho phù hợp.</li>
 <li>Mức “Vận dụng” gồm cả các câu vận dụng cao. Mức độ do người soạn gán cho từng dạng câu, có thể khác cách phân loại của tổ chuyên môn.</li>
 <li>Dòng cuối mỗi ô của bản đặc tả ghi năng lực chủ yếu (gợi ý): ${monL(bp.grade).nlTxt}.</li>
-<li>${typeof YCCD!=='undefined'&&YCCD[bp.grade]&&!bp.tn?'Cột “Yêu cầu cần đạt” viết theo từng bài, dựa trên yêu cầu cần đạt lớp '+bp.grade+' của Chương trình môn '+(monL(bp.grade).ct||MON.ten)+' 2018; thầy cô có thể chỉnh cho khớp kế hoạch dạy học của trường (tải bản Word để sửa).':'Cột “Yêu cầu cần đạt” được viết khái quát theo tên bài học. Thầy cô đối chiếu Chương trình môn '+(monL(bp.grade).ct||MON.ten)+' 2018 và kế hoạch dạy học của trường để chỉnh lại trước khi nộp; tải bản Word để sửa trực tiếp.'}</li>
+<li>${typeof YCCD!=='undefined'&&YCCD[bp.grade]&&(!bp.tn||MON.ls)?'Cột “Yêu cầu cần đạt” viết theo từng bài, dựa trên yêu cầu cần đạt lớp '+(bp.tn?'10, 11, 12':bp.grade)+' của Chương trình môn '+(monL(bp.grade).ct||MON.ten)+' 2018; thầy cô có thể chỉnh cho khớp kế hoạch dạy học của trường (tải bản Word để sửa).':'Cột “Yêu cầu cần đạt” được viết khái quát theo tên bài học. Thầy cô đối chiếu Chương trình môn '+(monL(bp.grade).ct||MON.ten)+' 2018 và kế hoạch dạy học của trường để chỉnh lại trước khi nộp; tải bản Word để sửa trực tiếp.'}</li>
 </ul></section>`;
   return h+'</article>';
 }
