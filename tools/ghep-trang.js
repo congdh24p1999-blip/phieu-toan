@@ -1,16 +1,20 @@
-/* Ghép trang tạo đề. Toán, Vật lí, Hoá học, Khoa học tự nhiên dùng chung MỘT trang (src/head.html), chọn môn ở đầu trang:
+/* Ghép trang tạo đề. Toán, Vật lí, Hoá học, Sinh học, Khoa học tự nhiên dùng chung MỘT trang (src/head.html), chọn môn ở đầu trang:
      mon/chung.js                       giao diện, bộ máy ra đề, Word, làm bài online: chung cho mọi môn
-     mon/toan.js, ly.js, hoa.js, khtn.js  ngân hàng câu hỏi của từng môn, trang chỉ tải môn đang chọn (src/mon-chon.js); Toán tải thêm lop/<lớp>.js
-     index.html                         trang chính, mở môn bằng ?mon=toan|ly|hoa|khtn
-     vat-li.html, hoa-hoc.html, khoa-hoc-tu-nhien.html  cũng là trang đó, mở sẵn môn tương ứng: giữ cho link đã chia sẻ và để Google, Zalo hiện đúng tên môn
+     mon/toan.js, ly.js, hoa.js, sinh.js, khtn.js  ngân hàng câu hỏi của từng môn, trang chỉ tải môn đang chọn (src/mon-chon.js); Toán tải thêm lop/<lớp>.js
+     index.html                         trang chính, mở môn bằng ?mon=toan|ly|hoa|sinh|khtn
+     vat-li.html, hoa-hoc.html, sinh-hoc.html, khoa-hoc-tu-nhien.html  cũng là trang đó, mở sẵn môn tương ứng: giữ cho link đã chia sẻ và để Google, Zalo hiện đúng tên môn
    Chạy trong build.sh, sau tach-lop.js. Các file html ghi ra chưa nén (minify.mjs nén sau). */
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8');
 const {ghiMon}=require('./ghep-mon.js');
 const U='https://congdh24p1999-blip.github.io/phieu-toan/';
 ghiMon('toan','Xưởng đề Toán',['core-chung.js','yccd9.js','yccd.js'].map(rd).join('\n'));
-const MON=[require('./ghep-ly.js'),require('./ghep-hoa.js'),require('./ghep-khtn.js')];
+const MON=[require('./ghep-ly.js'),require('./ghep-hoa.js'),require('./ghep-sinh.js'),require('./ghep-khtn.js')];
 ghiMon('chung','Xưởng đề Toán',['mx.js','mon-dung.js','v10.js','thde.js','ui.js','docx.js','site.js','qr.js','moingay.js','online.js','tuluyen.js'].map(rd).join('\n'));
+/* ngân hàng câu hỏi của môn và mon/chung.js chạy chung một trang: trùng tên ở ngoài cùng thì trình duyệt bỏ cả file, nên dừng ngay lúc dựng */
+{let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_process').execSync('npm root -g').toString().trim()+'/acorn')}
+  const ten=f=>acorn.parse(fs.readFileSync(path.join(GOC,'mon',f+'.js'),'utf8'),{ecmaVersion:'latest'}).body.flatMap(n=>n.type==='VariableDeclaration'?n.declarations.map(d=>d.id.name):n.type==='FunctionDeclaration'?[n.id.name]:[]).filter(Boolean),C=new Set(ten('chung'));
+  for(const m of ['toan',...MON.map(o=>o.ma)]){const t=ten(m).filter(x=>C.has(x));if(t.length)throw new Error(`mon/${m}.js và mon/chung.js cùng khai báo: ${t.join(', ')}`)}}
 const V=Object.fromEntries(['chung','toan',...MON.map(o=>o.ma)].map(k=>[k,crypto.createHash('sha1').update(fs.readFileSync(path.join(GOC,'mon',k+'.js'))).digest('hex').slice(0,8)]));
 
 const doi=(s,L)=>{for(const [a,b] of L){const n=typeof a==='string'?s.split(a).length-1:(s.match(a)||[]).length;if(!n)throw new Error('ghep-trang: head.html không còn đoạn '+String(a).slice(0,80));s=typeof a==='string'?s.split(a).join(b):s.replace(a,()=>b)}return s};

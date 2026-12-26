@@ -1,6 +1,6 @@
 # Mã nguồn Xưởng đề Toán
 
-`index.html`, `vat-li.html`, `hoa-hoc.html`, `khoa-hoc-tu-nhien.html`, thư mục `mon/` và `lop/` ở thư mục gốc được **ghép tự động** từ các file trong thư mục này. Không sửa trực tiếp; sửa file nguồn rồi chạy lại `build.sh`.
+`index.html`, `vat-li.html`, `hoa-hoc.html`, `sinh-hoc.html`, `khoa-hoc-tu-nhien.html`, thư mục `mon/` và `lop/` ở thư mục gốc được **ghép tự động** từ các file trong thư mục này. Không sửa trực tiếp; sửa file nguồn rồi chạy lại `build.sh`.
 
 ## Ghép trang
 
@@ -11,7 +11,7 @@ cd src
 
 Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-save acorn esbuild`).
 
-**Một trang cho mọi môn (12/2026).** `../tools/ghep-trang.js` dựng một khung chung từ `head.html`; ngân hàng câu hỏi từng môn ở `../mon/<toan|ly|hoa|khtn>.js`, giao diện và bộ máy ra đề ở `../mon/chung.js`. `mon-chon.js` (ngay sau phần đầu trang) quyết định môn: `?mon=` → trang riêng của môn → link Toán cũ → môn dùng lần trước → Toán, rồi trang chỉ tải file của môn đó. `mon-dung.js` chỉnh ô chọn lớp, phạm vi bài theo môn và mang lớp, kì, tên trường sang khi đổi môn. Thử bằng `node ../tools/thu-chon-mon.js`. Thêm môn mới: viết `../tools/ghep-<môn>.js`, thêm vào `MON` trong `ghep-trang.js` và thêm nút ở `#monBar` trong `head.html`.
+**Một trang cho mọi môn (12/2026).** `../tools/ghep-trang.js` dựng một khung chung từ `head.html`; ngân hàng câu hỏi từng môn ở `../mon/<toan|ly|hoa|sinh|khtn>.js`, giao diện và bộ máy ra đề ở `../mon/chung.js`. `mon-chon.js` (ngay sau phần đầu trang) quyết định môn: `?mon=` → trang riêng của môn → link Toán cũ → môn dùng lần trước → Toán, rồi trang chỉ tải file của môn đó. `mon-dung.js` chỉnh ô chọn lớp, phạm vi bài theo môn và mang lớp, kì, tên trường sang khi đổi môn. Thử bằng `node ../tools/thu-chon-mon.js`. Thêm môn mới: viết `../tools/ghep-<môn>.js`, thêm vào `MON` trong `ghep-trang.js` và thêm nút ở `#monBar` trong `head.html`.
 
 **Tách theo lớp (12/2026).** Trang không chứa sẵn mọi dạng câu: `../tools/tach-lop.js` đọc `core.js`, đưa các lệnh đăng kí dạng của từng lớp sang `../lop/<lớp>.js` (1…12, `tn` = ôn thi tốt nghiệp), phần còn lại thành `core-chung.js`, ghép vào `../mon/toan.js`. Lúc mở trang, đoạn `lop-nap.js` tải sẵn lớp đang chọn (theo lựa chọn lần trước hoặc đường dẫn `?lam=1&g=…`, `?tuluyen=1`, `?moingay=…`); đổi lớp thì trang tải thêm (lớp 12 tải kèm 10, 11, `tn`). Các vòng lặp chỉnh dạng sau đăng kí (`core9les.js`, `core9ext.js`, `les-fix.js`, đầu `core-les.js`) không chạy trên trang mà kết quả của chúng được ghi thành bảng sửa ở cuối mỗi file lớp. Vì vậy dạng mới cứ viết như cũ trong `core*.js`; `node ../tools/kiem-tra-tach.js` kiểm tra đề, phiếu của bản tách giống hệt bản một file (`core.js`, các bộ kiểm tra khác vẫn dùng file này). Thư mục `../lop/` phải được commit cùng `index.html`.
 
@@ -58,10 +58,14 @@ Trang `de-on-vao-10.html` do `sitegen.py` dựng từ `../de-on-vao-10/ds.json`:
 | `hoa/hoa6*.js`, `hoa/hoa7*.js`, `hoa/hoa8*.js` | Phần Hoá học của Khoa học tự nhiên 6 (Bài 9 – 17), 7 (Bài 2 – 7), 8 (Bài 1 – 12), mã dạng `h<lớp>-<bài>-…`; lớp 6, 7 chỉ có đề học kì I; khoá đề lớp 8 không có số lớp (`gk1` … `ck2`) |
 | `hoa/hoa9*.js`, `hoa/hoa10*.js`, `hoa/hoa11*.js`, `hoa/hoa12*.js` | Dạng câu phần Hoá học của Khoa học tự nhiên 9 (Bài 18 – 35), Hoá học 10 (Bài 1 – 23), 11 (Bài 1 – 25), 12 (Bài 1 – 30), mã dạng `h<lớp>-<bài>-…`; hậu tố bắt đầu bằng `tn` là câu về thí nghiệm. Bài ôn tập lấy câu của các bài trong chương |
 | `hoa/hoa8f.js`, `hoa/hoa10d.js`, `hoa/hoa11d.js`, `hoa/hoa12e.js` | Dạng bù sau lần rà soát 12/2026: Hoá 10 có công thức Lewis (`hinhLewis`), đồ thị nồng độ, bộ dụng cụ điều chế Cl2 (`hinhCl`), thêm tự luận; Hoá 8, 11, 12 mỗi lớp vài dạng |
-| `mon-pham-vi.js`, `../tools/kiem-tra-pham-vi.js` | Trang Vật lí, Hoá học: đề theo phạm vi bài tự chọn (từ Bài a đến Bài b). Mỗi phạm vi là một mã kì riêng, ví dụ `11gk1@1-6`; trong link ghi `bk=1-6`. Bộ kiểm tra chạy với `CORE=core-ly.js` hoặc `CORE=core-hoa.js` |
+| `mon-pham-vi.js`, `../tools/kiem-tra-pham-vi.js` | Trang Vật lí, Hoá học: đề theo phạm vi bài tự chọn (từ Bài a đến Bài b). Mỗi phạm vi là một mã kì riêng, ví dụ `11gk1@1-6`; trong link ghi `bk=1-6`. Bộ kiểm tra chạy với `CORE=core-ly.js`, `CORE=core-hoa.js` hoặc `CORE=core-sinh.js` |
 | `hoa/hoa-khung.js`, `hoa/hoa-yccd.js` | Khung đề Hoá học (`6gk1` … `12ck2`) và yêu cầu cần đạt theo bài |
 | `../tools/kiem-tra-hoa.js` | Kiểm tra riêng cho Hoá: phương trình cân bằng nguyên tố và điện tích (phương trình viết bằng `-->` thì bỏ qua), số dạng tối thiểu mỗi bài. Các bộ kiểm tra chung chạy với `CORE=core-hoa.js` |
-| `sinh/sinh-nen.js`, `sinh/sinh6*.js` … `sinh/sinh9*.js`, `sinh/sinh-yccd.js` | Phần Sinh học của Khoa học tự nhiên 6 (Bài 18 – 39), 7 (Bài 21 – 42), 8 (Bài 30 – 47), 9 (Bài 36 – 51): dạng câu mã `s<lớp>-<bài>-…`, cách khai báo như `mon-nen.js`, và yêu cầu cần đạt. Chỉ dùng ở trang Khoa học tự nhiên |
+| `sinh/sinh-nen.js`, `sinh/sinh6*.js` … `sinh/sinh9*.js`, `sinh/sinh-yccd.js` | Phần Sinh học của Khoa học tự nhiên 6 (Bài 18 – 39), 7 (Bài 21 – 42), 8 (Bài 30 – 47), 9 (Bài 36 – 51): dạng câu mã `s<lớp>-<bài>-…`, cách khai báo như `mon-nen.js`, và yêu cầu cần đạt. Dùng ở cả trang Khoa học tự nhiên và trang Sinh học |
+| `sinh/sinh10*.js`, `sinh/sinh11*.js`, `sinh/sinh12*.js` | Dạng câu Sinh học 10 (Bài 1 – 26), 11 (Bài 1 – 29), 12 (Bài 1 – 35), mã dạng `s<lớp>-<bài>-…`; cách đặt hậu tố ghi ở đầu `sinh10b.js`. Viết theo SGK Kết nối tri thức, chưa có giáo viên Sinh duyệt |
+| `sinh/sinh-bai.js`, `sinh/sinh-hinh.js` | Tên bài, nhóm bài theo chương lớp 6 – 12; hình: phả hệ, đồ thị, biểu đồ cột, lưới thức ăn, bảng số liệu, điện thế hoạt động |
+| `sinh/sinh-khung.js`, `sinh/sinh-yccd2.js` | Khung đề Sinh học (`6gk1` … `12ck2`), khung đề ôn tốt nghiệp 12, yêu cầu cần đạt lớp 10 – 12 |
+| `../tools/ghep-sinh.js`, `../tools/thu-sinh-hoc.js` | Ghép trang Sinh học (`core-sinh.js`, `../mon/sinh.js`) và thử qua trình duyệt |
 | `khtn/khtn-nen.js`, `khtn/khtn-khung.js`, `khtn/khtn-ui.js` | Trang Khoa học tự nhiên 6 – 9 (`../khoa-hoc-tu-nhien.html`): bài nào thuộc phân môn nào (`khPM`), phạm vi từng kì khi dạy song song, nối tiếp (`KH_KI`), chia số câu và điểm theo số bài của mỗi phân môn (`pvBp`), cấu trúc `ds3`, ô “Phạm vi bài”. Mã phạm vi: `L8-14.H1-4.S21-33` |
 | `../tools/ghep-khtn.js` | Ghép trang Khoa học tự nhiên từ `ly/`, `hoa/` (lớp 6 – 9) và `sinh/`; ra `core-khtn.js`. Mỗi phân môn nằm trong một hàm riêng nên tên trùng nhau không va chạm; kí hiệu Lí, Hoá khai báo ở file lớp 10 – 12 được tự kéo sang |
 | `../tools/kiem-tra-khtn.js`, `../tools/thu-khtn.js` | `kiem-tra-khtn.js [N] [lớp]`: đề ở mọi phạm vi có đúng bài, đủ điểm, điểm mỗi phân môn sát tỉ lệ số bài; phiếu từng bài. `thu-khtn.js [lớp]`: thử giao diện, in, Word, làm online |

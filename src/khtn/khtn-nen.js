@@ -3,18 +3,8 @@
    Trang dùng lại ngân hàng câu của trang Vật lí (src/ly/ly6 – 9), Hoá học (src/hoa/hoa6 – 9) và phần Sinh học riêng (src/sinh/).
    Mỗi phân môn nằm trong một khối hàm riêng vì các file đó khai báo trùng tên (LY_G, CH, PL…); khối nào cũng đăng kí dạng qua khReg.
    ================================================================ */
-/* Tên bài phần Sinh học; phần Lí, Hoá lấy từ ly-nen.js, hoa-nen.js khi ghép */
-const LESSON_TITLES={
- 6:{18:'Tế bào – Đơn vị cơ bản của sự sống',19:'Cấu tạo và chức năng các thành phần của tế bào',20:'Sự lớn lên và sinh sản của tế bào',21:'Thực hành: Quan sát và phân biệt một số loại tế bào',22:'Cơ thể sinh vật',23:'Tổ chức cơ thể đa bào',24:'Thực hành: Quan sát và mô tả cơ thể đơn bào, cơ thể đa bào',
-  25:'Hệ thống phân loại sinh vật',26:'Khoá lưỡng phân',27:'Vi khuẩn',28:'Thực hành: Làm sữa chua và quan sát vi khuẩn',29:'Virus',30:'Nguyên sinh vật',31:'Thực hành: Quan sát nguyên sinh vật',32:'Nấm',33:'Thực hành: Quan sát các loại nấm',34:'Thực vật',35:'Thực hành: Quan sát và phân biệt một số nhóm thực vật',
-  36:'Động vật',37:'Thực hành: Quan sát và nhận biết một số nhóm động vật ngoài thiên nhiên',38:'Đa dạng sinh học',39:'Tìm hiểu sinh vật ngoài thiên nhiên'},
- 7:{21:'Khái quát về trao đổi chất và chuyển hoá năng lượng',22:'Quang hợp ở thực vật',23:'Một số yếu tố ảnh hưởng đến quang hợp',24:'Thực hành: Chứng minh quang hợp ở cây xanh',25:'Hô hấp tế bào',26:'Một số yếu tố ảnh hưởng đến hô hấp tế bào',27:'Thực hành: Hô hấp ở thực vật',28:'Trao đổi khí ở sinh vật',
-  29:'Vai trò của nước và chất dinh dưỡng đối với sinh vật',30:'Trao đổi nước và chất dinh dưỡng ở thực vật',31:'Trao đổi nước và chất dinh dưỡng ở động vật',32:'Thực hành: Chứng minh thân vận chuyển nước và lá thoát hơi nước',33:'Cảm ứng ở sinh vật và tập tính ở động vật',34:'Vận dụng hiện tượng cảm ứng ở sinh vật vào thực tiễn',35:'Thực hành: Cảm ứng ở sinh vật',
-  36:'Khái quát về sinh trưởng và phát triển ở sinh vật',37:'Ứng dụng sinh trưởng và phát triển ở sinh vật vào thực tiễn',38:'Thực hành: Quan sát, mô tả sự sinh trưởng và phát triển ở một số sinh vật',39:'Sinh sản vô tính ở sinh vật',40:'Sinh sản hữu tính ở sinh vật',41:'Một số yếu tố ảnh hưởng và điều hoà, điều khiển sinh sản ở sinh vật',42:'Cơ thể sinh vật là một thể thống nhất'},
- 8:{30:'Khái quát về cơ thể người',31:'Hệ vận động ở người',32:'Dinh dưỡng và tiêu hoá ở người',33:'Máu và hệ tuần hoàn của cơ thể người',34:'Hệ hô hấp ở người',35:'Hệ bài tiết ở người',36:'Điều hoà môi trường trong của cơ thể người',37:'Hệ thần kinh và các giác quan ở người',38:'Hệ nội tiết ở người',39:'Da và điều hoà thân nhiệt ở người',40:'Sinh sản ở người',
-  41:'Môi trường và các nhân tố sinh thái',42:'Quần thể sinh vật',43:'Quần xã sinh vật',44:'Hệ sinh thái',45:'Sinh quyển',46:'Cân bằng tự nhiên',47:'Bảo vệ môi trường'},
- 9:{36:'Khái quát về di truyền học',37:'Các quy luật di truyền của Mendel',38:'Nucleic acid và gene',39:'Tái bản DNA và phiên mã tạo RNA',40:'Dịch mã và mối quan hệ từ gene đến tính trạng',41:'Đột biến gene',42:'Nhiễm sắc thể và bộ nhiễm sắc thể',43:'Nguyên phân và giảm phân',44:'Nhiễm sắc thể giới tính và cơ chế xác định giới tính',45:'Di truyền liên kết',46:'Đột biến nhiễm sắc thể',
-  47:'Di truyền học với con người',48:'Ứng dụng công nghệ di truyền vào đời sống',49:'Khái niệm tiến hoá và các hình thức chọn lọc',50:'Cơ chế tiến hoá',51:'Sự phát sinh và phát triển sự sống trên Trái Đất'}};
+/* Tên bài phần Sinh học lấy từ sinh/sinh-bai.js (ghép trước file này); phần Lí, Hoá lấy từ ly-nen.js, hoa-nen.js khi ghép */
+const LESSON_TITLES=Object.fromEntries([6,7,8,9].map(g=>[g,{...SINH_BAI[g]}]));
 /* Phân môn của từng bài. Bài 1 – 8 lớp 6 (Chương I Mở đầu: an toàn, kính lúp, kính hiển vi, các phép đo) xếp vào phần Lí; bài Mở đầu lớp 7, 8 đứng trước chương Hoá học nên xếp vào phần Hoá */
 const KH_TEN={L:'Lí',H:'Hoá',S:'Sinh'};
 const khPM=(g,l)=>g===6?(l<=8||l>=40?'L':l<=17?'H':'S'):g===7?(l<=7?'H':l<=20?'L':'S'):g===8?(l<=12?'H':l<=29?'L':'S'):l<=17?'L':l<=35?'H':'S';

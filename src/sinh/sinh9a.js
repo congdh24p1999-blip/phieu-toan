@@ -3,8 +3,8 @@
    ================================================================ */
 LY_G=9;
 {
-/* tính trạng của đậu hà lan và cây khác: [tính trạng, trội, lặn, chữ gene, loài] */
-const TT=[['màu hoa','hoa tím','hoa trắng','A','đậu hà lan'],['dạng hạt','hạt trơn','hạt nhăn','B','đậu hà lan'],['màu hạt','hạt vàng','hạt xanh','A','đậu hà lan'],['chiều cao cây','thân cao','thân thấp','D','đậu hà lan'],['màu quả','quả đỏ','quả vàng','A','cà chua'],['dạng quả','quả tròn','quả bầu dục','B','cà chua']];
+/* tính trạng của đậu Hà Lan và cây khác: [tính trạng, trội, lặn, chữ gene, loài] */
+const TT=[['màu hoa','hoa tím','hoa trắng','A','đậu Hà Lan'],['dạng hạt','hạt trơn','hạt nhăn','B','đậu Hà Lan'],['màu hạt','hạt vàng','hạt xanh','A','đậu Hà Lan'],['chiều cao cây','thân cao','thân thấp','D','đậu Hà Lan'],['màu quả','quả đỏ','quả vàng','A','cà chua'],['dạng quả','quả tròn','quả bầu dục','B','cà chua']];
 const KG=(c,k)=>k===2?c+c:k===1?c+c.toLowerCase():c.toLowerCase()+c.toLowerCase();
 /* kết quả phép lai một cặp gene: trả về số phần [AA, Aa, aa] trên 4 tổ hợp */
 const LAI=(x,y)=>{const g=k=>k===2?[1,1]:k===1?[1,0]:[0,0],o=[0,0,0];for(const a of g(x))for(const b of g(y))o[2-a-b]++;return o};
@@ -13,10 +13,10 @@ const TIK=o=>{const d=o.filter(x=>x),m=Math.min(...d);return o.map(x=>x/m)};
 KP(36,'dt','NB','di truyền và biến dị',[
   ['Di truyền là quá trình truyền đặc điểm của sinh vật qua các thế hệ.','Di truyền là hiện tượng con sinh ra khác nhau và khác bố mẹ.','Con khác nhau và khác bố mẹ là biến dị.'],
   ['Biến dị là hiện tượng cá thể con mang đặc điểm khác nhau và khác bố mẹ.','Biến dị là hiện tượng con giống hệt bố mẹ.','Di truyền và biến dị là hai hiện tượng song song, gắn liền với sinh sản.'],
-  ['Mendel được coi là người đặt nền móng cho di truyền học.','Darwin được coi là người đặt nền móng cho di truyền học.','Mendel công bố kết quả nghiên cứu trên cây đậu hà lan vào năm 1866.'],
+  ['Mendel được coi là người đặt nền móng cho di truyền học.','Darwin được coi là người đặt nền móng cho di truyền học.','Mendel công bố kết quả nghiên cứu trên cây đậu Hà Lan vào năm 1866.'],
   ['Mendel cho rằng mỗi tính trạng do một cặp nhân tố di truyền quy định.','Mendel cho rằng nhân tố di truyền của bố và mẹ hoà trộn vào nhau ở con.','Các nhân tố di truyền không hoà trộn vào nhau.'],
   ['Nhân tố di truyền theo cách gọi của Mendel chính là gene.','Nhân tố di truyền theo cách gọi của Mendel chính là protein.','Sau này gọi là gene, mỗi nhân tố là một allele.'],
-  ['Trước khi lai, Mendel cho đậu hà lan tự thụ phấn qua nhiều thế hệ để tạo dòng thuần chủng.','Mendel dùng các cây đậu hà lan không thuần chủng để làm thế hệ P.','Các cây P thuần chủng về tính trạng nghiên cứu.']]);
+  ['Trước khi lai, Mendel cho đậu Hà Lan tự thụ phấn qua nhiều thế hệ để tạo dòng thuần chủng.','Mendel dùng các cây đậu Hà Lan không thuần chủng để làm thế hệ P.','Các cây P thuần chủng về tính trạng nghiên cứu.']]);
 BG(36,'tn',['NB','TH'],{a:'Trong di truyền học, # là',b:'Trong di truyền học, khái niệm nào sau đây được hiểu là #?',c:'các thuật ngữ di truyền',p:'# là @'},[
   ['kiểu gene','tổ hợp toàn bộ gene trong tế bào của cơ thể'],['kiểu hình','tổ hợp toàn bộ tính trạng của cơ thể'],['allele','các trạng thái biểu hiện khác nhau của cùng một gene'],['dòng thuần','các cơ thể đồng hợp về tất cả các cặp gene'],['tính trạng','đặc điểm về hình thái, cấu tạo, sinh lí của cơ thể']]);
 CH(36,{
@@ -31,7 +31,7 @@ CH(36,{
     ['Cơ thể nào sau đây dị hợp về cả hai cặp gene?','AaBb',['AAbb','AABb','aaBB'],'Dị hợp: hai allele trong cặp khác nhau.'],
     ['Đậu hà lan thuận lợi cho nghiên cứu di truyền vì','có nhiều cặp tính trạng tương phản, tự thụ phấn nghiêm ngặt, vòng đời ngắn',['không có hoa','chỉ có một tính trạng','thời gian sinh trưởng rất dài'],'Dễ tạo dòng thuần và theo dõi các thế hệ.']]]
 });
-TU(36,{kn:['TH','Ở đậu hà lan, gene quy định màu hoa có hai allele: A quy định hoa tím trội hoàn toàn so với a quy định hoa trắng.',[
+CTL(36,{kn:['TH','Ở đậu Hà Lan, gene quy định màu hoa có hai allele: A quy định hoa tím trội hoàn toàn so với a quy định hoa trắng.',[
   ['Viết các kiểu gene có thể có và kiểu hình tương ứng.',[['AA: hoa tím; Aa: hoa tím.',.25],['aa: hoa trắng.',.25]]],
   ['Kiểu gene nào là thuần chủng? Vì sao?',[['AA và aa là thuần chủng.',.25],['Vì gồm hai allele giống nhau (đồng hợp).',.25]]]]]});
 /* ---------------- Bài 37. Các quy luật di truyền của Mendel ---------------- */
@@ -52,7 +52,7 @@ BT(37,{
   f2:[['VD','TH'],r=>{const [n,T,L,c,loai]=r.pick(TT),N=r.int(5,40)*40,k=r.int(0,1);return{d:`Ở ${loai}, ${T} trội hoàn toàn so với ${L}. Cho cây F<sub>1</sub> dị hợp tự thụ phấn thu được ${so(N)} cây F<sub>2</sub>.`,h:`theo lí thuyết, số cây ${k?L:T} ở F<sub>2</sub>`,a:k?N/4:N*3/4,u:'cây',w:[k?N*3/4:N/4,N/2,N/3>0?N/16:0],s:`F<sub>2</sub> phân li 3 ${T} : 1 ${L}. Số cây ${k?L:T}: ${k?'1/4':'3/4'} · ${so(N)} = ${so(k?N/4:N*3/4)}.`}}],
   sg:['TH',r=>{const [k,n]=r.pick([['AaBb',2],['AABb',1],['AaBbDd',3],['AaBBDd',2],['aaBbDd',2],['AABbDD',1]]);return{d:`Các cặp gene phân li độc lập. Cơ thể có kiểu gene ${k} giảm phân bình thường.`,h:'số loại giao tử tối đa được tạo ra',a:2**n,u:'',w:[2**(n+1),2*n+1,n===1?1:2**(n-1)],s:`Có ${n} cặp gene dị hợp nên số loại giao tử là 2${sup(n)} = ${2**n}.`}}],
   tl:[['VDC','VD'],r=>{const [q,p,t]=r.pick([['mang hai tính trạng trội',56.25,'3/4 · 3/4 = 9/16'],['mang hai tính trạng lặn',6.25,'1/4 · 1/4 = 1/16'],['mang một tính trạng trội và một tính trạng lặn',37.5,'3/4 · 1/4 + 1/4 · 3/4 = 6/16'],['có kiểu gene AaBb',25,'2/4 · 2/4 = 4/16']]);return{d:'Mỗi gene quy định một tính trạng, trội hoàn toàn, các cặp gene phân li độc lập. Cho phép lai AaBb × AaBb.',h:`tỉ lệ phần trăm số cá thể con ${q}`,a:p,u:'%',w:[56.25,6.25,37.5,25,18.75,12.5].filter(z=>z!==p),...(ng4(p)&&String(p).length<=4?{}:{tr:1}),s:`Tỉ lệ: ${t} = ${so(p)}%.`}}],
-  f16:['VD',r=>{const N=r.int(3,30)*160,[q,k]=r.pick([['hạt vàng, trơn',9],['hạt vàng, nhăn',3],['hạt xanh, trơn',3],['hạt xanh, nhăn',1]]);return{d:`Ở đậu hà lan, hạt vàng trội hoàn toàn so với hạt xanh, hạt trơn trội hoàn toàn so với hạt nhăn, hai cặp gene phân li độc lập. Cho F<sub>1</sub> dị hợp hai cặp gene tự thụ phấn thu được ${so(N)} hạt F<sub>2</sub>.`,h:`theo lí thuyết, số ${q} ở F<sub>2</sub>`,a:N*k/16,u:'hạt',w:[N/4,N/2,N*(k===9?3:9)/16,N*(k===1?3:1)/16],s:`F<sub>2</sub> phân li 9 : 3 : 3 : 1, ${q} chiếm ${k}/16: ${k}/16 · ${so(N)} = ${so(N*k/16)} hạt.`}}]
+  f16:['VD',r=>{const N=r.int(3,30)*160,[q,k]=r.pick([['hạt vàng, trơn',9],['hạt vàng, nhăn',3],['hạt xanh, trơn',3],['hạt xanh, nhăn',1]]);return{d:`Ở đậu Hà Lan, hạt vàng trội hoàn toàn so với hạt xanh, hạt trơn trội hoàn toàn so với hạt nhăn, hai cặp gene phân li độc lập. Cho F<sub>1</sub> dị hợp hai cặp gene tự thụ phấn thu được ${so(N)} hạt F<sub>2</sub>.`,h:`theo lí thuyết, số ${q} ở F<sub>2</sub>`,a:N*k/16,u:'hạt',w:[N/4,N/2,N*(k===9?3:9)/16,N*(k===1?3:1)/16],s:`F<sub>2</sub> phân li 9 : 3 : 3 : 1, ${q} chiếm ${k}/16: ${k}/16 · ${so(N)} = ${so(N*k/16)} hạt.`}}]
 });
 DB(37,{lp:['VD',r=>{const [n,T,L,c,loai]=r.pick(TT),k=r.int(0,1),N=r.int(10,40)*10;return{d:`Ở ${loai}, ${T} (allele ${c}) trội hoàn toàn so với ${L} (allele ${c.toLowerCase()}). Cho một cây ${T} lai phân tích, đời con thu được ${k?`${N} cây ${T} và ${N} cây ${L}`:`${2*N} cây đều ${T}`}.`,i:[[`Cây ${T} đem lai có kiểu gene ${KG(c,k?1:2)}.`,`Cây ${T} đem lai có kiểu gene ${KG(c,k?2:1)}.`,k?`Đời con phân li 1 : 1 nên cây đem lai dị hợp.`:'Đời con đồng tính trội nên cây đem lai đồng hợp.'],[`Cây còn lại trong phép lai có kiểu hình ${L}.`,`Cây còn lại trong phép lai có kiểu hình ${T}.`,'Lai phân tích là lai với cơ thể mang tính trạng lặn.'],[`Các cây ${T} ở đời con có kiểu gene ${KG(c,1)}.`,`Các cây ${T} ở đời con có kiểu gene ${KG(c,2)}.`,`Chúng nhận allele ${c.toLowerCase()} từ cây ${L}.`],[`Nếu cho cây ${T} ở đời con tự thụ phấn thì thế hệ sau có cả ${T} và ${L}.`,`Nếu cho cây ${T} ở đời con tự thụ phấn thì thế hệ sau chỉ có ${T}.`,`${KG(c,1)} tự thụ phấn cho 3 ${T} : 1 ${L}.`]]}}]});
 TA(37,{
@@ -85,7 +85,7 @@ DT(38,{ss:['TH','So sánh phân tử DNA và phân tử RNA.',[
   ['DNA có đơn phân T, RNA có đơn phân U.','DNA có đơn phân U, RNA có đơn phân T.','U thay cho T ở RNA.'],
   ['Cả hai đều có cấu trúc đa phân, đơn phân là nucleotide.','Cả hai đều có đơn phân là amino acid.','Amino acid là đơn phân của protein.'],
   ['mRNA truyền đạt thông tin di truyền từ DNA đến ribosome.','mRNA vận chuyển amino acid đến ribosome.','Vận chuyển amino acid là chức năng của tRNA.']]]});
-TU(38,{ad:['VD','Xét nghiệm DNA được dùng để xác định quan hệ huyết thống, truy tìm tội phạm.',[
+CTL(38,{ad:['VD','Xét nghiệm DNA được dùng để xác định quan hệ huyết thống, truy tìm tội phạm.',[
   ['Giải thích vì sao từ bốn loại nucleotide lại tạo ra được vô số phân tử DNA khác nhau.',[['Các phân tử DNA khác nhau về số lượng, thành phần các nucleotide.',.25],['Trình tự sắp xếp khác nhau của các nucleotide tạo ra vô số loại DNA.',.25]]],
   ['Vì sao có thể dùng DNA để xác định quan hệ huyết thống?',[['Hệ gene của mỗi cá thể có tính đặc trưng.',.25],['Con nhận một nửa DNA từ bố, một nửa từ mẹ nên có các đoạn DNA giống bố và giống mẹ.',.25]]]]],
   bt:['VDC','Một gene có 2 400 nucleotide, trong đó nucleotide loại A chiếm 20%.',[
@@ -114,7 +114,7 @@ DT(39,{sd:['VD','Một gene có mạch khuôn chứa 200 A, 300 T, 400 G, 100 C.
   ['mRNA có 300 nucleotide loại A.','mRNA có 200 nucleotide loại A.','A của mRNA bổ sung với T của mạch khuôn.'],
   ['mRNA có tổng số 1 000 nucleotide.','mRNA có tổng số 2 000 nucleotide.','200 + 300 + 400 + 100 = 1 000.'],
   ['mRNA không có nucleotide loại T.','mRNA có 300 nucleotide loại T.','RNA có U thay cho T.']]]});
-TU(39,{ss:['VD','Tái bản DNA và phiên mã đều diễn ra trong nhân tế bào nhân thực.',[
+CTL(39,{ss:['VD','Tái bản DNA và phiên mã đều diễn ra trong nhân tế bào nhân thực.',[
   ['Nêu hai điểm khác nhau giữa tái bản DNA và phiên mã.',[['Tái bản dùng cả hai mạch DNA làm khuôn; phiên mã chỉ dùng một mạch của gene.',.25],['Sản phẩm của tái bản là hai DNA; sản phẩm của phiên mã là RNA.',.25]]],
   ['Một đoạn mạch khuôn của gene có trình tự T–A–C–G–G–A–C–T–A. Viết trình tự mạch bổ sung của gene và trình tự đoạn mRNA được phiên mã.',[['Mạch bổ sung: A–T–G–C–C–T–G–A–T.',.25],['mRNA: A–U–G–C–C–U–G–A–U.',.25]]]]]});
 /* ---------------- Bài 40. Dịch mã và mối quan hệ từ gene đến tính trạng ---------------- */
@@ -146,7 +146,7 @@ DT(40,{gt:['TH','Cho sơ đồ: Gene (DNA) → (1) → mRNA → (2) → Protein 
   ['Quá trình (2) diễn ra ở ribosome.','Quá trình (2) diễn ra trong nhân, tạo ra DNA mới.','Quá trình (2) là dịch mã.'],
   ['Thay đổi trình tự nucleotide của gene có thể làm thay đổi tính trạng.','Thay đổi trình tự nucleotide của gene không bao giờ làm thay đổi tính trạng.','Gene thay đổi có thể làm protein thay đổi.'],
   ['Môi trường cũng có thể ảnh hưởng đến sự biểu hiện của tính trạng.','Môi trường không có ảnh hưởng gì đến sự biểu hiện của tính trạng.','Tính trạng là kết quả tương tác giữa gene và môi trường.']]]});
-TU(40,{qh:['VD','Một đoạn mRNA có trình tự: AUG–CCA–UUU–GGC–UAA.',[
+CTL(40,{qh:['VD','Một đoạn mRNA có trình tự: AUG–CCA–UUU–GGC–UAA.',[
   ['Đoạn mRNA này có bao nhiêu codon? Chuỗi polypeptide tương ứng có bao nhiêu amino acid? Vì sao?',[['Có 5 codon.',.25],['Có 4 amino acid vì UAA là codon kết thúc, không mã hoá amino acid.',.25]]],
   ['Trình bày mối quan hệ giữa gene và tính trạng.',[['Trình tự nucleotide của gene quy định trình tự nucleotide của mRNA, từ đó quy định trình tự amino acid của protein.',.25],['Protein tham gia cấu trúc, hoạt động của tế bào và biểu hiện thành tính trạng.',.25]]]]]});
 /* ---------------- Bài 41. Đột biến gene ---------------- */
@@ -165,7 +165,7 @@ BT(41,{
 CH(41,{ud:['VD',[
   ['Khi chụp X-quang, nhân viên y tế phải đứng sau tấm chắn chì vì','tia X có thể gây đột biến gene, ảnh hưởng sức khoẻ',['tia X làm da đen hơn','tia X gây ồn','tia X làm mờ ảnh chụp'],'Tia X là tác nhân gây đột biến.'],
   ['Đột biến gene thường có hại cho bản thân sinh vật vì','phá vỡ sự hài hoà của kiểu gene đã được chọn lọc lâu đời',['luôn làm tăng số lượng gene','luôn tạo ra tính trạng trội có lợi','làm sinh vật không cần thức ăn'],'Tuy nhiên có những đột biến có lợi trong điều kiện nhất định.']]]});
-TU(41,{yn:['TH','Giống ngô ngọt, một số giống lúa năng suất cao được tạo ra nhờ đột biến gene.',[
+CTL(41,{yn:['TH','Giống ngô ngọt, một số giống lúa năng suất cao được tạo ra nhờ đột biến gene.',[
   ['Đột biến gene là gì? Kể tên ba dạng đột biến điểm.',[['Là những biến đổi trong cấu trúc của gene.',.25],['Mất một cặp, thêm một cặp, thay thế một cặp nucleotide.',.25]]],
   ['Nêu một ý nghĩa và một tác hại của đột biến gene.',[['Ý nghĩa: tạo allele mới, làm tăng đa dạng sinh học, là nguyên liệu cho chọn giống.',.25],['Tác hại: có thể gây bệnh, tật di truyền, ví dụ bệnh hồng cầu hình liềm, bạch tạng.',.25]]]]]});
 }

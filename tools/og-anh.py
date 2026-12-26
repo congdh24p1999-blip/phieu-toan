@@ -4,7 +4,7 @@
 Chạy tay khi đổi đề hoặc phiếu (không chạy trong build.sh vì cần pdftoppm và Pillow):
     python3 tools/og-anh.py
     python3 tools/og-anh.py mon <thư mục>    chỉ làm ảnh ba môn Vật lí, Hoá học, Khoa học tự nhiên
-<thư mục> chứa đề mẫu PDF tải từ trang (tên file xem MON_PDF); ghi ra og-vat-li.png, og-hoa-hoc.png, og-khoa-hoc-tu-nhien.png.
+<thư mục> chứa đề mẫu PDF tải từ trang (tên file xem MON_PDF); ghi ra og-vat-li.png, og-hoa-hoc.png, og-sinh-hoc.png, og-khoa-hoc-tu-nhien.png.
 Không có đối số thì ghi ra og-ban-phieu.png, og-tang-phieu.png, og-de-on-hk1.png, og-de-on-hk2.png, og-de-on-tn.png, og-de-on-vao-10.png ở thư mục gốc.
 """
 import pathlib, subprocess, sys, tempfile
@@ -86,6 +86,7 @@ def ve(out, tieu_de, phu, chips, trang, nhan_gia=None, mon='Toán'):
 MON_PDF = [
     ('og-vat-li.png', 'Vật lí', 'Tạo đề kiểm tra Vật lí lớp 6 – 12', ['Giữa kì, cuối kì', 'Ôn tốt nghiệp'], 'vat-li-{}/De-cuoi-ki-1-ma-101.pdf', (11, 12)),
     ('og-hoa-hoc.png', 'Hoá học', 'Tạo đề kiểm tra Hoá học lớp 6 – 12', ['Giữa kì, cuối kì', 'Ôn tốt nghiệp'], 'hoa-{}/De-cuoi-ki-1-ma-101.pdf', (10, 11, 12)),
+    ('og-sinh-hoc.png', 'Sinh học', 'Tạo đề kiểm tra Sinh học lớp 6 – 12', ['Giữa kì, cuối kì', 'Ôn tốt nghiệp'], 'sinh-{}/De-cuoi-ki-1-ma-101.pdf', (10, 11, 12)),
     ('og-khoa-hoc-tu-nhien.png', 'Khoa học tự nhiên', 'Tạo đề Khoa học tự nhiên lớp 6 – 9', ['Giữa kì, cuối kì', 'Lí, Hoá, Sinh'], 'khtn-{0}/De-cuoi-ki-1-lop-{0}.pdf', (7, 8, 9)),
 ]
 

@@ -40,9 +40,10 @@ function lreg(kind,b,suf,lv,gen,grp,ex){
 }
 /* nhiễu dạng số: lấy theo thứ tự, bỏ giá trị trùng hoặc quá sát đáp số, thiếu thì thêm bội của đáp số */
 function lNhieu(r,a,w,am,tr){
-  const out=[],g3=x=>tr!=null?lam(x,tr):+x.toPrecision(3),ok=x=>Number.isFinite(x)&&(am||x>0)&&!gan(x,a,.02)&&!out.some(y=>gan(x,y,.02));
+  /* Sinh học: đáp số là số đếm thì nhiễu giữ đúng số nguyên, được phép chỉ lệch đáp số vài đơn vị (số bộ ba, số nhiễm sắc thể…) */
+  const dem=MA_MON==='s'&&Number.isInteger(a),out=[],g3=x=>dem&&Number.isInteger(+x.toPrecision(9))?+x.toPrecision(9):tr!=null?lam(x,tr):+x.toPrecision(3),sat=(x,y)=>dem&&Number.isInteger(x)&&Number.isInteger(y)?x===y:gan(x,y,.02),ok=x=>Number.isFinite(x)&&(am||x>0)&&!sat(x,a)&&!out.some(y=>sat(x,y));
   for(const x of r.shuffle(w||[]).map(g3))if(out.length<3&&ok(x))out.push(x);
-  for(const x of r.shuffle([2*a,a/2,1.5*a,4*a,a/4,3*a,2.5*a]).map(g3))if(out.length<3&&ok(x))out.push(x);
+  for(const x of r.shuffle([2*a,a/2,1.5*a,4*a,a/4,3*a,2.5*a]).map(g3))if(out.length<3&&ok(x)&&(!dem||Number.isInteger(x)||a<4))out.push(x);
   return out;
 }
 /* Phiếu trả lời chỉ có 4 ô (kể cả dấu phẩy, dấu trừ): sinh lại đến khi đáp số vừa 4 ô, không được thì làm tròn thêm và ghi rõ trong lời giải */
