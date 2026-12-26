@@ -8,7 +8,7 @@
   (giữa hai dấu <!--SITEFOOT--> ... <!--/SITEFOOT-->), và CSS chân trang trước </head>.
 Chạy lại an toàn nhiều lần (build.sh gọi tự động).
 """
-import re, pathlib, datetime, json, hashlib
+import re, pathlib, datetime, json, hashlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://congdh24p1999-blip.github.io/phieu-toan/'
@@ -874,6 +874,18 @@ BAN_GIA = '50.000 đ'
 _zl = ''.join(ch for ch in BAN_ZALO if ch.isdigit())
 BAN_NUT = (f'<a class="btnlink" href="https://zalo.me/{_zl}" target="_blank" rel="noopener">Nhắn Zalo để mua</a>' if _zl
            else '<a class="btnlink off" aria-disabled="true">Nhắn Zalo để mua (chưa gắn số Zalo)</a>')
+# Mã QR mở Zalo cho người xem trên máy tính: ở máy tính, link zalo.me bắt đăng nhập nên bấm nút không tới được khung chat. Dựng bằng src/qr.js.
+def _qr_zalo():
+    ma = "const fs=require('fs');console.log(eval(fs.readFileSync('qr.js','utf8')+';QR')" + f".svg('https://zalo.me/{_zl}',148))"
+    svg = subprocess.run(['node', '-e', ma], cwd=ROOT / 'src', capture_output=True, text=True, encoding='utf8', check=True).stdout.strip()
+    return re.sub(r'aria-label="[^"]*"', 'aria-label="Mã QR mở Zalo thầy Công"', svg)
+ZALO_QR = f'<div class="zqr">{_qr_zalo()}<p>Đang dùng máy tính? Mở Zalo trên điện thoại, quét mã này hoặc tìm số <b class="nw">{BAN_ZALO}</b>.</p></div>' if _zl else ''
+ZQR_CSS = '''
+.zqr{display:none;align-items:center;gap:16px;margin:16px 0 0}
+.zqr svg{flex:none;width:148px;height:148px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.zqr p{margin:0;max-width:22rem}
+@media(min-width:760px){.zqr{display:flex}}
+'''
 BAN_PHIEU = [('phieu1', 'Phiếu 1', 'Giải bài toán bằng cách lập phương trình, hệ phương trình', 'Chuyển động, năng suất, vòi nước, phần trăm tăng giảm, bài doanh thu tìm giá trị lớn nhất.'),
              ('phieu2', 'Phiếu 2', 'Phương trình bậc hai và hệ thức Vi-ét', 'Công thức nghiệm, nhẩm nghiệm, biểu thức đối xứng, tìm tham số m, giao điểm parabol và đường thẳng.'),
              ('phieu3', 'Phiếu 3', 'Đường tròn: góc, tứ giác nội tiếp, tiếp tuyến', 'Độ dài cung, diện tích hình quạt, tứ giác nội tiếp, hai tiếp tuyến, chuỗi câu chứng minh có hình vẽ trong lời giải.')]
@@ -886,7 +898,7 @@ BAN_BO[12] = {
     'so': '42 câu, mỗi phiếu 14 câu chia 3 phần như đề thi tốt nghiệp. Lời giải từng câu, từng ý 6 trang.',
     'y': [
         'Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 8 câu nhiều lựa chọn, 2 câu đúng sai (mỗi câu 4 ý), 4 câu trả lời ngắn, thời gian gợi ý 50 phút.',
-        'Theo cấu trúc đề thi tốt nghiệp THPT môn Toán từ năm 2025 và chương trình Toán 12 sách Kết nối tri thức.',
+        'Đủ ba dạng câu của đề thi tốt nghiệp từ năm 2025. Đề thi thật có 12 – 4 – 6 câu, mỗi phiếu rút còn 8 – 2 – 4 câu cho một chủ đề. Theo chương trình Toán 12 sách Kết nối tri thức.',
         'Đáp án tách riêng (2 trang mỗi phiếu): bảng đáp án nhanh, lời giải chi tiết, mục “Lỗi hay sai” chỉ phương án nhiễu học sinh hay chọn.',
         'Khác với 15 đề ôn tốt nghiệp miễn phí trên trang: bộ phiếu soạn riêng theo từng chủ đề, để học sinh luyện chắc từng dạng trước khi làm đề tổng hợp.',
     ],
@@ -900,7 +912,7 @@ BAN8_PHIEU = [('toan8-phieu1', 'Phiếu 1', 'Phân thức đại số', 'Điều
               ('toan8-phieu2', 'Phiếu 2', 'Phương trình bậc nhất một ẩn và giải bài toán bằng cách lập phương trình', 'Quy tắc chuyển vế, phương trình có mẫu số, tham số m, bài tuổi, chuyển động, giảm giá hai lần, nồng độ muối.'),
               ('toan8-phieu3', 'Phiếu 3', 'Hàm số bậc nhất và đồ thị', 'Giá trị hàm số, vẽ đồ thị, hệ số góc, hai đường thẳng song song và cắt nhau, điểm cố định, bài chọn gói cước.')]
 BAN_BO[8] = {
-    'ten': 'Bộ 3 phiếu Toán 8 học kỳ II', 'muc': 'Toán 8 học kỳ II', 'loi': 'Mua bộ phiếu Toán 8 học kỳ II', 'phieu': BAN8_PHIEU,
+    'ten': 'Bộ 3 phiếu Toán 8 nửa đầu học kỳ II', 'muc': 'Toán 8 học kỳ II', 'loi': 'Mua bộ phiếu Toán 8 học kỳ II', 'phieu': BAN8_PHIEU,
     'so': '45 câu, mỗi phiếu 15 câu theo 3 mức độ. Lời giải từng bước 8 trang. Theo sách Kết nối tri thức, Toán 8 tập hai, bài 21 – 29.',
     'y': [
         'Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 phút.',
@@ -970,7 +982,7 @@ BAN_HK2 = {
 for g, b in BAN_HK2.items():
     kieu = 'theo 3 mức độ' if b['mau_y'] is _LOP_TU_LUAN else 'chia 4 phần'
     BAN_BO[g] = {
-        'ten': f'Bộ 3 phiếu Toán {g} học kỳ II', 'muc': f'Toán {g} học kỳ II', 'loi': f'Mua bộ phiếu Toán {g} học kỳ II',
+        'ten': f'Bộ 3 phiếu Toán {g} ' + ('' if g == 6 else 'nửa đầu ') + 'học kỳ II', 'muc': f'Toán {g} học kỳ II', 'loi': f'Mua bộ phiếu Toán {g} học kỳ II',
         'phieu': [(f'toan{g}-phieu{i}', f'Phiếu {i}', ten, mota) for i, (ten, mota) in enumerate(b['phieu'], 1)],
         'so': f'45 câu, mỗi phiếu 15 câu {kieu}. Lời giải từng bước {b["trang"]} trang. Theo sách Kết nối tri thức, Toán {g} tập hai, {b["bai"]}.',
         'y': [b['mau_y'][0], b['bam'], b['mau_y'][1] % b['da'],
@@ -978,11 +990,11 @@ for g, b in BAN_HK2.items():
         'cau': b['cau'], 'mau': b['mau']}
 BAN_BO[9] = {
     'ten': 'Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'muc': 'Toán 9 ôn thi vào lớp 10', 'loi': 'Mua bộ phiếu Toán 9 ôn vào 10', 'phieu': BAN_PHIEU,
-    'so': '45 câu về 3 chủ đề hay ra nhất, mỗi phiếu 15 câu theo 3 mức độ. Lời giải từng bước 8 trang, 15 mục “Lỗi hay sai”.',
+    'so': '45 câu về 3 chủ đề thường gặp trong đề tuyển sinh, mỗi phiếu 15 câu theo 3 mức độ. Lời giải từng bước 8 trang, 15 mục “Lỗi hay sai”.',
     'y': [
         'Mỗi phiếu 2 trang A4: tóm tắt kiến thức, 15 câu chia 3 mức (câu 1 – 6 nhận biết, thông hiểu; câu 7 – 12 vận dụng; câu 13 – 15 vận dụng cao), thời gian gợi ý 60 – 75 phút.',
         'Đáp án tách riêng (2 – 3 trang mỗi phiếu): bảng đáp số nhanh, lời giải từng bước, mục “Lỗi hay sai” chỉ chỗ học sinh hay mất điểm.',
-        'Bám cấu trúc đề tuyển sinh lớp 10 năm 2026 (phần phương trình, hệ phương trình, bài toán thực tế, hình học đường tròn).',
+        'Ôn phần phương trình, hệ phương trình, bài toán thực tế và hình học đường tròn. Mỗi tỉnh có cấu trúc đề tuyển sinh riêng, nên đối chiếu với đề của tỉnh mình trước khi chọn.',
         'Bản PDF để in ngay, bản Word để thầy cô sửa số liệu, ghép vào đề của lớp.',
     ],
     'cau': 'Câu 12, Phiếu 2 (mức vận dụng)',
@@ -1015,6 +1027,17 @@ QUA_BOX = f"""    <section id="tang-phieu">
 # Trang bán phiếu: ô chọn bộ như hai trang đề ôn học kì, chọn bộ nào chỉ hiện bộ đó (#toan-9 mở thẳng bộ Toán 9),
 # rồi đến Cách mua và phiếu tặng. Mọi bộ vẫn nằm sẵn trong HTML; tắt JavaScript thì hiện đủ các bộ kèm mục lục.
 BAN_G = sorted(BAN_BO)
+# phần chưa có trong bộ, ghi rõ để người mua không hiểu nhầm là đủ cả học kỳ hay đủ chủ đề của kì thi (đối chiếu mục lục sách, HK2_CH)
+BAN_THIEU = {
+    6: 'dữ liệu và xác suất thực nghiệm (chương IX).',
+    7: 'biến cố và xác suất, quan hệ giữa các yếu tố trong tam giác, hình hộp và lăng trụ (chương VIII – X).',
+    8: 'xác suất, tam giác đồng dạng, hình chóp (chương VIII – X).',
+    9: 'hệ thức lượng trong tam giác vuông, hình trụ, hình nón, hình cầu, thống kê và xác suất. Căn thức có ở phiếu tặng cuối trang.',
+    10: 'đường tròn và ba đường conic, đại số tổ hợp, xác suất (từ bài 21).',
+    11: 'hai mặt phẳng vuông góc, khoảng cách, thể tích, xác suất, đạo hàm (từ bài 25).',
+    12: 'vectơ và tọa độ trong không gian, thống kê, phần kiến thức lớp 11 của đề thi.',
+}
+assert set(BAN_THIEU) == set(BAN_BO)
 BAN_CSS = '''
 .phieu{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
 .phieu li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1037,6 +1060,7 @@ def _bo_sec(g):
     return f"""    <section class="lop" id="toan-{g}" data-loi="{b['loi']}">
       <h2>{b['ten']}</h2>
       <p class="muted">{b['so']}</p>
+      <p class="muted"><b>Chưa có trong bộ:</b> {BAN_THIEU[g]}</p>
       <div class="price"><b>{BAN_GIA}</b><span>cả bộ 3 phiếu, bản PDF và Word</span>{BAN_NUT}</div>
       <ul class="phieu">
 {hang}      </ul>
@@ -1062,12 +1086,25 @@ BAN_CHON = (f"    <script>document.documentElement.classList.add('js')</script>\
 CACH_MUA = f"""    <section id="cach-mua">
       <h2>Cách mua</h2>
       <ol class="steps">
-        <li><p>Nhắn Zalo tên bộ cần mua, ví dụ <b id="loiNhan">“{BAN_BO[9]['loi']}”</b>.</p></li>
+        <li><p>Nhắn Zalo <b class="nw">{BAN_ZALO}</b> (thầy Công) tên bộ cần mua, ví dụ <b id="loiNhan">“{BAN_BO[9]['loi']}”</b>.</p></li>
         <li><p>Nhận số tài khoản qua Zalo, chuyển khoản {BAN_GIA} cho mỗi bộ.</p></li>
         <li><p>Nhận file PDF và Word của 3 phiếu và 3 bản đáp án qua Zalo.</p></li>
       </ol>
       <p>{BAN_NUT}</p>
+      {ZALO_QR}
       <p class="note">Mua cho cả tổ chuyên môn hoặc cần chủ đề khác, nhắn qua Zalo để trao đổi. Công cụ tạo đề trên trang vẫn miễn phí như cũ.</p>
+    </section>
+"""
+# Câu hỏi trước khi mua. Mục nhận file, câu sai, hoàn tiền là cam kết của người bán: đổi cách bán thì sửa ở đây.
+HOI_MUA = """    <section id="hoi-truoc-khi-mua">
+      <h2>Hỏi trước khi mua</h2>
+      <div class="faq">
+        <details><summary>Khác gì phiếu và đề miễn phí trên trang?</summary><p>Công cụ miễn phí tạo câu theo dạng, đổi số được, hợp khi cần nhiều bài luyện. Bộ này là câu chọn sẵn theo từng chủ đề, xếp từ dễ đến khó, có tóm tắt kiến thức ở đầu phiếu và mục “Lỗi hay sai” trong lời giải. Nếu chỉ cần thêm bài tập, dùng <a href="./">công cụ miễn phí</a> là đủ.</p></details>
+        <details><summary>Chuyển khoản xong bao lâu có file?</summary><p>Trong ngày. Chuyển khoản buổi tối muộn thì nhận vào sáng hôm sau.</p></details>
+        <details><summary>Phiếu có câu sai thì sao?</summary><p>Chụp câu đó gửi qua Zalo. Thầy Công sửa và gửi lại bản đúng, không thu thêm tiền.</p></details>
+        <details><summary>Có được hoàn tiền không?</summary><p>Có, trong 7 ngày từ lúc nhận file, nếu file không mở được hoặc không đúng như mô tả trên trang này. Nên xem ảnh trang 1, câu lời giải mẫu hoặc nhận phiếu tặng trước khi mua.</p></details>
+        <details><summary>Dùng cho mấy lớp? In và sửa được không?</summary><p>In và sửa cho mọi lớp mình dạy, hoặc cho con học ở nhà. Không đăng file lên mạng và không bán lại.</p></details>
+      </div>
     </section>
 """
 # đặt trước phần Cách mua để bộ trong đường dẫn hiện ra trước khi trình duyệt cuộn tới; #gia là link cũ của bộ Toán 9
@@ -1095,7 +1132,7 @@ BAN_JS = """    <script>
     })();
     </script>
 """
-BAN = BAN_CHON + ''.join(_bo_sec(g) for g in BAN_G) + BAN_JS + CACH_MUA + QUA_BOX
+BAN = BAN_CHON + ''.join(_bo_sec(g) for g in BAN_G) + BAN_JS + CACH_MUA + HOI_MUA + QUA_BOX
 
 # Đếm lượt xem và lượt bấm nút Zalo bằng GoatCounter (không cookie, không gửi thông tin cá nhân), như PR #27.
 GC = """<script>
@@ -1124,13 +1161,13 @@ def _sp(ten, mota, anh, neo):
 BAN_LD = {'@context': 'https://schema.org', '@graph': [
     _sp('Bộ 3 phiếu Toán 12 ôn thi tốt nghiệp THPT 2027', 'Ba phiếu hàm số, tích phân, xác suất theo cấu trúc đề thi tốt nghiệp từ năm 2025, có lời giải chi tiết, bản PDF và Word.', [k for k, *_ in BAN12_PHIEU], 'toan-12'),
     _sp('Bộ 3 phiếu Toán 9 ôn thi vào lớp 10', 'Ba phiếu lập phương trình, phương trình bậc hai và Vi-ét, đường tròn; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN_PHIEU], 'toan-9'),
-    _sp('Bộ 3 phiếu Toán 8 học kỳ II', 'Ba phiếu phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN8_PHIEU], 'toan-8')]
-    + [_sp(f'Bộ 3 phiếu Toán {g} học kỳ II', BAN_HK2[g]['ld'], [f'toan{g}-phieu{i}' for i in (1, 2, 3)], f'toan-{g}') for g in (11, 10, 7, 6)]}
+    _sp(BAN_BO[8]['ten'], 'Ba phiếu phân thức đại số, phương trình bậc nhất một ẩn, hàm số bậc nhất theo sách Kết nối tri thức; lời giải từng bước, bản PDF và Word.', [k for k, *_ in BAN8_PHIEU], 'toan-8')]
+    + [_sp(BAN_BO[g]['ten'], BAN_HK2[g]['ld'], [f'toan{g}-phieu{i}' for i in (1, 2, 3)], f'toan-{g}') for g in (11, 10, 7, 6)]}
 
 _ban = page('ban-phieu.html', 'Phiếu ôn Toán 6 – 12 có lời giải, PDF và Word',
     f'Phiếu ôn thi vào 10, ôn tốt nghiệp THPT môn Toán và phiếu học kỳ II lớp 6, 7, 8, 10, 11 có lời giải. Soạn riêng, có PDF và Word, giá {BAN_GIA} mỗi bộ.',
     'Phiếu ôn thi có lời giải chi tiết', f'Bảy bộ phiếu Toán lớp 6 – 12 soạn riêng theo chủ đề. Mỗi bộ 3 phiếu, câu nào cũng có lời giải, bản PDF để in và bản Word để sửa. Giá {BAN_GIA} mỗi bộ, nhận file qua Zalo.',
-    BAN, css=LOP_CSS + BAN_CSS,
+    BAN, css=LOP_CSS + BAN_CSS + ZQR_CSS,
     og_img='og-ban-phieu.png', og_alt='Trang 1 của các phiếu ôn thi Toán 12 và Toán 9, giá 50.000 đồng mỗi bộ', jsonld=BAN_LD, cuoi=GC)
 _ban = _ban.replace('<p>© 2026 Xưởng đề Toán · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền.</p>',
     '<p>© 2026 Xưởng đề Toán · Công cụ tạo đề miễn phí, không quảng cáo. Bộ phiếu trên trang này là sản phẩm trả phí riêng · Bảo lưu mọi quyền.</p>', 1)
@@ -1153,6 +1190,7 @@ TANG = f"""    <section id="de-tang">
         <li><p>Nhận file PDF và Word của phiếu và lời giải qua Zalo.</p></li>
       </ol>
       <p>{QUA_NUT}</p>
+      {ZALO_QR}
       <p class="note">Khi bạn nhắn, thầy Công thấy tên Zalo của bạn để gửi file và báo khi có phiếu, đề mới. Không muốn nhận tin nữa, nhắn “Dừng”.</p>
       <p class="note">Phiếu tặng chỉ gửi qua Zalo, không có trên trang. Muốn luyện chắc từng chủ đề thi vào 10, xem <a href="ban-phieu.html">bộ phiếu ôn thi có lời giải chi tiết</a>.</p>
     </section>
@@ -1160,7 +1198,7 @@ TANG = f"""    <section id="de-tang">
 ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán 9 có lời giải qua Zalo – Xưởng đề Toán',
     f'Nhắn Zalo nhận miễn phí {QUA["ngan"]} (Toán 9 ôn vào 10), kèm lời giải chi tiết, bản PDF và Word.',
     'Nhận 1 phiếu Toán 9 miễn phí qua Zalo', f'Nhắn Zalo cho thầy Công để nhận {QUA["ngan"]} kèm {QUA["kem"]}, bản PDF để in và bản Word để sửa.',
-    TANG, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
+    TANG, css=ZQR_CSS, toc=[('de-tang', 'Phiếu tặng'), ('nhan-de', 'Cách nhận')],
     og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
 
 # ---------- bài viết: ma trận và bản đặc tả theo Công văn 7991 (nội dung ở bai_7991.py) ----------
