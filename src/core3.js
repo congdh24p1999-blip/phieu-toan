@@ -225,9 +225,10 @@ const oBon=bp=>!!bp.tn||(/^Toán 1[012]$/.test(bp.mon)&&(bp.sk===structKey(STRUC
 /* O4 bật trong lúc sinh câu cho các đề đó: dạng có đáp số hầu như luôn dài thì hỏi làm tròn thô hơn (f4O: số chữ số thập phân) */
 let O4=false;
 const f4O=(k,k4)=>O4?k4:k,LTRON=['hàng đơn vị','hàng phần mười','hàng phần trăm'],tronK=(v,k)=>Math.round(v*10**k+1e-9)/10**k;
-/* Như f4O nhưng chỉ làm tròn thô hơn khi đáp số k chữ số thập phân dài quá 4 kí tự và làm tròn thô không rơi vào giữa hai giá trị.
+/* Như f4O nhưng chỉ làm tròn thô hơn khi đáp số k chữ số thập phân dài quá 4 kí tự và làm tròn thô không rơi vào giữa hai giá trị;
+   số có trị tuyệt đối dưới 1 (như −0,14) thì để genO4 sinh lại với số liệu khác, vì làm tròn một chữ số sẽ mất nghĩa.
    Trả về [đáp số, chữ trong đề bài, sai số cho phép khi tự kiểm]. */
-const lam4=(v,k,k4)=>{const a=Math.round(v*10**k)/10**k,x=Math.abs(v)*10**k4,tho=O4&&fmtAns(a).length>4&&Math.abs(x-Math.floor(x)-.5)>=.03;
+const lam4=(v,k,k4)=>{const a=Math.round(v*10**k)/10**k,x=Math.abs(v)*10**k4,tho=O4&&Math.abs(v)>=1&&fmtAns(a).length>4&&Math.abs(x-Math.floor(x)-.5)>=.03;
   return tho?[tronK(v,k4),LTRON[k4],.51/10**k4]:[a,LTRON[k],.51/10**k]};
 /* Sinh câu trả lời ngắn vừa 4 ô: gen(k) sinh lại với hạt giống thứ k, k = −1 là lần đầu */
 function genO4(bp,gen){
