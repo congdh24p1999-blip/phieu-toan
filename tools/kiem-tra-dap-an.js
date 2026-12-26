@@ -10,10 +10,10 @@
       đề, trong phương án đúng hay trong ý đúng của câu đúng/sai (không kèm "≈", "xấp xỉ", "khoảng") thì đề và đáp án lệch nhau.
    4. Đáp số trả lời ngắn hiện trên bảng đáp án (fmtAns) phải đúng bằng đáp số dùng để chấm.
    5. Không có số thập phân viết kiểu máy tính (2.5, 50.00000000000023) trong đề, phương án, ý đúng/sai.
-   Chạy: node tools/kiem-tra-dap-an.js [N] [lớp]   (sau src/build.sh). Thoát mã 1 nếu có lỗi. */
+   Chạy: node tools/kiem-tra-dap-an.js [N] [lớp]   (sau src/build.sh). Thoát mã 1 nếu có lỗi. PHAN=2/4: chỉ kiểm phần 2 trong 4 phần. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
 vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src',process.env.CORE||'core.js'),'utf8')+';globalThis.__a={T,RNG,fmt,fmtAns};');
-const {T,RNG,fmtAns}=globalThis.__a,N=+process.argv[2]||150,ONLY=process.argv[3];
+const {T,RNG,fmtAns}=globalThis.__a,N=+process.argv[2]||150,ONLY=process.argv[3],[PI,PN]=(process.env.PHAN||'1/1').split('/').map(Number);
 const fmt0=globalThis.__a.fmt;
 /* Các dạng cố ý có phương án cùng giá trị nhưng khác cách viết: bài quy tròn (7,590 khác 7,59 vì cho biết độ chính xác),
    bài hỏi cách viết (phân tích ra thừa số nguyên tố: 2·45 không phải; kí hiệu khoa học: 51·10⁵ không đúng dạng a·10ᵐ) */
@@ -62,8 +62,8 @@ let hidden=[],exact=new Set();globalThis.fmt=function(n){const s=fmt0(n);if(type
 const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const shows=(txt,s)=>new RegExp(`(?<![\\d,.]|≈ |xấp xỉ |khoảng |gần bằng )${esc(s)}(?![\\d]|,\\d)`).test(txt);
 const svgOf=h=>(String(h).match(/<svg[\s\S]*?<\/svg>/g)||[]).join('');
-let cnt=0;
-for(const kind of ['nlc','ds','tln'])for(const id in T[kind]){const t=T[kind][id];if(ONLY&&String(t.g||8)!==ONLY)continue;cnt++;
+let cnt=0,stt=0;
+for(const kind of ['nlc','ds','tln'])for(const id in T[kind]){const t=T[kind][id];if(ONLY&&String(t.g||8)!==ONLY||stt++%PN!==PI-1)continue;cnt++;
   const seen=new Map();
   for(let s=1;s<=N;s++){hidden=[];exact=new Set();let q;try{q=t.gen(new RNG('da'+s))}catch(e){continue}
     const stem=plain(q.stem),key=String(q.stem)+(kind==='nlc'?'\u0001'+[...q.opts].sort().join('\u0003'):'');
