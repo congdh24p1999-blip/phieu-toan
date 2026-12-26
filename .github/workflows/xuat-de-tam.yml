@@ -2,7 +2,7 @@ name: Xuất lại đề lớp 10 – 12 (tạm, chỉ nhánh này)
 on:
   push:
     branches: [claude/tam-xuat-pdf-10-12]
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   xuat:
     runs-on: ubuntu-latest
@@ -20,7 +20,15 @@ jobs:
           node tools/xuat-de-on.js 10,11,12 > hk1.txt 2>&1 & a=$!
           node tools/xuat-de-on-hk2.js 10,11,12 > hk2.txt 2>&1 & b=$!
           wait $a; x=$?; wait $b; y=$?; cat hk1.txt hk2.txt; exit $((x+y))
-      - run: |
-          mkdir ra; cp de-on-hk1/Toan1[012]_* de-on-hk2/Toan1[012]_* ra/; cp de-on-hk1/ds.json ra/ds1.json; cp de-on-hk2/ds.json ra/ds2.json
-      - uses: actions/upload-artifact@v4
-        with: { name: de-10-12, path: ra, retention-days: 1 }
+      - name: Chỉ giữ các đề có câu thay, đẩy vào chính nhánh tạm này
+        run: |
+          mkdir ra
+          lay(){ for x in "$@"; do cp "$x.pdf" "${x}_Dap-an.pdf" ra/; d=$(dirname $x); b=$(basename $x); g=${b%%_*}; unzip -q -o -j $d/${g}_HK*_tron-bo.zip "$b.docx" "${b}_Dap-an.docx" -d ra; done; }
+          A=de-on-hk1; B=de-on-hk2
+          lay $A/Toan10_De9 $A/Toan10_De10 $A/Toan11_De2 $A/Toan11_De4 $A/Toan11_De5 $A/Toan11_De10
+          lay $A/Toan12_De1 $A/Toan12_De2 $A/Toan12_De3 $A/Toan12_De4 $A/Toan12_De5 $A/Toan12_De6 $A/Toan12_De7 $A/Toan12_De9 $A/Toan12_De12 $A/Toan12_De13
+          lay $B/Toan10_HK2_De6 $B/Toan10_HK2_De9 $B/Toan11_HK2_De3 $B/Toan11_HK2_De4 $B/Toan11_HK2_De9 $B/Toan11_HK2_De10
+          lay $B/Toan12_HK2_De2 $B/Toan12_HK2_De6 $B/Toan12_HK2_De7 $B/Toan12_HK2_De8 $B/Toan12_HK2_De9
+          cp $A/ds.json ra/ds1.json; cp $B/ds.json ra/ds2.json; ls ra | wc -l
+          git add -f ra; git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Tạm: đề xuất lại"
+          git push origin HEAD:claude/tam-xuat-pdf-10-12
