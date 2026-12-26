@@ -59,5 +59,5 @@ TLN8('t8-10-cost',10,'VD',r=>{
       sol:`Diện tích xung quanh: ${I('S')}${sub('xq')} = ${fr(1,2)}·(4·${fmt(a)})·${fmt(d)} = ${fmt(S)} m². Tiền lợp mái: ${fmt(S)}·${p} = ${fmt(Math.round(cost*100)/100)} nghìn đồng.`}}
   const a=r.pick([2,3,4,6]),h=r.pick([1.5,2,2.5,3]),V=a*a*h/3;
   return{kind:'tln',stem:`Một chiếc lều có dạng hình chóp tứ giác đều, cạnh đáy ${a} m, chiều cao ${fmt(h)} m. Tính thể tích khoảng không bên trong lều (đơn vị: m³, làm tròn đến hàng phần mười).`,ans:Math.round(V*10)/10,unit:'',
-    sol:`${I('V')} = ${fr(1,3)}·${I('S')}${sub('đáy')}·${I('h')} = ${fr(1,3)}·${a}${sup(2)}·${fmt(h)} ${Number.isInteger(V)?'=':'≈'} ${fmt(Math.round(V*1000)/1000)}${Number.isInteger(V)?'':` ≈ ${fmt(Math.round(V*10)/10)}`} m³.`};
+    sol:`${I('V')} = ${fr(1,3)}·${I('S')}${sub('đáy')}·${I('h')} = ${fr(1,3)}·${a}${sup(2)}·${fmt(h)} ${Number.isInteger(V)?'=':'≈'} ${fmtAns(Math.round(V*1000)/1000)}${Number.isInteger(V)?'':` ≈ ${fmt(Math.round(V*10)/10)}`} m³.`};
 });

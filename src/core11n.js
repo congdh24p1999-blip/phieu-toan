@@ -159,7 +159,7 @@ TLN11n('t11y-7-screen',7,'VD',[25],r=>{
       chk:()=>near(Math.acos((2*L*L-bc*bc)/(2*L*L))*180/Math.PI,th,1e-6)}}
   for(;;){const b=r.int(24,32),c=r.int(24,32),d=r.int(30,55),cs=(b*b+c*c-d*d)/(2*b*c);if(cs<=-0.95||cs>=0.6)continue;const th=Math.acos(cs)*180/Math.PI,ans=Math.round(th);if(Math.abs(th-Math.floor(th)-0.5)<0.02)continue;
     return{kind:'tln',stem:`Một chiếc máy tính xách tay đang mở, màn hình và bàn phím tạo thành một góc nhị diện có cạnh là bản lề. Lấy điểm ${I('A')} trên bản lề, các điểm ${I('B')} trên mép màn hình và ${I('C')} trên mép bàn phím sao cho ${I('AB')} và ${I('AC')} cùng vuông góc với bản lề. Biết ${I('AB')} = ${b} cm, ${I('AC')} = ${c} cm và ${I('BC')} = ${d} cm. Tính số đo của góc nhị diện đó (đơn vị: độ, làm tròn đến hàng đơn vị).`,ans,unit:'°',
-      sol:`∠BAC là góc phẳng nhị diện. cos∠BAC = ${fr('AB² + AC² − BC²','2·AB·AC')} = ${fr(`${b*b} + ${c*c} − ${d*d}`,`2·${b}·${c}`)} ≈ ${fmt(Math.round(cs*10000)/10000)}, nên góc nhị diện ≈ ${ans}°.`,
+      sol:`∠BAC là góc phẳng nhị diện. cos∠BAC = ${fr('AB² + AC² − BC²','2·AB·AC')} = ${fr(`${b*b} + ${c*c} − ${d*d}`,`2·${b}·${c}`)} ≈ ${fmtAns(Math.round(cs*10000)/10000)}, nên góc nhị diện ≈ ${ans}°.`,
       chk:()=>Math.abs(th-ans)<=0.5}}
 },'goc');
 TLN11n('t11y-7-box3',7,'TH',[27],r=>{

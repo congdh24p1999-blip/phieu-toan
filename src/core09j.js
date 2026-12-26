@@ -88,12 +88,12 @@ TL9b('tl9-21-trip',6,'VD','real',[21],r=>{
 /* ---------- Hình trụ trong thực tế: múc nước đầy bể (Hà Nội) ---------- */
 TL9b('tl9-31-bucket',10,'VD','real',[31],r=>{
   for(;;){const R=r.pick([1,1.2,1.5]),h=r.pick([2,2.5,3]),V=r.pick([150,200,250,300]),p=r.pick([80,90]);
-    const vb=Math.PI*R*R*h,vs=vb*p/100,n=Math.ceil(V/vs),fp=V/vs-Math.floor(V/vs);if(fp<.08||fp>.92)continue;
+    const vb=Math.PI*R*R*h,vs=vb*p/100,v1=rd9b(vs),n=Math.ceil(V/vs),fp=V/vs-Math.floor(V/vs);if(fp<.08||fp>.92)continue;
     return{kind:'tl',title:'Hình trụ trong thực tế',parts:[
       {pts:.5,html:`Một chiếc xô dạng hình trụ có bán kính đáy ${fmt(R)} dm và chiều cao ${fmt(h)} dm.${fig9Cyl(R,h,{r:fmt(R)+' dm',h:fmt(h)+' dm'})}Tính thể tích của xô (làm tròn đến hàng phần mười của đề-xi-mét khối).`},
       {pts:.5,html:`Mỗi lần múc, xô chỉ chứa được khoảng ${p}% thể tích của xô. Cần múc ít nhất bao nhiêu lần để đổ đầy một bể chứa ${V} lít nước?`}],
       sol:[ptxt([[`V = πr²h = π·${fmt(R)}²·${fmt(h)}.`,.25],[`V ≈ ${fmt9a(vb)} dm³.`,.25]]),
-        ptxt([[`Mỗi lần múc được khoảng ${p}%·${fmt(rd9b(vb))} ≈ ${fmt(rd9b(vs))} dm³ = ${fmt(rd9b(vs))} lít (1 dm³ = 1 lít).`,.25],[`${V} : ${fmt(rd9b(vs))} ≈ ${fmt(rd9b(V/vs))} nên cần múc ít nhất ${n} lần.`,.25]])],chk:()=>n>1}}
+        ptxt([[`Mỗi lần múc được khoảng ${p}%·π·${fmt(R)}²·${fmt(h)} ≈ ${fmt(v1)} (dm³), tức ${fmt(v1)} lít (1 dm³ = 1 lít).`,.25],[`${V} : ${fmt(v1)} ${soBang(V/v1)} nên cần múc ít nhất ${n} lần.`,.25]])],chk:()=>n>1&&Math.ceil(V/v1)===n}}
 });
 
 /* ---------- Hình trụ rỗng: ống cống bê tông (Đà Nẵng) ---------- */
@@ -129,10 +129,10 @@ TL9('tl9-12-scene',4,'TH','real',[12],r=>{
       sol:[ptxt([[`Độ cao h = ${d}·sin ${a}° (km).`,.25],[`h ≈ ${vnd9(Math.round(d*1000*Math.sin(a*R)))} m.`,.25]]),ptxt([[`Quãng đường s thoả mãn s·sin ${a}° = ${fmt(Hm/1000)} (km).`,.25],[`s = ${fmt(Hm/1000)} : sin ${a}° ≈ ${f2(Hm/1000/Math.sin(a*R))} km.`,.25]])],chk:()=>true}}
   if(sc===2){const h=r.pick([30,40,45,50]),a=r.pick([30,35,40]),b=a-r.pick([6,8,10]),d1=h/Math.tan(a*R),d2=h/Math.tan(b*R);
     return{kind:'tl',title:'Ứng dụng tỉ số lượng giác',parts:[{pts:.5,html:`Từ đỉnh một ngọn hải đăng cao ${h} m so với mặt nước biển, người ta nhìn thấy một chiếc thuyền với góc nhìn xuống (so với phương nằm ngang) là ${a}°. Tính khoảng cách từ thuyền đến chân hải đăng (làm tròn đến hàng phần mười của mét).`},{pts:.5,html:`Thuyền đi thẳng ra xa hải đăng; sau một thời gian, góc nhìn xuống chỉ còn ${b}°. Thuyền đã đi thêm được bao nhiêu mét (làm tròn đến hàng phần mười)?`}],
-      sol:[ptxt([[`Góc nhìn xuống bằng góc tạo bởi tia nhìn và mặt nước (so le trong), nên d₁ = ${h} : tan ${a}°.`,.25],[`d₁ ≈ ${f1(d1)} m.`,.25]]),ptxt([[`Lúc sau d₂ = ${h} : tan ${b}° ≈ ${f1(d2)} m.`,.25],[`Thuyền đi thêm khoảng ${f1(d2)} − ${f1(d1)} ≈ ${f1(d2-d1)} m.`,.25]])],chk:()=>d2>d1}}
+      sol:[ptxt([[`Góc nhìn xuống bằng góc tạo bởi tia nhìn và mặt nước (so le trong), nên d₁ = ${h} : tan ${a}°.`,.25],[`d₁ ≈ ${f1(d1)} m.`,.25]]),ptxt([[`Lúc sau d₂ = ${h} : tan ${b}° ≈ ${f1(d2)} m.`,.25],[`Thuyền đi thêm d₂ − d₁ = ${h} : tan ${b}° − ${h} : tan ${a}° ≈ ${f1(d2-d1)} m.`,.25]])],chk:()=>d2>d1}}
   const d=r.pick([3,4,5,6]),a=r.pick([30,35,40,45]),h1=d*Math.tan(a*R),h2=d/Math.cos(a*R);
   return{kind:'tl',title:'Ứng dụng tỉ số lượng giác',parts:[{pts:.5,html:`Một cây bị gió bão làm gãy; phần ngọn đổ xuống chạm mặt đất tại điểm cách gốc cây ${d} m và tạo với mặt đất một góc ${a}° (phần thân còn lại vẫn đứng thẳng). Tính chiều cao phần thân cây còn đứng (làm tròn đến hàng phần trăm của mét).`},{pts:.5,html:`Tính chiều cao của cây lúc chưa bị gãy (làm tròn đến hàng phần trăm của mét).`}],
-    sol:[ptxt([[`Thân cây còn đứng, mặt đất và phần ngọn tạo thành tam giác vuông; phần thân còn đứng là cạnh đối diện góc ${a}°.`,.25],[`h₁ = ${d}·tan ${a}° ≈ ${f2(h1)} m.`,.25]]),ptxt([[`Phần ngọn bị gãy dài ${d} : cos ${a}° ≈ ${f2(h2)} m.`,.25],[`Chiều cao ban đầu ≈ ${f2(h1)} + ${f2(h2)} = ${f2(rd9b(h1)+rd9b(h2))} m.`,.25]])],chk:()=>true};
+    sol:[ptxt([[`Thân cây còn đứng, mặt đất và phần ngọn tạo thành tam giác vuông; phần thân còn đứng là cạnh đối diện góc ${a}°.`,.25],[`h₁ = ${d}·tan ${a}° ≈ ${f2(h1)} m.`,.25]]),ptxt([[`Phần ngọn bị gãy dài ${d} : cos ${a}° ≈ ${f2(h2)} m.`,.25],[`Chiều cao ban đầu: ${d}·tan ${a}° + ${d} : cos ${a}° ≈ ${f2(h1+h2)} m.`,.25]])],chk:()=>true};
 });
 
 /* ---------- Bảng tần số ghép nhóm cho sẵn (Hà Nội, Nghệ An, Đồng Nai, Huế, Đắk Lắk) ---------- */
