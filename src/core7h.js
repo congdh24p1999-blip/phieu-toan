@@ -14,7 +14,7 @@ N7x('m7h-1-whtr',1,'TH',[1],r=>{
   const want=r.int(0,4);
   for(;;){const h=r.int(150,185),w=r.int(60,118),v=w/h;
     if(WHTR7.some(([b])=>Math.abs(v-b)<0.006))continue;
-    const i=WHTR7.findIndex(([b])=>v<=b);if(i!==want)continue;const ok=WHTR7[i][1],ap=fmt(Math.round(v*1000)/1000);
+    const i=WHTR7.findIndex(([b])=>v<=b);if(i!==want)continue;const ok=WHTR7[i][1],ap=fmtAns(Math.round(v*1000)/1000);
     return mkTxt(r,{stem:`Chỉ số WHtR của một người đàn ông trưởng thành bằng tỉ số giữa số đo vòng bụng và số đo chiều cao. Theo bảng: Gầy (WHtR ≤ 0,42); Tốt (0,42 &lt; WHtR ≤ 0,52); Hơi béo (0,52 &lt; WHtR ≤ 0,57); Thừa cân (0,57 &lt; WHtR ≤ 0,63); Béo phì (WHtR > 0,63). Ông Bình cao ${h} cm, vòng bụng ${w} cm. Theo chỉ số WHtR, ông Bình thuộc nhóm`,
       correct:ok,wrongs:r.shuffle(WHTR7.map(x=>x[1]).filter(x=>x!==ok)).slice(0,3),
       sol:`WHtR = ${fr(w,h)} ≈ ${ap}. So sánh với các ngưỡng trong bảng: ${i?fmt(WHTR7[i-1][0])+' &lt; ':''}${ap}${i<4?' ≤ '+fmt(WHTR7[i][0]):''}, nên ông Bình thuộc nhóm ${ok}.`,chk:()=>i>=0})}

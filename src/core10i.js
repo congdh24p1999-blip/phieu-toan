@@ -464,7 +464,7 @@ TL10i('tl10i-11-work','VD','c',[11],r=>{
 
 /* ======================= Bài 12: Số gần đúng và sai số ======================= */
 const hang10=u=>({1:'đơn vị',10:'chục',100:'trăm',1000:'nghìn',10000:'chục nghìn',100000:'trăm nghìn',1000000:'triệu',0.1:'phần mười',0.01:'phần trăm',0.001:'phần nghìn',0.0001:'phần chục nghìn'})[+u.toPrecision(3)]||fmt(u);
-const dRound10=(v,d)=>{/* quy tròn a theo độ chính xác d: đến hàng lớn hơn một đơn vị so với hàng của d */const e=Math.floor(Math.log10(d)+1e-9)+1,u=10**e;return{u,val:Math.round(v/u)*u}};
+const dRound10=(v,d)=>{/* quy tròn a theo độ chính xác d: đến hàng lớn hơn một đơn vị so với hàng của d */const e=Math.floor(Math.log10(d)+1e-9)+1,u=10**e;return{u,val:Math.round(+(v/u).toFixed(6))*u}/* toFixed: 3590,45 : 0,1 trong máy là 35904,4999… nên từng quy tròn thành 3590,4 */};
 /* 12/2026: viết a bằng dec10 (fmt làm tròn 3,142 thành 3,14 nên đề ghi 3,14 mà lời giải tính với 3,142) */
 DS10i('ds10i-12-pi','TH',[12],r=>{
   const P=r.pick([[3.14,0.002],[3.1,0.05],[3.142,0.0005]]),[a,d]=P,ea=Math.abs(Math.PI-a);
@@ -501,14 +501,14 @@ TL10i('tl10i-12-err','TH','a',[12],r=>{
     {pts:.5,html:`Một hình tròn có bán kính ${I('R')} = ${fmt(R)} cm. Lấy π ≈ 3,14, tính diện tích gần đúng ${I('S')} của hình tròn (làm tròn đến hàng phần trăm).`},
     {pts:.5,html:`Biết 3,1415 &lt; π &lt; 3,1416, hãy đánh giá sai số tuyệt đối của giá trị gần đúng vừa tìm (coi bán kính đo chính xác).`}],
     sol:[ptxt([[`S = πR² ≈ 3,14·${fmt(R)}² `,.25],[`S ≈ ${fmt(r2(S))} (cm²).`,.25]]),
-      ptxt([[`Diện tích đúng S̄ = πR² thoả mãn ${fmt(r2(Sl*1000)/1000)} &lt; S̄ &lt; ${fmt(r2(Su*1000)/1000)}.`,.25],[`|S̄ − 3,14R²| &lt; 0,0016·${fmt(R)}² ≈ ${fmt(Math.ceil(d*1000)/1000)} (cm²).`,.25]])],chk:()=>d<0.0016*R*R+1e-9};
+      ptxt([[`Diện tích đúng S̄ = πR² thoả mãn ${fmtAns(Sl)} &lt; S̄ &lt; ${fmtAns(Su)}.`,.25],[`|S̄ − 3,14R²| &lt; 0,0016·${fmt(R)}² ≈ ${fmtAns(Math.ceil(d*1000)/1000)} (cm²).`,.25]])],chk:()=>d<0.0016*R*R+1e-9};
 });
 N10i('k10i-12-prec2','TH',[12],r=>{
   for(;;){const v=r.int(1000000,9999999)/r.pick([1,1000]),d=r.pick(v>10000?[150,300,2000]:[0.003,0.04,0.2]),R=dRound10(v,d),cH=fmt(R.val);
     const alt=[dRound10(v,d*10).val,Math.round(v/(R.u/10))*(R.u/10),Math.floor(v/R.u)*R.u===R.val?R.val+R.u:Math.floor(v/R.u)*R.u].map(fmt).map(s=>s.replace(/^−/,MINUS));
     const W=uniqBy(alt.filter(x=>x!==cH),x=>x);if(W.length<3)continue;
-    return mkTxt(r,{stem:`Cho số gần đúng ${I('a')} = ${fmt(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')} với độ chính xác ${I('d')} = ${fmt(d)}. Số quy tròn của số ${I('a')} là`,correct:cH.replace(/\B(?=(\d{3})+(?!\d))/g,' '),wrongs:W.map(s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,' ')),
-      sol:`Chữ số khác 0 đầu tiên của độ chính xác d = ${fmt(d)} ở hàng ${hang10(R.u/10)}; ta quy tròn a đến hàng ${hang10(R.u)} (hàng lớn hơn một đơn vị): ${cH.replace(/\B(?=(\d{3})+(?!\d))/g,' ')}.`,chk:()=>R.u>d})}
+    return mkTxt(r,{stem:`Cho số gần đúng ${I('a')} = ${fmtAns(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')} với độ chính xác ${I('d')} = ${fmtAns(d)}. Số quy tròn của số ${I('a')} là`,correct:cH.replace(/\B(?=(\d{3})+(?!\d))/g,' '),wrongs:W.map(s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,' ')),
+      sol:`Chữ số khác 0 đầu tiên của độ chính xác d = ${fmtAns(d)} ở hàng ${hang10(R.u/10)}; ta quy tròn a đến hàng ${hang10(R.u)} (hàng lớn hơn một đơn vị): ${cH.replace(/\B(?=(\d{3})+(?!\d))/g,' ')}.`,chk:()=>R.u>d})}
 });
 
 /* ---------------- bổ sung Bài 7, 9, 12 ---------------- */

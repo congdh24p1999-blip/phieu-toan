@@ -26,8 +26,8 @@ TL9b('tl9-32-popcorn',10,'VD','real',[31,32],r=>{
     return{kind:'tl',title:'Hình nón, hình trụ trong thực tế',parts:[
       {pts:.5,html:`Một cửa hàng bán bỏng ngô đựng trong hai loại hộp: loại thứ nhất dạng hình nón có bán kính đáy ${r1} cm, chiều cao ${h1} cm, giá ${vnd9(p1*1000)} đồng/hộp; loại thứ hai dạng hình trụ có bán kính đáy ${r2} cm, chiều cao ${h2} cm, giá ${vnd9(p2*1000)} đồng/hộp (bỏng ngô được đựng đầy và vừa bằng miệng hộp). Tính thể tích mỗi loại hộp (làm tròn đến hàng đơn vị của xăng-ti-mét khối).`},
       {pts:.5,html:`Với cùng số tiền ${vnd9(L*1000)} đồng, mua loại hộp nào thì được nhiều bỏng ngô hơn? Vì sao?`}],
-      sol:[ptxt([[`Hộp hình nón: V₁ = ${fr(1,3)}π·${r1}²·${h1} = ${fmt(r1*r1*h1/3)}π ≈ ${Math.round(V1)} (cm³).`,.25],[`Hộp hình trụ: V₂ = π·${r2}²·${h2} = ${r2*r2*h2}π ≈ ${Math.round(V2)} (cm³).`,.25]]),
-        ptxt([[`Với ${vnd9(L*1000)} đồng mua được ${n1} hộp hình nón (${fmt9a(n1*r1*r1*h1/3)}π ≈ ${Math.round(T1)} cm³) hoặc ${n2} hộp hình trụ (${n2*r2*r2*h2}π ≈ ${Math.round(T2)} cm³).`,.25],[`Vậy nên mua loại hộp ${best} để được nhiều bỏng ngô hơn.`,.25]])],
+      sol:[ptxt([[`Hộp hình nón: V₁ = ${fr(1,3)}π·${r1}²·${h1} = ${soThuong(r1*r1*h1,3)}π ≈ ${Math.round(V1)} (cm³).`,.25],[`Hộp hình trụ: V₂ = π·${r2}²·${h2} = ${r2*r2*h2}π ≈ ${Math.round(V2)} (cm³).`,.25]]),
+        ptxt([[`Với ${vnd9(L*1000)} đồng mua được ${n1} hộp hình nón (${soThuong(n1*r1*r1*h1,3)}π ≈ ${Math.round(T1)} cm³) hoặc ${n2} hộp hình trụ (${n2*r2*r2*h2}π ≈ ${Math.round(T2)} cm³).`,.25],[`Vậy nên mua loại hộp ${best} để được nhiều bỏng ngô hơn.`,.25]])],
       chk:()=>n1*p1===L&&n2*p2===L&&(T1>T2)===(best==='hình nón')}}
 });
 

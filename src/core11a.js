@@ -5,6 +5,10 @@
    ================================================================ */
 const sub=s=>`<sub>${s}</sub>`;
 const rt=s=>`<span class="rt">√<span class="ov">${s}</span></span>`;
+/* số ở bước giữa của lời giải: đúng đến e chữ số thập phân thì ghi “= …”, không thì làm tròn k chữ số và ghi “≈ …” */
+function soBang(v,k=2,e=k){const m=10**e,n=10**k;return Math.abs(Math.round(v*m)/m-v)<1e-9?'= '+fmtAns(v):'≈ '+fmtAns(Math.round(v*n)/n)}
+/* thương p : q (số nguyên): viết số thập phân nếu gọn (tối đa 3 chữ số), không thì để phân số tối giản */
+function soThuong(p,q){const v=p/q;if(Math.abs(Math.round(v*1e3)/1e3-v)<1e-9)return fmtAns(v);const g=gcd(Math.abs(p),q);return fr(p/g,q/g)}
 const lim=(v,to)=>`<span class="lm">lim<small>${v}→${to}</small></span>`;
 const cases=(...rows)=>`<span class="cs"><span class="br">{</span><span class="rows">${rows.map(x=>`<span>${x}</span>`).join('')}</span></span>`;
 const INF='∞',PINF='+∞',NINF='−∞';

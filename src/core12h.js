@@ -93,7 +93,7 @@ TLN12b('t12-18-exp',6,'VD',[18],r=>{
   const p1=r.pick([0.6,0.7,0.8,0.9]),p2=r.pick([0.7,0.8,0.9,0.95]),p3=r.pick([0.3,0.4,0.5]),ask=r.int(0,2);
   const v=[p1*p2,(1-p1)*(1-p3),p1*(1-p2)][ask],vv=Math.round(v*1000)/1000;
   return{kind:'tln',stem:`Bạn An thực hiện liên tiếp hai thí nghiệm. Thí nghiệm thứ nhất thành công với xác suất ${fmt(p1)}. Nếu thí nghiệm thứ nhất thành công thì xác suất thí nghiệm thứ hai thành công là ${fmt(p2)}; nếu thí nghiệm thứ nhất không thành công thì xác suất thí nghiệm thứ hai thành công là ${fmt(p3)}. Tính xác suất để ${['cả hai thí nghiệm đều thành công','cả hai thí nghiệm đều không thành công','thí nghiệm thứ nhất thành công và thí nghiệm thứ hai không thành công'][ask]}.`,ans:vv,unit:'',
-    sol:`Gọi A: “thí nghiệm 1 thành công”, B: “thí nghiệm 2 thành công”. ${['P(AB) = P(A)·P(B | A)',`P(${Ab}${Bb}) = P(${Ab})·P(${Bb} | ${Ab})`,`P(A${Bb}) = P(A)·P(${Bb} | A)`][ask]} = ${fmt(vv)}.`,chk:()=>Math.abs(v-vv)<1e-9};
+    sol:`Gọi A: “thí nghiệm 1 thành công”, B: “thí nghiệm 2 thành công”. ${['P(AB) = P(A)·P(B | A)',`P(${Ab}${Bb}) = P(${Ab})·P(${Bb} | ${Ab})`,`P(A${Bb}) = P(A)·P(${Bb} | A)`][ask]} = ${fmtAns(vv)}.`,chk:()=>Math.abs(v-vv)<1e-9};
 });
 TL12b('tl12-18-table',6,'TH','b',[18],r=>{
   const x1=r.int(8,20)*100,x2=r.int(3,10)*100,y1=r.int(6,15)*100,y2=r.int(2,8)*100;
@@ -170,7 +170,7 @@ TLN12b('t12-19-total',6,'VD',[19],r=>{
   const k=r.int(0,2);
   if(k===0){const pX=r.pick([0.55,0.6,0.65,0.7]),hx=r.pick([0.8,0.85,0.9]),hy=r.pick([0.7,0.8]),v=Math.round((pX*(1-(1-hx)**2)+(1-pX)*hy)*10000)/10000;
     return{kind:'tln',stem:`Một máy bay địch có thể xuất hiện ở vị trí X với xác suất ${fmt(pX)}, nếu không thì nó xuất hiện ở vị trí Y. Nếu máy bay xuất hiện ở X thì bắn 2 quả tên lửa, mỗi quả trúng với xác suất ${fmt(hx)}; nếu xuất hiện ở Y thì bắn 1 quả tên lửa, trúng với xác suất ${fmt(hy)}. Các quả tên lửa hoạt động độc lập; máy bay bị hạ nếu trúng ít nhất một quả. Tính xác suất hạ được máy bay (làm tròn đến hàng phần trăm).`,ans:Math.round(v*100)/100,unit:'',
-      sol:`P(hạ | X) = 1 − ${fmt(Math.round((1-hx)*100)/100)}² = ${fmt(Math.round((1-(1-hx)**2)*10000)/10000)}; P(hạ | Y) = ${fmt(hy)}. P(hạ) = ${fmt(pX)}·${fmt(Math.round((1-(1-hx)**2)*10000)/10000)} + ${fmt(Math.round((1-pX)*100)/100)}·${fmt(hy)} ≈ ${fmt(Math.round(v*100)/100)}.`,chk:()=>true}}
+      sol:`P(hạ | X) = 1 − ${fmt(Math.round((1-hx)*100)/100)}² = ${pct(1-(1-hx)**2)}; P(hạ | Y) = ${fmt(hy)}. P(hạ) = ${fmt(pX)}·${pct(1-(1-hx)**2)} + ${fmt(Math.round((1-pX)*100)/100)}·${fmt(hy)} ≈ ${fmt(Math.round(v*100)/100)}.`,chk:()=>true}}
   if(k===1){const n1=r.int(4,7),n2=r.int(5,9),p1=r.pick([0.6,0.65,0.7]),p2=r.pick([0.5,0.55,0.6]),v=(n1*p1+n2*p2)/(n1+n2),vv=Math.round(v*100)/100;
     return{kind:'tln',stem:`Đội I có ${n1} vận động viên, đội II có ${n2} vận động viên. Xác suất đạt huy chương vàng của mỗi vận động viên đội I và đội II tương ứng là ${fmt(p1)} và ${fmt(p2)}. Chọn ngẫu nhiên một vận động viên. Tính xác suất vận động viên đó đạt huy chương vàng (làm tròn đến hàng phần trăm).`,ans:vv,unit:'',
       sol:`P = ${fr(n1,n1+n2)}·${fmt(p1)} + ${fr(n2,n1+n2)}·${fmt(p2)} ≈ ${fmt(vv)}.`,chk:()=>true}}
@@ -203,8 +203,8 @@ TL12b('tl12-19-bayes',6,'VDC','b',[19],r=>{
   return{kind:'tl',title:'Ứng dụng công thức Bayes',parts:[
     {pts:.5,html:`Tỉ lệ dân số mắc bệnh hiểm nghèo Y là ${fmt(prev*100)}%. Nếu mắc bệnh Y thì xét nghiệm cho kết quả dương tính với xác suất ${fmt(sens)}; nếu không mắc bệnh Y thì xét nghiệm cho kết quả âm tính với xác suất ${fmt(spec)}. Ông M đi xét nghiệm và nhận kết quả dương tính. Tính xác suất ông M mắc bệnh Y (làm tròn đến hàng phần nghìn).`},
     {pts:.5,html:`Bà N đi xét nghiệm và nhận kết quả âm tính. Tính xác suất bà N không mắc bệnh Y (làm tròn đến hàng phần chục nghìn) và nhận xét về độ tin cậy của kết quả âm tính so với kết quả dương tính.`}],
-    sol:[ptxt([[`A: “mắc bệnh Y”, B: “dương tính”. P(B) = ${fmt(prev)}·${fmt(sens)} + ${fmt(1-prev)}·${fmt(Math.round((1-spec)*100)/100)} = ${pct(pB)}.`,.25],[`P(A | B) = ${fr(`${fmt(prev)}·${fmt(sens)}`,pct(pB))} ≈ ${fmt(Math.round(post*1000)/1000)}.`,.25]]),
-      ptxt([[`P(${Ab} | ${Bb}) = ${fr(`${fmt(1-prev)}·${fmt(spec)}`,`1 − ${pct(pB)}`)} ≈ ${fmt(Math.round(postN*1e4)/1e4)}.`,.25],[`Kết quả âm tính gần như chắc chắn đúng, còn kết quả dương tính chỉ cho xác suất mắc bệnh khoảng ${fmt(Math.round(post*100))}% vì bệnh rất hiếm; cần xét nghiệm lại để khẳng định.`,.25]])],
+    sol:[ptxt([[`A: “mắc bệnh Y”, B: “dương tính”. P(B) = ${fmtAns(prev)}·${fmt(sens)} + ${fmtAns(1-prev)}·${fmt(Math.round((1-spec)*100)/100)} = ${fmtAns(pB)}.`,.25],[`P(A | B) = ${fr(`${fmtAns(prev)}·${fmt(sens)}`,fmtAns(pB))} ≈ ${fmtAns(Math.round(post*1000)/1000)}.`,.25]]),
+      ptxt([[`P(${Ab} | ${Bb}) = ${fr(`${fmtAns(1-prev)}·${fmt(spec)}`,`1 − ${fmtAns(pB)}`)} ≈ ${fmtAns(Math.round(postN*1e4)/1e4)}.`,.25],[`Kết quả âm tính gần như chắc chắn đúng, còn kết quả dương tính chỉ cho xác suất mắc bệnh khoảng ${fmt(Math.round(post*100))}% vì bệnh rất hiếm; cần xét nghiệm lại để khẳng định.`,.25]])],
     chk:()=>post<0.9&&postN>0.99};
 });
 TL12b('tl12-19-boxes',6,'TH','b',[19],r=>{

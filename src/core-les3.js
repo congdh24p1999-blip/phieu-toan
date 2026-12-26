@@ -347,7 +347,7 @@ LX('ds',8,33,'ds8r-33-ratio','TH',r=>{const k=r.pick([2,3,4,Q(1,2),Q(1,3),Q(2,3)
 /* Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn */
 LX('tln',9,1,'t9r-1-count','VD',r=>{const k=r.int(2,5),N=r.int(15,40),v=Math.floor((N-1)/k);
   return{kind:'tln',stem:`Phương trình ${I('x')} + ${k}${I('y')} = ${N} có bao nhiêu nghiệm (${I('x')}; ${I('y')}) với ${I('x')}, ${I('y')} là các số nguyên dương?`,ans:v,unit:'',
-    sol:`${I('x')} = ${N} ${MINUS} ${k}${I('y')} ≥ 1 ⟺ ${I('y')} ≤ ${fmt((N-1)/k)}. Với mỗi số nguyên dương ${I('y')} từ 1 đến ${v} có đúng một ${I('x')} nguyên dương. Có ${v} nghiệm.`,chk:()=>v>0}});
+    sol:`${I('x')} = ${N} ${MINUS} ${k}${I('y')} ≥ 1 ⟺ ${I('y')} ≤ ${soThuong(N-1,k)}. Với mỗi số nguyên dương ${I('y')} từ 1 đến ${v} có đúng một ${I('x')} nguyên dương. Có ${v} nghiệm.`,chk:()=>v>0}});
 LX('tl',9,1,'tl9r-1-gen','TH',r=>{const m=r.nz(-3,3),x0=r.nz(-6,6),n=-m*x0,b=r.pick([1,-1,2,-2]),a=-m*b,c=n*b;if(n===0)return T.tl['tl9r-1-gen'].gen(r);
   const eq=`${l2Lin([a,b],['x','y'])} = ${sg(c)}`,yh=l2Lin([m,n],['x','']);
   return lxTL('Phương trình bậc nhất hai ẩn',[`Viết nghiệm tổng quát của phương trình ${eq}.`,`Đường thẳng biểu diễn tập nghiệm của phương trình trên cắt hai trục toạ độ tại những điểm nào?`],
@@ -400,7 +400,7 @@ LX('tl',10,1,'tl10r-1-conv','TH',r=>{const [P,Qm,cv,why]=r.pick(L10_IMP);
 /* Bài 3: Bất phương trình bậc nhất hai ẩn */
 LX('tln',10,3,'t10r-3-budget','TH',r=>{const a=r.pick([3,4,5,6,8]),b=r.pick([7,9,10,12,15]),T0=10*r.int(10,25),y=r.int(2,Math.floor(T0/b/2)),v=Math.floor((T0-b*y)/a);
   return{kind:'tln',stem:`Bạn An có ${T0} nghìn đồng để mua ${I('x')} chiếc bút (giá ${a} nghìn đồng một chiếc) và ${I('y')} quyển vở (giá ${b} nghìn đồng một quyển), ta có bất phương trình ${a}${I('x')} + ${b}${I('y')} ≤ ${T0}. Nếu An mua ${y} quyển vở thì có thể mua được nhiều nhất bao nhiêu chiếc bút?`,ans:v,unit:'chiếc',
-    sol:`Thay ${I('y')} = ${y}: ${a}${I('x')} + ${b*y} ≤ ${T0} ⟺ ${I('x')} ≤ ${fmt((T0-b*y)/a)}. Số bút là số tự nhiên nên nhiều nhất ${v} chiếc.`,chk:()=>v>0}});
+    sol:`Thay ${I('y')} = ${y}: ${a}${I('x')} + ${b*y} ≤ ${T0} ⟺ ${I('x')} ≤ ${soThuong(T0-b*y,a)}. Số bút là số tự nhiên nên nhiều nhất ${v} chiếc.`,chk:()=>v>0}});
 /* Bài 7: Các khái niệm mở đầu */
 LX('ds',10,7,'ds10r-7-sq','TH',r=>{const a=r.int(2,9);
   return mkDS(r,{stem:`Cho hình vuông ${I('ABCD')} cạnh ${a}, tâm ${I('O')}. Xét tính đúng sai của các khẳng định sau:`,items:[

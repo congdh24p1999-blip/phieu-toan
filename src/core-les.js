@@ -288,7 +288,7 @@ LX('tl',8,38,'tl8l-38-tent','TH',r=>{const {a,d,S,h}=chop38(r,2,8,2,12);
     [[`S xq = ${fr(1,2)}·(3·${a})·${d}`,`= ${3*a*d/2} (cm²).`],[`V ≈ ${fr(1,3)}·${S}·${h}`,`≈ ${fmt(Math.round(S*h/3*10)/10)} (cm³).`]])});
 LX('tl',8,38,'tl8l-38-box','VD',r=>{const a=r.int(2,5)*10,d=r.int(2,6)*10,n=r.int(20,100),S=3*a*d/2;
   return lxTL('Hình chóp tam giác đều trong thực tế',[`Một hộp quà có dạng hình chóp tam giác đều, cạnh đáy ${a} cm, trung đoạn ${d} cm. Tính diện tích giấy cần để dán kín các mặt bên của một hộp (bỏ qua mép dán).`,`Cần làm ${n} hộp. Tính tổng diện tích giấy cần dùng (đơn vị: m²).`],
-    [[`S xq = ${fr(1,2)}·3·${a}·${d}`,`= ${fmt(S)} (cm²).`],[`${n}·${fmt(S)} = ${fmt(n*S)} cm²`,`= ${fmt(n*S/10000)} m².`]])});
+    [[`S xq = ${fr(1,2)}·3·${a}·${d}`,`= ${fmt(S)} (cm²).`],[`${n}·${fmt(S)} = ${fmt(n*S)} cm²`,`= ${fmtAns(n*S/10000)} m².`]])});
 
 /* ============================ LỚP 9 ============================ */
 /* Bài 5: Bất đẳng thức và tính chất */
