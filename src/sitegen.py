@@ -45,8 +45,8 @@ def ghi(fname, html):
     y, m, d = ngay(fname, html).split('-')
     (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
-FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
-              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
+FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
+              ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('phieu-khtn-7.html', 'Phiếu học Khoa học tự nhiên 7'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
 
@@ -365,7 +365,7 @@ GUIDE = f'''
 
     <section id="phieu" aria-labelledby="h-phieu">
       <h2 id="h-phieu">Tạo phiếu bài tập theo bài học</h2>
-      <p>Chọn <i>Phiếu bài tập</i>, chọn lớp rồi tích một hay nhiều bài học, chọn số câu và loại câu. Phiếu sắp từ dễ đến khó, có đáp án và lời giải ở trang riêng.</p>
+      <p>Chọn <i>Phiếu bài tập</i>, chọn lớp, bấm ô <i>Bài học</i> cho danh sách xổ ra rồi tích một hay nhiều bài, chọn số câu và loại câu. Phiếu sắp từ dễ đến khó, có đáp án và lời giải ở trang riêng.</p>
     </section>
 
     <section id="online" aria-labelledby="h-online">
@@ -1070,19 +1070,53 @@ ghi('de-on-vao-10.html', page('de-on-vao-10.html', f'{_n} đề ôn thi vào l�
     V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC],
     og_img='og-de-on-vao-10.png', og_alt='Trang 1 của đề ôn thi vào lớp 10 năm 2027 môn Toán', cuoi=GC_ON))
 
+# ---------- phiếu học Khoa học tự nhiên 7 (thư mục phieu-khtn-7/) ----------
+# Chỉ có phiếu học sinh. KHÔNG đưa bản dạy có đáp án vào kho (kho công khai).
+KHTN7_CHUA_SO = 'Phiếu chưa so với sách giáo khoa.'
+KHTN7 = [  # (id, tên bài, phân môn, file, số trang, nội dung)
+    ('bai-5', 'Bài 5. Phân tử – Đơn chất – Hợp chất', 'phần Hoá học', 'Hoa7_Bai5_Phan-tu_Don-chat_Hop-chat_Phieu-HS.pdf', 4,
+     'Phân biệt đơn chất, hợp chất; nhận biết chất qua mô hình hạt; tính khối lượng phân tử; tìm số nguyên tử, tìm nguyên tố.'),
+    ('bai-16', 'Bài 16. Sự phản xạ ánh sáng', 'phần Vật lí', 'Ly7_Bai16_Phan-xa-anh-sang_Phieu-HS.pdf', 4,
+     'Định luật phản xạ ánh sáng; tính góc tới, góc phản xạ; vẽ tia sáng, tìm vị trí gương; phản xạ gương và phản xạ khuếch tán.')]
+KHTN7_BODY = f"""    <section id="tai-ve">
+      <h2>Tải phiếu</h2>
+      <p class="luu-y"><b>{KHTN7_CHUA_SO}</b> Định nghĩa, kí hiệu và cách gọi tên chất có thể khác sách. Thầy cô, phụ huynh so lại với sách trước khi cho học sinh dùng.</p>
+      <div class="cards">
+""" + ''.join(
+    f'        <div class="card" id="{i}"><b>{ten}</b><p>Khoa học tự nhiên 7, {pm}. {nd}</p>\n'
+    f'          <p><a class="btnlink" href="phieu-khtn-7/{f}" download>Tải phiếu PDF ({tr} trang, {_kb("phieu-khtn-7/" + f)})</a></p></div>\n'
+    for i, ten, pm, f, tr, nd in KHTN7) + """      </div>
+    </section>
+    <section id="trong-phieu">
+      <h2>Trong mỗi phiếu có gì</h2>
+      <ul>
+        <li>Mục tiêu và kiến thức trong bài, có hình vẽ, phần giải thích chỗ khó và chỗ dễ nhầm.</li>
+        <li>Hai ví dụ và bốn dạng bài tập, mỗi dạng có cách làm và một bài mẫu có lời giải.</li>
+        <li>Phần Tự luyện và Bài tập về nhà để học sinh tự làm, không kèm đáp án.</li>
+      </ul>
+      <p class="note">Tên bài theo bộ sách Kết nối tri thức với cuộc sống. Cần đề kiểm tra lớp 7: mở <a href="khoa-hoc-tu-nhien.html?lop=7">trang tạo đề Khoa học tự nhiên</a>.</p>
+    </section>
+"""
+ghi('phieu-khtn-7.html', page('phieu-khtn-7.html', 'Phiếu học Khoa học tự nhiên 7: Bài 5 và Bài 16 – Xưởng đề Toán',
+    'Tải miễn phí hai phiếu học sinh Khoa học tự nhiên 7 bản PDF: Bài 5 Phân tử – Đơn chất – Hợp chất và Bài 16 Sự phản xạ ánh sáng. Phiếu chưa so với sách giáo khoa.',
+    'Phiếu học Khoa học tự nhiên 7', 'Hai phiếu học sinh bản PDF khổ A4, tải về in được ngay: một bài phần Hoá học, một bài phần Vật lí. Miễn phí.',
+    KHTN7_BODY, og_img='og-phieu-khtn-7.png', og_alt='Trang 1 của hai phiếu học Khoa học tự nhiên 7', cuoi=GC_ON,
+    css='.luu-y{border:1px solid var(--line);border-left:4px solid #c0392b;border-radius:8px;padding:10px 14px;margin:12px 0}\n'))
+
 # ---------- sitemap (gửi qua Google Search Console) ----------
 # Không ghi trang tự luyện: tu-luyen.html chuyển hướng sang ./?tuluyen=1, mà trang đó có canonical là trang chính,
 # nên Search Console sẽ báo "trang chuyển hướng" hoặc "trang trùng". Trang chính đã đại diện cho cả hai.
 for f in ('can-cu.html', 'huong-dan-thu-diem.html', 'thu-diem-email.html', 'tu-luyen.html'):
     ngay(f, (ROOT / f).read_text(encoding='utf8'))
-_src = ''.join((ROOT / 'src' / f).read_text(encoding='utf8') for f in sorted(['head.html'] + [q.name for q in (ROOT / 'src').glob('*.js') if q.name not in ('core.js', 'page.js', 'core-chung.js', 'lop-nap.js', 'core_prev.js', 'core-ly.js', 'core-hoa.js', 'core-khtn.js')]))
+_src = ''.join((ROOT / 'src' / f).read_text(encoding='utf8') for f in sorted(['head.html'] + [q.name for q in (ROOT / 'src').glob('*.js') if q.name not in ('core.js', 'page.js', 'core-chung.js', 'lop-nap.js', 'core_prev.js', 'core-ly.js', 'core-hoa.js', 'core-sinh.js', 'core-khtn.js')]))
 ngay('index.html', _src)
 ngay('vat-li.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'ly').glob('*.js'))))
 ngay('hoa-hoc.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'hoa').glob('*.js'))))
+ngay('sinh-hoc.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'sinh').glob('*.js'))))
 ngay('khoa-hoc-tu-nhien.html', ''.join(q.read_text(encoding='utf8') for d in ('khtn', 'sinh') for q in sorted((ROOT / 'src' / d).glob('*.js'))))
-urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
+urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
         ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), ('de-on-vao-10.html', 'de-on-vao-10.html'),
-        ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
+        ('phieu-khtn-7.html', 'phieu-khtn-7.html'), ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
         ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NGAY[f]["d"]}</lastmod></url>\n' for u, f in urls) + '</urlset>\n', encoding='utf8')

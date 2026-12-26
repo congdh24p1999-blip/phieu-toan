@@ -1,7 +1,8 @@
-/* Thử đề ôn thi tốt nghiệp (lớp 12, kì tn) ở trang Vật lí, Hoá học qua trình duyệt thật: ba độ khó, chữ trên đề, Word, in A4, link mở sẵn, làm bài online, điện thoại.
-   thu-vat-li.js, thu-hoa-hoc.js gọi phần này; chạy riêng cho nhanh: node tools/thu-tot-nghiep.js ly|hoa   (sau src/build.sh). Đề, đáp án, Word lưu ở src/out/. */
+/* Thử đề ôn thi tốt nghiệp (lớp 12, kì tn) ở trang Vật lí, Hoá học, Sinh học qua trình duyệt thật: ba độ khó, chữ trên đề, Word, in A4, link mở sẵn, làm bài online, điện thoại.
+   thu-vat-li.js, thu-hoa-hoc.js, thu-sinh-hoc.js gọi phần này; chạy riêng cho nhanh: node tools/thu-tot-nghiep.js ly|hoa|sinh   (sau src/build.sh). Đề, đáp án, Word lưu ở src/out/. */
 const path=require('path'),fs=require('fs');
-const M={ly:{trang:'vat-li.html',hoa:'VẬT LÍ',ten:'Vật lí',la:/Toán|TOÁN|Hoá học 1|undefined|NaN|\[object/},hoa:{trang:'hoa-hoc.html',hoa:'HOÁ HỌC',ten:'Hoá học',la:/Toán|TOÁN|Vật lí|VẬT LÍ|undefined|NaN(?!O)|\[object/}};
+const M={ly:{trang:'vat-li.html',hoa:'VẬT LÍ',ten:'Vật lí',la:/Toán|TOÁN|Hoá học 1|undefined|NaN|\[object/},hoa:{trang:'hoa-hoc.html',hoa:'HOÁ HỌC',ten:'Hoá học',la:/Toán|TOÁN|Vật lí|VẬT LÍ|undefined|NaN(?!O)|\[object/},
+  sinh:{trang:'sinh-hoc.html',hoa:'SINH HỌC',ten:'Sinh học',la:/Toán|TOÁN|Vật lí 1|VẬT LÍ|HOÁ HỌC|undefined|NaN(?!O)|\[object/}};
 module.exports=async function thuTN(br,ma,fail){
   const m=M[ma],PAGE='file://'+path.resolve(__dirname,'..',m.trang),OUT=path.resolve(__dirname,'../src/out');fs.mkdirSync(OUT,{recursive:true});
   const {devices}=(()=>{try{return require('playwright')}catch(e){return require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}})();

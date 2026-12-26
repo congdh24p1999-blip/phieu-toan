@@ -61,7 +61,7 @@ jobs:
         run: node tools/kiem-tra-hop-ly.js 40
       - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
         run: node tools/thu-giao-dien.js
-      - name: Thử chọn môn trên trang chung (Toán, Vật lí, Hoá học, Khoa học tự nhiên; link cũ vẫn mở đúng đề)
+      - name: Thử chọn môn trên trang chung (Toán, Vật lí, Hoá học, Sinh học, Khoa học tự nhiên; link cũ vẫn mở đúng đề)
         run: node tools/thu-chon-mon.js
       - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
         run: |
@@ -86,6 +86,12 @@ jobs:
           node tools/kiem-tra-pham-vi.js 1
           node tools/kiem-tra-tot-nghiep-mon.js 150
           node tools/thu-hoa-hoc.js
+      - name: Kiểm tra trang Sinh học (từng dạng câu, đáp án, đề, đề ôn tốt nghiệp, giao diện)
+        run: |
+          export CORE=core-sinh.js
+          printf '%s\n' 'tools/kiem-tra-mau.js 500' 'tools/kiem-tra-dap-an.js 150' 'tools/kiem-tra-hop-ly.js 40' 'tools/kiem-tra-pham-vi.js 1' 'tools/kiem-tra-tot-nghiep-mon.js 150' | xargs -P4 -I{} sh -c 'node {}'
+          for d in co_ban chuan nang_cao; do for c in chuan tn; do for g in 6 7 '' 9 10 11 12; do echo "$d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c"; done; done; done | xargs -P4 -I{} sh -c 'node src/test.js 200 {}'
+          printf '%s\n' 6,7 8,9 10,11 12 | xargs -P4 -I{} node tools/thu-sinh-hoc.js {}
       - name: Kiểm tra trang Khoa học tự nhiên 6 – 9 (từng dạng câu, đáp án, đề song song và nối tiếp, giao diện)
         run: |
           export CORE=core-khtn.js
@@ -112,6 +118,7 @@ jobs:
           cp -r de-on-tn _site/
           cp -r de-on-vao-10 _site/
           cp -r ban-phieu _site/
+          cp -r phieu-khtn-7 _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }

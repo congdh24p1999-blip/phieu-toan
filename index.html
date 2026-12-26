@@ -49,7 +49,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 .tagline{margin:0;color:var(--muted);flex-basis:100%}
 .brand b{font-weight:inherit}
 /* thanh chọn môn, hàng đề soạn sẵn */
-.monbar{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 2px}
+.monbar{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);gap:8px;margin:6px 0 2px}
 .monbar a{display:grid;align-content:center;gap:1px;min-height:58px;padding:7px 14px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.25}
 .monbar b{font-family:var(--font-display);font-size:1.15rem;font-weight:600}
 .monbar small{color:var(--muted);font-size:.82rem}
@@ -62,8 +62,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 .sanlb{color:var(--muted);font-weight:600;margin-right:2px}
 .sanbar a{color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:4px 13px}
 .sanbar a:hover{border-color:var(--accent);text-decoration:underline}
-body:not([data-mon=toan]) .chi-toan{display:none}
-@media (max-width:760px){.monbar{gap:6px}.monbar a{padding:7px 4px;text-align:center;min-height:54px}.monbar b{font-size:1.05rem}.monbar small{font-size:.76rem}.monbar .dai{display:none}.monbar .ngan{display:inline}.sanlb{flex-basis:100%}.sanbar a{display:inline-flex;align-items:center;min-height:44px}}
+body:not([data-mon=toan]) .chi-toan,body:not([data-mon=khtn]) .chi-khtn{display:none}
+@media (max-width:760px){.monbar{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}.monbar a{padding:7px 1px;text-align:center;min-height:54px}.monbar b{font-size:clamp(.8rem,3.7vw,1.05rem);white-space:nowrap}.monbar small{font-size:.76rem}.monbar .dai{display:none}.monbar .ngan{display:inline}.sanlb{flex-basis:100%}.sanbar a{display:inline-flex;align-items:center;min-height:44px}}
 /* điện thoại: bớt dòng giới thiệu để ô chọn đề lên cao */
 @media (max-width:640px){.tagline{display:none}}
 /* đổi môn là tải lại cùng một trang: chuyển mờ dần cho đỡ chớp */
@@ -74,7 +74,7 @@ body:not([data-mon=toan]) .chi-toan{display:none}
   .layout{grid-template-columns:340px minmax(0,1fr);align-items:start}
   .panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden}
 }
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;scroll-padding-bottom:120px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;scroll-padding-bottom:132px}
 .grp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 .grp>*{min-width:0}
 .grp+.grp{border-top:1px solid var(--line);padding-top:14px}
@@ -108,13 +108,28 @@ input:focus-visible,select:focus-visible,button:focus-visible,.seg label:has(inp
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
 body[data-mode=ws] .only-exam,body[data-mode=exam] .only-ws{display:none}
-.lesbox{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--bg)}
-.lesbox details{margin:2px 0}
-.lesbox summary{cursor:pointer;font-weight:600;font-size:.86rem;padding:4px 0}
-.lesbox label{display:flex;gap:6px;align-items:flex-start;font-size:.86rem;padding:3px 0 3px 4px;cursor:pointer;line-height:1.3}
-.lesbox label input{margin-top:2px;flex:none}
+/* ô chọn bài: đóng thì chỉ hiện bài đang chọn, bấm vào mới xổ danh sách chương */
+.lesdet>summary{align-items:center;padding:9px 10px;line-height:1.35}
+.lesdet>summary>span:first-child{white-space:normal;flex:1 1 0;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lesdet>summary.trong{color:var(--muted);font-weight:500}
+.lesdet>summary:hover{color:var(--accent)}
+.lesdet>summary:focus-visible,.lesbox summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.lesdet[open]{border-color:var(--fill)}
+@media (max-width:959px){.lesdet{scroll-margin-bottom:150px}}/* chừa thanh In, Word ở đáy màn hình */
+.lesbox{max-height:min(340px,50vh);overflow:auto;border-top:1px solid var(--line);padding:0 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+.lesbox details+details{border-top:1px solid var(--line)}
+.lesbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;font-size:.86rem;line-height:1.35;padding:8px 0}
+.lesbox summary::-webkit-details-marker{display:none}
+.lesbox summary::after{content:"";margin:0 3px 0 auto;flex:none;width:6px;height:6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.lesbox details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.lesbox .dachon{flex:none;margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.92em}
+.lesbox .dachon:empty{display:none}
+.lesbox summary:has(.dachon:not(:empty))::after{margin-left:0}
+.lesbox details[open]{padding-bottom:6px}
+.lesbox label{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;padding:4px 0;cursor:pointer;line-height:1.35}
+.lesbox label input{margin-top:2px;flex:none;accent-color:var(--accent)}
 .lesbox .cnt{color:var(--muted);font-size:.8em;white-space:nowrap}
-.lesact{display:flex;justify-content:flex-end;margin-top:2px}
+.lesact{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 10px}
 .ansline{margin:3px 0 0 14px}
 .seg label{flex:1;text-align:center;padding:6px 8px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted);white-space:nowrap}
 .seg label{position:relative;min-width:0}
@@ -534,7 +549,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .seg label{display:flex;align-items:center;justify-content:center;min-height:44px}
   .btn.sm,.codebox .btn.sm,.tab,.linkbtn{min-height:44px}
   .linkbtn{display:inline-flex;align-items:center}
-  .lesbox label{min-height:44px;align-items:center;padding:4px 0 4px 4px}
+  .lesbox label{min-height:44px;align-items:center}
   .lesbox label input{margin-top:0}
   .lesbox summary,.more>summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
   .switch{min-height:44px;align-items:center}
@@ -576,13 +591,14 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   <header class="topbar">
     <h1 class="brand">Xưởng <span>đề</span> <b class="tenmon">Toán</b></h1>
     <!-- chọn môn: cùng một trang, đổi ngân hàng câu hỏi theo ?mon= (xem mon-chon.js) -->
-    <nav class="monbar" id="monBar" aria-label="Chọn môn"><a href="./?mon=toan" data-mon="toan"><b>Toán</b><small>Lớp 1 – 12</small></a><a href="./?mon=ly" data-mon="ly"><b>Vật lí</b><small>Lớp 6 – 12</small></a><a href="./?mon=hoa" data-mon="hoa"><b>Hoá học</b><small>Lớp 6 – 12</small></a><a href="./?mon=khtn" data-mon="khtn" aria-label="Khoa học tự nhiên, lớp 6 – 9, đề chung Lí, Hoá, Sinh"><b><span class="dai">Khoa học tự nhiên</span><span class="ngan">KHTN</span></b><small>Lớp 6 – 9<span class="dai">, đề chung Lí, Hoá, Sinh</span></small></a></nav>
+    <nav class="monbar" id="monBar" aria-label="Chọn môn"><a href="./?mon=toan" data-mon="toan"><b>Toán</b><small><span class="dai">Lớp </span>1 – 12</small></a><a href="./?mon=ly" data-mon="ly"><b>Vật lí</b><small><span class="dai">Lớp </span>6 – 12</small></a><a href="./?mon=hoa" data-mon="hoa"><b>Hoá học</b><small><span class="dai">Lớp </span>6 – 12</small></a><a href="./?mon=sinh" data-mon="sinh"><b>Sinh học</b><small><span class="dai">Lớp </span>6 – 12</small></a><a href="./?mon=khtn" data-mon="khtn" aria-label="Khoa học tự nhiên, lớp 6 – 9, đề chung Lí, Hoá, Sinh"><b><span class="dai">Khoa học tự nhiên</span><span class="ngan">KHTN</span></b><small><span class="dai">Lớp </span>6 – 9<span class="dai">, đề chung Lí, Hoá, Sinh</span></small></a></nav>
     <nav class="sanbar chi-toan" aria-label="Đề ôn thi Toán soạn sẵn"><span class="sanlb">Đề ôn thi Toán soạn sẵn:</span><a href="de-on-hk1.html">Học kì I</a><a href="de-on-hk2.html">Học kì II</a><a href="de-on-vao-10.html">Vào lớp 10</a><a href="de-on-tn.html">Tốt nghiệp THPT</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a></nav>
+    <nav class="sanbar chi-khtn" aria-label="Phiếu học Khoa học tự nhiên có sẵn"><span class="sanlb">Phiếu học có sẵn:</span><a href="phieu-khtn-7.html">Khoa học tự nhiên 7</a></nav>
     <p class="tagline" id="tagline">Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
   </header>
 <script>
 /*! © 2026 Xưởng đề Toán – bảo lưu mọi quyền. Không sao chép, phát hành lại khi chưa được đồng ý. */
-const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],td:"Xưởng đề Toán – tạo đề kiểm tra Toán lớp 1 – 12"},ly:{ten:"Vật lí",trang:"vat-li.html",ls:"-ly",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Vật lí – tạo đề kiểm tra, phiếu bài tập Vật lí 6 – 12"},hoa:{ten:"Hoá học",trang:"hoa-hoc.html",ls:"-hoa",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Hoá học – tạo đề kiểm tra, phiếu bài tập Hoá học 6 – 12"},khtn:{ten:"Khoa học tự nhiên",trang:"khoa-hoc-tu-nhien.html",ls:"-khtn",lop:[6,7,8,9],td:"Xưởng đề Khoa học tự nhiên – tạo đề kiểm tra, phiếu bài tập Khoa học tự nhiên 6 – 9"}},MON_MD=(()=>{const t=new URLSearchParams(location.search),n=t.get("mon"),e=o=>Object.prototype.hasOwnProperty.call(MON_DS,o);if(t.get("tuluyen")==="1"||t.has("moingay"))return"toan";if(n&&e(n))return n;const a=document.documentElement.dataset.mon;if(a)return a;if(t.has("lop")||t.has("lam"))return"toan";try{const o=localStorage.getItem("xdt-mon");if(o&&e(o))return o}catch{}return"toan"})();(()=>{const t=MON_DS[MON_MD],n=new URLSearchParams(location.search);if(document.body.dataset.mon=MON_MD,document.querySelector(".brand .tenmon").textContent=t.ten,MON_MD!==(document.documentElement.dataset.mon||"toan")){document.title=t.td;const e=document.querySelector("link[rel=canonical]");e&&(e.href=new URL(t.trang||"./",e.href).href),document.getElementById("tagline").textContent=`Tạo đề kiểm tra ${t.ten} có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.`}if(document.querySelector(`#monBar [data-mon=${MON_MD}]`).setAttribute("aria-current","page"),n.get("lam")!=="1"&&n.get("tuluyen")!=="1"&&!n.has("moingay"))try{localStorage.setItem("xdt-mon",MON_MD)}catch{}})();
+const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],td:"Xưởng đề Toán – tạo đề kiểm tra Toán lớp 1 – 12"},ly:{ten:"Vật lí",trang:"vat-li.html",ls:"-ly",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Vật lí – tạo đề kiểm tra, phiếu bài tập Vật lí 6 – 12"},hoa:{ten:"Hoá học",trang:"hoa-hoc.html",ls:"-hoa",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Hoá học – tạo đề kiểm tra, phiếu bài tập Hoá học 6 – 12"},sinh:{ten:"Sinh học",trang:"sinh-hoc.html",ls:"-sinh",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Sinh học – tạo đề kiểm tra, phiếu bài tập Sinh học 6 – 12"},khtn:{ten:"Khoa học tự nhiên",trang:"khoa-hoc-tu-nhien.html",ls:"-khtn",lop:[6,7,8,9],td:"Xưởng đề Khoa học tự nhiên – tạo đề kiểm tra, phiếu bài tập Khoa học tự nhiên 6 – 9"}},MON_MD=(()=>{const t=new URLSearchParams(location.search),n=t.get("mon"),e=o=>Object.prototype.hasOwnProperty.call(MON_DS,o);if(t.get("tuluyen")==="1"||t.has("moingay"))return"toan";if(n&&e(n))return n;const a=document.documentElement.dataset.mon;if(a)return a;if(t.has("lop")||t.has("lam"))return"toan";try{const o=localStorage.getItem("xdt-mon");if(o&&e(o))return o}catch{}return"toan"})();(()=>{const t=MON_DS[MON_MD],n=new URLSearchParams(location.search);if(document.body.dataset.mon=MON_MD,document.querySelector(".brand .tenmon").textContent=t.ten,MON_MD!==(document.documentElement.dataset.mon||"toan")){document.title=t.td;const e=document.querySelector("link[rel=canonical]");e&&(e.href=new URL(t.trang||"./",e.href).href),document.getElementById("tagline").textContent=`Tạo đề kiểm tra ${t.ten} có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.`}if(document.querySelector(`#monBar [data-mon=${MON_MD}]`).setAttribute("aria-current","page"),n.get("lam")!=="1"&&n.get("tuluyen")!=="1"&&!n.has("moingay"))try{localStorage.setItem("xdt-mon",MON_MD)}catch{}})();
 </script>
   <div class="layout">
     <aside class="panel" aria-label="Thiết lập đề">
@@ -613,9 +629,12 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
         </div>
       </div>
       <div class="field only-ws">
-        <span class="lbl">Bài học (SGK)</span>
-        <div class="lesbox" id="lesBox"></div>
-        <div class="lesact"><button type="button" class="linkbtn" id="lesNone">Bỏ chọn tất cả</button></div>
+        <span class="lbl" id="lesLbl">Bài học (SGK)</span>
+        <details class="more lesdet" id="lesDet">
+          <summary aria-labelledby="lesLbl lesSum"><span id="lesSum"></span></summary>
+          <div class="lesbox" id="lesBox"></div>
+          <div class="lesact"><button type="button" class="linkbtn" id="lesNone">Bỏ chọn tất cả</button><button type="button" class="btn sm" id="lesDone">Xong</button></div>
+        </details>
         <p class="hint" id="lesHint"></p>
       </div>
       <div class="field only-ws">
@@ -743,7 +762,7 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
   <footer class="foot"></footer>
   <footer class="sitefoot noprint">
     <nav aria-label="Liên kết cuối trang">
-      <a href="./?mon=toan">Đề Toán</a><a href="./?mon=ly">Đề Vật lí</a><a href="./?mon=hoa">Đề Hoá học</a><a href="./?mon=khtn">Đề Khoa học tự nhiên</a><a href="./?tuluyen=1">Học sinh tự luyện</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="can-cu.html">Căn cứ và phương pháp</a><a href="de-on-hk1.html">Đề ôn thi học kì I</a><a href="de-on-hk2.html">Đề ôn thi học kì II</a><a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a><a href="can-cu.html#nhat-ky">Nhật ký cập nhật</a>
+      <a href="./?mon=toan">Đề Toán</a><a href="./?mon=ly">Đề Vật lí</a><a href="./?mon=hoa">Đề Hoá học</a><a href="./?mon=sinh">Đề Sinh học</a><a href="./?mon=khtn">Đề Khoa học tự nhiên</a><a href="./?tuluyen=1">Học sinh tự luyện</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="can-cu.html">Căn cứ và phương pháp</a><a href="de-on-hk1.html">Đề ôn thi học kì I</a><a href="de-on-hk2.html">Đề ôn thi học kì II</a><a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a href="phieu-khtn-7.html">Phiếu học Khoa học tự nhiên 7</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a><a href="can-cu.html#nhat-ky">Nhật ký cập nhật</a>
     </nav>
     <p class="copy">© 2026 Xưởng đề <span class="tenmon">Toán</span> · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền. Không sao chép mã nguồn, phát hành lại khi chưa được đồng ý.</p>
   </footer>
@@ -781,8 +800,8 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
   <div id="qz" class="qz" hidden></div>
   <footer class="qzfoot noprint"><span class="chi-toan"><a href="./?tuluyen=1">Tự luyện</a> · </span><a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
 <script>
-const MON_V={chung:"975c2b95",toan:"7a8aaaa5",ly:"52dce148",hoa:"ea7df07a",khtn:"003e56ab"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"863ae2c6",7:"a0d59b0a",8:"47162e90",9:"41990f49",10:"94bd073e",11:"c01dc45e",12:"0ba7f002",tn:"7b657d27"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((r,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?r():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},r=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),r(t)||(t=+n("xdt-tuluyen").g),r(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,r(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,r(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
+const MON_V={chung:"d75bd7ad",toan:"7a8aaaa5",ly:"22e470d4",hoa:"81e2f339",sinh:"65873fc9",khtn:"443617cc"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"863ae2c6",7:"a0d59b0a",8:"47162e90",9:"41990f49",10:"94bd073e",11:"c01dc45e",12:"0ba7f002",tn:"7b657d27"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((r,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?r():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},r=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),r(t)||(t=+n("xdt-tuluyen").g),r(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,r(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,r(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
 </script>
-<script src="mon/chung.js?v=975c2b95"></script>
+<script src="mon/chung.js?v=d75bd7ad"></script>
 </body>
 </html>

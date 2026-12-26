@@ -755,9 +755,9 @@ TLN7b('t7-10-liter',10,'VD',r=>{
     sol:`${V} lít = ${V*1000} cm³. Chiều cao mực nước: ${V*1000} : (${a}·${b}) = ${h} (cm).`,chk:()=>Number.isInteger(V)};
 });
 TLN7b('t7-10-paint',10,'VD',r=>{
-  const a=r.int(4,7),b=r.int(3,6),c=r.int(3,4),d=r.int(3,8),S=2*(a+b)*c+a*b-d;
+  const u=r.int(4,7),w=r.int(3,6),a=Math.max(u,w),b=Math.min(u,w),c=r.int(3,4),d=r.int(3,8),S=2*(a+b)*c+a*b-d;
   return{kind:'tln',stem:`Một căn phòng hình hộp chữ nhật có chiều dài ${a} m, chiều rộng ${b} m, chiều cao ${c} m. Người ta quét vôi bốn bức tường và trần nhà, biết diện tích các cửa là ${d} m² (không quét vôi). Tính diện tích cần quét vôi (đơn vị: m²).`,ans:S,unit:'',
-    sol:`Diện tích bốn bức tường: 2·(${a} + ${b})·${c} = ${2*(a+b)*c} (m²); trần nhà: ${a}·${b} = ${a*b} (m²). Diện tích cần quét: ${2*(a+b)*c} + ${a*b} − ${d} = ${S} (m²).`};
+    sol:`Diện tích bốn bức tường: 2·(${a} + ${b})·${c} = ${2*(a+b)*c} (m²); trần nhà: ${a}·${b} = ${a*b} (m²). Diện tích cần quét: ${2*(a+b)*c} + ${a*b} − ${d} = ${S} (m²).`,chk:()=>a>=b};
 });
 TLN7b('t7-10-prism',10,'TH',r=>{
   const [p,q,s]=r.pick(TRI10),h=r.int(4,15);

@@ -316,7 +316,7 @@ TL12b('tl12-12-real',4,'VD','b',[12],r=>{
   return{kind:'tl',title:'Tích phân trong chuyển động',parts:[
     {pts:.5,html:`Một ô tô đang chạy với vận tốc ${v0} m/s thì đạp phanh, sau đó chuyển động chậm dần đều với vận tốc ${I('v')}(${I('t')}) = ${MINUS}${a}${I('t')} + ${v0} (m/s). Tính quãng đường ô tô đi được từ lúc đạp phanh đến khi dừng hẳn.`},
     {pts:.5,html:`Một vật chuyển động với vận tốc ${I('v')}(${I('t')}) = ${P3(cs,'t')} (m/s). Tính quãng đường vật đi được trong khoảng thời gian 0 ≤ ${I('t')} ≤ ${T}.`}],
-    sol:[ptxt([[`Ô tô dừng khi v(t) = 0 ⟺ t = ${fmt(t0)} (s).`,.25],[`Quãng đường: ${ig(0,fmt(t0),`(${MINUS}${a}${I('t')} + ${v0})${DT}`)} = ${fmt(s)} (m).`,.25]]),
+    sol:[ptxt([[`Ô tô dừng khi v(t) = 0 ⟺ t = ${fmt(t0)} (s).`,.25],[`Quãng đường: ${ig(0,fmt(t0),`(${MINUS}${a}${I('t')} + ${v0})${DT}`)} = ${fmtAns(s)} (m).`,.25]]),
       ptxt([[`Quãng đường bằng ${ig(0,T,`|${I('v')}(${I('t')})|${DT}`)}; v(t) = 0 ⟺ t = ${p} hoặc t = ${q}, v(t) < 0 trên (${p}; ${q}).`,.25],[`Tách tích phân tại các điểm đó, tính được quãng đường bằng ${qh2(dist)} (m).`,.25]])],
     chk:()=>Math.abs(numInt(t=>Math.abs((t-p)*(t-q)),0,T,6000)-qv(dist))<1e-4};
 });

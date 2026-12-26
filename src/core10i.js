@@ -501,7 +501,7 @@ TL10i('tl10i-12-err','TH','a',[12],r=>{
     {pts:.5,html:`Một hình tròn có bán kính ${I('R')} = ${fmt(R)} cm. Lấy π ≈ 3,14, tính diện tích gần đúng ${I('S')} của hình tròn (làm tròn đến hàng phần trăm).`},
     {pts:.5,html:`Biết 3,1415 &lt; π &lt; 3,1416, hãy đánh giá sai số tuyệt đối của giá trị gần đúng vừa tìm (coi bán kính đo chính xác).`}],
     sol:[ptxt([[`S = πR² ≈ 3,14·${fmt(R)}² `,.25],[`S ≈ ${fmt(r2(S))} (cm²).`,.25]]),
-      ptxt([[`Diện tích đúng S̄ = πR² thoả mãn ${fmt(r2(Sl*1000)/1000)} &lt; S̄ &lt; ${fmt(r2(Su*1000)/1000)}.`,.25],[`|S̄ − 3,14R²| &lt; 0,0016·${fmt(R)}² ≈ ${fmt(Math.ceil(d*1000)/1000)} (cm²).`,.25]])],chk:()=>d<0.0016*R*R+1e-9};
+      ptxt([[`Diện tích đúng S̄ = πR² thoả mãn ${fmtAns(r2(Sl*1000)/1000)} &lt; S̄ &lt; ${fmtAns(r2(Su*1000)/1000)}.`,.25],[`|S̄ − 3,14R²| &lt; 0,0016·${fmt(R)}² ≈ ${fmtAns(Math.ceil(d*1000)/1000)} (cm²).`,.25]])],chk:()=>d<0.0016*R*R+1e-9};
 });
 N10i('k10i-12-prec2','TH',[12],r=>{
   for(;;){const v=r.int(1000000,9999999)/r.pick([1,1000]),d=r.pick(v>10000?[150,300,2000]:[0.003,0.04,0.2]),R=dRound10(v,d),cH=fmt(R.val);
