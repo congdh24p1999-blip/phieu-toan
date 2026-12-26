@@ -316,7 +316,7 @@ TL6b('tl6-31-vdc',7,'VD','num',[31],r=>{
   const p=r.pick([10,20,25]),q=r.pick([10,20,25]);
   return{kind:'tl',title:'Tỉ số phần trăm (nâng cao)',parts:[{pts:.5,html:`Giá một món hàng tăng ${p}%, sau đó lại giảm ${q}%. So với giá ban đầu, giá mới tăng hay giảm bao nhiêu phần trăm?`},{pts:.5,html:`Một hình chữ nhật có chiều dài tăng ${p}% và chiều rộng giảm ${q}%. Diện tích hình chữ nhật tăng hay giảm bao nhiêu phần trăm?`}],
     sol:[ptxt([[`Gọi giá ban đầu là 100%. Sau khi tăng: ${100+p}%; sau khi giảm: ${100+p}%·${100-q}% = ${fmt((100+p)*(100-q)/100)}%.`,.25],[`Giá mới ${(100+p)*(100-q)/100>100?'tăng':(100+p)*(100-q)/100<100?'giảm':'không đổi so với giá ban đầu'}${(100+p)*(100-q)/100===100?'':` ${fmt(Math.abs((100+p)*(100-q)/100-100))}% so với giá ban đầu`}.`,.25]]),
-      ptxt([[`Diện tích mới = ${fmt((100+p)/100)}·dài·${fmt((100-q)/100)}·rộng = ${fmt((100+p)*(100-q)/10000)}·diện tích cũ.`,.25],[`Diện tích ${(100+p)*(100-q)/100>100?'tăng':(100+p)*(100-q)/100<100?'giảm':'không đổi'}${(100+p)*(100-q)/100===100?'':` ${fmt(Math.abs((100+p)*(100-q)/100-100))}%`}.`,.25]])],chk:()=>true};
+      ptxt([[`Diện tích mới = ${fmt((100+p)/100)}·dài·${fmt((100-q)/100)}·rộng = ${fmtAns((100+p)*(100-q)/10000)}·diện tích cũ.`,.25],[`Diện tích ${(100+p)*(100-q)/100>100?'tăng':(100+p)*(100-q)/100<100?'giảm':'không đổi'}${(100+p)*(100-q)/100===100?'':` ${fmt(Math.abs((100+p)*(100-q)/100-100))}%`}.`,.25]])],chk:()=>true};
 });
 /* ---------- bổ sung câu nhiều lựa chọn chương VI – VII ---------- */
 N6b('k6-23-def',6,'NB',[23],r=>{

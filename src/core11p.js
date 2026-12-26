@@ -630,14 +630,14 @@ TLN11n('t11p-25-roof',7,'VD',[25],r=>{
   for(;;){const a=r.pick([2.4,2.8,3,3.2]),b=r.pick([3.5,4,4.2,4.5]),c=r.pick([4.2,4.8,5,5.5]);if(c>=a+b||c<=Math.abs(a-b))continue;
     const ang=Math.acos((a*a+b*b-c*c)/(2*a*b))*180/Math.PI,ans=Math.round(ang);if(Math.abs(ang-Math.floor(ang)-.5)<.05)continue;
     return{kind:'tln',stem:`Hai mái nhà là hai hình chữ nhật có chung cạnh nằm trên đường nóc nhà. Trong một mặt phẳng vuông góc với đường nóc, mặt cắt là tam giác OAB với O nằm trên đường nóc, OA = ${fmt(a)} m, OB = ${fmt(b)} m, AB = ${fmt(c)} m. Tính số đo góc nhị diện tạo bởi hai mái nhà (đơn vị: độ, làm tròn kết quả đến hàng đơn vị).`,ans,unit:'°',
-      sol:`Mặt phẳng (OAB) vuông góc với cạnh nóc nên góc AOB là góc phẳng nhị diện. cos AOB = ${fr(`${fmt(a)}² + ${fmt(b)}² − ${fmt(c)}²`,`2·${fmt(a)}·${fmt(b)}`)} ≈ ${fmt(Math.round((a*a+b*b-c*c)/(2*a*b)*1e4)/1e4)} ⟹ AOB ≈ ${ans}°.`,chk:()=>Math.abs(ans-ang)<=.5}}
+      sol:`Mặt phẳng (OAB) vuông góc với cạnh nóc nên góc AOB là góc phẳng nhị diện. cos AOB = ${fr(`${fmt(a)}² + ${fmt(b)}² − ${fmt(c)}²`,`2·${fmt(a)}·${fmt(b)}`)} ≈ ${fmtAns(Math.round((a*a+b*b-c*c)/(2*a*b)*1e4)/1e4)} ⟹ AOB ≈ ${ans}°.`,chk:()=>Math.abs(ans-ang)<=.5}}
 });
 TLN11n('t11p-25-regtan',7,'VD',[25],r=>{
   const r3g=(n,d)=>{const g=gcd(n,d),k=n/g,m=d/g,s=(k===1?'':k)+rt(3);return m===1?s:fr(s,m)};   /* n√3/d tối giản */
   for(;;){const a=r.int(2,8),b=r.int(a,a+6),sq=r.chance(.5);
     const h2=sq?b*b-a*a/2:b*b-a*a/3;if(h2<=0)continue;const h=Math.sqrt(h2),ap=sq?a/2:a*Math.sqrt(3)/6,t=h/ap,ans=r2(t);if(Math.abs(t*100-Math.floor(t*100)-.5)<.02)continue;
     return{kind:'tln',stem:`Cho hình chóp ${sq?'tứ giác':'tam giác'} đều có cạnh đáy bằng ${a}, cạnh bên bằng ${b}. Tính tang của góc giữa mặt bên và mặt đáy của hình chóp (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
-      sol:`Gọi O là tâm đáy, M là trung điểm một cạnh đáy: góc cần tìm là SMO. ${sq?`OA = ${half2(a)}, OM = ${fmt(a/2)}`:`OA = ${r3g(a,3)}, OM = ${r3g(a,6)}`}; SO = ${rt(`${b}² − OA²`)} ${Number.isInteger(h2)?'= '+rtv(h2):'≈ '+rt(fmt(Math.round(h2*1e4)/1e4))}. tan SMO = ${fr('SO','OM')} ${Math.abs(ans-t)<1e-9?'=':'≈'} ${fmt(ans)}.`,
+      sol:`Gọi O là tâm đáy, M là trung điểm một cạnh đáy: góc cần tìm là SMO. ${sq?`OA = ${half2(a)}, OM = ${fmt(a/2)}`:`OA = ${r3g(a,3)}, OM = ${r3g(a,6)}`}; SO = ${rt(`${b}² − OA²`)} ${Number.isInteger(h2)?'= '+rtv(h2):'≈ '+rt(fmtAns(Math.round(h2*1e4)/1e4))}. tan SMO = ${fr('SO','OM')} ${Math.abs(ans-t)<1e-9?'=':'≈'} ${fmt(ans)}.`,
       chk:()=>near(h*h+(sq?a*a/2:a*a/3),b*b,1e-9)&&Math.abs(ans-t)<=.005}}
 });
 

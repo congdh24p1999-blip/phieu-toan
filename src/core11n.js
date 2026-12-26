@@ -147,7 +147,7 @@ TLN11n('t11y-6-depr',6,'VD',[21],r=>{
   for(;;){const P0=r.pick([500,600,750,800,900,1000]),q=r.pick([0.88,0.9,0.905,0.92,0.85]),P1=r.pick([200,250,300,350,400]);if(P1>=P0*0.7)continue;
     const L=Math.log(P1/P0)/Math.log(q),t=Math.ceil(L-1e-12);if(Math.abs(L-Math.round(L))<1e-6||t<3||t>30)continue;
     return{kind:'tln',stem:`Giá trị còn lại của một chiếc ô tô sau ${I('t')} năm sử dụng được ước tính bởi ${I('P')}(${I('t')}) = ${P0}·(${String(q).replace('.',',')})${sup(I('t'))} (triệu đồng). Sau ít nhất bao nhiêu năm thì giá trị của chiếc ô tô không vượt quá ${P1} triệu đồng?`,ans:t,unit:'năm',
-      sol:`P(t) ≤ ${P1} ⟺ (${String(q).replace('.',',')})${sup('t')} ≤ ${fr(P1,P0)} ⟺ t ≥ log${sub(fmt(q))}${fr(P1,P0)} ≈ ${fmt(Math.round(L*100)/100)} (đổi chiều vì cơ số nhỏ hơn 1). Số năm nguyên nhỏ nhất là ${t}.`,
+      sol:`P(t) ≤ ${P1} ⟺ (${String(q).replace('.',',')})${sup('t')} ≤ ${fr(P1,P0)} ⟺ t ≥ log${sub(fmtAns(q))}${fr(P1,P0)} ≈ ${fmt(Math.round(L*100)/100)} (đổi chiều vì cơ số nhỏ hơn 1). Số năm nguyên nhỏ nhất là ${t}.`,
       chk:()=>P0*Math.pow(q,t)<=P1&&P0*Math.pow(q,t-1)>P1}}
 });
 
@@ -159,7 +159,7 @@ TLN11n('t11y-7-screen',7,'VD',[25],r=>{
       chk:()=>near(Math.acos((2*L*L-bc*bc)/(2*L*L))*180/Math.PI,th,1e-6)}}
   for(;;){const b=r.int(24,32),c=r.int(24,32),d=r.int(30,55),cs=(b*b+c*c-d*d)/(2*b*c);if(cs<=-0.95||cs>=0.6)continue;const th=Math.acos(cs)*180/Math.PI,ans=Math.round(th);if(Math.abs(th-Math.floor(th)-0.5)<0.02)continue;
     return{kind:'tln',stem:`Một chiếc máy tính xách tay đang mở, màn hình và bàn phím tạo thành một góc nhị diện có cạnh là bản lề. Lấy điểm ${I('A')} trên bản lề, các điểm ${I('B')} trên mép màn hình và ${I('C')} trên mép bàn phím sao cho ${I('AB')} và ${I('AC')} cùng vuông góc với bản lề. Biết ${I('AB')} = ${b} cm, ${I('AC')} = ${c} cm và ${I('BC')} = ${d} cm. Tính số đo của góc nhị diện đó (đơn vị: độ, làm tròn đến hàng đơn vị).`,ans,unit:'°',
-      sol:`∠BAC là góc phẳng nhị diện. cos∠BAC = ${fr('AB² + AC² − BC²','2·AB·AC')} = ${fr(`${b*b} + ${c*c} − ${d*d}`,`2·${b}·${c}`)} ≈ ${fmt(Math.round(cs*10000)/10000)}, nên góc nhị diện ≈ ${ans}°.`,
+      sol:`∠BAC là góc phẳng nhị diện. cos∠BAC = ${fr('AB² + AC² − BC²','2·AB·AC')} = ${fr(`${b*b} + ${c*c} − ${d*d}`,`2·${b}·${c}`)} ≈ ${fmtAns(Math.round(cs*10000)/10000)}, nên góc nhị diện ≈ ${ans}°.`,
       chk:()=>Math.abs(th-ans)<=0.5}}
 },'goc');
 TLN11n('t11y-7-box3',7,'TH',[27],r=>{

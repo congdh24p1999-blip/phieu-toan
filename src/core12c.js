@@ -368,7 +368,8 @@ TL12('tl12-8-tri',2,'VD','c',[8],r=>{
       chk:()=>vdot(u,w)===0&&veq(vsub(D,B),vsub(C,A))}}
 },B8);
 TL12('tl12-8-real',2,'VD','c',[8],r=>{
-  const a=r.int(5,9),b=r.int(4,7),c=r.pick([3,4]),x1=r.int(1,a-1),y1=r.int(1,b-1),h1=r.pick([0.5,0.8,1]),x2=r.int(1,a-1),y2=r.int(1,b-1),h2=r.pick([0.4,0.6,1.2]);
+  let a=r.int(5,9),b=r.int(4,7),c=r.pick([3,4]),x1=r.int(1,a-1),y1=r.int(1,b-1),h1=r.pick([0.5,0.8,1]),x2=r.int(1,a-1),y2=r.int(1,b-1),h2=r.pick([0.4,0.6,1.2]);
+  if(b>a)[a,b,x1,y1,x2,y2]=[b,a,y1,x1,y2,x2];/* chiều dài không nhỏ hơn chiều rộng */
   const P=[x1,y1,c-h1],Q2=[x2,y2,c-h2],dd=Math.sqrt(vlen2(vsub(P,Q2))),ans=Math.round(dd*10)/10;
   if(x1===x2&&y1===y2)return T.tl['tl12-8-real'].gen(r);
   return{kind:'tl',title:'Vận dụng toạ độ vectơ trong thực tiễn',parts:[
@@ -376,5 +377,5 @@ TL12('tl12-8-real',2,'VD','c',[8],r=>{
     {pts:.5,html:`Người ta di chuyển chiếc đèn đến vị trí mới cách trần ${fmt(h2)} m, cách hai bức tường đó lần lượt ${x2} m và ${y2} m. Hỏi vị trí mới cách vị trí ban đầu bao nhiêu mét? (Làm tròn đến hàng phần mười.)`}],
     sol:[ptxt([[`Chọn gốc O là góc phòng ở mặt sàn tại giao của hai bức tường, Ox, Oy dọc theo chân hai bức tường, Oz hướng lên (đơn vị: mét).`,.25],[`Đèn ở vị trí ban đầu: (${x1}; ${y1}; ${fmt(c-h1)}).`,.25]]),
       ptxt([[`Vị trí mới: (${x2}; ${y2}; ${fmt(c-h2)}).`,.25],[`Khoảng cách: ${rt(`${Math.abs(x1-x2)}² + ${Math.abs(y1-y2)}² + ${fmt(Math.abs(h1-h2))}²`)} ≈ ${fmt(ans)} (m).`,.25]])],
-    chk:()=>Math.abs(dd-ans)<0.051};
+    chk:()=>a>=b&&x1<a&&y1<b&&x2<a&&y2<b&&Math.abs(dd-ans)<0.051};
 },B8);
