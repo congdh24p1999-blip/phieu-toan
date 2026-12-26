@@ -5,7 +5,7 @@ Chạy tay khi đổi đề hoặc phiếu (không chạy trong build.sh vì c�
     python3 tools/og-anh.py
     python3 tools/og-anh.py mon <thư mục>    chỉ làm ảnh ba môn Vật lí, Hoá học, Khoa học tự nhiên
 <thư mục> chứa đề mẫu PDF tải từ trang (tên file xem MON_PDF); ghi ra og-vat-li.png, og-hoa-hoc.png, og-sinh-hoc.png, og-khoa-hoc-tu-nhien.png.
-Không có đối số thì ghi ra og-ban-phieu.png, og-tang-phieu.png, og-de-on-hk1.png, og-de-on-hk2.png, og-de-on-tn.png, og-de-on-vao-10.png ở thư mục gốc.
+Không có đối số thì ghi ra og-ban-phieu.png, og-tang-phieu.png, og-de-on-hk1.png, og-de-on-hk2.png, og-de-on-tn.png, og-de-on-vao-10.png, og-phieu-khtn-7.png ở thư mục gốc.
 """
 import pathlib, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -126,3 +126,6 @@ if __name__ == '__main__':
         ve('og-de-on-vao-10.png', '15 đề ôn thi vào lớp 10 năm 2027 môn Toán',
            'Trắc nghiệm và tự luận, có lời giải chi tiết', ['Tải miễn phí', 'Cơ bản đến Nâng cao'],
            [pdf_trang1(ROOT / 'de-on-vao-10' / f'Toan9_V10_De{n}.pdf', tmp) for n in (1, 7, 13)])
+        ve('og-phieu-khtn-7.png', 'Phiếu học Khoa học tự nhiên 7',
+           'Bài 5 Phân tử, đơn chất, hợp chất · Bài 16 Sự phản xạ ánh sáng', ['Tải miễn phí', 'PDF khổ A4'],
+           [pdf_trang1(p, tmp) for p in sorted((ROOT / 'phieu-khtn-7').glob('*.pdf'))])

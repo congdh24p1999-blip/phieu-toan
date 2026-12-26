@@ -31,6 +31,10 @@ Trang `de-on-tn.html` do `sitegen.py` dựng từ `../de-on-tn/ds.json`: 15 đ�
 
 Trang `de-on-vao-10.html` do `sitegen.py` dựng từ `../de-on-vao-10/ds.json`: 15 đề `9tn`, cấu trúc `tn37` (12 câu nhiều lựa chọn 3 đ + tự luận 7 đ: câu 13 – 17 mỗi câu 1 đ, câu 18 hình học 2 đ; 120 phút), mã 100, 329, 467, 403 Cơ bản; 166, 153, 865, 795, 730, 538, 397, 815 Chuẩn; 880, 355, 724 Nâng cao, chọn để ít trùng dạng (113 dạng khác nhau, không câu nào trùng nguyên văn). Đề xuất bằng Playwright, đầu đề đổi thành "BỘ 15 ĐỀ ÔN THI / VÀO LỚP 10 NĂM 2027", "ĐỀ SỐ n". Thư mục có PDF từng đề và đáp án, sách ghép `Bo-15-de-on-thi-vao-10-2027.pdf` (số trang ghi ở `V10_TRANG_SACH` trong `sitegen.py`) và `Toan9_V10_tron-bo.zip` (PDF và Word). Công cụ xuất và ghép sách nằm ngoài repo. Đề xuất từ mã nguồn ở commit 2bd7b1b (21/12/2026); sau đó lớp 9 có thêm dạng câu nên cùng mã đề trên trang bây giờ ra câu khác, muốn xuất lại phải rà lại từng đề.
 
+## Phiếu học Khoa học tự nhiên 7 (`../phieu-khtn-7/`)
+
+Trang `phieu-khtn-7.html` do `sitegen.py` dựng từ danh sách `KHTN7`. Thư mục chỉ có PDF phiếu học sinh; bản dạy có đáp án KHÔNG đưa vào kho (kho công khai). Phiếu chưa so với SGK: khi đã so xong thì sửa `KHTN7_CHUA_SO`. Thêm phiếu: chép PDF vào thư mục, thêm một mục vào `KHTN7`.
+
 ## Các file nguồn
 
 | File | Nội dung |

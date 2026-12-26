@@ -62,7 +62,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 .sanlb{color:var(--muted);font-weight:600;margin-right:2px}
 .sanbar a{color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:4px 13px}
 .sanbar a:hover{border-color:var(--accent);text-decoration:underline}
-body:not([data-mon=toan]) .chi-toan{display:none}
+body:not([data-mon=toan]) .chi-toan,body:not([data-mon=khtn]) .chi-khtn{display:none}
 @media (max-width:760px){.monbar{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}.monbar a{padding:7px 1px;text-align:center;min-height:54px}.monbar b{font-size:clamp(.8rem,3.7vw,1.05rem);white-space:nowrap}.monbar small{font-size:.76rem}.monbar .dai{display:none}.monbar .ngan{display:inline}.sanlb{flex-basis:100%}.sanbar a{display:inline-flex;align-items:center;min-height:44px}}
 /* điện thoại: bớt dòng giới thiệu để ô chọn đề lên cao */
 @media (max-width:640px){.tagline{display:none}}
@@ -578,6 +578,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
     <!-- chọn môn: cùng một trang, đổi ngân hàng câu hỏi theo ?mon= (xem mon-chon.js) -->
     <nav class="monbar" id="monBar" aria-label="Chọn môn"><a href="./?mon=toan" data-mon="toan"><b>Toán</b><small><span class="dai">Lớp </span>1 – 12</small></a><a href="./?mon=ly" data-mon="ly"><b>Vật lí</b><small><span class="dai">Lớp </span>6 – 12</small></a><a href="./?mon=hoa" data-mon="hoa"><b>Hoá học</b><small><span class="dai">Lớp </span>6 – 12</small></a><a href="./?mon=sinh" data-mon="sinh"><b>Sinh học</b><small><span class="dai">Lớp </span>6 – 12</small></a><a href="./?mon=khtn" data-mon="khtn" aria-label="Khoa học tự nhiên, lớp 6 – 9, đề chung Lí, Hoá, Sinh"><b><span class="dai">Khoa học tự nhiên</span><span class="ngan">KHTN</span></b><small><span class="dai">Lớp </span>6 – 9<span class="dai">, đề chung Lí, Hoá, Sinh</span></small></a></nav>
     <nav class="sanbar chi-toan" aria-label="Đề ôn thi Toán soạn sẵn"><span class="sanlb">Đề ôn thi Toán soạn sẵn:</span><a href="de-on-hk1.html">Học kì I</a><a href="de-on-hk2.html">Học kì II</a><a href="de-on-vao-10.html">Vào lớp 10</a><a href="de-on-tn.html">Tốt nghiệp THPT</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a></nav>
+    <nav class="sanbar chi-khtn" aria-label="Phiếu học Khoa học tự nhiên có sẵn"><span class="sanlb">Phiếu học có sẵn:</span><a href="phieu-khtn-7.html">Khoa học tự nhiên 7</a></nav>
     <p class="tagline" id="tagline">Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
   </header>
 <script>
@@ -743,7 +744,7 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
   <footer class="foot"></footer>
   <footer class="sitefoot noprint">
     <nav aria-label="Liên kết cuối trang">
-      <a href="./?mon=toan">Đề Toán</a><a href="./?mon=ly">Đề Vật lí</a><a href="./?mon=hoa">Đề Hoá học</a><a href="./?mon=sinh">Đề Sinh học</a><a href="./?mon=khtn">Đề Khoa học tự nhiên</a><a href="./?tuluyen=1">Học sinh tự luyện</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="can-cu.html">Căn cứ và phương pháp</a><a href="de-on-hk1.html">Đề ôn thi học kì I</a><a href="de-on-hk2.html">Đề ôn thi học kì II</a><a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a><a href="can-cu.html#nhat-ky">Nhật ký cập nhật</a>
+      <a href="./?mon=toan">Đề Toán</a><a href="./?mon=ly">Đề Vật lí</a><a href="./?mon=hoa">Đề Hoá học</a><a href="./?mon=sinh">Đề Sinh học</a><a href="./?mon=khtn">Đề Khoa học tự nhiên</a><a href="./?tuluyen=1">Học sinh tự luyện</a><a href="huong-dan.html">Hướng dẫn, hỏi đáp</a><a href="gioi-thieu.html">Giới thiệu</a><a href="can-cu.html">Căn cứ và phương pháp</a><a href="de-on-hk1.html">Đề ôn thi học kì I</a><a href="de-on-hk2.html">Đề ôn thi học kì II</a><a href="de-on-tn.html">Đề ôn thi tốt nghiệp</a><a href="de-on-vao-10.html">Đề ôn thi vào lớp 10</a><a href="phieu-khtn-7.html">Phiếu học Khoa học tự nhiên 7</a><a href="ban-phieu.html">Phiếu ôn thi có lời giải</a><a href="tang-phieu.html">Nhận phiếu tặng qua Zalo</a><a href="huong-dan-thu-diem.html">Thu điểm về Google Sheet</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="gioi-thieu.html#lien-he">Liên hệ, góp ý</a><a href="can-cu.html#nhat-ky">Nhật ký cập nhật</a>
     </nav>
     <p class="copy">© 2026 Xưởng đề <span class="tenmon">Toán</span> · Miễn phí, không quảng cáo, không cần tài khoản · Bảo lưu mọi quyền. Không sao chép mã nguồn, phát hành lại khi chưa được đồng ý.</p>
   </footer>
