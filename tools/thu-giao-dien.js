@@ -150,7 +150,18 @@ async function word(pg,id,label){
         await q.goto('file://'+path.join(ROOT,f));
         const ev=await q.evaluate(s=>{const o=[];window.goatcounter.count=x=>o.push(x.path);const a=document.querySelector(s);addEventListener('click',e=>e.preventDefault());a.click();return o.join()},sel);
         if(ev!==w)fail(`${f}: đếm lượt tải ra "${ev}", cần "${w}"`)}
-      await c.close()}
+      /* trang đề ôn học kì: chọn lớp nào chỉ hiện lớp đó, link #lop-9 mở thẳng lớp 9, tắt JavaScript vẫn đủ 12 lớp */
+      const hien=()=>q.evaluate(()=>[...document.querySelectorAll('.lop')].filter(x=>x.offsetHeight).map(x=>x.id).join()+'|'+document.querySelector('#chonLop').value+'|'+document.querySelector('#cau-truc').open);
+      for(const f of ['de-on-hk1.html','de-on-hk2.html']){const u='file://'+path.join(ROOT,f),can=async(ten,w)=>{const r=await hien();if(r!==w)fail(`${f}, ${ten}: ${r}, cần ${w}`)};
+        await q.goto('about:blank');await q.goto(u);await can('mới mở','||false');
+        await q.selectOption('#chonLop','4');await can('chọn lớp 4','lop-4|4|false');if(!q.url().endsWith('#lop-4'))fail(`${f}: địa chỉ không đổi theo lớp (${q.url()})`);
+        await q.reload();await can('tải lại','lop-4|4|false');
+        await q.goto('about:blank');await q.goto(u+'#lop-9');await can('link #lop-9','lop-9|9|false');
+        await q.evaluate(()=>{location.hash='#lop-12'});await q.waitForTimeout(50);await can('đổi sang #lop-12','lop-12|12|false');
+        await q.goto('about:blank');await q.goto(u+'#cau-truc');await can('link #cau-truc','||true')}
+      await c.close();
+      const k=await br.newContext({javaScriptEnabled:false}),n=await k.newPage();for(const f of ['de-on-hk1.html','de-on-hk2.html']){await n.goto('file://'+path.join(ROOT,f));if(!await n.locator('#lop-1').isVisible()||!await n.locator('#lop-12').isVisible()||await n.locator('#chonLop').isVisible())fail(`${f}: tắt JavaScript phải hiện đủ các lớp`)}
+      await k.close()}
   }
 
   console.log('Điện thoại');

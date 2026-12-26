@@ -444,22 +444,80 @@ def _kb(f):
     return f'{(ROOT / f).stat().st_size / 1048576:.1f}'.replace('.', ',') + ' MB'
 # lời mời xem bộ phiếu có lời giải, đặt cuối phần từng lớp 6 – 12 ở trang đề ôn học kì
 _MOI_PHIEU = {6: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-6">bộ 3 phiếu Toán 6 (phân số, số thập phân và phần trăm, đoạn thẳng và góc), có lời giải từng bước</a>.</p>\n', 7: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-7">bộ 3 phiếu Toán 7 (tỉ lệ thức, đại lượng tỉ lệ, đa thức một biến), có lời giải từng bước</a>.</p>\n', 10: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-10">bộ 3 phiếu Toán 10 (hàm số bậc hai, tam thức bậc hai, đường thẳng trong mặt phẳng tọa độ), có lời giải từng bước</a>.</p>\n', 11: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-11">bộ 3 phiếu Toán 11 (hàm số mũ và lôgarit, phương trình mũ và lôgarit, quan hệ vuông góc), có lời giải từng bước</a>.</p>\n', 8: '      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-8">bộ 3 phiếu Toán 8 (phân thức, phương trình bậc nhất, hàm số bậc nhất), có lời giải từng bước</a>.</p>\n', 9: '      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>\n', 12: '      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>\n'}
+# Hai trang đề ôn học kì: ô chọn lớp, chọn lớp nào chỉ hiện đề lớp đó (#lop-9 mở thẳng lớp 9, #cau-truc mở phần cấu trúc đề).
+# Mọi lớp vẫn nằm sẵn trong HTML: máy tìm kiếm đọc được, tắt JavaScript thì hiện đủ 12 lớp kèm mục lục.
+LOP_CSS = '''
+.chonlop{display:none;margin:20px 0 0}
+.js .chonlop{display:block}
+.chonlop label{display:block;font-weight:600;margin-bottom:6px}
+.chonlop span{display:block;position:relative;max-width:22rem}
+.chonlop span::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chonlop select{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;padding:10px 44px 10px 16px;font:600 1.05rem var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--accent);border-radius:10px;cursor:pointer}
+.chonlop select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.js .lop{display:none;margin-top:24px;scroll-margin-top:130px}
+.js .lop.mo{display:block}
+.dsde{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.dsde li{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.dsde b{display:block;line-height:1.35}
+.dsde small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}
+.dsde .tai{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none}
+.dsde .tai a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--accent);border-radius:10px;font-weight:600;font-size:.94rem;text-decoration:none;white-space:nowrap}
+.dsde .tai a:hover{background:var(--accent-soft)}
+@media (max-width:640px){.dsde .tai.w{display:grid;grid-template-columns:auto auto}.dsde .rong{display:none}.dsde .tai a{padding:0 11px}}
+.ctde{margin-top:28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.ctde>summary{cursor:pointer;font-weight:600;padding:14px 0}
+.ctde>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+'''
+def chon_lop(gs):
+    muc = ''.join(f'<a href="#lop-{g}">Lớp {g}</a>' for g in gs)
+    opt = ''.join(f'<option value="{g}">Lớp {g}</option>' for g in gs)
+    return (f"    <script>document.documentElement.classList.add('js')</script>\n"
+            f'    <noscript><nav class="toc" aria-label="Mục lục">{muc}<a href="#cau-truc">Cấu trúc đề</a></nav></noscript>\n'
+            f'    <div class="chonlop"><label for="chonLop">Chọn lớp để xem đề</label>'
+            f'<span><select id="chonLop" autocomplete="off"><option value="" disabled selected hidden>Bấm để chọn lớp</option>{opt}</select></span></div>\n')
+# đặt ngay sau các phần lớp để lớp trong đường dẫn hiện ra trước khi trình duyệt cuộn tới
+LOP_JS = """    <script>
+    (function(){
+      var o=document.getElementById('chonLop');
+      function mo(g){
+        document.querySelectorAll('.lop').forEach(function(x){x.classList.toggle('mo',x.id==='lop-'+g)});
+        o.value=g;
+      }
+      function theoLink(){
+        var m=/^#lop-(\\d+)$/.exec(location.hash);
+        if(m&&document.getElementById('lop-'+m[1]))mo(m[1]);
+        else if(location.hash==='#cau-truc'){var c=document.getElementById('cau-truc');if(c)c.open=true}
+      }
+      o.addEventListener('change',function(){mo(o.value);history.replaceState(null,'','#lop-'+o.value)});
+      addEventListener('hashchange',theoLink);
+      addEventListener('DOMContentLoaded',theoLink);
+      theoLink();
+    })();
+    </script>
+"""
+def _hang(ten, mota, links):
+    a = ''.join(f'<a href="{h}" download aria-label="{t}, {ten}">{t}</a>' for t, h in links)
+    return f'        <li><div><b>{ten}</b><small>{mota}</small></div><div class="tai{" w" if len(links) > 2 else ""}">{a}</div></li>\n'
+def _hang_ma(d, f):
+    return _hang(f'Đề {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}',
+                 f'Mã {d["code"]}, {d["trang"]} trang<span class="rong">, đáp án và lời giải {d["trangDA"]} trang</span>',
+                 [('Đề', f'{f}.pdf'), ('Đáp án', f'{f}_Dap-an.pdf')])
+def _lop_sec(g, pham_vi, n, z, hang):
+    return (f'    <section class="lop" id="lop-{g}">\n      <h2>Toán {g}: {n} đề</h2>\n      <p class="muted">{pham_vi}.</p>\n'
+            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {n} đề (PDF và Word, {_kb(z)})</a></p>\n'
+            f'      <ul class="dsde">\n{hang}      </ul>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 def _hk1_sec(g):
     ds = HK1_DS[str(g)]
-    cards = ''
+    hang = ''
     for d in ds:
         f = f'de-on-hk1/Toan{g}_De{d["so"]}'
         if d.get('tay'):
-            cards += (f'        <div class="card"><b>Đề số {d["so"]}</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>\n'
-                      f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{f}.docx" download>Đề Word</a><br>'
-                      f'<a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="{f}_Dap-an.docx" download>Đáp án Word</a></p></div>\n')
+            hang += _hang(f'Đề {d["so"]} · Soạn riêng', '2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span>',
+                          [('Đề', f'{f}.pdf'), ('Đáp án', f'{f}_Dap-an.pdf'), ('Đề Word', f'{f}.docx'), ('Đáp án Word', f'{f}_Dap-an.docx')])
         else:
-            cards += (f'        <div class="card"><b>Đề số {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
-                      f'          <p><a class="btnlink" href="{f}.pdf" download>Đề PDF</a><a class="btnlink" href="{f}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n')
-    z = f'de-on-hk1/Toan{g}_HK1_tron-bo.zip'
-    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">{"Chủ đề" if g < 6 else "Chương I – " + ("V" if g != 12 else "III")}: {HK1_CH[g]}.</p>\n'
-            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
+            hang += _hang_ma(d, f)
+    return _lop_sec(g, f'{"Chủ đề" if g < 6 else "Chương I – " + ("V" if g != 12 else "III")}: {HK1_CH[g]}', len(ds),
+                    f'de-on-hk1/Toan{g}_HK1_tron-bo.zip', hang)
 N_DE = sum(len(v) for v in HK1_DS.values())
 # số câu từng phần theo kiểu đề; kiểm tra khớp với số câu ghi trong ds.json để bảng không lệch đề thật
 HK1_CT = {'th1': (6, 0, 0, 6), 'th': (6, 0, 0, 5), 'tl': (12, 2, 4, 3), 'tn': (12, 4, 6, 0)}
@@ -514,8 +572,8 @@ CT_TH = f'''      <h3 class="sec-h3">Số câu và điểm, lớp 1 – 5</h3>
       </table></div>
       <p class="note">Thông tư 27/2020 quy định ba mức và thang điểm 10 cho tiểu học, không ấn định số câu hay tỉ lệ điểm từng phần. Khung trên do Xưởng đề chọn, trường có ma trận riêng thì sửa trên bản Word.</p>
 '''
-HK1 = f"""    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
+HK1 = chon_lop(HK1_G) + ''.join(_hk1_sec(g) for g in HK1_G) + LOP_JS + f"""    <details class="ctde" id="cau-truc">
+      <summary>Cấu trúc đề và số đề từng lớp</summary>
 {CT_FACTS}      <h3 class="sec-h3">Số câu và điểm, lớp 6 – 12</h3>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Lớp {_dai(_gtl)}<small>có tự luận</small></th><th>Lớp {_dai(_gtn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
@@ -534,8 +592,8 @@ HK1 = f"""    <section id="cau-truc">
 {HK1_ROWS}        </tbody>
       </table></div>
       <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</p>
-    </section>
-""" + ''.join(_hk1_sec(g) for g in HK1_G)
+    </details>
+"""
 # Đếm lượt mở các trang đề ôn và lượt tải theo loại file, lớp, kì (không cookie, không gửi thông tin cá nhân):
 # tai-pdf/9-ck1, tai-word/6-ck1, tai-zip/12-tn … cùng kiểu đường dẫn sự kiện với trang tạo đề để trang Thống kê đọc được.
 GC_ON = """<script>
@@ -554,8 +612,8 @@ GC_ON = """<script>
 """
 ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 1 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
-    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán từ lớp {HK1_G[0]} đến lớp {HK1_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
-    HK1, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK1_G],
+    'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán từ lớp {HK1_G[0]} đến lớp {HK1_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải từng đề (PDF) hoặc trọn bộ một lớp (PDF và Word).',
+    HK1, css=LOP_CSS,
     og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 3, 9, 12', cuoi=GC_ON))
 
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
@@ -635,14 +693,9 @@ for g in HK2_G:
         assert int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
 def _hk2_sec(g):
     ds = HK2_DS[str(g)]
-    cards = ''.join(
-        f'        <div class="card"><b>Đề số {d["so"]} · {DIFF_VI[d["diff"]]}</b><p>Mã đề {d["code"]}, đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
-        f'          <p><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk2/Toan{g}_HK2_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
-        for d in ds)
-    z = f'de-on-hk2/Toan{g}_HK2_tron-bo.zip'
-    return (f'    <section id="lop-{g}">\n      <h2>Lớp {g}</h2>\n      <p class="muted">{"Chương " + HK2_CH[g][0] if HK2_CH[g][0] else "Chủ đề"}: {HK2_CH[g][1]}.</p>\n'
-            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {len(ds)} đề lớp {g} (PDF và Word, {_kb(z)})</a></p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
+    hang = ''.join(_hang_ma(d, f'de-on-hk2/Toan{g}_HK2_De{d["so"]}') for d in ds)
+    return _lop_sec(g, f'{"Chương " + HK2_CH[g][0] if HK2_CH[g][0] else "Chủ đề"}: {HK2_CH[g][1]}', len(ds),
+                    f'de-on-hk2/Toan{g}_HK2_tron-bo.zip', hang)
 N_DE2 = sum(len(v) for v in HK2_DS.values())
 _g2tl = [g for g in HK2_G if _kieu(g) == 'tl']; _g2tn = [g for g in HK2_G if _kieu(g) == 'tn']
 def _gom2(g):
@@ -655,9 +708,9 @@ for g in HK2_G:
     else:
         _rows2.append(([g], _gom2(g)))
 HK2_ROWS = ''.join(f'          <tr><td>{_dai(gs)}</td><td>{n} đề</td><td>{gom}</td></tr>\n' for gs, (n, gom) in _rows2)
-HK2 = f"""    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
-{CT_FACTS}      <p>Phạm vi: các chương (tiểu học: chủ đề) học trong học kì II (sách tập hai) theo sách Kết nối tri thức, ghi ở đầu mỗi lớp bên dưới.</p>
+HK2 = chon_lop(HK2_G) + ''.join(_hk2_sec(g) for g in HK2_G) + LOP_JS + f"""    <details class="ctde" id="cau-truc">
+      <summary>Cấu trúc đề và số đề từng lớp</summary>
+{CT_FACTS}      <p>Phạm vi: các chương (tiểu học: chủ đề) học trong học kì II (sách tập hai) theo sách Kết nối tri thức, ghi ở đầu danh sách đề từng lớp.</p>
       <h3 class="sec-h3">Số câu và điểm, lớp 6 – 12</h3>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Lớp {_dai(_g2tl)}<small>có tự luận</small></th><th>Lớp {_dai(_g2tn)}<small>kiểu đề tốt nghiệp</small></th></tr></thead>
@@ -676,12 +729,12 @@ HK2 = f"""    <section id="cau-truc">
 {HK2_ROWS}        </tbody>
       </table></div>
       <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì II (lớp 1 – 5: Cuối năm) rồi đổi mã đề. Đề học kì I ở trang <a href="de-on-hk1.html">Đề ôn thi học kì I</a>.</p>
-    </section>
-""" + ''.join(_hk2_sec(g) for g in HK2_G)
+    </details>
+"""
 ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 1 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
-    'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II (cuối năm) môn Toán từ lớp {HK2_G[0]} đến lớp {HK2_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).',
-    HK2, toc=[('cau-truc', 'Cấu trúc đề')] + [(f'lop-{g}', f'Lớp {g}') for g in HK2_G],
+    'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II (cuối năm) môn Toán từ lớp {HK2_G[0]} đến lớp {HK2_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải từng đề (PDF) hoặc trọn bộ một lớp (PDF và Word).',
+    HK2, css=LOP_CSS,
     og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 4, 9, 11', cuoi=GC_ON))
 
 # ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp, bộ Toán 9 ôn thi vào 10, các bộ Toán 6, 7, 8, 10, 11 học kỳ II (thư mục ban-phieu/) ----------
