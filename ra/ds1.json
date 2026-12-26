@@ -1,0 +1,1053 @@
+{
+ "1": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "102",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "103",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "104",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "105",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "106",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "107",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "108",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "109",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "110",
+   "q": 12,
+   "trang": 2,
+   "trangDA": 2
+  }
+ ],
+ "2": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "102",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "103",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "104",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "105",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "106",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "107",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "108",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "109",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "110",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  }
+ ],
+ "3": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "102",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "103",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "104",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "105",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "106",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "107",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "108",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "109",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "110",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  }
+ ],
+ "4": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "102",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "103",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "104",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "105",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "106",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "107",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "108",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "109",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "110",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  }
+ ],
+ "5": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "102",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "103",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "104",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "105",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "106",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "107",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "108",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "109",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "110",
+   "q": 11,
+   "trang": 2,
+   "trangDA": 2
+  }
+ ],
+ "6": [
+  {
+   "so": 1,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 2,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 21,
+   "trang": 2,
+   "trangDA": 3
+  },
+  {
+   "so": 4,
+   "diff": "co_ban",
+   "code": "249",
+   "q": 21,
+   "trang": 2,
+   "trangDA": 3
+  },
+  {
+   "so": 5,
+   "diff": "co_ban",
+   "code": "144",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "134",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "125",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "184",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  },
+  {
+   "so": 9,
+   "diff": "chuan",
+   "code": "346",
+   "q": 21,
+   "trang": 2,
+   "trangDA": 3
+  },
+  {
+   "so": 10,
+   "diff": "chuan",
+   "code": "229",
+   "q": 21,
+   "trang": 2,
+   "trangDA": 3
+  },
+  {
+   "so": 11,
+   "diff": "nang_cao",
+   "code": "124",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  },
+  {
+   "so": 12,
+   "diff": "nang_cao",
+   "code": "278",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  }
+ ],
+ "7": [
+  {
+   "so": 1,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 2,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 4,
+   "diff": "co_ban",
+   "code": "337",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 5,
+   "diff": "co_ban",
+   "code": "102",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "160",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "378",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "201",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 9,
+   "diff": "chuan",
+   "code": "240",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 10,
+   "diff": "chuan",
+   "code": "273",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 11,
+   "diff": "nang_cao",
+   "code": "112",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 12,
+   "diff": "nang_cao",
+   "code": "108",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 4
+  }
+ ],
+ "8": [
+  {
+   "so": 1,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 2,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 4,
+   "diff": "co_ban",
+   "code": "386",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 5,
+   "diff": "co_ban",
+   "code": "137",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 3
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "298",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "296",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "205",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 9,
+   "diff": "chuan",
+   "code": "340",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 10,
+   "diff": "chuan",
+   "code": "254",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 11,
+   "diff": "nang_cao",
+   "code": "149",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 12,
+   "diff": "nang_cao",
+   "code": "367",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  }
+ ],
+ "9": [
+  {
+   "so": 1,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 2,
+   "tay": true,
+   "diff": "chuan"
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 4,
+   "diff": "co_ban",
+   "code": "264",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 5,
+   "diff": "co_ban",
+   "code": "138",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "143",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "158",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "267",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 9,
+   "diff": "chuan",
+   "code": "174",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 10,
+   "diff": "chuan",
+   "code": "223",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 11,
+   "diff": "nang_cao",
+   "code": "399",
+   "q": 21,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 12,
+   "diff": "nang_cao",
+   "code": "128",
+   "q": 21,
+   "trang": 3,
+   "trangDA": 4
+  }
+ ],
+ "10": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "296",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "222",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "156",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "200",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "300",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "120",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "315",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "105",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "268",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  }
+ ],
+ "11": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "249",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "148",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "130",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "308",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "103",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "311",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "251",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "117",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "347",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  }
+ ],
+ "12": [
+  {
+   "so": 1,
+   "diff": "co_ban",
+   "code": "101",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 2,
+   "diff": "co_ban",
+   "code": "161",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 3,
+   "diff": "co_ban",
+   "code": "345",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 4,
+   "diff": "chuan",
+   "code": "266",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 5,
+   "diff": "chuan",
+   "code": "254",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 6,
+   "diff": "chuan",
+   "code": "328",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 7,
+   "diff": "chuan",
+   "code": "332",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 8,
+   "diff": "chuan",
+   "code": "245",
+   "q": 22,
+   "trang": 3,
+   "trangDA": 4
+  },
+  {
+   "so": 9,
+   "diff": "nang_cao",
+   "code": "257",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 10,
+   "diff": "nang_cao",
+   "code": "156",
+   "q": 22,
+   "trang": 5,
+   "trangDA": 6
+  },
+  {
+   "so": 11,
+   "diff": "chuan",
+   "code": "101",
+   "mx": "ql1",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 4
+  },
+  {
+   "so": 12,
+   "diff": "chuan",
+   "code": "117",
+   "mx": "ql1",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
+  },
+  {
+   "so": 13,
+   "diff": "chuan",
+   "code": "258",
+   "mx": "ql1",
+   "q": 22,
+   "trang": 4,
+   "trangDA": 5
+  }
+ ]
+}
