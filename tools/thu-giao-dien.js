@@ -67,6 +67,18 @@ async function word(pg,id,label){
 
   console.log('Phiếu bài tập');
   await setRadio(pg,'mode','ws');await setRadio(pg,'wsn',10);await pg.waitForTimeout(200);
+  /* ô chọn bài: lúc đầu đóng, bấm mới xổ; một chương mở một lúc; tóm tắt đúng; Xong, Esc, bấm ra ngoài đều đóng */
+  {await setRadio(pg,'grade',6);await pg.waitForTimeout(150);
+    const x=()=>pg.evaluate(()=>({mo:document.querySelector('#lesDet').open,thay:document.querySelector('#lesBox').checkVisibility({contentVisibilityAuto:true}),ch:document.querySelectorAll('#lesBox details[open]').length,s:document.querySelector('#lesSum').textContent,n:document.querySelectorAll('#lesBox input:checked').length}));
+    const can=async(ten,f)=>{const r=await x();if(!f(r))fail(`ô chọn bài, ${ten}: ${JSON.stringify(r)}`)};
+    await can('lúc đầu',r=>!r.mo&&!r.thay&&r.n===1&&/^Bài \d+\. ./.test(r.s));
+    await pg.click('#lesDet>summary');await can('bấm mở',r=>r.mo&&r.thay&&r.ch===1);
+    await pg.click('#lesBox details:nth-child(2)>summary');await can('mở chương hai',r=>r.ch===1);
+    await pg.click('#lesBox details:nth-child(2) label');await can('chọn thêm bài',r=>r.mo&&r.n===2&&r.s==='Đã chọn 2 bài');
+    await pg.click('#lesDone');await can('nút Xong',r=>!r.mo&&r.n===2);
+    await pg.click('#lesDet>summary');await pg.keyboard.press('Escape');await can('phím Esc',r=>!r.mo);
+    await pg.click('#lesDet>summary');await pg.click('#sec2');await can('bấm ra ngoài',r=>!r.mo);
+    await pg.click('#lesDet>summary');await pg.click('#lesNone');await can('bỏ chọn tất cả',r=>r.mo&&!r.n&&r.s==='Bấm để chọn bài');await pg.click('#lesDone')}
   for(const g of [1,2,3,4,5,6,7,8,9,10,11,12]){await setRadio(pg,'grade',g);await pg.waitForTimeout(150);
     const les=await pg.evaluate(()=>[...document.querySelectorAll('#lesBox input')].map(e=>e.value));let bad=0;
     for(const l of les){
@@ -144,7 +156,7 @@ async function word(pg,id,label){
   console.log('Điện thoại');
   const mc=await br.newContext({...devices['iPhone 13']});const m=await mc.newPage();m.on('pageerror',e=>errs.push(e.message));
   for(const mode of ['exam','ws']){
-    await m.goto(PAGE);await m.waitForTimeout(400);await setRadio(m,'mode',mode);await m.waitForTimeout(300);
+    await m.goto(PAGE);await m.waitForTimeout(400);await setRadio(m,'mode',mode);await m.waitForTimeout(300);if(mode==='ws')await m.click('#lesDet>summary');
     const r=await m.evaluate(()=>{const over=document.documentElement.scrollWidth>innerWidth+1;
       const small=[...document.querySelectorAll('a[href],button,.seg label,.lesbox label,label.switch,summary')].filter(e=>{if(e.closest('.sheet,#examOut,#keyOut,#mxOut,p'))return false;/* link giữa câu chữ được miễn (WCAG 2.5.8) */const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(e).visibility!=='hidden'&&b.height<43.5}).map(e=>(e.innerText||e.getAttribute('aria-label')||e.id).trim().slice(0,25)+' '+Math.round(e.getBoundingClientRect().height)+'px');
       return{over,small}});
