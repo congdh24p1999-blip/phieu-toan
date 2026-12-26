@@ -237,7 +237,7 @@ TL9b('tl9-29-oc',9,'VDC','geo',[27,29],r=>{
 TL9b('tl9-31-tank',10,'TH','real',[31],r=>{
   const R=r.pick([.5,.6,.8,1]),h=r.pick([1.2,1.5,2]),V=rd9b(Math.PI*R*R*h),S=rd9b(2*Math.PI*R*h+2*Math.PI*R*R);
   return{kind:'tl',title:'Bồn chứa hình trụ',parts:[{pts:.5,html:`Một bồn chứa nước bằng inox có dạng hình trụ với bán kính đáy ${fmt(R)} m và chiều cao ${fmt(h)} m.${fig9Cyl(R,h,{r:fmt(R)+' m',h:fmt(h)+' m'})}Tính thể tích của bồn (làm tròn đến hàng phần trăm của mét khối). Bồn chứa được khoảng bao nhiêu lít nước?`},{pts:.5,html:`Tính diện tích inox cần dùng để làm bồn (gồm cả hai đáy; làm tròn đến hàng phần trăm của mét vuông, bỏ qua mép nối).`}],
-    sol:[ptxt([[`V = πr²h = π·${fmt(R)}²·${fmt(h)} ≈ ${fmt(V)} (m³).`,.25],[`1 m³ = 1000 lít nên bồn chứa được khoảng ${Math.round(Math.PI*R*R*h*1000)} lít.`,.25]]),ptxt([[`S_xq = 2πrh = ${fmt(rd9b(2*Math.PI*R*h))} m²; hai đáy 2πr² = ${fmt(rd9b(2*Math.PI*R*R))} m².`,.25],[`Diện tích inox cần dùng ≈ ${fmt(S)} m².`,.25]])],chk:()=>true};
+    sol:[ptxt([[`V = πr²h = π·${fmt(R)}²·${fmt(h)} ≈ ${fmt(V)} (m³).`,.25],[`1 m³ = 1000 lít nên bồn chứa được khoảng ${Math.round(Math.PI*R*R*h*1000)} lít.`,.25]]),ptxt([[`S_xq = 2πrh = 2π·${fmt(R)}·${fmt(h)} = ${fmtAns(2*R*h)}π (m²); hai đáy: 2πr² = 2π·${fmt(R)}² = ${fmtAns(2*R*R)}π (m²).`,.25],[`Diện tích inox cần dùng: ${fmtAns(2*R*h)}π + ${fmtAns(2*R*R)}π = ${fmtAns(2*R*h+2*R*R)}π ≈ ${fmt(S)} (m²).`,.25]])],chk:()=>true};
 });
 TL9b('tl9-32-ice',10,'VD','real',[31,32],r=>{
   const R=r.pick([2,2.5,3]),H=r.pick([8,10,12]),V1=rd9a(Math.PI*R*R*H/3),V2=rd9a(2*Math.PI*R**3/3),V=rd9a(Math.PI*R*R*H/3+2*Math.PI*R**3/3);
