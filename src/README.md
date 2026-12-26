@@ -139,6 +139,7 @@ Lưu ý: `fmt(n)` làm tròn 2 chữ số thập phân. Số có từ 3 chữ s�
 ```bash
 node sweep.js '.' [N]             # sinh N lần mỗi dạng (mặc định 3000), kiểm tra đáp án, phương án trùng, kí tự lỗi; thoát mã 1 nếu có lỗi
 node sweep.js 'tl8-9'             # chỉ các dạng có id khớp
+node ../tools/kiem-tra-tat-ca.js vat-li   # chạy đúng nhóm kiểm tra như trên GitHub, nhiều lệnh cùng lúc (không ghi nhóm: liệt kê các nhóm); thêm bài kiểm tra thì thêm lệnh vào file này
 node test.js 300 chuan gk2,ck2    # sinh đề theo cấu trúc, kiểm tra ma trận, mức độ
 node exttest.js                   # câu mở rộng bật/tắt
 node rep.js 'gk1|ck1'             # vị trí câu nào chỉ có 1 dạng (đề nào cũng giống)
