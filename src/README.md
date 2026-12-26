@@ -19,6 +19,8 @@ Cần Node.js (≥ 18), Python 3, gói `acorn` và `esbuild` (`npm install --no-
 
 Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề số 1, 2 lớp 6 – 9 soạn tay; các đề còn lại (10 đề mỗi lớp 1 – 12, lớp 12 thêm 3 đề theo ma trận Quỳnh Lưu 1 `ql1`) do `node ../tools/xuat-de-on.js [lớp,...]` xuất từ bộ sinh đề của trang (chạy sau `build.sh`): in PDF đề và đáp án, tải Word, đóng gói `Toan<lớp>_HK1_tron-bo.zip` (mọi đề của lớp, PDF và Word), ghi lại `ds.json`. Thư mục chỉ giữ PDF từng đề và file nén; Word chỉ nằm trong file nén. Mã đề, độ khó cố định trong công cụ (`DF`, `MA`) nên chạy lại cho đúng các đề cũ trừ khi dạng câu đổi. Mỗi lần chạy thêm khoảng 30 MB vào lịch sử git, chỉ chạy khi cần làm mới bộ đề.
 
+Lớp 10 – 12 của hai bộ học kì I, học kì II (26/12/2026): đề giữ câu và mức độ như lần phát hành đầu (`DE_BO.cu` trong `core3.js`), chỉ câu trả lời ngắn có đáp số dài quá 4 ô hoặc số liệu vô lí được thay; vì vậy tỉ lệ mức độ của bộ này khác đề mới ra trên trang (Chuẩn 40 – 30 – 30). Chỉ các đề có câu thay mới có file mới.
+
 ## Đề ôn thi cuối học kì II (`../de-on-hk2/`)
 
 Trang `de-on-hk2.html` do `sitegen.py` dựng từ `../de-on-hk2/ds.json`: 10 đề mỗi lớp 1 – 12 (3 Cơ bản, 5 Chuẩn, 2 Nâng cao; lớp 1 – 5 theo khung đề tiểu học `TH_DE`, lớp 6 – 9 cấu trúc `chuan`, lớp 10 – 12 `tn`), xuất bằng `node ../tools/xuat-de-on-hk2.js [lớp,...]` (sau `build.sh`) theo chế độ bộ đề `DE_BO` như học kì I. Tên file `Toan<lớp>_HK2_De<n>.pdf`, file nén `Toan<lớp>_HK2_tron-bo.zip`. Mỗi lớp 76 – 144 dạng khác nhau trên 10 đề, một dạng có mặt tối đa 3 – 7 đề.
