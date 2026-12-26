@@ -1,0 +1,138 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "127",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Phân số nào sau đây bằng phân số <span class=\"fr\"><span>3</span><span>5</span></span>?</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>9</span><span>11</span></span></div><div><b>B.</b> <span class=\"fr\"><span>18</span><span>30</span></span></div><div><b>C.</b> <span class=\"fr\"><span>18</span><span>11</span></span></div><div><b>D.</b> <span class=\"fr\"><span>30</span><span>18</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <span class=\"fr\"><span>18</span><span>30</span></span></p><div class=\"why small\">Nhân cả tử và mẫu của <span class=\"fr\"><span>3</span><span>5</span></span> với 6: <span class=\"fr\"><span>3</span><span>5</span></span> = <span class=\"fr\"><span>18</span><span>30</span></span>.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Số đối của phân số <span class=\"fr\"><span>−1</span><span>6</span></span> là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>6</span><span>1</span></span></div><div><b>B.</b> <span class=\"fr\"><span>−6</span><span>1</span></span></div><div><b>C.</b> <span class=\"fr\"><span>−1</span><span>6</span></span></div><div><b>D.</b> <span class=\"fr\"><span>1</span><span>6</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <span class=\"fr\"><span>1</span><span>6</span></span></p><div class=\"why small\"><span class=\"fr\"><span>−1</span><span>6</span></span> = −<span class=\"fr ng\"><span>1</span><span>6</span></span> nên số đối là <span class=\"fr\"><span>1</span><span>6</span></span>.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Một hình chữ nhật được chia thành 6 phần bằng nhau, tô màu 5 phần. Phân số biểu thị phần đã tô màu là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>1</span><span>6</span></span></div><div><b>B.</b> <span class=\"fr\"><span>5</span><span>1</span></span></div><div><b>C.</b> <span class=\"fr\"><span>6</span><span>5</span></span></div><div><b>D.</b> <span class=\"fr\"><span>5</span><span>6</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <span class=\"fr\"><span>5</span><span>6</span></span></p><div class=\"why small\">Tô 5 trong 6 phần bằng nhau: <span class=\"fr\"><span>5</span><span>6</span></span>.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Làm tròn số 278,523 đến hàng đơn vị, ta được</div><div class=\"opts c4\"><div><b>A.</b> 278</div><div><b>B.</b> 279</div><div><b>C.</b> 280</div><div><b>D.</b> 289</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 279</p><div class=\"why small\">Chữ số ngay sau hàng làm tròn là 5 ≥ 5 nên cộng thêm 1 vào hàng làm tròn: 279.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Kết quả của phép tính −7,28 + 5,1 là</div><div class=\"opts c4\"><div><b>A.</b> −12,38</div><div><b>B.</b> −6,77</div><div><b>C.</b> 2,18</div><div><b>D.</b> −2,18</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> −2,18</p><div class=\"why small\">= −2,18.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Số nhỏ nhất trong các số 2,59; 1,73; −4,02; −3,45 là</div><div class=\"opts c4\"><div><b>A.</b> −3,45</div><div><b>B.</b> 1,73</div><div><b>C.</b> −4,02</div><div><b>D.</b> 2,59</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> −4,02</p><div class=\"why small\">So sánh các số thập phân: số nhỏ nhất là −4,02.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Cho ba điểm <i>A</i>, <i>O</i>, <i>B</i> thẳng hàng theo thứ tự đó (hình vẽ).<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 260 60\" width=\"317\" height=\"73\" role=\"img\" aria-label=\"Hình vẽ\"><line x1=\"30.8\" y1=\"30.0\" x2=\"229.2\" y2=\"30.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><circle cx=\"50.0\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"50.0\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">A</text><circle cx=\"114.0\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"114.0\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">O</text><circle cx=\"210.0\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"210.0\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">B</text></svg></div>Khẳng định nào sau đây đúng?</div><div class=\"opts c2\"><div><b>A.</b> Hai tia <i>AO</i> và <i>BO</i> trùng nhau.</div><div><b>B.</b> Hai tia <i>OA</i> và <i>OB</i> đối nhau.</div><div><b>C.</b> Hai tia <i>OA</i> và <i>OB</i> trùng nhau.</div><div><b>D.</b> Điểm <i>A</i> nằm giữa hai điểm <i>O</i> và <i>B</i>.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> Hai tia <i>OA</i> và <i>OB</i> đối nhau.</p><div class=\"why small\">O nằm giữa A và B nên hai tia OA, OB là hai tia đối nhau.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Cho bốn điểm <i>D</i>, <i>E</i>, <i>A</i>, <i>C</i> cùng nằm trên một đường thẳng theo thứ tự như hình vẽ.<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 260 60\" width=\"317\" height=\"73\" role=\"img\" aria-label=\"Hình vẽ\"><line x1=\"14.0\" y1=\"30.0\" x2=\"246.0\" y2=\"30.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><circle cx=\"36.5\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"36.5\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">D</text><circle cx=\"98.8\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"98.8\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">E</text><circle cx=\"140.4\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"140.4\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">A</text><circle cx=\"223.5\" cy=\"30.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"223.5\" y=\"22.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">C</text></svg></div>Điểm nằm giữa hai điểm <i>E</i> và <i>C</i> là</div><div class=\"opts c2\"><div><b>A.</b> Điểm <i>D</i></div><div><b>B.</b> Không có điểm nào</div><div><b>C.</b> Điểm <i>A</i></div><div><b>D.</b> Điểm <i>C</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> Điểm <i>A</i></p><div class=\"why small\">A nằm giữa E và C.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Qua hai điểm phân biệt có</div><div class=\"opts c2\"><div><b>A.</b> không có đường thẳng nào.</div><div><b>B.</b> vô số đường thẳng.</div><div><b>C.</b> một và chỉ một đường thẳng.</div><div><b>D.</b> hai đường thẳng.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> một và chỉ một đường thẳng.</p><div class=\"why small\">Theo các khái niệm về điểm và đường thẳng.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Dữ liệu nào sau đây là số liệu?</div><div class=\"opts c1\"><div><b>A.</b> Chiều cao (cm) của các bạn trong tổ</div><div><b>B.</b> Môn học yêu thích của các bạn</div><div><b>C.</b> Màu sắc yêu thích của các bạn</div><div><b>D.</b> Nơi sinh của học sinh lớp 6A</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> Chiều cao (cm) của các bạn trong tổ</p><div class=\"why small\">Số liệu là dữ liệu được biểu diễn bằng số (đo, đếm được).</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Bảng kiểm đếm sau cho biết số bạn lớp 6C yêu thích mỗi loại (mỗi gạch ứng với một bạn, <s>||||</s> ứng với 5 bạn).<div class=\"figure\"><table class=\"dt\"><thead><tr><th>Loại</th><th>Số bạn</th></tr></thead><tbody><tr><td>Bóng đá</td><td><span style=\"font-family:monospace;letter-spacing:1px\"><s>||||</s> ||</span></td></tr><tr><td>Bóng chuyền</td><td><span style=\"font-family:monospace;letter-spacing:1px\"><s>||||</s></span></td></tr><tr><td>Bóng rổ</td><td><span style=\"font-family:monospace;letter-spacing:1px\"><s>||||</s> <s>||||</s></span></td></tr></tbody></table></div>Khi vẽ biểu đồ cột, cột “Bóng rổ” có chiều cao ứng với</div><div class=\"opts c4\"><div><b>A.</b> 9</div><div><b>B.</b> 10</div><div><b>C.</b> 11</div><div><b>D.</b> 15</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 10</p><div class=\"why small\">Đếm: 2 nhóm 5 gạch và 0 gạch lẻ, được 10 bạn.</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Vẽ biểu đồ tranh biểu diễn loại quả yêu thích của học sinh lớp 6A, mỗi biểu tượng ★ ứng với 5. Để biểu diễn số lượng 45 cần vẽ bao nhiêu biểu tượng ★?</div><div class=\"opts c4\"><div><b>A.</b> 8</div><div><b>B.</b> 9</div><div><b>C.</b> 10</div><div><b>D.</b> 40</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 9</p><div class=\"why small\">45 : 5 = 9 biểu tượng.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 14. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <span class=\"fr\"><span>1</span><span>7</span></span> + <span class=\"fr\"><span>4</span><span>5</span></span> = <span class=\"fr\"><span>5</span><span>12</span></span>.</li><li><b>b)</b> <span class=\"fr\"><span>1</span><span>7</span></span> − <span class=\"fr\"><span>4</span><span>5</span></span> = −<span class=\"fr ng\"><span>23</span><span>35</span></span>.</li><li><b>c)</b> −<span class=\"fr ng\"><span>4</span><span>9</span></span> + (<span class=\"fr\"><span>4</span><span>9</span></span>) = 0.</li><li><b>d)</b> <span class=\"fr\"><span>1</span><span>7</span></span> + <span class=\"fr\"><span>4</span><span>5</span></span> = <span class=\"fr\"><span>4</span><span>5</span></span> + <span class=\"fr\"><span>1</span><span>7</span></span>.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> Quy đồng mẫu rồi cộng tử.</div><div class=\"why small\"><b>b) Đúng.</b> = <span class=\"fr\"><span>5</span><span>35</span></span> − <span class=\"fr\"><span>28</span><span>35</span></span>.</div><div class=\"why small\"><b>c) Đúng.</b> Tổng hai số đối nhau bằng 0.</div><div class=\"why small\"><b>d) Đúng.</b> Phép cộng có tính chất giao hoán, phép trừ thì không.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Một hộp có 12 tấm thẻ đánh số từ 1 đến 12. Rút ngẫu nhiên một tấm thẻ. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Có 12 kết quả có thể xảy ra.</li><li><b>b)</b> Sự kiện “Số ghi trên thẻ nhỏ hơn 13” chắc chắn xảy ra.</li><li><b>c)</b> Sự kiện “Số ghi trên thẻ lớn hơn 12” không thể xảy ra.</li><li><b>d)</b> Sự kiện “Số ghi trên thẻ là số chẵn” không thể xảy ra.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Các kết quả: 1, 2, …, 12.</div><div class=\"why small\"><b>b) Đúng.</b> Mọi số trên thẻ đều nhỏ hơn 13.</div><div class=\"why small\"><b>c) Đúng.</b> Số lớn nhất là 12.</div><div class=\"why small\"><b>d) Sai.</b> Có thể rút được thẻ số 2.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 15 đến câu 18. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Một chiếc xe đạp có giá 620.000 đồng, được giảm giá 10%. Giá sau khi giảm là bao nhiêu nghìn đồng?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 558 nghìn đồng</b></p><div class=\"why small\">620.000·(100% − 10%) = 558.000 đồng = 558 nghìn đồng.</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Cho <i>C</i> là trung điểm của đoạn thẳng <i>AB</i>, <i>D</i> là trung điểm của đoạn thẳng <i>AC</i>. Biết <i>CD</i> = 7 cm. Tính độ dài đoạn thẳng <i>AB</i> (đơn vị: cm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 28 cm</b></p><div class=\"why small\">AD = DC = 7 cm nên AC = 14 cm; AB = 2·AC = 28 cm.</div>"
+    },
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Bảng thống kê số bạn nam, nữ trong lớp yêu thích một số môn thể thao bị mất một số liệu:<div class=\"figure\"><table class=\"dt\"><thead><tr><th>Môn</th><th>Bóng đá</th><th>Cầu lông</th><th>Bơi</th><th>Cờ vua</th></tr></thead><tbody><tr><td>Nam</td><td>9</td><td>8</td><td>6</td><td>?</td></tr><tr><td>Nữ</td><td>6</td><td>4</td><td>12</td><td>7</td></tr></tbody></table></div>Biết lớp có 34 bạn nam (mỗi bạn chọn đúng một môn). Khi vẽ biểu đồ cột kép, cột Nam của môn Cờ vua có chiều cao ứng với số nào?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 11</b></p><div class=\"why small\">34 − 9 − 8 − 6 = 11.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Trong một biểu đồ tranh, mỗi biểu tượng quyển sách ứng với 2 quyển sách. Lớp 6A được biểu diễn bởi 6 biểu tượng và nửa biểu tượng. Lớp 6A quyên góp được bao nhiêu quyển sách?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 13 quyển</b></p><div class=\"why small\">6·2 + 2 : 2 = 13 (quyển).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN IV. Tự luận. (3 điểm)",
+   "dan": "Thí sinh trình bày lời giải từ câu 19 đến câu 21.",
+   "cau": [
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Tìm <i>x</i>, biết <i>x</i> + <span class=\"fr\"><span>1</span><span>2</span></span> = <span class=\"fr\"><span>1</span><span>2</span></span>. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Tìm <i>x</i>, biết <span class=\"fr\"><span>6</span><span>7</span></span>·<i>x</i> = <span class=\"fr\"><span>4</span><span>7</span></span>. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>x = <span class=\"fr\"><span>1</span><span>2</span></span> − <span class=\"fr\"><span>1</span><span>2</span></span> <b class=\"pt\">(0,25 đ)</b></li><li>x = 0. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>x = <span class=\"fr\"><span>4</span><span>7</span></span> : <span class=\"fr\"><span>6</span><span>7</span></span> = <span class=\"fr\"><span>4</span><span>7</span></span>·<span class=\"fr\"><span>7</span><span>6</span></span> <b class=\"pt\">(0,25 đ)</b></li><li>x = <span class=\"fr\"><span>2</span><span>3</span></span>. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Biểu đồ cột kép dưới đây cho biết số quạt trần và quạt cây một cửa hàng bán được trong một số tháng năm 2023.<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 340 185\" width=\"340\" height=\"185\" role=\"img\" aria-label=\"Biểu đồ cột kép\"><line x1=\"34\" y1=\"145\" x2=\"332\" y2=\"145\" stroke=\"#bbb\" stroke-width=\"0.6\"></line><text x=\"29\" y=\"148.5\" font-size=\"9\" text-anchor=\"end\">0</text><line x1=\"34\" y1=\"101.33333333333334\" x2=\"332\" y2=\"101.33333333333334\" stroke=\"#bbb\" stroke-width=\"0.6\"></line><text x=\"29\" y=\"104.83333333333334\" font-size=\"9\" text-anchor=\"end\">20</text><line x1=\"34\" y1=\"57.66666666666667\" x2=\"332\" y2=\"57.66666666666667\" stroke=\"#bbb\" stroke-width=\"0.6\"></line><text x=\"29\" y=\"61.16666666666667\" font-size=\"9\" text-anchor=\"end\">40</text><line x1=\"34\" y1=\"14\" x2=\"332\" y2=\"14\" stroke=\"#bbb\" stroke-width=\"0.6\"></line><text x=\"29\" y=\"17.5\" font-size=\"9\" text-anchor=\"end\">60</text><line x1=\"34\" y1=\"14\" x2=\"34\" y2=\"145\" stroke=\"#000\"></line><line x1=\"34\" y1=\"145\" x2=\"332\" y2=\"145\" stroke=\"#000\"></line><rect x=\"42.94\" y=\"88.23333333333333\" width=\"15.893333333333333\" height=\"56.766666666666666\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"50.88666666666666\" y=\"86.23333333333333\" font-size=\"8.5\" text-anchor=\"middle\">26</text><rect x=\"58.83333333333333\" y=\"83.86666666666667\" width=\"15.893333333333333\" height=\"61.13333333333333\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"66.78\" y=\"81.86666666666667\" font-size=\"8.5\" text-anchor=\"middle\">28</text><text x=\"58.83333333333333\" y=\"157\" font-size=\"9\" text-anchor=\"middle\">T1</text><rect x=\"92.60666666666667\" y=\"110.06666666666666\" width=\"15.893333333333333\" height=\"34.93333333333333\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"100.55333333333334\" y=\"108.06666666666666\" font-size=\"8.5\" text-anchor=\"middle\">16</text><rect x=\"108.5\" y=\"120.98333333333333\" width=\"15.893333333333333\" height=\"24.016666666666666\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"116.44666666666667\" y=\"118.98333333333333\" font-size=\"8.5\" text-anchor=\"middle\">11</text><text x=\"108.5\" y=\"157\" font-size=\"9\" text-anchor=\"middle\">T3</text><rect x=\"142.2733333333333\" y=\"31.46666666666667\" width=\"15.893333333333333\" height=\"113.53333333333333\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"150.21999999999997\" y=\"29.46666666666667\" font-size=\"8.5\" text-anchor=\"middle\">52</text><rect x=\"158.16666666666666\" y=\"105.7\" width=\"15.893333333333333\" height=\"39.3\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"166.11333333333332\" y=\"103.7\" font-size=\"8.5\" text-anchor=\"middle\">18</text><text x=\"158.16666666666666\" y=\"157\" font-size=\"9\" text-anchor=\"middle\">T5</text><rect x=\"191.93999999999997\" y=\"94.78333333333333\" width=\"15.893333333333333\" height=\"50.21666666666667\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"199.88666666666663\" y=\"92.78333333333333\" font-size=\"8.5\" text-anchor=\"middle\">23</text><rect x=\"207.83333333333331\" y=\"118.8\" width=\"15.893333333333333\" height=\"26.2\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"215.77999999999997\" y=\"116.8\" font-size=\"8.5\" text-anchor=\"middle\">12</text><text x=\"207.83333333333331\" y=\"157\" font-size=\"9\" text-anchor=\"middle\">T7</text><rect x=\"241.60666666666665\" y=\"118.8\" width=\"15.893333333333333\" height=\"26.2\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"249.5533333333333\" y=\"116.8\" font-size=\"8.5\" text-anchor=\"middle\">12</text><rect x=\"257.5\" y=\"53.3\" width=\"15.893333333333333\" height=\"91.7\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"265.44666666666666\" y=\"51.3\" font-size=\"8.5\" text-anchor=\"middle\">42</text><text x=\"257.5\" y=\"157\" font-size=\"9\" text-anchor=\"middle\">T9</text><rect x=\"291.2733333333333\" y=\"44.56666666666666\" width=\"15.893333333333333\" height=\"100.43333333333334\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"299.21999999999997\" y=\"42.56666666666666\" font-size=\"8.5\" text-anchor=\"middle\">46</text><rect x=\"307.16666666666663\" y=\"110.06666666666666\" width=\"15.893333333333333\" height=\"34.93333333333333\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.7\"></rect><text x=\"315.1133333333333\" y=\"108.06666666666666\" font-size=\"8.5\" text-anchor=\"middle\">16</text><text x=\"307.16666666666663\" y=\"157\" font-size=\"9\" text-anchor=\"middle\">T11</text><rect x=\"44\" y=\"171\" width=\"9\" height=\"9\" fill=\"#555\" stroke=\"#000\" stroke-width=\"0.6\"></rect><text x=\"57\" y=\"179\" font-size=\"9\">Quạt trần</text><rect x=\"164\" y=\"171\" width=\"9\" height=\"9\" fill=\"#ccc\" stroke=\"#000\" stroke-width=\"0.6\"></rect><text x=\"177\" y=\"179\" font-size=\"9\">Quạt cây</text></svg></div>Tháng nào cửa hàng bán được nhiều quạt trần nhất? Tháng đó bán được bao nhiêu quạt cả hai loại? <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Tính tổng số quạt bán được trong ba tháng 3, 5, 7 và trong ba tháng 1, 9, 11 rồi so sánh. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Nhiều quạt trần nhất: Tháng 5 (52 chiếc). <b class=\"pt\">(0,25 đ)</b></li><li>Cả hai loại: 52 + 18 = 70 chiếc. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Tháng 3, 5, 7: 27 + 70 + 35 = 132; tháng 1, 9, 11: 54 + 54 + 62 = 170. <b class=\"pt\">(0,25 đ)</b></li><li>Ba tháng 1, 9, 11 bán được nhiều hơn 38 chiếc. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Vẽ 6 tia chung gốc <i>O</i> (không có hai tia nào trùng nhau). Có bao nhiêu góc có đỉnh <i>O</i> và hai cạnh là hai trong các tia đã vẽ? <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Phải vẽ bao nhiêu tia chung gốc (không có hai tia nào trùng nhau) để tạo thành đúng 10 góc như trên? <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Mỗi tia tạo với 5 tia còn lại 5 góc; mỗi góc được tính hai lần. <b class=\"pt\">(0,25 đ)</b></li><li>Số góc: 6·5 : 2 = 15. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Gọi số tia là k: k(k − 1) : 2 = 10 ⟺ k(k − 1) = 20. <b class=\"pt\">(0,25 đ)</b></li><li>20 = 5·4 nên k = 5. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

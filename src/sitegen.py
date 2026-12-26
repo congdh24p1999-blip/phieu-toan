@@ -73,7 +73,7 @@ _DAU = re.search(r'<!--DAUTRANG-->.*?<!--/DAUTRANG-->', _HEAD, re.S).group(0).re
 def dau_html(fname='', prefix=''):
     """Thanh đầu trang; prefix '/phieu-toan/' cho trang 404 (đường dẫn tuyệt đối)."""
     s = _DAU
-    cur = 'huong-dan.html' if fname.startswith('huong-dan') else '/#on-thi' if fname.startswith('de-on-') else None
+    cur = 'huong-dan.html' if fname.startswith('huong-dan') else '/#on-thi' if fname.startswith(('de-on-', 'de-thi-hoc-ki-')) else None
     if cur:
         s = s.replace(f'href="{cur}"', f'href="{cur}" aria-current="page"')
     if prefix:
@@ -140,6 +140,74 @@ EXTRA = '''
 .mau p{margin:6px 0}
 .mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 '''
+
+# ---------- đề hiện sẵn dạng HTML (dữ liệu ở src/de-xem/, do tools/xuat-de-xem.js xuất) ----------
+def _css_de():
+    """Lấy kiểu chữ của tờ đề (phân số, căn, vectơ, bảng, bốn phương án…) trong src/head.html, giới hạn trong khung .dexem."""
+    doan = re.search(r'/\* ===== Tờ giấy đề thi.*?/\* ===== Ma trận', _HEAD, re.S).group(0)
+    doan = re.sub(r'/\*.*?\*/', '', re.sub(r'@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}', '', doan), flags=re.S)
+    dung = set(c for f in (ROOT / 'src' / 'de-xem').glob('*.json') for m in re.findall(r'class=\\"([^"\\]*)', f.read_text(encoding='utf8')) for c in m.split()) | {'th1', 'part', 'q'}
+    ra = []
+    for chon, kieu in re.findall(r'([^{}]+)\{([^{}]*)\}', doan):
+        for c in chon.split(','):
+            c = c.strip()
+            lop = re.findall(r'\.([\w-]+)', c)
+            if lop and lop[0] == 'sheet' and len(lop) == 1 and c != '.sheet':
+                ra.append(f'.dexem {c[6:].strip()}{{{kieu.strip()}}}')
+            elif lop and all(x in dung for x in lop):
+                ra.append(f'.dexem {c}{{{kieu.strip()}}}')
+    return '\n'.join(ra)
+DEXEM_CSS = """
+.dexem{background:#fff;color:#000;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-family:"Times New Roman","Liberation Serif","Noto Serif",serif;font-size:1.12rem;line-height:1.45;overflow-wrap:break-word}
+""" + _css_de() + """
+.dexem .q{margin:14px 0 18px}
+.dexem .qs{margin:0}
+.dexem table{display:block;width:max-content;min-width:0;max-width:100%;overflow-x:auto}
+.dexem .figure{overflow-x:auto}
+.dexem .part{font-size:1.02em;margin:22px 0 8px}
+.dexem .part:first-child{margin-top:0}
+.dexem .giai{margin:6px 0 0}
+.dexem .giai>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font:600 .92rem var(--font-body);color:#8a4b08}
+.dexem .giai>summary:focus-visible{outline:2px solid #8a4b08;outline-offset:2px;border-radius:3px}
+.dexem .giai>div{border-left:3px solid #e0a94a;background:#fdf7ea;padding:8px 12px;font-size:.96em}
+.dexem .giai p.da{margin:0 0 4px}
+.dexem .giai .why{padding:0;margin:3px 0;color:#222}
+.dexem .chart{max-width:100%;height:auto}
+.taibo{margin:18px 0 0}
+.taibo+section{margin-top:26px}
+.nutde{display:flex;flex-wrap:wrap;gap:4px 0;margin:12px 0}
+button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
+@media (max-width:640px){.dexem{padding:14px 12px;margin-left:-8px;margin-right:-8px}.dexem .opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.dexem .opts.thluoi.c4 div{overflow:hidden}.dexem .dt th,.dexem .dt td{padding:2px 6px}}
+"""
+DEXEM_JS = """    <script>
+    (function(){
+      var b=document.getElementById('moHet');if(!b)return;b.hidden=false;
+      b.addEventListener('click',function(){
+        var mo=b.getAttribute('aria-pressed')!=='true';
+        document.querySelectorAll('.giai').forEach(function(x){x.open=mo});
+        b.setAttribute('aria-pressed',mo);b.textContent=mo?'Đóng hết lời giải':'Mở hết lời giải';
+      });
+    })();
+    </script>
+"""
+def de_xem(ten, ten_de, f):
+    """Phần 'đọc đề ngay trên trang': cả đề, lời giải gập dưới từng câu (vẫn nằm trong HTML nên Google đọc được)."""
+    d = json.loads((ROOT / 'src' / 'de-xem' / f'{ten}.json').read_text(encoding='utf8'))
+    n = sum(len(p['cau']) for p in d['phan'])
+    cau = ''
+    for p in d['phan']:
+        cau += f'        <h3 class="part">{p["ten"]}{"<small>" + p["dan"] + "</small>" if p["dan"] else ""}</h3>\n'
+        for c in p['cau']:
+            cau += (f'        <div class="q" id="cau-{c["n"]}">{c["de"]}\n'
+                    f'          <details class="giai"><summary>Đáp án, lời giải câu {c["n"]}</summary><div>{c["giai"]}</div></details></div>\n')
+    cls = f' class="{d["cls"]}"' if d['cls'] else ''
+    pdf = f'{f}{d["so"]}'
+    assert (ROOT / f'{pdf}.pdf').exists() and (ROOT / f'{pdf}_Dap-an.pdf').exists(), pdf
+    return d, (f'    <section id="xem-de">\n      <h2>{ten_de.format(so=d["so"])}</h2>\n'
+               f'      <p class="muted">Mức {DIFF_VI[d["diff"]]}, {n} câu, làm trong {d["phut"]} phút. Tự làm trước, rồi bấm dưới từng câu để xem đáp án và lời giải.</p>\n'
+               f'      <div class="nutde"><button type="button" class="btnlink" id="moHet" aria-pressed="false" hidden>Mở hết lời giải</button>'
+               f'<a class="btnlink alt" href="{pdf}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{pdf}_Dap-an.pdf" download>Đáp án PDF</a></div>\n'
+               f'      <div class="dexem"><div{cls}>\n{cau}      </div></div>\n    </section>\n' + DEXEM_JS)
 
 def page(fname, title, desc, h1, lead, body, toc=None, noindex=False, abs_links=False, og_img='og.png', og_alt='Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1 – 12', stamp=True, jsonld=None, cuoi='', css=''):
     canon = BASE + ('' if fname == 'index.html' else fname)
@@ -307,7 +375,7 @@ PRIV = f'''
 
     <section id="dem-luot" aria-labelledby="h-dem-luot">
       <h2 id="h-dem-luot">Đếm lượt truy cập</h2>
-      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến, tải đề ôn, chép hoặc mở link chia sẻ đề, bấm nút nhắn Zalo ở trang phiếu ôn thi). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
+      <p>Trang dùng <a href="https://www.goatcounter.com" rel="noopener" target="_blank">GoatCounter</a> để đếm số lượt mở trang và một số thao tác (in đề, tải file Word, bắt đầu hoặc nộp bài làm trực tuyến, tải đề ôn, bấm xem bộ phiếu sau khi tải, chép hoặc mở link chia sẻ đề, bấm nút nhắn Zalo ở trang phiếu ôn thi). GoatCounter không dùng cookie, không lập hồ sơ người dùng; trang không gửi họ tên, lớp hay nội dung bài làm vào số liệu này. Số liệu tổng hợp công khai tại trang <a href="thongke.html">Thống kê</a>.</p>
     </section>
 
     <section id="gop-y" aria-labelledby="h-gop-y">
@@ -502,9 +570,9 @@ def _hang_ma(d, f):
     return _hang(f'Đề {d["so"]} · {MX_VI[d["mx"]] if d.get("mx") else DIFF_VI[d["diff"]]}',
                  f'Mã {d["code"]}, {d["trang"]} trang<span class="rong">, đáp án và lời giải {d["trangDA"]} trang</span>',
                  [('Đề', f'{f}.pdf'), ('Đáp án', f'{f}_Dap-an.pdf')])
-def _lop_sec(g, pham_vi, n, z, hang):
+def _lop_sec(g, pham_vi, n, z, hang, them=''):
     return (f'    <section class="lop" id="lop-{g}">\n      <h2>Toán {g}: {n} đề</h2>\n      <p class="muted">{pham_vi}.</p>\n'
-            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {n} đề (PDF và Word, {_kb(z)})</a></p>\n'
+            f'      <p><a class="btnlink" href="{z}" download>Tải trọn bộ {n} đề (PDF và Word, {_kb(z)})</a>{them}</p>\n'
             f'      <ul class="dsde">\n{hang}      </ul>\n' + _MOI_PHIEU.get(g, '') + '    </section>\n')
 def _hk1_sec(g):
     ds = HK1_DS[str(g)]
@@ -594,6 +662,9 @@ HK1 = chon_lop(HK1_G) + ''.join(_hk1_sec(g) for g in HK1_G) + LOP_JS + f"""    <
       <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</p>
     </details>
 """
+# Lời mời xem bộ phiếu hiện sau khi bấm tải đề (bản cho trang tạo đề ở src/site.js, chung kiểu .moibar trong src/head.html)
+MOI_BO = {6: 'học kì II', 7: 'học kì II', 8: 'học kì II', 9: 'ôn thi vào 10', 10: 'học kì II', 11: 'học kì II', 12: 'ôn thi tốt nghiệp'}
+MOI_CSS = '\n' + re.search(r'/\*MOIBAR\*/(.*?)/\*/MOIBAR\*/', _HEAD, re.S).group(1).strip() + '\n'
 # Đếm lượt mở các trang đề ôn và lượt tải theo loại file, lớp, kì (không cookie, không gửi thông tin cá nhân):
 # tai-pdf/9-ck1, tai-word/6-ck1, tai-zip/12-tn … cùng kiểu đường dẫn sự kiện với trang tạo đề để trang Thống kê đọc được.
 GC_ON = """<script>
@@ -606,14 +677,26 @@ GC_ON = """<script>
     var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn|vao-10)\\/(?:Toan(\\d+)_)?.*\\.(pdf|docx|zip)$/.exec(h);if(!m)return;
     var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn','vao-10':'tn'}[m[1]];
     try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||(m[1]==='vao-10'?9:12))+'-'+ki,title:loai,event:true})}catch(_){}
+    moi(m[2]||(m[1]==='vao-10'?9:12),ki);
   });
+  var BO=@@MOI@@,da=false;
+  function moi(lop,ki){
+    if(da||!BO[lop])return;da=true;
+    var d=document.createElement('div');d.className='moibar';d.setAttribute('role','status');
+    d.innerHTML='<p>Đang tải đề về máy. Muốn luyện chắc từng chủ đề? <a href="ban-phieu.html#toan-'+lop+'">Xem bộ phiếu Toán '+lop+' '+BO[lop]+', có lời giải từng bước</a></p><button type="button" aria-label="Đóng lời mời">×</button>';
+    d.querySelector('button').onclick=function(){d.remove()};
+    d.querySelector('a').onclick=function(){try{window.goatcounter.count({path:'moi-phieu/'+lop+'-'+ki,title:'moi-phieu',event:true})}catch(_){}};
+    document.body.appendChild(d);
+  }
 })();
 </script>
-"""
+""".replace('@@MOI@@', json.dumps({str(k): v for k, v in MOI_BO.items()}, ensure_ascii=False))
+for _g in MOI_BO:
+    assert _g in _MOI_PHIEU, _g
 ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 1 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE} đề ôn thi cuối học kì I môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
     'Đề ôn thi học kì I', f'{N_DE} đề ôn thi cuối học kì I môn Toán từ lớp {HK1_G[0]} đến lớp {HK1_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải từng đề (PDF) hoặc trọn bộ một lớp (PDF và Word).',
-    HK1, css=LOP_CSS,
+    HK1, css=LOP_CSS + MOI_CSS,
     og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 3, 9, 12', cuoi=GC_ON))
 
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
@@ -644,7 +727,7 @@ TN = f"""    <section id="tai-ve">
         <div class="fact"><b>{_n * 22} câu</b><span>đều có lời giải</span></div>
         <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
       </div>
-      <p><a class="btnlink" href="{TN_BOOK}" download>Tải sách {_n} đề (PDF, {TN_TRANG_SACH} trang, {_kb(TN_BOOK)})</a><a class="btnlink alt" href="{TN_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(TN_ZIP)})</a></p>
+      <p><a class="btnlink" href="{TN_BOOK}" download>Tải sách {_n} đề (PDF, {TN_TRANG_SACH} trang, {_kb(TN_BOOK)})</a><a class="btnlink alt" href="{TN_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(TN_ZIP)})</a><a class="btnlink alt" href="#xem-de">Đọc một đề ngay trên trang</a></p>
       <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
       <p class="note">Muốn luyện chắc 3 chủ đề nặng điểm? Xem <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 hàm số, tích phân, xác suất có lời giải từng bước</a>.</p>
     </section>
@@ -663,10 +746,12 @@ TN = f"""    <section id="tai-ve">
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (228 dạng khác nhau, không câu nào lặp lại nguyên văn), phủ các chủ đề của đề thi: ứng dụng đạo hàm, nguyên hàm – tích phân, toạ độ và hình học không gian, thống kê, tổ hợp – xác suất, lượng giác, dãy số, mũ – lôgarit. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 12, Ôn thi TN THPT rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_tn_sec(*m) for m in TN_MUC)
+_xd, _xem = de_xem('tn-12', 'Đọc ngay: đề ôn thi tốt nghiệp THPT số {so}', 'de-on-tn/Toan12_TN_De')
+TN += _xem
 ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải',
     f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, cấu trúc mới 12 + 4 + 6 câu, từ Cơ bản đến Nâng cao, có lời giải chi tiết, bản PDF và Word.',
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC],
+    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC] + [('xem-de', f'Đọc đề số {_xd["so"]} trên trang')], css=DEXEM_CSS + MOI_CSS,
     og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán', cuoi=GC_ON))
 
 # ---------- đề ôn thi cuối học kì II (thư mục de-on-hk2/) ----------
@@ -691,11 +776,12 @@ HK2_G = sorted(int(g) for g in HK2_DS)
 for g in HK2_G:
     for d in HK2_DS[str(g)]:
         assert int(d['q']) == sum(HK1_CT[_kieu(g)]), (g, d['so'], d['q'])
+def hk2_trang(g): return f'de-thi-hoc-ki-2-toan-{g}.html'
 def _hk2_sec(g):
     ds = HK2_DS[str(g)]
     hang = ''.join(_hang_ma(d, f'de-on-hk2/Toan{g}_HK2_De{d["so"]}') for d in ds)
     return _lop_sec(g, f'{"Chương " + HK2_CH[g][0] if HK2_CH[g][0] else "Chủ đề"}: {HK2_CH[g][1]}', len(ds),
-                    f'de-on-hk2/Toan{g}_HK2_tron-bo.zip', hang)
+                    f'de-on-hk2/Toan{g}_HK2_tron-bo.zip', hang, f'<a class="btnlink alt" href="{hk2_trang(g)}">Đọc một đề có lời giải, không cần tải</a>')
 N_DE2 = sum(len(v) for v in HK2_DS.values())
 _g2tl = [g for g in HK2_G if _kieu(g) == 'tl']; _g2tn = [g for g in HK2_G if _kieu(g) == 'tn']
 def _gom2(g):
@@ -734,8 +820,51 @@ HK2 = chon_lop(HK2_G) + ''.join(_hk2_sec(g) for g in HK2_G) + LOP_JS + f"""    <
 ghi('de-on-hk2.html', page('de-on-hk2.html', f'Đề ôn thi học kì II Toán 1 – 12 có đáp án – Xưởng đề Toán',
     f'Tải {N_DE2} đề ôn thi cuối học kì II môn Toán lớp 1 đến lớp 12 sách Kết nối tri thức, có đáp án và lời giải chi tiết, bản PDF và Word, tải trọn bộ theo lớp.',
     'Đề ôn thi học kì II', f'{N_DE2} đề ôn thi cuối học kì II (cuối năm) môn Toán từ lớp {HK2_G[0]} đến lớp {HK2_G[-1]} theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải từng đề (PDF) hoặc trọn bộ một lớp (PDF và Word).',
-    HK2, css=LOP_CSS,
+    HK2, css=LOP_CSS + MOI_CSS,
     og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 4, 9, 11', cuoi=GC_ON))
+
+# ---------- trang đề thi học kì II của từng lớp: một đề đọc ngay trên trang, danh sách tải 10 đề ----------
+def _hk2_lop(g):
+    ds, f, z = HK2_DS[str(g)], f'de-on-hk2/Toan{g}_HK2_De', f'de-on-hk2/Toan{g}_HK2_tron-bo.zip'
+    ten, n = (f'Toán lớp {g}' if g < 6 else f'Toán {g}'), len(ds)
+    c = HK1_CT[_kieu(g)]
+    cau = (f'{c[0]} câu trắc nghiệm và {c[3]} câu tự luận' if g < 6 else
+           f'{c[0]} câu nhiều lựa chọn, {c[1]} câu đúng sai, {c[2]} câu trả lời ngắn' + (f', {c[3]} câu tự luận' if c[3] else ', không có tự luận (như đề tốt nghiệp THPT)'))
+    d, xem = de_xem(f'ck2-{g}', f'Đề thi học kì II {ten}, đề số {{so}}', f)
+    khac = ''.join(f'<a href="{hk2_trang(k)}">Lớp {k}</a>' for k in HK2_G if k != g)
+    on = {9: '<li><a href="de-on-vao-10.html">15 đề ôn thi vào lớp 10 môn Toán</a></li>', 12: '<li><a href="de-on-tn.html">15 đề ôn thi tốt nghiệp THPT môn Toán</a></li>'}.get(g, '')
+    body = f"""    <p class="taibo"><a class="btnlink alt" href="{z}" download>Tải trọn bộ {n} đề (PDF và Word, {_kb(z)})</a></p>
+{xem}    <section id="pham-vi">
+      <h2>Đề ra những gì</h2>
+      <ul>
+        <li>{"Chương " + HK2_CH[g][0] + " sách" if HK2_CH[g][0] else "Các chủ đề của sách"} Kết nối tri thức tập hai: {HK2_CH[g][1]}.</li>
+        <li>Mỗi đề {sum(c)} câu, thang điểm 10: {cau}. Thời gian {d["phut"]} phút.</li>
+        <li>Trường mình ra đề theo cấu trúc khác? <a href="./?lop={g}&amp;ki=ck2">Tạo đề {ten} riêng</a>, đổi được cấu trúc, độ khó và mã đề.</li>
+      </ul>
+    </section>
+    <section id="tai-ve">
+      <h2>Tải {n} đề thi học kì II {ten}</h2>
+      <ul class="dsde">
+{"".join(_hang_ma(x, f'{f}{x["so"]}') for x in ds)}      </ul>
+{_MOI_PHIEU.get(g, "")}    </section>
+    <section id="xem-them">
+      <h2>Xem thêm</h2>
+      <ul>
+        {on}<li><a href="de-on-hk1.html#lop-{g}">Đề ôn thi học kì I {ten}</a></li>
+        <li><a href="./?tuluyen=1">Học sinh tự luyện {ten} trên điện thoại, chấm ngay từng câu</a></li>
+      </ul>
+      <p class="muted">Đề thi học kì II Toán lớp khác:</p>
+      <nav class="toc" aria-label="Đề học kì II lớp khác">{khac}</nav>
+    </section>
+"""
+    fn = hk2_trang(g)
+    ghi(fn, page(fn, f'Đề thi học kì 2 {ten} có đáp án, lời giải ({n} đề)',
+        f'{n} đề thi học kì 2 {ten} sách Kết nối tri thức có đáp án và lời giải chi tiết. Đọc một đề đầy đủ ngay trên trang, tải miễn phí cả bộ PDF và Word.',
+        f'Đề thi học kì II {ten} có đáp án', f'{n} đề thi cuối học kì II {ten} theo sách Kết nối tri thức, câu nào cũng có lời giải. Đề số {d["so"]} đọc được ngay bên dưới, các đề khác tải về miễn phí.',
+        body, css=LOP_CSS + DEXEM_CSS + MOI_CSS, toc=[('xem-de', f'Đề số {d["so"]}'), ('tai-ve', 'Tải các đề khác'), ('xem-them', 'Lớp khác')],
+        og_img='og-de-on-hk2.png', og_alt='Trang 1 của đề ôn thi học kì II Toán 4, 9, 11', cuoi=GC_ON))
+for g in HK2_G:
+    _hk2_lop(g)
 
 # ---------- trang bán phiếu có lời giải: bộ Toán 12 ôn thi tốt nghiệp, bộ Toán 9 ôn thi vào 10, các bộ Toán 6, 7, 8, 10, 11 học kỳ II (thư mục ban-phieu/) ----------
 # Sản phẩm trả phí: KHÔNG đưa file phiếu đầy đủ hay đáp án vào kho (kho công khai). Chỉ có ảnh trang 1 mỗi phiếu
@@ -1098,7 +1227,7 @@ V10 = f"""    <section id="tai-ve">
         <div class="fact"><b>{_n * 18} câu</b><span>đều có lời giải</span></div>
         <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
       </div>
-      <p><a class="btnlink" href="{V10_BOOK}" download>Tải sách {_n} đề (PDF, {V10_TRANG_SACH} trang, {_kb(V10_BOOK)})</a><a class="btnlink alt" href="{V10_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(V10_ZIP)})</a></p>
+      <p><a class="btnlink" href="{V10_BOOK}" download>Tải sách {_n} đề (PDF, {V10_TRANG_SACH} trang, {_kb(V10_BOOK)})</a><a class="btnlink alt" href="{V10_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(V10_ZIP)})</a><a class="btnlink alt" href="#xem-de">Đọc một đề ngay trên trang</a></p>
       <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
       <p class="note">Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>
     </section>
@@ -1117,10 +1246,12 @@ V10 = f"""    <section id="tai-ve">
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (113 dạng khác nhau, không câu nào lặp lại nguyên văn). Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 9, Ôn thi vào 10, cấu trúc “Trắc nghiệm 3 đ + tự luận 7 đ” rồi đổi mã đề.</p>
     </section>
 """ + ''.join(_v10_sec(*m) for m in V10_MUC)
+_xd, _xem = de_xem('vao10-9', 'Đọc ngay: đề ôn thi vào lớp 10 số {so}', 'de-on-vao-10/Toan9_V10_De')
+V10 += _xem
 ghi('de-on-vao-10.html', page('de-on-vao-10.html', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán có lời giải',
     f'Tải miễn phí {_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, 12 câu trắc nghiệm và tự luận 7 điểm, từ Cơ bản đến Nâng cao, có lời giải, bản PDF và Word.',
     'Đề ôn thi vào lớp 10', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC],
+    V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC] + [('xem-de', f'Đọc đề số {_xd["so"]} trên trang')], css=DEXEM_CSS + MOI_CSS,
     og_img='og-de-on-vao-10.png', og_alt='Trang 1 của đề ôn thi vào lớp 10 năm 2027 môn Toán', cuoi=GC_ON))
 
 # ---------- phiếu học Khoa học tự nhiên 7 (thư mục phieu-khtn-7/) ----------
@@ -1170,7 +1301,7 @@ ngay('khoa-hoc-tu-nhien.html', ''.join(q.read_text(encoding='utf8') for d in ('k
 urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
         ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), ('de-on-vao-10.html', 'de-on-vao-10.html'),
         ('phieu-khtn-7.html', 'phieu-khtn-7.html'), ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
-        ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')]
+        ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')] + [(hk2_trang(g), hk2_trang(g)) for g in HK2_G]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NGAY[f]["d"]}</lastmod></url>\n' for u, f in urls) + '</urlset>\n', encoding='utf8')
 NGAY_F.write_text(json.dumps(dict(sorted(NGAY.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8')

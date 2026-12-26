@@ -622,3 +622,5 @@ $('#lesDet').addEventListener('keydown',e=>{if(e.key==='Escape'){lesDong();$('#l
 document.addEventListener('click',e=>{if($('#lesDet').open&&!e.target.closest('#lesDet'))lesDong()});
 /* trang làm bài online (?lam=1) không vẽ trang tạo đề */
 if(!['lam','tuluyen'].some(k=>new URLSearchParams(location.search).get(k)==='1')&&!new URLSearchParams(location.search).has('moingay')){syncInputs();setTab(state.tab);render();hdSum();}
+/* điện thoại: gập phần ít dùng của bước 3 cho tờ đề lên cao; màn hình rộng luôn mở */
+{const nho=matchMedia('(max-width:640px)'),gap=()=>{$('#themDet').open=!nho.matches};gap();nho.addEventListener?nho.addEventListener('change',gap):nho.addListener(gap)}

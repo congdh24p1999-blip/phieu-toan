@@ -23,6 +23,12 @@ Lớp 10 – 12 của hai bộ học kì I, học kì II (26/12/2026): đề gi�
 
 Hai trang đề ôn học kì chỉ hiện đề của lớp đang chọn ở ô “Chọn lớp” (`chon_lop`, `LOP_JS`, `LOP_CSS` trong `sitegen.py`); link `#lop-9` mở thẳng lớp 9, `#cau-truc` mở phần cấu trúc đề. HTML vẫn chứa đủ 12 lớp, tắt JavaScript thì hiện hết.
 
+## Đề đọc ngay trên trang (`de-xem/`)
+
+Mười hai trang `de-thi-hoc-ki-2-toan-<lớp>.html` (mỗi lớp một trang, cho người tìm trên Google), mục “Đọc ngay” ở `de-on-tn.html`, `de-on-vao-10.html` do `sitegen.py` dựng (`de_xem`, `_hk2_lop`) từ `de-xem/<bộ>.json`. Dữ liệu do `node ../tools/xuat-de-xem.js [bộ,...]` xuất: lấy một đề mức Chuẩn trong bộ đề tải sẵn, in lại rồi so từng chữ với file PDF đang đăng, không khớp thì không ghi. **Xuất lại hoặc sửa một bộ đề PDF thì chạy lại công cụ này cho bộ đó.** Kiểm tra: `node ../tools/thu-de-doc.js`.
+
+Lời mời xem bộ phiếu sau khi tải: `GC_ON` trong `sitegen.py` (trang đề ôn) và cuối `site.js` (trang tạo đề); thêm bộ phiếu cho lớp mới thì thêm vào `MOI_BO` và `BO`.
+
 ## Đề ôn thi cuối học kì II (`../de-on-hk2/`)
 
 Trang `de-on-hk2.html` do `sitegen.py` dựng từ `../de-on-hk2/ds.json`: 10 đề mỗi lớp 1 – 12 (3 Cơ bản, 5 Chuẩn, 2 Nâng cao; lớp 1 – 5 theo khung đề tiểu học `TH_DE`, lớp 6 – 9 cấu trúc `chuan`, lớp 10 – 12 `tn`), xuất bằng `node ../tools/xuat-de-on-hk2.js [lớp,...]` (sau `build.sh`) theo chế độ bộ đề `DE_BO` như học kì I. Tên file `Toan<lớp>_HK2_De<n>.pdf`, file nén `Toan<lớp>_HK2_tron-bo.zip`. Mỗi lớp 76 – 144 dạng khác nhau trên 10 đề, một dạng có mặt tối đa 3 – 7 đề.

@@ -1,0 +1,138 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "974",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Nhận xét nào sau đây đúng về đồ thị của hàm số <i>y</i> = −3<i>x</i><sup>2</sup>?</div><div class=\"opts c1\"><div><b>A.</b> Nằm phía dưới trục hoành, <i>O</i> là điểm cao nhất của đồ thị.</div><div><b>B.</b> Nằm phía trên trục hoành, <i>O</i> là điểm thấp nhất của đồ thị.</div><div><b>C.</b> Là một đường thẳng đi qua gốc tọa độ.</div><div><b>D.</b> Nhận trục hoành làm trục đối xứng.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> Nằm phía dưới trục hoành, <i>O</i> là điểm cao nhất của đồ thị.</p><div class=\"why small\">Đồ thị hàm số y = ax² là một parabol đỉnh O, nhận Oy làm trục đối xứng; a = −3 &lt; 0 nên đồ thị nằm phía dưới trục hoành.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Biệt thức Δ của phương trình <i>x</i><sup>2</sup> + <i>x</i> − 2 = 0 bằng</div><div class=\"opts c4\"><div><b>A.</b> −9</div><div><b>B.</b> −7</div><div><b>C.</b> 7</div><div><b>D.</b> 9</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> 9</p><div class=\"why small\">Δ = b² − 4ac = (1)² − 4·1·(−2) = 9.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Điểm nào sau đây thuộc đồ thị hàm số <i>y</i> = −3<i>x</i><sup>2</sup>?</div><div class=\"opts c4\"><div><b>A.</b> (−1; −3)</div><div><b>B.</b> (−1; −2)</div><div><b>C.</b> (−1; 3)</div><div><b>D.</b> (−3; −1)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> (−1; −3)</p><div class=\"why small\">Với x = −1 thì y = −3·(−1)² = −3. Điểm (−1; −3) thuộc đồ thị.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Biểu đồ tranh sau biểu diễn số học sinh đăng kí tham gia các câu lạc bộ (mỗi ☺ biểu diễn 2 học sinh):<div class=\"figure\"><table class=\"dt\"><thead><tr><th>Câu lạc bộ</th><th>Số học sinh đăng kí</th></tr></thead><tbody><tr><td>Võ thuật</td><td>☺☺☺☺☺☺☺</td></tr><tr><td>Tiếng Anh</td><td>☺☺</td></tr><tr><td>Nghệ thuật</td><td>☺☺☺☺</td></tr></tbody></table></div>Số học sinh đăng kí câu lạc bộ Nghệ thuật là</div><div class=\"opts c4\"><div><b>A.</b> 4</div><div><b>B.</b> 8</div><div><b>C.</b> 10</div><div><b>D.</b> 26</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 8</p><div class=\"why small\">Câu lạc bộ Nghệ thuật có 4 biểu tượng, mỗi biểu tượng ứng với 2 học sinh: 4·2 = 8.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Bảng tần số tương đối về số con của 20 gia đình trong khu phố:<div class=\"figure\"><table class=\"dt\"><thead><tr><th>Số con</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>Tần số tương đối</td><td>15%</td><td>25%</td><td>35%</td><td>15%</td><td><i>a</i>%</td></tr></tbody></table></div>Giá trị của <i>a</i> là</div><div class=\"opts c4\"><div><b>A.</b> 2</div><div><b>B.</b> 10</div><div><b>C.</b> 15</div><div><b>D.</b> 90</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 10</p><div class=\"why small\">Tổng các tần số tương đối bằng 100% nên a = 100 − (15 + 25 + 35 + 15) = 10.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Gieo một đồng xu cân đối ba lần liên tiếp. Số phần tử của không gian mẫu là</div><div class=\"opts c4\"><div><b>A.</b> 4</div><div><b>B.</b> 8</div><div><b>C.</b> 9</div><div><b>D.</b> 12</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 8</p><div class=\"why small\">Không gian mẫu của phép thử có 8 phần tử.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Gieo một đồng xu cân đối hai lần liên tiếp (S: mặt sấp, N: mặt ngửa). Không gian mẫu của phép thử là</div><div class=\"opts c2\"><div><b>A.</b> Ω = {SS; NN}</div><div><b>B.</b> Ω = {S; N}</div><div><b>C.</b> Ω = {SS; SN; NN}</div><div><b>D.</b> Ω = {SS; SN; NS; NN}</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> Ω = {SS; SN; NS; NN}</p><div class=\"why small\">Mỗi kết quả là một cặp (lần 1, lần 2): SS, SN, NS, NN.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Góc nội tiếp chắn nửa đường tròn có số đo bằng</div><div class=\"opts c4\"><div><b>A.</b> 180°</div><div><b>B.</b> 90°</div><div><b>C.</b> 45°</div><div><b>D.</b> 60°</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 90°</p><div class=\"why small\">Góc nội tiếp chắn nửa đường tròn là góc vuông.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Tứ giác nào sau đây luôn nội tiếp được một đường tròn?</div><div class=\"opts c2\"><div><b>A.</b> Hình thang vuông.</div><div><b>B.</b> Hình vuông.</div><div><b>C.</b> Hình bình hành.</div><div><b>D.</b> Hình thoi.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> Hình vuông.</p><div class=\"why small\">Hình vuông có tổng hai góc đối bằng 180° nên luôn nội tiếp được đường tròn.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Cho đường tròn (<i>O</i>) và các điểm <i>A</i>, <i>B</i>, <i>C</i> thuộc đường tròn sao cho số đo cung nhỏ <i>AB</i> bằng 70° và <i>C</i> thuộc cung lớn <i>AB</i> (hình vẽ).<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 170 170\" width=\"207\" height=\"207\" role=\"img\" aria-label=\"Hình vẽ\"><circle cx=\"85.0\" cy=\"85.0\" r=\"63.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.1\"></circle><line x1=\"68.7\" y1=\"24.1\" x2=\"48.9\" y2=\"136.6\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"68.7\" y1=\"24.1\" x2=\"121.1\" y2=\"136.6\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"85.0\" y1=\"85.0\" x2=\"48.9\" y2=\"136.6\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"85.0\" y1=\"85.0\" x2=\"121.1\" y2=\"136.6\" stroke=\"#000\" stroke-width=\"1.1\"></line><circle cx=\"85.0\" cy=\"85.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"76.0\" y=\"80.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">O</text><circle cx=\"48.9\" cy=\"136.6\" r=\"1.7\" fill=\"#000\"></circle><text x=\"42.6\" y=\"150.0\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">A</text><circle cx=\"121.1\" cy=\"136.6\" r=\"1.7\" fill=\"#000\"></circle><text x=\"127.4\" y=\"150.0\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">B</text><circle cx=\"68.7\" cy=\"24.1\" r=\"1.7\" fill=\"#000\"></circle><text x=\"65.8\" y=\"17.9\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">C</text></svg></div>Số đo góc <i>ACB</i> bằng</div><div class=\"opts c4\"><div><b>A.</b> 35°</div><div><b>B.</b> 55°</div><div><b>C.</b> 110°</div><div><b>D.</b> 140°</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 35°</p><div class=\"why small\">Góc nội tiếp ACB chắn cung nhỏ AB nên <span class=\"hw hn\"><i>ACB</i></span> = 70° : 2 = 35°.</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Cắt một hình cầu bán kính 9 cm bởi một mặt phẳng đi qua tâm. Diện tích của mặt cắt là</div><div class=\"opts c4\"><div><b>A.</b> 324π cm²</div><div><b>B.</b> 81π cm²</div><div><b>C.</b> 162π cm²</div><div><b>D.</b> 18π cm²</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 81π cm²</p><div class=\"why small\">Mặt cắt đi qua tâm là hình tròn có bán kính bằng bán kính hình cầu, R = 9 cm. Diện tích: πR² = 81π (cm²).</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Quay tam giác <i>ABC</i> vuông tại <i>A</i> có <i>AB</i> = 12 cm, <i>AC</i> = 9 cm một vòng quanh cạnh <i>AB</i> cố định, ta được một hình nón. Bán kính đáy, chiều cao và độ dài đường sinh của hình nón đó lần lượt là</div><div class=\"opts c2\"><div><b>A.</b> 15 cm; 12 cm; 9 cm</div><div><b>B.</b> 9 cm; 12 cm; 15 cm</div><div><b>C.</b> 12 cm; 9 cm; 15 cm</div><div><b>D.</b> 9 cm; 15 cm; 12 cm</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 9 cm; 12 cm; 15 cm</p><div class=\"why small\">Cạnh AB nằm trên trục nên h = AB = 12 cm; AC quét thành đáy nên r = AC = 9 cm; đường sinh l = BC = √(12² + 9²) = 15 cm.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 14. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Cho hàm số <i>y</i> = 2<i>x</i><sup>2</sup>. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Đồ thị hàm số đi qua điểm (−1; 2).</li><li><b>b)</b> Đồ thị hàm số nhận trục <i>Ox</i> làm trục đối xứng.</li><li><b>c)</b> Đồ thị hàm số nằm phía trên trục hoành.</li><li><b>d)</b> Giá trị của hàm số tại <i>x</i> = 2 và tại <i>x</i> = −2 bằng nhau.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Với x = −1 thì y = 2.</div><div class=\"why small\"><b>b) Sai.</b> Đồ thị hàm số y = ax² là parabol nhận Oy làm trục đối xứng.</div><div class=\"why small\"><b>c) Đúng.</b> a = 2 &gt; 0.</div><div class=\"why small\"><b>d) Đúng.</b> a·2² = a·(−2)² = 8.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Cho tam giác <i>ABC</i> vuông tại <i>A</i> có <i>AB</i> = 40 cm, <i>AC</i> = 42 cm (hình vẽ).<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 170 170\" width=\"207\" height=\"207\" role=\"img\" aria-label=\"Hình vẽ\"><circle cx=\"85.0\" cy=\"85.0\" r=\"63.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.1\"></circle><line x1=\"81.9\" y1=\"22.1\" x2=\"22.0\" y2=\"85.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"81.9\" y1=\"22.1\" x2=\"148.0\" y2=\"85.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"22.0\" y1=\"85.0\" x2=\"148.0\" y2=\"85.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><polyline points=\"77.1,27.1 82.2,32.0 87.0,26.9\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\"></polyline><circle cx=\"85.0\" cy=\"85.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"76.0\" y=\"80.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">O</text><circle cx=\"22.0\" cy=\"85.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"11.0\" y=\"89.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">B</text><circle cx=\"148.0\" cy=\"85.0\" r=\"1.7\" fill=\"#000\"></circle><text x=\"159.0\" y=\"89.4\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">C</text><circle cx=\"81.9\" cy=\"22.1\" r=\"1.7\" fill=\"#000\"></circle><text x=\"81.4\" y=\"15.5\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">A</text></svg></div>Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Tâm đường tròn ngoại tiếp tam giác <i>ABC</i> là trung điểm của <i>AB</i>.</li><li><b>b)</b> Bán kính đường tròn ngoại tiếp bằng 58 cm.</li><li><b>c)</b> Độ dài đường tròn ngoại tiếp bằng 58π cm.</li><li><b>d)</b> Diện tích hình tròn ngoại tiếp bằng 841π cm².</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> Góc BAC = 90° là góc nội tiếp chắn nửa đường tròn, nên BC là đường kính.</div><div class=\"why small\"><b>b) Sai.</b> BC = 58, R = BC/2 = 29.</div><div class=\"why small\"><b>c) Đúng.</b> C = 2πR = 58π.</div><div class=\"why small\"><b>d) Đúng.</b> S = πR² = 841π.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 15 đến câu 18. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Tìm <i>m</i> để phương trình <i>x</i><sup>2</sup> + 4<i>x</i> + <i>m</i> = 0 có hai nghiệm <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> thoả mãn <i>x</i><sub>1</sub><sup>2</sup> + <i>x</i><sub>2</sub><sup>2</sup> = 16.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0</b></p><div class=\"why small\">Cần Δ′ = 4 − m ≥ 0 ⟺ m ≤ 4. Viète: S = −4, P = m; <i>x</i><sub>1</sub>² + <i>x</i><sub>2</sub>² = 16 − 2m = 16 ⟺ m = 0 (thoả mãn).</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Một hộp có 4 viên bi xanh và 5 viên bi đỏ. Lấy ngẫu nhiên đồng thời hai viên bi. Tính xác suất để hai viên bi lấy được cùng màu (làm tròn kết quả đến hàng phần trăm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,44</b></p><div class=\"why small\">n(Ω) = 36; số kết quả thuận lợi: 6 + 10 = 16; P = <span class=\"fr\"><span>16</span><span>36</span></span> ≈ 0,44.</div>"
+    },
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Một đa giác đều có mỗi góc bằng 162°. Đa giác đó có bao nhiêu cạnh?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 20</b></p><div class=\"why small\">Mỗi góc của n-giác đều bằng <span class=\"fr\"><span>(n − 2)·180°</span><span>n</span></span> = 162° ⟺ 360° : n = 18° ⟺ n = 20.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Tính thể tích của hình nón có bán kính đáy 3 cm và chiều cao 6 cm (đơn vị: cm³, làm tròn đến hàng phần mười).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 56,5 cm³</b></p><div class=\"why small\">V = <span class=\"fr\"><span>1</span><span>3</span></span>π·3<sup>2</sup>·6 = 18π ≈ 56,5 (cm³).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN IV. Tự luận. (3 điểm)",
+   "dan": "Thí sinh trình bày lời giải từ câu 19 đến câu 21.",
+   "cau": [
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Xác định hệ số <i>a</i> của hàm số <i>y</i> = <i>a</i><i>x</i><sup>2</sup>, biết đồ thị hàm số đi qua điểm <i>A</i>(−3; −27). <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Với <i>a</i> vừa tìm được, tìm các điểm thuộc đồ thị hàm số có tung độ bằng −27. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>A thuộc đồ thị nên −27 = a·(−3)² = 9a. <b class=\"pt\">(0,25 đ)</b></li><li>⇒ a = −3; hàm số <i>y</i> = −3<i>x</i><sup>2</sup>. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>−3x² = −27 ⟺ x² = 9 ⟺ x = ±3. <b class=\"pt\">(0,25 đ)</b></li><li>Các điểm cần tìm: (3; −27) và (−3; −27). <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Một chiếc kem ốc quế gồm phần vỏ bánh dạng hình nón có bán kính đáy 2,5 cm, chiều cao 12 cm và phần kem phía trên dạng nửa hình cầu có bán kính 2,5 cm (hình vẽ).<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 140 170\" width=\"171\" height=\"207\" role=\"img\" aria-label=\"Hình vẽ\"><path d=\"M91.7,43.7 A21.7,21.7 0 0 0 48.3,43.7\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.1\"></path><ellipse cx=\"70.0\" cy=\"43.7\" rx=\"21.7\" ry=\"6.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.1\"></ellipse><line x1=\"48.3\" y1=\"43.7\" x2=\"70.0\" y2=\"148.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"91.7\" y1=\"43.7\" x2=\"70.0\" y2=\"148.0\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"70.0\" y1=\"43.7\" x2=\"70.0\" y2=\"148.0\" stroke=\"#000\" stroke-width=\"1\" stroke-dasharray=\"4.5 3\"></line><line x1=\"70.0\" y1=\"43.7\" x2=\"91.7\" y2=\"43.7\" stroke=\"#000\" stroke-width=\"1\" stroke-dasharray=\"4.5 3\"></line><text x=\"52.7\" y=\"101.2\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">h</text><text x=\"76.3\" y=\"33.8\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">r</text></svg></div>Phần bên trong vỏ bánh chứa đầy kem. Tính thể tích phần kem nằm trong vỏ bánh (làm tròn đến hàng phần mười). <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Tính tổng thể tích kem của chiếc kem ốc quế (làm tròn đến hàng phần mười). <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Thể tích hình nón: V₁ = <span class=\"fr\"><span>1</span><span>3</span></span>πr²h = <span class=\"fr\"><span>1</span><span>3</span></span>π·2,5²·12. <b class=\"pt\">(0,25 đ)</b></li><li>V₁ ≈ 78,5 (cm³). <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Nửa hình cầu: V₂ = <span class=\"fr\"><span>2</span><span>3</span></span>πR³ ≈ 32,7 (cm³). <b class=\"pt\">(0,25 đ)</b></li><li>Tổng thể tích kem V = V₁ + V₂ ≈ 111,3 (cm³). <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Cho tam giác nhọn <i>ABC</i> nội tiếp đường tròn (<i>O</i>), các đường cao <i>AD</i>, <i>BE</i> (<i>D</i> ∈ <i>BC</i>, <i>E</i> ∈ <i>AC</i>). Chứng minh tứ giác <i>ABDE</i> nội tiếp và <span class=\"hw hn\"><i>CED</i></span> = <span class=\"hw hn\"><i>ABC</i></span>. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Chứng minh <i>OC</i> ⊥ <i>DE</i>. Áp dụng: biết <span class=\"hw hn\"><i>ABC</i></span> = 77°, tính góc <i>OCA</i>. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li><span class=\"hw hn\"><i>ADB</i></span> = <span class=\"hw hn\"><i>AEB</i></span> = 90° nên D, E thuộc đường tròn đường kính AB; tứ giác ABDE nội tiếp. <b class=\"pt\">(0,25 đ)</b></li><li>Do đó <span class=\"hw hn\"><i>CED</i></span> = 180° − <span class=\"hw hn\"><i>AED</i></span> = <span class=\"hw hn\"><i>ABD</i></span> = <span class=\"hw hn\"><i>ABC</i></span>. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li><span class=\"hw hn\"><i>AOC</i></span> = 2<span class=\"hw hn\"><i>ABC</i></span> (góc ở tâm, góc nội tiếp cùng chắn cung AC); tam giác OAC cân tại O nên <span class=\"hw hn\"><i>OCA</i></span> = 90° − <span class=\"hw hn\"><i>ABC</i></span> = 13°. <b class=\"pt\">(0,25 đ)</b></li><li>Gọi I là giao điểm của OC và DE: <span class=\"hw hn\"><i>ICE</i></span> + <span class=\"hw hn\"><i>IEC</i></span> = (90° − <span class=\"hw hn\"><i>ABC</i></span>) + <span class=\"hw hn\"><i>ABC</i></span> = 90°, suy ra <span class=\"hw hn\"><i>CIE</i></span> = 90°, tức OC ⊥ DE. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

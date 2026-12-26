@@ -1,0 +1,137 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "281",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Phương trình <span class=\"rt\">√<span class=\"ov\"><i>f</i>(<i>x</i>)</span></span> = <span class=\"rt\">√<span class=\"ov\"><i>g</i>(<i>x</i>)</span></span> tương đương với</div><div class=\"opts c2\"><div><b>A.</b> <i>f</i>(<i>x</i>) = [<i>g</i>(<i>x</i>)]<sup>2</sup></div><div><b>B.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>f</i>(<i>x</i>) ≥ 0</span><span><i>f</i>(<i>x</i>) = [<i>g</i>(<i>x</i>)]<sup>2</sup></span></span></span></div><div><b>C.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>g</i>(<i>x</i>) &gt; 0</span><span><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>)</span></span></span></div><div><b>D.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>g</i>(<i>x</i>) ≥ 0</span><span><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>)</span></span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>g</i>(<i>x</i>) ≥ 0</span><span><i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>)</span></span></span></p><div class=\"why small\">Bình phương hai vế: f(x) = g(x); chỉ cần thêm điều kiện g(x) ≥ 0 (khi đó f(x) = g(x) ≥ 0).</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Tam thức bậc hai <i>f</i>(<i>x</i>) = −<i>x</i><sup>2</sup> + <i>x</i> + 6 âm khi và chỉ khi</div><div class=\"opts c4\"><div><b>A.</b> <i>x</i> &lt; −3 hoặc <i>x</i> &gt; 2</div><div><b>B.</b> <i>x</i> &lt; −2 hoặc <i>x</i> &gt; 3</div><div><b>C.</b> −2 &lt; <i>x</i> &lt; 3</div><div><b>D.</b> −3 &lt; <i>x</i> &lt; 2</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <i>x</i> < −2 hoặc <i>x</i> > 3</p><div class=\"why small\">f(x) có hai nghiệm x = −2, x = 3 và a = −1 &lt; 0: f(x) cùng dấu với a ở ngoài khoảng hai nghiệm, trái dấu với a ở trong khoảng hai nghiệm. Do đó f(x) &lt; 0 ⟺ <i>x</i> &lt; −2 hoặc <i>x</i> &gt; 3.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Điểm nào sau đây thuộc đồ thị của hàm số <i>y</i> = −2<i>x</i><sup>2</sup> − 2?</div><div class=\"opts c4\"><div><b>A.</b> (0; 0)</div><div><b>B.</b> (−3; −20)</div><div><b>C.</b> (−1; −6)</div><div><b>D.</b> (−2; −9)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> (−3; −20)</p><div class=\"why small\">Thay x = −3 vào công thức được y = −20. Các điểm còn lại không thoả mãn.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Điểm nào sau đây thuộc đường thẳng 2<i>x</i> − <i>y</i> + 2 = 0?</div><div class=\"opts c4\"><div><b>A.</b> (−4; −4)</div><div><b>B.</b> (3; 5)</div><div><b>C.</b> (−3; −1)</div><div><b>D.</b> (−1; 0)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> (−1; 0)</p><div class=\"why small\">Thay toạ độ (−1; 0) vào vế trái được 0.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Phương trình tham số của đường thẳng đi qua điểm <i>M</i>(−2; 5) và có vectơ chỉ phương <span class=\"vc\"><i>u</i></span> = (4; −2) là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = 4 − 2<i>t</i></span><span><i>y</i> = −2 + 5<i>t</i></span></span></span></div><div><b>B.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = −2 + 2<i>t</i></span><span><i>y</i> = 5 + 4<i>t</i></span></span></span></div><div><b>C.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = −2 + 4<i>t</i></span><span><i>y</i> = 5 − 2<i>t</i></span></span></span></div><div><b>D.</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = 2 + 4<i>t</i></span><span><i>y</i> = −5 − 2<i>t</i></span></span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = −2 + 4<i>t</i></span><span><i>y</i> = 5 − 2<i>t</i></span></span></span></p><div class=\"why small\">Đường thẳng qua M(x₀; y₀) có vectơ chỉ phương (u₁; u₂): x = x₀ + u₁t, y = y₀ + u₂t.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Bán kính của đường tròn <i>x</i><sup>2</sup> + (<i>y</i> − 4)<sup>2</sup> = 9 bằng</div><div class=\"opts c4\"><div><b>A.</b> 3</div><div><b>B.</b> 4</div><div><b>C.</b> 6</div><div><b>D.</b> 9</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 3</p><div class=\"why small\">R² = 9 ⇒ R = 3.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Một nhóm có 12 đội viên. Có bao nhiêu cách chọn ra 2 đội viên để giữ đội trưởng và đội phó?</div><div class=\"opts c4\"><div><b>A.</b> 2</div><div><b>B.</b> 24</div><div><b>C.</b> 132</div><div><b>D.</b> 144</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 132</p><div class=\"why small\">Chọn 2 người và có phân biệt vị trí: mỗi cách là một chỉnh hợp chập 2 của 12: <i>A</i><span class=\"ss\"><sup>2</sup><sub>12</sub></span> = 132.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Số các chỉnh hợp chập <i>k</i> của <i>n</i> phần tử (1 ≤ <i>k</i> ≤ <i>n</i>), kí hiệu <i>A</i><span class=\"ss\"><sup><i>k</i></sup><sub><i>n</i></sub></span>, được tính bởi công thức nào sau đây?</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span><i>k</i>!</span><span>(<i>n</i> − <i>k</i>)!</span></span></div><div><b>B.</b> <i>n</i>!</div><div><b>C.</b> <span class=\"fr\"><span><i>n</i>!</span><span>(<i>n</i> − <i>k</i>)!</span></span></div><div><b>D.</b> <span class=\"fr\"><span><i>n</i>!</span><span><i>k</i>!(<i>n</i> − <i>k</i>)!</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"fr\"><span><i>n</i>!</span><span>(<i>n</i> − <i>k</i>)!</span></span></p><div class=\"why small\">P<sub>n</sub> = n!; A<sup>k</sup><sub>n</sub> = <span class=\"fr\"><span>n!</span><span>(n − k)!</span></span>; C<sup>k</sup><sub>n</sub> = <span class=\"fr\"><span>n!</span><span>k!(n − k)!</span></span>.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Bạn Hoa có 5 chiếc áo sơ mi và 3 chiếc áo phông. Hoa có bao nhiêu cách chọn một chiếc áo để mặc?</div><div class=\"opts c4\"><div><b>A.</b> 5</div><div><b>B.</b> 8</div><div><b>C.</b> 9</div><div><b>D.</b> 15</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 8</p><div class=\"why small\">Theo quy tắc cộng: 5 + 3 = 8 cách.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Chọn ngẫu nhiên 2 học sinh từ một nhóm 6 học sinh. Số phần tử của không gian mẫu là</div><div class=\"opts c4\"><div><b>A.</b> 6</div><div><b>B.</b> 12</div><div><b>C.</b> 15</div><div><b>D.</b> 30</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 15</p><div class=\"why small\">Đếm bằng quy tắc nhân hoặc tổ hợp: n(Ω) = 15.</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Gieo một con xúc xắc cân đối và đồng chất. Xác suất của biến cố \"số chấm là ước của 6\" là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>1</span><span>9</span></span></div><div><b>B.</b> <span class=\"fr\"><span>1</span><span>3</span></span></div><div><b>C.</b> <span class=\"fr\"><span>2</span><span>3</span></span></div><div><b>D.</b> <span class=\"fr\"><span>5</span><span>6</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"fr\"><span>2</span><span>3</span></span></p><div class=\"why small\">n(Ω) = 6, n(A) = 4. P(A) = <span class=\"fr\"><span>4</span><span>6</span></span> = <span class=\"fr\"><span>2</span><span>3</span></span>.</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Gieo một con xúc xắc cân đối và đồng chất. Gọi <i>A</i> là biến cố \"số chấm nhỏ hơn 3\". Biến cố <i>A</i> là tập hợp nào sau đây?</div><div class=\"opts c2\"><div><b>A.</b> <i>A</i> = {1; 2; 3; 6}</div><div><b>B.</b> <i>A</i> = {2; 4; 6}</div><div><b>C.</b> <i>A</i> = {1; 3; 5}</div><div><b>D.</b> <i>A</i> = {1; 2}</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <i>A</i> = {1; 2}</p><div class=\"why small\">Không gian mẫu Ω = {1; 2; 3; 4; 5; 6}. Các kết quả thuận lợi cho A: {1; 2}.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (4 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 16. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Cho hàm số bậc hai <i>y</i> = −<i>x</i><sup>2</sup> + 2<i>x</i> + 3. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Đồ thị hàm số có đỉnh <i>I</i>(−1; 0).</li><li><b>b)</b> Hàm số nghịch biến trên khoảng (1; +∞).</li><li><b>c)</b> Đồ thị hàm số cắt trục tung tại điểm (3; 0).</li><li><b>d)</b> Giá trị lớn nhất của hàm số bằng 4.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> x<sub>I</sub> = −b/(2a) = 1, y<sub>I</sub> = 4.</div><div class=\"why small\"><b>b) Đúng.</b> a &lt; 0 nên hàm số nghịch biến trên (1; +∞).</div><div class=\"why small\"><b>c) Sai.</b> x = 0 ⇒ y = 3.</div><div class=\"why small\"><b>d) Đúng.</b> a &lt; 0 nên hàm số đạt giá trị lớn nhất 4 tại đỉnh.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Trong mặt phẳng toạ độ <i>Oxy</i>, cho đường tròn (<i>C</i>): (<i>x</i> + 3)<sup>2</sup> + (<i>y</i> − 3)<sup>2</sup> = 4. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> (<i>C</i>) có tâm <i>I</i>(−3; 3).</li><li><b>b)</b> (<i>C</i>) có bán kính <i>R</i> = 2.</li><li><b>c)</b> Điểm <i>M</i>(−1; 4) thuộc (<i>C</i>).</li><li><b>d)</b> Gốc toạ độ <i>O</i> nằm bên trong (<i>C</i>).</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Đường tròn (x − a)² + (y − b)² = R² có tâm I(a; b).</div><div class=\"why small\"><b>b) Đúng.</b> R² = 4 nên R = 2.</div><div class=\"why small\"><b>c) Sai.</b> IM² = 4 + 1 = 5 ≠ 4 = R² nên M không thuộc (C).</div><div class=\"why small\"><b>d) Sai.</b> OI² = 18 &gt; 4 = R².</div>"
+    },
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Cho khai triển (<i>x</i> + 3)<sup>5</sup> = <i>a</i><sub>0</sub> + <i>a</i><sub>1</sub><i>x</i> + ... + <i>a</i><sub>5</sub><i>x</i><sup>5</sup>. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Khai triển có 6 số hạng.</li><li><b>b)</b> <i>a</i><sub>0</sub> = 3.</li><li><b>c)</b> <i>a</i><sub>2</sub> = 10.</li><li><b>d)</b> <i>a</i><sub>0</sub> + <i>a</i><sub>1</sub> + ... + <i>a</i><sub>5</sub> = 32.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Khai triển (a + b)<sup>5</sup> có n + 1 = 6 số hạng.</div><div class=\"why small\"><b>b) Sai.</b> a₀ = 3<sup>5</sup> = 243.</div><div class=\"why small\"><b>c) Sai.</b> a<sub>2</sub> = <i>C</i><span class=\"ss\"><sup>2</sup><sub>5</sub></span>·1<sup>2</sup>·(3)<sup>3</sup> = 270.</div><div class=\"why small\"><b>d) Sai.</b> Thay x = 1: (1 + 3)<sup>5</sup> = 1024.</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Một hộp có 12 tấm thẻ được đánh số từ 1 đến 12. Rút ngẫu nhiên một tấm thẻ. Gọi <i>A</i> là biến cố \"Thẻ rút được ghi số chẵn\". Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Không gian mẫu có 11 phần tử.</li><li><b>b)</b> Biến cố <i>A</i> có 7 kết quả thuận lợi.</li><li><b>c)</b> <i>P</i>(<i>A</i>) = <span class=\"fr\"><span>7</span><span>12</span></span>.</li><li><b>d)</b> Biến cố \"Thẻ rút được ghi số lớn hơn 12\" là biến cố không thể, có xác suất bằng 0.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> Ω = {1; 2; ...; 12}.</div><div class=\"why small\"><b>b) Sai.</b> Các số chẵn từ 2 đến 12: có 6 số.</div><div class=\"why small\"><b>c) Sai.</b> P(A) = n(A)/n(Ω) = <span class=\"fr\"><span>6</span><span>12</span></span> = <span class=\"fr\"><span>1</span><span>2</span></span>.</div><div class=\"why small\"><b>d) Đúng.</b> Không có thẻ nào ghi số lớn hơn 12.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 17 đến câu 22. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Giải phương trình <span class=\"rt\">√<span class=\"ov\">−4<i>x</i> + 20</span></span> = <i>x</i> + 3.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 1</b></p><div class=\"why small\">Điều kiện <i>x</i> + 3 ≥ 0. Bình phương hai vế: −4<i>x</i> + 20 = (<i>x</i> + 3)<sup>2</sup> ⟺ <i>x</i><sup>2</sup> + 10<i>x</i> − 11 = 0 ⟺ <i>x</i> = 1 hoặc <i>x</i> = −11. Chỉ <i>x</i> = 1 thoả mãn <i>x</i> + 3 ≥ 0. Nghiệm: <i>x</i> = 1.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Biết parabol <i>y</i> = <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i> đi qua điểm <i>A</i>(0; 4) và có đỉnh <i>I</i>(1; 2). Tính <i>a</i> + <i>b</i> + <i>c</i>.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 2</b></p><div class=\"why small\">c = 4; −b/(2a) = 1 ⇒ b = −2a; y(1) = 2 ⇒ a = 2, b = −4. Vậy a + b + c = 2.</div>"
+    },
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> Khúc cua của một con đường có dạng một cung parabol (<i>P</i>), điểm đầu vào khúc cua là <i>A</i>, điểm cuối là <i>B</i>, <i>AB</i> = 500 m. Đỉnh của (<i>P</i>) cách đều <i>A</i>, <i>B</i> và cách đường thẳng <i>AB</i> một khoảng 25 m. Chọn hệ trục toạ độ sao cho (<i>P</i>) có phương trình chính tắc <i>y</i><sup>2</sup> = 2<i>px</i> (đơn vị trên các trục là mét). Tính 2<i>p</i>.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 2500</b></p><div class=\"why small\">Đỉnh O, trục Ox là trục đối xứng; A, B có hoành độ 25 và tung độ ±250. Thay vào y² = 2px: 250² = 2p·25 ⇒ 2p = 2 500.</div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> Trong mặt phẳng toạ độ <i>Oxy</i>, cho tam giác <i>ABC</i> có <i>A</i>(5; 3), <i>B</i>(−2; −2), <i>C</i>(−2; 2). Đường trung tuyến kẻ từ <i>B</i> có phương trình <i>ax</i> + <i>by</i> + <i>c</i> = 0, trong đó <i>a</i>, <i>b</i>, <i>c</i> là các số nguyên, <i>a</i> &gt; 0 (hoặc <i>a</i> = 0 và <i>b</i> &gt; 0) và ước chung lớn nhất của |<i>a</i>|, |<i>b</i>|, |<i>c</i>| bằng 1. Tính <i>a</i> + <i>b</i> + <i>c</i>.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 6</b></p><div class=\"why small\">Trung điểm của AC là M(1,5; 2,5). Đường thẳng BM: 9<i>x</i> − 7<i>y</i> + 4 = 0. Vậy a + b + c = 6.</div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> Có bao nhiêu cách chọn một tập hợp gồm 2 số nguyên dương nhỏ hơn 50?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 1176</b></p><div class=\"why small\">Có 49 số nguyên dương nhỏ hơn 50; mỗi tập hợp 2 số là một tổ hợp chập 2 của 49: <i>C</i><span class=\"ss\"><sup>2</sup><sub>49</sub></span> = 1 176.</div>"
+    },
+    {
+     "n": 22,
+     "de": "<div class=\"qs\"><b>Câu 22.</b> Một chiếc hộp đựng 5 viên bi trắng, 4 viên bi đỏ và 2 viên bi đen. Chọn ngẫu nhiên ra 4 viên bi. Tính xác suất để trong 4 viên bi đó có 1 viên bi trắng, 1 viên bi đỏ và 2 viên bi đen (làm tròn kết quả đến hàng phần trăm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,06</b></p><div class=\"why small\">n(Ω) = <i>C</i><span class=\"ss\"><sup>4</sup><sub>11</sub></span> = 330; số kết quả thuận lợi: <i>C</i><span class=\"ss\"><sup>1</sup><sub>5</sub></span>·<i>C</i><span class=\"ss\"><sup>1</sup><sub>4</sub></span>·<i>C</i><span class=\"ss\"><sup>2</sup><sub>2</sub></span> = 20. P = <span class=\"fr\"><span>20</span><span>330</span></span> ≈ 0,06.</div>"
+    }
+   ]
+  }
+ ]
+}
