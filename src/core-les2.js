@@ -753,7 +753,7 @@ LX('ds',12,9,'ds12q-9-grp','TH',r=>{const D=grp12(r),q1=rr2(D.Q1),q3=rr2(D.Q3),d
     {t:`Khoảng biến thiên của mẫu số liệu là ${fmt(D.R)}.`,f:`Khoảng biến thiên của mẫu số liệu là ${fmt(rr2(D.R-D.h))}.`,why:`${I('R')} = ${fmt(D.hi(D.k-1))} ${MINUS} ${fmt(D.lo(0))} = ${fmt(D.R)}.`},
     {t:`Nhóm chứa tứ phân vị thứ nhất là ${D.lab(i)}.`,f:`Nhóm chứa tứ phân vị thứ nhất là ${D.lab(i===D.k-1?i-1:i+1)}.`,why:qSol(D,1)},
     {t:`${I('Q')}<sub>3</sub> ≈ ${fmt(q3)}.`,f:`${I('Q')}<sub>3</sub> ≈ ${fmt(rr2(q3+D.h/2))}.`,why:qSol(D,3)},
-    {t:`Khoảng tứ phân vị của mẫu số liệu xấp xỉ ${fmt(dq)}.`,f:`Khoảng tứ phân vị của mẫu số liệu xấp xỉ ${fmt(rr2(dq+D.h))}.`,why:`Δ${I('Q')} = ${I('Q')}<sub>3</sub> ${MINUS} ${I('Q')}<sub>1</sub> ≈ ${fmt(q3)} ${MINUS} ${fmt(q1)} ≈ ${fmt(dq)}.`}],chk:()=>D.Q1<=D.Q3})});
+    {t:`Khoảng tứ phân vị của mẫu số liệu xấp xỉ ${fmt(dq)}.`,f:`Khoảng tứ phân vị của mẫu số liệu xấp xỉ ${fmt(rr2(dq+D.h))}.`,why:`Δ${I('Q')} = ${I('Q')}<sub>3</sub> ${MINUS} ${I('Q')}<sub>1</sub> ≈ ${rr2(q3-q1)===dq?`${fmt(q3)} ${MINUS} ${fmt(q1)} = ${fmt(dq)}`:`${fmt(dq)} (tính với ${I('Q')}<sub>1</sub>, ${I('Q')}<sub>3</sub> chưa làm tròn)`}.`}],chk:()=>D.Q1<=D.Q3})});
 LX('nlc',12,9,'m12q-9-q1','TH',r=>{const D=grp12(r),w=r.pick([1,3]),v=rr2(w===1?D.Q1:D.Q3),o=rr2(w===1?D.Q3:D.Q1);
   return mkTxt(r,{stem:`${gStem(D)}Tứ phân vị thứ ${w===1?'nhất':'ba'} của mẫu số liệu trên (làm tròn đến hàng phần trăm) là`,correct:fmt(v),wrongs:[fmt(o),fmt(rr2(v+D.h/2)),fmt(rr2(v-D.h/2)),fmt(rr2(D.mean))].filter(x=>x!==fmt(v)),
     sol:qSol(D,w),chk:()=>true})});

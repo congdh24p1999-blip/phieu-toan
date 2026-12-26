@@ -79,7 +79,7 @@ DST('tn-ds-decay',102,'VD',r=>{
     {t:`${I('g')}(${I('t')}) = ${I('kt')} + ${I('C')} với ${I('C')} là hằng số.`,f:`${I('g')}(${I('t')}) = ${fr(I('k'),2)}${I('t')}${sup(2)} + ${I('C')} với ${I('C')} là hằng số.`,why:`y′ = g′(t)·e${sup('g(t)')} = k·e${sup('g(t)')} ⇒ g′(t) = k ⇒ g(t) = kt + C.`},
     {t:`${I('k')} = ${MINUS}${fr('ln 2',T)}.`,f:`${I('k')} = ${fr('ln 2',T)}.`,why:`${fmt(y1/2)} = ${y1}·e${sup(`${T}k`)} ⇒ k = −${fr('ln 2',T)}.`},
     {t:`${I('C')} = ${lnH(Cc)}.`,f:`${I('C')} = ${lnH(Cc+1)}.`,why:`g(${t1}) = ln ${y1} ⇒ C = ${m===1?'ln 2':m+'ln 2'} + ${t1}·${fr('ln 2',T)} = ${lnH(Cc)}.`},
-    {t:`Sau ${t3} ngày, nồng độ thuốc tồn dư ${up?'lớn hơn':'nhỏ hơn'} ${fmt(q)} mg/lít.`,f:`Sau ${t3} ngày, nồng độ thuốc tồn dư ${up?'nhỏ hơn':'lớn hơn'} ${fmt(q)} mg/lít.`,why:`y(${t3}) = 2${sup(`${Cc} − ${t3}/${T}`)} ≈ ${fmt(Math.round(val*1000)/1000)} (mg/lít).`}],chk:()=>up?val>q:val<q});
+    {t:`Sau ${t3} ngày, nồng độ thuốc tồn dư ${up?'lớn hơn':'nhỏ hơn'} ${fmt(q)} mg/lít.`,f:`Sau ${t3} ngày, nồng độ thuốc tồn dư ${up?'nhỏ hơn':'lớn hơn'} ${fmt(q)} mg/lít.`,why:`y(${t3}) = 2${sup(`${Cc} − ${t3}/${T}`)} ≈ ${fmtAns(Math.round(val*1000)/1000)} (mg/lít).`}],chk:()=>up?val>q:val<q});
 });
 /* Phần II – chuyển động thẳng trong Oxyz: vectơ đơn vị theo góc với các trục, quãng đường bằng tích phân */
 DST('tn-ds-flight',103,'VD',r=>{
@@ -122,7 +122,7 @@ TLNT('tn-t-pyr',104,'VD',r=>{
     const B=[0,0,0],A=[a,0,0],C=[a*ca,a*sa,0],D=[A[0]+C[0],A[1]+C[1],0],H=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3,0],S=[H[0],H[1],h];
     const u=A.map((x,i)=>C[i]-x),w=S.map((x,i)=>D[i]-x),n=crs3(u,w),d=Math.abs(dot3(A.map((x,i)=>S[i]-x),n))/Math.sqrt(dot3(n,n));if(!okR2(d))continue;const OD=Math.hypot(D[0]-B[0],D[1]-B[1])/2,SD=Math.hypot(4*OD/3,h);
     return{kind:'tln',stem:`Cho hình chóp ${I('S.ABCD')} có đáy ${I('ABCD')} là ${sq?'hình vuông':`hình thoi với góc ${I('ABC')} = 60°`}, ${I('AB')} = ${a}. Hình chiếu vuông góc của ${I('S')} trên mặt phẳng (${I('ABCD')}) là trọng tâm ${I('H')} của tam giác ${I('ABC')} và ${I('SH')} = ${hk===1?'':hk}${rt(hm)}. Tính khoảng cách giữa hai đường thẳng ${I('AC')} và ${I('SD')} (làm tròn kết quả đến hàng phần trăm).`,ans:r2tn(d),unit:'',
-      sol:`Gọi O = AC ∩ BD. AC ⊥ BD và AC ⊥ SH nên AC ⊥ (SBD); kẻ OK ⊥ SD thì OK là đoạn vuông góc chung, d(AC, SD) = OK = ${fr('OD · SH','SD')}. OD = ${fmt(r2tn(OD))}, HD = ${fr(4,3)}OD, SD = √(SH² + HD²) ≈ ${fmt(r2tn(SD))}. Vậy d ≈ ${fmt(r2tn(d))}.`,chk:()=>Math.abs(OD*h/SD-d)<1e-9}}
+      sol:`Gọi O = AC ∩ BD. AC ⊥ BD và AC ⊥ SH nên AC ⊥ (SBD); kẻ OK ⊥ SD thì OK là đoạn vuông góc chung, d(AC, SD) = OK = ${fr('OD · SH','SD')}. OD ${soBang(OD)}, HD = ${fr(4,3)}OD, SD = √(SH² + HD²) ≈ ${fmt(r2tn(SD))}. Vậy d ≈ ${fmt(r2tn(d))}.`,chk:()=>Math.abs(OD*h/SD-d)<1e-9}}
 });
 /* Phần III – xếp sách vào các ngăn được đánh số (mỗi ngăn có thứ tự) */
 TLNT('tn-t-books',106,'VD',r=>{
@@ -135,7 +135,7 @@ TLNT('tn-t-stand',102,'VD',r=>{
   for(;;){const a=r.int(70,80)/10,b=r.int(100,112)/10,h=r.pick([1.5,1.6,1.8,2]),R=r.int(52,62)/10,rr=r.int(30,36)/10,hc=R-Math.sqrt(R*R-rr*rr);if(rr>=a/2||hc>=h)continue;
     const Vf=h/3*(a*a+b*b+a*b),Vc=Math.PI*hc*hc*(R-hc/3),V=Vf-Vc;if(Math.abs(V*10-Math.round(V*10))>.45||V>=1000)continue;
     return{kind:'tln',stem:`Một chân đế đồ lưu niệm có dạng khối chóp cụt tứ giác đều, cạnh hai đáy là ${fmt(a)} cm và ${fmt(b)} cm, bề dày (chiều cao) ${fmt(h)} cm. Trên mặt đáy nhỏ người ta khoét đi phần ${I('H')} có dạng chỏm cầu, nhận được khi cắt khối cầu bán kính ${fmt(R)} cm bởi một mặt phẳng, mặt cắt là hình tròn bán kính ${fmt(rr)} cm nằm trên mặt đáy nhỏ (phần bị khoét là chỏm cầu nhỏ hơn). Tính thể tích khối chân đế (đơn vị: cm³, làm tròn kết quả đến hàng phần mười).`,ans:Math.round(V*10)/10,unit:'cm³',
-      sol:`V${sub('chóp cụt')} = ${fr('h',3)}(S + S′ + √(SS′)) = ${fr(fmt(h),3)}(${fmt(Math.round(a*a*100)/100)} + ${fmt(Math.round(b*b*100)/100)} + ${fmt(Math.round(a*b*100)/100)}) ≈ ${fmt(Math.round(Vf*100)/100)}. Chiều cao chỏm cầu h′ = R − √(R² − r²) ≈ ${fmt(Math.round(hc*1000)/1000)}; V${sub('chỏm')} = πh′²(R − ${fr("h′",3)}) ≈ ${fmt(Math.round(Vc*100)/100)}. Thể tích chân đế ≈ ${fmt(Math.round(V*10)/10)} cm³.`,chk:()=>true}}
+      sol:`V${sub('chóp cụt')} = ${fr('h',3)}(S + S′ + √(SS′)) = ${fr(fmt(h),3)}(${fmt(Math.round(a*a*100)/100)} + ${fmt(Math.round(b*b*100)/100)} + ${fmt(Math.round(a*b*100)/100)}) ≈ ${fmt(Math.round(Vf*100)/100)}. Chiều cao chỏm cầu h′ = R − √(R² − r²) ≈ ${fmtAns(Math.round(hc*1000)/1000)}; V${sub('chỏm')} = πh′²(R − ${fr("h′",3)}) ≈ ${fmt(Math.round(Vc*100)/100)}. Thể tích chân đế ≈ ${fmt(Math.round(V*10)/10)} cm³.`,chk:()=>true}}
 });
 
 /* ======== Câu vận dụng cao (VDC) – xác suất, dùng ở câu cuối Phần III (mức Chuẩn) và hai câu cuối (mức Nâng cao) ======== */

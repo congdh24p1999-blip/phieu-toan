@@ -14,7 +14,7 @@ const mon=(core,l)=>l.map(x=>`CORE=${core} ${x}`);
 /* việc lâu xếp trước để các lệnh kết thúc gần nhau */
 const NHOM={
   'toan-dang-cau':[...chia(4,'node tools/kiem-tra-mau.js 500'),...chia(2,'node tools/kiem-tra-dap-an.js 150'),'node tools/kiem-tra-hop-ly.js 40'],
-  'toan-de':[...chia(3,'node src/exttest.js'),'node tools/kiem-tra-de-tieu-hoc.js 200','node tools/kiem-tra-tach.js','node tools/kiem-tra-chuong-ma-tran.js 5',
+  'toan-de':[...chia(3,'node src/exttest.js'),...chia(2,'node tools/kiem-tra-lam-tron.js 60'),'node tools/kiem-tra-de-tieu-hoc.js 200','node tools/kiem-tra-tach.js','node tools/kiem-tra-chuong-ma-tran.js 5',
     'node tools/kiem-tra-kieu-tot-nghiep.js 60','node tools/kiem-tra-de-lop-1.js 300','node tools/kiem-tra-ma-tran-truong.js 150',
     ...MUC.map(m=>`node src/test.js 300 ${m}`),'node src/test.js 200 chuan 9ck1 pbnt','node src/test.js 200 chuan 12ck1 ql1'],
   'vat-li':mon('core-ly.js',['node tools/kiem-tra-pham-vi.js 1',...chia(3,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hop-ly.js 40',

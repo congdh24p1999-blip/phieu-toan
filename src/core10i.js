@@ -496,12 +496,14 @@ TLN10i('t10i-12-perim','VD',[12],r=>{
     sol:`δ ≤ ${fr(fmt(d/10),y+40)} ≈ ${fmt(r2(d/10/(y+40)*100))}%.`,chk:()=>true};
 });
 TL10i('tl10i-12-err','TH','a',[12],r=>{
-  const R=r.int(20,90)/10,pi=3.14,S=pi*R*R,Sl=3.1415*R*R,Su=3.1416*R*R,d=Math.max(S-Sl,Su-S);
+  const k=r.int(20,90),R=k/10,S=314*k*k/1e4,S0=Math.round(314*k*k/100)/100,Sl=31415*k*k/1e6,Su=31416*k*k/1e6;
+  /* sai số so với số đã ghi ở ý a (S0, đã làm tròn đến hàng phần trăm), không phải so với 3,14R² */
+  const d=Math.round(Math.max(S0-Sl,Su-S0)*1e6)/1e6,dU=Math.ceil(d*1000-1e-6)/1000,s2=S0.toFixed(2).replace('.',',');
   return{kind:'tl',title:'Số gần đúng và sai số',parts:[
     {pts:.5,html:`Một hình tròn có bán kính ${I('R')} = ${fmt(R)} cm. Lấy π ≈ 3,14, tính diện tích gần đúng ${I('S')} của hình tròn (làm tròn đến hàng phần trăm).`},
     {pts:.5,html:`Biết 3,1415 &lt; π &lt; 3,1416, hãy đánh giá sai số tuyệt đối của giá trị gần đúng vừa tìm (coi bán kính đo chính xác).`}],
-    sol:[ptxt([[`S = πR² ≈ 3,14·${fmt(R)}² `,.25],[`S ≈ ${fmt(r2(S))} (cm²).`,.25]]),
-      ptxt([[`Diện tích đúng S̄ = πR² thoả mãn ${fmtAns(Sl)} &lt; S̄ &lt; ${fmtAns(Su)}.`,.25],[`|S̄ − 3,14R²| &lt; 0,0016·${fmt(R)}² ≈ ${fmtAns(Math.ceil(d*1000)/1000)} (cm²).`,.25]])],chk:()=>d<0.0016*R*R+1e-9};
+    sol:[ptxt([[`S = πR² ≈ 3,14·${fmt(R)}² = ${fmtAns(S)}.`,.25],[Math.abs(S-S0)<1e-9?`Vậy S ≈ ${s2} (cm²).`:`Làm tròn đến hàng phần trăm: S ≈ ${s2} (cm²).`,.25]]),
+      ptxt([[`Diện tích đúng S̄ = πR² thoả mãn 3,1415·${fmt(R)}² &lt; S̄ &lt; 3,1416·${fmt(R)}², tức là ${fmtAns(Sl)} &lt; S̄ &lt; ${fmtAns(Su)}.`,.25],[`Suy ra ${fmtAns(Sl-S0)} &lt; S̄ − ${s2} &lt; ${fmtAns(Su-S0)}. Vậy sai số tuyệt đối |S̄ − ${s2}| &lt; ${fmtAns(d)}${dU-d>1e-9?` &lt; ${fmtAns(dU)}`:''} (cm²).`,.25]])],chk:()=>Math.abs(Math.PI*R*R-S0)<d&&d<=dU+1e-9&&Math.abs(S-S0)<=.005+1e-9};
 });
 N10i('k10i-12-prec2','TH',[12],r=>{
   for(;;){const v=r.int(1000000,9999999)/r.pick([1,1000]),d=r.pick(v>10000?[150,300,2000]:[0.003,0.04,0.2]),R=dRound10(v,d),cH=fmt(R.val);

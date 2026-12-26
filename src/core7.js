@@ -65,7 +65,7 @@ N7('m7-1-pow',1,'NB',r=>{
 N7('m7-1-powval',1,'TH',r=>{
   const a=r.nz(-3,3),b=r.pick([2,3,4,5].filter(x=>x!==Math.abs(a))),n=r.int(2,3),q=Q(a,b),v=Q(a**n,b**n);
   return mkF(r,{stem:`Giá trị của ${qp(q)}${sup(n)} là`,correct:v,cands:[Q(-v[0],v[1]),Q(a*n,b*n),Q(a**n,b),Q(a*n,b)],
-    sol:`${qp(q)}${sup(n)} = ${fr(sg(a)+sup(n),b+sup(n))} = ${qh(v)}.`});
+    sol:`${qp(q)}${sup(n)} = ${fr((a<0?`(${sg(a)})`:a)+sup(n),b+sup(n))} = ${qh(v)}.`});
 });
 N7('m7-1-solve',1,'TH',r=>{
   const x=rq(r),a=rq(r),t=r.int(0,2);
