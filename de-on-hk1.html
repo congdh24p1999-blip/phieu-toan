@@ -145,6 +145,27 @@ ul.plain li{max-width:66ch}
 .mau{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg)}
 .mau p{margin:6px 0}
 .mau .sai{border-left:3px solid #c0392b;padding-left:10px}
+
+.chonlop{display:none;margin:20px 0 0}
+.js .chonlop{display:block}
+.chonlop label{display:block;font-weight:600;margin-bottom:6px}
+.chonlop span{display:block;position:relative;max-width:22rem}
+.chonlop span::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chonlop select{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;padding:10px 44px 10px 16px;font:600 1.05rem var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--accent);border-radius:10px;cursor:pointer}
+.chonlop select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.js .lop{display:none;margin-top:24px;scroll-margin-top:130px}
+.js .lop.mo{display:block}
+.dsde{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.dsde li{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.dsde b{display:block;line-height:1.35}
+.dsde small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}
+.dsde .tai{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none}
+.dsde .tai a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--accent);border-radius:10px;font-weight:600;font-size:.94rem;text-decoration:none;white-space:nowrap}
+.dsde .tai a:hover{background:var(--accent-soft)}
+@media (max-width:640px){.dsde .tai.w{display:grid;grid-template-columns:auto auto}.dsde .rong{display:none}.dsde .tai a{padding:0 11px}}
+.ctde{margin-top:28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.ctde>summary{cursor:pointer;font-weight:600;padding:14px 0}
+.ctde>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 </style>
 <style id="sitefoot-css">
 .sitefoot{margin:26px auto 0;max-width:820px;padding:16px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}
@@ -186,10 +207,253 @@ ul.plain li{max-width:66ch}
   <!--/DAUTRANG-->
   <main class="sheet">
     <h1>Đề ôn thi học kì I</h1>
-    <p class="lead">131 đề ôn thi cuối học kì I môn Toán từ lớp 1 đến lớp 12 theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Xem từng đề bản PDF hoặc tải trọn bộ từng lớp (PDF và Word).</p>
-    <nav class="toc" aria-label="Mục lục"><a href="#cau-truc">Cấu trúc đề</a><a href="#lop-1">Lớp 1</a><a href="#lop-2">Lớp 2</a><a href="#lop-3">Lớp 3</a><a href="#lop-4">Lớp 4</a><a href="#lop-5">Lớp 5</a><a href="#lop-6">Lớp 6</a><a href="#lop-7">Lớp 7</a><a href="#lop-8">Lớp 8</a><a href="#lop-9">Lớp 9</a><a href="#lop-10">Lớp 10</a><a href="#lop-11">Lớp 11</a><a href="#lop-12">Lớp 12</a></nav>
-    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
+    <p class="lead">131 đề ôn thi cuối học kì I môn Toán từ lớp 1 đến lớp 12 theo sách Kết nối tri thức, kèm đáp án và lời giải chi tiết. Tải từng đề (PDF) hoặc trọn bộ một lớp (PDF và Word).</p>
+    
+    <script>document.documentElement.classList.add('js')</script>
+    <noscript><nav class="toc" aria-label="Mục lục"><a href="#lop-1">Lớp 1</a><a href="#lop-2">Lớp 2</a><a href="#lop-3">Lớp 3</a><a href="#lop-4">Lớp 4</a><a href="#lop-5">Lớp 5</a><a href="#lop-6">Lớp 6</a><a href="#lop-7">Lớp 7</a><a href="#lop-8">Lớp 8</a><a href="#lop-9">Lớp 9</a><a href="#lop-10">Lớp 10</a><a href="#lop-11">Lớp 11</a><a href="#lop-12">Lớp 12</a><a href="#cau-truc">Cấu trúc đề</a></nav></noscript>
+    <div class="chonlop"><label for="chonLop">Chọn lớp để xem đề</label><span><select id="chonLop" autocomplete="off"><option value="" disabled selected hidden>Bấm để chọn lớp</option><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option><option value="6">Lớp 6</option><option value="7">Lớp 7</option><option value="8">Lớp 8</option><option value="9">Lớp 9</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option></select></span></div>
+    <section class="lop" id="lop-1">
+      <h2>Toán 1: 10 đề</h2>
+      <p class="muted">Chủ đề: Các số từ 0 đến 10; Làm quen với một số hình phẳng; Phép cộng, phép trừ trong phạm vi 10; Làm quen với một số hình khối; Ôn tập học kì 1.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan1_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 1,9 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan1_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 102, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan1_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 103, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan1_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 104, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan1_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 105, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan1_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 106, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan1_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 107, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan1_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 108, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan1_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 109, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan1_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 110, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan1_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan1_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+    </section>
+    <section class="lop" id="lop-2">
+      <h2>Toán 2: 10 đề</h2>
+      <p class="muted">Chủ đề: Ôn tập và bổ sung; Phép cộng, phép trừ trong phạm vi 20; Làm quen với khối lượng, dung tích; Phép cộng, phép trừ (có nhớ) trong phạm vi 100; Làm quen với hình phẳng; Ngày – giờ, giờ – phút, ngày – tháng.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan2_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 1,2 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan2_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 102, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan2_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 103, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan2_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 104, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan2_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 105, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan2_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 106, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan2_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 107, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan2_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 108, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan2_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 109, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan2_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 110, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan2_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan2_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+    </section>
+    <section class="lop" id="lop-3">
+      <h2>Toán 3: 10 đề</h2>
+      <p class="muted">Chủ đề: Ôn tập và bổ sung; Bảng nhân, bảng chia; Làm quen với hình phẳng, hình khối; Phép nhân, phép chia trong phạm vi 100; Một số đơn vị đo độ dài, khối lượng, dung tích, nhiệt độ; Phép nhân, phép chia trong phạm vi 1000.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan3_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 0,9 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan3_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 102, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan3_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 103, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan3_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 104, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan3_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 105, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan3_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 106, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan3_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 107, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan3_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 108, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan3_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 109, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan3_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 110, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan3_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan3_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+    </section>
+    <section class="lop" id="lop-4">
+      <h2>Toán 4: 10 đề</h2>
+      <p class="muted">Chủ đề: Ôn tập và bổ sung; Góc và đơn vị đo góc; Số có nhiều chữ số; Một số đơn vị đo đại lượng; Phép cộng và phép trừ; Đường thẳng vuông góc, đường thẳng song song.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan4_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 1,0 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan4_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 102, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan4_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 103, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan4_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 104, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan4_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 105, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan4_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 106, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan4_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 107, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan4_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 108, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan4_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 109, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan4_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 110, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan4_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan4_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+    </section>
+    <section class="lop" id="lop-5">
+      <h2>Toán 5: 10 đề</h2>
+      <p class="muted">Chủ đề: Ôn tập và bổ sung; Số thập phân; Một số đơn vị đo diện tích; Các phép tính với số thập phân; Một số hình phẳng, chu vi và diện tích.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan5_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 1,1 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan5_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 102, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan5_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 103, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan5_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 104, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan5_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 105, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan5_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 106, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan5_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 107, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan5_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 108, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan5_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 109, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan5_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 110, 2 trang<span class="rong">, đáp án và lời giải 2 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan5_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan5_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+    </section>
+    <section class="lop" id="lop-6">
+      <h2>Toán 6: 12 đề</h2>
+      <p class="muted">Chương I – V: Tập hợp các số tự nhiên; Tính chia hết; Số nguyên; Hình phẳng trong thực tiễn; Tính đối xứng của hình phẳng.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan6_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề (PDF và Word, 1,5 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan6_De1.pdf" download aria-label="Đề, Đề 1 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan6_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan6_De1.docx" download aria-label="Đề Word, Đề 1 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan6_De1_Dap-an.docx" download aria-label="Đáp án Word, Đề 1 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 2 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan6_De2.pdf" download aria-label="Đề, Đề 2 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan6_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan6_De2.docx" download aria-label="Đề Word, Đề 2 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan6_De2_Dap-an.docx" download aria-label="Đáp án Word, Đề 2 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 101, 2 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan6_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Cơ bản</b><small>Mã 249, 2 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De4.pdf" download aria-label="Đề, Đề 4 · Cơ bản">Đề</a><a href="de-on-hk1/Toan6_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Cơ bản</b><small>Mã 144, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De5.pdf" download aria-label="Đề, Đề 5 · Cơ bản">Đề</a><a href="de-on-hk1/Toan6_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 134, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan6_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 125, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan6_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 184, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan6_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Chuẩn</b><small>Mã 346, 2 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De9.pdf" download aria-label="Đề, Đề 9 · Chuẩn">Đề</a><a href="de-on-hk1/Toan6_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Chuẩn</b><small>Mã 229, 2 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De10.pdf" download aria-label="Đề, Đề 10 · Chuẩn">Đề</a><a href="de-on-hk1/Toan6_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 11 · Nâng cao</b><small>Mã 124, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De11.pdf" download aria-label="Đề, Đề 11 · Nâng cao">Đề</a><a href="de-on-hk1/Toan6_De11_Dap-an.pdf" download aria-label="Đáp án, Đề 11 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 12 · Nâng cao</b><small>Mã 278, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan6_De12.pdf" download aria-label="Đề, Đề 12 · Nâng cao">Đề</a><a href="de-on-hk1/Toan6_De12_Dap-an.pdf" download aria-label="Đáp án, Đề 12 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-6">bộ 3 phiếu Toán 6 (phân số, số thập phân và phần trăm, đoạn thẳng và góc), có lời giải từng bước</a>.</p>
+    </section>
+    <section class="lop" id="lop-7">
+      <h2>Toán 7: 12 đề</h2>
+      <p class="muted">Chương I – V: Số hữu tỉ; Số thực; Góc và đường thẳng song song; Tam giác bằng nhau; Thu thập và biểu diễn dữ liệu.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan7_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề (PDF và Word, 4,1 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan7_De1.pdf" download aria-label="Đề, Đề 1 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan7_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan7_De1.docx" download aria-label="Đề Word, Đề 1 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan7_De1_Dap-an.docx" download aria-label="Đáp án Word, Đề 1 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 2 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan7_De2.pdf" download aria-label="Đề, Đề 2 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan7_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan7_De2.docx" download aria-label="Đề Word, Đề 2 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan7_De2_Dap-an.docx" download aria-label="Đáp án Word, Đề 2 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 101, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan7_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Cơ bản</b><small>Mã 337, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De4.pdf" download aria-label="Đề, Đề 4 · Cơ bản">Đề</a><a href="de-on-hk1/Toan7_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Cơ bản</b><small>Mã 102, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De5.pdf" download aria-label="Đề, Đề 5 · Cơ bản">Đề</a><a href="de-on-hk1/Toan7_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 160, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan7_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 378, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan7_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 201, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan7_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Chuẩn</b><small>Mã 240, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De9.pdf" download aria-label="Đề, Đề 9 · Chuẩn">Đề</a><a href="de-on-hk1/Toan7_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Chuẩn</b><small>Mã 273, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De10.pdf" download aria-label="Đề, Đề 10 · Chuẩn">Đề</a><a href="de-on-hk1/Toan7_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 11 · Nâng cao</b><small>Mã 112, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De11.pdf" download aria-label="Đề, Đề 11 · Nâng cao">Đề</a><a href="de-on-hk1/Toan7_De11_Dap-an.pdf" download aria-label="Đáp án, Đề 11 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 12 · Nâng cao</b><small>Mã 108, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan7_De12.pdf" download aria-label="Đề, Đề 12 · Nâng cao">Đề</a><a href="de-on-hk1/Toan7_De12_Dap-an.pdf" download aria-label="Đáp án, Đề 12 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-7">bộ 3 phiếu Toán 7 (tỉ lệ thức, đại lượng tỉ lệ, đa thức một biến), có lời giải từng bước</a>.</p>
+    </section>
+    <section class="lop" id="lop-8">
+      <h2>Toán 8: 12 đề</h2>
+      <p class="muted">Chương I – V: Đa thức; Hằng đẳng thức đáng nhớ và ứng dụng; Tứ giác; Định lí Thalès trong tam giác; Dữ liệu và biểu đồ.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan8_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề (PDF và Word, 2,5 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan8_De1.pdf" download aria-label="Đề, Đề 1 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan8_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan8_De1.docx" download aria-label="Đề Word, Đề 1 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan8_De1_Dap-an.docx" download aria-label="Đáp án Word, Đề 1 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 2 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan8_De2.pdf" download aria-label="Đề, Đề 2 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan8_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan8_De2.docx" download aria-label="Đề Word, Đề 2 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan8_De2_Dap-an.docx" download aria-label="Đáp án Word, Đề 2 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 101, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan8_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Cơ bản</b><small>Mã 386, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De4.pdf" download aria-label="Đề, Đề 4 · Cơ bản">Đề</a><a href="de-on-hk1/Toan8_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Cơ bản</b><small>Mã 137, 3 trang<span class="rong">, đáp án và lời giải 3 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De5.pdf" download aria-label="Đề, Đề 5 · Cơ bản">Đề</a><a href="de-on-hk1/Toan8_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 298, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan8_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 296, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan8_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 205, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan8_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Chuẩn</b><small>Mã 340, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De9.pdf" download aria-label="Đề, Đề 9 · Chuẩn">Đề</a><a href="de-on-hk1/Toan8_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Chuẩn</b><small>Mã 254, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De10.pdf" download aria-label="Đề, Đề 10 · Chuẩn">Đề</a><a href="de-on-hk1/Toan8_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 11 · Nâng cao</b><small>Mã 149, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De11.pdf" download aria-label="Đề, Đề 11 · Nâng cao">Đề</a><a href="de-on-hk1/Toan8_De11_Dap-an.pdf" download aria-label="Đáp án, Đề 11 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 12 · Nâng cao</b><small>Mã 367, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan8_De12.pdf" download aria-label="Đề, Đề 12 · Nâng cao">Đề</a><a href="de-on-hk1/Toan8_De12_Dap-an.pdf" download aria-label="Đáp án, Đề 12 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-8">bộ 3 phiếu Toán 8 (phân thức, phương trình bậc nhất, hàm số bậc nhất), có lời giải từng bước</a>.</p>
+    </section>
+    <section class="lop" id="lop-9">
+      <h2>Toán 9: 12 đề</h2>
+      <p class="muted">Chương I – V: Phương trình và hệ hai phương trình bậc nhất hai ẩn; Phương trình và bất phương trình bậc nhất một ẩn; Căn bậc hai và căn bậc ba; Hệ thức lượng trong tam giác vuông; Đường tròn.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan9_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề (PDF và Word, 2,6 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan9_De1.pdf" download aria-label="Đề, Đề 1 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan9_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan9_De1.docx" download aria-label="Đề Word, Đề 1 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan9_De1_Dap-an.docx" download aria-label="Đáp án Word, Đề 1 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 2 · Soạn riêng</b><small>2 trang<span class="rong">, đáp án và lời giải có biểu điểm</span></small></div><div class="tai w"><a href="de-on-hk1/Toan9_De2.pdf" download aria-label="Đề, Đề 2 · Soạn riêng">Đề</a><a href="de-on-hk1/Toan9_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Soạn riêng">Đáp án</a><a href="de-on-hk1/Toan9_De2.docx" download aria-label="Đề Word, Đề 2 · Soạn riêng">Đề Word</a><a href="de-on-hk1/Toan9_De2_Dap-an.docx" download aria-label="Đáp án Word, Đề 2 · Soạn riêng">Đáp án Word</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 101, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan9_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Cơ bản</b><small>Mã 264, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De4.pdf" download aria-label="Đề, Đề 4 · Cơ bản">Đề</a><a href="de-on-hk1/Toan9_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Cơ bản</b><small>Mã 138, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De5.pdf" download aria-label="Đề, Đề 5 · Cơ bản">Đề</a><a href="de-on-hk1/Toan9_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 143, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan9_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 158, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan9_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 267, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan9_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Chuẩn</b><small>Mã 174, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De9.pdf" download aria-label="Đề, Đề 9 · Chuẩn">Đề</a><a href="de-on-hk1/Toan9_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Chuẩn</b><small>Mã 223, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De10.pdf" download aria-label="Đề, Đề 10 · Chuẩn">Đề</a><a href="de-on-hk1/Toan9_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 11 · Nâng cao</b><small>Mã 399, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De11.pdf" download aria-label="Đề, Đề 11 · Nâng cao">Đề</a><a href="de-on-hk1/Toan9_De11_Dap-an.pdf" download aria-label="Đáp án, Đề 11 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 12 · Nâng cao</b><small>Mã 128, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan9_De12.pdf" download aria-label="Đề, Đề 12 · Nâng cao">Đề</a><a href="de-on-hk1/Toan9_De12_Dap-an.pdf" download aria-label="Đáp án, Đề 12 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>
+    </section>
+    <section class="lop" id="lop-10">
+      <h2>Toán 10: 10 đề</h2>
+      <p class="muted">Chương I – V: Mệnh đề và tập hợp; Bất phương trình và hệ bất phương trình bậc nhất hai ẩn; Hệ thức lượng trong tam giác; Vectơ; Các số đặc trưng của mẫu số liệu không ghép nhóm.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan10_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 1,4 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan10_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 296, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan10_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 222, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan10_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 156, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan10_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 200, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan10_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 300, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan10_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 120, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan10_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 315, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan10_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 105, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan10_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 268, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan10_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan10_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-10">bộ 3 phiếu Toán 10 (hàm số bậc hai, tam thức bậc hai, đường thẳng trong mặt phẳng tọa độ), có lời giải từng bước</a>.</p>
+    </section>
+    <section class="lop" id="lop-11">
+      <h2>Toán 11: 10 đề</h2>
+      <p class="muted">Chương I – V: Hàm số lượng giác và phương trình lượng giác; Dãy số, cấp số cộng và cấp số nhân; Các số đặc trưng của mẫu số liệu ghép nhóm; Quan hệ song song trong không gian; Giới hạn, hàm số liên tục.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan11_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề (PDF và Word, 2,1 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan11_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 249, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan11_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 148, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan11_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 130, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan11_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 308, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan11_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 103, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan11_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 311, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan11_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 251, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan11_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 117, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan11_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 347, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan11_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan11_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-11">bộ 3 phiếu Toán 11 (hàm số mũ và lôgarit, phương trình mũ và lôgarit, quan hệ vuông góc), có lời giải từng bước</a>.</p>
+    </section>
+    <section class="lop" id="lop-12">
+      <h2>Toán 12: 13 đề</h2>
+      <p class="muted">Chương I – III: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số; Vectơ và hệ trục toạ độ trong không gian; Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm.</p>
+      <p><a class="btnlink" href="de-on-hk1/Toan12_HK1_tron-bo.zip" download>Tải trọn bộ 13 đề (PDF và Word, 4,9 MB)</a></p>
+      <ul class="dsde">
+        <li><div><b>Đề 1 · Cơ bản</b><small>Mã 101, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De1.pdf" download aria-label="Đề, Đề 1 · Cơ bản">Đề</a><a href="de-on-hk1/Toan12_De1_Dap-an.pdf" download aria-label="Đáp án, Đề 1 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 2 · Cơ bản</b><small>Mã 161, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De2.pdf" download aria-label="Đề, Đề 2 · Cơ bản">Đề</a><a href="de-on-hk1/Toan12_De2_Dap-an.pdf" download aria-label="Đáp án, Đề 2 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 3 · Cơ bản</b><small>Mã 345, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De3.pdf" download aria-label="Đề, Đề 3 · Cơ bản">Đề</a><a href="de-on-hk1/Toan12_De3_Dap-an.pdf" download aria-label="Đáp án, Đề 3 · Cơ bản">Đáp án</a></div></li>
+        <li><div><b>Đề 4 · Chuẩn</b><small>Mã 266, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De4.pdf" download aria-label="Đề, Đề 4 · Chuẩn">Đề</a><a href="de-on-hk1/Toan12_De4_Dap-an.pdf" download aria-label="Đáp án, Đề 4 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 5 · Chuẩn</b><small>Mã 254, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De5.pdf" download aria-label="Đề, Đề 5 · Chuẩn">Đề</a><a href="de-on-hk1/Toan12_De5_Dap-an.pdf" download aria-label="Đáp án, Đề 5 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 6 · Chuẩn</b><small>Mã 328, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De6.pdf" download aria-label="Đề, Đề 6 · Chuẩn">Đề</a><a href="de-on-hk1/Toan12_De6_Dap-an.pdf" download aria-label="Đáp án, Đề 6 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 7 · Chuẩn</b><small>Mã 332, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De7.pdf" download aria-label="Đề, Đề 7 · Chuẩn">Đề</a><a href="de-on-hk1/Toan12_De7_Dap-an.pdf" download aria-label="Đáp án, Đề 7 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 8 · Chuẩn</b><small>Mã 245, 3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De8.pdf" download aria-label="Đề, Đề 8 · Chuẩn">Đề</a><a href="de-on-hk1/Toan12_De8_Dap-an.pdf" download aria-label="Đáp án, Đề 8 · Chuẩn">Đáp án</a></div></li>
+        <li><div><b>Đề 9 · Nâng cao</b><small>Mã 257, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De9.pdf" download aria-label="Đề, Đề 9 · Nâng cao">Đề</a><a href="de-on-hk1/Toan12_De9_Dap-an.pdf" download aria-label="Đáp án, Đề 9 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 10 · Nâng cao</b><small>Mã 156, 5 trang<span class="rong">, đáp án và lời giải 6 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De10.pdf" download aria-label="Đề, Đề 10 · Nâng cao">Đề</a><a href="de-on-hk1/Toan12_De10_Dap-an.pdf" download aria-label="Đáp án, Đề 10 · Nâng cao">Đáp án</a></div></li>
+        <li><div><b>Đề 11 · Ma trận THPT Quỳnh Lưu 1</b><small>Mã 101, 4 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De11.pdf" download aria-label="Đề, Đề 11 · Ma trận THPT Quỳnh Lưu 1">Đề</a><a href="de-on-hk1/Toan12_De11_Dap-an.pdf" download aria-label="Đáp án, Đề 11 · Ma trận THPT Quỳnh Lưu 1">Đáp án</a></div></li>
+        <li><div><b>Đề 12 · Ma trận THPT Quỳnh Lưu 1</b><small>Mã 117, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De12.pdf" download aria-label="Đề, Đề 12 · Ma trận THPT Quỳnh Lưu 1">Đề</a><a href="de-on-hk1/Toan12_De12_Dap-an.pdf" download aria-label="Đáp án, Đề 12 · Ma trận THPT Quỳnh Lưu 1">Đáp án</a></div></li>
+        <li><div><b>Đề 13 · Ma trận THPT Quỳnh Lưu 1</b><small>Mã 258, 4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-hk1/Toan12_De13.pdf" download aria-label="Đề, Đề 13 · Ma trận THPT Quỳnh Lưu 1">Đề</a><a href="de-on-hk1/Toan12_De13_Dap-an.pdf" download aria-label="Đáp án, Đề 13 · Ma trận THPT Quỳnh Lưu 1">Đáp án</a></div></li>
+      </ul>
+      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>
+    </section>
+    <script>
+    (function(){
+      var o=document.getElementById('chonLop');
+      function mo(g){
+        document.querySelectorAll('.lop').forEach(function(x){x.classList.toggle('mo',x.id==='lop-'+g)});
+        o.value=g;
+      }
+      function theoLink(){
+        var m=/^#lop-(\d+)$/.exec(location.hash);
+        if(m&&document.getElementById('lop-'+m[1]))mo(m[1]);
+        else if(location.hash==='#cau-truc'){var c=document.getElementById('cau-truc');if(c)c.open=true}
+      }
+      o.addEventListener('change',function(){mo(o.value);history.replaceState(null,'','#lop-'+o.value)});
+      addEventListener('hashchange',theoLink);
+      addEventListener('DOMContentLoaded',theoLink);
+      theoLink();
+    })();
+    </script>
+    <details class="ctde" id="cau-truc">
+      <summary>Cấu trúc đề và số đề từng lớp</summary>
       <div class="facts f4">
         <div class="fact"><b>Lớp 1 – 5</b><span>35 – 40 phút, 11 – 12 câu</span></div>
         <div class="fact"><b>Lớp 6 – 12</b><span>90 phút, 21 – 22 câu</span></div>
@@ -229,362 +493,9 @@ ul.plain li{max-width:66ch}
         </tbody>
       </table></div>
       <p class="note">Các đề cùng lớp được chọn để ít trùng dạng câu. Đề Nâng cao có câu mở rộng ngoài sách, đáp án có ghi chú. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp, Cuối kì I rồi đổi mã đề.</p>
-    </section>
-    <section id="lop-1">
-      <h2>Lớp 1</h2>
-      <p class="muted">Chủ đề: Các số từ 0 đến 10; Làm quen với một số hình phẳng; Phép cộng, phép trừ trong phạm vi 10; Làm quen với một số hình khối; Ôn tập học kì 1.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan1_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 1 (PDF và Word, 1,9 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 102, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 103, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 104, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 105, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 106, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 107, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 108, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 109, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 110, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan1_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan1_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-    </section>
-    <section id="lop-2">
-      <h2>Lớp 2</h2>
-      <p class="muted">Chủ đề: Ôn tập và bổ sung; Phép cộng, phép trừ trong phạm vi 20; Làm quen với khối lượng, dung tích; Phép cộng, phép trừ (có nhớ) trong phạm vi 100; Làm quen với hình phẳng; Ngày – giờ, giờ – phút, ngày – tháng.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan2_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 2 (PDF và Word, 1,2 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 102, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 103, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 104, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 105, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 106, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 107, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 108, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 109, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 110, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan2_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan2_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-    </section>
-    <section id="lop-3">
-      <h2>Lớp 3</h2>
-      <p class="muted">Chủ đề: Ôn tập và bổ sung; Bảng nhân, bảng chia; Làm quen với hình phẳng, hình khối; Phép nhân, phép chia trong phạm vi 100; Một số đơn vị đo độ dài, khối lượng, dung tích, nhiệt độ; Phép nhân, phép chia trong phạm vi 1000.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan3_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 3 (PDF và Word, 0,9 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 102, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 103, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 104, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 105, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 106, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 107, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 108, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 109, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 110, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan3_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan3_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-    </section>
-    <section id="lop-4">
-      <h2>Lớp 4</h2>
-      <p class="muted">Chủ đề: Ôn tập và bổ sung; Góc và đơn vị đo góc; Số có nhiều chữ số; Một số đơn vị đo đại lượng; Phép cộng và phép trừ; Đường thẳng vuông góc, đường thẳng song song.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan4_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 4 (PDF và Word, 1,0 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 102, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 103, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 104, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 105, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 106, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 107, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 108, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 109, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 110, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan4_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan4_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-    </section>
-    <section id="lop-5">
-      <h2>Lớp 5</h2>
-      <p class="muted">Chủ đề: Ôn tập và bổ sung; Số thập phân; Một số đơn vị đo diện tích; Các phép tính với số thập phân; Một số hình phẳng, chu vi và diện tích.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan5_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 5 (PDF và Word, 1,1 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 102, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 103, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 104, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 105, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 106, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 107, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 108, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 109, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 110, đề 2 trang, đáp án và lời giải 2 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan5_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan5_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-    </section>
-    <section id="lop-6">
-      <h2>Lớp 6</h2>
-      <p class="muted">Chương I – V: Tập hợp các số tự nhiên; Tính chia hết; Số nguyên; Hình phẳng trong thực tiễn; Tính đối xứng của hình phẳng.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan6_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề lớp 6 (PDF và Word, 1,5 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De1.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan6_De1.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan6_De1_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan6_De1_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 2</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De2.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan6_De2.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan6_De2_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan6_De2_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 101, đề 2 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Cơ bản</b><p>Mã đề 249, đề 2 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Cơ bản</b><p>Mã đề 144, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 134, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 125, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 184, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Chuẩn</b><p>Mã đề 346, đề 2 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Chuẩn</b><p>Mã đề 229, đề 2 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 11 · Nâng cao</b><p>Mã đề 124, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De11.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De11_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 12 · Nâng cao</b><p>Mã đề 278, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan6_De12.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan6_De12_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-6">bộ 3 phiếu Toán 6 (phân số, số thập phân và phần trăm, đoạn thẳng và góc), có lời giải từng bước</a>.</p>
-    </section>
-    <section id="lop-7">
-      <h2>Lớp 7</h2>
-      <p class="muted">Chương I – V: Số hữu tỉ; Số thực; Góc và đường thẳng song song; Tam giác bằng nhau; Thu thập và biểu diễn dữ liệu.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan7_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề lớp 7 (PDF và Word, 4,1 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De1.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan7_De1.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan7_De1_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan7_De1_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 2</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De2.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan7_De2.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan7_De2_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan7_De2_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 101, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Cơ bản</b><p>Mã đề 337, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Cơ bản</b><p>Mã đề 102, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 160, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 378, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 201, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Chuẩn</b><p>Mã đề 240, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Chuẩn</b><p>Mã đề 273, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 11 · Nâng cao</b><p>Mã đề 112, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De11.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De11_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 12 · Nâng cao</b><p>Mã đề 108, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan7_De12.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan7_De12_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-7">bộ 3 phiếu Toán 7 (tỉ lệ thức, đại lượng tỉ lệ, đa thức một biến), có lời giải từng bước</a>.</p>
-    </section>
-    <section id="lop-8">
-      <h2>Lớp 8</h2>
-      <p class="muted">Chương I – V: Đa thức; Hằng đẳng thức đáng nhớ và ứng dụng; Tứ giác; Định lí Thalès trong tam giác; Dữ liệu và biểu đồ.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan8_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề lớp 8 (PDF và Word, 2,5 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De1.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan8_De1.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan8_De1_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan8_De1_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 2</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De2.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan8_De2.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan8_De2_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan8_De2_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 101, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Cơ bản</b><p>Mã đề 386, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Cơ bản</b><p>Mã đề 137, đề 3 trang, đáp án và lời giải 3 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 298, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 296, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 205, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Chuẩn</b><p>Mã đề 340, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Chuẩn</b><p>Mã đề 254, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 11 · Nâng cao</b><p>Mã đề 149, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De11.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De11_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 12 · Nâng cao</b><p>Mã đề 367, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan8_De12.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan8_De12_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-8">bộ 3 phiếu Toán 8 (phân thức, phương trình bậc nhất, hàm số bậc nhất), có lời giải từng bước</a>.</p>
-    </section>
-    <section id="lop-9">
-      <h2>Lớp 9</h2>
-      <p class="muted">Chương I – V: Phương trình và hệ hai phương trình bậc nhất hai ẩn; Phương trình và bất phương trình bậc nhất một ẩn; Căn bậc hai và căn bậc ba; Hệ thức lượng trong tam giác vuông; Đường tròn.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan9_HK1_tron-bo.zip" download>Tải trọn bộ 12 đề lớp 9 (PDF và Word, 2,6 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De1.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan9_De1.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan9_De1_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan9_De1_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 2</b><p>Soạn riêng, đề 2 trang, đáp án và lời giải chi tiết có biểu điểm.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De2.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-hk1/Toan9_De2.docx" download>Đề Word</a><br><a class="btnlink" href="de-on-hk1/Toan9_De2_Dap-an.pdf" download>Đáp án PDF</a><a class="btnlink alt" href="de-on-hk1/Toan9_De2_Dap-an.docx" download>Đáp án Word</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 101, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Cơ bản</b><p>Mã đề 264, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Cơ bản</b><p>Mã đề 138, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 143, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 158, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 267, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Chuẩn</b><p>Mã đề 174, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Chuẩn</b><p>Mã đề 223, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 11 · Nâng cao</b><p>Mã đề 399, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De11.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De11_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 12 · Nâng cao</b><p>Mã đề 128, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan9_De12.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan9_De12_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn thi vào 10: <a href="ban-phieu.html#toan-9">bộ 3 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng bước</a>.</p>
-    </section>
-    <section id="lop-10">
-      <h2>Lớp 10</h2>
-      <p class="muted">Chương I – V: Mệnh đề và tập hợp; Bất phương trình và hệ bất phương trình bậc nhất hai ẩn; Hệ thức lượng trong tam giác; Vectơ; Các số đặc trưng của mẫu số liệu không ghép nhóm.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan10_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 10 (PDF và Word, 1,4 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 296, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 222, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 156, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 200, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 300, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 120, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 315, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 105, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 268, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan10_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan10_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-10">bộ 3 phiếu Toán 10 (hàm số bậc hai, tam thức bậc hai, đường thẳng trong mặt phẳng tọa độ), có lời giải từng bước</a>.</p>
-    </section>
-    <section id="lop-11">
-      <h2>Lớp 11</h2>
-      <p class="muted">Chương I – V: Hàm số lượng giác và phương trình lượng giác; Dãy số, cấp số cộng và cấp số nhân; Các số đặc trưng của mẫu số liệu ghép nhóm; Quan hệ song song trong không gian; Giới hạn, hàm số liên tục.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan11_HK1_tron-bo.zip" download>Tải trọn bộ 10 đề lớp 11 (PDF và Word, 2,1 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 249, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 148, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 130, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 308, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 103, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 311, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 251, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 117, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 347, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan11_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan11_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn học kỳ II: <a href="ban-phieu.html#toan-11">bộ 3 phiếu Toán 11 (hàm số mũ và lôgarit, phương trình mũ và lôgarit, quan hệ vuông góc), có lời giải từng bước</a>.</p>
-    </section>
-    <section id="lop-12">
-      <h2>Lớp 12</h2>
-      <p class="muted">Chương I – III: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số; Vectơ và hệ trục toạ độ trong không gian; Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm.</p>
-      <p><a class="btnlink" href="de-on-hk1/Toan12_HK1_tron-bo.zip" download>Tải trọn bộ 13 đề lớp 12 (PDF và Word, 4,9 MB)</a></p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1 · Cơ bản</b><p>Mã đề 101, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2 · Cơ bản</b><p>Mã đề 161, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3 · Cơ bản</b><p>Mã đề 345, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4 · Chuẩn</b><p>Mã đề 266, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 5 · Chuẩn</b><p>Mã đề 254, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6 · Chuẩn</b><p>Mã đề 328, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7 · Chuẩn</b><p>Mã đề 332, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8 · Chuẩn</b><p>Mã đề 245, đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9 · Nâng cao</b><p>Mã đề 257, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10 · Nâng cao</b><p>Mã đề 156, đề 5 trang, đáp án và lời giải 6 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 11 · Ma trận THPT Quỳnh Lưu 1</b><p>Mã đề 101, đề 4 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De11.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De11_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 12 · Ma trận THPT Quỳnh Lưu 1</b><p>Mã đề 117, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De12.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De12_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 13 · Ma trận THPT Quỳnh Lưu 1</b><p>Mã đề 258, đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-hk1/Toan12_De13.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-hk1/Toan12_De13_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
-      <p class="note">Ôn thi tốt nghiệp: <a href="ban-phieu.html#toan-12">bộ 3 phiếu Toán 12 (hàm số, tích phân, xác suất), có lời giải từng bước</a>.</p>
-    </section>
+    </details>
 
-    <p class="stamp">Cập nhật: 24/12/2026</p>
+    <p class="stamp">Cập nhật: 26/12/2026</p>
   </main>
 <!--SITEFOOT-->
 <footer class="sitefoot">
