@@ -212,12 +212,12 @@ N11('k3-mean',3,'TH',r=>{
     sol:`x̄ = ${fr(D.f.map((x,i)=>`${x}·${fmt(D.lo(i)+D.h/2)}`).join(' + '),D.n)} ≈ ${fmt(m)}.`,chk:()=>Math.abs(m-meanOf(D))<0.0051});
 });
 TLN11('t3-mode',3,'VD',r=>{
-  const D=grpData(r),M=modeOf(D),ans=r2(M.v);
-  return{kind:'tln',stem:`${grpStem(D)}Tìm mốt của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
-    sol:`Nhóm chứa mốt: ${D.label(M.p)}. ${I('M')}${sub('o')} = ${D.lo(M.p)} + ${fr(`${D.f[M.p]} − ${M.p?D.f[M.p-1]:0}`,`(${D.f[M.p]} − ${M.p?D.f[M.p-1]:0}) + (${D.f[M.p]} − ${M.p<4?D.f[M.p+1]:0})`)}·${D.h} ≈ ${fmt(ans)}.`,chk:()=>Math.abs(ans-M.v)<0.0051};
+  const D=grpData(r),M=modeOf(D),[ans,lt,ss]=lam4(M.v,2,1);
+  return{kind:'tln',stem:`${grpStem(D)}Tìm mốt của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến ${lt}).`,ans,unit:'',
+    sol:`Nhóm chứa mốt: ${D.label(M.p)}. ${I('M')}${sub('o')} = ${D.lo(M.p)} + ${fr(`${D.f[M.p]} − ${M.p?D.f[M.p-1]:0}`,`(${D.f[M.p]} − ${M.p?D.f[M.p-1]:0}) + (${D.f[M.p]} − ${M.p<4?D.f[M.p+1]:0})`)}·${D.h} ≈ ${fmt(ans)}.`,chk:()=>Math.abs(ans-M.v)<ss};
 });
 TLN11('t3-med',3,'VD',r=>{
-  const D=grpData(r),w=r.pick([['trung vị','M<sub>e</sub>',D.n/2],['tứ phân vị thứ nhất','Q<sub>1</sub>',D.n/4],['tứ phân vị thứ ba','Q<sub>3</sub>',3*D.n/4]]),v=quantile(D,w[2]),ans=r2(v),{i,before}=cumIdx(D,w[2]);
-  return{kind:'tln',stem:`${grpStem(D)}Tìm ${w[0]} của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
-    sol:`n = ${D.n}; nhóm chứa ${w[0]} là ${D.label(i)}. ${w[1]} = ${D.lo(i)} + ${fr(`${fmt(w[2])} − ${before}`,D.f[i])}·${D.h} ≈ ${fmt(ans)}.`,chk:()=>Math.abs(ans-v)<0.0051};
+  const D=grpData(r),w=r.pick([['trung vị','M<sub>e</sub>',D.n/2],['tứ phân vị thứ nhất','Q<sub>1</sub>',D.n/4],['tứ phân vị thứ ba','Q<sub>3</sub>',3*D.n/4]]),v=quantile(D,w[2]),[ans,lt,ss]=lam4(v,2,1),{i,before}=cumIdx(D,w[2]);
+  return{kind:'tln',stem:`${grpStem(D)}Tìm ${w[0]} của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến ${lt}).`,ans,unit:'',
+    sol:`n = ${D.n}; nhóm chứa ${w[0]} là ${D.label(i)}. ${w[1]} = ${D.lo(i)} + ${fr(`${fmt(w[2])} − ${before}`,D.f[i])}·${D.h} ≈ ${fmt(ans)}.`,chk:()=>Math.abs(ans-v)<ss};
 });

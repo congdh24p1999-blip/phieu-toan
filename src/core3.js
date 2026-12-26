@@ -219,15 +219,19 @@ let ALLOW_EXT=false,CUR_DIFF='chuan';
 const extOK=()=>ALLOW_EXT||CUR_DIFF==='nang_cao';
 /* Đề ôn thi tốt nghiệp: gom mẫu câu của nhiều lớp, gán mã chủ đề của BLUEPRINT['12tn'] */
 const MIX_CACHE={};
-/* Đề kiểm tra Toán 12 theo cấu trúc đề tốt nghiệp (12 + 4 đúng/sai + 6 trả lời ngắn, kể cả ma trận trường kiểu này):
+/* Đề kiểm tra Toán 10, 11, 12 theo cấu trúc đề tốt nghiệp (12 + 4 đúng/sai + 6 trả lời ngắn, kể cả ma trận trường kiểu này):
    phiếu trả lời có 4 ô cho mỗi câu Phần III nên đáp số cũng không quá 4 kí tự. */
-const oBon=bp=>!!bp.tn||(bp.mon==='Toán 12'&&(bp.sk===structKey(STRUCTS.tn)||!!(bp.mx&&bp.mx.phan)));
+const oBon=bp=>!!bp.tn||(/^Toán 1[012]$/.test(bp.mon)&&(bp.sk===structKey(STRUCTS.tn)||!!(bp.mx&&bp.mx.phan)));
 /* O4 bật trong lúc sinh câu cho các đề đó: dạng có đáp số hầu như luôn dài thì hỏi làm tròn thô hơn (f4O: số chữ số thập phân) */
 let O4=false;
 const f4O=(k,k4)=>O4?k4:k,LTRON=['hàng đơn vị','hàng phần mười','hàng phần trăm'],tronK=(v,k)=>Math.round(v*10**k+1e-9)/10**k;
+/* Như f4O nhưng chỉ làm tròn thô hơn khi đáp số k chữ số thập phân dài quá 4 kí tự và làm tròn thô không rơi vào giữa hai giá trị.
+   Trả về [đáp số, chữ trong đề bài, sai số cho phép khi tự kiểm]. */
+const lam4=(v,k,k4)=>{const a=Math.round(v*10**k)/10**k,x=Math.abs(v)*10**k4,tho=O4&&fmtAns(a).length>4&&Math.abs(x-Math.floor(x)-.5)>=.03;
+  return tho?[tronK(v,k4),LTRON[k4],.51/10**k4]:[a,LTRON[k],.51/10**k]};
 /* Sinh câu trả lời ngắn vừa 4 ô: gen(k) sinh lại với hạt giống thứ k, k = −1 là lần đầu */
 function genO4(bp,gen){
-  O4=bp.mon==='Toán 12'&&!bp.tn;
+  O4=!bp.tn;
   try{let q=gen(-1);for(let k=0;k<40&&fmtAns(q.ans).length>4;k++)q=gen(k);return q}finally{O4=false}
 }
 /* dạng trả lời ngắn hầu như luôn có đáp án dài quá 4 kí tự: không dùng trong đề ôn thi tốt nghiệp */
@@ -326,15 +330,20 @@ const DIFFS_TN={
   chuan:{name:'Chuẩn',nb:6,ds:['TH','TH','TH','VD'],tln:['TH','VD','VD','VD','VD','VDC'],tl:[]},
   nang_cao:{name:'Nâng cao',nb:4,ds:['TH','VD','VD','VD'],tln:['VD','VD','VD','VD','VDC','VDC'],tl:[]}
 };
-/* Đề kiểm tra Toán 12 theo cấu trúc đề tốt nghiệp (không tự luận), tính theo điểm:
+/* Đề kiểm tra Toán 10, 11, 12 theo cấu trúc đề tốt nghiệp (không tự luận), tính theo điểm:
    Cơ bản 45% Biết – 40% Hiểu – 15% Vận dụng; Chuẩn 40 – 30 – 30 như mẫu ma trận Công văn 7991; Nâng cao như DIFFS11.
-   tln của 12gk2 xen kẽ vì Chương IV chỉ có 3 dạng thông hiểu cho 4 câu. */
+   Thứ tự mức ở phần III đặt theo từng kì để mỗi câu rơi vào chương có nhiều dạng đúng mức (12gk2: Chương IV chỉ có 3 dạng thông hiểu cho 4 câu).
+   10gk1 mức Chuẩn: Chương I, III chỉ có 2 dạng trả lời ngắn vận dụng nên 1 điểm vận dụng chuyển sang câu đúng/sai, để các mã đề không ra cùng dạng. */
 const TLN12CB=['TH','TH','VD','TH','VD','VD'],DIFFS12TN={
-  co_ban:{...DIFFS11.co_ban,nb:10,tln:{'12gk1':TLN12CB,'12ck1':TLN12CB,'12gk2':['TH','VD','TH','VD','TH','VD'],'12ck2':TLN12CB}},
+  co_ban:{...DIFFS11.co_ban,nb:10,tln:{'10gk1':['TH','VD','TH','VD','TH','VD'],'10ck1':['TH','VD','TH','TH','VD','VD'],'10gk2':TLN12CB,'10ck2':['TH','VD','TH','VD','TH','VD'],
+    '11gk1':['TH','TH','VD','VD','TH','VD'],'11ck1':['TH','VD','VD','TH','VD','TH'],'11gk2':TLN12CB,'11ck2':['TH','TH','VD','VD','TH','VD'],
+    '12gk1':TLN12CB,'12ck1':TLN12CB,'12gk2':['TH','VD','TH','VD','TH','VD'],'12ck2':TLN12CB}},
   chuan:{...DIFFS11.chuan,nb:8,tln:Array(6).fill('VD')},
   nang_cao:DIFFS11.nang_cao
 };
-const dOf=(term,diff,bp)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];if(bp&&!bp.mx&&oBon(bp))return DIFFS12TN[diff];return b.grade===8&&!b.d11?DIFFS[diff]:DIFFS11[diff]};
+/* 11ck1: Chương II không có câu đúng/sai nhận biết nên hai câu nhận biết đặt ở Chương I, IV */
+const RIENG12TN={chuan10gk1:{ds:['NB','VD','TH','NB'],tln:['VD','TH','VD','VD','TH','VD']},co_ban11ck1:{ds:['NB','TH','NB','TH']},chuan11ck1:{ds:['NB','TH','NB','TH']}};
+const dOf=(term,diff,bp)=>{const b=BLUEPRINT[term];if(b.tn)return DIFFS_TN[diff];if(bp&&!bp.mx&&oBon(bp)&&!(DE_BO&&DE_BO.cu))return{...DIFFS12TN[diff],...RIENG12TN[diff+term]};return b.grade===8&&!b.d11?DIFFS[diff]:DIFFS11[diff]};
 /* Gán mức cho 12 câu phần I: nb câu nhận biết, còn lại thông hiểu; câu thông hiểu ưu tiên cuối mỗi nhóm chương. */
 function nlcLevels(chs,nb){
   const size={},idx=[];
@@ -365,7 +374,9 @@ function relabelDeep(v,shift,L){
 /* Bộ nhiều đề ra cùng lúc (tools/xuat-de-on.js): DE_BO={seen:{nhóm dạng: số lần đã dùng ở các đề trước của bộ}}.
    Khi có DE_BO: mỗi câu ưu tiên dạng ít dùng nhất trong bộ; trong phần I, II, III các mức nhận thức được đổi chỗ giữa
    các câu (số câu mỗi mức của đề giữ nguyên) để câu ở chương chỉ có một dạng đúng mức không phải lặp lại ở mọi đề.
-   Trang tạo đề không đặt DE_BO nên mã đề trên trang vẫn ra đúng đề như trước. */
+   Trang tạo đề không đặt DE_BO nên mã đề trên trang vẫn ra đúng đề như trước.
+   DE_BO.cu: bộ đề lớp 10 – 12 đã phát hành trước 24/12/2026 giữ nguyên câu và mức độ (DIFFS11); chỉ câu trả lời ngắn có đáp số
+   dài quá 4 kí tự mới sinh lại, để đề và đáp án thầy cô đã in không lệch với bản trên trang. */
 let DE_BO=null;
 const deBoN=t=>DE_BO&&DE_BO.seen[t.grp]||0;
 /* sl: [{key, pred}] từng câu của một phần; lv: mức từng câu. Trả về mức đã đổi chỗ (leo đồi, đổi từng cặp). */
@@ -446,7 +457,8 @@ function buildExam(term,base,diff,st){
       const X=a?'|qa'+a:'';
       rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd}|${t.id}${X}${S}`);
       /* đề theo cấu trúc tốt nghiệp: đáp án trả lời ngắn ghi không quá 4 kí tự (kể cả dấu − và dấu phẩy) */
-      if(kind==='tln'&&oBon(bp))q=genO4(bp,k=>t.gen(k<0?rg:new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`)));
+      if(kind==='tln'&&oBon(bp)){const g4=()=>genO4(bp,k=>t.gen(k<0?rg:new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd+1}|${t.id}|re${k}${X}${S}`)));
+        if(DE_BO&&DE_BO.cu){q=t.gen(rg);if(fmtAns(q.ans).length>4){rg=new RNG(`gen|${term}|${base}|${diff}|${kind}|${sd}|${t.id}${X}${S}`);q=g4()}}else q=g4()}
       else q=t.gen(rg);
       qa=qaOf(kind,q);if(!qa.bad)break;
     }

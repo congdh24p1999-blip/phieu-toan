@@ -116,7 +116,7 @@ TL12b('tl12-18-draw',6,'VD','b',[18],r=>{
 });
 
 /* ===================== Bài 19: Công thức xác suất toàn phần và Bayes ===================== */
-const pct=v=>fmt(Math.round(v*1e4)/1e4);
+const pct=v=>fmtAns(Math.round(v*1e4)/1e4);
 N12b('k12-19-formula',6,'NB',[19],r=>{
   const ask=r.chance(.5);
   if(ask)return mkTxt(r,{stem:`Cho hai biến cố ${I('A')}, ${I('B')} với 0 < ${PA(I('A'))} < 1. Công thức xác suất toàn phần là`,correct:`${PA(I('B'))} = ${PA(I('A'))}·${PAB(I('B'),I('A'))} + ${PA(Ab)}·${PAB(I('B'),Ab)}`,

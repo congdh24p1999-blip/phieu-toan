@@ -54,7 +54,7 @@ b.close()`,src,dst]);
     const plan=DF.map((diff,i)=>({diff,code:MA[g].split(',')[i],st:g<6?'':g>=10?'tn':'chuan'}));
     if(EXTRA[g])EXTRA[g][1].split(',').forEach(code=>plan.push({diff:'chuan',code,st:EXTRA[g][0],mx:EXTRA[g][0]}));
     for(let i=0;i<plan.length;i++){const {diff,code,st,mx}=plan[i],so=(HAND[g]||0)+i+1,f=`Toan${g}_De${so}`;
-      await pg.evaluate(s=>{DE_BO=s?{seen:s}:null},mx?null:seen);/* đề theo ma trận trường ra như trên trang */
+      await pg.evaluate(s=>{DE_BO=s?{seen:s,cu:true}:null},mx?null:seen);/* đề theo ma trận trường ra như trên trang */
       await setRadio(pg,'diff',diff);if(st)await pg.selectOption('#struct',st);await pg.waitForTimeout(150);
       await pg.fill('#code',code);await pg.waitForTimeout(250);await pg.evaluate(()=>update());await pg.waitForTimeout(100);
       const info=await pg.evaluate(()=>{const sh=document.querySelector('#examOut .sheet'),t=sh.innerText;

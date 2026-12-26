@@ -151,8 +151,8 @@ DS10('ds10-6-tri',3,'TH',[6],r=>{
     {t:`Bán kính đường tròn ngoại tiếp tam giác ${I('ABC')} bằng ${Rh}.`,f:`Bán kính đường tròn ngoại tiếp tam giác ${I('ABC')} bằng ${fr(a,2)}.`,why:`R = ${fr('BC','2 sin A')} = ${fr(a,rt(3))} = ${Rh}.`}],chk:()=>cB[0]!==0});
 });
 TLN10('t10-6-dist',3,'VD',[6],r=>{
-  const d=r.int(4,20)*10,A=r.int(45,80),B=r.int(40,75),C=180-A-B,AC=d*Math.sin(B*RAD10)/Math.sin(C*RAD10),v=Math.round(AC*10)/10;
-  return{kind:'tln',stem:`Để đo khoảng cách từ điểm ${I('A')} trên bờ sông đến một cái cây ${I('C')} ở bờ bên kia, người ta chọn điểm ${I('B')} cùng ở bờ với ${I('A')} sao cho ${I('AB')} = ${d} m, đo được góc ${I('BAC')} = ${A}${DEG} và góc ${I('ABC')} = ${B}${DEG}. Tính khoảng cách ${I('AC')} (đơn vị: mét, làm tròn kết quả đến hàng phần mười).`,ans:v,unit:'m',
+  const d=r.int(4,20)*10,A=r.int(45,80),B=r.int(40,75),C=180-A-B,AC=d*Math.sin(B*RAD10)/Math.sin(C*RAD10),[v,lt]=lam4(AC,1,0);
+  return{kind:'tln',stem:`Để đo khoảng cách từ điểm ${I('A')} trên bờ sông đến một cái cây ${I('C')} ở bờ bên kia, người ta chọn điểm ${I('B')} cùng ở bờ với ${I('A')} sao cho ${I('AB')} = ${d} m, đo được góc ${I('BAC')} = ${A}${DEG} và góc ${I('ABC')} = ${B}${DEG}. Tính khoảng cách ${I('AC')} (đơn vị: mét, làm tròn kết quả đến ${lt}).`,ans:v,unit:'m',
     sol:`Góc C = 180° − ${A}° − ${B}° = ${C}°. Theo định lí sin: AC = ${fr(`AB · sin B`,'sin C')} = ${fr(`${d} · sin ${B}°`,`sin ${C}°`)} ≈ ${fmt(v)} (m).`,chk:()=>C>0};
 });
 TLN10('t10-6-cos',3,'VD',[6],r=>{

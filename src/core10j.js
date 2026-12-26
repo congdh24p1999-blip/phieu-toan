@@ -174,9 +174,9 @@ TLN10i('t10j-18-meet','VD',[18],r=>{
   for(;;){const d=r.pick([40,50,60]),L=r.pick([150,200,250]),k=r.pick([2,3]),vw=r.pick([4,5]),BH=Math.sqrt(L*L-d*d);
     /* C cách H một đoạn x về phía B (x có dấu): BC = BH − x, AC = √(d² + x²); k·AC = BC */
     const A=k*k-1,B=2*BH,C=k*k*d*d-BH*BH,D=B*B-4*A*C;if(D<0)continue;const xs=[(-B+Math.sqrt(D))/(2*A),(-B-Math.sqrt(D))/(2*A)].filter(x=>x<=BH);if(!xs.length)continue;
-    const x=Math.max(...xs),BC=BH-x;if(x<0)continue;
-    return{kind:'tln',stem:`Bạn Minh đứng tại vị trí ${I('A')} cách lề một con đường thẳng ${d} m. Khi thấy bạn Hùng đạp xe trên lề đường tới vị trí ${I('B')} cách mình ${L} m thì Minh bắt đầu đi bộ thẳng ra lề đường để đón Hùng. Vận tốc đi bộ của Minh là ${vw} km/h, vận tốc xe đạp của Hùng là ${k*vw} km/h. Hai bạn gặp nhau tại vị trí ${I('C')} trên lề đường mà không ai phải chờ ai. Biết ${I('C')} nằm giữa ${I('B')} và chân đường vuông góc ${I('H')} kẻ từ ${I('A')}; tính khoảng cách ${I('BC')} (đơn vị: mét, làm tròn kết quả đến hàng phần mười).`,ans:r1(BC),unit:'m',
-      sol:`BH = ${rt(`${L}² − ${d}²`)} ≈ ${fmt(r1(BH))} m. Đặt HC = x thì BC = BH − x, AC = ${rt(`${d}² + x²`)}. Thời gian bằng nhau: ${fr('AC',vw)} = ${fr('BC',k*vw)} ⇔ ${k}${rt(`${d}² + x²`)} = BH − x. Bình phương, giải phương trình bậc hai được x ≈ ${fmt(r1(x))}, nên BC ≈ ${fmt(r1(BC))} m.`,chk:()=>x>=0&&near(k*Math.hypot(d,x),BC,1e-6)}}
+    const x=Math.max(...xs),BC=BH-x;if(x<0)continue;const [ans,lt]=lam4(BC,1,0);
+    return{kind:'tln',stem:`Bạn Minh đứng tại vị trí ${I('A')} cách lề một con đường thẳng ${d} m. Khi thấy bạn Hùng đạp xe trên lề đường tới vị trí ${I('B')} cách mình ${L} m thì Minh bắt đầu đi bộ thẳng ra lề đường để đón Hùng. Vận tốc đi bộ của Minh là ${vw} km/h, vận tốc xe đạp của Hùng là ${k*vw} km/h. Hai bạn gặp nhau tại vị trí ${I('C')} trên lề đường mà không ai phải chờ ai. Biết ${I('C')} nằm giữa ${I('B')} và chân đường vuông góc ${I('H')} kẻ từ ${I('A')}; tính khoảng cách ${I('BC')} (đơn vị: mét, làm tròn kết quả đến ${lt}).`,ans,unit:'m',
+      sol:`BH = ${rt(`${L}² − ${d}²`)} ≈ ${fmt(r1(BH))} m. Đặt HC = x thì BC = BH − x, AC = ${rt(`${d}² + x²`)}. Thời gian bằng nhau: ${fr('AC',vw)} = ${fr('BC',k*vw)} ⇔ ${k}${rt(`${d}² + x²`)} = BH − x. Bình phương, giải phương trình bậc hai được x ≈ ${fmt(r1(x))}, nên BC ≈ ${fmt(ans)} m.`,chk:()=>x>=0&&near(k*Math.hypot(d,x),BC,1e-6)}}
 });
 
 /* ======================= Bài 19: Phương trình đường thẳng ======================= */

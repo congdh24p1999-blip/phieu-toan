@@ -114,7 +114,7 @@ TLN11b('t11-8-two',8,'VD',r=>{
   const val=[p*(1-q)+(1-p)*q,1-(1-p)*(1-q),(1-p)*(1-q)][f],txt=['đúng một máy hoạt động tốt','có ít nhất một máy hoạt động tốt','cả hai máy đều gặp sự cố'][f];
   const v=Math.round(val*10000)/10000;
   return{kind:'tln',stem:`Hai máy hoạt động độc lập với nhau. Xác suất để máy thứ nhất, máy thứ hai hoạt động tốt trong một ngày lần lượt là ${fmt(p)} và ${fmt(q)}. Tính xác suất để trong một ngày ${txt} (viết kết quả dưới dạng số thập phân).`,ans:v,unit:'',
-    sol:f===0?`P = ${fmt(p)}·${fmt(Math.round((1-q)*100)/100)} + ${fmt(Math.round((1-p)*100)/100)}·${fmt(q)} = ${fmt(v)}.`:f===1?`Biến cố đối là “cả hai máy gặp sự cố”, có xác suất ${fmt(Math.round((1-p)*100)/100)}·${fmt(Math.round((1-q)*100)/100)}. Vậy P = 1 − ${fmt(Math.round((1-p)*(1-q)*10000)/10000)} = ${fmt(v)}.`:`P = ${fmt(Math.round((1-p)*100)/100)}·${fmt(Math.round((1-q)*100)/100)} = ${fmt(v)}.`};
+    sol:f===0?`P = ${fmt(p)}·${fmt(Math.round((1-q)*100)/100)} + ${fmt(Math.round((1-p)*100)/100)}·${fmt(q)} = ${fmtAns(v)}.`:f===1?`Biến cố đối là “cả hai máy gặp sự cố”, có xác suất ${fmt(Math.round((1-p)*100)/100)}·${fmt(Math.round((1-q)*100)/100)}. Vậy P = 1 − ${fmtAns(Math.round((1-p)*(1-q)*10000)/10000)} = ${fmtAns(v)}.`:`P = ${fmt(Math.round((1-p)*100)/100)}·${fmt(Math.round((1-q)*100)/100)} = ${fmtAns(v)}.`};
 });
 /* ---------- Chương IX ---------- */
 TLN11b('t11-9-par',9,'VD',r=>{

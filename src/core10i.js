@@ -487,8 +487,10 @@ N10i('k10i-12-sqrt','NB',[12],r=>{
 });
 TLN10i('t10i-12-perim','VD',[12],r=>{
   const x=r.int(20,80),dx=r.pick([0.1,0.2,0.5]),y=r.int(10,40),dy=r.pick([0.1,0.2,0.3]),t=r.chance(.5);
-  if(t)return{kind:'tln',stem:`Một mảnh vườn hình chữ nhật có chiều dài ${x} m ± ${fmt(dx)} m và chiều rộng ${y} m ± ${fmt(dy)} m. Sai số tuyệt đối của chu vi mảnh vườn (tính theo các số đo trên) không vượt quá bao nhiêu mét?`,ans:r2(2*(dx+dy)),unit:'m',
-    sol:`Chu vi P = 2(x + y); chu vi đúng nằm giữa 2(${x} − ${fmt(dx)} + ${y} − ${fmt(dy)}) và 2(${x} + ${fmt(dx)} + ${y} + ${fmt(dy)}), nên sai số tuyệt đối không vượt quá 2(${fmt(dx)} + ${fmt(dy)}) = ${fmt(r2(2*(dx+dy)))} m.`,chk:()=>true};
+  /* chiều dài luôn lớn hơn chiều rộng */
+  const D=x===y?x+5:Math.max(x,y),R=Math.min(x,y);
+  if(t)return{kind:'tln',stem:`Một mảnh vườn hình chữ nhật có chiều dài ${D} m ± ${fmt(dx)} m và chiều rộng ${R} m ± ${fmt(dy)} m. Sai số tuyệt đối của chu vi mảnh vườn (tính theo các số đo trên) không vượt quá bao nhiêu mét?`,ans:r2(2*(dx+dy)),unit:'m',
+    sol:`Chu vi P = 2(x + y); chu vi đúng nằm giữa 2(${D} − ${fmt(dx)} + ${R} − ${fmt(dy)}) và 2(${D} + ${fmt(dx)} + ${R} + ${fmt(dy)}), nên sai số tuyệt đối không vượt quá 2(${fmt(dx)} + ${fmt(dy)}) = ${fmt(r2(2*(dx+dy)))} m.`,chk:()=>true};
   const a=x*10+r.int(1,9),d=r.pick([0.5,1,2]);
   return{kind:'tln',stem:`Một vận động viên chạy ${a} m hết thời gian được đo là ${y+40} giây ± ${fmt(d/10)} giây. Sai số tương đối của phép đo thời gian không vượt quá bao nhiêu phần trăm (làm tròn kết quả đến hàng phần trăm)?`,ans:r2(d/10/(y+40)*100),unit:'%',
     sol:`δ ≤ ${fr(fmt(d/10),y+40)} ≈ ${fmt(r2(d/10/(y+40)*100))}%.`,chk:()=>true};
