@@ -32,7 +32,7 @@ DT(18,{th:['TH','Bạn An dùng kính hiển vi quan sát ba tiêu bản: tế b
   ['Tế bào vảy hành là đơn vị cấu tạo nên củ hành.','Tế bào vảy hành là một cơ thể sống độc lập.','Củ hành là một phần của cơ thể đa bào.'],
   ['Hồng cầu nhỏ, hình đĩa nên dễ di chuyển trong mạch máu.','Hồng cầu có sợi dài để dẫn truyền thông tin.','Hình dạng tế bào phù hợp với chức năng vận chuyển của hồng cầu.'],
   ['An không thể quan sát rõ các tế bào này chỉ bằng mắt thường.','An có thể quan sát rõ từng tế bào hồng cầu bằng mắt thường.','Các tế bào này có kích thước cỡ micromét.']]]});
-TU(18,{dv:['TH','Khi nói về sự sống, người ta thường nhắc đến tế bào.',[
+CTL(18,{dv:['TH','Khi nói về sự sống, người ta thường nhắc đến tế bào.',[
   ['Tế bào là gì? Vì sao nói tế bào là đơn vị cơ bản của sự sống?',[['Tế bào là đơn vị cấu trúc và chức năng cơ bản của cơ thể sống.',.25],['Mọi cơ thể sống đều được cấu tạo từ tế bào; các quá trình sống cơ bản (trao đổi chất, lớn lên, sinh sản…) đều diễn ra ở tế bào.',.25]]],
   ['Hãy kể tên một tế bào quan sát được bằng mắt thường và một tế bào phải dùng kính hiển vi mới quan sát được.',[['Quan sát được bằng mắt thường: tế bào trứng cá, tế bào trứng gà (lòng đỏ)…',.25],['Phải dùng kính hiển vi: tế bào vảy hành, tế bào hồng cầu, vi khuẩn…',.25]]]]]});
 /* ---------------- Bài 19. Cấu tạo và chức năng các thành phần của tế bào ---------------- */
@@ -64,7 +64,7 @@ DT(19,{ssd:['VD','Một học sinh quan sát tế bào A lấy từ lá cây và
   ['Tế bào A có hình dạng ổn định nhờ có thành tế bào.','Tế bào B có thành tế bào dày hơn tế bào A.','Tế bào động vật không có thành tế bào.'],
   ['Tế bào A thực hiện được quang hợp.','Tế bào B thực hiện được quang hợp.','Quang hợp diễn ra ở lục lạp.'],
   ['Cả A và B đều là tế bào nhân thực.','A là tế bào nhân thực, còn B là tế bào nhân sơ.','Cả hai đều có nhân hoàn chỉnh.']]]});
-TU(19,{ss:['VD','Tế bào thực vật và tế bào động vật có nhiều điểm giống nhau nhưng cũng có những điểm khác nhau.',[
+CTL(19,{ss:['VD','Tế bào thực vật và tế bào động vật có nhiều điểm giống nhau nhưng cũng có những điểm khác nhau.',[
   ['Nêu điểm giống nhau về cấu tạo của hai loại tế bào này.',[['Đều có màng tế bào, tế bào chất và nhân.',.25],['Đều là tế bào nhân thực.',.25]]],
   ['Nêu hai thành phần có ở tế bào thực vật mà không có ở tế bào động vật và cho biết ý nghĩa của chúng.',[['Thành tế bào: giữ hình dạng, nâng đỡ và bảo vệ tế bào.',.25],['Lục lạp: chứa diệp lục, giúp cây quang hợp tạo chất hữu cơ.',.25]]]]],
   gt:['TH','Cho các thành phần của tế bào: màng tế bào, tế bào chất, nhân.',[
@@ -95,7 +95,7 @@ DT(20,{ng:['VD','Bạn Bình gieo một hạt đậu. Sau một tuần, hạt n�
   ['Số tế bào của cây sau một tháng nhiều hơn khi mới nảy mầm.','Số tế bào của cây sau một tháng ít hơn khi mới nảy mầm.','Tế bào phân chia nên số lượng tăng.'],
   ['Để lớn lên, tế bào của cây cần nước, muối khoáng và các chất dinh dưỡng.','Tế bào của cây lớn lên mà không cần trao đổi chất.','Trao đổi chất cung cấp nguyên liệu và năng lượng cho tế bào.'],
   ['Nếu các tế bào ngừng phân chia thì cây ngừng cao lên.','Nếu các tế bào ngừng phân chia thì cây vẫn cao lên bình thường.','Sự phân chia tế bào là cơ sở của sự lớn lên ở cây.']]]});
-TU(20,{ug:['VDC','Một tế bào ban đầu phân chia liên tiếp, tất cả tế bào con đều tiếp tục phân chia.',[
+CTL(20,{ug:['VDC','Một tế bào ban đầu phân chia liên tiếp, tất cả tế bào con đều tiếp tục phân chia.',[
   ['Tính số tế bào tạo thành sau 3 lần phân chia và sau 6 lần phân chia.',[['Sau 3 lần: 2³ = 8 tế bào.',.25],['Sau 6 lần: 2⁶ = 64 tế bào.',.25]]],
   ['Nếu tế bào phân chia không kiểm soát thì có thể gây ra hậu quả gì cho cơ thể?',[['Số tế bào tăng quá mức tạo thành khối u.',.25],['Khối u chèn ép, làm tổn thương các cơ quan, có thể gây ung thư.',.25]]]]],
   yn:['TH','Trẻ em cao thêm mỗi năm; người bị trầy da sau vài ngày da liền lại.',[
@@ -116,7 +116,7 @@ HD(21,{
   nh:['TH','Khi làm tiêu bản tế bào biểu bì vảy hành, người ta nhỏ một giọt nước cất lên lam kính nhằm mục đích','Giữ cho mẫu không bị khô và trải phẳng.',['Làm cho tế bào phân chia nhanh hơn.','Làm vỡ các tế bào.','Nhuộm màu cho nhân tế bào.'],'Nước giữ mẫu tươi, trải đều và ánh sáng truyền qua dễ hơn.'],
   dc:['NB','Dụng cụ nào sau đây dùng để quan sát tế bào biểu bì vảy hành?','Kính hiển vi.',['Kính lúp cầm tay.','Nhiệt kế.','Kính cận.'],'Tế bào vảy hành rất nhỏ nên phải dùng kính hiển vi.']
 });
-TU(21,{bc:['TH','Một nhóm học sinh làm thực hành quan sát tế bào biểu bì vảy hành.',[
+CTL(21,{bc:['TH','Một nhóm học sinh làm thực hành quan sát tế bào biểu bì vảy hành.',[
   ['Nêu các bước chính để làm tiêu bản.',[['Dùng kim mũi mác bóc một lớp biểu bì thật mỏng của vảy hành.',.25],['Đặt lớp biểu bì lên lam kính đã nhỏ sẵn một giọt nước cất.',.25],['Đậy lamen, thấm bớt nước thừa rồi đưa lên kính hiển vi quan sát.',.25]]],
   ['Vì sao phải lấy lớp biểu bì thật mỏng?',[['Để ánh sáng truyền qua được và các tế bào không chồng lên nhau, dễ quan sát.',.25]]]]]});
 /* ---------------- Bài 22. Cơ thể sinh vật ---------------- */
@@ -141,7 +141,7 @@ CH(22,{
     ['Khi chạm tay vào lá cây trinh nữ, lá cụp lại. Hiện tượng này thể hiện quá trình sống nào?','cảm ứng',['sinh sản','bài tiết','dinh dưỡng'],'Cây phản ứng lại tác động của môi trường.'],
     ['Khẳng định nào sau đây về trùng roi là đúng?','cơ thể chỉ gồm một tế bào nhưng vẫn thực hiện được đầy đủ các quá trình sống',['là một tế bào tách ra từ cơ thể đa bào','có nhiều loại tế bào khác nhau','không thể sinh sản'],'Trùng roi là cơ thể đơn bào.']]]
 });
-TU(22,{dd:['TH','Cho các sinh vật: trùng roi, cây đậu, con cá chép, vi khuẩn lactic.',[
+CTL(22,{dd:['TH','Cho các sinh vật: trùng roi, cây đậu, con cá chép, vi khuẩn lactic.',[
   ['Xếp các sinh vật trên vào hai nhóm: cơ thể đơn bào và cơ thể đa bào.',[['Đơn bào: trùng roi, vi khuẩn lactic.',.25],['Đa bào: cây đậu, con cá chép.',.25]]],
   ['Nêu điểm khác nhau cơ bản giữa hai nhóm này.',[['Cơ thể đơn bào: một tế bào thực hiện mọi chức năng sống.',.25],['Cơ thể đa bào: gồm nhiều tế bào, mỗi loại tế bào thực hiện chức năng riêng và phối hợp với nhau.',.25]]]]]});
 /* ---------------- Bài 23. Tổ chức cơ thể đa bào ---------------- */
@@ -170,7 +170,7 @@ DT(23,{ch:['VD','Khi chạy bộ, tim đập nhanh hơn, nhịp thở tăng, cơ
   ['Nhịp thở tăng giúp cung cấp thêm oxygen cho cơ thể.','Nhịp thở tăng để cơ thể bớt lấy oxygen.','Khi vận động, cơ bắp cần nhiều oxygen hơn.'],
   ['Các hệ cơ quan phối hợp với nhau khi cơ thể vận động.','Khi cơ thể vận động chỉ có hệ vận động làm việc.','Hệ tuần hoàn, hô hấp, thần kinh, bài tiết… cùng tham gia.'],
   ['Phổi là một cơ quan của hệ hô hấp.','Phổi là một loại mô.','Phổi gồm nhiều loại mô nên là cơ quan.']]]});
-TU(23,{cd:['VD','Hệ tiêu hoá của người gồm miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn và các tuyến tiêu hoá.',[
+CTL(23,{cd:['VD','Hệ tiêu hoá của người gồm miệng, thực quản, dạ dày, ruột non, ruột già, hậu môn và các tuyến tiêu hoá.',[
   ['Dạ dày thuộc cấp độ tổ chức nào của cơ thể? Vì sao?',[['Dạ dày thuộc cấp độ cơ quan.',.25],['Vì dạ dày được cấu tạo từ nhiều mô (mô biểu bì, mô cơ, mô liên kết…) cùng thực hiện một chức năng.',.25]]],
   ['Viết sơ đồ các cấp độ tổ chức từ tế bào đến cơ thể.',[['Tế bào → mô → cơ quan → hệ cơ quan → cơ thể.',.5]]]]]});
 /* ---------------- Bài 24. Thực hành: Quan sát và mô tả cơ thể đơn bào, cơ thể đa bào ---------------- */
@@ -185,7 +185,7 @@ HD(24,{
   cq:['TH','Khi quan sát cây hành ta, phần nào sau đây thuộc hệ rễ?','Chùm rễ ở dưới gốc.',['Lá hành.','Hoa hành.','Vảy hành.'],'Vảy hành là phần gốc bẹ lá, thuộc hệ chồi.']
 });
 /* ---------------- Tự luận cho bài thực hành (để phạm vi một bài vẫn đủ loại câu) ---------------- */
-TU(24,{tl:['TH','Trong giờ thực hành, học sinh quan sát trùng roi trong nước ao và quan sát một cây đậu.',[
+CTL(24,{tl:['TH','Trong giờ thực hành, học sinh quan sát trùng roi trong nước ao và quan sát một cây đậu.',[
   ['Trùng roi và cây đậu, sinh vật nào là cơ thể đơn bào, sinh vật nào là cơ thể đa bào? Vì sao?',[['Trùng roi là cơ thể đơn bào vì cơ thể chỉ gồm một tế bào.',.25],['Cây đậu là cơ thể đa bào vì cơ thể gồm rất nhiều tế bào.',.25]]],
   ['Cần dùng dụng cụ nào để quan sát mỗi sinh vật? Kể tên hai cơ quan của cây đậu.',[['Trùng roi quan sát bằng kính hiển vi, cây đậu quan sát bằng mắt thường hoặc kính lúp.',.25],['Hai trong các cơ quan: rễ, thân, lá, hoa, quả, hạt.',.25]]]]]});
 }

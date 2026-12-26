@@ -1,4 +1,4 @@
-/* Thử phần chọn môn: Toán, Vật lí, Hoá học, Khoa học tự nhiên trên cùng một trang; đổi môn mang theo lớp, kì, tên trường;
+/* Thử phần chọn môn: Toán, Vật lí, Hoá học, Sinh học, Khoa học tự nhiên trên cùng một trang; đổi môn mang theo lớp, kì, tên trường;
    trang nhớ môn dùng lần trước; link cũ (vat-li.html?…, hoa-hoc.html?…, ?lop=…, ?lam=1…) vẫn mở đúng môn, đúng đề.
    Chạy: node tools/thu-chon-mon.js   (sau src/build.sh). Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs'),http=require('http');
@@ -6,7 +6,7 @@ let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process')
 const {chromium,devices}=pw,GOC=path.resolve(__dirname,'..');
 const fails=[],fail=m=>{fails.push(m);console.log('  LỖI',m)};
 const KIEU={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png'};
-const TRANG={ly:'vat-li.html',hoa:'hoa-hoc.html',khtn:'khoa-hoc-tu-nhien.html'},TEN={toan:'Toán',ly:'Vật lí',hoa:'Hoá học',khtn:'Khoa học tự nhiên'};
+const TRANG={ly:'vat-li.html',hoa:'hoa-hoc.html',khtn:'khoa-hoc-tu-nhien.html',sinh:'sinh-hoc.html'},TEN={toan:'Toán',ly:'Vật lí',hoa:'Hoá học',khtn:'Khoa học tự nhiên',sinh:'Sinh học'};
 (async()=>{
   /* mở qua http như trang thật: ./ phải ra index.html, localStorage giữ được giữa các lần tải */
   const sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]).replace(/^\/phieu-toan\//,'/');if(u.endsWith('/'))u+='index.html';
@@ -29,6 +29,7 @@ const TRANG={ly:'vat-li.html',hoa:'hoa-hoc.html',khtn:'khoa-hoc-tu-nhien.html'},
   await bam(p,'ly');dung('sang Vật lí',await xem(p),{mon:'ly',g:11,k:'gk1',sc:'Nguyễn Du',san:false,lop:'6,7,8,9,10,11,12',url:'?mon=ly',can:'https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html'});
   if(!/MÔN: VẬT LÍ – LỚP 11/.test((await xem(p)).de))fail('sang Vật lí: đề không ghi môn Vật lí 11');
   await bam(p,'hoa');dung('sang Hoá học',await xem(p),{mon:'hoa',g:11,k:'gk1',sc:'Nguyễn Du'});
+  await bam(p,'sinh');dung('sang Sinh học',await xem(p),{mon:'sinh',g:11,k:'gk1',sc:'Nguyễn Du',lop:'6,7,8,9,10,11,12',url:'?mon=sinh',can:'https://congdh24p1999-blip.github.io/phieu-toan/sinh-hoc.html'});
   await bam(p,'khtn');{const r=await xem(p);dung('sang Khoa học tự nhiên',r,{mon:'khtn',sc:'Nguyễn Du',lop:'6,7,8,9'});if(!(r.g>=6&&r.g<=9))fail('Khoa học tự nhiên: lớp '+r.g)}
   await p.goto(U);await p.waitForTimeout(500);dung('nhớ môn lần trước',await xem(p),{mon:'khtn'});
   await p.goto(U+'?lop=9&ki=ck1');await p.waitForTimeout(500);dung('link Toán cũ khi lần trước dùng môn khác',await xem(p),{mon:'toan',g:9,k:'ck1'});
@@ -40,7 +41,7 @@ const TRANG={ly:'vat-li.html',hoa:'hoa-hoc.html',khtn:'khoa-hoc-tu-nhien.html'},
   p=await mo('?mon=abc');dung('mon= sai',await xem(p),{mon:'toan'});await p.context().close();
 
   console.log('Link cũ và link ?mon= ra cùng một đề');
-  for(const [m,q] of [['ly','lop=11&ki=gk1&bk=1-6&ma=235'],['ly','lop=12&ki=tn&ma=120'],['ly','lop=9&phieu=1&bai=3.4&so=15'],['hoa','lop=12&ki=tn'],['hoa','lop=8&ki=ck2&kho=nang_cao'],['khtn','lop=9&ki=gk1&bk=L1-6.H18-19.S36-38'],['khtn','lop=7&ki=ck1']]){
+  for(const [m,q] of [['ly','lop=11&ki=gk1&bk=1-6&ma=235'],['ly','lop=12&ki=tn&ma=120'],['ly','lop=9&phieu=1&bai=3.4&so=15'],['hoa','lop=12&ki=tn'],['hoa','lop=8&ki=ck2&kho=nang_cao'],['sinh','lop=12&ki=tn&ma=120'],['sinh','lop=10&ki=ck1&bk=3-14'],['sinh','lop=7&phieu=1&bai=21.24&so=15'],['khtn','lop=9&ki=gk1&bk=L1-6.H18-19.S36-38'],['khtn','lop=7&ki=ck1']]){
     const a=await mo(`${TRANG[m]}?${q}`),b=await mo(`?mon=${m}&${q}`),x=await xem(a),y=await xem(b);dung(TRANG[m]+' '+q,x,{mon:m});dung('?mon='+m+' '+q,y,{mon:m});
     if(x.de!==y.de)fail(`${m} ${q}: hai link ra hai đề khác nhau`);
     /* “Cho học sinh làm online”: đường dẫn gửi đi và nút Mở thử đều phải mở đúng môn */

@@ -16,7 +16,7 @@ CH(21,{nl:['TH',[
   ['Sau khi chạy bộ, cơ thể nóng lên và toát mồ hôi vì','quá trình chuyển hoá năng lượng tăng, một phần chuyển thành nhiệt năng',['cơ thể ngừng trao đổi chất','cơ thể hấp thụ nhiệt từ mồ hôi','cơ thể biến nhiệt năng thành quang năng'],'Một phần hoá năng chuyển thành nhiệt năng làm cơ thể nóng lên, mồ hôi giúp hạ nhiệt.'],
   ['Khi quang hợp, cây xanh chuyển hoá năng lượng từ dạng','quang năng thành hoá năng',['hoá năng thành quang năng','nhiệt năng thành điện năng','cơ năng thành hoá năng'],'Năng lượng ánh sáng được tích luỹ trong chất hữu cơ.'],
   ['Khi chạy, năng lượng tích trữ trong thức ăn được chuyển hoá thành','động năng và nhiệt năng',['quang năng và điện năng','chỉ có quang năng','chỉ có thế năng đàn hồi'],'Hoá năng của thức ăn giúp cơ thể vận động và sinh nhiệt.']]]});
-TU(21,{an:['VD','Khi làm việc nặng hoặc vận động mạnh, nhịp thở tăng, cơ thể nóng lên, toát nhiều mồ hôi và nhanh đói.',[
+CTL(21,{an:['VD','Khi làm việc nặng hoặc vận động mạnh, nhịp thở tăng, cơ thể nóng lên, toát nhiều mồ hôi và nhanh đói.',[
   ['Trao đổi chất là gì?',[['Là quá trình cơ thể lấy các chất từ môi trường, biến đổi thành chất cần thiết và tạo năng lượng cho hoạt động sống, đồng thời trả lại môi trường các chất thải.',.25]]],
   ['Giải thích các hiện tượng trên.',[['Vận động mạnh cần nhiều năng lượng nên trao đổi chất tăng, cần nhiều oxygen hơn: nhịp thở tăng.',.25],['Một phần năng lượng chuyển thành nhiệt làm cơ thể nóng lên, toát mồ hôi để hạ nhiệt.',.25],['Chất dinh dưỡng bị tiêu hao nhiều nên nhanh đói, cần ăn uống bổ sung.',.25]]]]]});
 /* ---------------- Bài 22. Quang hợp ở thực vật ---------------- */
@@ -45,7 +45,7 @@ DT(22,{rong:['VD','Đặt một cành rong đuôi chó trong bình nước dư�
   ['Số bọt khí giảm vì cường độ ánh sáng giảm.','Số bọt khí giảm vì rong ngừng hô hấp.','Ánh sáng yếu làm quang hợp giảm.'],
   ['Rong lấy carbon dioxide hoà tan trong nước để quang hợp.','Rong lấy oxygen hoà tan trong nước để quang hợp.','Carbon dioxide là nguyên liệu của quang hợp.'],
   ['Nếu tắt đèn và để trong tối, rong hầu như không giải phóng oxygen.','Nếu tắt đèn và để trong tối, rong giải phóng oxygen nhiều hơn.','Không có ánh sáng, quang hợp không xảy ra.']]]});
-TU(22,{la:['TH','Lá cây có cấu tạo phù hợp với chức năng quang hợp.',[
+CTL(22,{la:['TH','Lá cây có cấu tạo phù hợp với chức năng quang hợp.',[
   ['Viết phương trình tổng quát (dạng chữ) của quang hợp.',[['Nước + Carbon dioxide → Glucose + Oxygen (điều kiện: ánh sáng, diệp lục).',.25]]],
   ['Nêu ba đặc điểm của lá phù hợp với chức năng quang hợp.',[['Phiến lá mỏng, rộng: thu nhận được nhiều ánh sáng.',.25],['Lục lạp chứa diệp lục: hấp thụ và chuyển hoá năng lượng ánh sáng.',.25],['Khí khổng cho khí ra vào; gân lá vận chuyển nước và sản phẩm quang hợp.',.25]]]]]});
 /* ---------------- Bài 23. Một số yếu tố ảnh hưởng đến quang hợp ---------------- */
@@ -66,7 +66,7 @@ DT(23,{dt:['VD','Trong một nhà kính trồng dưa chuột, khi tăng nồng �
   ['Nếu đêm không chiếu sáng thì tăng carbon dioxide không làm cây quang hợp mạnh hơn.','Ban đêm không chiếu sáng, tăng carbon dioxide vẫn làm cây quang hợp mạnh hơn.','Quang hợp cần ánh sáng.'],
   ['Nếu tăng nồng độ carbon dioxide quá cao, cây có thể bị ngộ độc.','Nồng độ carbon dioxide càng cao thì năng suất càng tăng mãi.','Nồng độ khoảng 0,2% có thể làm cây chết.'],
   ['Cần tưới đủ nước để khí khổng mở, carbon dioxide vào lá thuận lợi.','Cần để cây khô héo để khí khổng mở rộng.','Thiếu nước, khí khổng khép lại.']]]});
-TU(23,{tv:['VD','Để cây trồng có năng suất cao, người nông dân cần tạo điều kiện cho cây quang hợp tốt.',[
+CTL(23,{tv:['VD','Để cây trồng có năng suất cao, người nông dân cần tạo điều kiện cho cây quang hợp tốt.',[
   ['Kể tên bốn yếu tố ảnh hưởng đến quang hợp.',[['Ánh sáng, nước.',.25],['Khí carbon dioxide, nhiệt độ.',.25]]],
   ['Vì sao cần trồng cây đúng thời vụ và đúng mật độ?',[['Đúng thời vụ: cây có ánh sáng, nhiệt độ, nước phù hợp nên quang hợp tốt.',.25],['Đúng mật độ: các cây không che khuất nhau, đủ ánh sáng, nước, carbon dioxide.',.25]]]]]});
 /* ---------------- Bài 24. Thực hành: Chứng minh quang hợp ở cây xanh ---------------- */
@@ -80,7 +80,7 @@ CH(24,{tn:['VD',[
   ['Trong thí nghiệm chứng minh quang hợp giải phóng oxygen, cốc để trong tối có vai trò','đối chứng, chứng tỏ cần có ánh sáng cây mới quang hợp',['làm cây quang hợp mạnh hơn','cung cấp thêm oxygen','giữ nhiệt cho cây'],'So sánh cốc ngoài sáng và cốc trong tối để rút ra vai trò của ánh sáng.'],
   ['Khi đun lá trong cồn cần đun cách thuỷ vì','cồn dễ bắt cháy khi đun trực tiếp trên ngọn lửa',['cồn không sôi được','cồn làm lá cứng lại','cồn không tan trong nước'],'Đun cách thuỷ để bảo đảm an toàn.'],
   ['Một lá cây có phần viền trắng không chứa diệp lục được chiếu sáng cả ngày. Khi thử bằng iodine, phần viền trắng','không có màu xanh tím vì không tạo ra tinh bột',['có màu xanh tím đậm','chuyển sang màu đỏ','tạo ra nhiều tinh bột nhất'],'Không có diệp lục thì không quang hợp.']]]});
-TU(24,{gt:['VD','Một học sinh lấy băng giấy đen che kín một phần lá khoai lang ở cả hai mặt, đem chậu cây ra nắng 6 giờ, sau đó ngắt lá, đun trong cồn 90°, rửa nước ấm rồi nhúng vào dung dịch iodine.',[
+CTL(24,{gt:['VD','Một học sinh lấy băng giấy đen che kín một phần lá khoai lang ở cả hai mặt, đem chậu cây ra nắng 6 giờ, sau đó ngắt lá, đun trong cồn 90°, rửa nước ấm rồi nhúng vào dung dịch iodine.',[
   ['Nêu hiện tượng quan sát được ở phần lá bị che và phần lá không bị che.',[['Phần lá bị che không có màu xanh tím.',.25],['Phần lá không bị che có màu xanh tím.',.25]]],
   ['Giải thích và rút ra kết luận.',[['Phần không bị che nhận ánh sáng, quang hợp tạo tinh bột; phần bị che không quang hợp nên không có tinh bột.',.25],['Kết luận: lá cây chế tạo tinh bột khi có ánh sáng.',.25]]]]]});
 /* ---------------- Bài 25. Hô hấp tế bào ---------------- */
@@ -103,7 +103,7 @@ DT(25,{hd:['TH','Cho sơ đồ: Glucose + Oxygen → Carbon dioxide + Nước + 
   ['Glucose là chất bị phân giải trong quá trình này.','Glucose là sản phẩm của quá trình này.','Glucose ở vế trái, là chất tham gia.'],
   ['Năng lượng tạo ra được dùng cho các hoạt động sống.','Năng lượng tạo ra là quang năng do Mặt Trời chiếu tới.','Năng lượng giải phóng từ chất hữu cơ.'],
   ['Quá trình này diễn ra ở cả tế bào thực vật và tế bào động vật.','Quá trình này chỉ diễn ra ở tế bào thực vật.','Mọi tế bào sống đều hô hấp.']]]});
-TU(25,{ss:['VD','Quang hợp và hô hấp tế bào là hai quá trình quan trọng ở thực vật.',[
+CTL(25,{ss:['VD','Quang hợp và hô hấp tế bào là hai quá trình quan trọng ở thực vật.',[
   ['Viết phương trình hô hấp tế bào dạng chữ.',[['Glucose + Oxygen → Carbon dioxide + Nước + Năng lượng (ATP và nhiệt).',.25]]],
   ['So sánh hai quá trình về nơi diễn ra và về sự biến đổi năng lượng.',[['Nơi diễn ra: quang hợp ở lục lạp; hô hấp ở ti thể.',.25],['Quang hợp: quang năng → hoá năng trong chất hữu cơ.',.25],['Hô hấp: hoá năng trong chất hữu cơ → năng lượng cho hoạt động sống và nhiệt.',.25]]]]]});
 /* ---------------- Bài 26. Một số yếu tố ảnh hưởng đến hô hấp tế bào ---------------- */
@@ -121,7 +121,7 @@ CH(26,{ud:['VD',[
   ['Người ta phơi khô thóc trước khi cất vào kho để','giảm hàm lượng nước, làm hô hấp của hạt chậm lại',['tăng hàm lượng nước của hạt','làm hạt nảy mầm nhanh','làm hạt quang hợp'],'Hạt khô hô hấp yếu, ít tiêu hao chất hữu cơ, khó nảy mầm và mốc.'],
   ['Khi bảo quản rau trong tủ lạnh, <b>không</b> nên để rau ở ngăn đá vì','nước trong tế bào đông thành đá làm vỡ tế bào, rau bị hỏng',['rau sẽ hô hấp quá mạnh','rau sẽ nảy mầm','rau sẽ quang hợp quá mức'],'Rau tươi cần giữ lạnh ở nhiệt độ thích hợp, không đóng băng.']]]});
 BT(26,{hh:['VD',r=>{const k=r.pick([4,5]),m=r.int(2,20);return{d:`Hạt lúa có hàm lượng nước 11% – 12% thải ra 1,5 mg CO2 trên 1 kg hạt trong 1 giờ. Khi hàm lượng nước tăng lên 14% – 15%, cường độ hô hấp tăng gấp ${k} lần.`,h:`khối lượng CO2 do ${m} kg hạt có hàm lượng nước 14% – 15% thải ra trong 1 giờ`,a:1.5*k*m,u:'mg',w:[1.5*m,1.5*k,k*m],s:`1,5 · ${k} · ${m} = ${so(1.5*k*m)} mg.`}}]});
-TU(26,{bq:['VDC','Sau khi thu hoạch, một gia đình có 200 kg thóc và 10 kg rau cải.',[
+CTL(26,{bq:['VDC','Sau khi thu hoạch, một gia đình có 200 kg thóc và 10 kg rau cải.',[
   ['Đề xuất cách bảo quản từng loại nông sản và giải thích.',[['Thóc: phơi khô đến độ ẩm thấp, cất nơi khô ráo, thoáng.',.25],['Vì ít nước nên hô hấp yếu, giảm tiêu hao chất hữu cơ, tránh nảy mầm, mốc.',.25],['Rau cải: để trong ngăn mát tủ lạnh vì nhiệt độ thấp làm hô hấp chậm lại mà rau vẫn tươi.',.25]]],
   ['Vì sao không phơi khô rau cải như thóc để ăn tươi?',[['Rau có hàm lượng nước cao, phơi khô sẽ mất nước, héo, không còn giữ được độ tươi và nhiều vitamin.',.25]]]]]});
 /* ---------------- Bài 27. Thực hành: Hô hấp ở thực vật ---------------- */
@@ -132,7 +132,7 @@ KP(27,'tn','TH','thí nghiệm về hô hấp ở thực vật',[
   ['Chuông không có hạt nảy mầm dùng làm đối chứng.','Chuông không có hạt nảy mầm dùng để cung cấp oxygen.','So sánh hai chuông để rút ra kết luận.'],
   ['Khối hạt đang nảy mầm ấm hơn môi trường do hô hấp toả nhiệt.','Khối hạt đang nảy mầm lạnh hơn môi trường do hô hấp thu nhiệt.','Một phần năng lượng hô hấp toả ra dưới dạng nhiệt.']]);
 HD(27,{tn:['VD','Đưa que đóm đang cháy vào bình kín chứa hạt đang nảy mầm đã để qua đêm, que đóm tắt. Điều này chứng tỏ','khí oxygen trong bình đã bị hạt sử dụng để hô hấp.',['hạt đã thải ra nhiều oxygen.','hạt đã quang hợp trong bình.','trong bình không có khí nào.'],'Hạt hô hấp lấy oxygen, thải carbon dioxide nên que đóm tắt.']});
-TU(27,{tn:['TH','Đặt đĩa hạt đậu nảy mầm cùng cốc nước vôi trong vào chuông A; chuông B chỉ có cốc nước vôi trong. Sau vài giờ quan sát hai cốc.',[
+CTL(27,{tn:['TH','Đặt đĩa hạt đậu nảy mầm cùng cốc nước vôi trong vào chuông A; chuông B chỉ có cốc nước vôi trong. Sau vài giờ quan sát hai cốc.',[
   ['Dự đoán hiện tượng ở hai cốc nước vôi trong.',[['Cốc ở chuông A bị vẩn đục (có váng trắng).',.25],['Cốc ở chuông B gần như vẫn trong.',.25]]],
   ['Giải thích và rút ra kết luận.',[['Hạt nảy mầm hô hấp thải ra carbon dioxide làm đục nước vôi trong.',.25],['Kết luận: thực vật có hô hấp, thải ra carbon dioxide.',.25]]]]]});
 /* ---------------- Bài 28. Trao đổi khí ở sinh vật ---------------- */
@@ -155,7 +155,7 @@ DT(28,{kk:['TH','Quan sát khí khổng của một cây vào ban ngày, đủ n
   ['Khí carbon dioxide khuếch tán vào lá để quang hợp.','Khí carbon dioxide chỉ khuếch tán từ lá ra ngoài.','Quang hợp cần carbon dioxide.'],
   ['Khí oxygen và hơi nước thoát ra ngoài qua khí khổng.','Khí khổng ngăn không cho hơi nước thoát ra.','Khí khổng là nơi trao đổi khí và thoát hơi nước.'],
   ['Khi cây thiếu nước, khí khổng khép bớt lại.','Khi cây thiếu nước, khí khổng mở rộng hơn.','Nhờ vậy cây giảm mất nước.']]]});
-TU(28,{ng:['TH','Trao đổi khí ở người diễn ra nhờ hệ hô hấp.',[
+CTL(28,{ng:['TH','Trao đổi khí ở người diễn ra nhờ hệ hô hấp.',[
   ['Mô tả đường đi của khí từ môi trường vào đến phổi.',[['Không khí qua khoang mũi, hầu, khí quản, phế quản rồi vào phế nang.',.5]]],
   ['Trình bày sự trao đổi khí ở phế nang.',[['Oxygen khuếch tán từ phế nang vào máu.',.25],['Carbon dioxide khuếch tán từ máu vào phế nang rồi được thở ra ngoài.',.25]]]]]});
 /* ---------------- Bài 29. Vai trò của nước và chất dinh dưỡng đối với sinh vật ---------------- */
@@ -177,7 +177,7 @@ CH(29,{ud:['TH',[
   ['Khi bị sốt cao hoặc tiêu chảy, cần bổ sung nước (oresol) cho cơ thể vì','cơ thể bị mất nhiều nước và chất điện giải',['cơ thể thừa nước','nước làm tăng nhiệt độ cơ thể','nước thay thế được mọi chất dinh dưỡng'],'Mất nước nhiều làm rối loạn các hoạt động sống.'],
   ['Trong các thực phẩm sau, thực phẩm nào cung cấp nhiều protein nhất?','thịt gà',['cơm','rau muống','mỡ lợn'],'Thịt, cá, trứng giàu protein.'],
   ['Nhóm thực phẩm nào sau đây cung cấp nhiều carbohydrate?','gạo, ngô, khoai',['thịt, cá, trứng','dầu, mỡ, bơ','rau cải, cà rốt'],'Gạo, ngô, khoai chứa nhiều tinh bột.']]]});
-TU(29,{nu:['TH','Nước rất cần thiết đối với mọi cơ thể sống.',[
+CTL(29,{nu:['TH','Nước rất cần thiết đối với mọi cơ thể sống.',[
   ['Nêu ba vai trò của nước đối với cơ thể sinh vật.',[['Là thành phần cấu tạo nên tế bào và cơ thể.',.25],['Là dung môi hoà tan và vận chuyển các chất.',.25],['Là nguyên liệu, môi trường của các quá trình sống; điều hoà nhiệt độ cơ thể.',.25]]],
   ['Vì sao trời nóng, vận động nhiều cần uống nhiều nước hơn?',[['Vì cơ thể mất nhiều nước qua mồ hôi, cần bù lại để các hoạt động sống diễn ra bình thường.',.25]]]]]});
 /* ---------------- Bài 30. Trao đổi nước và chất dinh dưỡng ở thực vật ---------------- */
@@ -205,7 +205,7 @@ DT(30,{ht:['VD','Bạn Lan cắm cành hoa hồng trắng vào cốc nước pha
   ['Sự thoát hơi nước ở lá, hoa giúp kéo nước màu đi lên.','Nước màu đi lên do trọng lực kéo.','Thoát hơi nước tạo lực hút.'],
   ['Nếu cắt ngang cành hoa sẽ thấy phần mạch gỗ có màu đỏ.','Nếu cắt ngang cành hoa sẽ thấy toàn bộ phần vỏ có màu đỏ, phần gỗ thì không.','Nước màu nằm trong mạch gỗ.'],
   ['Nếu đặt cành hoa ở nơi thoáng gió, hoa đổi màu nhanh hơn.','Nếu bọc kín cành hoa bằng túi nylon, hoa đổi màu nhanh hơn.','Thoáng gió làm thoát hơi nước nhanh hơn.']]]});
-TU(30,{hk:['TH','Phần lớn lượng nước cây hút vào được thoát ra ngoài qua lá.',[
+CTL(30,{hk:['TH','Phần lớn lượng nước cây hút vào được thoát ra ngoài qua lá.',[
   ['Nêu ý nghĩa của sự thoát hơi nước đối với cây.',[['Tạo lực hút giúp vận chuyển nước và chất khoáng từ rễ lên lá.',.25],['Khí khổng mở giúp carbon dioxide vào lá cho quang hợp.',.25],['Giúp hạ nhiệt độ của lá trong ngày nắng nóng.',.25]]],
   ['Vì sao khi trời nắng nóng cần tưới nhiều nước hơn cho cây?',[['Vì cây thoát hơi nước mạnh, cần bù đủ nước để cây không bị héo và quang hợp bình thường.',.25]]]]],
   ss:['VD','Trong thân cây có mạch gỗ và mạch rây.',[
@@ -233,7 +233,7 @@ DT(31,{th:['TH','Hệ tuần hoàn ở người gồm vòng tuần hoàn phổi 
   ['Máu đến các tế bào cung cấp oxygen và chất dinh dưỡng.','Máu đến các tế bào để lấy oxygen từ tế bào.','Tế bào nhận oxygen, thải carbon dioxide vào máu.'],
   ['Máu mang carbon dioxide và chất thải từ tế bào đến phổi và cơ quan bài tiết.','Chất thải của tế bào nằm lại trong tế bào mãi mãi.','Chất thải được đưa ra ngoài qua phổi, thận, da.'],
   ['Tim co bóp đẩy máu đi trong mạch.','Máu tự chảy trong mạch, không cần tim.','Tim hoạt động như một chiếc bơm.']]]});
-TU(31,{du:['VDC','Một học sinh lớp 7 nặng 42 kg, hay bỏ bữa sáng, thường uống nước ngọt có ga thay nước lọc.',[
+CTL(31,{du:['VDC','Một học sinh lớp 7 nặng 42 kg, hay bỏ bữa sáng, thường uống nước ngọt có ga thay nước lọc.',[
   ['Tính lượng nước học sinh này cần mỗi ngày, biết nhu cầu là 40 mL nước trên 1 kg thể trọng.',[['Lượng nước cần: 40 · 42 = 1 680 mL = 1,68 L.',.25]]],
   ['Chỉ ra hai điểm chưa hợp lí trong thói quen trên và tác hại.',[['Bỏ bữa sáng: thiếu năng lượng, mệt mỏi, giảm tập trung, hại dạ dày.',.25],['Uống nhiều nước ngọt: thừa đường, dễ béo phì, sâu răng, tiểu đường.',.25]]],
   ['Đề xuất một thay đổi hợp lí.',[['Ăn đủ bữa, đủ nhóm chất và uống nước lọc đều đặn trong ngày.',.25]]]]]});
@@ -245,7 +245,7 @@ KP(32,'tn','TH','thí nghiệm thân vận chuyển nước và lá thoát hơi 
   ['Cây bị cắt hết lá dùng làm đối chứng để chứng tỏ lá là nơi thoát hơi nước chủ yếu.','Cây bị cắt hết lá thoát hơi nước nhiều hơn cây còn lá.','Không còn lá, cây thoát hơi nước rất ít.'],
   ['Trùm kín phần chậu đất bằng nylon để hơi nước từ đất không ảnh hưởng đến kết quả.','Trùm kín phần chậu đất để cây không hút được nước.','Hơi nước từ đất có thể làm sai kết quả.']]);
 HD(32,{mau:['VD','Chẻ đôi cuống một bông hoa cúc trắng, cắm một nửa vào nước màu đỏ, nửa kia vào nước màu xanh. Sau vài giờ, bông hoa','có một phần màu đỏ, một phần màu xanh.',['vẫn trắng hoàn toàn.','chuyển hoàn toàn sang màu vàng.','rụng hết cánh ngay lập tức.'],'Mỗi nửa cuống dẫn nước màu lên phần cánh hoa tương ứng.']});
-TU(32,{tn:['TH','Trồng hai cây giống nhau trong hai chậu: cây A để nguyên lá, cây B cắt hết lá. Trùm túi nylon trong suốt lên mỗi cây, buộc kín ở gốc và đặt ngoài sáng 1 giờ.',[
+CTL(32,{tn:['TH','Trồng hai cây giống nhau trong hai chậu: cây A để nguyên lá, cây B cắt hết lá. Trùm túi nylon trong suốt lên mỗi cây, buộc kín ở gốc và đặt ngoài sáng 1 giờ.',[
   ['Dự đoán hiện tượng ở mỗi túi.',[['Túi trùm cây A có nhiều hơi nước đọng, thành túi mờ đi.',.25],['Túi trùm cây B hầu như không có hơi nước đọng.',.25]]],
   ['Rút ra kết luận từ thí nghiệm.',[['Hơi nước thoát ra từ lá, cây không có lá thì hầu như không thoát hơi nước.',.25],['Lá là cơ quan thoát hơi nước chủ yếu của cây.',.25]]]]]});
 }

@@ -1,4 +1,4 @@
-/* Chọn môn: cả bốn môn dùng chung một trang; ngân hàng câu hỏi của môn nằm ở mon/<mã>.js, chỉ tải môn đang chọn.
+/* Chọn môn: cả năm môn dùng chung một trang; ngân hàng câu hỏi của môn nằm ở mon/<mã>.js, chỉ tải môn đang chọn.
    Thứ tự ưu tiên: ?mon= trong đường dẫn → trang riêng của môn (vat-li.html… có <html data-mon>) → link Toán cũ (?lop=, ?lam=1…) → môn dùng lần trước → Toán.
    Đoạn này chạy ngay sau phần đầu trang để tên môn, nút môn hiện đúng từ đầu. MON_DS do tools/ghep-trang.js điền. */
 const MON_DS=/*@MON-DS@*/{};

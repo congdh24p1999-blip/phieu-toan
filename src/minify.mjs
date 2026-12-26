@@ -10,7 +10,7 @@ const f = process.argv[2];let html = readFileSync(f, 'utf8'),a = 0,b = 0,first =
 /* trang có vài khối <script> (phần chung, đoạn tải lớp, giao diện): nén từng khối */
 html = html.replace(/<script>\n([\s\S]*?)<\/script>/g, (all, js) => {
   const out = esbuild.transformSync(js, { minify: true, legalComments: 'none', charset: 'utf8', target: 'es2020',
-    banner: first ? '/*! © 2026 ' + (/vat-li\.html$/.test(f) ? 'Xưởng đề Vật lí' : /hoa-hoc\.html$/.test(f) ? 'Xưởng đề Hoá học' : /khoa-hoc-tu-nhien\.html$/.test(f) ? 'Xưởng đề Khoa học tự nhiên' : 'Xưởng đề Toán') + ' – bảo lưu mọi quyền. Không sao chép, phát hành lại khi chưa được đồng ý. */' : '' });
+    banner: first ? '/*! © 2026 ' + (/vat-li\.html$/.test(f) ? 'Xưởng đề Vật lí' : /hoa-hoc\.html$/.test(f) ? 'Xưởng đề Hoá học' : /sinh-hoc\.html$/.test(f) ? 'Xưởng đề Sinh học' : /khoa-hoc-tu-nhien\.html$/.test(f) ? 'Xưởng đề Khoa học tự nhiên' : 'Xưởng đề Toán') + ' – bảo lưu mọi quyền. Không sao chép, phát hành lại khi chưa được đồng ý. */' : '' });
   first = false;a += js.length;b += out.code.length;return '<script>\n' + out.code + '</script>';
 });
 writeFileSync(f, html);
