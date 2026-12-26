@@ -1,0 +1,137 @@
+{
+ "so": 7,
+ "diff": "chuan",
+ "code": "190",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Tiếp tuyến của parabol <i>y</i> = <i>x</i><sup>2</sup> tại điểm <i>M</i> có hệ số góc bằng −10. Tọa độ điểm <i>M</i> là</div><div class=\"opts c4\"><div><b>A.</b> (−5; 25)</div><div><b>B.</b> (25; −5)</div><div><b>C.</b> (5; 25)</div><div><b>D.</b> (−10; 100)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> (−5; 25)</p><div class=\"why small\">Tại điểm có hoành độ x₀, hệ số góc tiếp tuyến là y′(x₀) = 2x₀ (theo định nghĩa). 2x₀ = −10 ⇔ x₀ = −5, y₀ = 25. Vậy M(−5; 25).</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Họ tất cả các nguyên hàm của hàm số <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 3<i>x</i> − 1 là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>1</span><span>3</span></span><i>x</i><sup>3</sup> − <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − <i>x</i> + <i>C</i></div><div><b>B.</b> <span class=\"fr\"><span>1</span><span>3</span></span><i>x</i><sup>3</sup> − <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − <i>x</i></div><div><b>C.</b> <i>x</i><sup>3</sup> − 3<i>x</i><sup>2</sup> − <i>x</i> + <i>C</i></div><div><b>D.</b> 2<i>x</i> − 3 + <i>C</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <span class=\"fr\"><span>1</span><span>3</span></span><i>x</i><sup>3</sup> − <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − <i>x</i> + <i>C</i></p><div class=\"why small\">Dùng <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\"><i>x</i><sup>α</sup> d<i>x</i></span></span> = <span class=\"fr\"><span><i>x</i><sup>α + 1</sup></span><span>α + 1</span></span> + <i>C</i> và tính chất của nguyên hàm: <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\">(<i>x</i><sup>2</sup> − 3<i>x</i> − 1) d<i>x</i></span></span> = <span class=\"fr\"><span>1</span><span>3</span></span><i>x</i><sup>3</sup> − <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − <i>x</i> + <i>C</i>.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\">tan<sup>2</sup> <i>x</i> d<i>x</i></span></span> bằng</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>tan<sup>3</sup> <i>x</i></span><span>3</span></span> + <i>C</i></div><div><b>B.</b> tan <i>x</i> − <i>x</i> + <i>C</i></div><div><b>C.</b> <i>x</i> − tan <i>x</i> + <i>C</i></div><div><b>D.</b> tan <i>x</i> + <i>x</i> + <i>C</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> tan <i>x</i> − <i>x</i> + <i>C</i></p><div class=\"why small\">Biến đổi tan²x = <span class=\"fr\"><span>1</span><span>cos²x</span></span> − 1 rồi dùng bảng nguyên hàm: kết quả tan <i>x</i> − <i>x</i> + <i>C</i>.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Trong không gian <i>Oxyz</i>, cho hai điểm <i>A</i>(3; 6; −1) và <i>B</i>(−4; −5; −2). Toạ độ của vectơ <span class=\"vc\"><i>AB</i></span> là</div><div class=\"opts c2\"><div><b>A.</b> (−7; −11; −1)</div><div><b>B.</b> (7; 11; 1)</div><div><b>C.</b> (−1; 1; −3)</div><div><b>D.</b> (−0,5; 0,5; −1,5)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> (−7; −11; −1)</p><div class=\"why small\"><span class=\"vc\"><i>AB</i></span> = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>; z<sub>B</sub> − z<sub>A</sub>) = (−7; −11; −1).</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Trong không gian <i>Oxyz</i>, đường thẳng <i>d</i>: <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = 0</span><span><i>y</i> = −2 + 4<i>t</i></span><span><i>z</i> = −1 + 3<i>t</i></span></span></span> (t ∈ ℝ) đi qua điểm nào dưới đây?</div><div class=\"opts c4\"><div><b>A.</b> <i>Q</i>(1; −2; −1)</div><div><b>B.</b> <i>N</i>(0; 2; 2)</div><div><b>C.</b> <i>K</i>(0; 3; 2)</div><div><b>D.</b> <i>P</i>(0; 4; 3)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <i>N</i>(0; 2; 2)</p><div class=\"why small\">Với t = 1 ta được điểm N(0; 2; 2) thuộc d.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Trong không gian Oxyz, cho mặt cầu (<i>S</i>): (<i>x</i> − 6)<sup>2</sup> + (<i>y</i> − 3)<sup>2</sup> + (<i>z</i> − 2)<sup>2</sup> = 4. Điểm nào sau đây nằm bên trong mặt cầu (<i>S</i>)?</div><div class=\"opts c4\"><div><b>A.</b> (7; 5; 5)</div><div><b>B.</b> (6; 4; −1)</div><div><b>C.</b> (6; 4; 2)</div><div><b>D.</b> (6; 3; 0)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> (6; 4; 2)</p><div class=\"why small\">Tâm I(6; 3; 2), R = 2. Điểm M nằm trong mặt cầu khi IM &lt; R, nằm ngoài khi IM &gt; R. Với (6; 4; 2): IM² = 1 &lt; 4.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Cho hai mặt phẳng phân biệt <i>(P)</i> và <i>(Q)</i>. Điều kiện nào sau đây đủ để <i>(P)</i> ∥ <i>(Q)</i>?</div><div class=\"opts c1\"><div><b>A.</b> <i>(P)</i> và <i>(Q)</i> cùng song song với một đường thẳng</div><div><b>B.</b> <i>(P)</i> chứa hai đường thẳng cắt nhau và cả hai đường thẳng đó cùng song song với <i>(Q)</i></div><div><b>C.</b> <i>(P)</i> chứa hai đường thẳng song song với nhau và cùng song song với <i>(Q)</i></div><div><b>D.</b> <i>(P)</i> chứa một đường thẳng song song với <i>(Q)</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <i>(P)</i> chứa hai đường thẳng cắt nhau và cả hai đường thẳng đó cùng song song với <i>(Q)</i></p><div class=\"why small\">Nếu mặt phẳng (P) chứa hai đường thẳng cắt nhau a, b và a, b cùng song song với (Q) thì (P) ∥ (Q). Hai đường thẳng song song thì chưa đủ.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Cho hình chóp <i>S.ABCD</i> có đáy là tứ giác <i>ABCD</i>, <i>AB</i> cắt <i>CD</i> tại <i>E</i>, <i>AC</i> cắt <i>BD</i> tại <i>F</i>. Giao tuyến của hai mặt phẳng (<i>SAC</i>) và (<i>SBD</i>) là đường thẳng</div><div class=\"opts c4\"><div><b>A.</b> <i>SF</i>.</div><div><b>B.</b> <i>EF</i>.</div><div><b>C.</b> <i>SC</i>.</div><div><b>D.</b> <i>SA</i>.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <i>SF</i>.</p><div class=\"why small\">S là điểm chung thứ nhất; <i>F</i> ∈ AC ⊂ (SAC) và <i>F</i> ∈ BD ⊂ (SBD) nên <i>F</i> là điểm chung thứ hai. Vậy giao tuyến là <i>SF</i>.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Bảng sau thống kê khối lượng của một số quả xoài trong một lô hàng:<table class=\"dt\"><thead><tr><th>Khối lượng (g)</th><th>[250; 300)</th><th>[300; 350)</th><th>[350; 400)</th><th>[400; 450)</th><th>[450; 500)</th></tr></thead><tbody><tr><td>Số quả</td><td>5</td><td>5</td><td>10</td><td>8</td><td>1</td></tr></tbody></table>Phương sai của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm) là</div><div class=\"opts c4\"><div><b>A.</b> 55,82</div><div><b>B.</b> 366,38</div><div><b>C.</b> 3115,34</div><div><b>D.</b> 3226,6</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 3115,34</p><div class=\"why small\">Giá trị đại diện các nhóm: 275; 325; 375; 425; 475. x̄ = <span class=\"fr\"><span>5·275 + 5·325 + 10·375 + 8·425 + 1·475</span><span>29</span></span> ≈ 366,38. s² = <span class=\"fr\"><span>1</span><span>29</span></span>(5·275² + 5·325² + 10·375² + 8·425² + 1·475²) − x̄² ≈ 3115,34.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Tập xác định của hàm số <i>y</i> = tan <i>x</i> là</div><div class=\"opts c2\"><div><b>A.</b> ℝ</div><div><b>B.</b> ℝ \\ {<span class=\"fr\"><span><i>k</i>π</span><span>2</span></span>, <i>k</i> ∈ ℤ}</div><div><b>C.</b> ℝ \\ {<span class=\"fr\"><span>π</span><span>4</span></span> + <span class=\"fr\"><span><i>k</i>π</span><span>2</span></span>, <i>k</i> ∈ ℤ}</div><div><b>D.</b> ℝ \\ {<span class=\"fr\"><span>π</span><span>2</span></span> + <i>k</i>π, <i>k</i> ∈ ℤ}</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> ℝ \\ {<span class=\"fr\"><span>π</span><span>2</span></span> + <i>k</i>π, <i>k</i> ∈ ℤ}</p><div class=\"why small\">Hàm số xác định khi cos <i>x</i> ≠ 0. Ta có cos <i>x</i> = 0 ⟺ <i>x</i> = <span class=\"fr\"><span>π</span><span>2</span></span> + <i>k</i>π, <i>k</i> ∈ ℤ; do đó tập xác định là ℝ \\ {<span class=\"fr\"><span>π</span><span>2</span></span> + <i>k</i>π, <i>k</i> ∈ ℤ}.</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Cho cấp số nhân −4; 8; −16; 32; −64; … Công bội <i>q</i> của cấp số nhân là</div><div class=\"opts c4\"><div><b>A.</b> −2</div><div><b>B.</b> −1</div><div><b>C.</b> 8</div><div><b>D.</b> 12</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> −2</p><div class=\"why small\">q = <i>u</i><sub>2</sub> : <i>u</i><sub>1</sub> = 8 : (−4) = −2.</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Đồ thị của hàm số <i>y</i> = e<sup><i>x</i></sup> luôn đi qua điểm nào sau đây?</div><div class=\"opts c4\"><div><b>A.</b> (0; 0)</div><div><b>B.</b> (1; 1)</div><div><b>C.</b> (1; 0)</div><div><b>D.</b> (0; 1)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> (0; 1)</p><div class=\"why small\">a<sup>0</sup> = 1 với mọi a &gt; 0 nên đồ thị đi qua (0; 1).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (4 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 16. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) = −2<i>x</i><sup>3</sup> − 12<i>x</i><sup>2</sup> − 18<i>x</i> + 4. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <i>f</i>′(<i>x</i>) = −6<i>x</i><sup>2</sup> − 24<i>x</i> − 18.</li><li><b>b)</b> Hàm số nghịch biến trên khoảng (−∞; −3).</li><li><b>c)</b> Hàm số đạt cực đại tại <i>x</i> = −3.</li><li><b>d)</b> Giá trị cực tiểu của hàm số bằng 4.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Đạo hàm: <i>f</i>′(<i>x</i>) = −6<i>x</i><sup>2</sup> − 24<i>x</i> − 18.</div><div class=\"why small\"><b>b) Đúng.</b> <i>f</i>′(<i>x</i>) = 0 ⟺ x ∈ {−3; −1}; <i>f</i>′(<i>x</i>) &lt; 0 trên (−∞; −3) và (−1; +∞).</div><div class=\"why small\"><b>c) Sai.</b> <i>f</i>′(<i>x</i>) đổi dấu từ + sang − khi qua x = −1.</div><div class=\"why small\"><b>d) Đúng.</b> y<sub>CT</sub> = f(−3) = 4.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Để phòng bệnh cho cá trong một hồ nuôi, người ta thả một loại thuốc vào nước. Nồng độ thuốc tồn dư trong nước sau <i>t</i> ngày là <i>y</i>(<i>t</i>) (mg/lít) thoả mãn <i>y</i>(<i>t</i>) &gt; 0 và <i>y</i>′(<i>t</i>) = <i>k</i>·<i>y</i>(<i>t</i>) với <i>k</i> ≠ 0 là hằng số. Đo được <i>y</i>(12) = 2 và <i>y</i>(18) = 1. Đặt <i>y</i>(<i>t</i>) = <i>e</i><sup><i>g</i>(<i>t</i>)</sup>. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <i>g</i>(<i>t</i>) = <span class=\"fr\"><span><i>k</i></span><span>2</span></span><i>t</i><sup>2</sup> + <i>C</i> với <i>C</i> là hằng số.</li><li><b>b)</b> <i>k</i> = <span class=\"fr\"><span>ln 2</span><span>6</span></span>.</li><li><b>c)</b> <i>C</i> = 4ln 2.</li><li><b>d)</b> Sau 35 ngày, nồng độ thuốc tồn dư nhỏ hơn 0,18 mg/lít.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> y′ = g′(t)·e<sup>g(t)</sup> = k·e<sup>g(t)</sup> ⇒ g′(t) = k ⇒ g(t) = kt + C.</div><div class=\"why small\"><b>b) Sai.</b> 1 = 2·e<sup>6k</sup> ⇒ k = −<span class=\"fr ng\"><span>ln 2</span><span>6</span></span>.</div><div class=\"why small\"><b>c) Sai.</b> g(12) = ln 2 ⇒ C = ln 2 + 12·<span class=\"fr\"><span>ln 2</span><span>6</span></span> = 3ln 2.</div><div class=\"why small\"><b>d) Đúng.</b> y(35) = 2<sup>3 − 35/6</sup> ≈ 0,14 (mg/lít).</div>"
+    },
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Tỉ lệ người mắc một bệnh trong cộng đồng là 5%. Một xét nghiệm cho kết quả dương tính với xác suất 0,98 nếu người đó mắc bệnh, và cho kết quả âm tính với xác suất 0,95 nếu người đó không mắc bệnh. Chọn ngẫu nhiên một người để xét nghiệm. Gọi <i>A</i>: “Người đó mắc bệnh”, <i>B</i>: “Xét nghiệm dương tính”. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <i>P</i>(<span class=\"ol\"><i>A</i></span>) = 0,05.</li><li><b>b)</b> <i>P</i>(<i>B</i> | <span class=\"ol\"><i>A</i></span>) = 0,95.</li><li><b>c)</b> <i>P</i>(<i>B</i>) = 0,049.</li><li><b>d)</b> Xác suất người đó mắc bệnh khi xét nghiệm dương tính xấp xỉ 0,51.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> P(<span class=\"ol\"><i>A</i></span>) = 1 − 0,05.</div><div class=\"why small\"><b>b) Sai.</b> Không mắc bệnh thì âm tính với xác suất 0,95 nên dương tính với xác suất 0,05.</div><div class=\"why small\"><b>c) Sai.</b> P(B) = 0,05·0,98 + 0,95·0,05 = 0,0965.</div><div class=\"why small\"><b>d) Đúng.</b> P(A | B) = <span class=\"fr\"><span>0,05·0,98</span><span>0,0965</span></span> ≈ 0,51.</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Trong không gian <i>Oxyz</i>, một đơn vị dài trên mỗi trục ứng với 10 mét trên thực tế. Một mục tiêu cần bảo vệ đặt tại gốc toạ độ <i>O</i>; vành đai bảo vệ là đường tròn tâm <i>O</i>, bán kính 4 đơn vị, nằm trong mặt phẳng (<i>Oxy</i>). Một máy bay không người lái (coi như một điểm) bay theo đường thẳng từ <i>M</i>(−14; −2; 8) đến <i>N</i>(2; −14; 8). Khoảng cách từ máy bay đến vành đai là độ dài ngắn nhất của các đoạn thẳng nối máy bay với một điểm trên vành đai. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <span class=\"vc\"><i>MN</i></span> = (−16; 12; 0).</li><li><b>b)</b> Đường thẳng <i>MN</i> có phương trình tham số <i>x</i> = −14 + 4<i>t</i>, <i>y</i> = −2 − 3<i>t</i>, <i>z</i> = 8 (<i>t</i> ∈ ℝ).</li><li><b>c)</b> Trong quá trình bay từ <i>M</i> đến <i>N</i>, khoảng cách ngắn nhất từ máy bay đến vành đai là 100 mét.</li><li><b>d)</b> Khoảng cách đó ngắn nhất khi máy bay ở vị trí (−6; −8; 8).</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> <span class=\"vc\"><i>MN</i></span> = (x<sub>N</sub> − x<sub>M</sub>; y<sub>N</sub> − y<sub>M</sub>; z<sub>N</sub> − z<sub>M</sub>).</div><div class=\"why small\"><b>b) Đúng.</b> MN có vectơ chỉ phương (4; −3; 0) cùng phương <span class=\"vc\"><i>MN</i></span>, mọi điểm có cao độ z = 8.</div><div class=\"why small\"><b>c) Đúng.</b> Hình chiếu của máy bay xuống (Oxy) chạy trên đường thẳng cách O nhỏ nhất 10 (tại (−6; −8; 0)); khoảng cách tới đường tròn nhỏ nhất là 10 − 4 = 6, nên khoảng cách nhỏ nhất là √(6² + 8²) = 10 đơn vị = 100 m.</div><div class=\"why small\"><b>d) Đúng.</b> Điểm trên MN có hình chiếu gần O nhất là (−6; −8; 8).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 17 đến câu 22. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Đồ thị hàm số <i>y</i> = 2<i>x</i><sup>3</sup> − 12<i>x</i><sup>2</sup> + 20<i>x</i> − 7 có tâm đối xứng là điểm <i>I</i>(<i>a</i>; <i>b</i>). Tính <i>a</i> + <i>b</i>.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 3</b></p><div class=\"why small\">y′ = 6x² − 24x + 20; y″ = 12x − 24 = 0 ⟺ x = 2; y(2) = 1. Tâm đối xứng I(2; 1), a + b = 3.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Một công ty vận tải nhận một đơn hàng vận chuyển ít nhất 22 tấn hàng loại A, ít nhất 63 tấn hàng loại B và không quá 120 tấn hàng loại C. Công ty sử dụng hai loại xe X và Y để chở số hàng đó. Mỗi xe loại X đều chở 11 tấn hàng loại A, 7 tấn hàng loại B và 15 tấn hàng loại C. Mỗi xe loại Y đều chở 4 tấn hàng loại A, 21 tấn hàng loại B và 18 tấn hàng loại C. Chi phí cho 1 xe loại X là 41 triệu đồng và cho 1 xe loại Y là 35 triệu đồng. Gọi <i>T</i> (triệu đồng) là chi phí nhỏ nhất để công ty hoàn thành đơn hàng. Giá trị của 10<i>T</i> bằng bao nhiêu?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 1460</b></p><div class=\"why small\">Gọi x, y là số xe X, Y (x, y ∈ ℕ): 11x + 4y ≥ 22; 7x + 21y ≥ 63; 15x + 18y ≤ 120. Chi phí F = 41x + 35y. Trên miền nghiệm thực, F nhỏ nhất tại đỉnh (1,03; 2,66) không nguyên, nên xét các điểm nguyên của miền nghiệm gần đỉnh đó; ba giá trị F nhỏ nhất: (1; 3): 146; (1; 4): 181; (2; 3): 187. Vậy T = 146 (tại x = 1, y = 3) ⇒ 10T = 1460.</div>"
+    },
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> Cho hình chóp <i>S.ABCD</i> có đáy <i>ABCD</i> là hình chữ nhật, <i>AB</i> = 5<i>a</i>, <i>AD</i> = 12<i>a</i>, <i>SA</i> ⊥ (<i>ABCD</i>) và <i>SA</i> = 30<i>a</i>. Tính tan của góc giữa hai mặt phẳng (<i>SBD</i>) và (<i>ABCD</i>) (làm tròn đến hàng phần trăm nếu cần).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 6,5</b></p><div class=\"why small\">Kẻ <i>AH</i> ⊥ <i>BD</i> (<i>H</i> ∈ <i>BD</i>). Vì <i>SA</i> ⊥ (<i>ABCD</i>) nên <i>SA</i> ⊥ <i>BD</i>, suy ra <i>BD</i> ⊥ (<i>SAH</i>) và <i>SH</i> ⊥ <i>BD</i>. Do đó góc giữa (<i>SBD</i>) và (<i>ABCD</i>) là <span class=\"hw hn\"><i>SHA</i></span>. Ta có <i>BD</i> = 13<i>a</i>, <i>AH</i> = <span class=\"fr\"><span><i>AB</i>·<i>AD</i></span><span><i>BD</i></span></span> = <span class=\"fr\"><span>5<i>a</i>·12<i>a</i></span><span>13<i>a</i></span></span> = <span class=\"fr\"><span>60</span><span>13</span></span><i>a</i>. Vậy tan<span class=\"hw hn\"><i>SHA</i></span> = <span class=\"fr\"><span><i>SA</i></span><span><i>AH</i></span></span> = <span class=\"fr\"><span>30<i>a</i>·13<i>a</i></span><span>5<i>a</i>·12<i>a</i></span></span> = 6,5.</div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) có <i>f</i>′(<i>x</i>) = −2<i>x</i><sup>2</sup> + <i>x</i> + 1 với mọi <i>x</i> ∈ ℝ và <i>f</i>(−1) = 2. Tính <i>f</i>(2).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,5</b></p><div class=\"why small\"><i>f</i>(<i>x</i>) là một nguyên hàm của −2<i>x</i><sup>2</sup> + <i>x</i> + 1: <i>f</i>(<i>x</i>) = −<span class=\"fr ng\"><span>2</span><span>3</span></span><i>x</i><sup>3</sup> + <span class=\"fr\"><span>1</span><span>2</span></span><i>x</i><sup>2</sup> + <i>x</i> + <i>C</i>. Từ <i>f</i>(−1) = 2 suy ra C = <span class=\"fr\"><span>11</span><span>6</span></span>. Vậy <i>f</i>(2) = 0,5.</div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> Một chiếc hộp đựng 7 viên bi trắng, 3 viên bi đỏ và 2 viên bi đen. Chọn ngẫu nhiên ra 4 viên bi. Tính xác suất để trong 4 viên bi đó có 1 viên bi trắng, 2 viên bi đỏ và 1 viên bi đen (làm tròn kết quả đến hàng phần trăm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,08</b></p><div class=\"why small\">n(Ω) = <i>C</i><span class=\"ss\"><sup>4</sup><sub>12</sub></span> = 495; số kết quả thuận lợi: <i>C</i><span class=\"ss\"><sup>1</sup><sub>7</sub></span>·<i>C</i><span class=\"ss\"><sup>2</sup><sub>3</sub></span>·<i>C</i><span class=\"ss\"><sup>1</sup><sub>2</sub></span> = 42. P = <span class=\"fr\"><span>42</span><span>495</span></span> ≈ 0,08.</div>"
+    },
+    {
+     "n": 22,
+     "de": "<div class=\"qs\"><b>Câu 22.</b> Gọi <i>S</i> là tập hợp các số tự nhiên có 4 chữ số đôi một khác nhau. Chọn ngẫu nhiên một số từ <i>S</i>. Tính xác suất để tổng các chữ số của số đó bằng 18 (làm tròn kết quả đến hàng phần trăm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,09</b></p><div class=\"why small\">n(S) = 9·<i>A</i><span class=\"ss\"><sup>3</sup><sub>9</sub></span> = 4536. Liệt kê các bộ 4 chữ số khác nhau có tổng bằng 18 (có hoặc không có chữ số 0); mỗi bộ không chứa 0 cho 4! số, mỗi bộ chứa 0 cho 3·3! số: có 390 số. P = <span class=\"fr\"><span>390</span><span>4536</span></span> ≈ 0,09.</div>"
+    }
+   ]
+  }
+ ]
+}

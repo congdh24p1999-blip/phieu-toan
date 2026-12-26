@@ -1,0 +1,137 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "239",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) liên tục, không âm trên đoạn [<i>a</i>; <i>b</i>]. Thể tích của khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi đồ thị <i>y</i> = <i>f</i>(<i>x</i>), trục hoành và hai đường thẳng <i>x</i> = <i>a</i>, <i>x</i> = <i>b</i> xung quanh trục <i>Ox</i> là</div><div class=\"opts c2\"><div><b>A.</b> <i>V</i> = π<span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>b</i></small><small><i>a</i></small></span><span class=\"ie\"><i>f</i>(<i>x</i>)<sup>2</sup> d<i>x</i></span></span></div><div><b>B.</b> <i>V</i> = <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>b</i></small><small><i>a</i></small></span><span class=\"ie\"><i>f</i>(<i>x</i>)<sup>2</sup> d<i>x</i></span></span></div><div><b>C.</b> <i>V</i> = π<sup>2</sup><span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>b</i></small><small><i>a</i></small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span></div><div><b>D.</b> <i>V</i> = π<span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>b</i></small><small><i>a</i></small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <i>V</i> = π<span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>b</i></small><small><i>a</i></small></span><span class=\"ie\"><i>f</i>(<i>x</i>)<sup>2</sup> d<i>x</i></span></span></p><div class=\"why small\">Theo công thức: V = π<span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>b</i></small><small><i>a</i></small></span><span class=\"ie\"><i>f</i>(<i>x</i>)<sup>2</sup> d<i>x</i></span></span>.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Họ tất cả các nguyên hàm của hàm số <i>f</i>(<i>x</i>) = 4<i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + <i>x</i> là</div><div class=\"opts c2\"><div><b>A.</b> 4<i>x</i><sup>4</sup> + 3<i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + <i>C</i></div><div><b>B.</b> 12<i>x</i><sup>2</sup> + 6<i>x</i> + 1 + <i>C</i></div><div><b>C.</b> <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <span class=\"fr\"><span>1</span><span>2</span></span><i>x</i><sup>2</sup> + <i>C</i></div><div><b>D.</b> <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <span class=\"fr\"><span>1</span><span>2</span></span><i>x</i><sup>2</sup></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <span class=\"fr\"><span>1</span><span>2</span></span><i>x</i><sup>2</sup> + <i>C</i></p><div class=\"why small\">Dùng <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\"><i>x</i><sup>α</sup> d<i>x</i></span></span> = <span class=\"fr\"><span><i>x</i><sup>α + 1</sup></span><span>α + 1</span></span> + <i>C</i> và tính chất của nguyên hàm: <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\">(4<i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> + <i>x</i>) d<i>x</i></span></span> = <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <span class=\"fr\"><span>1</span><span>2</span></span><i>x</i><sup>2</sup> + <i>C</i>.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Hàm số nào dưới đây là một nguyên hàm của hàm số <i>f</i>(<i>x</i>) = −2<i>x</i><sup>2</sup> + 3<i>x</i> − 2?</div><div class=\"opts c2\"><div><b>A.</b> <i>F</i>(<i>x</i>) = <span class=\"fr\"><span>2</span><span>3</span></span><i>x</i><sup>3</sup> + <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − 2<i>x</i> − 4</div><div><b>B.</b> <i>F</i>(<i>x</i>) = −4<i>x</i> + 3</div><div><b>C.</b> <i>F</i>(<i>x</i>) = −<span class=\"fr ng\"><span>2</span><span>3</span></span><i>x</i><sup>3</sup> + <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − 2<i>x</i> − 4</div><div><b>D.</b> <i>F</i>(<i>x</i>) = −<span class=\"fr ng\"><span>2</span><span>3</span></span><i>x</i><sup>3</sup> + 3<i>x</i><sup>2</sup> − 2<i>x</i> − 4</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <i>F</i>(<i>x</i>) = −<span class=\"fr ng\"><span>2</span><span>3</span></span><i>x</i><sup>3</sup> + <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − 2<i>x</i> − 4</p><div class=\"why small\"><i>F</i> là một nguyên hàm của <i>f</i> khi <i>F</i>′(<i>x</i>) = <i>f</i>(<i>x</i>). Ta có (−<span class=\"fr ng\"><span>2</span><span>3</span></span><i>x</i><sup>3</sup> + <span class=\"fr\"><span>3</span><span>2</span></span><i>x</i><sup>2</sup> − 2<i>x</i> − 4)′ = −2<i>x</i><sup>2</sup> + 3<i>x</i> − 2.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\">sin <i>x</i> d<i>x</i></span></span> bằng</div><div class=\"opts c4\"><div><b>A.</b> sin <i>x</i> + <i>C</i></div><div><b>B.</b> −cos <i>x</i> + <i>C</i></div><div><b>C.</b> −sin <i>x</i> + <i>C</i></div><div><b>D.</b> cos <i>x</i> + <i>C</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> −cos <i>x</i> + <i>C</i></p><div class=\"why small\">Theo bảng nguyên hàm của một số hàm số thường gặp: <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ie\">sin <i>x</i> d<i>x</i></span></span> = −cos <i>x</i> + <i>C</i>. (Kiểm tra lại: đạo hàm của −cos <i>x</i> bằng sin <i>x</i>.)</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Cho <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>3</small><small>1</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = 8 và <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>3</small><small>1</small></span><span class=\"ie\"><i>g</i>(<i>x</i>) d<i>x</i></span></span> = 6. Tích phân <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>3</small><small>1</small></span><span class=\"ie\">[3<i>f</i>(<i>x</i>) − 2<i>g</i>(<i>x</i>)] d<i>x</i></span></span> bằng</div><div class=\"opts c4\"><div><b>A.</b> 12</div><div><b>B.</b> 14</div><div><b>C.</b> 15</div><div><b>D.</b> 36</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 12</p><div class=\"why small\"><span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>3</small><small>1</small></span><span class=\"ie\">[3<i>f</i>(<i>x</i>) − 2<i>g</i>(<i>x</i>)] d<i>x</i></span></span> = 3·8 + (−2)·6 = 12.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Trong không gian <i>Oxyz</i>, mặt cầu (<i>S</i>): (<i>x</i> − 2)<sup>2</sup> + (<i>y</i> − 2)<sup>2</sup> + (<i>z</i> + 4)<sup>2</sup> = 9 có tâm <i>I</i> và bán kính <i>R</i> lần lượt là</div><div class=\"opts c2\"><div><b>A.</b> <i>I</i>(2; 2; −4), <i>R</i> = 3</div><div><b>B.</b> <i>I</i>(−2; −2; 4), <i>R</i> = 9</div><div><b>C.</b> <i>I</i>(2; 2; −4), <i>R</i> = 9</div><div><b>D.</b> <i>I</i>(−2; −2; 4), <i>R</i> = 3</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <i>I</i>(2; 2; −4), <i>R</i> = 3</p><div class=\"why small\">Mặt cầu (x − a)² + (y − b)² + (z − c)² = R² có tâm I(a; b; c), bán kính R: I(2; 2; −4), R = 3.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Trong không gian <i>Oxyz</i>, mặt phẳng đi qua điểm <i>M</i>(−2; −1; −2) và nhận <span class=\"vc\"><i>n</i></span>(−2; −3; 4) làm vectơ pháp tuyến có phương trình là</div><div class=\"opts c2\"><div><b>A.</b> −2<i>x</i> − 3<i>y</i> + 4<i>z</i> + 1 = 0</div><div><b>B.</b> −2<i>x</i> − 3<i>y</i> + 4<i>z</i> − 1 = 0</div><div><b>C.</b> −2<i>x</i> − 3<i>y</i> + 4<i>z</i> + 2 = 0</div><div><b>D.</b> −2<i>x</i> − <i>y</i> − 2<i>z</i> + 1 = 0</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> −2<i>x</i> − 3<i>y</i> + 4<i>z</i> + 1 = 0</p><div class=\"why small\">Phương trình: −2(<i>x</i> + 2) − 3(<i>y</i> + 1) + 4(<i>z</i> + 2) = 0 ⟺ −2<i>x</i> − 3<i>y</i> + 4<i>z</i> + 1 = 0.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Trong không gian <i>Oxyz</i>, cho mặt phẳng (<i>P</i>): −<i>x</i> + 3<i>y</i> + 2 = 0. Một vectơ pháp tuyến của (<i>P</i>) có toạ độ là</div><div class=\"opts c4\"><div><b>A.</b> (0; 3; −1)</div><div><b>B.</b> (−1; 3; 0)</div><div><b>C.</b> (3; −1; 0)</div><div><b>D.</b> (3; 0; 2)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> (−1; 3; 0)</p><div class=\"why small\">Mặt phẳng Ax + By + Cz + D = 0 nhận <span class=\"vc\"><i>n</i></span> = (A; B; C) làm một vectơ pháp tuyến: <span class=\"vc\"><i>n</i></span> = (−1; 3; 0).</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Trong không gian <i>Oxyz</i>, đường thẳng <i>d</i>: <span class=\"cs\"><span class=\"br\">{</span><span class=\"rows\"><span><i>x</i> = −2 − 2<i>t</i></span><span><i>y</i> = 3<i>t</i></span><span><i>z</i> = −3 − 3<i>t</i></span></span></span> (t ∈ ℝ) đi qua điểm nào dưới đây?</div><div class=\"opts c4\"><div><b>A.</b> <i>Q</i>(−1; 0; −3)</div><div><b>B.</b> <i>N</i>(−4; 3; −6)</div><div><b>C.</b> <i>K</i>(−4; 4; −6)</div><div><b>D.</b> <i>P</i>(−2; 3; −3)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <i>N</i>(−4; 3; −6)</p><div class=\"why small\">Với t = 1 ta được điểm N(−4; 3; −6) thuộc d.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Cho hai biến cố <i>A</i>, <i>B</i> với 0 &lt; <i>P</i>(<i>A</i>) &lt; 1. Công thức xác suất toàn phần là</div><div class=\"opts c1\"><div><b>A.</b> <i>P</i>(<i>B</i>) = <i>P</i>(<i>A</i>)·<i>P</i>(<i>B</i> | <i>A</i>) + <i>P</i>(<span class=\"ol\"><i>A</i></span>)·<i>P</i>(<i>B</i> | <span class=\"ol\"><i>A</i></span>)</div><div><b>B.</b> <i>P</i>(<i>B</i>) = <i>P</i>(<i>A</i>)·<i>P</i>(<i>A</i> | <i>B</i>) + <i>P</i>(<span class=\"ol\"><i>A</i></span>)·<i>P</i>(<span class=\"ol\"><i>A</i></span> | <i>B</i>)</div><div><b>C.</b> <i>P</i>(<i>B</i>) = <i>P</i>(<i>A</i>)·<i>P</i>(<i>B</i> | <i>A</i>) − <i>P</i>(<span class=\"ol\"><i>A</i></span>)·<i>P</i>(<i>B</i> | <span class=\"ol\"><i>A</i></span>)</div><div><b>D.</b> <i>P</i>(<i>B</i>) = <i>P</i>(<i>B</i> | <i>A</i>) + <i>P</i>(<i>B</i> | <span class=\"ol\"><i>A</i></span>)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <i>P</i>(<i>B</i>) = <i>P</i>(<i>A</i>)·<i>P</i>(<i>B</i> | <i>A</i>) + <i>P</i>(<span class=\"ol\"><i>A</i></span>)·<i>P</i>(<i>B</i> | <span class=\"ol\"><i>A</i></span>)</p><div class=\"why small\">P(B) = P(A)·P(B | A) + P(<span class=\"ol\"><i>A</i></span>)·P(B | <span class=\"ol\"><i>A</i></span>).</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Cho hai biến cố độc lập <i>A</i>, <i>B</i> có <i>P</i>(<i>A</i>) = 0,4, <i>P</i>(<i>B</i>) = 0,5. Giá trị của <i>P</i>(<i>B</i> | <i>A</i>) bằng</div><div class=\"opts c4\"><div><b>A.</b> 0,1</div><div><b>B.</b> 0,4</div><div><b>C.</b> 0,5</div><div><b>D.</b> 0,6</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 0,5</p><div class=\"why small\">Vì <i>A</i>, <i>B</i> độc lập nên P(B | A) = P(B) = 0,5.</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Cho hai biến cố <i>A</i>, <i>B</i> với <i>P</i>(<i>A</i>) = 0,3, <i>P</i>(<i>B</i> | <i>A</i>) = 0,6, <i>P</i>(<i>B</i> | <span class=\"ol\"><i>A</i></span>) = 0,2. Theo công thức xác suất toàn phần, <i>P</i>(<i>B</i>) bằng</div><div class=\"opts c2\"><div><b>A.</b> 0,3·0,6 + 0,7·0,8</div><div><b>B.</b> 0,3·0,6 + 0,7·0,2</div><div><b>C.</b> 0,3·0,2 + 0,7·0,6</div><div><b>D.</b> 0,3·0,6 + 0,3·0,2</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 0,3·0,6 + 0,7·0,2</p><div class=\"why small\">P(B) = P(A)·P(B | A) + P(Ā)·P(B | Ā), với P(Ā) = 1 − 0,3 = 0,7. Vậy P(B) = 0,3·0,6 + 0,7·0,2.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (4 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 16. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>1</small><small>0</small></span><span class=\"ie\">3<i>x</i><sup>2</sup> d<i>x</i></span></span> = 1.</li><li><b>b)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>π</small><small>0</small></span><span class=\"ie\">sin <i>x</i> d<i>x</i></span></span> = 2.</li><li><b>c)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small><i>e</i></small><small>1</small></span><span class=\"ie\"><span class=\"fr\"><span>2</span><span><i>x</i></span></span> d<i>x</i></span></span> = 2.</li><li><b>d)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>2</small><small>−2</small></span><span class=\"ie\"><i>x</i><sup>3</sup> d<i>x</i></span></span> = <span class=\"fr\"><span>16</span><span>2</span></span>.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>1</small><small>0</small></span><span class=\"ie\">3<i>x</i><sup>2</sup> d<i>x</i></span></span> = x<sup>3</sup>|<sub>0</sub><sup>1</sup> = 1.</div><div class=\"why small\"><b>b) Đúng.</b> = (−cos x)|<sub>0</sub><sup>π</sup> = 1 + 1 = 2.</div><div class=\"why small\"><b>c) Đúng.</b> = 2ln x|<sub>1</sub><sup>e</sup> = 2.</div><div class=\"why small\"><b>d) Sai.</b> = <span class=\"fr\"><span>x⁴</span><span>4</span></span>|<sub>−2</sub><sup>2</sup> = 0.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Cho các hàm số <i>f</i>, <i>g</i> liên tục trên ℝ thoả mãn <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = −4, <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\"><i>g</i>(<i>x</i>) d<i>x</i></span></span> = 1 và <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>6</small><small>4</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = −2. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\">5<i>f</i>(<i>x</i>) d<i>x</i></span></span> = 1.</li><li><b>b)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\">[<i>f</i>(<i>x</i>) − <i>g</i>(<i>x</i>)] d<i>x</i></span></span> = −3.</li><li><b>c)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>1</small><small>4</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = 4.</li><li><b>d)</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>6</small><small>1</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = −2.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\">5<i>f</i>(<i>x</i>) d<i>x</i></span></span> = 5·(−4) = −20.</div><div class=\"why small\"><b>b) Sai.</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\">[<i>f</i>(<i>x</i>) − <i>g</i>(<i>x</i>)] d<i>x</i></span></span> = −4 − 1 = −5.</div><div class=\"why small\"><b>c) Đúng.</b> Đổi cận thì tích phân đổi dấu: <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>1</small><small>4</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = −<span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = 4.</div><div class=\"why small\"><b>d) Sai.</b> <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>6</small><small>1</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>1</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> + <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>6</small><small>4</small></span><span class=\"ie\"><i>f</i>(<i>x</i>) d<i>x</i></span></span> = −4 + (−2) = −6.</div>"
+    },
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Trong không gian <i>Oxyz</i>, cho đường thẳng <i>d</i>: <span class=\"fr\"><span><i>x</i> + 2</span><span>−1</span></span> = <span class=\"fr\"><span><i>y</i> + 2</span><span>1</span></span> = <span class=\"fr\"><span><i>z</i> − 1</span><span>1</span></span>. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Đường thẳng <i>d</i> có một vectơ chỉ phương là <span class=\"vc\"><i>u</i></span>(−1; 1; 1).</li><li><b>b)</b> Điểm (−3; −1; 2) thuộc đường thẳng <i>d</i>.</li><li><b>c)</b> Đường thẳng <i>d</i> song song với mặt phẳng (<i>P</i>): −<i>x</i> + <i>y</i> + <i>z</i> + 1 = 0.</li><li><b>d)</b> Giao điểm của <i>d</i> với mặt phẳng (Oxy) là (−2; −2; 0).</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Từ phương trình chính tắc, vectơ chỉ phương là (−1; 1; 1).</div><div class=\"why small\"><b>b) Đúng.</b> Thay vào: ba tỉ số đều bằng 1.</div><div class=\"why small\"><b>c) Sai.</b> Vectơ pháp tuyến (−1; 1; 1) của (P) cùng phương với (−1; 1; 1).</div><div class=\"why small\"><b>d) Sai.</b> Cho z = 0: tham số t = −1, được (−1; −3; 0).</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Một nhà máy có hai dây chuyền I và II sản xuất cùng một loại linh kiện; dây chuyền I sản xuất 40% tổng số linh kiện. Tỉ lệ phế phẩm của dây chuyền I và II lần lượt là 2% và 5%. Chọn ngẫu nhiên một linh kiện của nhà máy. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Xác suất linh kiện đó do dây chuyền II sản xuất là 0,6.</li><li><b>b)</b> Xác suất linh kiện đó là phế phẩm, biết nó do dây chuyền I sản xuất, là 0,008.</li><li><b>c)</b> Xác suất linh kiện đó là phế phẩm bằng 0,038.</li><li><b>d)</b> Biết linh kiện đó là phế phẩm, xác suất nó do dây chuyền I sản xuất xấp xỉ 0,21.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> 1 − 0,4.</div><div class=\"why small\"><b>b) Sai.</b> Theo tỉ lệ phế phẩm của dây chuyền I.</div><div class=\"why small\"><b>c) Đúng.</b> Công thức xác suất toàn phần: 0,4·0,02 + 0,6·0,05 = 0,038.</div><div class=\"why small\"><b>d) Đúng.</b> Công thức Bayes: <span class=\"fr\"><span>0,4·0,02</span><span>0,038</span></span> ≈ 0,21.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 17 đến câu 22. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số <i>y</i> = 10<i>x</i>, trục hoành và hai đường thẳng <i>x</i> = 0, <i>x</i> = 2.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 20</b></p><div class=\"why small\">S = <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>2</small><small>0</small></span><span class=\"ie\">10<i>x</i> d<i>x</i></span></span> = 5x²|<sub>0</sub><sup>2</sup> = 20.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Biết <i>F</i>(<i>x</i>) là một nguyên hàm của hàm số <i>f</i>(<i>x</i>) = 12<i>x</i><sup>2</sup> − 4<i>x</i> và <i>F</i>(0) = 0. Tính <i>F</i>(2).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 24</b></p><div class=\"why small\">F(x) = 4<i>x</i><sup>3</sup> − 2<i>x</i><sup>2</sup> + <i>C</i>; F(0) = C = 0. F(2) = 24.</div>"
+    },
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> Tính diện tích hình phẳng giới hạn bởi đồ thị hai hàm số <i>y</i> = 3<i>x</i><sup>2</sup> − 11<i>x</i> + 3 và <i>y</i> = <i>x</i> + 3.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 32</b></p><div class=\"why small\">Phương trình hoành độ giao điểm: 3<i>x</i><sup>2</sup> − 12<i>x</i> = 0 ⟺ x = 0 hoặc x = 4. S = <span class=\"ig\"><span class=\"is\">∫</span><span class=\"ib\"><small>4</small><small>0</small></span><span class=\"ie\">|3<i>x</i><sup>2</sup> − 12<i>x</i>| d<i>x</i></span></span> = 32.</div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> Trong không gian <i>Oxyz</i>, tính khoảng cách từ điểm <i>M</i>(6; −4; 2) đến mặt phẳng (<i>P</i>): −<i>x</i> + <i>y</i> − 4<i>z</i> − 8 = 0 (làm tròn kết quả đến hàng phần trăm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 6,13</b></p><div class=\"why small\">d(M, (P)) = <span class=\"fr\"><span>|−26|</span><span><span class=\"rt\">√<span class=\"ov\">18</span></span></span></span> ≈ 6,13.</div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> Trong không gian <i>Oxyz</i>, mặt phẳng đi qua ba điểm <i>A</i>(−3; 0; 0), <i>B</i>(0; 4; 0), <i>C</i>(0; 0; −5) có phương trình dạng <i>m</i><i>x</i> + <i>n</i><i>y</i> + <i>p</i><i>z</i> − <i>q</i> = 0 với <i>m</i>, <i>n</i>, <i>p</i>, <i>q</i> là các số nguyên, <i>m</i> &gt; 0 và ước chung lớn nhất của chúng bằng 1. Tính <i>m</i> + <i>n</i> + <i>p</i> + <i>q</i>.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: −43</b></p><div class=\"why small\">Phương trình đoạn chắn <span class=\"fr\"><span>x</span><span>−3</span></span> + <span class=\"fr\"><span>y</span><span>4</span></span> + <span class=\"fr\"><span>z</span><span>−5</span></span> = 1 ⟺ 20<i>x</i> − 15<i>y</i> + 12<i>z</i> + 60 = 0. Do đó m + n + p + q = −43.</div>"
+    },
+    {
+     "n": 22,
+     "de": "<div class=\"qs\"><b>Câu 22.</b> Bạn An thực hiện liên tiếp hai thí nghiệm. Thí nghiệm thứ nhất thành công với xác suất 0,9. Nếu thí nghiệm thứ nhất thành công thì xác suất thí nghiệm thứ hai thành công là 0,7; nếu thí nghiệm thứ nhất không thành công thì xác suất thí nghiệm thứ hai thành công là 0,5. Tính xác suất để cả hai thí nghiệm đều thành công.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,63</b></p><div class=\"why small\">Gọi A: “thí nghiệm 1 thành công”, B: “thí nghiệm 2 thành công”. P(AB) = P(A)·P(B | A) = 0,63.</div>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "171",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Biểu thức nào sau đây <b>không</b> là phân thức đại số?</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>2</span><span><i>x</i><sup>2</sup> + 1</span></span></div><div><b>B.</b> <span class=\"fr\"><span>2<i>x</i></span><span><i>x</i> − 2</span></span></div><div><b>C.</b> <span class=\"fr\"><span><span class=\"rt\">√<span class=\"ov\"><i>x</i></span></span></span><span><i>x</i> + 2</span></span></div><div><b>D.</b> <span class=\"fr\"><span><i>x</i><sup>2</sup> − 2</span><span><i>x</i> + 2</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"fr\"><span><span class=\"rt\">√<span class=\"ov\"><i>x</i></span></span></span><span><i>x</i> + 2</span></span></p><div class=\"why small\">Phân thức đại số có dạng <span class=\"fr\"><span>A</span><span>B</span></span> với A, B là các đa thức và B khác đa thức 0. Biểu thức chứa căn của biến hoặc có mẫu bằng 0 không phải là phân thức; <span class=\"fr\"><span><span class=\"rt\">√<span class=\"ov\"><i>x</i></span></span></span><span><i>x</i> + 2</span></span> không thỏa mãn điều kiện đó.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Phân thức nào sau đây bằng phân thức <span class=\"fr\"><span><i>x</i> − 2</span><span><i>x</i> + 2</span></span>?</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>4(<i>x</i> − 2)</span><span>4(<i>x</i> + 2)</span></span></div><div><b>B.</b> <span class=\"fr\"><span><i>x</i> − 2</span><span>4(<i>x</i> + 2)</span></span></div><div><b>C.</b> <span class=\"fr\"><span>4(<i>x</i> − 2)</span><span><i>x</i> + 2</span></span></div><div><b>D.</b> <span class=\"fr\"><span><i>x</i> + 2</span><span><i>x</i> + 6</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <span class=\"fr\"><span>4(<i>x</i> − 2)</span><span>4(<i>x</i> + 2)</span></span></p><div class=\"why small\">Nhân cả tử và mẫu của <span class=\"fr\"><span><i>x</i> − 2</span><span><i>x</i> + 2</span></span> với 4 (khác 0) ta được <span class=\"fr\"><span>4(<i>x</i> − 2)</span><span>4(<i>x</i> + 2)</span></span>; các phân thức còn lại không thu được từ <span class=\"fr\"><span><i>x</i> − 2</span><span><i>x</i> + 2</span></span> bằng cách nhân cả tử và mẫu với cùng một đa thức khác 0.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Hiện nay tuổi bố gấp 3 lần tuổi con. Sau 9 năm nữa, tổng số tuổi của hai bố con là 54. Gọi <i>x</i> là tuổi con hiện nay. Phương trình biểu thị bài toán là</div><div class=\"opts c2\"><div><b>A.</b> (3<i>x</i> + 9) + <i>x</i> = 54</div><div><b>B.</b> 3<i>x</i> + <i>x</i> + 9 = 54</div><div><b>C.</b> 3(<i>x</i> + 9) + (<i>x</i> + 9) = 54</div><div><b>D.</b> (3<i>x</i> + 9) + (<i>x</i> + 9) = 54</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> (3<i>x</i> + 9) + (<i>x</i> + 9) = 54</p><div class=\"why small\">Tuổi bố hiện nay là 3x; sau 9 năm, bố 3x + 9 tuổi, con x + 9 tuổi. Phương trình: (3x + 9) + (x + 9) = 54.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) = 3<i>x</i> − 2. Giá trị <i>f</i>(−3) bằng</div><div class=\"opts c4\"><div><b>A.</b> −11</div><div><b>B.</b> −9</div><div><b>C.</b> −7</div><div><b>D.</b> −2</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> −11</p><div class=\"why small\"><i>f</i>(−3) = 3·(−3) − 2 = −11.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Tìm giá trị của <i>m</i> để phương trình (<i>m</i> − 3)<i>x</i> − 1 = <i>x</i> − 25 nhận <i>x</i> = 4 làm nghiệm.</div><div class=\"opts c4\"><div><b>A.</b> <i>m</i> = −1</div><div><b>B.</b> <i>m</i> = −3</div><div><b>C.</b> <i>m</i> = −2</div><div><b>D.</b> <i>m</i> = 2</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <i>m</i> = −2</p><div class=\"why small\">Thay <i>x</i> = 4 vào phương trình: (<i>m</i> − 3)·4 − 1 = 4 − 25, suy ra (<i>m</i> − 3)·4 = −20, do đó <i>m</i> − 3 = −5 và <i>m</i> = −2.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Phát biểu nào sau đây về xác suất của biến cố là <b>đúng</b>?</div><div class=\"opts c1\"><div><b>A.</b> Xác suất của một biến cố có thể lớn hơn 1</div><div><b>B.</b> Xác suất của biến cố chắc chắn bằng 1</div><div><b>C.</b> Xác suất của biến cố không thể bằng 1</div><div><b>D.</b> Xác suất của biến cố chắc chắn bằng 0</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> Xác suất của biến cố chắc chắn bằng 1</p><div class=\"why small\">Biến cố chắc chắn có xác suất bằng 1, biến cố không thể có xác suất bằng 0, xác suất của mọi biến cố luôn nằm trong đoạn [0; 1].</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Một vòng quay may mắn được chia thành 20 hình quạt bằng nhau, đánh số từ 1 đến 20. Quay vòng quay một lần, mũi tên dừng ở một hình quạt. Số kết quả có thể xảy ra của phép thử là</div><div class=\"opts c4\"><div><b>A.</b> 19</div><div><b>B.</b> 20</div><div><b>C.</b> 22</div><div><b>D.</b> 40</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 20</p><div class=\"why small\">Có 20 hình quạt bằng nhau nên có 20 kết quả có thể.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Điều kiện nào sau đây <b>không đủ</b> để kết luận hai tam giác vuông đồng dạng?</div><div class=\"opts c1\"><div><b>A.</b> Một cạnh góc vuông của tam giác vuông này gấp đôi một cạnh góc vuông của tam giác vuông kia</div><div><b>B.</b> Một góc nhọn của tam giác vuông này bằng một góc nhọn của tam giác vuông kia</div><div><b>C.</b> Hai cạnh góc vuông của tam giác vuông này tỉ lệ với hai cạnh góc vuông của tam giác vuông kia</div><div><b>D.</b> Cạnh huyền và một cạnh góc vuông của tam giác vuông này tỉ lệ với cạnh huyền và một cạnh góc vuông của tam giác vuông kia</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> Một cạnh góc vuông của tam giác vuông này gấp đôi một cạnh góc vuông của tam giác vuông kia</p><div class=\"why small\">Ba trường hợp đồng dạng của hai tam giác vuông: một góc nhọn bằng nhau; hai cạnh góc vuông tỉ lệ; cạnh huyền và một cạnh góc vuông tỉ lệ. Chỉ biết một cặp cạnh bằng nhau thì không đủ.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Cho Δ<i>ABC</i> ∼ Δ<i>DEF</i>, biết <i>AB</i> = 4 cm, <i>DE</i> = 6 cm. Tỉ số đồng dạng của Δ<i>ABC</i> so với Δ<i>DEF</i> là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>2</span><span>5</span></span></div><div><b>B.</b> <span class=\"fr\"><span>3</span><span>2</span></span></div><div><b>C.</b> <span class=\"fr\"><span>2</span><span>3</span></span></div><div><b>D.</b> <span class=\"fr\"><span>5</span><span>3</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"fr\"><span>2</span><span>3</span></span></p><div class=\"why small\">Tỉ số đồng dạng của Δ<i>ABC</i> so với Δ<i>DEF</i> bằng tỉ số hai cạnh tương ứng <i>AB</i> và <i>DE</i>: <span class=\"fr\"><span>4</span><span>6</span></span> = <span class=\"fr\"><span>2</span><span>3</span></span>.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Cho Δ<i>ABC</i> vuông tại <i>A</i> có <i>AB</i> = 20 cm, <i>BC</i> = 29 cm và Δ<i>DEF</i> vuông tại <i>D</i> có <i>DE</i> = 60 cm, <i>EF</i> = 87 cm. Độ dài <i>DF</i> là</div><div class=\"opts c4\"><div><b>A.</b> 21 cm</div><div><b>B.</b> 24 cm</div><div><b>C.</b> 63 cm</div><div><b>D.</b> 64 cm</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 63 cm</p><div class=\"why small\"><span class=\"fr\"><span>DE</span><span>AB</span></span> = <span class=\"fr\"><span>EF</span><span>BC</span></span> = 3 nên Δ<i>DEF</i> ∼ Δ<i>ABC</i> (cạnh huyền – cạnh góc vuông). Suy ra <i>DF</i> = 3·<i>AC</i>, với <i>AC</i> = <span class=\"rt\">√<span class=\"ov\">29<sup>2</sup> − 20<sup>2</sup></span></span> = 21 cm. Vậy <i>DF</i> = 63 cm.</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Hình chóp tam giác đều có bao nhiêu cạnh?</div><div class=\"opts c4\"><div><b>A.</b> 8</div><div><b>B.</b> 3</div><div><b>C.</b> 5</div><div><b>D.</b> 6</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> 6</p><div class=\"why small\">Hình chóp tam giác đều có 4 đỉnh, 6 cạnh (3 cạnh đáy, 3 cạnh bên), 4 mặt (3 mặt bên và 1 mặt đáy).</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Chân đường cao của hình chóp tam giác đều S.ABC là</div><div class=\"opts c2\"><div><b>A.</b> đỉnh A</div><div><b>B.</b> trung điểm của đường cao SA</div><div><b>C.</b> trung điểm của cạnh BC</div><div><b>D.</b> trọng tâm của tam giác ABC</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> trọng tâm của tam giác ABC</p><div class=\"why small\">Chân đường cao là trọng tâm của tam giác đều ABC (giao điểm ba đường trung tuyến).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 14. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) = −4<i>x</i> + 5. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <i>f</i>(0) = −4.</li><li><b>b)</b> <i>f</i>(−3) = −17.</li><li><b>c)</b> Điểm (1; 1) thuộc đồ thị của hàm số.</li><li><b>d)</b> Khi <i>x</i> = 3 thì <i>y</i> = −7.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> <i>f</i>(0) = −4·0 + 5 = 5.</div><div class=\"why small\"><b>b) Sai.</b> <i>f</i>(−3) = −4·(−3) + 5 = 17.</div><div class=\"why small\"><b>c) Đúng.</b> <i>f</i>(1) = 1.</div><div class=\"why small\"><b>d) Đúng.</b> <i>y</i> = −4·3 + 5 = −7.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Hai hình tròn có bán kính khác nhau thì không đồng dạng.</li><li><b>b)</b> Hai hình vuông bất kì luôn đồng dạng với nhau.</li><li><b>c)</b> Hai hình chữ nhật không phải lúc nào cũng đồng dạng với nhau.</li><li><b>d)</b> Trong phép đồng dạng phối cảnh, các đường thẳng nối các điểm tương ứng song song với nhau.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Sai.</b> Hình tròn này là hình phóng to (thu nhỏ) của hình tròn kia.</div><div class=\"why small\"><b>b) Đúng.</b> Mọi hình vuông có cùng hình dạng, chỉ khác kích thước.</div><div class=\"why small\"><b>c) Đúng.</b> Hình chữ nhật 1 × 2 và 1 × 5 có tỉ số các cạnh khác nhau nên không đồng dạng.</div><div class=\"why small\"><b>d) Sai.</b> Điểm chung đó là tâm của phép đồng dạng phối cảnh (phép vị tự).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 15 đến câu 18. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Cho ba số <i>a</i>, <i>b</i>, <i>c</i> khác 0 thỏa mãn <i>a</i> + <i>b</i> + <i>c</i> = 0 (các mẫu thức đều khác 0). Tính giá trị của biểu thức <i>P</i> = 4·(<span class=\"fr\"><span><i>a</i><sup>2</sup></span><span><i>b</i><i>c</i></span></span> + <span class=\"fr\"><span><i>b</i><sup>2</sup></span><span><i>c</i><i>a</i></span></span> + <span class=\"fr\"><span><i>c</i><sup>2</sup></span><span><i>a</i><i>b</i></span></span>).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 12</b></p><div class=\"why small\">Quy đồng: biểu thức bằng <span class=\"fr\"><span><i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> + <i>c</i><sup>3</sup></span><span><i>a</i><i>b</i><i>c</i></span></span>. Vì <i>a</i> + <i>b</i> + <i>c</i> = 0 nên <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> + <i>c</i><sup>3</sup> = 3<i>a</i><i>b</i><i>c</i>; biểu thức bằng 3. Vậy <i>P</i> = 4·3 = 12.</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Rút ngẫu nhiên một tấm thẻ từ hộp đựng 60 tấm thẻ đánh số từ 1 đến 60. Có bao nhiêu kết quả thuận lợi cho biến cố “số ghi trên thẻ lớn hơn 30”?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 30</b></p><div class=\"why small\">Trong tập {1; 2; …; 60} có 30 số thỏa mãn “lớn hơn 30”, nên có 30 kết quả thuận lợi.</div>"
+    },
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Vào cùng một thời điểm, một cọc cao 2 m có bóng dài 4 m, một tòa nhà có bóng dài 16 m. Tính chiều cao của tòa nhà (đơn vị m).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 8</b></p><div class=\"why small\">Hai tam giác vuông tạo bởi vật và bóng của nó đồng dạng (g.g), nên chiều cao tòa nhà = 2·<span class=\"fr\"><span>16</span><span>4</span></span> = 8 m.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Một hình chóp tam giác đều có thể tích 108 cm³ và diện tích đáy 27 cm². Tính chiều cao của hình chóp (đơn vị: cm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 12 cm</b></p><div class=\"why small\">h = 3V : S = 3·108 : 27 = 12 (cm).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN IV. Tự luận. (3 điểm)",
+   "dan": "Thí sinh trình bày lời giải từ câu 19 đến câu 21.",
+   "cau": [
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Thực hiện phép nhân <span class=\"fr\"><span><i>x</i><sup>2</sup> − 4</span><span>3<i>x</i> + 6</span></span> · <span class=\"fr\"><span>3<i>x</i></span><span><i>x</i> − 2</span></span>. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Thực hiện phép chia <span class=\"fr\"><span><i>x</i><sup>2</sup> + 4<i>x</i></span><span><i>x</i> − 5</span></span> : <span class=\"fr\"><span><i>x</i></span><span><i>x</i><sup>2</sup> − 25</span></span>. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>= <span class=\"fr\"><span>(x − 2)(x + 2)·3x</span><span>3(x + 2)(x − 2)</span></span> <b class=\"pt\">(0,25 đ)</b></li><li>= x. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>= <span class=\"fr\"><span>x(x + 4)</span><span>x − 5</span></span> · <span class=\"fr\"><span>(x − 5)(x + 5)</span><span>x</span></span> <b class=\"pt\">(0,25 đ)</b></li><li>= (x + 4)(x + 5) = <i>x</i><sup>2</sup> + 9<i>x</i> + 20. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Có 500 g dung dịch nước muối chứa 10% muối. Cần pha thêm bao nhiêu gam nước để được dung dịch chứa 8% muối? Hãy chọn ẩn, đặt điều kiện cho ẩn và lập phương trình biểu thị bài toán. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Giải phương trình vừa lập và trả lời bài toán. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Gọi <i>x</i> (g) là khối lượng nước cần pha thêm (<i>x</i> &gt; 0). <b class=\"pt\">(0,25 đ)</b></li><li>Từ đề bài ta có phương trình: 50 = <span class=\"fr\"><span>8</span><span>100</span></span>(500 + <i>x</i>). <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Giải: Lượng muối là <span class=\"fr\"><span>10</span><span>100</span></span>·500 = 50 (g). 50 = <span class=\"fr\"><span>8</span><span>100</span></span>(500 + <i>x</i>) ⟺ 5000 = 4000 + 8<i>x</i> ⟺ 8<i>x</i> = 1000 ⟺ <i>x</i> = 125. <b class=\"pt\">(0,25 đ)</b></li><li>125 g là khối lượng nước cần pha thêm. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Cho tam giác <i>ABC</i> vuông tại <i>A</i>, đường cao <i>AH</i>. Gọi <i>M</i>, <i>N</i> lần lượt là hình chiếu của <i>H</i> trên <i>AB</i> và <i>AC</i>.<div class=\"figure\"><svg class=\"chart\" viewBox=\"0 0 230 150\" width=\"281\" height=\"183\" role=\"img\" aria-label=\"Hình vẽ\"><line x1=\"89.5\" y1=\"31.3\" x2=\"24.0\" y2=\"118.7\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"24.0\" y1=\"118.7\" x2=\"206.0\" y2=\"118.7\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"206.0\" y1=\"118.7\" x2=\"89.5\" y2=\"31.3\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"89.5\" y1=\"31.3\" x2=\"89.5\" y2=\"118.7\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"89.5\" y1=\"118.7\" x2=\"47.6\" y2=\"87.2\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"89.5\" y1=\"118.7\" x2=\"131.5\" y2=\"62.8\" stroke=\"#000\" stroke-width=\"1.1\"></line><line x1=\"47.6\" y1=\"87.2\" x2=\"131.5\" y2=\"62.8\" stroke=\"#000\" stroke-width=\"1.1\"></line><polyline points=\"84.7,37.7 91.1,42.5 95.9,36.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\"></polyline><polyline points=\"89.5,110.7 81.5,110.7 81.5,118.7\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\"></polyline><polyline points=\"52.4,80.8 58.8,85.6 54.0,92.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\"></polyline><polyline points=\"125.1,58.0 120.3,64.4 126.7,69.2\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\"></polyline><circle cx=\"24.0\" cy=\"118.7\" r=\"1.7\" fill=\"#000\"></circle><text x=\"13.8\" y=\"127.1\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">B</text><circle cx=\"206.0\" cy=\"118.7\" r=\"1.7\" fill=\"#000\"></circle><text x=\"216.6\" y=\"125.9\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">C</text><circle cx=\"89.5\" cy=\"31.3\" r=\"1.7\" fill=\"#000\"></circle><text x=\"87.9\" y=\"24.8\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">A</text><circle cx=\"89.5\" cy=\"118.7\" r=\"1.7\" fill=\"#000\"></circle><text x=\"89.5\" y=\"134.1\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">H</text><circle cx=\"47.6\" cy=\"87.2\" r=\"1.7\" fill=\"#000\"></circle><text x=\"36.6\" y=\"91.1\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">M</text><circle cx=\"131.5\" cy=\"62.8\" r=\"1.7\" fill=\"#000\"></circle><text x=\"140.0\" y=\"60.3\" font-size=\"12.5\" text-anchor=\"middle\" font-style=\"italic\">N</text></svg></div> Chứng minh <i>AM</i>·<i>AB</i> = <i>AH</i><sup>2</sup> và <i>AN</i>·<i>AC</i> = <i>AH</i><sup>2</sup>. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Chứng minh Δ<i>AMN</i> ∼ Δ<i>ACB</i>. Biết <i>AB</i> = 18 cm, <i>AC</i> = 24 cm, tính độ dài <i>MN</i>. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Δ<i>AMH</i> ∼ Δ<i>AHB</i> (g.g: <span class=\"hw hn\"><i>AMH</i></span> = <span class=\"hw hn\"><i>AHB</i></span> = 90°, <span class=\"hw h1\"><i>A</i></span><sub>1</sub> chung) nên <span class=\"fr\"><span>AM</span><span>AH</span></span> = <span class=\"fr\"><span>AH</span><span>AB</span></span>, tức <i>AM</i>·<i>AB</i> = <i>AH</i><sup>2</sup>. <b class=\"pt\">(0,25 đ)</b></li><li>Tương tự Δ<i>ANH</i> ∼ Δ<i>AHC</i> nên <i>AN</i>·<i>AC</i> = <i>AH</i><sup>2</sup>. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Từ hai hệ thức trên có <i>AM</i>·<i>AB</i> = <i>AN</i>·<i>AC</i>, suy ra <span class=\"fr\"><span>AM</span><span>AC</span></span> = <span class=\"fr\"><span>AN</span><span>AB</span></span>; cùng <span class=\"hw h1\"><i>A</i></span> = 90° nên Δ<i>AMN</i> ∼ Δ<i>ACB</i> (c.g.c). <b class=\"pt\">(0,25 đ)</b></li><li><i>AMHN</i> là hình chữ nhật nên <i>MN</i> = <i>AH</i> = <i>AB</i>·<i>AC</i>/<i>BC</i> = 18·24/30 = 14,4 cm (với <i>BC</i> = 30 cm). <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

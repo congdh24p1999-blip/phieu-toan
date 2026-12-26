@@ -1,0 +1,76 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "205",
+ "phut": 40,
+ "cls": "th1 th2 th4",
+ "phan": [
+  {
+   "ten": "PHẦN I. Trắc nghiệm (3 điểm)",
+   "dan": "Khoanh vào chữ đặt trước câu trả lời đúng.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> (0,5 điểm) Phân số thập phân <span class=\"fr\"><span>14</span><span>10</span></span> viết thành số thập phân là</div><div class=\"opts c4\"><div><b>A.</b> 0,14</div><div><b>B.</b> 1,4</div><div><b>C.</b> 2,4</div><div><b>D.</b> 14</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 1,4</p><div class=\"why small\">Mẫu số có 1 chữ số 0 nên phần thập phân có 1 chữ số: <span class=\"fr\"><span>14</span><span>10</span></span> = 1,4.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> (0,5 điểm) Tỉ số phần trăm của 255 và 500 là bao nhiêu?</div><div class=\"opts c4\"><div><b>A.</b> 49%</div><div><b>B.</b> 51%</div><div><b>C.</b> 255%</div><div><b>D.</b> 510%</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 51%</p><div class=\"why small\"><span class=\"fr\"><span>255</span><span>500</span></span> = <span class=\"fr\"><span>51</span><span>100</span></span> = 51%.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> (0,5 điểm) 1,5 giờ × 3 = ? giờ</div><div class=\"opts c4\"><div><b>A.</b> 4,5 giờ</div><div><b>B.</b> 4,6 giờ</div><div><b>C.</b> 5,5 giờ</div><div><b>D.</b> 45 giờ</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 4,5 giờ</p><div class=\"why small\">1,5 × 3 = 4,5 (giờ).</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> (0,5 điểm) Hình hộp chữ nhật có chiều dài 10 cm, chiều rộng 6 cm, chiều cao 3 cm. Diện tích xung quanh của hình hộp đó là bao nhiêu?</div><div class=\"opts c4\"><div><b>A.</b> 48 cm²</div><div><b>B.</b> 96 cm²</div><div><b>C.</b> 180 cm²</div><div><b>D.</b> 216 cm²</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 96 cm²</p><div class=\"why small\">(10 + 6) × 2 × 3 = 96 (cm²).</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> (0,5 điểm) <b>Số sách các lớp quyên góp</b><table class=\"dt\"><tbody><tr><th>Lớp</th><th>5A</th><th>5B</th><th>5C</th><th>5D</th></tr><tr><td>Số quyển</td><td>56</td><td>52</td><td>45</td><td>92</td></tr></tbody></table><br>Số liệu lớn nhất là của</div><div class=\"opts c4\"><div><b>A.</b> lớp 5A</div><div><b>B.</b> lớp 5D</div><div><b>C.</b> lớp 5B</div><div><b>D.</b> lớp 5C</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> lớp 5D</p><div class=\"why small\">So sánh 56; 52; 45; 92: số lớn nhất là 92, của lớp 5D.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> (0,5 điểm) Xe A đi 248 km trong 4 giờ, xe B đi 165 km trong 3 giờ. Xe nào đi nhanh hơn?</div><div class=\"opts c2\"><div><b>A.</b> Không so sánh được</div><div><b>B.</b> Xe A</div><div><b>C.</b> Xe B</div><div><b>D.</b> Hai xe đi nhanh như nhau</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> Xe A</p><div class=\"why small\">Xe A: 248 : 4 = 62 (km/h). Xe B: 165 : 3 = 55 (km/h).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Tự luận (7 điểm)",
+   "dan": "",
+   "cau": [
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> (2 điểm) Đặt tính rồi tính:</div><div class=\"tl-part\"><div class=\"opts c4 thluoi\"><div>32,2 + 43,7<br>………………<br>………………<br>………………<br>………………<br>………………</div><div>57,06 − 29,4<br>………………<br>………………<br>………………<br>………………<br>………………</div><div>11,51 × 26<br>………………<br>………………<br>………………<br>………………<br>………………</div><div>91,29 : 5,1<br>………………<br>………………<br>………………<br>………………<br>………………</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>32,2 + 43,7 = 75,9 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>57,06 − 29,4 = 27,66 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>11,51 × 26 = 299,26 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>91,29 : 5,1 = 17,9 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> (1 điểm) Tính nhẩm:</div><div class=\"tl-part\"><b>a)</b> 719,4 : 100 = …………………</div><div class=\"tl-part\"><b>b)</b> 53,5 : 0,01 = …………………</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>Chuyển dấu phẩy của số 719,4 sang bên trái 2 chữ số: 719,4 : 100 = 7,194. <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>Chuyển dấu phẩy của số 53,5 sang bên phải 2 chữ số: 53,5 : 0,01 = 5&nbsp;350. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> (1 điểm) Viết số thích hợp vào chỗ chấm:</div><div class=\"tl-part\"><b>a)</b> 7 phút 38 giây = ………………… giây</div><div class=\"tl-part\"><b>b)</b> 5 giờ 43 phút = ………………… phút</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>7 phút = 420 giây; 420 + 38 = 458. Vậy 7 phút 38 giây = 458 giây. <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>5 giờ = 300 phút; 300 + 43 = 343. Vậy 5 giờ 43 phút = 343 phút. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> (2 điểm) Một mảnh đất hình chữ nhật có chiều dài hơn chiều rộng 20 m, chiều rộng bằng <span class=\"fr\"><span>1</span><span>3</span></span> chiều dài. Tính diện tích mảnh đất đó.</div><div class=\"tl-part\"><b>Bài giải</b><br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>Hiệu số phần bằng nhau là: <b class=\"pt\">(0,25 đ)</b></li><li>3 − 1 = 2 (phần). <b class=\"pt\">(0,25 đ)</b></li><li>Chiều rộng mảnh đất là: <b class=\"pt\">(0,25 đ)</b></li><li>20 : 2 × 1 = 10 (m). <b class=\"pt\">(0,25 đ)</b></li><li>Chiều dài mảnh đất là: <b class=\"pt\">(0,25 đ)</b></li><li>20 : 2 × 3 = 30 (m). <b class=\"pt\">(0,25 đ)</b></li><li>Diện tích mảnh đất là: 30 × 10 = 300 (m²). <b class=\"pt\">(0,25 đ)</b></li><li>Đáp số: 300 m². <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> (1 điểm) Con mèo nhà Nam cân nặng 7,27 kg. Làm tròn số đo đó đến hàng phần mười thì được bao nhiêu?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>7,27 làm tròn đến hàng phần mười được 7,3. <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 7,3 kg. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}
