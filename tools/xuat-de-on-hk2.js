@@ -53,7 +53,7 @@ b.close()`,src,dst]);
     await pg.evaluate(()=>{const s=document.querySelector('#sol');if(!s.checked){s.checked=true;s.dispatchEvent(new Event('change',{bubbles:true}))}});
     const list=[],dangAll=[],seen={};
     for(let i=0;i<DF.length;i++){const diff=DF[i],code=MA[g].split(',')[i],so=i+1,f=`Toan${g}_HK2_De${so}`;
-      await pg.evaluate(s=>{DE_BO={seen:s}},seen);
+      await pg.evaluate(s=>{DE_BO={seen:s,cu:true}},seen);
       await setRadio(pg,'diff',diff);if(ST(g))await pg.selectOption('#struct',ST(g));await pg.waitForTimeout(150);
       await pg.fill('#code',code);await pg.waitForTimeout(250);await pg.evaluate(()=>update());await pg.waitForTimeout(100);
       const info=await pg.evaluate(()=>{const sh=document.querySelector('#examOut .sheet'),t=sh.innerText;

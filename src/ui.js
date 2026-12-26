@@ -237,7 +237,7 @@ const DIFF_HINT7={co_ban:'NB\u00a033–50% · TH\u00a035–53% · VD\u00a015–2
 const DIFF_HINT_TN={co_ban:'Dễ hơn đề thật, nhiều câu NB và TH.',chuan:'Sát đề thật; câu cuối Phần III là xác suất VDC.',nang_cao:'Khó hơn đề thật; 2 câu cuối Phần III là xác suất VDC.'};
 const DIFF_HINT_TH={co_ban:'Mức 1: 6 đ · Mức 2: 3 đ · Mức 3: 1 đ',chuan:'Mức 1: 5 đ · Mức 2: 3 đ · Mức 3: 2 đ',nang_cao:'Mức 1: 4 đ · Mức 2: 3 đ · Mức 3: 3 đ'};
 const DIFF_HINT11={co_ban:'NB\u00a027–45% · TH\u00a030–58% · VD\u00a015–25% · không có VDC',chuan:'Gần CV 7991: NB\u00a027–40% · TH\u00a030–43% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–27% · VD\u00a038–53% · VDC\u00a025%'};
-/* Toán 12 kiểu thi tốt nghiệp (không tự luận): DIFFS12TN trong core3.js */
+/* Toán 10, 11, 12 kiểu thi tốt nghiệp (không tự luận): DIFFS12TN trong core3.js */
 const DIFF_HINT12TN={co_ban:'NB\u00a045% · TH\u00a040% · VD\u00a015% · không có VDC',chuan:'Theo CV 7991: NB\u00a040% · TH\u00a030% · VD\u00a030%',nang_cao:'NB\u00a010% · TH\u00a013–23% · VD\u00a063–73% · VDC\u00a05%'};
 const DIFF_HINT={co_ban:'NB\u00a040–45% · TH\u00a035–40% · VD\u00a020% · không có VDC',chuan:'Theo CV 7991: NB\u00a038–40% · TH\u00a030–33% · VD\u00a020% · VDC\u00a010%',nang_cao:'NB\u00a010% · TH\u00a013–23% · VD\u00a043–53% · VDC\u00a025%'};
 

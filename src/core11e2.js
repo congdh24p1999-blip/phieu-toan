@@ -74,9 +74,9 @@ TLN11b('t11-6-logsum',6,'VD',r=>{
     chk:()=>Math.abs(logv(a,s-p)+logv(a,s+p)-k)<1e-9};
 });
 TLN11b('t11-6-compound',6,'TH',r=>{
-  const A=r.pick([50,80,100,120,200,300]),rate=r.pick([5,6,7,8]),n=r.int(3,8),v=A*Math.pow(1+rate/100,n),ans=r2(v);
-  return{kind:'tln',stem:`Bạn An gửi ${A} triệu đồng vào ngân hàng với lãi suất ${rate}%/năm theo thể thức lãi kép (hết mỗi năm, tiền lãi được cộng vào vốn). Hỏi sau ${n} năm, số tiền cả gốc lẫn lãi của An là bao nhiêu triệu đồng? (làm tròn đến hàng phần trăm)`,ans,unit:'',
-    sol:`Số tiền sau ${n} năm: ${A}·(1 + ${rate/100})${sup(n)} ≈ ${fmt(ans)} (triệu đồng).`,chk:()=>Math.abs(v-ans)<0.0051};
+  const A=r.pick([50,80,100,120,200,300]),rate=r.pick([5,6,7,8]),n=r.int(3,8),v=A*Math.pow(1+rate/100,n),[ans,lt,ss]=lam4(v,2,0);
+  return{kind:'tln',stem:`Bạn An gửi ${A} triệu đồng vào ngân hàng với lãi suất ${rate}%/năm theo thể thức lãi kép (hết mỗi năm, tiền lãi được cộng vào vốn). Hỏi sau ${n} năm, số tiền cả gốc lẫn lãi của An là bao nhiêu triệu đồng? (làm tròn đến ${lt})`,ans,unit:'',
+    sol:`Số tiền sau ${n} năm: ${A}·(1 + ${rate/100})${sup(n)} ≈ ${fmt(ans)} (triệu đồng).`,chk:()=>Math.abs(v-ans)<ss};
 });
 TLN11b('t11-6-double',6,'VD',r=>{
   const rate=r.pick([5,6,7,8,9,10,12]),f=r.pick([2,3]),x=Math.log(f)/Math.log(1+rate/100);

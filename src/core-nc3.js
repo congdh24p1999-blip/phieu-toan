@@ -33,7 +33,9 @@ NCq('ds','ds10n2-6-tri',10,1,3,'VD',[5,6],r=>{
 NCq('ds','ds10n2-8-vec',10,1,4,'VD',[8,9],r=>{
   const [p,q]=r.pick([[1,3],[2,3],[1,4],[3,4],[2,5],[3,5]]),t=Q(p,q),u=Q(q-p,q);/* BM = t·BC */
   const cm=Q(q-p,q),gm1=Q(3*(q-p)-q,3*q),gm2=Q(3*p-q,3*q);/* GM = AM − AG */
-  const vv=(c1,c2)=>`${qh(c1)==='1'?'':qh(c1)==='−1'?MINUS:qh(c1)}${Vv('AB')} ${c2[0]<0?MINUS:'+'} ${qh([Math.abs(c2[0]),c2[1]])==='1'?'':qh([Math.abs(c2[0]),c2[1]])}${Vv('AC')}`.replace(/^0\S*\s/,'');
+  /* hệ số 0 thì bỏ hẳn số hạng đó */
+  const hs=c=>{const h=qh([Math.abs(c[0]),c[1]]);return h==='1'?'':h},dau=c=>c[0]<0?MINUS:'';
+  const vv=(c1,c2)=>!c1[0]?dau(c2)+hs(c2)+Vv('AC'):!c2[0]?dau(c1)+hs(c1)+Vv('AB'):`${dau(c1)}${hs(c1)}${Vv('AB')} ${c2[0]<0?MINUS:'+'} ${hs(c2)}${Vv('AC')}`;
   return mkDS(r,{stem:`Cho tam giác ${I('ABC')} có trọng tâm ${I('G')}. Điểm ${I('M')} thuộc cạnh ${I('BC')} sao cho ${I('BM')} = ${fr(p,q)}${I('BC')}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${Vv('AM')} = ${vv(u,t)}.`,f:`${Vv('AM')} = ${vv(t,u)}.`,why:`${Vv('AM')} = ${Vv('AB')} + ${Vv('BM')} = ${Vv('AB')} + ${fr(p,q)}(${Vv('AC')} ${MINUS} ${Vv('AB')}) = ${vv(u,t)}.`},
     {t:`${Vv('MB')} = ${MINUS}${fr(p,q)}${Vv('BC')}.`,f:`${Vv('MB')} = ${fr(p,q)}${Vv('BC')}.`,why:`${Vv('BM')} và ${Vv('BC')} cùng hướng, ${I('BM')} = ${fr(p,q)}${I('BC')}, nên ${Vv('MB')} = ${MINUS}${fr(p,q)}${Vv('BC')}.`},

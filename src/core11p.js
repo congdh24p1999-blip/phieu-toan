@@ -205,9 +205,9 @@ TLN11n('t11p-4-pass',1,'VD',[4],r=>{
 });
 TLN11n('t11p-4-cannon',1,'VD',[4],r=>{
   for(;;){const v0=r.pick([400,450,500,550,600]),D=r.int(8,30)*1000,g=9.8,s=D*g/(v0*v0);if(s>=.98)continue;
-    const al=Math.asin(s)/2*180/Math.PI,ans=r2(al);if(Math.abs(al*100-Math.floor(al*100)-.5)<.03)continue;
-    return{kind:'tln',stem:`Một quả đạn pháo được bắn ra khỏi nòng với vận tốc ban đầu ${I('v')}₀ = ${v0} m/s, hợp với phương ngang góc ${AL11}. Bỏ qua sức cản không khí, tầm xa của quả đạn là ${I('d')} = ${fr(I('v')+'₀²·sin 2'+AL11,I('g'))} với ${I('g')} = 9,8 m/s². Tìm góc bắn ${AL11} (đơn vị: độ, 0° &lt; ${AL11} &lt; 45°) để quả đạn trúng mục tiêu cách vị trí đặt pháo ${fmtTh11(D)} m (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'°',
-      sol:`sin 2α = ${fr('d·g','v₀²')} = ${fr(`${fmtTh11(D)}·9,8`,`${v0}²`)} ≈ ${fmt(Math.round(s*1e4)/1e4)}. Với 0° &lt; 2α &lt; 90°: 2α ≈ ${fmt(r2(2*al))}° ⟹ α ≈ ${fmt(ans)}°.`,
+    const al=Math.asin(s)/2*180/Math.PI,[ans,lt]=lam4(al,2,1);if(Math.abs(al*100-Math.floor(al*100)-.5)<.03)continue;
+    return{kind:'tln',stem:`Một quả đạn pháo được bắn ra khỏi nòng với vận tốc ban đầu ${I('v')}₀ = ${v0} m/s, hợp với phương ngang góc ${AL11}. Bỏ qua sức cản không khí, tầm xa của quả đạn là ${I('d')} = ${fr(I('v')+'₀²·sin 2'+AL11,I('g'))} với ${I('g')} = 9,8 m/s². Tìm góc bắn ${AL11} (đơn vị: độ, 0° &lt; ${AL11} &lt; 45°) để quả đạn trúng mục tiêu cách vị trí đặt pháo ${fmtTh11(D)} m (làm tròn kết quả đến ${lt}).`,ans,unit:'°',
+      sol:`sin 2α = ${fr('d·g','v₀²')} = ${fr(`${fmtTh11(D)}·9,8`,`${v0}²`)} ≈ ${fmtAns(Math.round(s*1e4)/1e4)}. Với 0° &lt; 2α &lt; 90°: 2α ≈ ${fmt(r2(2*al))}° ⟹ α ≈ ${fmt(ans)}°.`,
       chk:()=>near(v0*v0*Math.sin(2*al*Math.PI/180)/g,D,1e-6)}}
 });
 const fmtTh11=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
@@ -265,8 +265,8 @@ TLN11n('t11p-5-rec',2,'TH',[5],r=>{
 TLN11n('t11p-5-loan',2,'VD',[5],r=>{
   const P=r.pick([50,60,80,100,120]),pay=r.pick([2,3,4,5]),rt_=r.pick([0.5,0.6,0.8,1]),m=r.int(3,6);
   let A=P;const seq=[A];for(let i=1;i<=m;i++){A=A*(1+rt_/100)-pay;seq.push(A)}
-  const ans=r2(A);
-  return{kind:'tln',stem:`Chị Hương vay trả góp ${P} triệu đồng, mỗi tháng trả ${pay} triệu đồng; lãi suất ${fmt(rt_)}% mỗi tháng tính trên số tiền còn nợ. Gọi ${I('A')}${sub(I('n'))} là số tiền còn nợ (triệu đồng) sau ${I('n')} tháng (${I('A')}₀ = ${P}). Biết ${I('A')}${sub(I('n'))} = ${I('A')}${sub(I('n')+' − 1')}·${dec11(1+rt_/100)} − ${pay} với ${I('n')} ≥ 1. Tính ${I('A')}${sub(m)} (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'triệu đồng',
+  const [ans,lt]=lam4(A,2,1);
+  return{kind:'tln',stem:`Chị Hương vay trả góp ${P} triệu đồng, mỗi tháng trả ${pay} triệu đồng; lãi suất ${fmt(rt_)}% mỗi tháng tính trên số tiền còn nợ. Gọi ${I('A')}${sub(I('n'))} là số tiền còn nợ (triệu đồng) sau ${I('n')} tháng (${I('A')}₀ = ${P}). Biết ${I('A')}${sub(I('n'))} = ${I('A')}${sub(I('n')+' − 1')}·${dec11(1+rt_/100)} − ${pay} với ${I('n')} ≥ 1. Tính ${I('A')}${sub(m)} (làm tròn kết quả đến ${lt}).`,ans,unit:'triệu đồng',
     sol:`Tính lần lượt: ${seq.map((x,i)=>`A${sub(i)} ≈ ${fmt(r2(x))}`).join('; ')}. Vậy A${sub(m)} ≈ ${fmt(ans)} (triệu đồng).`,
     chk:()=>{const q=1+rt_/100;return near(P*q**m-pay*(q**m-1)/(q-1),A,1e-7)}};
 });
@@ -315,9 +315,9 @@ N11n('k11p-9-adj',3,'NB',[8,9],r=>{
     sol:`Hai nhóm liên tiếp cách nhau 1 đơn vị nên ta lùi đầu mút trái 0,5 và tăng đầu mút phải 0,5: nhóm ${lo}–${hi} trở thành ${ok}.`,chk:()=>near(hi+.5-(lo-.5),w)});
 });
 TLN11n('t11p-9-q1',3,'VD',[9],r=>{
-  const D=grp9p(r),ask=r.pick([['Q1',D.n/4,'tứ phân vị thứ nhất Q₁'],['Q3',3*D.n/4,'tứ phân vị thứ ba Q₃'],['Me',D.n/2,'trung vị']]),v=quantile(D,ask[1]),ans=r2(v),{i,before}=cumIdx(D,ask[1]);
+  const D=grp9p(r),ask=r.pick([['Q1',D.n/4,'tứ phân vị thứ nhất Q₁'],['Q3',3*D.n/4,'tứ phân vị thứ ba Q₃'],['Me',D.n/2,'trung vị']]),v=quantile(D,ask[1]),[ans,lt]=lam4(v,2,1),{i,before}=cumIdx(D,ask[1]);
   const q=ask[0]==='Q1'?`Hãy ước lượng: 75% số ${D.T.who} trong mẫu có ${D.T.what.split(' (')[0].replace(/ của$/,'')} ít nhất là bao nhiêu ${D.T.u}?`:ask[0]==='Q3'?`Hãy ước lượng: 25% số ${D.T.who} trong mẫu có ${D.T.what.split(' (')[0].replace(/ của$/,'')} từ bao nhiêu ${D.T.u} trở lên?`:`Tính trung vị của mẫu số liệu ghép nhóm.`;
-  return{kind:'tln',stem:`${grp9Stem(D)}${q} (Làm tròn kết quả đến hàng phần trăm.)`,ans,unit:D.T.u,
+  return{kind:'tln',stem:`${grp9Stem(D)}${q} (Làm tròn kết quả đến ${lt}.)`,ans,unit:D.T.u,
     sol:`Cỡ mẫu n = ${D.n}; cần tìm ${ask[2]} ứng với vị trí ${fmt(ask[1])}. Tần số tích luỹ: ${cum9(D).join('; ')} ⟹ nhóm chứa ${ask[2]} là ${D.label(i)}. Giá trị cần tìm = ${fmt(D.lo(i))} + ${fr(`${fmt(ask[1])} − ${before}`,D.f[i])}·${fmt(D.h)} ≈ ${fmt(ans)}.`,
     chk:()=>near(v,D.lo(i)+(ask[1]-before)/D.f[i]*D.h)&&v>=D.lo(i)-1e-9&&v<=D.hi(i)+1e-9};
 });
@@ -408,8 +408,8 @@ N11n('k11p-15-ops',5,'NB',[15],r=>{
 });
 TLN11n('t11p-15-drug',5,'VD',[15],r=>{
   for(;;){const d=r.pick([100,120,150,200,250]),p=r.pick([5,10,15,20,25]),ask=r.chance(.5),k=r.int(4,7),q=p/100;
-    const v=ask?d*(1-q**k)/(1-q):d/(1-q),ans=r2(v);if(Math.abs(v*100-Math.floor(v*100)-.5)<.02)continue;
-    return{kind:'tln',stem:`Một bệnh nhân hằng ngày uống một viên thuốc ${d} mg. Sau mỗi ngày, trước lần uống tiếp theo, lượng thuốc cũ trong cơ thể chỉ còn lại ${p}%. ${ask?`Tính lượng thuốc (mg) có trong cơ thể ngay sau khi uống viên thuốc của ngày thứ ${k}`:'Ước tính lượng thuốc (mg) có trong cơ thể ngay sau khi uống thuốc nếu bệnh nhân dùng thuốc trong một thời gian dài'} (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'mg',
+    const v=ask?d*(1-q**k)/(1-q):d/(1-q),[ans,lt]=lam4(v,2,0);if(Math.abs(v*100-Math.floor(v*100)-.5)<.02)continue;
+    return{kind:'tln',stem:`Một bệnh nhân hằng ngày uống một viên thuốc ${d} mg. Sau mỗi ngày, trước lần uống tiếp theo, lượng thuốc cũ trong cơ thể chỉ còn lại ${p}%. ${ask?`Tính lượng thuốc (mg) có trong cơ thể ngay sau khi uống viên thuốc của ngày thứ ${k}`:'Ước tính lượng thuốc (mg) có trong cơ thể ngay sau khi uống thuốc nếu bệnh nhân dùng thuốc trong một thời gian dài'} (làm tròn kết quả đến ${lt}).`,ans,unit:'mg',
       sol:ask?`Sau khi uống viên thứ n, lượng thuốc là ${d}(1 + ${fmt(q)} + ${fmt(q)}² + … + ${fmt(q)}${sup('n−1')}) — tổng n số hạng của cấp số nhân. Với n = ${k}: ${d}·${fr(`1 − ${fmt(q)}${sup(k)}`,`1 − ${fmt(q)}`)} ≈ ${fmt(ans)} (mg).`:`Lượng thuốc tiến tới tổng cấp số nhân lùi vô hạn ${d}(1 + ${fmt(q)} + ${fmt(q)}² + …) = ${fr(d,`1 − ${fmt(q)}`)} ≈ ${fmt(ans)} (mg).`,
       chk:()=>{let s=0;for(let i=0;i<(ask?k:400);i++)s=s*q+d;return near(s,v,1e-6)}}}
 });
@@ -482,8 +482,8 @@ N11n('k11p-18-root',6,'NB',[18],r=>{
 });
 TLN11n('t11p-18-period',6,'VD',[18],r=>{
   for(;;){const P=r.pick([50,80,100,120,150,200]),rr=r.pick([4,4.5,5,5.5,6,6.5]),[n,kt]=r.pick([[2,'6 tháng'],[4,'3 tháng'],[12,'1 tháng']]),N=r.int(2,5);
-    const v=P*(1+rr/100/n)**(n*N),ans=r2(v);if(Math.abs(v*100-Math.floor(v*100)-.5)<.02)continue;
-    return{kind:'tln',stem:`Nếu gửi số tiền gốc ${I('P')} với lãi suất năm ${I('r')}, tính lãi ${I('n')} lần trong một năm (lãi kép), thì sau ${I('N')} năm tổng số tiền nhận được là ${I('A')} = ${I('P')}(1 + ${fr(I('r'),I('n'))})${sup(I('nN'))}. Bác An gửi ${P} triệu đồng theo kì hạn ${kt} với lãi suất không đổi ${fmt(rr)}% một năm. Tính số tiền (triệu đồng) bác An nhận được sau ${N} năm (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'triệu đồng',
+    const v=P*(1+rr/100/n)**(n*N),[ans,lt]=lam4(v,2,0);if(Math.abs(v*100-Math.floor(v*100)-.5)<.02)continue;
+    return{kind:'tln',stem:`Nếu gửi số tiền gốc ${I('P')} với lãi suất năm ${I('r')}, tính lãi ${I('n')} lần trong một năm (lãi kép), thì sau ${I('N')} năm tổng số tiền nhận được là ${I('A')} = ${I('P')}(1 + ${fr(I('r'),I('n'))})${sup(I('nN'))}. Bác An gửi ${P} triệu đồng theo kì hạn ${kt} với lãi suất không đổi ${fmt(rr)}% một năm. Tính số tiền (triệu đồng) bác An nhận được sau ${N} năm (làm tròn kết quả đến ${lt}).`,ans,unit:'triệu đồng',
       sol:`n = ${n}, r = ${dec11(rr/100)}: A = ${P}(1 + ${fr(dec11(rr/100),n)})${sup(n*N)} ≈ ${fmt(ans)} (triệu đồng).`,chk:()=>{let A=P;for(let i=0;i<n*N;i++)A*=1+rr/100/n;return near(A,v,1e-7)}}}
 });
 TLN11n('t11p-18-pop',6,'VD',[18],r=>{
@@ -555,11 +555,11 @@ N11n('k11p-20-pt',6,'NB',[20],r=>{
 });
 TLN11n('t11p-20-app',6,'TH',[20],r=>{
   for(;;){const v=r.chance(.5);
-    if(v){const A=r.pick([70,75,80,85]),B=r.pick([10,15,20,25]),t=r.int(2,11),val=A-B*Math.log(t+1),ans=r2(val);if(val<=0||Math.abs(val*100-Math.floor(val*100)-.5)<.02)continue;
-      return{kind:'tln',stem:`Sau ${I('t')} tháng, khả năng nhớ trung bình của một nhóm học sinh được tính theo công thức ${I('M')}(${I('t')}) = ${A} ${MINUS} ${B}ln(${I('t')} + 1), 0 ≤ ${I('t')} ≤ 12 (đơn vị: %). Tính khả năng nhớ trung bình của nhóm học sinh đó sau ${t} tháng (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'%',
+    if(v){const A=r.pick([70,75,80,85]),B=r.pick([10,15,20,25]),t=r.int(2,11),val=A-B*Math.log(t+1),[ans,lt]=lam4(val,2,1);if(val<=0||Math.abs(val*100-Math.floor(val*100)-.5)<.02)continue;
+      return{kind:'tln',stem:`Sau ${I('t')} tháng, khả năng nhớ trung bình của một nhóm học sinh được tính theo công thức ${I('M')}(${I('t')}) = ${A} ${MINUS} ${B}ln(${I('t')} + 1), 0 ≤ ${I('t')} ≤ 12 (đơn vị: %). Tính khả năng nhớ trung bình của nhóm học sinh đó sau ${t} tháng (làm tròn kết quả đến ${lt}).`,ans,unit:'%',
         sol:`M(${t}) = ${A} − ${B}ln ${t+1} ≈ ${fmt(ans)} (%).`,chk:()=>near(A-B*Math.log(t+1),val)}}
-    const m0=r.int(8,20),k=r.pick([.01,.015,.02,.025,.03]),t=r.int(20,60),val=m0*Math.exp(-k*t),ans=r2(val);if(Math.abs(val*100-Math.floor(val*100)-.5)<.02)continue;
-    return{kind:'tln',stem:`Khối lượng (kg) còn lại của một chất phóng xạ sau ${I('t')} ngày được cho bởi ${I('m')}(${I('t')}) = ${m0}e${sup(`${MINUS}${dec11(k)}${I('t')}`)}. Tính khối lượng chất đó còn lại sau ${t} ngày (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'kg',
+    const m0=r.int(8,20),k=r.pick([.01,.015,.02,.025,.03]),t=r.int(20,60),val=m0*Math.exp(-k*t),[ans,lt]=lam4(val,2,1);if(Math.abs(val*100-Math.floor(val*100)-.5)<.02)continue;
+    return{kind:'tln',stem:`Khối lượng (kg) còn lại của một chất phóng xạ sau ${I('t')} ngày được cho bởi ${I('m')}(${I('t')}) = ${m0}e${sup(`${MINUS}${dec11(k)}${I('t')}`)}. Tính khối lượng chất đó còn lại sau ${t} ngày (làm tròn kết quả đến ${lt}).`,ans,unit:'kg',
       sol:`m(${t}) = ${m0}e${sup(`−${dec11(k)}·${t}`)} ≈ ${fmt(ans)} (kg).`,chk:()=>near(m0*Math.exp(-k*t),val)}}
 });
 TL11n('tl11p-20-fn',6,'TH',[20],r=>{
@@ -648,15 +648,15 @@ TLN11n('t11p-27-tetra',7,'TH',[27],r=>{
     sol:`OA ⊥ (OBC) nên V = ${fr(1,3)}·OA·S${sub('OBC')} = ${fr(1,3)}·${a}·${fr(`${b}·${c}`,2)} = ${qh(Q(a*b*c,6))}${(a*b*c)%6?` ≈ ${fmt(ans)}`:''} (cm³).`,chk:()=>Math.abs(ans-a*b*c/6)<=.005};
 });
 TLN11n('t11p-27-angle',7,'VD',[27],r=>{
-  const a=r.pick([2,4,6,8]),v=r.int(0,2),h=v===0?a/Math.SQRT2*Math.sqrt(3):v===1?a/2:a/Math.SQRT2,V=a*a*h/3,ans=r2(V);
+  const a=r.pick([2,4,6,8]),v=r.int(0,2),h=v===0?a/Math.SQRT2*Math.sqrt(3):v===1?a/2:a/Math.SQRT2,V=a*a*h/3,[ans,lt,ss]=lam4(V,2,1);
   const cond=['cạnh bên tạo với mặt đáy một góc bằng 60°','mặt bên tạo với mặt đáy một góc bằng 45°','cạnh bên tạo với mặt đáy một góc bằng 45°'][v];
-  return{kind:'tln',stem:`Cho khối chóp tứ giác đều S.ABCD có cạnh đáy bằng ${a} cm, ${cond}. Tính thể tích của khối chóp (đơn vị: cm³, làm tròn kết quả đến hàng phần trăm).`,ans,unit:'cm³',
+  return{kind:'tln',stem:`Cho khối chóp tứ giác đều S.ABCD có cạnh đáy bằng ${a} cm, ${cond}. Tính thể tích của khối chóp (đơn vị: cm³, làm tròn kết quả đến ${lt}).`,ans,unit:'cm³',
     sol:`Gọi O là tâm đáy: SO ⊥ (ABCD). ${v===1?`Với M là trung điểm BC, góc SMO = 45° nên SO = OM = ${fmt(a/2)}`:`OA = ${half2(a)}, góc SAO = ${v===0?'60°':'45°'} nên SO = OA·tan ${v===0?'60°':'45°'} = ${v===0?`${a/2===1?'':a/2}${rt(6)}`:half2(a)}`}. V = ${fr(1,3)}·${a}²·SO ≈ ${fmt(ans)} (cm³).`,
-    chk:()=>Math.abs(ans-V)<=.005};
+    chk:()=>Math.abs(ans-V)<ss};
 });
 TLN11n('t11p-27-frust',7,'VD',[27],r=>{
-  const a=r.int(4,10),b=r.int(2,a-1),h=r.int(2,8),V=h/3*(a*a+a*b+b*b),ans=r2(V),u=r.pick(['dm','cm']);
-  return{kind:'tln',stem:`Một chiếc sọt đựng đồ có dạng khối chóp cụt tứ giác đều, đáy lớn là hình vuông cạnh ${a} ${u}, đáy nhỏ là hình vuông cạnh ${b} ${u}, chiều cao ${h} ${u}. Tính thể tích của chiếc sọt (đơn vị: ${u}³${Number.isInteger(V)?'':', làm tròn kết quả đến hàng phần trăm'}).`,ans,unit:u+'³',
+  const a=r.int(4,10),b=r.int(2,a-1),h=r.int(2,8),V=h/3*(a*a+a*b+b*b),[ans,lt]=lam4(V,2,1),u=r.pick(['dm','cm']);
+  return{kind:'tln',stem:`Một chiếc sọt đựng đồ có dạng khối chóp cụt tứ giác đều, đáy lớn là hình vuông cạnh ${a} ${u}, đáy nhỏ là hình vuông cạnh ${b} ${u}, chiều cao ${h} ${u}. Tính thể tích của chiếc sọt (đơn vị: ${u}³${Number.isInteger(V)?'':`, làm tròn kết quả đến ${lt}`}).`,ans,unit:u+'³',
     sol:`V = ${fr('h',3)}(S + ${rt("SS′")} + S′) = ${fr(h,3)}(${a*a} + ${a*b} + ${b*b}) = ${fmt(ans)} (${u}³).`,chk:()=>near(V,h/3*(a*a+Math.sqrt(a*a*b*b)+b*b))};
 });
 N11n('k11p-27-prism',7,'TH',[27],r=>{
@@ -729,11 +729,11 @@ N11n('k11p-2-sum',1,'TH',[2],r=>{
 });
 TLN11n('t11p-2-shift',1,'VD',[2],r=>{
   for(;;){const [a,b,c]=r.pick([[3,4,5],[5,12,13],[8,15,17]]),quad=r.pick([2,3,4]),fn=r.pick(['cos','sin','tan']),sh=r.pick([Q(1,6),Q(1,3),Q(1,4)]),sgn=r.pick([1,-1]);
-    const al=quad===2?Math.PI-Math.asin(a/c):quad===3?Math.PI+Math.asin(a/c):2*Math.PI-Math.asin(a/c),x=al+sgn*radV(sh),v=fn==='cos'?Math.cos(x):fn==='sin'?Math.sin(x):Math.tan(x),ans=r2(v);
+    const al=quad===2?Math.PI-Math.asin(a/c):quad===3?Math.PI+Math.asin(a/c):2*Math.PI-Math.asin(a/c),x=al+sgn*radV(sh),v=fn==='cos'?Math.cos(x):fn==='sin'?Math.sin(x):Math.tan(x),[ans,lt,ss]=lam4(v,2,1);
     if(Math.abs(v)>50||Math.abs(v*100-Math.floor(v*100)-.5)<.02)continue;
     const S=Q(Math.round(Math.sin(al)*c),c),rng={2:`${fr('π',2)} &lt; ${AL11} &lt; π`,3:`π &lt; ${AL11} &lt; ${fr('3π',2)}`,4:`${fr('3π',2)} &lt; ${AL11} &lt; 2π`}[quad];
-    return{kind:'tln',stem:`Cho sin ${AL11} = ${qh(S)} với ${rng}. Tính ${fn}(${AL11} ${sgn>0?'+':MINUS} ${radH(sh)}) (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
-      sol:`cos α = ${qh(Q(Math.round(Math.cos(al)*c),c))} (dấu theo góc phần tư thứ ${QUADN[quad]}). Với β = ${radH(sh)}: ${fn}(α ${sgn>0?'+':'−'} β) = ${fn==='cos'?`cos α cos β ${sgn>0?'−':'+'} sin α sin β`:fn==='sin'?`sin α cos β ${sgn>0?'+':'−'} cos α sin β`:fr(`tan α ${sgn>0?'+':'−'} tan β`,`1 ${sgn>0?'−':'+'} tan α tan β`)} ≈ ${fmt(ans)}.`,chk:()=>near(Math.sin(al),qv(S))&&Math.abs(ans-v)<=.005}}
+    return{kind:'tln',stem:`Cho sin ${AL11} = ${qh(S)} với ${rng}. Tính ${fn}(${AL11} ${sgn>0?'+':MINUS} ${radH(sh)}) (làm tròn kết quả đến ${lt}).`,ans,unit:'',
+      sol:`cos α = ${qh(Q(Math.round(Math.cos(al)*c),c))} (dấu theo góc phần tư thứ ${QUADN[quad]}). Với β = ${radH(sh)}: ${fn}(α ${sgn>0?'+':'−'} β) = ${fn==='cos'?`cos α cos β ${sgn>0?'−':'+'} sin α sin β`:fn==='sin'?`sin α cos β ${sgn>0?'+':'−'} cos α sin β`:fr(`tan α ${sgn>0?'+':'−'} tan β`,`1 ${sgn>0?'−':'+'} tan α tan β`)} ≈ ${fmt(ans)}.`,chk:()=>near(Math.sin(al),qv(S))&&Math.abs(ans-v)<ss}}
 });
 TLN11n('t11p-7-nsum',2,'TH',[7],r=>{
   const u1=r.int(1,6),q=r.pick([2,3]),n=r.int(4,8),S=u1*(q**n-1)/(q-1);

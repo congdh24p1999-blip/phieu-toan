@@ -269,9 +269,9 @@ DS11('ds1-trigfun',1,'TH',r=>{
 
 /* ----- Trả lời ngắn chương I ----- */
 TLN11('k1-t-arc',1,'TH',r=>{
-  const R=r.pick([4,5,6,8,9,10,12,15]),deg=r.pick([30,45,60,75,100,120,135,150,200]),l=r2(R*deg*Math.PI/180);
-  return{kind:'tln',stem:`Một cung tròn của đường tròn bán kính ${R} cm có số đo ${deg}°. Tính độ dài của cung tròn đó (đơn vị: cm, làm tròn đến hàng phần trăm).`,ans:l,unit:'',
-    sol:`Đổi ${deg}° = ${radH(Q(deg,180))} rad. Độ dài cung ℓ = R·α = ${R}·${radH(Q(deg,180))} ≈ ${fmt(l)} (cm).`,chk:()=>near(l,R*radV(Q(deg,180)),0.006)};
+  const R=r.pick([4,5,6,8,9,10,12,15]),deg=r.pick([30,45,60,75,100,120,135,150,200]),[l,lt,ss]=lam4(R*deg*Math.PI/180,2,1);
+  return{kind:'tln',stem:`Một cung tròn của đường tròn bán kính ${R} cm có số đo ${deg}°. Tính độ dài của cung tròn đó (đơn vị: cm, làm tròn đến ${lt}).`,ans:l,unit:'',
+    sol:`Đổi ${deg}° = ${radH(Q(deg,180))} rad. Độ dài cung ℓ = R·α = ${R}·${radH(Q(deg,180))} ≈ ${fmt(l)} (cm).`,chk:()=>near(l,R*radV(Q(deg,180)),ss)};
 });
 TLN11('k1-t-nsol',1,'TH',r=>{
   const fn=r.pick(['sin','cos']),k=r.pick([2,3]),m=r.pick(MVALS),L=r.pick([Math.PI,2*Math.PI]),Lh=L===Math.PI?'π':'2π';
@@ -294,10 +294,10 @@ TLN11('k1-t-value',1,'TH',r=>{
   const rng={2:`${fr('π',2)} < ${I('α')} < π`,3:`π < ${I('α')} < ${fr('3π',2)}`,4:`${fr('3π',2)} < ${I('α')} < 2π`}[quad];
   const gH=given==='sin'?`sin ${I('α')} = ${qh(Q(ss*a,h))}`:`cos ${I('α')} = ${qh(Q(cs*b,h))}`;
   const asks=[['sin 2'+I('α'),2*sv*cv],['cos 2'+I('α'),cv*cv-sv*sv],['tan '+I('α'),sv/cv]];
-  const [lab,val]=r.pick(asks),ans=r2(val);
-  return{kind:'tln',stem:`Cho ${gH} và ${rng}. Tính giá trị của ${lab} (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
+  const [lab,val]=r.pick(asks),[ans,lt,eps]=lam4(val,2,1);
+  return{kind:'tln',stem:`Cho ${gH} và ${rng}. Tính giá trị của ${lab} (làm tròn kết quả đến ${lt}).`,ans,unit:'',
     sol:`Vì sin²α + cos²α = 1 và ${rng} nên ${given==='sin'?'cos':'sin'} α = ${given==='sin'?qh(Q(cs*b,h)):qh(Q(ss*a,h))}. Do đó ${lab} ≈ ${fmt(ans)}.`,
-    chk:()=>near(sv*sv+cv*cv,1,1e-12)&&Math.abs(val-ans)<0.0051};
+    chk:()=>near(sv*sv+cv*cv,1,1e-12)&&Math.abs(val-ans)<eps};
 });
 N11('k1-novsol',1,'NB',r=>{
   const bad=r.pick([['sin',rt(5)],['cos',rt(3)],['sin',fr(3,2)],['cos',MINUS+fr(5,4)],['sin',MINUS+'2'],['cos','2']]);

@@ -423,9 +423,9 @@ LX('nlc',11,23,'m11l-23-rel','TH',r=>{const S=[[`Hai đường thẳng phân bi�
 LX('nlc',11,23,'m11l-23-three','TH',r=>{const rh=r.chance(.5);
   return mkTxt(r,{stem:`Cho hình chóp ${I('S.ABCD')} có đáy ${I('ABCD')} là ${rh?'hình thoi':'hình vuông'} tâm ${I('O')}, ${I('SA')} ⊥ ${PL7('ABCD')}. Khẳng định nào sau đây đúng?`,correct:`${I('SO')} ⊥ ${I('BD')}`,wrongs:[`${I('SO')} ⊥ ${I('AC')}`,`${I('SB')} ⊥ ${I('AC')}`,`${I('SC')} ⊥ ${I('AB')}`],
     sol:`BD ⊥ AC (hai đường chéo ${rh?'hình thoi':'hình vuông'} vuông góc) và BD ⊥ SA (vì SA ⊥ (ABCD)) nên BD ⊥ (SAC). SO ⊂ (SAC) nên SO ⊥ BD.`,chk:()=>true})});
-LX('tln',11,23,'t11l-23-oabc','TH',r=>{const a=r.int(1,6),b=r.int(1,6),c=r.int(1,6),v=Math.round(Math.sqrt(a*a+b*b)*100+Math.sqrt(b*b+c*c)*100+Math.sqrt(a*a+c*c)*100)/100;
-  return{kind:'tln',stem:`Cho tứ diện ${I('OABC')} có ${I('OA')}, ${I('OB')}, ${I('OC')} đôi một vuông góc và ${I('OA')} = ${a}, ${I('OB')} = ${b}, ${I('OC')} = ${c}. Tính chu vi tam giác ${I('ABC')} (làm tròn kết quả đến hàng phần trăm).`,ans:Math.round((Math.sqrt(a*a+b*b)+Math.sqrt(b*b+c*c)+Math.sqrt(a*a+c*c))*100)/100,unit:'',
-    sol:`Các tam giác OAB, OBC, OCA vuông tại O nên AB = √${a*a+b*b}, BC = √${b*b+c*c}, CA = √${a*a+c*c}. Chu vi ≈ ${fmt(Math.round((Math.sqrt(a*a+b*b)+Math.sqrt(b*b+c*c)+Math.sqrt(a*a+c*c))*100)/100)}.`,chk:()=>v>0}});
+LX('tln',11,23,'t11l-23-oabc','TH',r=>{const a=r.int(1,6),b=r.int(1,6),c=r.int(1,6),v=Math.sqrt(a*a+b*b)+Math.sqrt(b*b+c*c)+Math.sqrt(a*a+c*c),[ans,lt,ss]=lam4(v,2,1);
+  return{kind:'tln',stem:`Cho tứ diện ${I('OABC')} có ${I('OA')}, ${I('OB')}, ${I('OC')} đôi một vuông góc và ${I('OA')} = ${a}, ${I('OB')} = ${b}, ${I('OC')} = ${c}. Tính chu vi tam giác ${I('ABC')} (làm tròn kết quả đến ${lt}).`,ans,unit:'',
+    sol:`Các tam giác OAB, OBC, OCA vuông tại O nên AB = √${a*a+b*b}, BC = √${b*b+c*c}, CA = √${a*a+c*c}. Chu vi ≈ ${fmt(ans)}.`,chk:()=>Math.abs(ans-v)<ss}});
 LX('ds',11,23,'ds11l-23-sq','TH',r=>{const a=r.int(1,6),h=r.int(1,6),sc=a*a*2+h*h;
   return mkDS(r,{stem:`Cho hình chóp ${I('S.ABCD')} có đáy ${I('ABCD')} là hình vuông cạnh ${a}, ${I('SA')} ⊥ ${PL7('ABCD')} và ${I('SA')} = ${h}. Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${I('BC')} ⊥ ${PL7('SAB')}.`,f:`${I('CD')} ⊥ ${PL7('SAB')}.`,why:'BC ⊥ AB, BC ⊥ SA nên BC ⊥ (SAB). CD ∥ AB nên CD ∥ (SAB), không vuông góc với (SAB).'},
