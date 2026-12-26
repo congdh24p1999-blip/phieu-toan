@@ -365,7 +365,7 @@ GUIDE = f'''
 
     <section id="phieu" aria-labelledby="h-phieu">
       <h2 id="h-phieu">Tạo phiếu bài tập theo bài học</h2>
-      <p>Chọn <i>Phiếu bài tập</i>, chọn lớp rồi tích một hay nhiều bài học, chọn số câu và loại câu. Phiếu sắp từ dễ đến khó, có đáp án và lời giải ở trang riêng.</p>
+      <p>Chọn <i>Phiếu bài tập</i>, chọn lớp, bấm ô <i>Bài học</i> cho danh sách xổ ra rồi tích một hay nhiều bài, chọn số câu và loại câu. Phiếu sắp từ dễ đến khó, có đáp án và lời giải ở trang riêng.</p>
     </section>
 
     <section id="online" aria-labelledby="h-online">

@@ -252,8 +252,19 @@ function wsSel(){/* các bài đang chọn của lớp hiện tại (hợp lệ)
 function renderLessonBox(){
   const L=wsLessons(state.grade),sel=new Set(wsSel()),names=WS_CH_NAMES[state.grade];
   const chs=[...new Set(L.map(l=>l.ch))];
-  $('#lesBox').innerHTML=chs.map(c=>{const ls=L.filter(l=>l.ch===c),on=ls.some(l=>sel.has(l.n));
-    return`<details${on?' open':''}><summary>${c===100?'Ôn thi tốt nghiệp THPT (theo đề chính thức 2025)':MON.chDu?esc(names[c]):`${state.grade<=5?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c])}`}</summary>${ls.map(l=>`<label><input type="checkbox" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)} <span class="cnt">(${l.count} dạng)</span></span></label>`).join('')}</details>`}).join('');
+  const mo=chs.find(c=>L.some(l=>l.ch===c&&sel.has(l.n)));/* mở sẵn chương đầu tiên có bài đang chọn; name="chuong": mở chương này thì chương kia tự đóng */
+  const ten=c=>esc(names[c]).replace(/Bài (\d+) – (?=\d)/g,'Bài\u00a0$1\u00a0–\u00a0');/* "(Bài 2 – 4)" không bị ngắt giữa chừng */
+  $('#lesBox').innerHTML=chs.map(c=>{const ls=L.filter(l=>l.ch===c);
+    return`<details name="chuong"${c===mo?' open':''}><summary><span>${c===100?'Ôn thi tốt nghiệp THPT (theo đề chính thức 2025)':MON.chDu?ten(c):`${state.grade<=5?'Chủ đề '+c:'Chương '+ROM10[c]}. ${ten(c)}`}</span><span class="dachon"></span></summary>${ls.map(l=>`<label><input type="checkbox" value="${l.n}"${sel.has(l.n)?' checked':''}><span>${lesLb(l.n)}. ${esc(l.title)} <span class="cnt">(${l.count} dạng)</span></span></label>`).join('')}</details>`}).join('');
+  lesSum();
+}
+const lesDv=les=>les.every(n=>n>100)?'chuyên đề':les.some(n=>n>100)?'mục':'bài';
+/* dòng tóm tắt trên ô chọn bài và số bài đã chọn của từng chương */
+function lesSum(){
+  const les=wsSel(),e=$('#lesSum');
+  e.textContent=!les.length?'Bấm để chọn bài':les.length===1?`${lesLb(les[0])}. ${LESSON_TITLES[state.grade][les[0]]}`:`Đã chọn ${les.length} ${lesDv(les)}`;
+  e.parentNode.classList.toggle('trong',!les.length);
+  document.querySelectorAll('#lesBox details').forEach(d=>{const c=[...d.querySelectorAll('input:checked')].map(i=>+i.value);d.querySelector('.dachon').textContent=c.length?`${c.length} ${lesDv(c)}`:''});
 }
 const lesLb=n=>n>100?`Chuyên đề ${n-100}`:`Bài ${n}`;
 const wsIsTN=les=>les.length&&les.every(n=>n>100);
@@ -325,7 +336,7 @@ function renderWS(){
   wsPrintFit();
   $('#keyOut').innerHTML=prettyMath(wsKeyHTML(w));
   const got=w.nlc.length+w.ds.length+w.tln.length+w.tl.length,tot=Object.values(w.pools).reduce((a,b)=>a+b,0);
-  $('#lesHint').textContent=`Đang chọn ${les.length} mục: ${les.map(lesLb).join(', ')}. Có ${tot} dạng câu.`;
+  $('#lesHint').textContent=`${les.length>1?les.map(lesLb).join(', ')+'. ':''}Có ${tot} dạng câu.`;
   const ww=[];
   if(got<state.wsn)ww.push(`Chỉ tạo được ${got} câu với lựa chọn này.`);
   if(w.repeats)ww.push(`Các bài đã chọn chưa đủ dạng câu khác nhau nên có ${w.repeats} câu cùng dạng với câu khác (khác số liệu). Chọn thêm bài${state.wsk==='mix'?' hoặc giảm số câu':', giảm số câu hoặc chọn “Trộn các loại”'} để ít lặp hơn.`);
@@ -600,8 +611,14 @@ $('#wsk').addEventListener('change',e=>{state.wsk=e.target.value;update()});
 $('#lesBox').addEventListener('change',e=>{
   if(!e.target.matches('input[type=checkbox]'))return;
   state.les[state.grade]=[...document.querySelectorAll('#lesBox input:checked')].map(i=>+i.value);
-  saveState();renderWS();/* không vẽ lại danh sách để giữ nguyên các chương đang mở */
+  saveState();lesSum();renderWS();/* không vẽ lại danh sách để giữ nguyên các chương đang mở */
 });
-$('#lesNone').addEventListener('click',()=>{document.querySelectorAll('#lesBox input').forEach(i=>i.checked=false);state.les[state.grade]=[];saveState();renderLessonBox();renderWS()});
+$('#lesNone').addEventListener('click',()=>{document.querySelectorAll('#lesBox input').forEach(i=>i.checked=false);state.les[state.grade]=[];saveState();lesSum();renderWS()});
+/* đóng ô chọn bài: nút Xong, phím Esc, hoặc bấm ra ngoài */
+const lesDong=()=>{$('#lesDet').open=false};
+$('#lesDet').addEventListener('toggle',()=>{if($('#lesDet').open)$('#lesDet').scrollIntoView({block:'nearest'})});/* thấy cả nút Xong */
+$('#lesDone').addEventListener('click',()=>{lesDong();$('#lesDet>summary').focus({preventScroll:true});$('#lesDet').scrollIntoView({block:'nearest'})});
+$('#lesDet').addEventListener('keydown',e=>{if(e.key==='Escape'){lesDong();$('#lesDet>summary').focus()}});
+document.addEventListener('click',e=>{if($('#lesDet').open&&!e.target.closest('#lesDet'))lesDong()});
 /* trang làm bài online (?lam=1) không vẽ trang tạo đề */
 if(!['lam','tuluyen'].some(k=>new URLSearchParams(location.search).get(k)==='1')&&!new URLSearchParams(location.search).has('moingay')){syncInputs();setTab(state.tab);render();hdSum();}

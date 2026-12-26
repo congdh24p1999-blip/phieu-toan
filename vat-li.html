@@ -74,7 +74,7 @@ body:not([data-mon=toan]) .chi-toan{display:none}
   .layout{grid-template-columns:340px minmax(0,1fr);align-items:start}
   .panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden}
 }
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;scroll-padding-bottom:120px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;scroll-padding-bottom:132px}
 .grp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 .grp>*{min-width:0}
 .grp+.grp{border-top:1px solid var(--line);padding-top:14px}
@@ -108,13 +108,28 @@ input:focus-visible,select:focus-visible,button:focus-visible,.seg label:has(inp
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
 body[data-mode=ws] .only-exam,body[data-mode=exam] .only-ws{display:none}
-.lesbox{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--bg)}
-.lesbox details{margin:2px 0}
-.lesbox summary{cursor:pointer;font-weight:600;font-size:.86rem;padding:4px 0}
-.lesbox label{display:flex;gap:6px;align-items:flex-start;font-size:.86rem;padding:3px 0 3px 4px;cursor:pointer;line-height:1.3}
-.lesbox label input{margin-top:2px;flex:none}
+/* ô chọn bài: đóng thì chỉ hiện bài đang chọn, bấm vào mới xổ danh sách chương */
+.lesdet>summary{align-items:center;padding:9px 10px;line-height:1.35}
+.lesdet>summary>span:first-child{white-space:normal;flex:1 1 0;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lesdet>summary.trong{color:var(--muted);font-weight:500}
+.lesdet>summary:hover{color:var(--accent)}
+.lesdet>summary:focus-visible,.lesbox summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.lesdet[open]{border-color:var(--fill)}
+@media (max-width:959px){.lesdet{scroll-margin-bottom:150px}}/* chừa thanh In, Word ở đáy màn hình */
+.lesbox{max-height:min(340px,50vh);overflow:auto;border-top:1px solid var(--line);padding:0 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+.lesbox details+details{border-top:1px solid var(--line)}
+.lesbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;font-size:.86rem;line-height:1.35;padding:8px 0}
+.lesbox summary::-webkit-details-marker{display:none}
+.lesbox summary::after{content:"";margin:0 3px 0 auto;flex:none;width:6px;height:6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.lesbox details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.lesbox .dachon{flex:none;margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.92em}
+.lesbox .dachon:empty{display:none}
+.lesbox summary:has(.dachon:not(:empty))::after{margin-left:0}
+.lesbox details[open]{padding-bottom:6px}
+.lesbox label{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;padding:4px 0;cursor:pointer;line-height:1.35}
+.lesbox label input{margin-top:2px;flex:none;accent-color:var(--accent)}
 .lesbox .cnt{color:var(--muted);font-size:.8em;white-space:nowrap}
-.lesact{display:flex;justify-content:flex-end;margin-top:2px}
+.lesact{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 10px}
 .ansline{margin:3px 0 0 14px}
 .seg label{flex:1;text-align:center;padding:6px 8px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted);white-space:nowrap}
 .seg label{position:relative;min-width:0}
@@ -534,7 +549,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
   .seg label{display:flex;align-items:center;justify-content:center;min-height:44px}
   .btn.sm,.codebox .btn.sm,.tab,.linkbtn{min-height:44px}
   .linkbtn{display:inline-flex;align-items:center}
-  .lesbox label{min-height:44px;align-items:center;padding:4px 0 4px 4px}
+  .lesbox label{min-height:44px;align-items:center}
   .lesbox label input{margin-top:0}
   .lesbox summary,.more>summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
   .switch{min-height:44px;align-items:center}
@@ -613,9 +628,12 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
         </div>
       </div>
       <div class="field only-ws">
-        <span class="lbl">Bài học (SGK)</span>
-        <div class="lesbox" id="lesBox"></div>
-        <div class="lesact"><button type="button" class="linkbtn" id="lesNone">Bỏ chọn tất cả</button></div>
+        <span class="lbl" id="lesLbl">Bài học (SGK)</span>
+        <details class="more lesdet" id="lesDet">
+          <summary aria-labelledby="lesLbl lesSum"><span id="lesSum"></span></summary>
+          <div class="lesbox" id="lesBox"></div>
+          <div class="lesact"><button type="button" class="linkbtn" id="lesNone">Bỏ chọn tất cả</button><button type="button" class="btn sm" id="lesDone">Xong</button></div>
+        </details>
         <p class="hint" id="lesHint"></p>
       </div>
       <div class="field only-ws">
@@ -781,8 +799,8 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
   <div id="qz" class="qz" hidden></div>
   <footer class="qzfoot noprint"><span class="chi-toan"><a href="./?tuluyen=1">Tự luyện</a> · </span><a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
 <script>
-const MON_V={chung:"975c2b95",toan:"7a8aaaa5",ly:"22e470d4",hoa:"81e2f339",sinh:"65873fc9",khtn:"443617cc"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"863ae2c6",7:"a0d59b0a",8:"47162e90",9:"41990f49",10:"94bd073e",11:"c01dc45e",12:"0ba7f002",tn:"7b657d27"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((r,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?r():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},r=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),r(t)||(t=+n("xdt-tuluyen").g),r(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,r(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,r(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
+const MON_V={chung:"d75bd7ad",toan:"7a8aaaa5",ly:"22e470d4",hoa:"81e2f339",sinh:"65873fc9",khtn:"443617cc"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"863ae2c6",7:"a0d59b0a",8:"47162e90",9:"41990f49",10:"94bd073e",11:"c01dc45e",12:"0ba7f002",tn:"7b657d27"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((r,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?r():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},r=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),r(t)||(t=+n("xdt-tuluyen").g),r(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,r(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,r(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
 </script>
-<script src="mon/chung.js?v=975c2b95"></script>
+<script src="mon/chung.js?v=d75bd7ad"></script>
 </body>
 </html>
