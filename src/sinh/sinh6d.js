@@ -32,7 +32,7 @@ DT(22,{zd:['TH','Trong một bể cá có cá vàng, rong đuôi chó, các viê
   ['Trùng giày chỉ có một tế bào nhưng vẫn là một cơ thể sống.','Trùng giày chỉ có một tế bào nên chưa phải là cơ thể sống.','Tế bào của trùng giày thực hiện được mọi hoạt động sống.'],
   ['Máy bơm nước là vật không sống dù nó đang hoạt động.','Máy bơm nước là vật sống vì nó đang hoạt động.','Máy bơm không dinh dưỡng, không lớn lên, không sinh sản.'],
   ['Muốn quan sát rõ trùng giày cần dùng kính hiển vi.','Có thể quan sát rõ cấu tạo của trùng giày bằng mắt thường.','Phần lớn cơ thể đơn bào có kích thước hiển vi.']]]});
-TU(22,{zt:['VD','Bạn Bình cho rằng: “Ô tô chạy được, cần xăng và thải khói nên ô tô cũng là một cơ thể sống.”',[
+CTL(22,{zt:['VD','Bạn Bình cho rằng: “Ô tô chạy được, cần xăng và thải khói nên ô tô cũng là một cơ thể sống.”',[
   ['Ý kiến của Bình đúng hay sai? Vì sao?',[['Ý kiến sai: ô tô là vật không sống.',.25],['Ô tô không được cấu tạo từ tế bào, không lớn lên, không sinh sản.',.25]]],
   ['Kể tên bốn quá trình sống cơ bản của cơ thể sống.',[['Kể đúng hai quá trình, ví dụ: dinh dưỡng, hô hấp.',.25],['Kể đúng thêm hai quá trình, ví dụ: sinh trưởng, sinh sản (hoặc cảm ứng, bài tiết, vận động).',.25]]]]]});
 /* ---------------- Bài 23. Tổ chức cơ thể đa bào ---------------- */
@@ -77,7 +77,7 @@ DT(26,{zd:['VD','Khoá lưỡng phân của bốn loài: chim bồ câu, cá ch�
   ['Ở bước 1, chim bồ câu được tách ra khỏi ba loài còn lại.','Ở bước 1, rắn được tách ra khỏi ba loài còn lại.','Bước 1 dùng đặc điểm có hay không có lông vũ.'],
   ['Thằn lằn và rắn được phân biệt nhờ đặc điểm có chân hay không có chân.','Thằn lằn và rắn được phân biệt nhờ đặc điểm có vây hay không có vây.','Đó là cặp đặc điểm ở bước 3.'],
   ['Đi theo thứ tự B1, B2, B3 sẽ tìm được loài rắn.','Đi theo thứ tự B1, A2 sẽ tìm được loài thằn lằn.','B1, A2 dẫn đến cá chép; B1, B2, A3 dẫn đến thằn lằn.']]]});
-TU(26,{zt:['VD','Cho năm loài: con nhện, con ong, con cua đồng, con cá rô, con lươn.',[
+CTL(26,{zt:['VD','Cho năm loài: con nhện, con ong, con cua đồng, con cá rô, con lươn.',[
   ['Dùng cặp đặc điểm “có chân – không có chân” để tách năm loài thành hai nhóm.',[['Có chân: nhện, ong, cua đồng.',.25],['Không có chân: cá rô, lươn.',.25]]],
   ['Nêu cặp đặc điểm để tách tiếp cá rô với lươn và cặp đặc điểm để tách ong với nhện, cua.',[['Cá rô có vảy, lươn không có vảy (da trơn).',.25],['Ong có cánh; nhện, cua không có cánh.',.25]]]]]});
 /* ---------------- Bài 27. Vi khuẩn ---------------- */
@@ -118,7 +118,7 @@ DT(31,{zd:['TH','Quan sát một giọt nước ao dưới kính hiển vi, bạ
   ['Sinh vật B di chuyển nhờ lông bơi.','Sinh vật B di chuyển nhờ chân giả.','B là trùng giày.'],
   ['Cả A và B đều là cơ thể đơn bào.','Cả A và B đều là cơ thể đa bào.','Trùng roi và trùng giày chỉ gồm một tế bào.'],
   ['Sinh vật A có thể tự tổng hợp chất hữu cơ khi có ánh sáng.','Sinh vật B có thể tự tổng hợp chất hữu cơ khi có ánh sáng.','Chỉ trùng roi xanh có diệp lục để quang hợp.']]]});
-TU(31,{zt:['TH','Sau giờ thực hành, học sinh cần viết báo cáo so sánh trùng roi xanh và trùng giày.',[
+CTL(31,{zt:['TH','Sau giờ thực hành, học sinh cần viết báo cáo so sánh trùng roi xanh và trùng giày.',[
   ['Nêu bộ phận di chuyển của mỗi sinh vật.',[['Trùng roi xanh di chuyển bằng roi.',.25],['Trùng giày di chuyển bằng lông bơi.',.25]]],
   ['Nêu hai đặc điểm khác (ngoài bộ phận di chuyển) giúp phân biệt hai sinh vật này.',[['Hình dạng: trùng roi xanh hình thoi, trùng giày giống đế giày.',.25],['Màu sắc: trùng roi xanh có màu xanh do có diệp lục, trùng giày không có màu xanh.',.25]]]]]});
 /* ---------------- Bài 32. Nấm ---------------- */
@@ -160,7 +160,7 @@ DT(35,{zd:['TH','Bổ đôi một quả bí ngô già và tách một nón cái 
   ['Hạt thông nằm lộ trên các vảy của nón.','Hạt thông nằm trong quả thông có thịt quả bao bọc.','Thông là thực vật Hạt trần, không có quả thật sự.'],
   ['Cây bí ngô có hoa, cây thông không có hoa.','Cây thông có hoa, cây bí ngô không có hoa.','Chỉ thực vật Hạt kín có hoa.'],
   ['Cả bí ngô và thông đều có mạch dẫn.','Cả bí ngô và thông đều không có mạch dẫn.','Dương xỉ, Hạt trần, Hạt kín đều là thực vật có mạch.']]]});
-TU(35,{zt:['TH','Một học sinh thu được hai mẫu cây: mẫu 1 rất nhỏ, mọc thành thảm trên tường ẩm; mẫu 2 có lá non cuộn tròn, mặt dưới lá già có nhiều chấm nâu.',[
+CTL(35,{zt:['TH','Một học sinh thu được hai mẫu cây: mẫu 1 rất nhỏ, mọc thành thảm trên tường ẩm; mẫu 2 có lá non cuộn tròn, mặt dưới lá già có nhiều chấm nâu.',[
   ['Mỗi mẫu cây thuộc ngành thực vật nào?',[['Mẫu 1 thuộc ngành Rêu.',.25],['Mẫu 2 thuộc ngành Dương xỉ.',.25]]],
   ['Nêu một điểm giống nhau về sinh sản và một điểm khác nhau về cấu tạo của hai mẫu cây.',[['Giống nhau: đều sinh sản bằng bào tử.',.25],['Khác nhau: rêu không có mạch dẫn, có rễ giả; dương xỉ có mạch dẫn, có rễ thật.',.25]]]]]});
 /* ---------------- Bài 37. Thực hành quan sát động vật ngoài thiên nhiên ---------------- */
@@ -176,7 +176,7 @@ DT(37,{zd:['TH','Ở một công viên, học sinh ghi lại: 12 con bướm, 5 
   ['Số cá thể động vật không xương sống nhiều hơn số cá thể động vật có xương sống.','Số cá thể động vật có xương sống nhiều hơn số cá thể động vật không xương sống.','Không xương sống: 12 + 20 = 32 con; có xương sống: 5 + 3 + 2 = 10 con.'],
   ['Bướm và chim sẻ đều có thể bay nhưng thuộc hai nhóm động vật khác nhau.','Bướm và chim sẻ đều bay được nên thuộc cùng một lớp động vật.','Bướm thuộc ngành Chân khớp, chim sẻ thuộc lớp Chim.'],
   ['Ếch là động vật thuộc lớp Lưỡng cư.','Ếch là động vật thuộc lớp Bò sát.','Ếch có da trần, ẩm, đời sống vừa ở nước vừa ở cạn.']]]});
-TU(37,{zt:['VD','Nhiều loài động vật có màu sắc hoặc hình dạng giống với môi trường sống.',[
+CTL(37,{zt:['VD','Nhiều loài động vật có màu sắc hoặc hình dạng giống với môi trường sống.',[
   ['Kể tên hai loài động vật có đặc điểm này.',[['Kể đúng loài thứ nhất, ví dụ: bọ que giống cành cây khô.',.25],['Kể đúng loài thứ hai, ví dụ: bọ lá (hoặc châu chấu, tắc kè hoa) có màu giống lá cây.',.25]]],
   ['Đặc điểm này đem lại lợi ích gì cho động vật?',[['Giúp chúng khó bị kẻ thù phát hiện.',.25],['Giúp chúng dễ rình bắt con mồi.',.25]]]]]});
 /* ---------------- Bài 38. Đa dạng sinh học ---------------- */
@@ -186,7 +186,7 @@ CH(38,{zc:['TH',[
   ['Rừng đầu nguồn có vai trò nào sau đây đối với môi trường?','giữ đất, giữ nước, hạn chế lũ lụt và xói mòn',['làm tăng lượng khí thải','làm đất bị khô cằn','làm giảm lượng oxygen'],'Tán cây và rễ cây cản dòng chảy, giữ đất và nước.'],
   ['Khu vực nào sau đây có độ đa dạng sinh học thấp nhất?','hoang mạc',['rừng mưa nhiệt đới','rừng ngập mặn','rạn san hô'],'Hoang mạc khô, nóng nên ít loài sống được.'],
   ['Việc làm nào sau đây của học sinh góp phần bảo vệ đa dạng sinh học?','không mua, không nuôi nhốt động vật hoang dã',['bẫy chim về làm cảnh','xả rác xuống ao, hồ','bẻ cành, hái hoa trong công viên'],'Hạn chế buôn bán, nuôi nhốt giúp động vật hoang dã không bị săn bắt.']]]});
-TU(38,{zt:['VD','Ở một xã miền núi, nhiều cánh rừng tự nhiên bị chặt để trồng một loại cây duy nhất. Vài năm sau, số loài chim, thú ở đây giảm hẳn và lũ quét xảy ra nhiều hơn.',[
+CTL(38,{zt:['VD','Ở một xã miền núi, nhiều cánh rừng tự nhiên bị chặt để trồng một loại cây duy nhất. Vài năm sau, số loài chim, thú ở đây giảm hẳn và lũ quét xảy ra nhiều hơn.',[
   ['Vì sao số loài chim, thú giảm?',[['Rừng tự nhiên bị chặt làm nhiều loài mất nơi ở và nơi sinh sản.',.25],['Chỉ còn một loại cây nên nguồn thức ăn kém đa dạng.',.25]]],
   ['Vì sao lũ quét xảy ra nhiều hơn? Đề xuất một việc nên làm.',[['Mất rừng làm đất giữ nước kém, dòng chảy mạnh, dễ xói mòn.',.25],['Nên ngừng phá rừng, trồng lại rừng với nhiều loài cây bản địa.',.25]]]]]});
 /* ---------------- Bài 39. Tìm hiểu sinh vật ngoài thiên nhiên ---------------- */

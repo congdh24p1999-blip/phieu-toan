@@ -16,7 +16,7 @@ BG(30,'hq',['NB','TH'],{a:'Ở người, # có vai trò chính nào sau đây?',
 CH(30,{ph:['TH',[
   ['Khi chạy, tim đập nhanh, thở gấp và toát mồ hôi. Hiện tượng này cho thấy','các hệ cơ quan phối hợp hoạt động với nhau',['chỉ hệ vận động hoạt động','các hệ cơ quan ngừng hoạt động','hệ tuần hoàn không liên quan đến vận động'],'Hệ vận động, tuần hoàn, hô hấp, bài tiết, thần kinh cùng tham gia.'],
   ['Cơ quan nào sau đây nằm trong khoang ngực?','tim và phổi',['dạ dày và ruột','thận và bóng đái','gan và lá lách'],'Tim, phổi nằm trong khoang ngực; các cơ quan còn lại nằm trong khoang bụng.']]]});
-TU(30,{tl:['TH','Các hệ cơ quan trong cơ thể người luôn phối hợp hoạt động.',[
+CTL(30,{tl:['TH','Các hệ cơ quan trong cơ thể người luôn phối hợp hoạt động.',[
   ['Kể tên bốn hệ cơ quan ở người và nêu vai trò chính của hai hệ trong số đó.',[['Kể đúng bốn hệ: vận động, tuần hoàn, hô hấp, tiêu hoá (hoặc bài tiết, thần kinh, nội tiết, sinh dục).',.25],['Nêu đúng vai trò của hai hệ, ví dụ: hệ hô hấp lấy oxygen, thải carbon dioxide; hệ tuần hoàn vận chuyển các chất.',.25]]],
   ['Lấy một ví dụ về sự phối hợp giữa các hệ cơ quan khi lao động nặng.',[['Hệ vận động hoạt động mạnh, hệ hô hấp tăng nhịp thở để lấy thêm oxygen.',.25],['Hệ tuần hoàn tăng nhịp tim để vận chuyển oxygen, chất dinh dưỡng; da tăng tiết mồ hôi.',.25]]]]]});
 /* ---------------- Bài 31. Hệ vận động ở người ---------------- */
@@ -43,7 +43,7 @@ DT(31,{hs:['VD','Kết quả khám sức khoẻ ở một trường THCS cho th�
   ['Đeo cặp nặng một bên vai là một nguyên nhân gây cong vẹo cột sống.','Đeo cặp nặng một bên vai giúp cột sống thẳng hơn.','Lực tác dụng lệch một bên kéo dài làm lệch cột sống.'],
   ['Điều chỉnh bàn ghế phù hợp chiều cao giúp phòng tật này.','Bàn ghế không liên quan đến tật cong vẹo cột sống.','Bàn ghế phù hợp giúp ngồi đúng tư thế.'],
   ['Cong vẹo cột sống nặng có thể ảnh hưởng đến tim, phổi.','Cong vẹo cột sống không bao giờ ảnh hưởng đến cơ quan khác.','Lồng ngực biến dạng chèn ép tim, phổi.']]]});
-TU(31,{lx:['VD','Một cụ bà 75 tuổi bị ngã nhẹ nhưng bị gãy xương; bác sĩ cho biết cụ bị loãng xương.',[
+CTL(31,{lx:['VD','Một cụ bà 75 tuổi bị ngã nhẹ nhưng bị gãy xương; bác sĩ cho biết cụ bị loãng xương.',[
   ['Nêu nguyên nhân của bệnh loãng xương và vì sao người bị bệnh dễ gãy xương.',[['Do cơ thể thiếu calcium, phosphorus, tuổi cao làm mật độ chất khoáng trong xương giảm.',.25],['Xương thưa, giòn, kém bền chắc nên dễ gãy khi va chạm nhẹ.',.25]]],
   ['Nêu hai biện pháp phòng bệnh ngay từ khi còn trẻ.',[['Ăn uống đủ chất, bổ sung calcium, vitamin D; tắm nắng hợp lí.',.25],['Tập thể dục, thể thao thường xuyên, lao động vừa sức, đúng tư thế.',.25]]]]]});
 /* ---------------- Bài 32. Dinh dưỡng và tiêu hoá ở người ---------------- */
@@ -76,7 +76,7 @@ DT(32,{ka:['VD','Bạn Phong nhai kĩ một miếng bánh mì. Bánh đi từ mi
   ['Ở ruột non, tinh bột được biến đổi thành glucose rồi hấp thụ vào máu.','Ở ruột non, tinh bột không được tiêu hoá.','Ruột non có đủ các enzyme tiêu hoá.'],
   ['Nhai kĩ giúp thức ăn tiếp xúc nhiều hơn với enzyme, tiêu hoá tốt hơn.','Nhai kĩ làm thức ăn khó tiêu hoá hơn.','Thức ăn nhỏ có diện tích tiếp xúc lớn.'],
   ['Phần không được hấp thụ được thải ra ngoài qua hậu môn.','Phần không được hấp thụ được thận lọc và thải ra theo nước tiểu.','Chất bã tạo thành phân ở ruột già.']]]});
-TU(32,{kp:['VDC','Một học sinh lớp 8 thường ăn gà rán, uống nước ngọt và rất ít ăn rau, quả.',[
+CTL(32,{kp:['VDC','Một học sinh lớp 8 thường ăn gà rán, uống nước ngọt và rất ít ăn rau, quả.',[
   ['Nhận xét khẩu phần trên và nêu hai nguy cơ đối với sức khoẻ.',[['Khẩu phần mất cân đối: thừa lipid, đường; thiếu vitamin, chất khoáng, chất xơ.',.25],['Nguy cơ: béo phì, tim mạch, tiểu đường; táo bón, thiếu vitamin.',.25]]],
   ['Nêu hai nguyên tắc khi lập khẩu phần ăn.',[['Đủ năng lượng, phù hợp độ tuổi, giới tính, mức độ lao động và tình trạng sức khoẻ.',.25],['Đủ và cân đối các nhóm chất dinh dưỡng, đa dạng món ăn, bảo đảm an toàn thực phẩm.',.25]]]]],
   sr:['TH','An toàn vệ sinh thực phẩm có ý nghĩa quan trọng đối với sức khoẻ.',[
@@ -110,7 +110,7 @@ DT(33,{tm:['VD','Một bệnh nhân nhóm máu B bị mất nhiều máu, cần 
   ['Không truyền máu nhóm A cho bệnh nhân vì hồng cầu bị kết dính.','Có thể truyền máu nhóm A cho bệnh nhân một cách an toàn.','Huyết tương người nhóm B có kháng thể α gây kết dính kháng nguyên A.'],
   ['Trên hồng cầu của bệnh nhân có kháng nguyên B.','Trên hồng cầu của bệnh nhân có kháng nguyên A.','Nhóm máu B có kháng nguyên B.'],
   ['Trước khi truyền cần xét nghiệm nhóm máu và mầm bệnh.','Không cần xét nghiệm vì máu của ai cũng như nhau.','Để tránh kết dính hồng cầu và lây bệnh qua đường máu.']]]});
-TU(33,{md:['VD','Con người sống trong môi trường có nhiều vi khuẩn, virus nhưng vẫn có thể khoẻ mạnh.',[
+CTL(33,{md:['VD','Con người sống trong môi trường có nhiều vi khuẩn, virus nhưng vẫn có thể khoẻ mạnh.',[
   ['Miễn dịch là gì? Nêu vai trò của kháng thể.',[['Miễn dịch là khả năng cơ thể ngăn cản sự xâm nhập, tiêu diệt tác nhân gây bệnh.',.25],['Kháng thể do bạch cầu lympho B tạo ra, gắn với kháng nguyên tương ứng làm mất tác dụng của mầm bệnh.',.25]]],
   ['Vì sao người đã tiêm vaccine phòng sởi thường không mắc bệnh sởi?',[['Vaccine chứa mầm bệnh đã làm suy yếu hoặc chết, kích thích cơ thể tạo kháng thể và tế bào nhớ.',.25],['Khi virus sởi xâm nhập, tế bào nhớ giúp cơ thể tạo nhanh nhiều kháng thể tiêu diệt chúng.',.25]]]]],
   vt:['TH','Hệ tuần hoàn của người gồm hai vòng tuần hoàn.',[
@@ -141,7 +141,7 @@ DT(34,{tl:['VD','Ông Bình hút thuốc lá 30 năm, gần đây ho kéo dài, 
   ['Hút thuốc lá làm tăng nguy cơ ung thư phổi.','Hút thuốc lá làm giảm nguy cơ ung thư phổi.','Khói thuốc chứa nhiều chất gây ung thư.'],
   ['Người thân sống cùng cũng bị ảnh hưởng do hít phải khói thuốc.','Khói thuốc chỉ có hại cho người trực tiếp hút.','Đó là hút thuốc thụ động.'],
   ['Ông Bình nên bỏ thuốc và đi khám sớm.','Ông Bình nên chuyển sang thuốc lá điện tử vì hoàn toàn vô hại.','Thuốc lá điện tử cũng chứa nicotine và chất độc hại.']]]});
-TU(34,{on:['TH','Không khí ở một số thành phố lớn bị ô nhiễm bụi mịn, số người mắc bệnh hô hấp tăng.',[
+CTL(34,{on:['TH','Không khí ở một số thành phố lớn bị ô nhiễm bụi mịn, số người mắc bệnh hô hấp tăng.',[
   ['Nêu chức năng của đường dẫn khí và của phổi.',[['Đường dẫn khí: dẫn khí ra vào, ngăn bụi, làm ấm, làm ẩm không khí.',.25],['Phổi: trao đổi khí giữa môi trường ngoài và máu.',.25]]],
   ['Đề xuất hai biện pháp bảo vệ hệ hô hấp.',[['Đeo khẩu trang khi ra đường, vệ sinh mũi họng, không hút thuốc lá.',.25],['Trồng nhiều cây xanh, giảm khí thải, hạn chế đốt rác, dùng phương tiện công cộng.',.25]]]]]});
 /* ---------------- Bài 35. Hệ bài tiết ở người ---------------- */
@@ -158,7 +158,7 @@ CH(35,{ud:['TH',[
   ['Cơ quan có vai trò quan trọng nhất trong việc lọc máu tạo nước tiểu là','thận',['bóng đái','ống đái','ống dẫn nước tiểu'],'Bóng đái chỉ chứa nước tiểu.'],
   ['Sản phẩm bài tiết chủ yếu của phổi là','carbon dioxide',['nước tiểu','mồ hôi','phân'],'Phổi thải carbon dioxide và một ít hơi nước.']]]});
 BT(35,{lm:['VD',r=>{const t=r.pick([2,3,5,6]);return{d:'Trung bình cứ mỗi phút có khoảng 1 L máu chảy qua hai quả thận.',h:`thể tích máu chảy qua hai quả thận trong ${t} giờ`,a:60*t,u:'L',w:[t,6*t,24*t],s:`${t} giờ = ${60*t} phút; thể tích máu: 1 · ${60*t} = ${60*t} L.`}}]});
-TU(35,{st:['VD','Bác Hải thường uống ít nước, ăn mặn và hay nhịn tiểu. Gần đây bác bị đau vùng thắt lưng, đi khám thấy có sỏi thận.',[
+CTL(35,{st:['VD','Bác Hải thường uống ít nước, ăn mặn và hay nhịn tiểu. Gần đây bác bị đau vùng thắt lưng, đi khám thấy có sỏi thận.',[
   ['Giải thích vì sao các thói quen trên dễ dẫn đến sỏi thận.',[['Uống ít nước, ăn mặn làm nước tiểu đặc, nồng độ muối khoáng cao.',.25],['Nhịn tiểu làm nước tiểu ứ đọng lâu, các muối dễ lắng đọng thành sỏi.',.25]]],
   ['Đề xuất hai thay đổi để bảo vệ hệ bài tiết.',[['Uống đủ nước, ăn nhạt, chế độ ăn hợp lí.',.25],['Không nhịn tiểu, giữ vệ sinh cơ thể, khám sức khoẻ định kì.',.25]]]]]});
 /* ---------------- Bài 36. Điều hoà môi trường trong của cơ thể người ---------------- */
@@ -172,7 +172,7 @@ NX(36,{xn:['VD',r=>{const g=r.pick([4.6,5.2,5.8,8.4,9.1,10.5]),ok=g<6.4;return{q
 CH(36,{ud:['TH',[
   ['Khi ăn quá mặn, ta thường thấy khát nước. Đây là phản ứng nhằm','đưa nồng độ muối trong máu trở về mức ổn định',['tăng nồng độ muối trong máu','giảm thể tích máu','tăng thân nhiệt'],'Uống nước làm loãng nồng độ muối trong máu.'],
   ['Người bị bệnh gout nên hạn chế ăn','nội tạng động vật, hải sản, thịt đỏ',['rau xanh','cơm','trái cây tươi'],'Các thực phẩm này làm tăng uric acid trong máu.']]]});
-TU(36,{xn:['VD','Kết quả xét nghiệm máu (lúc đói) của ông A: glucose 9,8 mmol/L (tham chiếu 3,9 – 6,4); uric acid 320 µmol/L (tham chiếu ở nam 210 – 420).',[
+CTL(36,{xn:['VD','Kết quả xét nghiệm máu (lúc đói) của ông A: glucose 9,8 mmol/L (tham chiếu 3,9 – 6,4); uric acid 320 µmol/L (tham chiếu ở nam 210 – 420).',[
   ['Nhận xét từng chỉ số xét nghiệm của ông A.',[['Glucose cao hơn mức bình thường.',.25],['Uric acid nằm trong giới hạn bình thường.',.25]]],
   ['Ông A có nguy cơ mắc bệnh gì? Đưa ra một lời khuyên.',[['Có nguy cơ mắc bệnh tiểu đường.',.25],['Nên đi khám bác sĩ, giảm đồ ngọt và tinh bột, tập thể dục đều đặn.',.25]]]]]});
 /* ---------------- Bài 37. Hệ thần kinh và các giác quan ở người ---------------- */
@@ -200,7 +200,7 @@ DT(37,{ct:['VD','Kết quả khám mắt ở lớp 8A có 40 học sinh: 16 em b
   ['Học sinh cận thị cần đeo kính phân kì phù hợp.','Học sinh cận thị cần đeo kính hội tụ.','Kính phân kì giúp ảnh hiện đúng trên màng lưới.'],
   ['Dùng điện thoại ở khoảng cách gần trong thời gian dài làm tăng nguy cơ cận thị.','Dùng điện thoại nhiều giờ giúp mắt khoẻ hơn.','Mắt phải điều tiết liên tục.'],
   ['Ở mắt cận thị, ảnh của vật ở xa hiện ở phía trước màng lưới.','Ở mắt cận thị, ảnh của vật ở xa hiện ở phía sau màng lưới.','Do cầu mắt dài hoặc thể thuỷ tinh quá phồng.']]]});
-TU(37,{gn:['VD','Một số thanh thiếu niên bị lôi kéo sử dụng thuốc lá điện tử, ma tuý.',[
+CTL(37,{gn:['VD','Một số thanh thiếu niên bị lôi kéo sử dụng thuốc lá điện tử, ma tuý.',[
   ['Nêu hai tác hại của chất gây nghiện đối với cơ thể.',[['Gây rối loạn hoạt động hệ thần kinh, suy giảm trí nhớ, mất kiểm soát hành vi.',.25],['Gây lệ thuộc, suy kiệt sức khoẻ, dễ mắc bệnh truyền nhiễm, ảnh hưởng gia đình và xã hội.',.25]]],
   ['Em sẽ làm gì khi bạn bè rủ dùng thử? Nêu hai việc.',[['Kiên quyết từ chối, tránh xa, khuyên bạn không sử dụng.',.25],['Báo cho cha mẹ, thầy cô hoặc người lớn tin cậy; tuyên truyền tác hại cho bạn bè.',.25]]]]]});
 /* ---------------- Bài 38. Hệ nội tiết ở người ---------------- */
@@ -217,7 +217,7 @@ CH(38,{ud:['TH',[
   ['Để phòng bệnh bướu cổ do thiếu iodine, nên','dùng muối iodine và ăn hải sản hợp lí',['ăn thật mặn','kiêng hoàn toàn muối','ăn nhiều đường'],'Muối iodine và hải sản cung cấp iodine cho tuyến giáp.'],
   ['Người bị bệnh tiểu đường nên','hạn chế đồ ngọt, tập luyện đều đặn, theo dõi đường huyết',['ăn nhiều bánh kẹo để bù đường','ngừng mọi vận động','tự ý ngừng thuốc'],'Kiểm soát lượng đường trong máu.'],
   ['Ở trẻ em, tuyến yên tiết quá nhiều hormone tăng trưởng có thể gây','bệnh khổng lồ',['bệnh lùn','bệnh bướu cổ','bệnh tiểu đường'],'Tiết quá ít gây lùn, quá nhiều gây khổng lồ.']]]});
-TU(38,{td:['VD','Bệnh tiểu đường đang tăng nhanh, kể cả ở người trẻ.',[
+CTL(38,{td:['VD','Bệnh tiểu đường đang tăng nhanh, kể cả ở người trẻ.',[
   ['Nêu nguyên nhân và hai biểu hiện của bệnh tiểu đường.',[['Do tuyến tuỵ tiết không đủ insulin hoặc insulin hoạt động kém, làm glucose trong máu tăng cao.',.25],['Biểu hiện: ăn nhiều, uống nhiều, tiểu nhiều, sụt cân, mệt mỏi…',.25]]],
   ['Nêu hai biện pháp phòng bệnh.',[['Ăn uống hợp lí, hạn chế đường, chất béo; giữ cân nặng hợp lí.',.25],['Tập thể dục thường xuyên, khám sức khoẻ định kì.',.25]]]]]});
 /* ---------------- Bài 39. Da và điều hoà thân nhiệt ở người ---------------- */
@@ -238,7 +238,7 @@ DT(39,{nh:['VD','Vận động viên chạy marathon dưới trời nắng, thâ
   ['Mồ hôi bay hơi giúp cơ thể hạ nhiệt.','Mồ hôi ra nhiều làm thân nhiệt tăng thêm.','Nước bay hơi lấy nhiệt từ cơ thể.'],
   ['Vận động viên cần được bổ sung nước và chất điện giải.','Vận động viên nên nhịn uống nước đến hết ngày.','Cơ thể mất nước và muối qua mồ hôi.'],
   ['Thân nhiệt lúc này cao hơn mức bình thường khoảng 1,5 °C.','Thân nhiệt lúc này thấp hơn mức bình thường.','38,5 − 37 = 1,5.']]]});
-TU(39,{dn:['TH','Người là động vật hằng nhiệt, thân nhiệt luôn ổn định khoảng 37 °C.',[
+CTL(39,{dn:['TH','Người là động vật hằng nhiệt, thân nhiệt luôn ổn định khoảng 37 °C.',[
   ['Trình bày hoạt động của da khi trời nóng và khi trời lạnh.',[['Trời nóng: mạch máu dưới da dãn, tăng tiết mồ hôi để tăng toả nhiệt.',.25],['Trời lạnh: mạch máu dưới da co, chân lông co, giảm toả nhiệt; có thể run để sinh nhiệt.',.25]]],
   ['Nêu hai biện pháp chống nóng, chống lạnh cho cơ thể.',[['Chống nóng: đội mũ, mặc thoáng, uống đủ nước, tránh nắng gắt.',.25],['Chống lạnh: mặc ấm, ăn đủ chất, giữ ấm cổ, ngực, chân tay.',.25]]]]]});
 /* ---------------- Bài 40. Sinh sản ở người ---------------- */
@@ -256,7 +256,7 @@ CH(40,{ud:['TH',[
   ['Hiện tượng kinh nguyệt xảy ra khi','trứng không được thụ tinh, lớp niêm mạc tử cung bong ra',['trứng được thụ tinh và làm tổ','tinh trùng gặp trứng','buồng trứng ngừng hoạt động'],'Hormone progesterone giảm làm lớp niêm mạc bong ra, gây chảy máu.'],
   ['Mang thai ở tuổi vị thành niên có nguy cơ cao vì','cơ thể chưa phát triển hoàn thiện, ảnh hưởng sức khoẻ mẹ và con',['cơ thể đã phát triển quá mức','thai nhi luôn quá to','không cần chăm sóc y tế'],'Dễ sinh non, con nhẹ cân, ảnh hưởng học tập và tương lai.'],
   ['Biện pháp nào sau đây giúp phòng lây nhiễm HIV?','không dùng chung bơm kim tiêm',['không bắt tay người nhiễm HIV','không ngồi chung bàn với người nhiễm HIV','ngủ màn để tránh muỗi'],'HIV lây qua đường máu, tình dục, mẹ sang con.']]]});
-TU(40,{sk:['VD','Bảo vệ sức khoẻ sinh sản tuổi vị thành niên là vấn đề quan trọng.',[
+CTL(40,{sk:['VD','Bảo vệ sức khoẻ sinh sản tuổi vị thành niên là vấn đề quan trọng.',[
   ['Phân biệt thụ tinh và thụ thai.',[['Thụ tinh: trứng kết hợp với tinh trùng tạo thành hợp tử, thường ở ống dẫn trứng.',.25],['Thụ thai: phôi bám và làm tổ được ở lớp niêm mạc tử cung.',.25]]],
   ['Nêu hai việc học sinh cần làm để bảo vệ sức khoẻ sinh sản.',[['Tìm hiểu kiến thức về sức khoẻ sinh sản từ nguồn tin cậy; giữ vệ sinh cơ thể.',.25],['Có lối sống lành mạnh, tình bạn trong sáng, không xem văn hoá phẩm đồi truỵ, biết cách phòng tránh xâm hại.',.25]]]]]});
 }

@@ -15,7 +15,7 @@ DT(30,{zd:['TH','Bạn Khoa bị ngã xe, chảy máu ở đầu gối. Khoa th�
   ['Khoa đứng dậy đi được nhờ hệ vận động.','Khoa đứng dậy đi được nhờ hệ bài tiết.','Hệ vận động gồm bộ xương và hệ cơ.'],
   ['Trong tình huống này có nhiều hệ cơ quan cùng phối hợp hoạt động.','Trong tình huống này chỉ có một hệ cơ quan hoạt động.','Hệ thần kinh, tuần hoàn, vận động cùng tham gia.'],
   ['Máu chảy từ vết thương thuộc hệ tuần hoàn.','Máu chảy từ vết thương thuộc hệ hô hấp.','Hệ tuần hoàn gồm tim, mạch máu và máu lưu thông trong đó.']]]});
-TU(30,{zt:['TH','Phổi thuộc hệ hô hấp, tim thuộc hệ tuần hoàn.',[
+CTL(30,{zt:['TH','Phổi thuộc hệ hô hấp, tim thuộc hệ tuần hoàn.',[
   ['Nêu vai trò của hệ hô hấp và vai trò của hệ tuần hoàn.',[['Hệ hô hấp: lấy oxygen từ môi trường và thải carbon dioxide ra ngoài.',.25],['Hệ tuần hoàn: vận chuyển oxygen, chất dinh dưỡng đến tế bào và mang chất thải đến cơ quan bài tiết.',.25]]],
   ['Nếu phổi bị tổn thương nặng thì hoạt động của các cơ quan khác bị ảnh hưởng như thế nào?',[['Máu nhận được ít oxygen, tế bào ở các cơ quan thiếu oxygen để hoạt động.',.25],['Tim phải đập nhanh hơn; não, cơ… hoạt động kém, cơ thể mệt mỏi.',.25]]]]]});
 /* ---------------- Bài 31. Hệ vận động ---------------- */
@@ -71,7 +71,7 @@ DT(38,{zd:['VD','Sau khi ăn, nồng độ glucose trong máu của bạn A tăn
   ['Hormone làm giảm glucose trong máu của bạn A sau bữa ăn là insulin.','Hormone làm giảm glucose trong máu của bạn A sau bữa ăn là glucagon.','Glucagon làm tăng glucose trong máu khi đói.'],
   ['Người B có dấu hiệu của bệnh tiểu đường.','Người B có dấu hiệu của bệnh bướu cổ.','Glucose trong máu cao và không giảm sau 2 giờ.'],
   ['Người B cần đi khám và hạn chế đồ ngọt.','Người B nên uống nhiều nước ngọt để hạ đường trong máu.','Nước ngọt làm glucose trong máu tăng thêm.']]]});
-TU(38,{zt:['TH','Tuyến giáp, tuyến tuỵ là hai tuyến có vai trò quan trọng trong hệ nội tiết.',[
+CTL(38,{zt:['TH','Tuyến giáp, tuyến tuỵ là hai tuyến có vai trò quan trọng trong hệ nội tiết.',[
   ['Nêu tên một hormone và vai trò của mỗi tuyến.',[['Tuyến giáp tiết thyroxine, điều hoà trao đổi chất và chuyển hoá của cơ thể.',.25],['Tuyến tuỵ tiết insulin (hoặc glucagon), điều hoà lượng đường trong máu.',.25]]],
   ['Vì sao người dân được khuyên dùng muối iodine? Nếu thiếu iodine kéo dài thì có thể mắc bệnh gì?',[['Iodine là nguyên liệu để tuyến giáp tạo thyroxine.',.25],['Thiếu iodine kéo dài có thể bị bệnh bướu cổ.',.25]]]]]});
 /* ---------------- Bài 39. Da và điều hoà thân nhiệt ---------------- */
@@ -82,7 +82,7 @@ CH(39,{zc:['TH',[
   ['Vào mùa đông, da thường tái hơn mùa hè vì','mạch máu dưới da co lại, lượng máu đến da giảm',['da không còn mạch máu','máu có màu trắng khi trời lạnh','tuyến mồ hôi hoạt động mạnh'],'Mạch máu co giúp giảm mất nhiệt.'],
   ['Vào ngày nóng ẩm, không có gió, người ta cảm thấy oi bức hơn vì','mồ hôi khó bay hơi nên cơ thể khó toả nhiệt',['cơ thể ngừng tiết mồ hôi','thân nhiệt giảm mạnh','da không còn tuyến mồ hôi'],'Không khí ẩm làm mồ hôi bay hơi chậm.'],
   ['Khi ghép da của người khác cho người bị bỏng nặng, khó khăn lớn nhất là','cơ thể có thể đào thải phần da ghép',['da ghép không có màu','da ghép quá dày','da ghép làm mất cảm giác đau'],'Hệ miễn dịch nhận ra mô lạ và chống lại.']]]});
-TU(39,{zt:['VD','Trong giờ thể dục giữa trưa hè, một bạn bị choáng, da nóng đỏ, thân nhiệt 39,5 °C.',[
+CTL(39,{zt:['VD','Trong giờ thể dục giữa trưa hè, một bạn bị choáng, da nóng đỏ, thân nhiệt 39,5 °C.',[
   ['Bạn đó có thể bị làm sao? Giải thích nguyên nhân.',[['Bạn bị cảm nóng (say nắng).',.25],['Hoạt động mạnh dưới trời nắng làm nhiệt sinh ra nhiều, cơ thể toả nhiệt không kịp.',.25]]],
   ['Nêu hai việc cần làm để sơ cứu.',[['Đưa bạn vào chỗ mát, thoáng, nới lỏng quần áo, chườm mát.',.25],['Cho uống nước có pha muối khoáng nếu còn tỉnh; đưa đến cơ sở y tế nếu không đỡ.',.25]]]]]});
 /* ---------------- Bài 40. Sinh sản ở người ---------------- */
@@ -96,7 +96,7 @@ DT(40,{zd:['TH','Ở nữ giới, mỗi tháng thường có một trứng chín
   ['Nếu trứng không được thụ tinh, lớp niêm mạc tử cung bong ra gây kinh nguyệt.','Nếu trứng không được thụ tinh, lớp niêm mạc tử cung tiếp tục dày lên mãi.','Lớp niêm mạc bong ra cùng máu và dịch.'],
   ['Trứng được tạo ra từ buồng trứng.','Trứng được tạo ra từ tử cung.','Tử cung là nơi thai phát triển.'],
   ['Giữ vệ sinh, thay băng vệ sinh thường xuyên trong kì kinh nguyệt giúp phòng viêm nhiễm.','Trong kì kinh nguyệt không nên tắm rửa.','Giữ vệ sinh sạch sẽ hạn chế vi khuẩn phát triển.']]]});
-TU(40,{zt:['TH','Phụ nữ mang thai cần được chăm sóc và khám thai định kì.',[
+CTL(40,{zt:['TH','Phụ nữ mang thai cần được chăm sóc và khám thai định kì.',[
   ['Thai nhi phát triển ở đâu và nhận chất dinh dưỡng từ mẹ nhờ bộ phận nào?',[['Thai nhi phát triển trong tử cung của mẹ.',.25],['Thai nhận chất dinh dưỡng, oxygen từ mẹ qua nhau thai và dây rốn.',.25]]],
   ['Vì sao phụ nữ mang thai không nên hút thuốc, uống rượu?',[['Chất độc từ máu mẹ có thể qua nhau thai vào cơ thể thai nhi.',.25],['Thai dễ bị chậm phát triển, dị tật hoặc sinh non.',.25]]]]]});
 /* ---------------- Bài 43. Quần xã sinh vật ---------------- */
@@ -110,7 +110,7 @@ DT(43,{zd:['VD','Điều tra hai khu rừng có diện tích bằng nhau: khu A 
   ['Ở khu B, cây keo là loài ưu thế.','Ở khu B, không có loài ưu thế.','Rừng keo trồng có cây keo chiếm số lượng lớn nhất.'],
   ['Quần xã ở khu A thường ổn định hơn trước các thay đổi của môi trường.','Quần xã ở khu B thường ổn định hơn trước các thay đổi của môi trường.','Quần xã càng đa dạng càng ổn định.'],
   ['Trồng xen nhiều loài cây bản địa sẽ làm tăng độ đa dạng ở khu B.','Chặt bớt các loài cây khác, chỉ giữ cây keo sẽ làm tăng độ đa dạng ở khu B.','Có thêm nhiều loài cây sẽ có thêm nơi ở, thức ăn cho động vật.']]]});
-TU(43,{zt:['VD','Cây mai dương (trinh nữ thân gỗ) là loài ngoại lai mọc lan rất nhanh ở một số vùng đất ngập nước của nước ta.',[
+CTL(43,{zt:['VD','Cây mai dương (trinh nữ thân gỗ) là loài ngoại lai mọc lan rất nhanh ở một số vùng đất ngập nước của nước ta.',[
   ['Nêu hai tác hại của loài này đối với quần xã bản địa.',[['Lấn chiếm nơi sống, cạnh tranh ánh sáng, chất dinh dưỡng với thực vật bản địa.',.25],['Làm mất nơi ở, nguồn thức ăn của nhiều loài chim, cá; giảm độ đa dạng.',.25]]],
   ['Đề xuất hai biện pháp hạn chế.',[['Nhổ bỏ, chặt cây trước khi ra hoa, kết hạt.',.25],['Không phát tán, trồng loài này; tuyên truyền, theo dõi thường xuyên.',.25]]]]]});
 /* ---------------- Bài 45. Sinh quyển ---------------- */
@@ -128,7 +128,7 @@ DT(45,{zd:['VD','Khu vực X có nhiệt độ trung bình 26 °C, lượng mưa
   ['Khu vực Y có khí hậu của sa mạc.','Khu vực Y có khí hậu của rừng lá kim phương bắc.','Y nóng và rất ít mưa.'],
   ['Số loài sinh vật ở X thường nhiều hơn ở Y.','Số loài sinh vật ở Y thường nhiều hơn ở X.','Nóng ẩm thuận lợi cho nhiều loài sinh sống.'],
   ['Khác biệt lớn nhất giữa hai khu vực là lượng mưa.','Khác biệt lớn nhất giữa hai khu vực là nhiệt độ.','Nhiệt độ chỉ chênh 2 °C, lượng mưa chênh hơn 30 lần.']]]});
-TU(45,{zt:['TH','Khu sinh học biển có sinh vật phân bố khác nhau theo chiều sâu và theo chiều ngang.',[
+CTL(45,{zt:['TH','Khu sinh học biển có sinh vật phân bố khác nhau theo chiều sâu và theo chiều ngang.',[
   ['Theo chiều sâu, sinh vật biển phân bố như thế nào?',[['Tầng mặt có nhiều sinh vật nổi; tầng giữa có nhiều sinh vật tự bơi.',.25],['Tầng dưới cùng có nhiều động vật đáy.',.25]]],
   ['Vì sao vùng ven bờ có sinh vật phong phú hơn vùng khơi?',[['Vùng ven bờ nông, có nhiều ánh sáng.',.25],['Có nhiều chất dinh dưỡng từ đất liền theo sông đổ ra và nhiều nơi ở cho sinh vật.',.25]]]]]});
 /* ---------------- Bài 46. Cân bằng tự nhiên ---------------- */

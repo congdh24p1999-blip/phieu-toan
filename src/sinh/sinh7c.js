@@ -16,12 +16,12 @@ DT(21,{zd:['TH','Bảng theo dõi một học sinh: khi ngồi nghỉ, nhịp ti
   ['Nhịp tim sau khi chạy tăng thêm 55 nhịp/phút.','Nhịp tim sau khi chạy tăng thêm 35 nhịp/phút.','135 − 80 = 55 nhịp/phút.'],
   ['Khi chạy, một phần hoá năng được chuyển thành nhiệt năng làm cơ thể nóng lên.','Khi chạy, nhiệt năng được chuyển thành hoá năng nên cơ thể mát hơn.','Vì vậy cơ thể toát mồ hôi để toả nhiệt.'],
   ['Sau khi chạy cần bổ sung nước cho cơ thể.','Sau khi chạy cơ thể không cần bổ sung nước.','Cơ thể mất nước do toát mồ hôi.']]]});
-TU(21,{zt:['TH','Cây xanh và con người đều trao đổi chất với môi trường.',[
+CTL(21,{zt:['TH','Cây xanh và con người đều trao đổi chất với môi trường.',[
   ['Kể tên hai chất cây xanh lấy từ môi trường và một chất thải ra môi trường khi quang hợp.',[['Lấy vào: nước, carbon dioxide.',.25],['Thải ra: oxygen.',.25]]],
   ['Nêu hai vai trò của trao đổi chất và chuyển hoá năng lượng đối với cơ thể.',[['Cung cấp nguyên liệu xây dựng tế bào và cơ thể, giúp cơ thể lớn lên, sinh sản.',.25],['Cung cấp năng lượng cho các hoạt động sống như vận động, cảm ứng.',.25]]]]]});
 /* ---------------- Bài 22. Quang hợp ---------------- */
 PL(22,'zp',['TH','TH'],{n:'Sinh vật',p:'có khả năng quang hợp',g:'Sinh vật quang hợp được nhờ có diệp lục'},['cây lúa','rong đuôi chó','tảo lục','vi khuẩn lam','cây xương rồng'],['nấm rơm','sâu ăn lá','giun đất','cá chép','vi khuẩn lactic','nấm men']);
-TU(22,{zt:['VD','Một bạn cho rằng: “Cây lấy toàn bộ chất hữu cơ từ đất qua rễ nên chỉ cần bón nhiều phân, không cần để cây ở nơi có ánh sáng.”',[
+CTL(22,{zt:['VD','Một bạn cho rằng: “Cây lấy toàn bộ chất hữu cơ từ đất qua rễ nên chỉ cần bón nhiều phân, không cần để cây ở nơi có ánh sáng.”',[
   ['Ý kiến trên đúng hay sai? Giải thích.',[['Ý kiến sai: cây tự tổng hợp chất hữu cơ nhờ quang hợp.',.25],['Rễ chỉ lấy nước và chất khoáng từ đất; quang hợp cần ánh sáng, nước, carbon dioxide và diệp lục.',.25]]],
   ['Vì sao nói quang hợp của cây xanh duy trì sự sống trên Trái Đất?',[['Tạo chất hữu cơ là nguồn thức ăn cho hầu hết sinh vật.',.25],['Cung cấp oxygen, giảm carbon dioxide trong không khí.',.25]]]]]});
 /* ---------------- Bài 23. Yếu tố ảnh hưởng đến quang hợp ---------------- */
@@ -51,7 +51,7 @@ DT(24,{zd:['VD','Một lá khoai lang được bịt băng giấy đen ở giữ
   ['Phần lá bị bịt không tạo ra tinh bột vì không nhận được ánh sáng.','Phần lá bị bịt không tạo ra tinh bột vì không có diệp lục.','Phần lá này vẫn có diệp lục, chỉ thiếu ánh sáng.'],
   ['Kết quả chứng tỏ quang hợp cần có ánh sáng.','Kết quả chứng tỏ quang hợp cần có nước.','Hai phần lá chỉ khác nhau ở việc có hay không được chiếu sáng.'],
   ['Nếu không đặt cây trong tối trước đó thì phần lá bị bịt có thể vẫn có màu xanh tím.','Nếu không đặt cây trong tối trước đó thì kết quả càng rõ hơn.','Lá còn tinh bột có sẵn từ trước.']]]});
-TU(24,{zt:['TH','Hai cành rong đuôi chó được đặt trong hai ống nghiệm đầy nước úp ngược: cốc A để trong tối, cốc B để ngoài sáng.',[
+CTL(24,{zt:['TH','Hai cành rong đuôi chó được đặt trong hai ống nghiệm đầy nước úp ngược: cốc A để trong tối, cốc B để ngoài sáng.',[
   ['Sau 6 giờ, hiện tượng ở mỗi ống nghiệm là gì?',[['Ống ở cốc B có bọt khí thoát ra, khí tích tụ ở đáy ống.',.25],['Ống ở cốc A không có khí tích tụ.',.25]]],
   ['Nêu cách nhận biết khí thu được và rút ra kết luận.',[['Đưa que đóm còn tàn đỏ vào miệng ống, que đóm bùng cháy: khí đó là oxygen.',.25],['Kết luận: khi có ánh sáng, cây quang hợp và giải phóng oxygen.',.25]]]]]});
 /* ---------------- Bài 25. Hô hấp tế bào ---------------- */
@@ -60,7 +60,7 @@ CH(25,{zc:['TH',[
   ['Khi một người leo cầu thang nhanh, hô hấp tế bào ở cơ','tăng lên để cung cấp đủ năng lượng',['ngừng lại','giảm đi để tiết kiệm oxygen','không thay đổi'],'Cơ hoạt động mạnh cần nhiều năng lượng hơn.'],
   ['Tế bào nào sau đây thường có nhiều ti thể nhất?','tế bào cơ tim',['tế bào vảy hành khô','tế bào lớp sừng ngoài da','tế bào hồng cầu người trưởng thành'],'Cơ tim co bóp liên tục nên cần rất nhiều năng lượng.'],
   ['Quang hợp cung cấp cho hô hấp tế bào những chất nào sau đây?','glucose và oxygen',['nước và carbon dioxide','nước và oxygen','carbon dioxide và glucose'],'Sản phẩm của quang hợp là nguyên liệu của hô hấp tế bào.']]]});
-TU(25,{zt:['VD','Vào ban đêm, một người để nhiều chậu cây cảnh trong phòng ngủ đóng kín cửa.',[
+CTL(25,{zt:['VD','Vào ban đêm, một người để nhiều chậu cây cảnh trong phòng ngủ đóng kín cửa.',[
   ['Ban đêm cây trong phòng thực hiện quá trình nào: quang hợp hay hô hấp? Vì sao?',[['Cây chỉ hô hấp vì không có ánh sáng để quang hợp.',.25],['Khi hô hấp, cây lấy oxygen và thải carbon dioxide.',.25]]],
   ['Việc làm trên có hại gì? Nêu cách khắc phục.',[['Làm giảm oxygen, tăng carbon dioxide trong phòng, người ngủ có thể thấy ngạt, mệt.',.25],['Đưa bớt cây ra ngoài vào ban đêm hoặc mở cửa cho thoáng khí.',.25]]]]]});
 /* ---------------- Bài 26. Yếu tố ảnh hưởng đến hô hấp tế bào ---------------- */
@@ -83,7 +83,7 @@ DT(27,{zd:['VD','Có ba bình kín: bình 1 chứa hạt đậu đang nảy mầ
   ['Nhiệt độ ở bình 1 cao hơn ở bình 2.','Nhiệt độ ở bình 1 thấp hơn ở bình 2.','Hô hấp mạnh toả nhiều nhiệt.'],
   ['Hạt luộc chín không còn hô hấp vì tế bào đã chết.','Hạt luộc chín hô hấp mạnh hơn hạt khô.','Hô hấp tế bào chỉ diễn ra ở tế bào sống.'],
   ['Lượng oxygen trong bình 1 giảm.','Lượng oxygen trong bình 1 tăng.','Hạt sử dụng oxygen để hô hấp.']]]});
-TU(27,{zt:['VD','Bạn Lan muốn làm giá đỗ từ hạt đậu xanh.',[
+CTL(27,{zt:['VD','Bạn Lan muốn làm giá đỗ từ hạt đậu xanh.',[
   ['Vì sao cần loại bỏ hạt lép, hạt mọt và ngâm hạt trong nước ấm?',[['Hạt lép, hạt mọt thiếu chất dự trữ hoặc hỏng phôi nên khó nảy mầm.',.25],['Ngâm nước ấm giúp hạt hút đủ nước, hô hấp mạnh, nhanh nảy mầm.',.25]]],
   ['Khi thọc tay vào khối giá đang ủ thấy ấm. Giải thích. Nếu quên tưới nước hai ngày thì điều gì có thể xảy ra?',[['Hạt nảy mầm hô hấp mạnh, toả nhiệt.',.25],['Khối giá nóng và khô, giá phát triển kém hoặc bị thối, chết.',.25]]]]]});
 /* ---------------- Bài 28. Trao đổi khí ---------------- */
@@ -92,7 +92,7 @@ CH(28,{zc:['TH',[
   ['Khi cá bị vớt lên cạn, cá nhanh chết vì','các phiến mang dính lại và khô, không trao đổi khí được',['trên cạn không có oxygen','phổi của cá bị khô','cá không có cơ quan trao đổi khí'],'Mang chỉ trao đổi khí tốt trong nước.'],
   ['Ban ngày, khi có ánh sáng, khí đi vào lá qua khí khổng để cung cấp cho quang hợp là','carbon dioxide',['oxygen','nitrogen','hơi nước'],'Carbon dioxide là nguyên liệu của quang hợp.'],
   ['Hoạt động nào sau đây có lợi cho hệ hô hấp của người?','tập thể dục đều đặn ở nơi thoáng khí',['hút thuốc lá','đốt rác nhựa gần nhà','ngủ trong phòng đóng kín có bếp than'],'Khói thuốc, khói than, khói rác có nhiều chất độc hại cho phổi.']]]});
-TU(28,{zt:['TH','Ở thực vật và động vật, trao đổi khí diễn ra ở những bộ phận khác nhau.',[
+CTL(28,{zt:['TH','Ở thực vật và động vật, trao đổi khí diễn ra ở những bộ phận khác nhau.',[
   ['Bộ phận nào là nơi trao đổi khí chủ yếu ở lá cây? Nêu cấu tạo của bộ phận đó.',[['Khí khổng.',.25],['Mỗi khí khổng gồm hai tế bào hình hạt đậu áp sát nhau, tạo khe khí khổng ở giữa.',.25]]],
   ['Nêu cơ quan trao đổi khí của giun đất và của cá.',[['Giun đất trao đổi khí qua da.',.25],['Cá trao đổi khí qua mang.',.25]]]]]});
 /* ---------------- Bài 29. Vai trò của nước và chất dinh dưỡng ---------------- */
@@ -155,7 +155,7 @@ DT(34,{zd:['VD','Bác Ba nuôi gà thả vườn. Mỗi chiều trước khi r�
   ['Tiếng gõ xô là kích thích từ môi trường.','Tiếng gõ xô là phản ứng của đàn gà.','Phản ứng của gà là chạy về chỗ bác Ba.'],
   ['Nếu bác gõ xô nhiều ngày mà không cho ăn thì phản ứng này sẽ mất dần.','Nếu bác gõ xô nhiều ngày mà không cho ăn thì phản ứng này càng mạnh.','Tập tính học được cần được củng cố.'],
   ['Bác Ba có thể vận dụng cách này để gọi gà về chuồng.','Cách này chỉ dùng được cho thực vật.','Đây là ứng dụng tập tính học được trong chăn nuôi.']]]});
-TU(34,{zt:['VD','Người nông dân thường dùng bẫy đèn vào ban đêm và làm giàn cho cây bầu, cây mướp.',[
+CTL(34,{zt:['VD','Người nông dân thường dùng bẫy đèn vào ban đêm và làm giàn cho cây bầu, cây mướp.',[
   ['Dùng bẫy đèn là vận dụng đặc điểm nào của côn trùng? Nêu lợi ích so với phun thuốc trừ sâu.',[['Nhiều côn trùng hại cây có tập tính bay về phía ánh sáng.',.25],['Không gây ô nhiễm môi trường, an toàn cho người và nông sản.',.25]]],
   ['Làm giàn là vận dụng tính cảm ứng nào của cây? Nêu lợi ích.',[['Tính hướng tiếp xúc của tua cuốn.',.25],['Cây leo cao, lá nhận nhiều ánh sáng, quả không chạm đất, năng suất cao hơn.',.25]]]]]});
 /* ---------------- Bài 35. Thực hành: Cảm ứng ở sinh vật ---------------- */
@@ -187,7 +187,7 @@ DT(37,{zd:['VD','Người trồng rừng lấy gỗ trồng cây non với mật
   ['Chặt tỉa giúp các cây còn lại có nhiều ánh sáng và chất dinh dưỡng hơn.','Chặt tỉa làm các cây còn lại thiếu ánh sáng.','Mật độ giảm nên cây bớt cạnh tranh.'],
   ['Sau khi tỉa, thân các cây còn lại to nhanh hơn.','Sau khi tỉa, thân các cây còn lại ngừng to ra.','Cây nhận nhiều ánh sáng, tích luỹ được nhiều chất hữu cơ.'],
   ['Biện pháp trên dựa vào ảnh hưởng của ánh sáng đến sinh trưởng của cây.','Biện pháp trên dựa vào việc thay đổi đặc điểm di truyền của cây.','Người trồng chỉ thay đổi mật độ, tức là thay đổi điều kiện chiếu sáng.']]]});
-TU(37,{zt:['VD','Một hộ nuôi gà thả vườn trong mùa đông. Gà ăn nhiều nhưng chậm lớn.',[
+CTL(37,{zt:['VD','Một hộ nuôi gà thả vườn trong mùa đông. Gà ăn nhiều nhưng chậm lớn.',[
   ['Vì sao trời rét, gà ăn nhiều mà vẫn chậm lớn?',[['Gà mất nhiều nhiệt ra môi trường.',.25],['Phần lớn chất dinh dưỡng được dùng để sinh nhiệt giữ ấm, ít tích luỹ để lớn lên.',.25]]],
   ['Đề xuất hai biện pháp giúp gà lớn nhanh hơn.',[['Che chắn chuồng kín gió, thắp đèn sưởi ấm.',.25],['Cho ăn đủ chất, tăng thức ăn giàu năng lượng, giữ chuồng khô sạch.',.25]]]]]});
 /* ---------------- Bài 38. Thực hành quan sát sinh trưởng, phát triển ---------------- */
@@ -225,7 +225,7 @@ DT(41,{zd:['VD','Một nhà vườn trồng bí đỏ trong nhà lưới kín, c
   ['Biện pháp nhà vườn áp dụng là thụ phấn nhân tạo.','Biện pháp nhà vườn áp dụng là nuôi cấy phôi.','Con người chuyển hạt phấn đến đầu nhuỵ.'],
   ['Có thể thay cách trên bằng việc thả ong vào nhà lưới khi cây ra hoa.','Thả ong vào nhà lưới làm số quả giảm đi.','Ong giúp thụ phấn cho hoa.'],
   ['Phun thuốc trừ sâu diệt hết côn trùng lúc cây ra hoa sẽ làm giảm năng suất ở vườn bí ngoài trời.','Phun thuốc trừ sâu diệt hết côn trùng lúc cây ra hoa sẽ làm tăng số quả ở vườn bí ngoài trời.','Cây bí ngoài trời thụ phấn nhờ côn trùng.']]]});
-TU(41,{zt:['VD','Ong mật, bướm và nhiều loài côn trùng khác thường bay đến các vườn cây đang ra hoa.',[
+CTL(41,{zt:['VD','Ong mật, bướm và nhiều loài côn trùng khác thường bay đến các vườn cây đang ra hoa.',[
   ['Vì sao cần bảo vệ các loài côn trùng này?',[['Chúng thụ phấn cho hoa.',.25],['Nhờ đó cây tạo nhiều quả và hạt, năng suất tăng.',.25]]],
   ['Nêu hai việc nên làm để bảo vệ chúng.',[['Hạn chế phun thuốc trừ sâu, nhất là khi cây ra hoa.',.25],['Trồng thêm cây có hoa, bảo vệ nơi ở của ong, bướm.',.25]]]]]});
 /* ---------------- Bài 42. Cơ thể sinh vật là một thể thống nhất ---------------- */

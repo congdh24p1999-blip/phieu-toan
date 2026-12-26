@@ -23,7 +23,7 @@ DT(33,{cho:['VD','Mỗi lần cho cá ăn, bạn Minh vỗ tay ba tiếng rồi 
   ['Kích thích ở đây là tiếng vỗ tay.','Kích thích ở đây là ánh sáng.','Cá phản ứng với âm thanh gắn với thức ăn.'],
   ['Nếu vỗ tay nhiều lần mà không cho ăn, tập tính này sẽ mất dần.','Nếu vỗ tay nhiều lần mà không cho ăn, tập tính này vẫn giữ nguyên mãi mãi.','Tập tính học được cần được củng cố.'],
   ['Có thể áp dụng cách này để gọi vật nuôi về chuồng.','Không thể áp dụng cách này cho bất kì vật nuôi nào khác.','Ví dụ: gõ kẻng gọi trâu bò, gọi gà ăn.']]]});
-TU(33,{tt:['TH','Động vật có nhiều tập tính khác nhau.',[
+CTL(33,{tt:['TH','Động vật có nhiều tập tính khác nhau.',[
   ['Phân biệt tập tính bẩm sinh và tập tính học được.',[['Tập tính bẩm sinh: sinh ra đã có, đặc trưng cho loài, bền vững.',.25],['Tập tính học được: hình thành trong đời sống cá thể nhờ học tập, rút kinh nghiệm.',.25]]],
   ['Lấy hai ví dụ cho mỗi loại tập tính.',[['Bẩm sinh: nhện giăng tơ, gà ấp trứng…',.25],['Học được: chó làm theo lệnh, khỉ làm xiếc…',.25]]]]]});
 /* ---------------- Bài 34. Vận dụng hiện tượng cảm ứng ở sinh vật vào thực tiễn ---------------- */
@@ -38,7 +38,7 @@ BG(34,'cu',['TH','VD'],{a:'Biện pháp # vận dụng hiện tượng nào sau 
 CH(34,{ht:['VD',[
   ['Để nhớ từ vựng tiếng Anh lâu hơn, cách nào sau đây phù hợp nhất với cơ chế hình thành tập tính học được?','ôn lại nhiều lần và sử dụng thường xuyên',['đọc một lần rồi thôi','chỉ học trước hôm kiểm tra','chép vào vở rồi không xem lại'],'Lặp lại nhiều lần giúp ghi nhớ bền vững.'],
   ['Biện pháp nào sau đây giúp chó đi vệ sinh đúng chỗ?','tập cho chó đi đúng nơi nhiều lần và thưởng khi làm đúng',['nhốt chó suốt ngày','không cho chó ăn','để chó tự biết'],'Đây là hình thành tập tính học được.']]]});
-TU(34,{tq:['VD','Bạn Hùng thường ngủ dậy muộn nên hay đi học trễ. Hùng muốn tạo thói quen dậy sớm.',[
+CTL(34,{tq:['VD','Bạn Hùng thường ngủ dậy muộn nên hay đi học trễ. Hùng muốn tạo thói quen dậy sớm.',[
   ['Thói quen dậy sớm thuộc loại tập tính nào? Vì sao?',[['Là tập tính học được.',.25],['Vì được hình thành trong quá trình sống, do lặp lại nhiều lần.',.25]]],
   ['Đề xuất hai việc Hùng nên làm.',[['Đi ngủ và đặt chuông báo thức vào giờ cố định mỗi ngày, dậy ngay khi chuông reo.',.25],['Kiên trì lặp lại hằng ngày, kể cả ngày nghỉ, có thể tự thưởng khi thực hiện tốt.',.25]]]]]});
 /* ---------------- Bài 35. Thực hành: Cảm ứng ở sinh vật ---------------- */
@@ -48,7 +48,7 @@ KP(35,'tn','TH','thí nghiệm về cảm ứng ở thực vật',[
   ['Cần có chậu đối chứng để so sánh kết quả.','Không cần chậu đối chứng vì kết quả luôn đúng.','Đối chứng giúp kết luận về yếu tố gây ra hiện tượng.'],
   ['Cây trong thí nghiệm cần được chăm sóc như nhau, chỉ khác yếu tố đang nghiên cứu.','Các cây trong thí nghiệm nên được chăm sóc khác nhau hoàn toàn.','Chỉ thay đổi một yếu tố để kết quả đáng tin cậy.'],
   ['Kết quả thí nghiệm hướng sáng cần theo dõi trong nhiều ngày.','Kết quả thí nghiệm hướng sáng có ngay sau vài giây.','Cảm ứng ở thực vật diễn ra chậm.']]);
-TU(35,{hs:['VD','Một nhóm học sinh trồng hai chậu cây đậu: chậu A đặt trong hộp giấy kín có khoét một lỗ ở thành bên, chậu B đặt ngoài sáng.',[
+CTL(35,{hs:['VD','Một nhóm học sinh trồng hai chậu cây đậu: chậu A đặt trong hộp giấy kín có khoét một lỗ ở thành bên, chậu B đặt ngoài sáng.',[
   ['Dự đoán hướng mọc của cây ở mỗi chậu sau một tuần.',[['Chậu A: ngọn cây cong về phía lỗ có ánh sáng.',.25],['Chậu B: cây mọc thẳng.',.25]]],
   ['Thí nghiệm chứng minh điều gì? Chậu B có vai trò gì?',[['Chứng minh thân cây có tính hướng sáng.',.25],['Chậu B là đối chứng để so sánh.',.25]]]]]});
 /* ---------------- Bài 36. Khái quát về sinh trưởng và phát triển ở sinh vật ---------------- */
@@ -65,7 +65,7 @@ CH(36,{vd:['TH',[
   ['Vòng đời của ếch gồm các giai đoạn theo thứ tự là','trứng → nòng nọc → ếch con → ếch trưởng thành',['trứng → ếch con → nòng nọc → ếch trưởng thành','nòng nọc → trứng → ếch con → ếch trưởng thành','trứng → nhộng → ếch trưởng thành'],'Nòng nọc sống dưới nước, thở bằng mang.'],
   ['Vòng đời của cây đậu bắt đầu từ giai đoạn hạt, tiếp theo là','hạt nảy mầm → cây con → cây trưởng thành → cây ra hoa, kết quả',['cây ra hoa → cây con → hạt nảy mầm → cây trưởng thành','cây trưởng thành → hạt nảy mầm → cây con → ra hoa','cây con → hạt nảy mầm → ra hoa → cây trưởng thành'],'Quả chứa hạt để bắt đầu vòng đời mới.']]]});
 BT(36,{td:['VD',r=>{const a=r.int(5,12),v=r.pick([.5,1.5,2,2.5]),n=r.pick([4,6,8,10]);return{d:`Một cây đậu cao ${a} cm. Sau ${n} ngày, cây cao ${so(a+v*n)} cm.`,h:'tốc độ tăng chiều cao trung bình của cây',a:v,u:'cm/ngày',w:[(a+v*n)/n,v*2,v*n],s:`(${so(a+v*n)} − ${a}) : ${n} = ${so(v)} cm/ngày.`}}]});
-TU(36,{ph:['TH','Một cây đậu nảy mầm từ hạt, lớn lên, ra lá, ra hoa rồi kết quả.',[
+CTL(36,{ph:['TH','Một cây đậu nảy mầm từ hạt, lớn lên, ra lá, ra hoa rồi kết quả.',[
   ['Nêu khái niệm sinh trưởng và phát triển.',[['Sinh trưởng: tăng kích thước, khối lượng cơ thể do tăng số lượng và kích thước tế bào.',.25],['Phát triển: gồm sinh trưởng, phân hoá tế bào, phát sinh hình thái cơ quan và cơ thể.',.25]]],
   ['Chỉ ra một dấu hiệu sinh trưởng và một dấu hiệu phát triển ở cây đậu.',[['Sinh trưởng: thân cao thêm, to thêm.',.25],['Phát triển: hạt nảy mầm, cây ra lá mới, ra hoa, kết quả.',.25]]]]]});
 /* ---------------- Bài 37. Ứng dụng sinh trưởng và phát triển ở sinh vật vào thực tiễn ---------------- */
@@ -86,7 +86,7 @@ DT(37,{ca:['VD','Cá rô phi sinh trưởng tốt nhất ở khoảng 30 °C; �
   ['Ở nhiệt độ nước 15 °C, cá rô phi ngừng lớn.','Ở nhiệt độ nước 15 °C, cá rô phi lớn nhanh nhất.','15 °C thấp hơn 18 °C.'],
   ['Ở miền Bắc, nên thả cá rô phi vào mùa xuân, hè để cá lớn nhanh.','Ở miền Bắc, nên thả cá rô phi vào giữa mùa đông để cá lớn nhanh.','Mùa đông nhiệt độ nước thấp.'],
   ['Khi nhiệt độ nước xuống gần 6 °C, cần có biện pháp chống rét cho cá.','Khi nhiệt độ nước xuống gần 6 °C, cá rô phi không cần chăm sóc gì.','5,6 °C là nhiệt độ gây chết.']]]});
-TU(37,{mu:['VDC','Vòng đời của muỗi gồm: trứng → bọ gậy (loăng quăng) → nhộng → muỗi trưởng thành. Muỗi có thể truyền bệnh sốt xuất huyết, sốt rét.',[
+CTL(37,{mu:['VDC','Vòng đời của muỗi gồm: trứng → bọ gậy (loăng quăng) → nhộng → muỗi trưởng thành. Muỗi có thể truyền bệnh sốt xuất huyết, sốt rét.',[
   ['Nên diệt muỗi ở giai đoạn nào là hiệu quả nhất? Vì sao?',[['Giai đoạn bọ gậy (ấu trùng).',.25],['Vì bọ gậy sống tập trung trong nước đọng, chưa bay được, chưa truyền bệnh nên dễ tiêu diệt.',.25]]],
   ['Đề xuất hai biện pháp diệt muỗi ở giai đoạn này.',[['Đậy kín dụng cụ chứa nước, lật úp vật dụng đọng nước, khơi thông cống rãnh.',.25],['Thả cá ăn bọ gậy vào bể, chum nước.',.25]]]]]});
 /* ---------------- Bài 38. Thực hành: Quan sát, mô tả sự sinh trưởng và phát triển ở một số sinh vật ---------------- */
@@ -119,7 +119,7 @@ DT(39,{gc:['VD','Bác Tư có một cây bưởi rất ngọt, sai quả. Bác c
   ['Nếu có một loại bệnh mà cây mẹ mẫn cảm, cả vườn dễ bị nhiễm bệnh.','Các cây con có khả năng kháng bệnh rất khác nhau.','Các cây giống nhau về di truyền nên phản ứng giống nhau với bệnh.'],
   ['Đây là hình thức nhân giống vô tính.','Đây là hình thức nhân giống hữu tính.','Không có sự thụ tinh.']]]});
 BT(39,{ch:['TH',r=>{const n=r.int(3,7);return{d:`Trong điều kiện thuận lợi, một vi khuẩn sinh sản bằng cách phân đôi liên tiếp ${n} lần.`,h:'số vi khuẩn tạo thành',a:2**n,u:'',w:[2*n,2**(n+1),2**n-2],s:`2${sup(n)} = ${2**n}.`}}]});
-TU(39,{ug:['TH','Con người ứng dụng sinh sản vô tính để nhân giống cây trồng.',[
+CTL(39,{ug:['TH','Con người ứng dụng sinh sản vô tính để nhân giống cây trồng.',[
   ['Kể tên bốn phương pháp nhân giống vô tính ở cây trồng.',[['Giâm cành, chiết cành.',.25],['Ghép cành (ghép mắt), nuôi cấy mô.',.25]]],
   ['Nêu hai ưu điểm của nhân giống vô tính so với trồng từ hạt.',[['Cây con giữ nguyên đặc tính tốt của cây mẹ.',.25],['Rút ngắn thời gian sinh trưởng, sớm cho thu hoạch, tạo nhiều cây giống.',.25]]]]]});
 /* ---------------- Bài 40. Sinh sản hữu tính ở sinh vật ---------------- */
@@ -148,7 +148,7 @@ DT(40,{ong:['VD','Một vườn nhãn đang ra hoa. Chủ vườn đặt thêm n
   ['Quả nhãn được hình thành từ bầu nhuỵ sau khi thụ tinh.','Quả nhãn được hình thành từ cánh hoa.','Bầu nhuỵ phát triển thành quả, noãn thành hạt.'],
   ['Phun thuốc trừ sâu lúc hoa nở có thể làm giảm năng suất quả.','Phun thuốc trừ sâu lúc hoa nở giúp ong thụ phấn nhiều hơn.','Thuốc làm chết ong và côn trùng thụ phấn.'],
   ['Ong và cây nhãn đều có lợi trong mối quan hệ này.','Chỉ cây nhãn có lợi, ong bị hại.','Ong lấy mật và phấn hoa làm thức ăn.']]]});
-TU(40,{ss:['VD','Sinh vật có thể sinh sản vô tính hoặc hữu tính.',[
+CTL(40,{ss:['VD','Sinh vật có thể sinh sản vô tính hoặc hữu tính.',[
   ['Nêu hai điểm khác nhau giữa sinh sản vô tính và sinh sản hữu tính.',[['Vô tính: không có sự kết hợp giao tử; hữu tính: có sự kết hợp giao tử đực và cái.',.25],['Vô tính: con giống nhau và giống mẹ; hữu tính: con đa dạng, mang đặc điểm của cả bố và mẹ.',.25]]],
   ['Vì sao khi môi trường sống thay đổi, loài sinh sản hữu tính thường có khả năng thích nghi cao hơn?',[['Sinh sản hữu tính tạo ra các cá thể con đa dạng về đặc điểm.',.25],['Khi môi trường thay đổi, sẽ có những cá thể thích nghi được và sống sót.',.25]]]]]});
 /* ---------------- Bài 41. Một số yếu tố ảnh hưởng và điều hoà, điều khiển sinh sản ở sinh vật ---------------- */
@@ -163,7 +163,7 @@ CH(41,{ud:['VD',[
   ['Người nuôi gà đẻ thường thắp thêm đèn vào buổi tối nhằm','tăng thời gian chiếu sáng, kích thích gà đẻ nhiều trứng',['làm gà ngủ sớm hơn','làm gà giảm ăn','làm trứng nhỏ lại'],'Ánh sáng ảnh hưởng đến sinh sản của gà.'],
   ['Khi trồng bí ngô, buổi sáng người nông dân hái hoa đực quét lên đầu nhuỵ hoa cái. Việc này là','thụ phấn nhân tạo',['chiết cành','ghép cành','nuôi cấy mô'],'Giúp hoa cái được thụ phấn chắc chắn hơn.'],
   ['Biện pháp nào sau đây giúp điều khiển giới tính đàn con ở vật nuôi?','tách tinh trùng mang nhiễm sắc thể khác nhau rồi thụ tinh nhân tạo',['cho vật nuôi ăn nhiều muối','chiếu đèn vào vật nuôi mới sinh','tắm cho vật nuôi hằng ngày'],'Nhờ đó tạo được nhiều con đực hoặc con cái theo nhu cầu.']]]});
-TU(41,{tp:['VD','Vào mùa hoa nhãn, hoa vải nở, trời mưa phùn và rét kéo dài.',[
+CTL(41,{tp:['VD','Vào mùa hoa nhãn, hoa vải nở, trời mưa phùn và rét kéo dài.',[
   ['Dự đoán ảnh hưởng của thời tiết này đến năng suất quả và giải thích.',[['Năng suất quả giảm.',.25],['Vì mưa làm hạt phấn bị trôi, dính; trời rét làm côn trùng ít hoạt động nên hoa khó được thụ phấn, thụ tinh.',.25]]],
   ['Nêu hai biện pháp điều khiển sinh sản ở thực vật mà con người thường áp dụng.',[['Thụ phấn nhân tạo, thả ong thụ phấn.',.25],['Dùng hormone nhân tạo, điều chỉnh ánh sáng, nhiệt độ để cây ra hoa đúng thời điểm.',.25]]]]]});
 /* ---------------- Bài 42. Cơ thể sinh vật là một thể thống nhất ---------------- */
@@ -176,11 +176,11 @@ KP(42,'tn','TH','sự thống nhất của cơ thể sinh vật',[
 CH(42,{lq:['VD',[
   ['Khi ta chạy, hoạt động nào sau đây <b>không</b> đúng với sự phối hợp giữa các hệ cơ quan?','nhịp tim và nhịp thở đều giảm xuống',['tim đập nhanh hơn','thở nhanh và sâu hơn','da toát mồ hôi'],'Cơ thể cần nhiều oxygen và năng lượng nên nhịp tim, nhịp thở tăng.'],
   ['Khi trời lạnh, cơ thể run lên có tác dụng','sinh thêm nhiệt để giữ ấm cơ thể',['làm giảm nhiệt độ cơ thể','giúp tiêu hoá thức ăn','làm giảm hô hấp tế bào'],'Cơ co liên tục làm tăng chuyển hoá, sinh nhiệt.']]]});
-TU(42,{ch:['VD','Khi cây bị thiếu nước kéo dài, lá héo, cây ngừng lớn và không ra hoa.',[
+CTL(42,{ch:['VD','Khi cây bị thiếu nước kéo dài, lá héo, cây ngừng lớn và không ra hoa.',[
   ['Giải thích mối liên hệ giữa thiếu nước với quang hợp và sinh trưởng của cây.',[['Thiếu nước làm khí khổng đóng, thiếu nguyên liệu nên quang hợp giảm.',.25],['Thiếu chất hữu cơ và năng lượng nên cây ngừng sinh trưởng, không ra hoa.',.25]]],
   ['Từ ví dụ trên, rút ra nhận xét về các hoạt động sống trong cơ thể sinh vật.',[['Các hoạt động sống (trao đổi chất, sinh trưởng, phát triển, sinh sản, cảm ứng) có quan hệ qua lại mật thiết.',.25],['Cơ thể là một thể thống nhất, một hoạt động bị ảnh hưởng thì các hoạt động khác cũng bị ảnh hưởng.',.25]]]]]});
 /* ---------------- Tự luận cho bài thực hành (để phạm vi một bài vẫn đủ loại câu) ---------------- */
-TU(38,{tl:['VD','Một học sinh trồng cây đậu và đo chiều cao thân: ngày thứ 5 cao 4 cm, ngày thứ 10 cao 12 cm, ngày thứ 15 cao 22 cm.',[
+CTL(38,{tl:['VD','Một học sinh trồng cây đậu và đo chiều cao thân: ngày thứ 5 cao 4 cm, ngày thứ 10 cao 12 cm, ngày thứ 15 cao 22 cm.',[
   ['Tính chiều cao tăng thêm trong mỗi khoảng 5 ngày.',[['Từ ngày 5 đến ngày 10: 12 − 4 = 8 cm.',.25],['Từ ngày 10 đến ngày 15: 22 − 12 = 10 cm.',.25]]],
   ['Sự cao lên của thân và sự ra hoa của cây đậu, hiện tượng nào là sinh trưởng, hiện tượng nào là phát triển?',[['Thân cao lên là sinh trưởng vì tăng về kích thước.',.25],['Ra hoa là phát triển vì hình thành cơ quan mới.',.25]]]]]});
 }

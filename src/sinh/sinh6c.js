@@ -32,7 +32,7 @@ DT(34,{rung:['VD','Ở một vùng đồi, rừng bị chặt phá để lấy g
   ['Rừng là nơi ở và nơi cung cấp thức ăn cho nhiều loài động vật.','Rừng không liên quan gì đến đời sống của các loài chim.','Mất rừng, chim mất nơi ở và thức ăn.'],
   ['Mất rừng làm giảm lượng khí carbon dioxide được cây hấp thụ.','Mất rừng làm tăng lượng khí carbon dioxide được cây hấp thụ.','Cây hấp thụ carbon dioxide khi quang hợp.'],
   ['Trồng lại rừng là biện pháp khắc phục lâu dài.','Chặt nốt số cây còn lại là biện pháp khắc phục lâu dài.','Trồng rừng giúp giữ đất, giữ nước, khôi phục nơi ở của động vật.']]]});
-TU(34,{vt:['TH','Thực vật có vai trò rất quan trọng đối với môi trường và con người.',[
+CTL(34,{vt:['TH','Thực vật có vai trò rất quan trọng đối với môi trường và con người.',[
   ['Nêu hai vai trò của thực vật đối với môi trường.',[['Điều hoà khí hậu, cân bằng khí oxygen và carbon dioxide.',.25],['Chống xói mòn, sạt lở đất, bảo vệ nguồn nước ngầm.',.25]]],
   ['Nêu hai việc học sinh có thể làm để bảo vệ và phát triển cây xanh.',[['Trồng và chăm sóc cây ở trường, ở nhà.',.25],['Không bẻ cành, hái hoa; tuyên truyền không chặt phá rừng.',.25]]]]],
   nhom:['VD','Cho các cây: rêu tường, dương xỉ, thông, lúa.',[
@@ -76,7 +76,7 @@ DT(36,{tn:['VD','Bạn Mai quan sát ở vườn nhà và ghi lại: 5 con giun 
   ['Giun đất có lợi vì làm đất tơi xốp.','Giun đất có hại vì làm đất cứng lại.','Giun đất đào hang giúp đất thoáng khí.'],
   ['Cóc giúp tiêu diệt côn trùng gây hại.','Cóc là vật truyền bệnh sốt rét.','Thức ăn của cóc là sâu bọ.'],
   ['Trong vườn, kiến có số cá thể nhiều nhất trong các loài ghi lại.','Trong vườn, giun đất có số cá thể nhiều nhất trong các loài ghi lại.','Có 12 con kiến, nhiều hơn các loài khác.']]]});
-TU(36,{vt:['TH','Động vật có quan hệ mật thiết với đời sống con người.',[
+CTL(36,{vt:['TH','Động vật có quan hệ mật thiết với đời sống con người.',[
   ['Nêu hai lợi ích của động vật đối với con người, mỗi lợi ích cho một ví dụ.',[['Cung cấp thực phẩm: lợn, gà, cá…',.25],['Cung cấp nguyên liệu, sức kéo, canh gác, làm cảnh, thí nghiệm: tằm, trâu, chó…',.25]]],
   ['Nêu hai tác hại của động vật, mỗi tác hại cho một ví dụ.',[['Truyền bệnh cho người: muỗi truyền bệnh sốt rét, chuột truyền bệnh dịch hạch…',.25],['Phá hoại mùa màng: ốc bươu vàng, châu chấu, sâu…',.25]]]]],
   pn:['VD','Cho các động vật: thuỷ tức, tôm, cá chép, ếch, rắn, bồ câu, cá voi, mực.',[
@@ -110,7 +110,7 @@ DT(38,{sl:['VD','Số lượng cá thể của một loài chim ở khu rừng A
   ['Mất rừng là một nguyên nhân làm loài chim này giảm số lượng.','Mất rừng giúp loài chim này sinh sản nhiều hơn.','Rừng là nơi ở, nơi kiếm ăn của chim.'],
   ['Nếu tình trạng này tiếp diễn, loài chim này có thể biến mất khỏi khu rừng.','Nếu tình trạng này tiếp diễn, số lượng chim chắc chắn sẽ tăng lên.','Số lượng giảm liên tục qua các năm.'],
   ['Cấm săn bắt và trồng lại rừng giúp bảo vệ loài chim này.','Nên bắt hết số chim còn lại để đem bán.','Bảo vệ nơi sống và không săn bắt là biện pháp cần thiết.']]]});
-TU(38,{bp:['VD','Đa dạng sinh học ở nhiều nơi trên thế giới và ở Việt Nam đang bị suy giảm.',[
+CTL(38,{bp:['VD','Đa dạng sinh học ở nhiều nơi trên thế giới và ở Việt Nam đang bị suy giảm.',[
   ['Nêu hai nguyên nhân do con người gây ra sự suy giảm đa dạng sinh học.',[['Phá rừng, khai thác tài nguyên quá mức, săn bắt động vật hoang dã.',.25],['Gây ô nhiễm môi trường, du nhập các loài ngoại lai xâm hại.',.25]]],
   ['Đề xuất hai biện pháp bảo vệ đa dạng sinh học.',[['Trồng và bảo vệ rừng, lập vườn quốc gia, khu bảo tồn; cấm săn bắt động vật quý hiếm.',.25],['Tuyên truyền, giáo dục ý thức bảo vệ môi trường; giảm ô nhiễm.',.25]]]]]});
 /* ---------------- Bài 39. Tìm hiểu sinh vật ngoài thiên nhiên ---------------- */
@@ -122,13 +122,13 @@ KP(39,'th','TH','tìm hiểu sinh vật ngoài thiên nhiên',[
   ['Thực vật cung cấp thức ăn, nơi ở cho nhiều động vật ngoài thiên nhiên.','Thực vật và động vật ngoài thiên nhiên không liên quan đến nhau.','Ví dụ: chim làm tổ trên cây, sâu ăn lá.']]);
 HD(39,{rac:['NB','Sau buổi tìm hiểu thiên nhiên, học sinh cần làm gì với rác của nhóm mình?','Thu gom và bỏ đúng nơi quy định.',['Vứt xuống suối.','Để lại dưới gốc cây.','Đốt ngay trong rừng.'],'Giữ vệ sinh môi trường và phòng cháy rừng.']});
 /* ---------------- Tự luận cho bài thực hành (để phạm vi một bài vẫn đủ loại câu) ---------------- */
-TU(35,{tl:['TH','Trong giờ thực hành, học sinh có các mẫu cây: rêu tường, dương xỉ, cành thông mang nón, cành đậu có hoa và quả.',[
+CTL(35,{tl:['TH','Trong giờ thực hành, học sinh có các mẫu cây: rêu tường, dương xỉ, cành thông mang nón, cành đậu có hoa và quả.',[
   ['Xếp mỗi mẫu cây vào một nhóm thực vật.',[['Rêu tường: nhóm Rêu; dương xỉ: nhóm Dương xỉ.',.25],['Cành thông: nhóm Hạt trần; cành đậu: nhóm Hạt kín.',.25]]],
   ['Dựa vào đặc điểm nào để phân biệt cành thông với cành đậu?',[['Cành thông có nón, hạt nằm lộ trên lá noãn, không có hoa, quả.',.25],['Cành đậu có hoa, hạt nằm trong quả.',.25]]]]]});
-TU(37,{tl:['TH','Một lớp đi quan sát động vật ở công viên và ghi lại: chim sẻ, ếch, bướm, giun đất, cá chép.',[
+CTL(37,{tl:['TH','Một lớp đi quan sát động vật ở công viên và ghi lại: chim sẻ, ếch, bướm, giun đất, cá chép.',[
   ['Xếp các động vật trên vào nhóm động vật không xương sống và nhóm động vật có xương sống.',[['Không xương sống: bướm, giun đất.',.25],['Có xương sống: chim sẻ, ếch, cá chép.',.25]]],
   ['Nêu hai việc cần làm để không ảnh hưởng đến động vật khi quan sát.',[['Giữ trật tự, quan sát từ xa bằng ống nhòm, chụp ảnh thay cho bắt giữ.',.25],['Thả động vật về đúng nơi sống sau khi quan sát, không phá nơi ở của chúng.',.25]]]]]});
-TU(39,{tl:['VD','Một nhóm học sinh tìm hiểu sinh vật ở vườn trường.',[
+CTL(39,{tl:['VD','Một nhóm học sinh tìm hiểu sinh vật ở vườn trường.',[
   ['Kể tên hai dụng cụ cần mang theo và nêu công dụng của mỗi dụng cụ.',[['Kính lúp: quan sát sinh vật nhỏ; máy ảnh: chụp lại hình ảnh sinh vật.',.25],['Sổ, bút: ghi chép kết quả quan sát (nêu được dụng cụ hợp lí khác vẫn cho điểm).',.25]]],
   ['Nêu hai vai trò của cây xanh đối với các động vật sống trong vườn trường.',[['Cung cấp thức ăn cho động vật.',.25],['Cung cấp nơi ở, nơi sinh sản và oxygen cho động vật.',.25]]]]]});
 }

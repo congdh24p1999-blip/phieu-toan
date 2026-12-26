@@ -24,7 +24,7 @@ function core({rd,ds,boDang,acorn}){
   const khoi=(tm,ma,nenF)=>{const cau=lop.flatMap(g=>ds(tm,ma,g)).map(f=>rd(`${tm}/${f}`)).join('\n');
     return`(()=>{\nconst reg=khReg;\n${nen}\n${rd(`${tm}/${nenF}`)}\n${khaiBao(rd,tm==='sinh'?[]:[11,12,10].flatMap(g=>ds(tm,ma,g)).map(f=>`${tm}/${f}`),cau,acorn)}\n${cau}\nreturn typeof LESSON_TITLES_RIENG==='undefined'?{}:LESSON_TITLES_RIENG;\n})()`};
   const tenRieng=s=>s.replace('const LESSON_TITLES=','const LESSON_TITLES_RIENG=');
-  return[boDang(rd('core1.js')),boDang(rd('core2.js')),nen,rd('khtn/khtn-nen.js'),
+  return[boDang(rd('core1.js')),boDang(rd('core2.js')),nen,rd('sinh/sinh-bai.js'),rd('khtn/khtn-nen.js'),
     `for(const L of [${tenRieng(khoi('ly','ly','ly-nen.js'))},${tenRieng(khoi('hoa','hoa','hoa-nen.js'))},${khoi('sinh','sinh','sinh-nen.js')}])for(const g in LESSON_TITLES)LESSON_TITLES[g]={...(L[g]||{}),...LESSON_TITLES[g]};`,
     rd('core3.js'),rd('khtn/khtn-khung.js'),yccd(rd),rd('core9ws.js'),
     'for(const g of [6,7,8,9]){WS_CH_NAMES[g]={};KH_NHOM[g].forEach(([b,t],i)=>{const L=pvBai(g).filter(l=>khNhom(g,l)===i+1);WS_CH_NAMES[g][i+1]=`${t} (Bài ${L[0]}${L.length>1?" – "+L[L.length-1]:""})`})}',

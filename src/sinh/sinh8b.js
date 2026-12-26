@@ -22,7 +22,7 @@ const GH=[['cá rô phi ở Việt Nam',5.6,42,30],['cá chép ở Việt Nam',2
 BT(41,{gh:['TH',r=>{const [t,a,b]=r.pick(GH);return{d:`${hoa1(t)} chỉ sống được khi nhiệt độ nước từ ${so(a)} °C đến ${b} °C.`,h:'khoảng chênh lệch giữa giới hạn trên và giới hạn dưới về nhiệt độ của loài này',a:b-a,u:'°C',w:[a+b,(a+b)/2,b],s:`${b} − ${so(a)} = ${so(b-a)} °C.`}}]});
 DB(41,{ca:['VD',r=>{const [t,a,b,o]=r.pick(GH);return{d:`${hoa1(t)} có giới hạn sinh thái về nhiệt độ từ ${so(a)} °C đến ${b} °C, phát triển tốt nhất ở khoảng ${o} °C.`,i:[[`Giới hạn dưới về nhiệt độ của loài này là ${so(a)} °C.`,`Giới hạn dưới về nhiệt độ của loài này là ${o} °C.`,`Giới hạn dưới là nhiệt độ thấp nhất loài còn sống được: ${so(a)} °C.`],[`Ở nhiệt độ ${b+3} °C, loài này sẽ chết.`,`Ở nhiệt độ ${b+3} °C, loài này sinh trưởng tốt nhất.`,`${b+3} °C vượt giới hạn trên ${b} °C.`],[`Nuôi ở khoảng ${o} °C cho năng suất cao nhất.`,`Nuôi ở khoảng ${Math.ceil(a)+1} °C cho năng suất cao nhất.`,`${o} °C nằm trong khoảng thuận lợi.`],['Nhiệt độ nước là một nhân tố sinh thái vô sinh.','Nhiệt độ nước là một nhân tố sinh thái hữu sinh.','Nhiệt độ là yếu tố không sống của môi trường.']]}}]});
 }
-TU(41,{gh:['VD','Loài cá A sống được ở nhiệt độ 10 °C – 38 °C, loài cá B sống được ở nhiệt độ 18 °C – 32 °C.',[
+CTL(41,{gh:['VD','Loài cá A sống được ở nhiệt độ 10 °C – 38 °C, loài cá B sống được ở nhiệt độ 18 °C – 32 °C.',[
   ['Giới hạn sinh thái là gì?',[['Là khoảng giá trị xác định của một nhân tố sinh thái, trong đó sinh vật tồn tại và phát triển được.',.25]]],
   ['Loài nào có giới hạn sinh thái về nhiệt độ rộng hơn? Ở vùng có nhiệt độ nước trong năm từ 12 °C đến 30 °C nên nuôi loài nào? Vì sao?',[['Loài A có giới hạn rộng hơn (28 °C so với 14 °C).',.25],['Nên nuôi loài A.',.25],['Vì khoảng 12 °C – 30 °C nằm trong giới hạn của loài A, còn loài B sẽ chết khi nhiệt độ dưới 18 °C.',.25]]]]]});
 /* ---------------- Bài 42. Quần thể sinh vật ---------------- */
@@ -44,7 +44,7 @@ DT(42,{th:['VD','Trên một đảo nhỏ có quần thể hươu 200 con: 90 co
   ['Nhóm tuổi trước sinh sản chiếm 45%.','Nhóm tuổi trước sinh sản chiếm 90%.','90 : 200 = 45%.'],
   ['Quần thể này đang có xu hướng tăng số lượng.','Quần thể này đang suy giảm vì nhóm tuổi sau sinh sản chiếm đa số.','Nhóm trước sinh sản nhiều nhất, tháp tuổi dạng phát triển.'],
   ['Nếu số lượng hươu tăng quá mức, cá thể sẽ cạnh tranh nhau về thức ăn.','Số lượng hươu tăng bao nhiêu cũng không ảnh hưởng đến thức ăn.','Nguồn sống trên đảo có hạn.']]]});
-TU(42,{bv:['VD','Quần thể voi rừng ở một khu bảo tồn giảm từ 60 cá thể (năm 2010) xuống còn 42 cá thể (năm 2020).',[
+CTL(42,{bv:['VD','Quần thể voi rừng ở một khu bảo tồn giảm từ 60 cá thể (năm 2010) xuống còn 42 cá thể (năm 2020).',[
   ['Tính tỉ lệ phần trăm số voi bị giảm sau 10 năm.',[['(60 − 42) : 60 · 100% = 30%.',.25]]],
   ['Nêu hai nguyên nhân có thể làm quần thể voi giảm.',[['Rừng bị thu hẹp, mất nơi ở và nguồn thức ăn.',.25],['Săn bắt trái phép, xung đột với con người, dịch bệnh.',.25]]],
   ['Đề xuất một biện pháp bảo vệ quần thể voi.',[['Bảo vệ và mở rộng rừng, lập hành lang di chuyển, nghiêm cấm săn bắt, tuyên truyền cho người dân.',.25]]]]]});
@@ -61,7 +61,7 @@ CH(43,{bv:['TH',[
   ['Biện pháp nào sau đây giúp bảo vệ đa dạng sinh học trong quần xã?','lập vườn quốc gia, khu bảo tồn thiên nhiên',['nhập nuôi tràn lan các loài ngoại lai','đốt rừng làm nương rẫy','khai thác hết các loài có giá trị'],'Bảo vệ nơi sống và các loài quý hiếm.'],
   ['Quần xã nào sau đây có độ đa dạng cao nhất?','rừng mưa nhiệt đới',['ruộng lúa','sa mạc','đồng rêu hàn đới'],'Khí hậu nóng ẩm tạo điều kiện cho nhiều loài sinh sống.'],
   ['Ốc bươu vàng du nhập vào nước ta gây hại vì','sinh sản nhanh, phá hoại lúa và cạnh tranh với các loài bản địa',['làm tăng độ đa dạng của ruộng lúa','là thức ăn của lúa','tiêu diệt hết sâu hại'],'Đây là loài ngoại lai xâm hại.']]]});
-TU(43,{ss:['TH','Cho hai quần xã: rừng nhiệt đới và ruộng lúa.',[
+CTL(43,{ss:['TH','Cho hai quần xã: rừng nhiệt đới và ruộng lúa.',[
   ['Quần xã nào có độ đa dạng cao hơn? Vì sao?',[['Rừng nhiệt đới có độ đa dạng cao hơn.',.25],['Vì có nhiều loài hơn và cấu trúc phân tầng phức tạp, nhiều loại thức ăn, nơi ở.',.25]]],
   ['Vì sao quần xã ruộng lúa dễ bùng phát sâu bệnh hơn?',[['Ruộng lúa có ít loài, lúa chiếm đa số nên sâu hại lúa có nguồn thức ăn dồi dào.',.25],['Thiên địch ít nên khả năng khống chế sâu hại kém.',.25]]]]]});
 /* ---------------- Bài 44. Hệ sinh thái ---------------- */
@@ -92,7 +92,7 @@ DT(44,{lt:['VD','Một lưới thức ăn gồm: cỏ là thức ăn của thỏ
   ['Cáo là mắt xích chung của hai chuỗi thức ăn.','Cáo chỉ thuộc một chuỗi thức ăn.','Cỏ → thỏ → cáo; cỏ → châu chấu → chim sâu → cáo.'],
   ['Vi khuẩn trả lại chất vô cơ cho môi trường.','Vi khuẩn là sinh vật sản xuất trong lưới thức ăn này.','Vi khuẩn là sinh vật phân giải.'],
   ['Nếu cỏ bị cháy hết, thỏ và châu chấu sẽ thiếu thức ăn.','Nếu cỏ bị cháy hết, các loài khác không bị ảnh hưởng.','Cỏ là mắt xích đầu tiên.']]]});
-TU(44,{ct:['VD','Trong một hệ sinh thái đồng ruộng có: lúa, sâu ăn lá, chuột, ếch, rắn, diều hâu, vi khuẩn.',[
+CTL(44,{ct:['VD','Trong một hệ sinh thái đồng ruộng có: lúa, sâu ăn lá, chuột, ếch, rắn, diều hâu, vi khuẩn.',[
   ['Viết hai chuỗi thức ăn có thể có trong hệ sinh thái này.',[['Lúa → chuột → rắn → diều hâu.',.25],['Lúa → sâu ăn lá → ếch → rắn → diều hâu. (Chuỗi khác hợp lí vẫn cho điểm.)',.25]]],
   ['Nếu con người bắt hết rắn thì năng suất lúa có thể bị ảnh hưởng thế nào? Giải thích.',[['Năng suất lúa có thể giảm.',.25],['Vì rắn ăn chuột, khi mất rắn số lượng chuột tăng mạnh, phá hoại lúa.',.25]]]]],
   tp:['TH','Một cái ao có rong, tảo, tôm, cá, ốc, vi khuẩn, nước, bùn và ánh sáng mặt trời.',[
@@ -107,7 +107,7 @@ KP(45,'sq','NB','sinh quyển và các khu sinh học',[
   ['Vùng biển ven bờ thường có sinh vật phong phú hơn vùng khơi.','Vùng khơi luôn có sinh vật phong phú hơn vùng biển ven bờ.','Ven bờ có nhiều ánh sáng và chất dinh dưỡng.']]);
 BG(45,'kh',['TH','TH'],{a:'Khu sinh học # có đặc điểm nào sau đây?',b:'Khu sinh học nào sau đây có đặc điểm: #?',c:'các khu sinh học',p:'Khu sinh học #: @'},[
   ['đồng rêu hàn đới','quanh năm lạnh giá, thực vật chủ yếu là rêu, địa y'],['rừng lá kim phương bắc','mùa đông dài, tuyết phủ, chủ yếu là cây lá kim'],['rừng mưa nhiệt đới','nóng ẩm quanh năm, rừng có nhiều tầng'],['sa mạc','rất khô hạn, thực vật thấp nhỏ, lá thường tiêu biến thành gai']]);
-TU(45,{sq:['TH','Trên Trái Đất có nhiều khu sinh học khác nhau.',[
+CTL(45,{sq:['TH','Trên Trái Đất có nhiều khu sinh học khác nhau.',[
   ['Sinh quyển là gì? Kể tên ba nhóm khu sinh học chủ yếu.',[['Sinh quyển là toàn bộ sinh vật sống trên Trái Đất cùng với các nhân tố vô sinh của môi trường.',.25],['Khu sinh học trên cạn, khu sinh học nước ngọt, khu sinh học biển.',.25]]],
   ['Vì sao rừng mưa nhiệt đới có nhiều loài sinh vật hơn sa mạc?',[['Rừng mưa nhiệt đới có nhiệt độ, độ ẩm cao, nhiều ánh sáng, thức ăn dồi dào.',.25],['Sa mạc khô hạn, nhiệt độ khắc nghiệt nên ít loài thích nghi được.',.25]]]]]});
 /* ---------------- Bài 46. Cân bằng tự nhiên ---------------- */
@@ -126,7 +126,7 @@ DT(46,{ch:['VD','Ở một vùng, người dân bắt rắn và mèo rừng đ�
   ['Chuột tăng nhanh do không còn bị khống chế.','Chuột tăng nhanh do rắn sinh sản nhiều.','Đây là hiện tượng mất cân bằng tự nhiên.'],
   ['Bảo vệ rắn, mèo rừng giúp hạn chế chuột một cách lâu dài.','Nên bắt hết rắn còn lại để bảo vệ mùa màng.','Khôi phục thiên địch giúp lập lại cân bằng.'],
   ['Hoạt động của con người là nguyên nhân gây mất cân bằng trong trường hợp này.','Nguyên nhân gây mất cân bằng trong trường hợp này là núi lửa.','Do săn bắt quá mức.']]]});
-TU(46,{nn:['VD','Cân bằng tự nhiên ở nhiều nơi đang bị phá vỡ.',[
+CTL(46,{nn:['VD','Cân bằng tự nhiên ở nhiều nơi đang bị phá vỡ.',[
   ['Nêu hai nguyên nhân do con người gây mất cân bằng tự nhiên.',[['Phá rừng, săn bắt động vật hoang dã, khai thác tài nguyên quá mức.',.25],['Gây ô nhiễm môi trường, du nhập loài ngoại lai.',.25]]],
   ['Nêu hai biện pháp duy trì cân bằng tự nhiên.',[['Bảo vệ, trồng rừng; cấm săn bắt động vật quý hiếm; kiểm soát loài ngoại lai.',.25],['Hạn chế ô nhiễm, dùng thiên địch thay thuốc hoá học, tuyên truyền bảo vệ môi trường.',.25]]]]]});
 /* ---------------- Bài 47. Bảo vệ môi trường ---------------- */
@@ -148,7 +148,7 @@ DT(47,{on:['VD','Một con sông chảy qua khu công nghiệp có nước đen,
   ['Cá chết có thể do nước thiếu oxygen và có chất độc.','Cá chết do nước có quá nhiều oxygen.','Chất hữu cơ phân huỷ làm giảm oxygen trong nước.'],
   ['Cần xử lí nước thải trước khi xả ra sông.','Nên pha loãng nước thải rồi tiếp tục xả ra sông mà không xử lí.','Phải xử lí đạt tiêu chuẩn.'],
   ['Dùng nước sông này để tưới rau có thể gây hại cho người ăn.','Dùng nước sông này để tưới rau giúp rau sạch hơn.','Kim loại nặng, chất độc tích luỹ trong rau.']]]});
-TU(47,{tr:['VDC','Rác thải nhựa đang là vấn đề nghiêm trọng ở nhiều địa phương.',[
+CTL(47,{tr:['VDC','Rác thải nhựa đang là vấn đề nghiêm trọng ở nhiều địa phương.',[
   ['Nêu hai tác hại của rác thải nhựa đối với môi trường và sinh vật.',[['Khó phân huỷ, tồn tại rất lâu trong đất, nước, gây ô nhiễm; đốt nhựa sinh khí độc.',.25],['Sinh vật nuốt phải hoặc bị mắc kẹt có thể chết; hạt vi nhựa theo chuỗi thức ăn vào cơ thể người.',.25]]],
   ['Đề xuất hai việc học sinh có thể làm để giảm rác thải nhựa.',[['Hạn chế dùng đồ nhựa một lần; dùng bình nước, túi vải nhiều lần.',.25],['Phân loại, thu gom rác nhựa để tái chế; tuyên truyền cho bạn bè, gia đình.',.25]]]]]});
 }

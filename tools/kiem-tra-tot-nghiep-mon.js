@@ -1,10 +1,10 @@
-/* Kiểm tra đề ôn thi tốt nghiệp của trang Vật lí, Hoá học (khungTN, src/mon-tot-nghiep.js).
+/* Kiểm tra đề ôn thi tốt nghiệp của trang Vật lí, Hoá học, Sinh học (khungTN, src/mon-tot-nghiep.js).
    Chạy: CORE=core-ly.js node tools/kiem-tra-tot-nghiep-mon.js [số mã đề mỗi độ khó, mặc định 150]   (sau src/build.sh)
    Mỗi đề: 18 + 4 + 6 câu, 10 điểm, đúng chủ đề từng câu, đáp số Phần III vừa 4 ô, không hai câu cùng bài toán gốc, không có câu Đúng – Sai chỉ gồm phát biểu lí thuyết rời,
    tỉ lệ mức độ khớp gợi ý trên trang (hintTN), cùng mã ra cùng đề. In thêm: tỉ lệ lệnh hỏi theo lớp, số dạng khác nhau đã dùng. */
 const fs=require('fs'),vm=require('vm'),path=require('path'),CORE=process.env.CORE||'core-ly.js',N=+process.argv[2]||150;
 const c={console};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',CORE),'utf8')+'\n;Object.assign(this,{T,BLUEPRINT,STRUCTS,buildExam,fmtAns,lvPts,matrixOf,examFP});',c);
-const ghep=fs.readFileSync(path.join(__dirname,CORE==='core-hoa.js'?'ghep-hoa.js':'ghep-ly.js'),'utf8').match(/hintTN:(\{.*\}),/);if(!ghep)throw new Error('không thấy hintTN');
+const ghep=fs.readFileSync(path.join(__dirname,CORE.replace('core-','ghep-')),'utf8').match(/hintTN:(\{.*\}),/);if(!ghep)throw new Error('không thấy hintTN');
 const HINT=vm.runInNewContext('('+ghep[1].replace(/\\\\/g,'\\')+')'),muc=(t,l)=>+((t.match(new RegExp(`(?:^|[\\s·:])${l}\\s(\\d+)%`))||[])[1]||0);
 const bp=c.BLUEPRINT['12tn'],loi=[];let n=0;
 for(const diff of ['co_ban','chuan','nang_cao']){const lop={},dang=new Set(),tb={NB:0,TH:0,VD:0,VDC:0};let lenh=0;

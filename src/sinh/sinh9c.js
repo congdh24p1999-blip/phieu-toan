@@ -7,12 +7,12 @@ LY_G=9;
 {
 /* ---------------- Bài 36. Khái quát về di truyền học ---------------- */
 PL(36,'zp',['NB','TH'],{n:'Kiểu gene',p:'là của cơ thể thuần chủng về cả hai cặp gene',kp:'<b>không</b> phải là của cơ thể thuần chủng về cả hai cặp gene',g:'Cơ thể thuần chủng có kiểu gene đồng hợp về tất cả các cặp gene đang xét'},['<i>AABB</i>','<i>AAbb</i>','<i>aaBB</i>','<i>aabb</i>'],['<i>AaBb</i>','<i>AABb</i>','<i>AaBB</i>','<i>Aabb</i>','<i>aaBb</i>']);
-DT(36,{zd:['TH','Ở đậu hà lan, allele A quy định thân cao, allele a quy định thân thấp; A trội hoàn toàn so với a. Có ba cây mang kiểu gene lần lượt là AA, Aa, aa.',[
+DT(36,{zd:['TH','Ở đậu Hà Lan, allele A quy định thân cao, allele a quy định thân thấp; A trội hoàn toàn so với a. Có ba cây mang kiểu gene lần lượt là AA, Aa, aa.',[
   ['Cây AA và cây Aa có cùng kiểu hình.','Cây AA và cây Aa có kiểu hình khác nhau.','A trội hoàn toàn nên cả hai đều thân cao.'],
   ['Cây aa có thân thấp.','Cây aa có thân cao.','Allele lặn chỉ biểu hiện khi ở trạng thái đồng hợp.'],
   ['Có hai cây thuần chủng.','Cả ba cây đều thuần chủng.','Cây AA và cây aa có kiểu gene đồng hợp.'],
   ['Cây Aa tạo ra hai loại giao tử là A và a.','Cây Aa chỉ tạo ra một loại giao tử là Aa.','Mỗi giao tử chỉ nhận một allele của cặp.']]]});
-TU(36,{zt:['TH','Trong một gia đình, bố mẹ đều có da ngăm, người con thứ nhất có da ngăm, người con thứ hai có da trắng hơn bố mẹ.',[
+CTL(36,{zt:['TH','Trong một gia đình, bố mẹ đều có da ngăm, người con thứ nhất có da ngăm, người con thứ hai có da trắng hơn bố mẹ.',[
   ['Đặc điểm nào ở trên thể hiện hiện tượng di truyền, đặc điểm nào thể hiện hiện tượng biến dị?',[['Con thứ nhất có da ngăm giống bố mẹ: hiện tượng di truyền.',.25],['Con thứ hai có da trắng hơn, khác bố mẹ: hiện tượng biến dị.',.25]]],
   ['Phân biệt kiểu gene và kiểu hình.',[['Kiểu gene là tổ hợp các gene trong tế bào của cơ thể.',.25],['Kiểu hình là tổ hợp các tính trạng của cơ thể biểu hiện ra bên ngoài.',.25]]]]]});
 /* ---------------- Bài 40. Dịch mã ---------------- */
@@ -33,7 +33,7 @@ DT(41,{zd:['VD','Đoạn mạch của gene bình thường có trình tự 5′�
   ['Số nucleotide của gene không thay đổi.','Số nucleotide của gene giảm đi 2.','Thay thế không làm thay đổi tổng số nucleotide.'],
   ['Số liên kết hydrogen của gene giảm 1.','Số liên kết hydrogen của gene tăng 1.','Cặp C – G (3 liên kết) được thay bằng cặp T – A (2 liên kết).'],
   ['Đột biến này có thể làm thay đổi một amino acid trong chuỗi polypeptide.','Đột biến này chắc chắn làm thay đổi tất cả amino acid trong chuỗi polypeptide.','Chỉ một bộ ba bị thay đổi.']]]});
-TU(41,{zt:['VD','Một gene có 1 500 cặp nucleotide bị đột biến điểm. Gene sau đột biến có 1 499 cặp nucleotide.',[
+CTL(41,{zt:['VD','Một gene có 1 500 cặp nucleotide bị đột biến điểm. Gene sau đột biến có 1 499 cặp nucleotide.',[
   ['Đây là dạng đột biến nào? Tổng số nucleotide của gene sau đột biến là bao nhiêu?',[['Mất một cặp nucleotide.',.25],['Tổng số nucleotide: 1 499 · 2 = 2 998.',.25]]],
   ['Vì sao đột biến này thường gây hậu quả lớn hơn đột biến thay thế một cặp nucleotide?',[['Mất một cặp nucleotide làm khung đọc các bộ ba thay đổi từ vị trí đột biến trở đi.',.25],['Nhiều amino acid trong protein bị thay đổi, còn đột biến thay thế thường chỉ ảnh hưởng một bộ ba.',.25]]]]]});
 /* ---------------- Bài 42. Nhiễm sắc thể ---------------- */
@@ -72,7 +72,7 @@ DT(45,{zd:['VD','Ở cà chua, thân cao (A) trội so với thân thấp (a), q
   ['Kết quả phù hợp với trường hợp hai cặp gene liên kết với nhau.','Kết quả phù hợp với trường hợp hai cặp gene phân li độc lập.','Phân li độc lập sẽ cho bốn loại kiểu hình.'],
   ['Cây X tạo ra hai loại giao tử.','Cây X tạo ra bốn loại giao tử.','Đời con chỉ có hai loại kiểu hình trong phép lai phân tích.'],
   ['Ở cây X, allele A và allele B cùng nằm trên một nhiễm sắc thể.','Ở cây X, allele A và allele b cùng nằm trên một nhiễm sắc thể.','Đời con có cây cao, đỏ và cây thấp, vàng nên A đi cùng B, a đi cùng b.']]]});
-TU(45,{zt:['TH','Morgan đã chọn ruồi giấm làm đối tượng nghiên cứu di truyền.',[
+CTL(45,{zt:['TH','Morgan đã chọn ruồi giấm làm đối tượng nghiên cứu di truyền.',[
   ['Nêu hai đặc điểm của ruồi giấm thuận lợi cho nghiên cứu di truyền.',[['Dễ nuôi trong ống nghiệm, vòng đời ngắn.',.25],['Đẻ nhiều, có nhiều biến dị dễ quan sát (hoặc số lượng nhiễm sắc thể ít).',.25]]],
   ['Di truyền liên kết là gì? Nêu một ứng dụng trong chọn giống.',[['Là hiện tượng các gene cùng nằm trên một nhiễm sắc thể có xu hướng di truyền cùng nhau.',.25],['Chọn được những nhóm tính trạng tốt luôn đi kèm với nhau.',.25]]]]]});
 /* ---------------- Bài 46. Đột biến nhiễm sắc thể ---------------- */
@@ -106,7 +106,7 @@ DT(48,{zd:['TH','Quy trình tạo vi khuẩn sản xuất insulin người: (1) 
   ['DNA tái tổ hợp gồm DNA của người và DNA của vi khuẩn.','DNA tái tổ hợp chỉ gồm DNA của người.','Gene insulin của người được nối với plasmid của vi khuẩn.'],
   ['Vi khuẩn nhận gene insulin có thể tổng hợp insulin người.','Vi khuẩn nhận gene insulin không thể tổng hợp protein của người.','Các sinh vật dùng chung mã di truyền nên gene người hoạt động được trong vi khuẩn.'],
   ['Insulin thu được dùng để điều trị bệnh tiểu đường.','Insulin thu được dùng để điều trị bệnh bạch tạng.','Insulin làm giảm lượng đường trong máu.']]]});
-TU(48,{zt:['TH','Công nghệ di truyền được ứng dụng trong nhiều lĩnh vực.',[
+CTL(48,{zt:['TH','Công nghệ di truyền được ứng dụng trong nhiều lĩnh vực.',[
   ['Nêu một ứng dụng trong y tế và một ứng dụng trong pháp y.',[['Y tế: sản xuất insulin, vaccine tái tổ hợp, chẩn đoán bệnh di truyền…',.25],['Pháp y: phân tích DNA để xác định huyết thống, truy tìm tội phạm…',.25]]],
   ['Vì sao cần đánh giá an toàn trước khi trồng đại trà cây biến đổi gene?',[['Gene chuyển có thể phát tán sang cây họ hàng, ảnh hưởng đến đa dạng sinh học.',.25],['Cần kiểm tra ảnh hưởng đến sức khoẻ người sử dụng và các sinh vật khác.',.25]]]]]});
 /* ---------------- Bài 49. Tiến hoá và các hình thức chọn lọc ---------------- */
@@ -142,7 +142,7 @@ DT(50,{zd:['VD','Một quần thể bọ cánh cứng sống trên nền đất 
   ['Allele quy định màu nâu có tần số tăng lên.','Allele quy định màu nâu có tần số giảm đi.','Con màu nâu sống sót và sinh sản nhiều hơn.'],
   ['Theo Darwin, các biến dị màu sắc đã có trước khi chọn lọc tác động.','Theo Darwin, con màu xanh tự đổi sang màu nâu để lẩn trốn.','Biến dị phát sinh vô hướng, không theo nhu cầu của sinh vật.'],
   ['Nếu nền đất phủ đầy cỏ xanh, con màu xanh có thể trở nên có lợi.','Dù môi trường thay đổi, con màu nâu luôn có lợi nhất.','Đặc điểm thích nghi chỉ hợp lí trong môi trường nhất định.']]]});
-TU(50,{zt:['TH','Thuyết tiến hoá tổng hợp hiện đại giải thích sự tiến hoá của sinh vật dựa trên quần thể.',[
+CTL(50,{zt:['TH','Thuyết tiến hoá tổng hợp hiện đại giải thích sự tiến hoá của sinh vật dựa trên quần thể.',[
   ['Kể tên bốn nhân tố tiến hoá.',[['Kể đúng hai nhân tố, ví dụ: đột biến, di – nhập gene.',.25],['Kể đúng thêm hai nhân tố, ví dụ: chọn lọc tự nhiên, yếu tố ngẫu nhiên (hoặc giao phối không ngẫu nhiên).',.25]]],
   ['Phân biệt tiến hoá nhỏ và tiến hoá lớn.',[['Tiến hoá nhỏ: biến đổi tần số allele, thành phần kiểu gene của quần thể, dẫn đến hình thành loài mới.',.25],['Tiến hoá lớn: hình thành các đơn vị phân loại trên loài như chi, họ, bộ.',.25]]]]]});
 /* ---------------- Bài 51. Sự phát sinh, phát triển sự sống ---------------- */

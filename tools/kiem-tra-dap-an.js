@@ -74,7 +74,7 @@ for(const kind of ['nlc','ds','tln'])for(const id in T[kind]){const t=T[kind][id
     /* 3 */ if(hidden.length){const V=vis.map(x=>plain(x)).join(' ¦ ');const h=hidden.filter(x=>!exact.has(x)&&shows(V,x));if(h.length)bad(id,'số bị làm tròn hiện trong đề/đáp án: '+h[0],V.slice(0,200))}
     if(kind==='nlc'){
       /* 1 */ if(!SAME_VALUE_OK.has(id)){const ps=q.opts.map(o=>plain(o,true).match(/^([a-zA-Z]\s*=\s*)/));const pre=ps.every(m=>m&&m[1]===ps[0][1])?ps[0][1]:'';
-        const v=q.opts.map(o=>optVal(o,pre));
+        /* Sinh học: 3 : 3 : 1 : 1 là tỉ lệ kiểu hình, không phải phép chia */ const TL=/sinh|khtn/.test(process.env.CORE||''),v=q.opts.map(o=>TL&&/^\s*\d+(\s*:\s*\d+){2,}\s*\.?$/.test(plain(o))?NaN:optVal(o,pre));
         if(Number.isFinite(v[q.ans])&&v.some((x,j)=>j!==q.ans&&Number.isFinite(x)&&same(x,v[q.ans])))bad(id,'phương án nhiễu cùng giá trị với đáp án',stem.slice(0,120)+' || '+q.opts.map((o,j)=>(j===q.ans?'*':'')+plain(o)).join(' | '))}
       /* 2 */ q.opts.forEach((o,j)=>{const k2=key+'\u0002'+plain(o),v=j===q.ans;if(seen.has(k2)&&seen.get(k2)!==v)bad(id,'cùng đề, cùng phương án mà lúc đúng lúc sai',stem.slice(0,150)+' || '+plain(o));seen.set(k2,v)});
     }else if(kind==='ds'){

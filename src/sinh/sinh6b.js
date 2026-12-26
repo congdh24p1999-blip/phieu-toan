@@ -24,7 +24,7 @@ CH(25,{
     ['Lúa có tên khoa học <i>Oryza sativa</i>. Trong tên này, từ <i>sativa</i> chỉ','tên loài',['tên chi (giống)','tên họ','tên bộ'],'Từ thứ hai là tên loài.'],
     ['Hai loài <i>Panthera tigris</i> (hổ) và <i>Panthera leo</i> (sư tử) có tên khoa học cho biết chúng','cùng chi (giống)',['cùng loài','khác ngành','khác giới'],'Hai tên có cùng từ đầu là <i>Panthera</i> nên cùng chi.']]]
 });
-TU(25,{g5:['TH','Thế giới sinh vật được chia thành năm giới.',[
+CTL(25,{g5:['TH','Thế giới sinh vật được chia thành năm giới.',[
   ['Kể tên năm giới sinh vật.',[['Giới Khởi sinh, giới Nguyên sinh, giới Nấm.',.25],['Giới Thực vật, giới Động vật.',.25]]],
   ['Xếp các sinh vật sau vào các giới tương ứng: vi khuẩn lactic, nấm mốc, cây xoài, con chim sẻ.',[['Vi khuẩn lactic: giới Khởi sinh; nấm mốc: giới Nấm.',.25],['Cây xoài: giới Thực vật; con chim sẻ: giới Động vật.',.25]]]]]});
 /* ---------------- Bài 26. Khoá lưỡng phân ---------------- */
@@ -42,7 +42,7 @@ NX(26,{
 });
 }
 BT(26,{buoc:['VD',r=>{const n=r.int(4,9);return{d:`Dùng khoá lưỡng phân để phân biệt ${n} loài sinh vật, mỗi bước tách một nhóm thành hai nhóm cho đến khi mỗi nhóm chỉ còn một loài.`,h:'tổng số lần tách cần thực hiện',a:n-1,u:'',w:[n,2*n,n+1],s:`Mỗi lần tách làm số nhóm tăng thêm 1. Từ 1 nhóm thành ${n} nhóm cần ${n} − 1 = ${n-1} lần tách.`}}]});
-TU(26,{xd:['VD','Cho các con vật: cá chép, chim bồ câu, con mèo, con giun đất.',[
+CTL(26,{xd:['VD','Cho các con vật: cá chép, chim bồ câu, con mèo, con giun đất.',[
   ['Nêu nguyên tắc xây dựng khoá lưỡng phân.',[['Từ tập hợp ban đầu, mỗi lần tách thành hai nhóm có đặc điểm đối lập nhau, cho đến khi mỗi nhóm chỉ còn một sinh vật.',.25]]],
   ['Xây dựng một khoá lưỡng phân để phân loại bốn con vật trên.',[['Bước 1: Có chân (chim bồ câu, mèo) – Không có chân (cá chép, giun đất).',.25],['Bước 2: Trong nhóm có chân: có cánh – chim bồ câu; không có cánh – mèo.',.25],['Bước 3: Trong nhóm không có chân: có vây – cá chép; không có vây – giun đất. (Chọn đặc điểm khác hợp lí vẫn cho điểm.)',.25]]]]]});
 /* ---------------- Bài 27. Vi khuẩn ---------------- */
@@ -68,7 +68,7 @@ DT(27,{ks:['VD','Bạn Hà bị viêm họng do vi khuẩn. Bác sĩ kê thuốc
   ['Ngừng thuốc quá sớm có thể tạo điều kiện cho vi khuẩn kháng thuốc phát triển.','Ngừng thuốc quá sớm giúp cơ thể tránh được mọi vi khuẩn kháng thuốc.','Vi khuẩn còn sót lại dễ trở nên kháng thuốc.'],
   ['Thuốc kháng sinh này không có tác dụng với bệnh cúm do virus.','Thuốc kháng sinh này chữa được cả bệnh cúm do virus.','Kháng sinh chỉ tác dụng với vi khuẩn.'],
   ['Hà không nên đưa thuốc của mình cho bạn khác uống.','Bạn nào đau họng cũng nên uống chung thuốc kháng sinh của Hà.','Kháng sinh phải dùng theo chỉ định của bác sĩ.']]]});
-TU(27,{vt:['VD','Vi khuẩn vừa có lợi vừa có hại đối với con người.',[
+CTL(27,{vt:['VD','Vi khuẩn vừa có lợi vừa có hại đối với con người.',[
   ['Nêu hai lợi ích và hai tác hại của vi khuẩn.',[['Lợi ích: phân giải xác sinh vật; lên men làm sữa chua, muối dưa…',.25],['Tác hại: gây bệnh cho người, vật nuôi, cây trồng; làm hỏng thực phẩm…',.25]]],
   ['Nêu hai biện pháp phòng bệnh do vi khuẩn gây ra.',[['Giữ vệ sinh cá nhân, rửa tay bằng xà phòng, ăn chín, uống sôi.',.25],['Vệ sinh môi trường, tiêm vaccine, dùng kháng sinh đúng cách.',.25]]]]]});
 /* ---------------- Bài 28. Thực hành: Làm sữa chua và quan sát vi khuẩn ---------------- */
@@ -82,7 +82,7 @@ HD(28,{
   vi:['TH','Sữa chua có vị chua là do vi khuẩn lactic tạo ra chất nào sau đây?','Lactic acid.',['Muối ăn.','Khí oxygen.','Tinh bột.'],'Vi khuẩn lactic chuyển đường thành lactic acid.'],
   qs:['TH','Để quan sát vi khuẩn trong sữa chua, cần dùng','kính hiển vi có độ phóng đại lớn.',['kính lúp cầm tay.','mắt thường.','ống nhòm.'],'Vi khuẩn rất nhỏ nên phải quan sát bằng kính hiển vi có độ phóng đại lớn.']
 });
-TU(28,{lsc:['VD','Khi làm sữa chua, một nhóm học sinh cho sữa chua mồi vào ngay khi sữa vừa đun sôi. Sau 12 giờ ủ, sữa không đông.',[
+CTL(28,{lsc:['VD','Khi làm sữa chua, một nhóm học sinh cho sữa chua mồi vào ngay khi sữa vừa đun sôi. Sau 12 giờ ủ, sữa không đông.',[
   ['Giải thích vì sao sữa không đông.',[['Nước quá nóng làm vi khuẩn lactic bị chết.',.25],['Không có vi khuẩn lactic lên men nên sữa không chuyển thành sữa chua.',.25]]],
   ['Nhóm cần sửa bước làm như thế nào?',[['Để sữa nguội đến khoảng 50 °C rồi mới cho sữa chua mồi vào.',.25],['Ủ ấm hỗn hợp từ 10 đến 12 giờ rồi bảo quản trong ngăn mát tủ lạnh.',.25]]]]]});
 /* ---------------- Bài 29. Virus ---------------- */
@@ -109,7 +109,7 @@ DT(29,{dich:['VD','Ở một lớp học có 3 bạn bị cúm. Cô giáo nhắc
   ['Đeo khẩu trang giúp hạn chế virus lây qua giọt bắn.','Đeo khẩu trang giúp tiêu diệt virus trong cơ thể.','Khẩu trang ngăn giọt bắn chứa virus.'],
   ['Vaccine giúp cơ thể chủ động phòng bệnh.','Vaccine là thuốc chữa khỏi bệnh cúm ngay lập tức.','Vaccine dùng để phòng bệnh, tiêm khi chưa mắc bệnh.'],
   ['Các bạn bị cúm nên nghỉ học để tránh lây cho người khác.','Các bạn bị cúm nên dùng chung cốc nước với bạn khác.','Hạn chế tiếp xúc giúp ngăn bệnh lây lan.']]]});
-TU(29,{ssv:['VDC','Bệnh lao do vi khuẩn gây ra, bệnh cúm do virus gây ra.',[
+CTL(29,{ssv:['VDC','Bệnh lao do vi khuẩn gây ra, bệnh cúm do virus gây ra.',[
   ['Nêu hai điểm khác nhau giữa vi khuẩn và virus.',[['Vi khuẩn có cấu tạo tế bào (nhân sơ); virus chưa có cấu tạo tế bào.',.25],['Nhiều vi khuẩn sống tự do; virus chỉ nhân lên được trong tế bào vật chủ. (Hoặc: virus nhỏ hơn vi khuẩn rất nhiều.)',.25]]],
   ['Vì sao thuốc kháng sinh dùng được để điều trị bệnh lao mà không dùng để điều trị bệnh cúm?',[['Kháng sinh tác động lên tế bào vi khuẩn nên trị được bệnh lao.',.25],['Virus không có cấu tạo tế bào nên kháng sinh không có tác dụng.',.25]]]]],
   ph:['TH','Bệnh sốt xuất huyết do virus Dengue gây ra, lây truyền qua muỗi vằn.',[
@@ -140,7 +140,7 @@ DT(30,{sr:['VD','Ở một xã miền núi, số người mắc bệnh sốt ré
   ['Muỗi Anophen là vật truyền bệnh sốt rét.','Ruồi nhà là vật truyền bệnh sốt rét.','Muỗi Anophen hút máu và truyền trùng sốt rét.'],
   ['Khơi thông cống rãnh làm giảm nơi sinh sản của muỗi.','Khơi thông cống rãnh làm muỗi sinh sản nhiều hơn.','Muỗi đẻ trứng ở nơi nước đọng.'],
   ['Ngủ màn giúp phòng bệnh sốt rét.','Ngủ màn không có tác dụng phòng bệnh sốt rét.','Màn ngăn muỗi đốt.']]]});
-TU(30,{pb:['VD','Bệnh sốt rét và bệnh kiết lị đều do nguyên sinh vật gây ra.',[
+CTL(30,{pb:['VD','Bệnh sốt rét và bệnh kiết lị đều do nguyên sinh vật gây ra.',[
   ['Nêu con đường lây nhiễm của mỗi bệnh.',[['Bệnh sốt rét: lây qua vết đốt của muỗi Anophen.',.25],['Bệnh kiết lị: lây qua đường ăn uống (thức ăn, nước uống nhiễm trùng kiết lị).',.25]]],
   ['Nêu biện pháp phòng tránh mỗi bệnh.',[['Phòng sốt rét: diệt muỗi, diệt loăng quăng, ngủ màn, vệ sinh môi trường.',.25],['Phòng kiết lị: ăn chín, uống sôi, rửa tay sạch, vệ sinh thực phẩm.',.25]]]]]});
 /* ---------------- Bài 31. Thực hành: Quan sát nguyên sinh vật ---------------- */
@@ -177,7 +177,7 @@ DT(32,{mr:['VD','Nhà bạn Nam trồng nấm rơm trên các luống rơm ẩm 
   ['Nấm rơm không cần ánh sáng để quang hợp vì không có diệp lục.','Cần chiếu nắng mạnh để nấm rơm quang hợp.','Nấm sống dị dưỡng.'],
   ['Tưới nước nhằm tạo độ ẩm thích hợp cho nấm phát triển.','Tưới nước để hạn chế nấm rơm phát triển.','Nấm phát triển tốt ở nơi ẩm.'],
   ['Nấm rơm là cơ thể đa bào.','Nấm rơm là cơ thể đơn bào.','Phần mũ nấm nhìn thấy gồm rất nhiều tế bào.']]]});
-TU(32,{pn:['VD','Vào mùa mưa ẩm, tường nhà, quần áo và thực phẩm hay bị mốc; nhiều người cũng dễ mắc bệnh nấm da.',[
+CTL(32,{pn:['VD','Vào mùa mưa ẩm, tường nhà, quần áo và thực phẩm hay bị mốc; nhiều người cũng dễ mắc bệnh nấm da.',[
   ['Giải thích vì sao mùa mưa ẩm dễ bị nấm mốc.',[['Nấm phát triển mạnh khi có độ ẩm cao, nhiệt độ ấm.',.25],['Bào tử nấm có sẵn trong không khí, gặp điều kiện thuận lợi sẽ nảy mầm và phát triển.',.25]]],
   ['Nêu hai biện pháp phòng bệnh nấm da.',[['Giữ cơ thể sạch sẽ, khô ráo; quần áo giặt sạch, phơi nắng.',.25],['Không dùng chung khăn, quần áo với người bệnh; hạn chế tiếp xúc với nguồn bệnh.',.25]]]]]});
 /* ---------------- Bài 33. Thực hành: Quan sát các loại nấm ---------------- */
@@ -189,10 +189,10 @@ KP(33,'th','TH','thực hành quan sát nấm',[
   ['Có thể tạo mẫu nấm mốc bằng cách để bánh mì ẩm vài ngày.','Có thể tạo mẫu nấm mốc bằng cách sấy khô bánh mì.','Nấm mốc mọc ở nơi ẩm.']]);
 HD(33,{bp:['NB','Phần sợi nấm mọc sâu trong rơm, giúp nấm rơm hút chất dinh dưỡng được gọi là','sợi nấm.',['mũ nấm.','lá nấm.','hoa nấm.'],'Hệ sợi nấm hút nước và chất dinh dưỡng.']});
 /* ---------------- Tự luận cho bài thực hành (để phạm vi một bài vẫn đủ loại câu) ---------------- */
-TU(31,{tl:['TH','Một nhóm học sinh dùng kính hiển vi quan sát trùng giày trong giọt nước nuôi cấy từ rơm.',[
+CTL(31,{tl:['TH','Một nhóm học sinh dùng kính hiển vi quan sát trùng giày trong giọt nước nuôi cấy từ rơm.',[
   ['Nêu các bước chính để làm tiêu bản và quan sát.',[['Nhỏ một giọt nước nuôi cấy lên lam kính, đậy lamen, thấm bớt nước thừa.',.25],['Đặt lên bàn kính, quan sát ở vật kính 10x rồi chuyển sang 40x.',.25]]],
   ['Trùng giày di chuyển rất nhanh nên khó quan sát. Nêu một cách khắc phục và giải thích.',[['Đặt vài sợi bông lên lam kính trước khi nhỏ giọt nước.',.25],['Các sợi bông cản đường, làm trùng giày di chuyển chậm lại.',.25]]]]]});
-TU(33,{tl:['TH','Một nhóm học sinh quan sát nấm mốc mọc trên bánh mì để lâu ngày và quan sát nấm rơm.',[
+CTL(33,{tl:['TH','Một nhóm học sinh quan sát nấm mốc mọc trên bánh mì để lâu ngày và quan sát nấm rơm.',[
   ['Vì sao phải đeo khẩu trang, găng tay khi làm việc với mẫu nấm mốc?',[['Bào tử nấm mốc rất nhỏ, dễ phát tán trong không khí.',.25],['Hít phải hoặc để dính vào da có thể gây dị ứng, gây bệnh.',.25]]],
   ['Kể tên hai bộ phận quan sát được ở nấm rơm và cho biết nấm rơm là nấm đơn bào hay đa bào.',[['Hai trong các bộ phận: mũ nấm, cuống nấm, phiến nấm, bao gốc, sợi nấm.',.25],['Nấm rơm là nấm đa bào.',.25]]]]]});
 }
