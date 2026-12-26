@@ -193,8 +193,8 @@ TL12b('tl12-19-total',6,'VD','b',[19],r=>{
   return{kind:'tl',title:'Công thức xác suất toàn phần và công thức Bayes',parts:[
     {pts:.5,html:`Tại một nhà máy, tỉ lệ linh kiện đạt tiêu chuẩn là ${fmt(a*100)}%. Linh kiện đạt tiêu chuẩn được đóng dấu OTK với xác suất ${fmt(ok1)}; linh kiện không đạt tiêu chuẩn thì không được đóng dấu OTK với xác suất ${fmt(ok2)}. Chọn ngẫu nhiên một linh kiện. Tính xác suất linh kiện đó được đóng dấu OTK.`},
     {pts:.5,html:`Biết linh kiện được chọn có dấu OTK, tính xác suất linh kiện đó đạt tiêu chuẩn (làm tròn đến hàng phần nghìn).`}],
-    sol:[ptxt([[`A: “đạt tiêu chuẩn”, B: “được đóng dấu OTK”. P(A) = ${fmt(a)}, P(B | A) = ${fmt(ok1)}, P(B | ${Ab}) = 1 − ${fmt(ok2)} = ${fmt(Math.round((1-ok2)*100)/100)}.`,.25],[`P(B) = ${fmt(a)}·${fmt(ok1)} + ${fmt(Math.round((1-a)*10)/10)}·${fmt(Math.round((1-ok2)*100)/100)} = ${fmt(p4)}.`,.25]]),
-      ptxt([[`Theo công thức Bayes: P(A | B) = ${fr('P(A)·P(B | A)','P(B)')}.`,.25],[`= ${fr(`${fmt(a)}·${fmt(ok1)}`,fmt(p4))} ≈ ${fmt(Math.round(post*1000)/1000)}.`,.25]])],
+    sol:[ptxt([[`A: “đạt tiêu chuẩn”, B: “được đóng dấu OTK”. P(A) = ${fmt(a)}, P(B | A) = ${fmt(ok1)}, P(B | ${Ab}) = 1 − ${fmt(ok2)} = ${fmt(Math.round((1-ok2)*100)/100)}.`,.25],[`P(B) = ${fmt(a)}·${fmt(ok1)} + ${fmt(Math.round((1-a)*10)/10)}·${fmt(Math.round((1-ok2)*100)/100)} = ${pct(p4)}.`,.25]]),
+      ptxt([[`Theo công thức Bayes: P(A | B) = ${fr('P(A)·P(B | A)','P(B)')}.`,.25],[`= ${fr(`${fmt(a)}·${fmt(ok1)}`,pct(p4))} ≈ ${fmtAns(Math.round(post*1000)/1000)}.`,.25]])],
     chk:()=>Math.abs(pB-p4)<1e-9&&q>0};
 });
 TL12b('tl12-19-bayes',6,'VDC','b',[19],r=>{
