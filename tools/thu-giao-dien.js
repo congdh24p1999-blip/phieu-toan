@@ -159,8 +159,17 @@ async function word(pg,id,label){
         await q.goto('about:blank');await q.goto(u+'#lop-9');await can('link #lop-9','lop-9|9|false');
         await q.evaluate(()=>{location.hash='#lop-12'});await q.waitForTimeout(50);await can('đổi sang #lop-12','lop-12|12|false');
         await q.goto('about:blank');await q.goto(u+'#cau-truc');await can('link #cau-truc','||true')}
+      /* trang bán phiếu: chọn bộ nào chỉ hiện bộ đó, link #toan-9 và link cũ #gia mở thẳng bộ Toán 9, lời nhắn mua đổi theo bộ, đếm nút Zalo đúng bộ */
+      {const u='file://'+path.join(ROOT,'ban-phieu.html'),can=async(ten,w)=>{const r=await q.evaluate(()=>[...document.querySelectorAll('.lop')].filter(x=>x.offsetHeight).map(x=>x.id).join()+'|'+document.querySelector('#chonBo').value+'|'+document.querySelector('#loiNhan').textContent);if(r!==w)fail(`ban-phieu.html, ${ten}: ${r}, cần ${w}`)};
+        const m9='toan-9|toan-9|“Mua bộ phiếu Toán 9 ôn vào 10”',m7='toan-7|toan-7|“Mua bộ phiếu Toán 7 học kỳ II”';
+        await q.goto('about:blank');await q.goto(u);await can('mới mở','||“Mua bộ phiếu Toán 9 ôn vào 10”');if(await q.locator('.lop').count()!==7||!await q.isVisible('#cach-mua'))fail('ban-phieu.html: thiếu bộ phiếu hoặc phần Cách mua');
+        await q.selectOption('#chonBo','toan-7');await can('chọn Toán 7',m7);if(!q.url().endsWith('#toan-7'))fail('ban-phieu.html: địa chỉ không đổi theo bộ');await q.reload();await can('tải lại',m7);
+        const ev=await q.evaluate(()=>{const o=[];window.goatcounter.count=x=>o.push(x.path);addEventListener('click',e=>e.preventDefault());for(const s of ['#toan-7','#cach-mua','#tang-phieu'])document.querySelector(s+' a[href^="https://zalo.me/"]').click();return o.join()});if(ev!=='nhan-zalo/toan-7,nhan-zalo/cach-mua,nhan-zalo/tang-phieu')fail('ban-phieu.html: đếm nút Zalo ra '+ev);
+        for(const h of ['#toan-9','#gia']){await q.goto('about:blank');await q.goto(u+h);await can('link '+h,m9)}
+        await q.evaluate(()=>{location.hash='#toan-7'});await q.waitForTimeout(50);await can('đổi sang #toan-7',m7)}
       await c.close();
       const k=await br.newContext({javaScriptEnabled:false}),n=await k.newPage();for(const f of ['de-on-hk1.html','de-on-hk2.html']){await n.goto('file://'+path.join(ROOT,f));if(!await n.locator('#lop-1').isVisible()||!await n.locator('#lop-12').isVisible()||await n.locator('#chonLop').isVisible())fail(`${f}: tắt JavaScript phải hiện đủ các lớp`)}
+      await n.goto('file://'+path.join(ROOT,'ban-phieu.html'));if(!await n.locator('#toan-6').isVisible()||!await n.locator('#toan-12').isVisible()||await n.locator('#chonBo').isVisible())fail('ban-phieu.html: tắt JavaScript phải hiện đủ các bộ');
       await k.close()}
   }
 

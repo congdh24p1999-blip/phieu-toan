@@ -23,6 +23,8 @@ Lớp 10 – 12 của hai bộ học kì I, học kì II (26/12/2026): đề gi�
 
 Hai trang đề ôn học kì chỉ hiện đề của lớp đang chọn ở ô “Chọn lớp” (`chon_lop`, `LOP_JS`, `LOP_CSS` trong `sitegen.py`); link `#lop-9` mở thẳng lớp 9, `#cau-truc` mở phần cấu trúc đề. HTML vẫn chứa đủ 12 lớp, tắt JavaScript thì hiện hết.
 
+Trang bán phiếu làm cùng kiểu: ô “Chọn bộ phiếu” chỉ hiện bộ đang chọn. Dữ liệu từng bộ nằm trong `BAN_BO` (`sitegen.py`), khung một bộ dựng ở `_bo_sec`; link `#toan-9` (và link cũ `#gia`) mở thẳng bộ Toán 9, `#cach-mua` tới phần Cách mua.
+
 ## Đề đọc ngay trên trang (`de-xem/`)
 
 Mười hai trang `de-thi-hoc-ki-2-toan-<lớp>.html` (mỗi lớp một trang, cho người tìm trên Google), mục “Đọc ngay” ở `de-on-tn.html`, `de-on-vao-10.html` do `sitegen.py` dựng (`de_xem`, `_hk2_lop`) từ `de-xem/<bộ>.json`. Dữ liệu do `node ../tools/xuat-de-xem.js [bộ,...]` xuất: lấy một đề mức Chuẩn trong bộ đề tải sẵn, in lại rồi so từng chữ với file PDF đang đăng, không khớp thì không ghi. **Xuất lại hoặc sửa một bộ đề PDF thì chạy lại công cụ này cho bộ đó.** Kiểm tra: `node ../tools/thu-de-doc.js`.
