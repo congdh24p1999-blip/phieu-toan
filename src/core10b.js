@@ -397,7 +397,7 @@ TLN10('t10-11-dot',4,'TH',[11],r=>{
   for(;;){const [A,B,C]=ptsR(r,3,-5,5),ab=[B[0]-A[0],B[1]-A[1]],ac=[C[0]-A[0],C[1]-A[1]];if(ab[0]*ac[1]===ab[1]*ac[0])continue;const ask=r.chance(.5);
     if(ask){const d=ab[0]*ac[0]+ab[1]*ac[1];return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho ba điểm ${PT('A',A)}, ${PT('B',B)}, ${PT('C',C)}. Tính tích vô hướng ${Vv('AB')} · ${Vv('AC')}.`,ans:d,unit:'',sol:`${Vv('AB')} = ${cV(ab)}, ${Vv('AC')} = ${cV(ac)}; ${Vv('AB')} · ${Vv('AC')} = ${sg(d)}.`,chk:()=>true}}
     const c=(ab[0]*ac[0]+ab[1]*ac[1])/Math.sqrt((ab[0]**2+ab[1]**2)*(ac[0]**2+ac[1]**2)),deg=Math.acos(c)/RAD10,v=Math.round(deg);if(Math.abs(deg-v)>.45&&Math.abs(deg-v)<.55)continue;
-    return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho ba điểm ${PT('A',A)}, ${PT('B',B)}, ${PT('C',C)}. Tính số đo góc ${I('BAC')} (đơn vị: độ, làm tròn kết quả đến hàng đơn vị).`,ans:v,unit:'°',sol:`${Vv('AB')} = ${cV(ab)}, ${Vv('AC')} = ${cV(ac)}; cos BAC = ${fr(`${Vv('AB')} · ${Vv('AC')}`,`AB · AC`)} ≈ ${fmt(Math.round(c*1000)/1000)} ⇒ góc BAC ≈ ${v}°.`,chk:()=>true}}
+    return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho ba điểm ${PT('A',A)}, ${PT('B',B)}, ${PT('C',C)}. Tính số đo góc ${I('BAC')} (đơn vị: độ, làm tròn kết quả đến hàng đơn vị).`,ans:v,unit:'°',sol:`${Vv('AB')} = ${cV(ab)}, ${Vv('AC')} = ${cV(ac)}; cos BAC = ${fr(`${Vv('AB')} · ${Vv('AC')}`,`AB · AC`)} ≈ ${fmtAns(Math.round(c*1000)/1000)} ⇒ góc BAC ≈ ${v}°.`,chk:()=>true}}
 });
 TL10('tl10-10-coord',4,'TH','b',[10,11],r=>{
   for(;;){const [A,B,C]=ptsR(r,3,-5,5),ab=[B[0]-A[0],B[1]-A[1]],ac=[C[0]-A[0],C[1]-A[1]],cr=ab[0]*ac[1]-ab[1]*ac[0];if(!cr)continue;

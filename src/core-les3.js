@@ -400,7 +400,7 @@ LX('tl',10,1,'tl10r-1-conv','TH',r=>{const [P,Qm,cv,why]=r.pick(L10_IMP);
 /* Bài 3: Bất phương trình bậc nhất hai ẩn */
 LX('tln',10,3,'t10r-3-budget','TH',r=>{const a=r.pick([3,4,5,6,8]),b=r.pick([7,9,10,12,15]),T0=10*r.int(10,25),y=r.int(2,Math.floor(T0/b/2)),v=Math.floor((T0-b*y)/a);
   return{kind:'tln',stem:`Bạn An có ${T0} nghìn đồng để mua ${I('x')} chiếc bút (giá ${a} nghìn đồng một chiếc) và ${I('y')} quyển vở (giá ${b} nghìn đồng một quyển), ta có bất phương trình ${a}${I('x')} + ${b}${I('y')} ≤ ${T0}. Nếu An mua ${y} quyển vở thì có thể mua được nhiều nhất bao nhiêu chiếc bút?`,ans:v,unit:'chiếc',
-    sol:`Thay ${I('y')} = ${y}: ${a}${I('x')} + ${b*y} ≤ ${T0} ⟺ ${I('x')} ≤ ${fmt((T0-b*y)/a)}. Số bút là số tự nhiên nên nhiều nhất ${v} chiếc.`,chk:()=>v>0}});
+    sol:`Thay ${I('y')} = ${y}: ${a}${I('x')} + ${b*y} ≤ ${T0} ⟺ ${I('x')} ≤ ${fmtAns((T0-b*y)/a)}. Số bút là số tự nhiên nên nhiều nhất ${v} chiếc.`,chk:()=>v>0}});
 /* Bài 7: Các khái niệm mở đầu */
 LX('ds',10,7,'ds10r-7-sq','TH',r=>{const a=r.int(2,9);
   return mkDS(r,{stem:`Cho hình vuông ${I('ABCD')} cạnh ${a}, tâm ${I('O')}. Xét tính đúng sai của các khẳng định sau:`,items:[
