@@ -48,11 +48,15 @@ const totAll = await api('/stats/total', rng(SINCE));
 
 /* Trang và sự kiện (In đề, Word…) trong toàn bộ thời gian, kèm số theo ngày (group=day) */
 const hits = [];
-let more = true, guard = 0, exclude = [];
-while (more && guard++ < 10) {
-  const r = await api('/stats/hits', { ...rng(SINCE), limit: 100, group: 'day', ...(exclude.length ? { exclude_paths: exclude } : {}) });
-  for (const h of r.hits || []) { hits.push({ path: h.path, title: h.title, event: !!h.event, n: h.count, stats: h.stats || [] }); exclude.push(h.path_id); }
-  more = r.more;
+/* GoatCounter trả tối đa 100 đường dẫn mỗi lần; trang sau phải gửi các mã đã lấy trong MỘT tham số exclude_paths, cách nhau
+   bằng dấu phẩy. Gửi lặp nhiều tham số thì máy chủ chỉ nhận một mã, trang sau trả lại gần y trang trước và số bị cộng lặp. */
+const daCo = new Set();
+let more = true, guard = 0;
+while (more && guard++ < 20) {
+  const r = await api('/stats/hits', { ...rng(SINCE), limit: 100, group: 'day', ...(daCo.size ? { exclude_paths: [...daCo].join(',') } : {}) });
+  const moi = (r.hits || []).filter(h => !daCo.has(h.path_id));
+  for (const h of moi) { hits.push({ path: h.path, title: h.title, event: !!h.event, n: h.count, stats: h.stats || [] }); daCo.add(h.path_id); }
+  more = r.more && moi.length > 0;
 }
 /* Lượt xem theo ngày chỉ tính lượt mở trang. Số "total" của /stats/total gộp cả sự kiện
    (bấm in, tải Word, bắt đầu hay nộp bài…), nên trước đây số lượt xem bị cộng thêm các thao tác này. */
