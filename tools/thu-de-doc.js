@@ -11,7 +11,7 @@ const TRANG=[...Array.from({length:12},(_,i)=>[`de-thi-hoc-ki-2-toan-${i+1}.html
   const dt=await br.newContext({viewport:{width:360,height:740},hasTouch:true,isMobile:true}),mt=await br.newContext({viewport:{width:1300,height:900},colorScheme:'dark'});await chan(dt);await chan(mt);dt.setDefaultTimeout(8000);mt.setDefaultTimeout(8000);
   const smap=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8'),tieuDe={};
   const thu=async([f,g,ki,n])=>{
-    const p=await dt.newPage();p.on('pageerror',e=>fail(`${f}: ${e.message}`));await p.goto(U(f));
+    const p=await dt.newPage();p.on('pageerror',e=>fail(`${f}: ${e.message}`));await p.goto(U(f)+(ki==='tn'?'#xem-de':''));/* trang bộ đề: phần đọc đề nằm trong ô chọn, link #xem-de mở sẵn */
     const r=await p.evaluate(()=>{const id=[...document.querySelectorAll('[id]')].map(e=>e.id);
       return{t:document.title,mt:document.querySelector('meta[name=description]').content,cau:document.querySelectorAll('.dexem .q').length,trong:[...document.querySelectorAll('.dexem .q')].filter(q=>!q.querySelector('.giai>div').textContent.trim()||q.querySelector('.qs').textContent.trim().length<6).map(q=>q.id),
         trung:id.filter((x,i)=>id.indexOf(x)!==i),xau:(document.querySelector('.dexem').textContent.match(/NaN|undefined|Infinity|Báo lỗi/g)||[]).length,h:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}});
@@ -29,7 +29,7 @@ const TRANG=[...Array.from({length:12},(_,i)=>[`de-thi-hoc-ki-2-toan-${i+1}.html
     const ev=await p.evaluate(()=>{const o=[];window.goatcounter.count=x=>o.push(x.path);addEventListener('click',e=>e.preventDefault());document.querySelector('.nutde a[download]').click();const a=document.querySelector('.moibar a');if(a)a.click();return[o.join(),a&&a.getAttribute('href'),document.querySelectorAll('.moibar').length]});
     const can=g<6?[`tai-pdf/${g}-${ki}`,null,0]:[`tai-pdf/${g}-${ki},moi-phieu/${g}-${ki}`,`ban-phieu.html#toan-${g}`,1];if(JSON.stringify(ev)!==JSON.stringify(can))fail(`${f}: bấm tải ra ${JSON.stringify(ev)}, cần ${JSON.stringify(can)}`);
     if(g>5){w=await rong();if(w[0]>361)fail(`${f}: lời mời làm tràn ngang ${w}`);await p.click('.moibar button');if(await p.locator('.moibar').count())fail(`${f}: không đóng được lời mời`)}
-    await p.close();const m=await mt.newPage();await m.goto(U(f));const c=await m.evaluate(()=>{const s=getComputedStyle(document.querySelector('.dexem'));return s.backgroundColor+s.color});if(c!=='rgb(255, 255, 255)rgb(0, 0, 0)')fail(`${f}: nền tối làm đổi màu tờ đề (${c})`);await m.close();
+    await p.close();const m=await mt.newPage();await m.goto(U(f)+(ki==='tn'?'#xem-de':''));const c=await m.evaluate(()=>{const s=getComputedStyle(document.querySelector('.dexem'));return s.backgroundColor+s.color});if(c!=='rgb(255, 255, 255)rgb(0, 0, 0)')fail(`${f}: nền tối làm đổi màu tờ đề (${c})`);await m.close();
     console.log('  ',f,n,'câu')};
   const viec=[...TRANG];await Promise.all([0,1,2].map(async()=>{while(viec.length)await thu(viec.shift())}));
 

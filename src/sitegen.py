@@ -190,7 +190,7 @@ DEXEM_JS = """    <script>
     })();
     </script>
 """
-def de_xem(ten, ten_de, f):
+def de_xem(ten, ten_de, f, lop=''):
     """Phần 'đọc đề ngay trên trang': cả đề, lời giải gập dưới từng câu (vẫn nằm trong HTML nên Google đọc được)."""
     d = json.loads((ROOT / 'src' / 'de-xem' / f'{ten}.json').read_text(encoding='utf8'))
     n = sum(len(p['cau']) for p in d['phan'])
@@ -203,7 +203,7 @@ def de_xem(ten, ten_de, f):
     cls = f' class="{d["cls"]}"' if d['cls'] else ''
     pdf = f'{f}{d["so"]}'
     assert (ROOT / f'{pdf}.pdf').exists() and (ROOT / f'{pdf}_Dap-an.pdf').exists(), pdf
-    return d, (f'    <section id="xem-de">\n      <h2>{ten_de.format(so=d["so"])}</h2>\n'
+    return d, (f'    <section{lop} id="xem-de">\n      <h2>{ten_de.format(so=d["so"])}</h2>\n'
                f'      <p class="muted">Mức {DIFF_VI[d["diff"]]}, {n} câu, làm trong {d["phut"]} phút. Tự làm trước, rồi bấm dưới từng câu để xem đáp án và lời giải.</p>\n'
                f'      <div class="nutde"><button type="button" class="btnlink" id="moHet" aria-pressed="false" hidden>Mở hết lời giải</button>'
                f'<a class="btnlink alt" href="{pdf}.pdf" download>Đề PDF</a><a class="btnlink alt" href="{pdf}_Dap-an.pdf" download>Đáp án PDF</a></div>\n'
@@ -701,6 +701,55 @@ ghi('de-on-hk1.html', page('de-on-hk1.html', f'Đề ôn thi học kì I Toán 1
     HK1, css=LOP_CSS + MOI_CSS,
     og_img='og-de-on-hk1.png', og_alt='Trang 1 của đề ôn thi học kì I Toán 3, 9, 12', cuoi=GC_ON))
 
+# ---------- hai trang bộ 15 đề (tốt nghiệp THPT, vào lớp 10): dùng chung khung ----------
+# Đầu trang có nút tải cả bộ; ô chọn mở từng mức đề hoặc phần đọc đề trên trang, chọn phần nào chỉ hiện phần đó
+# (#muc-chuan, #xem-de, #cau-5 mở thẳng đúng phần; #cau-truc mở phần cấu trúc đề). Tắt JavaScript thì hiện đủ mọi phần.
+BO_CSS = '''
+#tai-ve{margin:18px 0 0;max-width:none}
+.lop+.note,script+.note{margin-top:22px}
+'''
+BO_JS = """    <script>
+    (function(){
+      var o=document.getElementById('chonPhan');
+      function mo(id){
+        document.querySelectorAll('.lop').forEach(function(x){x.classList.toggle('mo',x.id===id)});
+        o.value=id;
+      }
+      function theoLink(){
+        var e=location.hash&&document.getElementById(location.hash.slice(1)),b=e&&e.closest('.lop');
+        if(b){var an=!b.classList.contains('mo');mo(b.id);if(an)e.scrollIntoView()}
+        else if(e&&e.id==='cau-truc')e.open=true;
+      }
+      o.addEventListener('change',function(){mo(o.value);history.replaceState(null,'','#'+o.value)});
+      addEventListener('hashchange',theoLink);
+      addEventListener('DOMContentLoaded',theoLink);
+      theoLink();
+    })();
+    </script>
+"""
+def trang_bo(ds, muc, f, sach, trang_sach, z, xem, ten_xem, moi, ct):
+    """Thân trang bộ đề: nút tải, ô chọn, các mức đề, đọc đề trên trang, lời mời xem phiếu, cấu trúc đề (gập)."""
+    n, mb = len(ds), lambda t: _kb(t).replace(' ', '&nbsp;')
+    phan, opt = '', []
+    for k, ten, mota in muc:
+        d_k = [d for d in ds if d['diff'] == k]
+        i, nhan = f'muc-{k.replace("_", "-")}', f'{ten}: đề số {d_k[0]["so"]} – {d_k[-1]["so"]}'
+        hang = ''.join(_hang(f'Đề số {d["so"]}', f'{d["trang"]} trang<span class="rong">, đáp án và lời giải {d["trangDA"]} trang</span>',
+                             [('Đề', f'{f}{d["so"]}.pdf'), ('Đáp án', f'{f}{d["so"]}_Dap-an.pdf')]) for d in d_k)
+        phan += f'    <section class="lop" id="{i}">\n      <h2>{nhan}</h2>\n      <p class="muted">{mota}</p>\n      <ul class="dsde">\n{hang}      </ul>\n    </section>\n'
+        opt.append((i, nhan))
+    d, xem_html = de_xem(xem, ten_xem, f, ' class="lop"')
+    opt.append(('xem-de', f'Đọc đề số {d["so"]} ngay trên trang'))
+    return (f"    <script>document.documentElement.classList.add('js')</script>\n"
+            f'    <p id="tai-ve"><a class="btnlink" href="{sach}" download>Tải sách {n} đề (PDF, {trang_sach} trang, {mb(sach)})</a>'
+            f'<a class="btnlink alt" href="{z}" download>Tải trọn bộ PDF và Word ({mb(z)})</a></p>\n'
+            f'    <noscript><nav class="toc" aria-label="Mục lục">{"".join(f"""<a href="#{i}">{t}</a>""" for i, t in opt)}<a href="#cau-truc">Cấu trúc đề</a></nav></noscript>\n'
+            f'    <div class="chonlop"><label for="chonPhan">Tải từng đề, hoặc đọc một đề ngay trên trang</label>'
+            f'<span><select id="chonPhan" autocomplete="off"><option value="" disabled selected hidden>Bấm để chọn</option>'
+            + ''.join(f'<option value="{i}">{t}</option>' for i, t in opt) + '</select></span></div>\n'
+            + phan + xem_html + BO_JS + f'    <p class="note">{moi}</p>\n'
+            f'    <details class="ctde" id="cau-truc">\n      <summary>Cấu trúc đề, sách và file nén gồm gì</summary>\n{ct}    </details>\n')
+
 # ---------- bộ 15 đề ôn thi tốt nghiệp THPT (thư mục de-on-tn/) ----------
 # Xuất từ bộ sinh đề (đề 12tn) bằng Playwright, sửa đầu đề thành "BỘ 15 ĐỀ ÔN THI / TỐT NGHIỆP THPT 2027", "ĐỀ SỐ n".
 # Danh sách ở de-on-tn/ds.json; sách ghép (bìa, mục lục, 15 đề, lời giải, bảng đáp án nhanh) và file nén PDF + Word.
@@ -712,29 +761,13 @@ TN_TRANG_SACH = 114   # số trang của sách ghép; đổi khi ghép lại sá
 TN_MUC = [('co_ban', 'Cơ bản', 'Làm quen cấu trúc và cách tính điểm, chắc các câu nhận biết, thông hiểu.'),
           ('chuan', 'Chuẩn', 'Độ khó gần đề thi chính thức, có câu thực tế ở Phần II, III.'),
           ('nang_cao', 'Nâng cao', 'Thêm câu vận dụng: xác suất có điều kiện, tối ưu, hình học không gian.')]
-def _tn_sec(k, ten, mota):
-    ds = [d for d in TN_DS if d['diff'] == k]
-    cards = ''.join(
-        f'        <div class="card"><b>Đề số {d["so"]}</b><p>Đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
-        f'          <p><a class="btnlink" href="de-on-tn/Toan12_TN_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-tn/Toan12_TN_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
-        for d in ds)
-    return (f'    <section id="muc-{k.replace("_", "-")}">\n      <h2>Đề số {ds[0]["so"]} – {ds[-1]["so"]} · {ten}</h2>\n      <p class="muted">{mota}</p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
 _n = len(TN_DS)
-TN = f"""    <section id="tai-ve">
-      <h2>Tải về</h2>
-      <div class="facts f4">
+_CT = f"""      <div class="facts f4">
         <div class="fact"><b>{_n} đề</b><span>xếp từ dễ đến khó</span></div>
         <div class="fact"><b>90 phút</b><span>thang điểm 10</span></div>
         <div class="fact"><b>{_n * 22} câu</b><span>đều có lời giải</span></div>
         <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
       </div>
-      <p><a class="btnlink" href="{TN_BOOK}" download>Tải sách {_n} đề (PDF, {TN_TRANG_SACH} trang, {_kb(TN_BOOK)})</a><a class="btnlink alt" href="{TN_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(TN_ZIP)})</a><a class="btnlink alt" href="#xem-de">Đọc một đề ngay trên trang</a></p>
-      <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
-      <p class="note">Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-12">bộ 6 phiếu Toán 12 theo chủ đề của đề thi, có lời giải từng câu</a>.</p>
-    </section>
-    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
       <p>Theo cấu trúc đề thi tốt nghiệp THPT môn Toán từ năm 2025 (năm 2026 giữ nguyên). Nếu Bộ Giáo dục và Đào tạo công bố thay đổi cho năm 2027, bộ đề sẽ được cập nhật.</p>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead>
@@ -746,14 +779,14 @@ TN = f"""    <section id="tai-ve">
         </tbody>
       </table></div>
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (228 dạng khác nhau, không câu nào lặp lại nguyên văn), phủ các chủ đề của đề thi: ứng dụng đạo hàm, nguyên hàm – tích phân, toạ độ và hình học không gian, thống kê, tổ hợp – xác suất, lượng giác, dãy số, mũ – lôgarit. Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 12, Ôn thi TN THPT rồi đổi mã đề.</p>
-    </section>
-""" + ''.join(_tn_sec(*m) for m in TN_MUC)
-_xd, _xem = de_xem('tn-12', 'Đọc ngay: đề ôn thi tốt nghiệp THPT số {so}', 'de-on-tn/Toan12_TN_De')
-TN += _xem
+      <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+"""
+TN = trang_bo(TN_DS, TN_MUC, 'de-on-tn/Toan12_TN_De', TN_BOOK, TN_TRANG_SACH, TN_ZIP, 'tn-12', 'Đọc ngay: đề ôn thi tốt nghiệp THPT số {so}',
+    'Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-12">bộ 6 phiếu Toán 12 theo chủ đề của đề thi, có lời giải từng câu</a>.', _CT)
 ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải',
     f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, cấu trúc mới 12 + 4 + 6 câu, từ Cơ bản đến Nâng cao, có lời giải chi tiết, bản PDF và Word.',
-    'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    TN, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in TN_MUC] + [('xem-de', f'Đọc đề số {_xd["so"]} trên trang')], css=DEXEM_CSS + MOI_CSS,
+    'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả sách, trọn bộ có bản Word để sửa, hoặc từng đề.',
+    TN, css=LOP_CSS + DEXEM_CSS + BO_CSS + MOI_CSS,
     og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán', cuoi=GC_ON))
 
 # ---------- đề ôn thi cuối học kì II (thư mục de-on-hk2/) ----------
@@ -1245,29 +1278,13 @@ V10_TRANG_SACH = 121   # số trang của sách ghép; đổi khi ghép lại s�
 V10_MUC = [('co_ban', 'Cơ bản', 'Làm quen cấu trúc đề, chắc các câu trắc nghiệm và các bài tự luận cơ bản: rút gọn căn thức, vẽ parabol, giải phương trình.'),
            ('chuan', 'Chuẩn', 'Độ khó gần đề tuyển sinh: bài toán thực tế, hình khối, chứng minh tứ giác nội tiếp và hệ thức trong đường tròn.'),
            ('nang_cao', 'Nâng cao', 'Thêm câu vận dụng: giá trị lớn nhất, nhỏ nhất, định lí Viète, ý c bài hình cần thêm một bước suy luận.')]
-def _v10_sec(k, ten, mota):
-    ds = [d for d in V10_DS if d['diff'] == k]
-    cards = ''.join(
-        f'        <div class="card"><b>Đề số {d["so"]}</b><p>Đề {d["trang"]} trang, đáp án và lời giải {d["trangDA"]} trang.</p>\n'
-        f'          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De{d["so"]}.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De{d["so"]}_Dap-an.pdf" download>Đáp án PDF</a></p></div>\n'
-        for d in ds)
-    return (f'    <section id="muc-{k.replace("_", "-")}">\n      <h2>Đề số {ds[0]["so"]} – {ds[-1]["so"]} · {ten}</h2>\n      <p class="muted">{mota}</p>\n'
-            f'      <div class="cards">\n{cards}      </div>\n    </section>\n')
 _n = len(V10_DS)
-V10 = f"""    <section id="tai-ve">
-      <h2>Tải về</h2>
-      <div class="facts f4">
+_CT = f"""      <div class="facts f4">
         <div class="fact"><b>{_n} đề</b><span>xếp từ dễ đến khó</span></div>
         <div class="fact"><b>120 phút</b><span>thang điểm 10</span></div>
         <div class="fact"><b>{_n * 18} câu</b><span>đều có lời giải</span></div>
         <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
       </div>
-      <p><a class="btnlink" href="{V10_BOOK}" download>Tải sách {_n} đề (PDF, {V10_TRANG_SACH} trang, {_kb(V10_BOOK)})</a><a class="btnlink alt" href="{V10_ZIP}" download>Tải trọn bộ PDF và Word ({_kb(V10_ZIP)})</a><a class="btnlink alt" href="#xem-de">Đọc một đề ngay trên trang</a></p>
-      <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
-      <p class="note">Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-9">bộ 6 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng câu</a>.</p>
-    </section>
-    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
       <p>Kiểu đề trắc nghiệm kết hợp tự luận, cả chương trình Toán 9. Cùng kiểu với đề tuyển sinh vào lớp 10 năm 2026 của một số tỉnh (như Sơn La, Quảng Ninh, Phú Thọ). Mỗi tỉnh ra đề theo cấu trúc riêng; thầy cô, các em nên xem thêm cấu trúc đề do Sở Giáo dục và Đào tạo tỉnh mình công bố. Tỉnh thi toàn tự luận vẫn dùng được phần tự luận của bộ đề.</p>
       <div class="tblwrap"><table class="ctab">
         <thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead>
@@ -1279,14 +1296,14 @@ V10 = f"""    <section id="tai-ve">
         </tbody>
       </table></div>
       <p class="note">{_n} đề được chọn để ít trùng dạng câu nhất (113 dạng khác nhau, không câu nào lặp lại nguyên văn). Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 9, Ôn thi vào 10, cấu trúc “Trắc nghiệm 3 đ + tự luận 7 đ” rồi đổi mã đề.</p>
-    </section>
-""" + ''.join(_v10_sec(*m) for m in V10_MUC)
-_xd, _xem = de_xem('vao10-9', 'Đọc ngay: đề ôn thi vào lớp 10 số {so}', 'de-on-vao-10/Toan9_V10_De')
-V10 += _xem
+      <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+"""
+V10 = trang_bo(V10_DS, V10_MUC, 'de-on-vao-10/Toan9_V10_De', V10_BOOK, V10_TRANG_SACH, V10_ZIP, 'vao10-9', 'Đọc ngay: đề ôn thi vào lớp 10 số {so}',
+    'Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-9">bộ 6 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng câu</a>.', _CT)
 ghi('de-on-vao-10.html', page('de-on-vao-10.html', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán có lời giải',
     f'Tải miễn phí {_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, 12 câu trắc nghiệm và tự luận 7 điểm, từ Cơ bản đến Nâng cao, có lời giải, bản PDF và Word.',
-    'Đề ôn thi vào lớp 10', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.',
-    V10, toc=[('tai-ve', 'Tải về'), ('cau-truc', 'Cấu trúc đề')] + [(f'muc-{k.replace("_", "-")}', ten) for k, ten, _ in V10_MUC] + [('xem-de', f'Đọc đề số {_xd["so"]} trên trang')], css=DEXEM_CSS + MOI_CSS,
+    'Đề ôn thi vào lớp 10', f'{_n} đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả sách, trọn bộ có bản Word để sửa, hoặc từng đề.',
+    V10, css=LOP_CSS + DEXEM_CSS + BO_CSS + MOI_CSS,
     og_img='og-de-on-vao-10.png', og_alt='Trang 1 của đề ôn thi vào lớp 10 năm 2027 môn Toán', cuoi=GC_ON))
 
 # ---------- phiếu học Khoa học tự nhiên 7 (thư mục phieu-khtn-7/) ----------

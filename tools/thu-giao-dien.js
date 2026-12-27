@@ -159,6 +159,15 @@ async function word(pg,id,label){
         await q.goto('about:blank');await q.goto(u+'#lop-9');await can('link #lop-9','lop-9|9|false');
         await q.evaluate(()=>{location.hash='#lop-12'});await q.waitForTimeout(50);await can('đổi sang #lop-12','lop-12|12|false');
         await q.goto('about:blank');await q.goto(u+'#cau-truc');await can('link #cau-truc','||true')}
+      /* hai trang bộ 15 đề: mới mở chỉ có nút tải và ô chọn; chọn mức nào chỉ hiện mức đó, link tới mức, phần đọc đề, từng câu mở đúng chỗ */
+      for(const f of ['de-on-tn.html','de-on-vao-10.html']){const u='file://'+path.join(ROOT,f),can=async(ten,w)=>{const r=await q.evaluate(()=>[...document.querySelectorAll('.lop')].filter(x=>x.offsetHeight).map(x=>x.id).join()+'|'+document.querySelector('#chonPhan').value+'|'+document.querySelector('#cau-truc').open);if(r!==w)fail(`${f}, ${ten}: ${r}, cần ${w}`)};
+        await q.goto('about:blank');await q.goto(u);await can('mới mở','||false');if(await q.locator('#tai-ve a[download]:visible').count()!==2)fail(`${f}: thiếu nút tải cả bộ`);
+        if(await q.locator('.dsde li').count()!==15||await q.locator('.dsde a[download]').count()!==30)fail(`${f}: không đủ 15 đề`);
+        await q.selectOption('#chonPhan','muc-chuan');await can('chọn Chuẩn','muc-chuan|muc-chuan|false');if(!q.url().endsWith('#muc-chuan'))fail(`${f}: địa chỉ không đổi theo mức (${q.url()})`);
+        await q.reload();await can('tải lại','muc-chuan|muc-chuan|false');
+        await q.evaluate(()=>{location.hash='#xem-de'});await q.waitForTimeout(50);await can('đổi sang #xem-de','xem-de|xem-de|false');
+        await q.goto('about:blank');await q.goto(u+'#cau-5');await can('link #cau-5','xem-de|xem-de|false');const y=await q.evaluate(()=>document.querySelector('#cau-5').getBoundingClientRect().top);if(y<-5||y>900)fail(`${f}: link #cau-5 không cuộn tới câu 5 (${y})`);
+        await q.goto('about:blank');await q.goto(u+'#cau-truc');await can('link #cau-truc','||true')}
       /* trang bán phiếu: chọn bộ nào chỉ hiện bộ đó, link #toan-9 và link cũ #gia mở thẳng bộ Toán 9, lời nhắn mua đổi theo bộ, đếm nút Zalo đúng bộ */
       {const u='file://'+path.join(ROOT,'ban-phieu.html'),can=async(ten,w)=>{const r=await q.evaluate(()=>[...document.querySelectorAll('.lop')].filter(x=>x.offsetHeight).map(x=>x.id).join()+'|'+document.querySelector('#chonBo').value+'|'+document.querySelector('#loiNhan').textContent);if(r!==w)fail(`ban-phieu.html, ${ten}: ${r}, cần ${w}`)};
         const m9='toan-9|toan-9|“Mua bộ phiếu Toán 9 ôn vào 10”',m7='toan-7|toan-7|“Mua bộ phiếu Toán 7 học kỳ II”';
@@ -170,6 +179,7 @@ async function word(pg,id,label){
         await q.evaluate(()=>{location.hash='#toan-7'});await q.waitForTimeout(50);await can('đổi sang #toan-7',m7)}
       await c.close();
       const k=await br.newContext({javaScriptEnabled:false}),n=await k.newPage();for(const f of ['de-on-hk1.html','de-on-hk2.html']){await n.goto('file://'+path.join(ROOT,f));if(!await n.locator('#lop-1').isVisible()||!await n.locator('#lop-12').isVisible()||await n.locator('#chonLop').isVisible())fail(`${f}: tắt JavaScript phải hiện đủ các lớp`)}
+      for(const f of ['de-on-tn.html','de-on-vao-10.html']){await n.goto('file://'+path.join(ROOT,f));if(await n.locator('.lop:visible').count()!==4||await n.locator('#chonPhan').isVisible())fail(f+': tắt JavaScript phải hiện đủ các mức đề và phần đọc đề')}
       await n.goto('file://'+path.join(ROOT,'ban-phieu.html'));if(!await n.locator('#toan-6').isVisible()||!await n.locator('#toan-12').isVisible()||await n.locator('#chonBo').isVisible())fail('ban-phieu.html: tắt JavaScript phải hiện đủ các bộ');
       await k.close()}
   }
