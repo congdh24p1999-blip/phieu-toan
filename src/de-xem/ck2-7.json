@@ -1,0 +1,138 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "610",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Cho biết <i>y</i> tỉ lệ thuận với <i>x</i>, khi <i>x</i> = 9 thì <i>y</i> = −27. Hệ số tỉ lệ của <i>y</i> đối với <i>x</i> là</div><div class=\"opts c4\"><div><b>A.</b> −27</div><div><b>B.</b> −3</div><div><b>C.</b> 3</div><div><b>D.</b> 9</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> −3</p><div class=\"why small\"><i>y</i> = <i>k</i><i>x</i> nên <i>k</i> = −27 : 9 = −3.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Biết <i>y</i> tỉ lệ thuận với <i>x</i> và khi <i>x</i> = 2 thì <i>y</i> = 7. Hệ số tỉ lệ <i>k</i> của <i>y</i> đối với <i>x</i> là</div><div class=\"opts c2\"><div><b>A.</b> 14</div><div><b>B.</b> <span class=\"fr\"><span>2</span><span>7</span></span></div><div><b>C.</b> 5</div><div><b>D.</b> <span class=\"fr\"><span>7</span><span>2</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <span class=\"fr\"><span>7</span><span>2</span></span></p><div class=\"why small\">Vì y = kx nên k = y : x = 7 : 2 = <span class=\"fr\"><span>7</span><span>2</span></span>.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Biểu thức đại số biểu thị “nửa tổng của a và b” là</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span><i>a</i></span><span>2</span></span> + <i>b</i></div><div><b>B.</b> <i>a</i> + <span class=\"fr\"><span><i>b</i></span><span>2</span></span></div><div><b>C.</b> <span class=\"fr\"><span><i>a</i> + <i>b</i></span><span>2</span></span></div><div><b>D.</b> 2(<i>a</i> + <i>b</i>)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"fr\"><span><i>a</i> + <i>b</i></span><span>2</span></span></p><div class=\"why small\">“Nửa tổng của a và b” được viết là <span class=\"fr\"><span><i>a</i> + <i>b</i></span><span>2</span></span>.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Diện tích hình thang có hai đáy là <i>a</i> (cm), <i>b</i> (cm) và chiều cao <i>h</i> (cm) được biểu thị bởi biểu thức</div><div class=\"opts c2\"><div><b>A.</b> <i>a</i> + <i>b</i> + <i>h</i></div><div><b>B.</b> (<i>a</i> + <i>b</i>)<i>h</i></div><div><b>C.</b> <span class=\"fr\"><span>(<i>a</i> + <i>b</i>)<i>h</i></span><span>2</span></span></div><div><b>D.</b> <span class=\"fr\"><span><i>a</i><i>b</i><i>h</i></span><span>2</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <span class=\"fr\"><span>(<i>a</i> + <i>b</i>)<i>h</i></span><span>2</span></span></p><div class=\"why small\">Lập biểu thức theo đúng ý nghĩa của đề bài: <span class=\"fr\"><span>(<i>a</i> + <i>b</i>)<i>h</i></span><span>2</span></span>.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Thu gọn đa thức −5<i>x</i><sup>2</sup> + 3<i>x</i> − 8 + 4<i>x</i><sup>2</sup> − 2<i>x</i> − 3 ta được</div><div class=\"opts c2\"><div><b>A.</b> −<i>x</i><sup>2</sup> + <i>x</i> − 11</div><div><b>B.</b> −<i>x</i><sup>2</sup> + <i>x</i> − 5</div><div><b>C.</b> −<i>x</i><sup>2</sup> + 5<i>x</i> − 11</div><div><b>D.</b> −9<i>x</i><sup>2</sup> + <i>x</i> − 11</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> −<i>x</i><sup>2</sup> + <i>x</i> − 11</p><div class=\"why small\">Nhóm các hạng tử cùng bậc: (−5 + 4)x<sup>2</sup> + (3 − 2)x + (−8 − 3) = −<i>x</i><sup>2</sup> + <i>x</i> − 11.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Khẳng định nào sau đây đúng?</div><div class=\"opts c1\"><div><b>A.</b> Xác suất của biến cố ngẫu nhiên có thể bằng 2.</div><div><b>B.</b> Xác suất của biến cố chắc chắn bằng 1.</div><div><b>C.</b> Xác suất của biến cố không thể bằng 1.</div><div><b>D.</b> Xác suất của biến cố chắc chắn bằng 0.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> Xác suất của biến cố chắc chắn bằng 1.</p><div class=\"why small\">Khẳng định đúng: Xác suất của biến cố chắc chắn bằng 1.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Một túi có 7 viên bi đỏ và 6 viên bi xanh có cùng kích thước và khối lượng. Lấy ngẫu nhiên một viên bi từ túi. Biến cố “Lấy được viên bi màu vàng” là</div><div class=\"opts c2\"><div><b>A.</b> biến cố không thể</div><div><b>B.</b> biến cố chắc chắn</div><div><b>C.</b> biến cố ngẫu nhiên</div><div><b>D.</b> không phải là biến cố</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> biến cố không thể</p><div class=\"why small\">Trong túi không có viên bi màu vàng. Vậy đây là biến cố không thể.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Trực tâm của tam giác vuông là</div><div class=\"opts c2\"><div><b>A.</b> đỉnh góc vuông</div><div><b>B.</b> một điểm nằm ngoài tam giác</div><div><b>C.</b> trọng tâm của tam giác</div><div><b>D.</b> trung điểm cạnh huyền</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> đỉnh góc vuông</p><div class=\"why small\">Hai cạnh góc vuông là hai đường cao nên trực tâm là đỉnh góc vuông.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Bộ ba độ dài nào sau đây là độ dài ba cạnh của một tam giác?</div><div class=\"opts c2\"><div><b>A.</b> 8 cm, 8 cm, 16 cm</div><div><b>B.</b> 8 cm, 17 cm, 8 cm</div><div><b>C.</b> 8 cm, 8 cm, 12 cm</div><div><b>D.</b> 8 cm, 8 cm, 19 cm</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 8 cm, 8 cm, 12 cm</p><div class=\"why small\">Ba độ dài là ba cạnh của một tam giác khi tổng hai số bất kì lớn hơn số còn lại. Bộ 8 cm, 8 cm, 12 cm thỏa mãn: 8 + 8 = 16 &gt; 12, 8 + 12 &gt; 8, 8 + 12 &gt; 8.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Đường cao xuất phát từ đỉnh <i>A</i> của tam giác <i>ABC</i> là</div><div class=\"opts c1\"><div><b>A.</b> đoạn thẳng nối <i>A</i> với giao điểm của tia phân giác góc <i>A</i> và <i>BC</i></div><div><b>B.</b> đoạn thẳng nối <i>A</i> với trung điểm của <i>BC</i></div><div><b>C.</b> đoạn vuông góc kẻ từ <i>A</i> đến đường thẳng <i>BC</i></div><div><b>D.</b> đường thẳng vuông góc với <i>BC</i> tại trung điểm của <i>BC</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> đoạn vuông góc kẻ từ <i>A</i> đến đường thẳng <i>BC</i></p><div class=\"why small\">Đường cao từ A là đoạn vuông góc kẻ từ A đến đường thẳng chứa cạnh đối diện BC.</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Số mặt bên của hình lăng trụ đứng tam giác là</div><div class=\"opts c4\"><div><b>A.</b> 3</div><div><b>B.</b> 6</div><div><b>C.</b> 7</div><div><b>D.</b> 9</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 3</p><div class=\"why small\">Hình lăng trụ đứng tam giác có 5 mặt, 6 đỉnh, 9 cạnh, 3 mặt bên. Vậy số mặt bên là 3.</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Khẳng định nào sau đây <b>sai</b>?</div><div class=\"opts c1\"><div><b>A.</b> Thể tích hình lăng trụ đứng bằng diện tích đáy nhân với chiều cao.</div><div><b>B.</b> Hình lập phương có 6 mặt là các hình vuông bằng nhau.</div><div><b>C.</b> Hình lập phương có 8 mặt.</div><div><b>D.</b> Hình lăng trụ đứng tứ giác có 6 mặt.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> Hình lập phương có 8 mặt.</p><div class=\"why small\">Khẳng định sai: Hình lập phương có 8 mặt.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 14. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Cho <i>A</i>(<i>x</i>) = −2<i>x</i><sup>2</sup> − <i>x</i> − 3, <i>B</i>(<i>x</i>) = −6<i>x</i><sup>2</sup> + 2<i>x</i> − 1, <i>C</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 2<i>x</i> − 3. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> <i>A</i>(<i>x</i>) + <i>B</i>(<i>x</i>) − <i>C</i>(<i>x</i>) = −9<i>x</i><sup>2</sup> + 3<i>x</i> − 1.</li><li><b>b)</b> <i>A</i>(<i>x</i>) − <i>B</i>(<i>x</i>) = 4<i>x</i><sup>2</sup> − 3<i>x</i> − 2.</li><li><b>c)</b> Giá trị của <i>A</i>(<i>x</i>) + <i>B</i>(<i>x</i>) − <i>C</i>(<i>x</i>) tại <i>x</i> = 1 bằng −7.</li><li><b>d)</b> <i>B</i>(<i>x</i>) − <i>A</i>(<i>x</i>) = <i>A</i>(<i>x</i>) − <i>B</i>(<i>x</i>).</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Cộng A và B rồi trừ từng hạng tử của C.</div><div class=\"why small\"><b>b) Đúng.</b> Trừ các hạng tử cùng bậc.</div><div class=\"why small\"><b>c) Đúng.</b> Thay x = 1 vào đa thức thu gọn.</div><div class=\"why small\"><b>d) Sai.</b> Phép cộng đa thức có tính giao hoán; B − A là đa thức đối của A − B.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Từ điểm A nằm ngoài đường thẳng d, kẻ AH ⊥ d (H ∈ d) và đường xiên AB (B ∈ d, B khác H), AH = 9 cm. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> AH &lt; AB.</li><li><b>b)</b> AH là hình chiếu của đường xiên AB trên d.</li><li><b>c)</b> Khoảng cách từ A đến đường thẳng d bằng 9 cm.</li><li><b>d)</b> AB không thể bằng 8 cm.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Đường vuông góc ngắn hơn mọi đường xiên.</div><div class=\"why small\"><b>b) Sai.</b> Hình chiếu của AB trên d là HB.</div><div class=\"why small\"><b>c) Đúng.</b> Khoảng cách là độ dài đường vuông góc AH.</div><div class=\"why small\"><b>d) Đúng.</b> AB &gt; AH = 9 cm.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (2 điểm)",
+   "dan": "Thí sinh trả lời từ câu 15 đến câu 18. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Cho <span class=\"fr\"><span><i>x</i></span><span>5</span></span> = <span class=\"fr\"><span><i>y</i></span><span>2</span></span> và <i>x</i> − <i>y</i> = 15. Tính <i>x</i> + <i>y</i>.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 35</b></p><div class=\"why small\"><span class=\"fr\"><span>x</span><span>5</span></span> = <span class=\"fr\"><span>y</span><span>2</span></span> = <span class=\"fr\"><span>x − y</span><span>5 − 2</span></span> = <span class=\"fr\"><span>15</span><span>3</span></span> = 5, nên x = 25, y = 10 và x + y = 35.</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Một hộp có 4 viên bi đỏ, 8 viên bi xanh và 7 viên bi vàng. Phải lấy ra ít nhất bao nhiêu viên bi (không nhìn vào hộp) để biến cố “Có ít nhất một viên bi xanh” là biến cố chắc chắn?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 12 viên</b></p><div class=\"why small\">Trường hợp xấu nhất là lấy hết 11 viên không phải màu xanh. Lấy thêm 1 viên nữa thì chắc chắn có bi xanh: 12 viên.</div>"
+    },
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Cho tam giác <i>ABC</i> có ba góc nhọn, <span class=\"hw hn\"><i>ACB</i></span> = 74°, <i>H</i> là trực tâm của tam giác. Tính số đo <span class=\"hw hn\"><i>HBC</i></span> (đơn vị: độ).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 16°</b></p><div class=\"why small\"><i>H</i> là trực tâm nên <i>BH</i> ⊥ <i>AC</i>. Gọi <i>D</i> là giao điểm của <i>BH</i> và <i>AC</i>; tam giác <i>BDC</i> vuông tại <i>D</i> nên <span class=\"hw hn\"><i>HBC</i></span> = 90° − 74° = 16°.</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Một hình lăng trụ đứng có đáy là hình thang với hai đáy 7 cm, 15 cm và chiều cao hình thang 8 cm; chiều cao của lăng trụ là 6 cm. Tính thể tích của hình lăng trụ (đơn vị: cm³).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 528 cm³</b></p><div class=\"why small\">S_đáy = <span class=\"fr\"><span>(7 + 15)·8</span><span>2</span></span> = 88 (cm²); V = S_đáy·h = 88·6 = 528 (cm³).</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN IV. Tự luận. (3 điểm)",
+   "dan": "Thí sinh trình bày lời giải từ câu 19 đến câu 21.",
+   "cau": [
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Một bể nước dạng hình hộp chữ nhật có chiều dài <i>x</i> (m), chiều rộng <i>y</i> (m), chiều cao <i>z</i> (m). Viết biểu thức đại số biểu thị thể tích <i>V</i> và diện tích xung quanh <i>S</i> của bể. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Tính <i>V</i> và <i>S</i> khi <i>x</i> = 9, <i>y</i> = 3, <i>z</i> = 7. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>V = <i>x</i><i>y</i><i>z</i> (m³). <b class=\"pt\">(0,25 đ)</b></li><li>S = 2(<i>x</i> + <i>y</i>)<i>z</i> (m²). <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>V = 9·3·7 = 189 (m³). <b class=\"pt\">(0,25 đ)</b></li><li>S = 2·(9 + 3)·7 = 168 (m²). <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Một hộp quà có dạng hình lập phương cạnh 15 cm. Tính diện tích giấy gói cần dùng (không tính phần mép dán) và thể tích hộp quà. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Người ta xếp các hộp quà đó vào một thùng hình hộp chữ nhật có kích thước 45 cm × 60 cm × 45 cm. Hỏi có thể xếp được nhiều nhất bao nhiêu hộp quà? <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Diện tích giấy gói: 6·15² = 1350 (cm²) <b class=\"pt\">(0,25 đ)</b></li><li>Thể tích: 15³ = 3375 (cm³) <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Theo ba kích thước, xếp được 3, 4, 3 hộp <b class=\"pt\">(0,25 đ)</b></li><li>Số hộp tối đa: 3·4·3 = 36 (hộp) <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> (1 điểm)</div><div class=\"tl-part\"><b>a)</b> Cho tam giác <i>DEF</i> có <span class=\"hw h1\"><i>E</i></span> &gt; <span class=\"hw h1\"><i>F</i></span>. Gọi <i>DK</i> là tia phân giác của <span class=\"hw hn\"><i>EDF</i></span> (<i>K</i> thuộc <i>EF</i>). So sánh <i>DE</i> và <i>DF</i>. <i>(0,5 điểm)</i></div><div class=\"tl-part\"><b>b)</b> Chứng minh <i>KE</i> &lt; <i>KF</i>. <i>(0,5 điểm)</i></div>",
+     "giai": "<div class=\"why\"><b>a)</b> (0,5 điểm) <ul class=\"st\"><li>Trong tam giác DEF: <span class=\"hw h1\"><i>E</i></span> &gt; <span class=\"hw h1\"><i>F</i></span> <b class=\"pt\">(0,25 đ)</b></li><li>Cạnh đối diện góc lớn hơn thì lớn hơn: DF &gt; DE <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> (0,5 điểm) <ul class=\"st\"><li>Lấy Q trên DF sao cho DQ = DE. ΔDEK = ΔDQK (c.g.c) nên KE = KQ và <span class=\"hw hn\"><i>DQK</i></span> = <span class=\"hw h1\"><i>E</i></span> <b class=\"pt\">(0,25 đ)</b></li><li><span class=\"hw hn\"><i>KQF</i></span> = 180° − <span class=\"hw hn\"><i>DQK</i></span> = 180° − <span class=\"hw h1\"><i>E</i></span> &gt; <span class=\"hw h1\"><i>F</i></span> (vì <span class=\"hw h1\"><i>E</i></span> + <span class=\"hw h1\"><i>F</i></span> &lt; 180°). Trong ΔKQF: KF &gt; KQ. Vậy KE = KQ &lt; KF. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

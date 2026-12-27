@@ -177,7 +177,7 @@ const simp12=(f,a,b,n=2000)=>{const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i+
 TLN12('t12k-13-two',4,'TH',[13],r=>{
   for(;;){const p=r.pick([4,9,16]),q=r.int(1,3),k=Math.sqrt(p),f=x=>Math.abs(p-x*x-q*x*x),S=simp12(f,-k,k,6000),ans=r2(S);if(nearHalf12(S,2))continue;
     return{kind:'tln',stem:`Tính diện tích hình phẳng giới hạn bởi các đường ${I('y')} = ${p} ${MINUS} ${X12}${sup(2)}, ${I('y')} = ${q===1?'':q}${X12}${sup(2)}, ${X12} = ${MINUS}${k}, ${X12} = ${k} (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
-      sol:`S = ∫ từ −${k} đến ${k} của |${p} − ${q+1}x²| dx. ${p} − ${q+1}x² = 0 ⟺ x = ±${Number.isInteger(Math.sqrt(p/(q+1)))?Math.sqrt(p/(q+1)):rt(fmt(p/(q+1)))}; chia đoạn theo các nghiệm và tính tích phân trên từng đoạn ⟹ S ≈ ${fmt(ans)}.`,chk:()=>Math.abs(simp12(f,-k,k,12000)-S)<1e-4&&Math.abs(ans-S)<=.005}}
+      sol:`S = ∫ từ −${k} đến ${k} của |${p} − ${q+1}x²| dx. ${p} − ${q+1}x² = 0 ⟺ x = ±${Number.isInteger(Math.sqrt(p/(q+1)))?Math.sqrt(p/(q+1)):rt(soThuong(p,q+1))}; chia đoạn theo các nghiệm và tính tích phân trên từng đoạn ⟹ S ≈ ${fmt(ans)}.`,chk:()=>Math.abs(simp12(f,-k,k,12000)-S)<1e-4&&Math.abs(ans-S)<=.005}}
 });
 TLN12('t12k-13-rot',4,'VD',[13],r=>{
   for(;;){const v=r.int(0,2);let V,st,sol;

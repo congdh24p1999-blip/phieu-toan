@@ -637,7 +637,7 @@ TLN11n('t11p-25-regtan',7,'VD',[25],r=>{
   for(;;){const a=r.int(2,8),b=r.int(a,a+6),sq=r.chance(.5);
     const h2=sq?b*b-a*a/2:b*b-a*a/3;if(h2<=0)continue;const h=Math.sqrt(h2),ap=sq?a/2:a*Math.sqrt(3)/6,t=h/ap,ans=r2(t);if(Math.abs(t*100-Math.floor(t*100)-.5)<.02)continue;
     return{kind:'tln',stem:`Cho hình chóp ${sq?'tứ giác':'tam giác'} đều có cạnh đáy bằng ${a}, cạnh bên bằng ${b}. Tính tang của góc giữa mặt bên và mặt đáy của hình chóp (làm tròn kết quả đến hàng phần trăm).`,ans,unit:'',
-      sol:`Gọi O là tâm đáy, M là trung điểm một cạnh đáy: góc cần tìm là SMO. ${sq?`OA = ${half2(a)}, OM = ${fmt(a/2)}`:`OA = ${r3g(a,3)}, OM = ${r3g(a,6)}`}; SO = ${rt(`${b}² − OA²`)} ${Number.isInteger(h2)?'= '+rtv(h2):'≈ '+rt(fmtAns(Math.round(h2*1e4)/1e4))}. tan SMO = ${fr('SO','OM')} ${Math.abs(ans-t)<1e-9?'=':'≈'} ${fmt(ans)}.`,
+      sol:`Gọi O là tâm đáy, M là trung điểm một cạnh đáy: góc cần tìm là SMO. ${sq?`OA = ${half2(a)}, OM = ${fmt(a/2)}`:`OA = ${r3g(a,3)}, OM = ${r3g(a,6)}`}; SO = ${rt(`${b}² − OA²`)} = ${Number.isInteger(h2)?rtv(h2):rt(sq?fr(2*b*b-a*a,2):fr(3*b*b-a*a,3))}. tan SMO = ${fr('SO','OM')} ${Math.abs(ans-t)<1e-9?'=':'≈'} ${fmt(ans)}.`,
       chk:()=>near(h*h+(sq?a*a/2:a*a/3),b*b,1e-9)&&Math.abs(ans-t)<=.005}}
 });
 
@@ -657,7 +657,7 @@ TLN11n('t11p-27-angle',7,'VD',[27],r=>{
 TLN11n('t11p-27-frust',7,'VD',[27],r=>{
   const a=r.int(4,10),b=r.int(2,a-1),h=r.int(2,8),V=h/3*(a*a+a*b+b*b),[ans,lt]=lam4(V,2,1),u=r.pick(['dm','cm']);
   return{kind:'tln',stem:`Một chiếc sọt đựng đồ có dạng khối chóp cụt tứ giác đều, đáy lớn là hình vuông cạnh ${a} ${u}, đáy nhỏ là hình vuông cạnh ${b} ${u}, chiều cao ${h} ${u}. Tính thể tích của chiếc sọt (đơn vị: ${u}³${Number.isInteger(V)?'':`, làm tròn kết quả đến ${lt}`}).`,ans,unit:u+'³',
-    sol:`V = ${fr('h',3)}(S + ${rt("SS′")} + S′) = ${fr(h,3)}(${a*a} + ${a*b} + ${b*b}) = ${fmt(ans)} (${u}³).`,chk:()=>near(V,h/3*(a*a+Math.sqrt(a*a*b*b)+b*b))};
+    sol:`V = ${fr('h',3)}(S + ${rt("SS′")} + S′) = ${fr(h,3)}(${a*a} + ${a*b} + ${b*b}) ${Math.abs(V-ans)<1e-9?'=':'≈'} ${fmt(ans)} (${u}³).`,chk:()=>near(V,h/3*(a*a+Math.sqrt(a*a*b*b)+b*b))};
 });
 N11n('k11p-27-prism',7,'TH',[27],r=>{
   const h=r.int(2,9),p=r.int(2,8),q=r.int(2,8),ang=r.pick([150,30]),V=Q(p*q*h,4);

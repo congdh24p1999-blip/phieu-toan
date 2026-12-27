@@ -21,6 +21,16 @@ Trang `de-on-hk1.html` do `sitegen.py` dựng từ `../de-on-hk1/ds.json`. Đề
 
 Lớp 10 – 12 của hai bộ học kì I, học kì II (26/12/2026): đề giữ câu và mức độ như lần phát hành đầu (`DE_BO.cu` trong `core3.js`), chỉ câu trả lời ngắn có đáp số dài quá 4 ô hoặc số liệu vô lí được thay; vì vậy tỉ lệ mức độ của bộ này khác đề mới ra trên trang (Chuẩn 40 – 30 – 30). Chỉ các đề có câu thay mới có file mới.
 
+Hai trang đề ôn học kì chỉ hiện đề của lớp đang chọn ở ô “Chọn lớp” (`chon_lop`, `LOP_JS`, `LOP_CSS` trong `sitegen.py`); link `#lop-9` mở thẳng lớp 9, `#cau-truc` mở phần cấu trúc đề. HTML vẫn chứa đủ 12 lớp, tắt JavaScript thì hiện hết.
+
+Trang bán phiếu làm cùng kiểu: ô “Chọn bộ phiếu” chỉ hiện bộ đang chọn. Dữ liệu từng bộ nằm trong `BAN_BO` (`sitegen.py`), khung một bộ dựng ở `_bo_sec`; link `#toan-9` (và link cũ `#gia`) mở thẳng bộ Toán 9, `#cach-mua` tới phần Cách mua.
+
+## Đề đọc ngay trên trang (`de-xem/`)
+
+Mười hai trang `de-thi-hoc-ki-2-toan-<lớp>.html` (mỗi lớp một trang, cho người tìm trên Google), mục “Đọc ngay” ở `de-on-tn.html`, `de-on-vao-10.html` do `sitegen.py` dựng (`de_xem`, `_hk2_lop`) từ `de-xem/<bộ>.json`. Dữ liệu do `node ../tools/xuat-de-xem.js [bộ,...]` xuất: lấy một đề mức Chuẩn trong bộ đề tải sẵn, in lại rồi so từng chữ với file PDF đang đăng, không khớp thì không ghi. **Xuất lại hoặc sửa một bộ đề PDF thì chạy lại công cụ này cho bộ đó.** Kiểm tra: `node ../tools/thu-de-doc.js`.
+
+Lời mời xem bộ phiếu sau khi tải: `GC_ON` trong `sitegen.py` (trang đề ôn) và cuối `site.js` (trang tạo đề); thêm bộ phiếu cho lớp mới thì thêm vào `MOI_BO` và `BO`.
+
 ## Đề ôn thi cuối học kì II (`../de-on-hk2/`)
 
 Trang `de-on-hk2.html` do `sitegen.py` dựng từ `../de-on-hk2/ds.json`: 10 đề mỗi lớp 1 – 12 (3 Cơ bản, 5 Chuẩn, 2 Nâng cao; lớp 1 – 5 theo khung đề tiểu học `TH_DE`, lớp 6 – 9 cấu trúc `chuan`, lớp 10 – 12 `tn`), xuất bằng `node ../tools/xuat-de-on-hk2.js [lớp,...]` (sau `build.sh`) theo chế độ bộ đề `DE_BO` như học kì I. Tên file `Toan<lớp>_HK2_De<n>.pdf`, file nén `Toan<lớp>_HK2_tron-bo.zip`. Mỗi lớp 76 – 144 dạng khác nhau trên 10 đề, một dạng có mặt tối đa 3 – 7 đề.
@@ -132,11 +142,12 @@ Mỗi dạng câu đăng kí bằng `reg(kind, id, ch, lv, gen, extra)` (qua cá
 
 ## Kiểm tra trước khi đẩy lên
 
-Lưu ý: `fmt(n)` làm tròn 2 chữ số thập phân. Số có từ 3 chữ số thập phân trở lên (xác suất 0,405; hệ số 0,025; 3,142) mà đưa vào đề, phương án đúng hay ý Đúng bằng `fmt` thì sẽ bị ghi sai (0,41; 0,03; 3,14). Dùng hàm hiện đủ chữ số (ví dụ `fmtAns` trong `core1.js`) hoặc ghi "xấp xỉ"; `kiem-tra-dap-an.js` bắt lỗi này.
+Lưu ý: `fmt(n)` làm tròn 2 chữ số thập phân. Số có từ 3 chữ số thập phân trở lên (xác suất 0,405; hệ số 0,025; 3,142) mà đưa vào đề, phương án đúng hay ý Đúng bằng `fmt` thì sẽ bị ghi sai (0,41; 0,03; 3,14). Dùng hàm hiện đủ chữ số (ví dụ `fmtAns` trong `core1.js`) hoặc ghi "xấp xỉ"; `kiem-tra-dap-an.js` bắt lỗi này. Trong lời giải, giá trị đã làm tròn phải đi với "≈" (`soBang(v, k, e)` tự chọn dấu), thương không chẵn thì giữ phân số (`soThuong(p, q)`), không viết `fmt(Math.round(x*1000)/1000)` vì làm tròn hai lần; `kiem-tra-lam-tron.js` bắt lỗi này.
 
 ```bash
 node sweep.js '.' [N]             # sinh N lần mỗi dạng (mặc định 3000), kiểm tra đáp án, phương án trùng, kí tự lỗi; thoát mã 1 nếu có lỗi
 node sweep.js 'tl8-9'             # chỉ các dạng có id khớp
+node ../tools/kiem-tra-tat-ca.js vat-li   # chạy đúng nhóm kiểm tra như trên GitHub, nhiều lệnh cùng lúc (không ghi nhóm: liệt kê các nhóm); thêm bài kiểm tra thì thêm lệnh vào file này
 node test.js 300 chuan gk2,ck2    # sinh đề theo cấu trúc, kiểm tra ma trận, mức độ
 node exttest.js                   # câu mở rộng bật/tắt
 node rep.js 'gk1|ck1'             # vị trí câu nào chỉ có 1 dạng (đề nào cũng giống)
@@ -148,6 +159,7 @@ node ../tools/kiem-tra-kieu-tot-nghiep.js 60   # đề Toán 10, 11, 12 kiểu t
 node ../tools/kiem-tra-tach.js     # bản tách theo lớp sinh đề, phiếu giống hệt bản một file
 node ../tools/kiem-tra-dap-an.js 150 [lớp]  # đáp án trắc nghiệm: phương án nhiễu trùng giá trị đáp án, cùng đề mà khác đáp án, số làm tròn 2 chữ số bị ghi như số đúng, số thập phân kiểu máy (5.625, 0,30000000000000004)
 node ../tools/kiem-tra-hop-ly.js 40 [lớp]   # độ hợp lí: “x = 16 = 16”, dấu trừ “-”, “4/4”, “1x”, “lớp 7a”, “+ (5)”, “(x)(x + 1)”, tam giác không tồn tại, “6x²/2”, “có 0 số”, “x − (−3)” trong lời giải, tỉ số “4 : 2”, diện tích tam giác đều sai, chiều cao chóp ≥ trung đoạn, vận tốc phi thực tế; CHO_SUA rỗng (đã rà tay lớp 6–12)
+node ../tools/kiem-tra-lam-tron.js 60 [lớp|mã dạng] # làm tròn trong lời giải: tính lại hai vế của mọi dấu "=", dấu "≈" có làm tròn đúng không, số bị `fmt` cắt mà vẫn ghi "="; NGHI=1 in thêm chỗ đáng ngờ, PHAN=i/n để chia phần
 node ../tools/kiem-tra-de-lop-1.js 300      # đề lớp 1: số câu, điểm theo mức và mạch, phạm vi số (10 / 100), không nhớ, không lẫn kiến thức lớp 2, hướng dẫn chấm cộng đúng điểm
 node ../tools/kiem-tra-de-tieu-hoc.js 200 # đề lớp 2 – 5: số câu, điểm theo mức, phạm vi bài của kì, phép tính trong lời giải, hướng dẫn chấm cộng đúng điểm
 node ../tools/thu-giao-dien.js     # thử qua Chromium (Playwright): đề, đáp án, ma trận mọi lớp và kì; phiếu mọi bài; tải Word; in A4; điện thoại (ảnh, file ở out/)

@@ -180,7 +180,7 @@ TL10('tl10-6-heron',3,'TH','a',[6],r=>{
     {pts:.5,html:`Cho tam giác ${I('ABC')} có ${I('BC')} = ${a}, ${I('CA')} = ${b}, ${I('AB')} = ${c}. Tính diện tích tam giác ${I('ABC')}.`},
     {pts:.5,html:`Tính bán kính đường tròn nội tiếp và bán kính đường tròn ngoại tiếp tam giác ${I('ABC')}${isInt(R*100)?'':' (làm tròn kết quả đến hàng phần trăm)'}.`}],
     sol:[ptxt([[`Nửa chu vi p = ${fmt(p)}.`,.25],[`S = √(p(p − a)(p − b)(p − c)) = √(${fmt(p)}·${fmt(p-a)}·${fmt(p-b)}·${fmt(p-c)}) = ${S}.`,.25]]),
-      ptxt([[`r = ${fr('S','p')} = ${fmt(Math.round(rr*100)/100)}.`,.25],[`R = ${fr('abc','4S')} = ${fr(a*b*c,4*S)} ${isInt(R*100)?'=':'≈'} ${fmt(Math.round(R*100)/100)}.`,.25]])],chk:()=>true};
+      ptxt([[`r = ${fr('S','p')} = ${fr(S,fmt(p))} ${soBang(rr)}.`,.25],[`R = ${fr('abc','4S')} = ${fr(a*b*c,4*S)} ${isInt(R*100)?'=':'≈'} ${fmt(Math.round(R*100)/100)}.`,.25]])],chk:()=>true};
 });
 TL10('tl10-6-real',3,'VD','c',[6],r=>{
   const d=r.int(5,20)*10,A=r.int(50,75),B=r.int(45,70),C=180-A-B,AC=d*Math.sin(B*RAD10)/Math.sin(C*RAD10),h=AC*Math.sin(A*RAD10);

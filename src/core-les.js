@@ -342,7 +342,7 @@ LX('tl',9,25,'tl9l-25-table','TH',r=>{const a=r.int(2,3),b=r.int(2,4);
     [[`Mỗi kết quả là cặp (i; j) với i là số thẻ hộp thứ nhất, j là số thẻ hộp thứ hai.`,`Ω = {${Array.from({length:a},(_,i)=>Array.from({length:b},(_,j)=>`(${i+1}; ${j+1})`).join('; ')).join('; ')}}.`],[`Ω có ${a}·${b} = ${a*b} phần tử.`,`Có ${Math.min(a,b)} phần tử có hai số bằng nhau.`]])});
 /* Bài 31: Hình trụ và hình nón */
 LX('tln',9,31,'t9l-31-cone','TH',r=>{const R=r.int(2,9),h=r.int(3,15),v=Math.round(Math.PI*R*R*h/3*10)/10;
-  return{kind:'tln',stem:`Tính thể tích của hình nón có bán kính đáy ${R} cm và chiều cao ${h} cm (đơn vị: cm³, làm tròn đến hàng phần mười).`,ans:v,unit:'cm³',sol:`V = ${fr(1,3)}π·${R}${sup(2)}·${h} = ${R*R*h/3%1===0?R*R*h/3:fmt(Math.round(R*R*h/3*100)/100)}π ≈ ${fmt(v)} (cm³).`,chk:()=>true}});
+  return{kind:'tln',stem:`Tính thể tích của hình nón có bán kính đáy ${R} cm và chiều cao ${h} cm (đơn vị: cm³, làm tròn đến hàng phần mười).`,ans:v,unit:'cm³',sol:`V = ${fr(1,3)}π·${R}${sup(2)}·${h} = ${soThuong(R*R*h,3)}π ≈ ${fmt(v)} (cm³).`,chk:()=>true}});
 LX('nlc',9,31,'m9l-31-cyl','TH',r=>{const R=r.int(3,9),h=r.int(3,15);
   return mkTxt(r,{stem:`Diện tích xung quanh của hình trụ có bán kính đáy ${R} cm và chiều cao ${h} cm là`,correct:`${2*R*h}π cm²`,wrongs:[`${R*h}π cm²`,`${R*R*h}π cm²`,`${2*R*h} cm²`],sol:`S xq = 2πRh = 2π·${R}·${h} = ${2*R*h}π (cm²).`,chk:()=>true})});
 

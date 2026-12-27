@@ -35,7 +35,7 @@ from html.parser import HTMLParser
 HOST = "congdh24p1999-blip.github.io"
 BASE = "https://" + HOST
 SITEMAPS = [BASE + "/sitemap.xml", BASE + "/phieu-toan/sitemap.xml"]
-PAGES_NEED_GOAT = [BASE + "/phieu-toan/" + p for p in ("ban-phieu.html", "de-on-hk1.html", "de-on-hk2.html", "de-on-tn.html", "de-on-vao-10.html", "phieu-khtn-7.html")]
+PAGES_NEED_GOAT = [BASE + "/phieu-toan/" + p for p in ("ban-phieu.html", "de-on-hk1.html", "de-on-hk2.html", "de-on-tn.html", "de-on-vao-10.html", "phieu-khtn-7.html", "de-thi-hoc-ki-2-toan-9.html", "de-thi-hoc-ki-2-toan-12.html")]
 UA = "kiem-tra-trang/1.0 (+https://github.com/congdh24p1999-blip/phieu-toan)"
 MARKER = "<!-- kiem-tra-trang-that -->"
 PLACEHOLDER = re.compile(r"LINK_[A-Z_]{3,}|\bTODO\b|\bFIXME\b|lorem ipsum|\{\{[^}]{0,40}\}\}", re.I)

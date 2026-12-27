@@ -249,7 +249,17 @@ ul.plain li{max-width:66ch}
     var h=a.getAttribute('href'),m=/^de-on-(hk1|hk2|tn|vao-10)\/(?:Toan(\d+)_)?.*\.(pdf|docx|zip)$/.exec(h);if(!m)return;
     var loai={pdf:'tai-pdf',docx:'tai-word',zip:'tai-zip'}[m[3]],ki={hk1:'ck1',hk2:'ck2',tn:'tn','vao-10':'tn'}[m[1]];
     try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:loai+'/'+(m[2]||(m[1]==='vao-10'?9:12))+'-'+ki,title:loai,event:true})}catch(_){}
+    moi(m[2]||(m[1]==='vao-10'?9:12),ki);
   });
+  var BO={"6": "học kì II", "7": "học kì II", "8": "học kì II", "9": "ôn thi vào 10", "10": "học kì II", "11": "học kì II", "12": "ôn thi tốt nghiệp"},da=false;
+  function moi(lop,ki){
+    if(da||!BO[lop])return;da=true;
+    var d=document.createElement('div');d.className='moibar';d.setAttribute('role','status');
+    d.innerHTML='<p>Đang tải đề về máy. Muốn luyện chắc từng chủ đề? <a href="ban-phieu.html#toan-'+lop+'">Xem bộ phiếu Toán '+lop+' '+BO[lop]+', có lời giải từng bước</a></p><button type="button" aria-label="Đóng lời mời">×</button>';
+    d.querySelector('button').onclick=function(){d.remove()};
+    d.querySelector('a').onclick=function(){try{window.goatcounter.count({path:'moi-phieu/'+lop+'-'+ki,title:'moi-phieu',event:true})}catch(_){}};
+    document.body.appendChild(d);
+  }
 })();
 </script>
 </body>

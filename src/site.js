@@ -87,3 +87,19 @@ function trackEv(path){
   if(LINK)s.addEventListener('load',()=>{const tu=(Q.get('tu')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);trackEv(`mo-link/${MON.ev}${state.mode==='ws'?'phieu-':''}${state.grade}-${state.kind}${tu?'/'+tu:''}`)});
   [['#printExam','in-de'],['#printKey','in-dap-an'],['#wordExam','word-de'],['#wordKey','word-dap-an'],['#printMx','in-ma-tran'],['#wordMx','word-ma-tran']].forEach(([id,n])=>{const b=$(id);if(b)b.addEventListener('click',()=>track(n))});
 })();
+/* ---------- Mời xem bộ phiếu có lời giải ngay sau khi in hoặc tải Word (Toán 6 – 12, mỗi ngày nhiều nhất một lần) ----------
+   Bản cho các trang đề ôn tải sẵn ở src/sitegen.py (GC_ON); kiểu .moibar trong head.html. */
+{
+  const BO={6:'học kì II',7:'học kì II',8:'học kì II',9:'ôn thi vào 10',10:'học kì II',11:'học kì II',12:'ôn thi tốt nghiệp'};
+  const moi=()=>{
+    const g=state.grade,ngay=new Date().toDateString();if(MON.ten!=='Toán'||!BO[g]||document.querySelector('.moibar'))return;
+    try{if(localStorage.getItem('xdt-moi')===ngay)return;localStorage.setItem('xdt-moi',ngay)}catch(e){}
+    const d=document.createElement('div');d.className='moibar noprint';d.setAttribute('role','status');
+    d.innerHTML=`<p>Muốn học sinh luyện chắc từng chủ đề? <a href="ban-phieu.html#toan-${g}">Xem bộ phiếu Toán ${g} ${BO[g]}, có lời giải từng bước</a></p><button type="button" aria-label="Đóng lời mời">×</button>`;
+    d.querySelector('button').onclick=()=>d.remove();d.querySelector('a').onclick=()=>trackEv(`moi-phieu/${g}-${state.kind}`);
+    document.body.appendChild(d)};
+  let in_=false;
+  ['#printExam','#printKey'].forEach(i=>$(i).addEventListener('click',()=>{in_=true}));
+  addEventListener('afterprint',()=>{if(in_){in_=false;moi()}});
+  ['#wordExam','#wordKey'].forEach(i=>$(i).addEventListener('click',()=>setTimeout(moi,1200)));
+}

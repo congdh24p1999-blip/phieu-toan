@@ -1,0 +1,81 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "205",
+ "phut": 35,
+ "cls": "th1",
+ "phan": [
+  {
+   "ten": "PHẦN I. Trắc nghiệm (3 điểm)",
+   "dan": "Khoanh vào chữ đặt trước câu trả lời đúng.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> (0,5 điểm) Số “ba mươi tư” viết là</div><div class=\"opts c4\"><div><b>A.</b> 33</div><div><b>B.</b> 34</div><div><b>C.</b> 43</div><div><b>D.</b> 45</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 34</p><div class=\"why small\">“ba mươi tư” viết là 34.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> (0,5 điểm) Số bé nhất trong các số 77, 83, 13, 47 là</div><div class=\"opts c4\"><div><b>A.</b> 13</div><div><b>B.</b> 47</div><div><b>C.</b> 77</div><div><b>D.</b> 83</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 13</p><div class=\"why small\">So sánh các số: số bé nhất là 13.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> (0,5 điểm) Phép tính nào có kết quả lớn nhất?</div><div class=\"opts c4\"><div><b>A.</b> 85 − 55</div><div><b>B.</b> 35 − 10</div><div><b>C.</b> 36 − 32</div><div><b>D.</b> 70 − 50</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> 85 − 55</p><div class=\"why small\">70 − 50 = 20; 85 − 55 = 30; 35 − 10 = 25; 36 − 32 = 4. Kết quả lớn nhất là 30.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> (0,5 điểm) Kết quả của phép tính 81 − 51 là</div><div class=\"opts c4\"><div><b>A.</b> 28</div><div><b>B.</b> 30</div><div><b>C.</b> 31</div><div><b>D.</b> 40</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 30</p><div class=\"why small\">81 − 51 = 30.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> (0,5 điểm) Hôm nay là thứ Bảy. Ngày mai là</div><div class=\"opts c4\"><div><b>A.</b> Thứ Bảy</div><div><b>B.</b> Thứ Hai</div><div><b>C.</b> Chủ nhật</div><div><b>D.</b> Thứ Sáu</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> Chủ nhật</p><div class=\"why small\">Thứ tự các ngày: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật. Ngày mai là Chủ nhật.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> (0,5 điểm) Ngọc cao hơn Vy, Vy cao hơn Hùng. Bạn nào thấp nhất?</div><div class=\"opts c2\"><div><b>A.</b> Hùng</div><div><b>B.</b> Vy</div><div><b>C.</b> Ba bạn cao bằng nhau</div><div><b>D.</b> Ngọc</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> Hùng</p><div class=\"why small\">Từ cao đến thấp: Ngọc, Vy, Hùng.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Tự luận (7 điểm)",
+   "dan": "",
+   "cau": [
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> (2 điểm) Đặt tính rồi tính:</div><div class=\"tl-part\"><div class=\"opts c4 thluoi\"><div>75 + 2<br>………………<br>………………<br>………………</div><div>41 + 26<br>………………<br>………………<br>………………</div><div>87 − 5<br>………………<br>………………<br>………………</div><div>82 − 50<br>………………<br>………………<br>………………</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>75 + 2 = 77 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>41 + 26 = 67 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>87 − 5 = 82 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>82 − 50 = 32 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> (1 điểm) Cho các số: 13; 17; 50; 43.</div><div class=\"tl-part\"><b>a)</b> Viết các số trên theo thứ tự từ lớn đến bé: ……………………………………</div><div class=\"tl-part\"><b>b)</b> Số lớn nhất là ………; số bé nhất là ………</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>50; 43; 17; 13. <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>Số lớn nhất là 50. <b class=\"pt\">(0,25 đ)</b></li><li>Số bé nhất là 13. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> (1 điểm) Điền dấu &gt;, &lt;, = thích hợp vào chỗ chấm:</div><div class=\"tl-part\"><div class=\"opts c2 thluoi\"><div>83 + 5 …… 89</div><div>44 − 11 …… 32</div><div>44 + 2 …… 46</div><div>19 …… 78 − 57</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>83 + 5 &lt; 89 (vì 83 + 5 = 88) <b class=\"pt\">(0,25 đ)</b></li><li>44 − 11 &gt; 32 (vì 44 − 11 = 33) <b class=\"pt\">(0,25 đ)</b></li><li>44 + 2 = 46 (vì 44 + 2 = 46) <b class=\"pt\">(0,25 đ)</b></li><li>19 &lt; 78 − 57 (vì 78 − 57 = 21) <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> (1 điểm) Quan sát tranh đoàn tàu:<div class=\"figure\"><svg class=\"chart thv\" viewBox=\"0 0 468 130\" width=\"468\" height=\"130\" role=\"img\" aria-label=\"Tranh ghép hình\"><rect x=\"8\" y=\"50\" width=\"74\" height=\"56\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><rect x=\"18\" y=\"58\" width=\"24\" height=\"24\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><path d=\"M48 50h28l-14 -28z\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></path><circle cx=\"26\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><circle cx=\"64\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><line x1=\"82\" y1=\"92\" x2=\"100\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"></line><rect x=\"100\" y=\"58\" width=\"74\" height=\"48\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><circle cx=\"118\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><circle cx=\"156\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><rect x=\"126\" y=\"68\" width=\"24\" height=\"24\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><line x1=\"174\" y1=\"92\" x2=\"192\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"></line><rect x=\"192\" y=\"58\" width=\"74\" height=\"48\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><circle cx=\"210\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><circle cx=\"248\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><rect x=\"218\" y=\"68\" width=\"24\" height=\"24\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><line x1=\"266\" y1=\"92\" x2=\"284\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"></line><rect x=\"284\" y=\"58\" width=\"74\" height=\"48\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><circle cx=\"302\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><circle cx=\"340\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><path d=\"M304 96h34l-17 -28z\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></path><line x1=\"358\" y1=\"92\" x2=\"376\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"></line><rect x=\"376\" y=\"58\" width=\"74\" height=\"48\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><circle cx=\"394\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><circle cx=\"432\" cy=\"116\" r=\"10\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></circle><path d=\"M396 96h34l-17 -28z\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></path></svg></div>Viết số thích hợp vào chỗ chấm:</div><div class=\"tl-part\"><b>a)</b> Có ……… hình tròn.</div><div class=\"tl-part\"><b>b)</b> Có ……… hình tam giác.</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>Có 10 hình tròn. <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>Có 3 hình tam giác. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> (1 điểm) Thanh gỗ dài 86 cm, người ta cưa đi 54 cm. Hỏi thanh gỗ còn lại dài bao nhiêu xăng-ti-mét? Viết phép tính thích hợp rồi trả lời.</div><div class=\"tl-part\"><b>a)</b> Phép tính: …………………………………………</div><div class=\"tl-part\"><b>b)</b> Trả lời: Thanh gỗ còn lại dài ……… cm.</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>86 − 54 = 32 <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>Trả lời: Thanh gỗ còn lại dài <b>32</b> cm. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> (1 điểm) Dùng cả ba số 63, 50, 13 và các dấu +, −, = để viết các phép tính đúng.</div><div class=\"tl-part\">Viết 4 phép tính:<br><div class=\"opts c2 thluoi\"><div>………………………………</div><div>………………………………</div><div>………………………………</div><div>………………………………</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>50 + 13 = 63 <b class=\"pt\">(0,25 đ)</b></li><li>13 + 50 = 63 <b class=\"pt\">(0,25 đ)</b></li><li>63 − 50 = 13 <b class=\"pt\">(0,25 đ)</b></li><li>63 − 13 = 50 <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

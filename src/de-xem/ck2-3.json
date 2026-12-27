@@ -1,0 +1,76 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "205",
+ "phut": 40,
+ "cls": "th1 th2",
+ "phan": [
+  {
+   "ten": "PHẦN I. Trắc nghiệm (3 điểm)",
+   "dan": "Khoanh vào chữ đặt trước câu trả lời đúng.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> (0,5 điểm) Số 9&nbsp;210 đọc là</div><div class=\"opts c2\"><div><b>A.</b> Chín nghìn hai trăm mười</div><div><b>B.</b> Chín nghìn không trăm mười hai</div><div><b>C.</b> Một nghìn hai trăm chín mươi</div><div><b>D.</b> Chín nghìn một trăm hai mươi</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> Chín nghìn hai trăm mười</p><div class=\"why small\">9&nbsp;210 đọc là “chín nghìn hai trăm mười”.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> (0,5 điểm) Làm tròn số 4&nbsp;049 đến hàng chục thì được số nào?</div><div class=\"opts c4\"><div><b>A.</b> 4&nbsp;030</div><div><b>B.</b> 4&nbsp;040</div><div><b>C.</b> 4&nbsp;050</div><div><b>D.</b> 4&nbsp;070</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 4 050</p><div class=\"why small\">Xét chữ số hàng đơn vị của 4&nbsp;049: chữ số đó lớn hơn hoặc bằng 5 nên làm tròn lên được 4&nbsp;050.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> (0,5 điểm) Tìm số thích hợp: □ : 2 = 27&nbsp;552</div><div class=\"opts c4\"><div><b>A.</b> 55&nbsp;102</div><div><b>B.</b> 55&nbsp;104</div><div><b>C.</b> 55&nbsp;106</div><div><b>D.</b> 55&nbsp;114</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 55 104</p><div class=\"why small\">Muốn tìm số bị chia ta lấy thương nhân với số chia: 27&nbsp;552 × 2 = 55&nbsp;104.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> (0,5 điểm) <div class=\"figure\"><svg class=\"chart thv\" viewBox=\"0 0 208.46153846153845 120\" width=\"208.46153846153845\" height=\"120\" role=\"img\" aria-label=\"Hình chữ nhật\"><rect x=\"8\" y=\"6\" width=\"138.46153846153845\" height=\"90\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></rect><text x=\"77.23076923076923\" y=\"112\" font-size=\"13\" text-anchor=\"middle\">20 cm</text><text x=\"152.46153846153845\" y=\"56\" font-size=\"13\" text-anchor=\"start\">13 cm</text></svg></div>Chu vi hình chữ nhật trong hình là bao nhiêu?</div><div class=\"opts c4\"><div><b>A.</b> 33 cm</div><div><b>B.</b> 66 cm</div><div><b>C.</b> 68 cm</div><div><b>D.</b> 260 cm</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 66 cm</p><div class=\"why small\">Chu vi hình chữ nhật là (20 + 13) × 2 = 66 (cm).</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> (0,5 điểm) Tháng 4 có bao nhiêu ngày?</div><div class=\"opts c4\"><div><b>A.</b> 28 ngày</div><div><b>B.</b> 29 ngày</div><div><b>C.</b> 30 ngày</div><div><b>D.</b> 31 ngày</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 30 ngày</p><div class=\"why small\">Tháng 4 có 30 ngày.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> (0,5 điểm) Trong hộp có 3 viên bi đỏ và 1 viên bi vàng. Không nhìn vào hộp, lấy ra một viên bi. Viên bi lấy ra không thể có màu nào?</div><div class=\"opts c4\"><div><b>A.</b> Vàng</div><div><b>B.</b> Đỏ</div><div><b>C.</b> Đỏ hoặc vàng</div><div><b>D.</b> Xanh</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> Xanh</p><div class=\"why small\">Trong hộp không có bi xanh nên không thể lấy được bi xanh.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Tự luận (7 điểm)",
+   "dan": "",
+   "cau": [
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> (2 điểm) Đặt tính rồi tính:</div><div class=\"tl-part\"><div class=\"opts c4 thluoi\"><div>43&nbsp;491 + 3&nbsp;091<br>………………<br>………………<br>………………<br>………………<br>………………</div><div>53&nbsp;633 − 30&nbsp;860<br>………………<br>………………<br>………………<br>………………<br>………………</div><div>22&nbsp;523 × 2<br>………………<br>………………<br>………………<br>………………<br>………………</div><div>58&nbsp;116 : 3<br>………………<br>………………<br>………………<br>………………<br>………………</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>43&nbsp;491 + 3&nbsp;091 = 46&nbsp;582 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>53&nbsp;633 − 30&nbsp;860 = 22&nbsp;773 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>22&nbsp;523 × 2 = 45&nbsp;046 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>58&nbsp;116 : 3 = 19&nbsp;372 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> (1 điểm) Làm tròn số 27&nbsp;029 đến hàng nghìn thì được số nào?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>Xét chữ số hàng trăm của 27&nbsp;029: chữ số đó bé hơn 5 nên làm tròn xuống được 27&nbsp;000. <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 27&nbsp;000. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> (1 điểm) Quyển truyện giá 44&nbsp;000 đồng. An đưa cô bán hàng tờ 50&nbsp;000 đồng. Cô bán hàng trả lại An bao nhiêu tiền?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>50&nbsp;000 − 44&nbsp;000 = 6&nbsp;000 (đồng). <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 6&nbsp;000 đồng. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> (2 điểm) Một nhà máy mỗi tháng làm được 21&nbsp;772 sản phẩm. Sau 2 tháng, nhà máy đã bán 1&nbsp;000 sản phẩm. Hỏi còn lại bao nhiêu sản phẩm?</div><div class=\"tl-part\"><b>Bài giải</b><br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>Số sản phẩm làm được trong 2 tháng là: <b class=\"pt\">(0,25 đ)</b></li><li>21&nbsp;772 × 2 = 43&nbsp;544 (sản phẩm). <b class=\"pt\">(0,5 đ)</b></li><li>Số sản phẩm còn lại là: <b class=\"pt\">(0,25 đ)</b></li><li>43&nbsp;544 − 1&nbsp;000 = 42&nbsp;544 (sản phẩm). <b class=\"pt\">(0,5 đ)</b></li><li>Đáp số: 42&nbsp;544 sản phẩm. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> (1 điểm) Viết số thích hợp vào chỗ chấm:</div><div class=\"tl-part\"><b>a)</b> 50&nbsp;000 + 8&nbsp;000 + 900 + 60 + 8 = …………………</div><div class=\"tl-part\"><b>b)</b> 90&nbsp;000 + 2&nbsp;000 + 40 + 4 = …………………</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>50&nbsp;000 + 8&nbsp;000 + 900 + 60 + 8 = 58&nbsp;968. <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>90&nbsp;000 + 2&nbsp;000 + 40 + 4 = 92&nbsp;044. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

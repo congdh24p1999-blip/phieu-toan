@@ -1,0 +1,137 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "291",
+ "phut": 90,
+ "cls": "",
+ "phan": [
+  {
+   "ten": "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> Tập xác định của hàm số <i>y</i> = log<sub>2</sub> (<i>x</i> − 1) là</div><div class=\"opts c4\"><div><b>A.</b> (1; +∞)</div><div><b>B.</b> (−∞; 1)</div><div><b>C.</b> (−∞; 1]</div><div><b>D.</b> [1; +∞)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> (1; +∞)</p><div class=\"why small\">Hàm số xác định khi <i>x</i> − 1 &gt; 0 ⟺ <i>x</i> &gt; 1. Vậy tập xác định là (1; +∞).</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> Giá trị của 125<sup>−1/3</sup> bằng</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>1</span><span>5</span></span></div><div><b>B.</b> <span class=\"fr\"><span>125</span><span>3</span></span></div><div><b>C.</b> 5</div><div><b>D.</b> 25</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <span class=\"fr\"><span>1</span><span>5</span></span></p><div class=\"why small\">125 = 5<sup>3</sup> nên 125<sup>−1/3</sup> = (5<sup>3</sup>)<sup>−1/3</sup> = 5<sup>−1</sup> = <span class=\"fr\"><span>1</span><span>5</span></span>.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> Trong không gian, tập hợp các điểm <i>M</i> cách đều hai điểm phân biệt <i>A</i>, <i>B</i> là</div><div class=\"opts c1\"><div><b>A.</b> mặt phẳng trung trực của đoạn thẳng <i>AB</i></div><div><b>B.</b> mặt phẳng vuông góc với <i>AB</i> tại <i>A</i></div><div><b>C.</b> đường trung trực của đoạn thẳng <i>AB</i></div><div><b>D.</b> trung điểm của đoạn thẳng <i>AB</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> mặt phẳng trung trực của đoạn thẳng <i>AB</i></p><div class=\"why small\">Tập hợp các điểm cách đều A, B là mặt phẳng đi qua trung điểm của AB và vuông góc với AB, tức là mặt phẳng trung trực của AB.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> Đường thẳng <i>d</i> vuông góc với mặt phẳng (<i>P</i>) nếu</div><div class=\"opts c1\"><div><b>A.</b> <i>d</i> vuông góc với hai đường thẳng cắt nhau cùng nằm trong (<i>P</i>)</div><div><b>B.</b> <i>d</i> vuông góc với hai đường thẳng song song cùng nằm trong (<i>P</i>)</div><div><b>C.</b> <i>d</i> cắt (<i>P</i>)</div><div><b>D.</b> <i>d</i> vuông góc với một đường thẳng nằm trong (<i>P</i>)</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> <i>d</i> vuông góc với hai đường thẳng cắt nhau cùng nằm trong (<i>P</i>)</p><div class=\"why small\">Điều kiện: một đường thẳng vuông góc với hai đường thẳng cắt nhau cùng thuộc một mặt phẳng thì vuông góc với mặt phẳng đó.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> Trong không gian, khẳng định nào sau đây đúng?</div><div class=\"opts c1\"><div><b>A.</b> Nếu <i>a</i> ∥ (<i>P</i>) và <i>b</i> ⊥ (<i>P</i>) thì <i>a</i> ∥ <i>b</i>.</div><div><b>B.</b> Nếu <i>d</i> ⊥ (<i>P</i>) và mặt phẳng (<i>Q</i>) chứa <i>d</i> thì (<i>Q</i>) ⊥ (<i>P</i>).</div><div><b>C.</b> Nếu hai mặt phẳng cắt nhau cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng song song với mặt phẳng thứ ba.</div><div><b>D.</b> Nếu đường thẳng <i>d</i> vuông góc với mặt phẳng (<i>P</i>) thì góc giữa <i>d</i> và (<i>P</i>) bằng 0°.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> Nếu <i>d</i> ⊥ (<i>P</i>) và mặt phẳng (<i>Q</i>) chứa <i>d</i> thì (<i>Q</i>) ⊥ (<i>P</i>).</p><div class=\"why small\">Khẳng định đúng: “Nếu <i>d</i> ⊥ (<i>P</i>) và mặt phẳng (<i>Q</i>) chứa <i>d</i> thì (<i>Q</i>) ⊥ (<i>P</i>)”. Ba khẳng định còn lại đều sai.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> Cho hai biến cố <i>A</i> và <i>B</i> với <i>P</i>(<i>A</i>) = 0,4, <i>P</i>(<i>B</i>) = 0,5 và <i>P</i>(<i>A</i> ∩ <i>B</i>) = 0,3. Xác suất <i>P</i>(<i>A</i> ∪ <i>B</i>) bằng</div><div class=\"opts c4\"><div><b>A.</b> 0,1</div><div><b>B.</b> 0,2</div><div><b>C.</b> 0,6</div><div><b>D.</b> 1,2</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 0,6</p><div class=\"why small\"><i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>) − <i>P</i>(<i>A</i> ∩ <i>B</i>) = 0,4 + 0,5 − 0,3 = 0,6.</div>"
+    },
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> Cho hai biến cố xung khắc <i>A</i> và <i>B</i> với <i>P</i>(<i>A</i>) = 0,2 và <i>P</i>(<i>B</i>) = 0,1. Xác suất <i>P</i>(<i>A</i> ∪ <i>B</i>) bằng</div><div class=\"opts c4\"><div><b>A.</b> 0,02</div><div><b>B.</b> 0,3</div><div><b>C.</b> 0,4</div><div><b>D.</b> 0,7</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 0,3</p><div class=\"why small\"><i>A</i> và <i>B</i> xung khắc nên <i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>) = 0,2 + 0,1 = 0,3.</div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> Cho <i>A</i> và <i>B</i> là hai biến cố độc lập. Khẳng định nào sau đây đúng?</div><div class=\"opts c2\"><div><b>A.</b> <i>A</i> và <i>A̅</i> là hai biến cố độc lập.</div><div><b>B.</b> <i>A̅</i> và <i>B̅</i> là hai biến cố độc lập.</div><div><b>C.</b> P(<i>A</i> ∪ <i>B</i>) = P(<i>A</i>) + P(<i>B</i>).</div><div><b>D.</b> <i>A</i> và <i>B</i> là hai biến cố xung khắc.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <i>A̅</i> và <i>B̅</i> là hai biến cố độc lập.</p><div class=\"why small\">Nếu A, B độc lập thì các cặp A và B̄, Ā và B, Ā và B̄ cũng độc lập. Độc lập không có nghĩa là xung khắc.</div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> Đạo hàm của hàm số <i>y</i> = cos <i>x</i> là</div><div class=\"opts c4\"><div><b>A.</b> <i>y</i>′ = cos <i>x</i></div><div><b>B.</b> <i>y</i>′ = sin <i>x</i></div><div><b>C.</b> <i>y</i>′ = −cos <i>x</i></div><div><b>D.</b> <i>y</i>′ = −sin <i>x</i></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <i>y</i>′ = −sin <i>x</i></p><div class=\"why small\">Theo bảng đạo hàm của các hàm số sơ cấp cơ bản: (cos <i>x</i>)′ = −sin <i>x</i>.</div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> Cho hàm số <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 4<i>x</i> + 3. Đạo hàm <i>f</i>′(−2) (theo định nghĩa) bằng</div><div class=\"opts c4\"><div><b>A.</b> −8</div><div><b>B.</b> −7</div><div><b>C.</b> −4</div><div><b>D.</b> 8</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án A:</b> −8</p><div class=\"why small\">Với <i>x</i> ≠ −2: <span class=\"fr\"><span><i>f</i>(<i>x</i>) − <i>f</i>(−2)</span><span><i>x</i> + 2</span></span> = (<i>x</i> − 2) − 4. Cho <i>x</i> → −2: <i>f</i>′(−2) = −4 − 4 = −8.</div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> Đạo hàm của hàm số <i>y</i> = <i>e</i><sup><i>x</i></sup> là</div><div class=\"opts c2\"><div><b>A.</b> <i>y</i>′ = −sin <i>x</i>.</div><div><b>B.</b> <i>y</i>′ = <span class=\"fr\"><span>1</span><span>cos<sup>2</sup> <i>x</i></span></span>.</div><div><b>C.</b> <i>y</i>′ = <i>e</i><sup><i>x</i></sup>.</div><div><b>D.</b> <i>y</i>′ = cos <i>x</i>.</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> <i>y</i>′ = <i>e</i><sup><i>x</i></sup>.</p><div class=\"why small\">Theo bảng đạo hàm của các hàm số thường gặp: (<i>e</i><sup><i>x</i></sup>)′ = <i>e</i><sup><i>x</i></sup>.</div>"
+    },
+    {
+     "n": 12,
+     "de": "<div class=\"qs\"><b>Câu 12.</b> Cho hàm số <i>y</i> = <i>x</i><sup>2</sup>. Khi <i>x</i> thay đổi từ <i>x</i><sub>0</sub> = 1 đến <i>x</i><sub>0</sub> + <i>Δx</i> với <i>Δx</i> = 2 thì <i>y</i> thay đổi một lượng <i>Δy</i> = <i>f</i>(<i>x</i><sub>0</sub> + <i>Δx</i>) − <i>f</i>(<i>x</i><sub>0</sub>). Giá trị của <i>Δy</i> là</div><div class=\"opts c4\"><div><b>A.</b> 4</div><div><b>B.</b> 7</div><div><b>C.</b> 8</div><div><b>D.</b> 9</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 8</p><div class=\"why small\">Δy = f(1 + 2) − f(1) = 3² − 1² = 9 − 1 = 8.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Câu trắc nghiệm đúng sai. (4 điểm)",
+   "dan": "Thí sinh trả lời từ câu 13 đến câu 16. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
+   "cau": [
+    {
+     "n": 13,
+     "de": "<div class=\"qs\"><b>Câu 13.</b> Cho <i>a</i> &gt; 0, <i>a</i> ≠ 1; <i>x</i>, <i>y</i> &gt; 0 và <i>m</i>, <i>n</i> là các số thực. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> log<sub><i>a</i></sub> <i>x</i><sup><i>n</i></sup> = <i>n</i>·log<sub><i>a</i></sub> <i>x</i></li><li><b>b)</b> <i>a</i><sup><i>m</i></sup>·<i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i> + <i>n</i></sup></li><li><b>c)</b> log<sub><i>a</i></sub> <i>b</i> = <span class=\"fr\"><span>ln <i>a</i></span><span>ln <i>b</i></span></span></li><li><b>d)</b> <i>a</i><sup>−<i>n</i></sup> = −<i>a</i><sup><i>n</i></sup></li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Lôgarit của một lũy thừa: log<sub><i>a</i></sub> <i>x</i><sup><i>n</i></sup> = <i>n</i>·log<sub><i>a</i></sub> <i>x</i>.</div><div class=\"why small\"><b>b) Đúng.</b> Nhân hai lũy thừa cùng cơ số thì cộng các số mũ.</div><div class=\"why small\"><b>c) Sai.</b> Công thức đổi cơ số: log<sub><i>a</i></sub> <i>b</i> = <span class=\"fr\"><span>ln <i>b</i></span><span>ln <i>a</i></span></span>.</div><div class=\"why small\"><b>d) Sai.</b> Lũy thừa với số mũ âm: <i>a</i><sup>−<i>n</i></sup> = <span class=\"fr\"><span>1</span><span><i>a</i><sup><i>n</i></sup></span></span>.</div>"
+    },
+    {
+     "n": 14,
+     "de": "<div class=\"qs\"><b>Câu 14.</b> Xét tính đúng sai của các khẳng định sau (trong không gian):</div><ol class=\"ys\"><li><b>a)</b> Qua một điểm cho trước có duy nhất một mặt phẳng vuông góc với một đường thẳng cho trước</li><li><b>b)</b> Nếu <i>d</i> ⊥ (<i>P</i>) thì <i>d</i> vuông góc với mọi đường thẳng nằm trong (<i>P</i>)</li><li><b>c)</b> Nếu hai mặt phẳng cắt nhau cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng song song với mặt phẳng thứ ba</li><li><b>d)</b> Nếu đường thẳng <i>d</i> vuông góc với mặt phẳng (<i>P</i>) thì góc giữa <i>d</i> và (<i>P</i>) bằng 0°</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> Khẳng định đúng là: “Qua một điểm cho trước có duy nhất một mặt phẳng vuông góc với một đường thẳng cho trước”.</div><div class=\"why small\"><b>b) Đúng.</b> Khẳng định đúng là: “Nếu <i>d</i> ⊥ (<i>P</i>) thì <i>d</i> vuông góc với mọi đường thẳng nằm trong (<i>P</i>)”.</div><div class=\"why small\"><b>c) Sai.</b> Khẳng định đúng là: “Nếu hai mặt phẳng cắt nhau cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba”.</div><div class=\"why small\"><b>d) Sai.</b> Khẳng định đúng là: “Nếu đường thẳng <i>d</i> vuông góc với mặt phẳng (<i>P</i>) thì góc giữa <i>d</i> và (<i>P</i>) bằng 90°”.</div>"
+    },
+    {
+     "n": 15,
+     "de": "<div class=\"qs\"><b>Câu 15.</b> Gieo một đồng xu ba lần liên tiếp (S: sấp, N: ngửa). Gọi <i>A</i>: “Có ít nhất hai lần xuất hiện mặt ngửa”, <i>B</i>: “Hai lần đầu giống nhau”. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Biến cố <i>A</i> có 4 kết quả thuận lợi.</li><li><b>b)</b> Biến cố <i>AB</i> = {NNN}.</li><li><b>c)</b> Biến cố <i>A</i> ∪ <i>B</i> có 6 kết quả thuận lợi.</li><li><b>d)</b> Không gian mẫu có 6 phần tử.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> <i>A</i> = {SNN, NSN, NNS, NNN}.</div><div class=\"why small\"><b>b) Sai.</b> <i>AB</i> gồm các kết quả thuận lợi cho cả <i>A</i> và <i>B</i>.</div><div class=\"why small\"><b>c) Đúng.</b> <i>A</i> ∪ <i>B</i> = {SSS, SSN, SNN, NSN, NNS, NNN}.</div><div class=\"why small\"><b>d) Sai.</b> 2·2·2 = 8.</div>"
+    },
+    {
+     "n": 16,
+     "de": "<div class=\"qs\"><b>Câu 16.</b> Một vật chuyển động có quãng đường <i>s</i>(<i>t</i>) = 4<i>t</i><sup>2</sup> + 9<i>t</i> (mét), với <i>t</i> tính bằng giây. Xét tính đúng sai của các khẳng định sau:</div><ol class=\"ys\"><li><b>a)</b> Sau 3 giây vật đi được 63 m.</li><li><b>b)</b> Vận tốc trung bình của vật trong 3 giây đầu là 33 m/s.</li><li><b>c)</b> Vận tốc tức thời của vật tại thời điểm <i>t</i> = 6 là 33 m/s.</li><li><b>d)</b> Vận tốc tức thời của vật bằng 65 m/s tại thời điểm <i>t</i> = 8 giây.</li></ol>",
+     "giai": "<div class=\"why small\"><b>a) Đúng.</b> s(3) = 63 (m).</div><div class=\"why small\"><b>b) Sai.</b> v_tb = s(3) : 3 = 63 : 3 = 21 (m/s).</div><div class=\"why small\"><b>c) Sai.</b> v(6) = s′(6) = <span class=\"lm\">lim<small><i>t</i>→6</small></span> [4(t + 6) + 9] = 57 (m/s).</div><div class=\"why small\"><b>d) Sai.</b> v(t) = s′(t) = 8t + 9; 8t + 9 = 65 ⇔ t = 7.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN III. Câu trắc nghiệm trả lời ngắn. (3 điểm)",
+   "dan": "Thí sinh trả lời từ câu 17 đến câu 22. Chỉ ghi kết quả, không cần trình bày lời giải.",
+   "cau": [
+    {
+     "n": 17,
+     "de": "<div class=\"qs\"><b>Câu 17.</b> Một chất phóng xạ có chu kì bán rã là 8 năm. Biết khối lượng ban đầu là 160 g, khối lượng chất đó còn lại sau 16 năm được tính theo công thức <i>m</i>(<i>t</i>) = 160·(0,5)<sup><span class=\"fr\"><span><i>t</i></span><span>8</span></span></sup>. Tính khối lượng còn lại (đơn vị: gam).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 40 g</b></p><div class=\"why small\"><i>m</i>(16) = 160·(0,5)<sup><span class=\"fr\"><span>16</span><span>8</span></span></sup> = 160·(0,5)<sup>2</sup> = 40 (g).</div>"
+    },
+    {
+     "n": 18,
+     "de": "<div class=\"qs\"><b>Câu 18.</b> Cho khối tứ diện OABC có OA, OB, OC đôi một vuông góc và OA = 7 cm, OB = 9 cm, OC = 4 cm. Tính thể tích của khối tứ diện (đơn vị: cm³).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 42 cm³</b></p><div class=\"why small\">OA ⊥ (OBC) nên V = <span class=\"fr\"><span>1</span><span>3</span></span>·OA·S<sub>OBC</sub> = <span class=\"fr\"><span>1</span><span>3</span></span>·7·<span class=\"fr\"><span>9·4</span><span>2</span></span> = 42 (cm³).</div>"
+    },
+    {
+     "n": 19,
+     "de": "<div class=\"qs\"><b>Câu 19.</b> Cho hình chóp <i>S.ABCD</i> có đáy <i>ABCD</i> là hình chữ nhật, <i>AB</i> = 6<i>a</i>, <i>AD</i> = 8<i>a</i>, <i>SA</i> ⊥ (<i>ABCD</i>) và <i>SA</i> = 24<i>a</i>. Tính tan của góc giữa hai mặt phẳng (<i>SBD</i>) và (<i>ABCD</i>) (làm tròn đến hàng phần trăm nếu cần).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 5</b></p><div class=\"why small\">Kẻ <i>AH</i> ⊥ <i>BD</i> (<i>H</i> ∈ <i>BD</i>). Vì <i>SA</i> ⊥ (<i>ABCD</i>) nên <i>SA</i> ⊥ <i>BD</i>, suy ra <i>BD</i> ⊥ (<i>SAH</i>) và <i>SH</i> ⊥ <i>BD</i>. Do đó góc giữa (<i>SBD</i>) và (<i>ABCD</i>) là <span class=\"hw hn\"><i>SHA</i></span>. Ta có <i>BD</i> = 10<i>a</i>, <i>AH</i> = <span class=\"fr\"><span><i>AB</i>·<i>AD</i></span><span><i>BD</i></span></span> = <span class=\"fr\"><span>6<i>a</i>·8<i>a</i></span><span>10<i>a</i></span></span> = <span class=\"fr\"><span>24</span><span>5</span></span><i>a</i>. Vậy tan<span class=\"hw hn\"><i>SHA</i></span> = <span class=\"fr\"><span><i>SA</i></span><span><i>AH</i></span></span> = <span class=\"fr\"><span>24<i>a</i>·10<i>a</i></span><span>6<i>a</i>·8<i>a</i></span></span> = 5.</div>"
+    },
+    {
+     "n": 20,
+     "de": "<div class=\"qs\"><b>Câu 20.</b> Một hộp chứa 7 viên bi đỏ và 3 viên bi xanh (cùng kích thước, khối lượng). Lấy ngẫu nhiên đồng thời hai viên bi. Tính xác suất để hai viên bi lấy được khác màu (làm tròn đến hàng phần trăm).</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 0,47</b></p><div class=\"why small\">Số cách lấy hai viên bi: C(10, 2) = 45; số cách lấy một viên đỏ và một viên xanh: 7·3 = 21. Xác suất bằng <span class=\"fr\"><span>21</span><span>45</span></span> ≈ 0,47.</div>"
+    },
+    {
+     "n": 21,
+     "de": "<div class=\"qs\"><b>Câu 21.</b> Cho hàm số <i>f</i>(<i>x</i>) = 2<i>x</i><sup>3</sup> − 15<i>x</i><sup>2</sup> + 24<i>x</i>. Tính tổng các nghiệm của phương trình <i>f</i>′(<i>x</i>) = 0.</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: 5</b></p><div class=\"why small\"><i>f</i>′(<i>x</i>) = 6<i>x</i><sup>2</sup> − 30<i>x</i> + 24 = 6(<i>x</i> − 4)(<i>x</i> − 1) = 0 có hai nghiệm <i>x</i> = 4 và <i>x</i> = 1. Tổng bằng 5.</div>"
+    },
+    {
+     "n": 22,
+     "de": "<div class=\"qs\"><b>Câu 22.</b> Tiếp tuyến của đồ thị hàm số <i>y</i> = <i>x</i><sup>3</sup> tại điểm có hoành độ −6 cắt trục hoành tại điểm có hoành độ bằng bao nhiêu?</div>",
+     "giai": "<p class=\"da\"><b>Đáp án: −4</b></p><div class=\"why small\">Theo định nghĩa, y′(−6) = <span class=\"lm\">lim<small><i>x</i>→−6</small></span> (x² − 6x + 36) = 108. Tiếp tuyến: y = 108(x + 6) − 216. Cho y = 0: x = −6 − (−6)/3 = −4.</div>"
+    }
+   ]
+  }
+ ]
+}

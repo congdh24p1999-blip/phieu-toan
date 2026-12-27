@@ -1,5 +1,6 @@
 name: Kiểm tra trước khi xuất bản
 # Mỗi lần đẩy mã lên nhánh main: dựng lại trang từ src/ và chạy toàn bộ bộ kiểm tra.
+# Các bài kiểm tra chia thành nhóm, mỗi nhóm chạy trên một máy riêng cùng lúc; lệnh của từng nhóm ở tools/kiem-tra-tat-ca.js.
 # Nếu có lỗi, lần chạy báo "failed" (GitHub gửi email cho chủ kho mã).
 # Khi GitHub Pages đặt nguồn là "GitHub Actions" (Settings → Pages → Source), trang chỉ được
 # xuất bản khi mọi kiểm tra đều đạt; workflow tự nhận ra cài đặt này, không cần chỉnh gì thêm.
@@ -17,93 +18,45 @@ permissions:
 concurrency: { group: 'kiem-tra-${{ github.event_name }}-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   kiem-tra:
+    name: Kiểm tra ${{ matrix.nhom }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false            # một nhóm lỗi thì các nhóm khác vẫn chạy hết, để thấy đủ lỗi trong một lượt
+      matrix:
+        nhom: [toan-dang-cau, toan-de, vat-li, hoa-hoc, sinh-hoc, khtn, giao-dien]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Cài esbuild (nén mã)
+        run: npm install --no-save esbuild@0.28.2 acorn@8.19.0
+      - name: Cài Playwright (thử giao diện)
+        if: matrix.nhom == 'giao-dien'
+        run: |
+          npm install --no-save esbuild@0.28.2 acorn@8.19.0 playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Dựng trang từ src/
+        run: cd src && ./build.sh
+      - name: Chạy nhóm kiểm tra
+        run: node tools/kiem-tra-tat-ca.js ${{ matrix.nhom }}
+  # Dựng và gom trang để xuất bản, chạy cùng lúc với kiểm tra; chỉ được đưa lên khi mọi nhóm kiểm tra đều đạt (xem xuat-ban).
+  dong-goi:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Cài esbuild (nén mã) và Playwright (thử giao diện)
-        run: |
-          npm install --no-save esbuild@0.28.2 playwright@1.65.2 acorn@8.19.0
-          npx playwright install --with-deps chromium
+      - name: Cài esbuild (nén mã)
+        run: npm install --no-save esbuild@0.28.2 acorn@8.19.0
       - name: Dựng trang từ src/
         run: cd src && ./build.sh
-      - name: Kiểm tra đề (ba mức độ)
-        run: |
-          cd src
-          node test.js 300 co_ban
-          node test.js 300 chuan
-          node test.js 300 nang_cao
-          node test.js 200 chuan 9ck1 pbnt
-          node test.js 200 chuan 12ck1 ql1
-      - name: Kiểm tra đề theo ma trận của trường (đúng chương, bài, mức độ, năng lực; khớp bản gốc)
-        run: node tools/kiem-tra-ma-tran-truong.js 150
-      - name: Kiểm tra thẻ Ma trận xếp đúng chương (lớp 6 – 12)
-        run: node tools/kiem-tra-chuong-ma-tran.js 5
-      - name: Kiểm tra đề Toán 10, 11, 12 kiểu thi tốt nghiệp (đáp số vừa 4 ô, mức độ khớp gợi ý trên trang)
-        run: node tools/kiem-tra-kieu-tot-nghiep.js 60
-      - name: Kiểm tra bản tách theo lớp sinh đề, phiếu giống bản một file
-        run: node tools/kiem-tra-tach.js
-      - name: Kiểm tra đề lớp 1 (điểm, mức, phạm vi số)
-        run: node tools/kiem-tra-de-lop-1.js 300
-      - name: Kiểm tra đề lớp 2 – 5 (điểm, mức, phạm vi bài, phép tính trong lời giải)
-        run: node tools/kiem-tra-de-tieu-hoc.js 200
-      - name: Kiểm tra câu mở rộng
-        run: cd src && node exttest.js
-      - name: Kiểm tra từng dạng câu
-        run: node tools/kiem-tra-mau.js 500
-      - name: Kiểm tra đáp án trắc nghiệm (phương án trùng giá trị, làm tròn, nhất quán)
-        run: node tools/kiem-tra-dap-an.js 150
-      - name: Kiểm tra độ hợp lí của đề (trình bày, tam giác tồn tại)
-        run: node tools/kiem-tra-hop-ly.js 40
-      - name: Thử giao diện trong trình duyệt (đề, phiếu, Word, in A4, điện thoại)
-        run: node tools/thu-giao-dien.js
-      - name: Thử chọn môn trên trang chung (Toán, Vật lí, Hoá học, Sinh học, Khoa học tự nhiên; link cũ vẫn mở đúng đề)
-        run: node tools/thu-chon-mon.js
-      - name: Kiểm tra trang Vật lí (từng dạng câu, đáp án, đề, giao diện)
-        run: |
-          export CORE=core-ly.js
-          node tools/kiem-tra-mau.js 500
-          node tools/kiem-tra-dap-an.js 150
-          node tools/kiem-tra-hop-ly.js 40
-          for d in co_ban chuan nang_cao; do for g in 6 7 9 10 11 12; do for c in chuan tn; do node src/test.js 200 $d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c; done; done; done
-          for d in co_ban chuan nang_cao; do for c in chuan tn; do node src/test.js 200 $d gk1,ck1,gk2,ck2 $c; done; done
-          node tools/kiem-tra-pham-vi.js 1
-          node tools/kiem-tra-tot-nghiep-mon.js 150
-          node tools/thu-vat-li.js
-      - name: Kiểm tra trang Hoá học (từng dạng câu, cân bằng phương trình, đáp án, đề, giao diện)
-        run: |
-          export CORE=core-hoa.js
-          node tools/kiem-tra-mau.js 500
-          node tools/kiem-tra-dap-an.js 150
-          node tools/kiem-tra-hop-ly.js 40
-          node tools/kiem-tra-hoa.js 40
-          for d in co_ban chuan nang_cao; do for g in 9 10 11 12; do for c in chuan tn; do node src/test.js 200 $d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c; done; done; done
-          for d in co_ban chuan nang_cao; do for c in chuan tn; do node src/test.js 200 $d gk1,ck1,gk2,ck2 $c; node src/test.js 200 $d 6gk1,6ck1,7gk1,7ck1 $c; done; done
-          node tools/kiem-tra-pham-vi.js 1
-          node tools/kiem-tra-tot-nghiep-mon.js 150
-          node tools/thu-hoa-hoc.js
-      - name: Kiểm tra trang Sinh học (từng dạng câu, đáp án, đề, đề ôn tốt nghiệp, giao diện)
-        run: |
-          export CORE=core-sinh.js
-          printf '%s\n' 'tools/kiem-tra-mau.js 500' 'tools/kiem-tra-dap-an.js 150' 'tools/kiem-tra-hop-ly.js 40' 'tools/kiem-tra-pham-vi.js 1' 'tools/kiem-tra-tot-nghiep-mon.js 150' | xargs -P4 -I{} sh -c 'node {}'
-          for d in co_ban chuan nang_cao; do for c in chuan tn; do for g in 6 7 '' 9 10 11 12; do echo "$d ${g}gk1,${g}ck1,${g}gk2,${g}ck2 $c"; done; done; done | xargs -P4 -I{} sh -c 'node src/test.js 200 {}'
-          printf '%s\n' 6,7 8,9 10,11 12 | xargs -P4 -I{} node tools/thu-sinh-hoc.js {}
-      - name: Kiểm tra trang Khoa học tự nhiên 6 – 9 (từng dạng câu, đáp án, đề song song và nối tiếp, giao diện)
-        run: |
-          export CORE=core-khtn.js
-          node tools/kiem-tra-mau.js 300
-          node tools/kiem-tra-dap-an.js 100
-          node tools/kiem-tra-hop-ly.js 30
-          for c in chuan ds3; do node src/test.js 100 chuan 6gk1,6ck1,6gk2,6ck2,7gk1,7ck1,7gk2,7ck2,gk1,ck1,gk2,ck2,9gk1,9ck1,9gk2,9ck2 $c; done
-          printf '6\n7\n8\n9\n' | xargs -P4 -I{} node tools/kiem-tra-khtn.js 1 {}
-          node tools/thu-khtn.js
       - name: Xem GitHub Pages đang xuất bản theo cách nào
         id: mode
-        if: github.event_name != 'pull_request'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: echo "mode=$(gh api repos/${{ github.repository }}/pages --jq .build_type 2>/dev/null || echo none)" >> "$GITHUB_OUTPUT"
       - name: Gom các file của trang
@@ -123,8 +76,8 @@ jobs:
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }
   xuat-ban:
-    needs: kiem-tra
-    if: needs.kiem-tra.outputs.mode == 'workflow'
+    needs: [kiem-tra, dong-goi]   # thiếu một nhóm đạt là không xuất bản
+    if: needs.dong-goi.outputs.mode == 'workflow'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:

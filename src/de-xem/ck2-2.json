@@ -1,0 +1,76 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "205",
+ "phut": 40,
+ "cls": "th1 th2",
+ "phan": [
+  {
+   "ten": "PHẦN I. Trắc nghiệm (3 điểm)",
+   "dan": "Khoanh vào chữ đặt trước câu trả lời đúng.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> (0,5 điểm) Số “sáu trăm tám mươi ba” viết là</div><div class=\"opts c4\"><div><b>A.</b> 583</div><div><b>B.</b> 638</div><div><b>C.</b> 683</div><div><b>D.</b> 694</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 683</p><div class=\"why small\">“sáu trăm tám mươi ba” viết là 683.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> (0,5 điểm) Phép nhân 2 × 5 đọc là</div><div class=\"opts c4\"><div><b>A.</b> Hai lần năm</div><div><b>B.</b> Hai cộng năm</div><div><b>C.</b> Năm nhân hai</div><div><b>D.</b> Hai nhân năm</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> Hai nhân năm</p><div class=\"why small\">2 × 5 đọc là “hai nhân năm”.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> (0,5 điểm) Sắp xếp các số 570; 699; 451; 323 theo thứ tự từ lớn đến bé. Số đứng thứ ba là số nào?</div><div class=\"opts c4\"><div><b>A.</b> 323</div><div><b>B.</b> 451</div><div><b>C.</b> 570</div><div><b>D.</b> 699</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 451</p><div class=\"why small\">Sắp xếp: 699; 570; 451; 323. Số đứng thứ ba là 451.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> (0,5 điểm) Đồ vật nào dưới đây có dạng khối cầu?</div><div class=\"opts c2\"><div><b>A.</b> Hộp bánh</div><div><b>B.</b> Lon nước ngọt</div><div><b>C.</b> Viên bi</div><div><b>D.</b> Con xúc xắc</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> Viên bi</p><div class=\"why small\">Quả bóng, quả địa cầu, viên bi, quả bóng bàn có dạng khối cầu.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> (0,5 điểm) Sự việc nào dưới đây không thể xảy ra?</div><div class=\"opts c2\"><div><b>A.</b> Ngày mai trời mưa</div><div><b>B.</b> Một tuần có 7 ngày</div><div><b>C.</b> Em đi bộ một bước tới Mặt Trăng</div><div><b>D.</b> Ngày mai mặt trời mọc ở phía đông</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> Em đi bộ một bước tới Mặt Trăng</p><div class=\"why small\">Sự việc trái với thực tế thì không thể xảy ra. Các sự việc còn lại đều có thể xảy ra.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> (0,5 điểm) Có 3 tờ 100 đồng và 2 tờ 200 đồng. Số tiền đó đổi được bao nhiêu tờ 100 đồng?</div><div class=\"opts c4\"><div><b>A.</b> 5 tờ</div><div><b>B.</b> 6 tờ</div><div><b>C.</b> 7 tờ</div><div><b>D.</b> 8 tờ</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 7 tờ</p><div class=\"why small\">3 tờ 100 đồng và 2 tờ 200 đồng là 700 đồng. 700 đồng gồm 7 trăm nên đổi được 7 tờ 100 đồng.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Tự luận (7 điểm)",
+   "dan": "",
+   "cau": [
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> (2 điểm) Đặt tính rồi tính:</div><div class=\"tl-part\"><div class=\"opts c4 thluoi\"><div>114 + 143<br>………………<br>………………<br>………………</div><div>532 + 174<br>………………<br>………………<br>………………</div><div>739 − 213<br>………………<br>………………<br>………………</div><div>331 − 169<br>………………<br>………………<br>………………</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>114 + 143 = 257 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>532 + 174 = 706 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>739 − 213 = 526 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>331 − 169 = 162 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> (1 điểm) Tính nhẩm:</div><div class=\"tl-part\"><div class=\"opts c4 thluoi\"><div>2 × 5 = …………</div><div>8 : 2 = …………</div><div>20 : 5 = …………</div><div>5 × 5 = …………</div></div></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>2 × 5 = 10 <b class=\"pt\">(0,25 đ)</b></li><li>8 : 2 = 4 <b class=\"pt\">(0,25 đ)</b></li><li>20 : 5 = 4 <b class=\"pt\">(0,25 đ)</b></li><li>5 × 5 = 25 <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> (1 điểm) Linh cao 122 cm, Hoa thấp hơn Linh 8 cm. Hỏi Hoa cao bao nhiêu xăng-ti-mét?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>Hoa cao là: 122 − 8 = 114 (cm). <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 114 cm. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> (2 điểm) Mẹ mua 7 túi cam, mỗi túi có 5 quả cam.</div><div class=\"tl-part\"><b>a)</b> Hỏi mẹ mua tất cả bao nhiêu quả cam?<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………</div><div class=\"tl-part\"><b>b)</b> Mẹ biếu bà 12 quả cam. Hỏi mẹ còn lại bao nhiêu quả cam?<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>Mẹ mua tất cả số quả cam là: <b class=\"pt\">(0,25 đ)</b></li><li>5 × 7 = 35 (quả). <b class=\"pt\">(0,5 đ)</b></li><li>Đáp số: 35 quả cam. <b class=\"pt\">(0,25 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>Mẹ còn lại số quả cam là: <b class=\"pt\">(0,25 đ)</b></li><li>35 − 12 = 23 (quả). <b class=\"pt\">(0,5 đ)</b></li><li>Đáp số: 23 quả cam. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> (1 điểm) Tính:</div><div class=\"tl-part\"><b>a)</b> 467 + 154 − 142 = ……………………………………</div><div class=\"tl-part\"><b>b)</b> 361 + 220 − 302 = ……………………………………</div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>467 + 154 = 621; 621 − 142 = 479. <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li>361 + 220 = 581; 581 − 302 = 279. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}

@@ -33,7 +33,7 @@ NCq('nlc','k6n5-31-map',6,2,7,'VD',[31],r=>{
     const hm=m=>(m=Math.round(m),m>=60?`${Math.floor(m/60)} giờ${m%60?' '+(m%60)+' phút':''}`:`${m} phút`); /* làm tròn phút: min/2 từng in ra “5.000000000000014 phút” */
     return mkTxt(r,{stem:`Trên bản đồ tỉ lệ 1 : ${fmtBig(k)}, quãng đường từ nhà Lan đến thành phố dài ${fmt(x)} cm. Một ô tô đi quãng đường đó với vận tốc trung bình ${v} km/h thì mất bao lâu?`,correct:hm(min),
       wrongs:[hm(min*10),hm(Math.round(min/10)||1),hm(min+30),hm(min/2),hm(min*2)].filter(s=>s!==hm(min)),
-      sol:`Quãng đường thực tế: ${fmt(x)}·${fmtBig(k)} = ${fmtBig(x*k)} (cm) = ${fmt(km)} km. Thời gian: ${fmt(km)} : ${v} = ${fmt(min/60)} giờ = ${hm(min)}.`,chk:()=>near(min,x*k/100000/v*60)})}
+      sol:`Quãng đường thực tế: ${fmt(x)}·${fmtBig(k)} = ${fmtBig(x*k)} (cm) = ${fmt(km)} km. Thời gian: ${fmt(km)} : ${v} = ${soThuong(Math.round(min),60)} giờ = ${hm(min)}.`,chk:()=>near(min,x*k/100000/v*60)})}
 });
 /* Bài 31: tỉ số phần trăm thay đổi khi chuyển đi */
 NCq('nlc','k6n5-31-move',6,2,7,'VD',[31],r=>{

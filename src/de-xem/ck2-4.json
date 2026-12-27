@@ -1,0 +1,76 @@
+{
+ "so": 5,
+ "diff": "chuan",
+ "code": "205",
+ "phut": 40,
+ "cls": "th1 th2 th4",
+ "phan": [
+  {
+   "ten": "PHẦN I. Trắc nghiệm (3 điểm)",
+   "dan": "Khoanh vào chữ đặt trước câu trả lời đúng.",
+   "cau": [
+    {
+     "n": 1,
+     "de": "<div class=\"qs\"><b>Câu 1.</b> (0,5 điểm) Số thích hợp điền vào ô trống: <span class=\"fr\"><span>8</span><span>9</span></span> = <span class=\"fr\"><span>24</span><span>□</span></span></div><div class=\"opts c4\"><div><b>A.</b> 9</div><div><b>B.</b> 25</div><div><b>C.</b> 27</div><div><b>D.</b> 28</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> 27</p><div class=\"why small\">Nhân cả tử số và mẫu số với 3: <span class=\"fr\"><span>8</span><span>9</span></span> = <span class=\"fr\"><span>24</span><span>27</span></span>.</div>"
+    },
+    {
+     "n": 2,
+     "de": "<div class=\"qs\"><b>Câu 2.</b> (0,5 điểm) <span class=\"fr\"><span>2</span><span>3</span></span> − <span class=\"fr\"><span>1</span><span>3</span></span> = ?</div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>1</span><span>6</span></span></div><div><b>B.</b> <span class=\"fr\"><span>1</span><span>3</span></span></div><div><b>C.</b> <span class=\"fr\"><span>2</span><span>3</span></span></div><div><b>D.</b> <span class=\"fr\"><span>1</span><span>2</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <span class=\"fr\"><span>1</span><span>3</span></span></p><div class=\"why small\"><span class=\"fr\"><span>2</span><span>3</span></span> − <span class=\"fr\"><span>1</span><span>3</span></span> = <span class=\"fr\"><span>1</span><span>3</span></span>.</div>"
+    },
+    {
+     "n": 3,
+     "de": "<div class=\"qs\"><b>Câu 3.</b> (0,5 điểm) Tìm số thích hợp: □ − <span class=\"fr\"><span>22</span><span>25</span></span> = <span class=\"fr\"><span>2</span><span>5</span></span></div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>4</span><span>5</span></span></div><div><b>B.</b> <span class=\"fr\"><span>24</span><span>25</span></span></div><div><b>C.</b> <span class=\"fr\"><span>16</span><span>25</span></span></div><div><b>D.</b> <span class=\"fr\"><span>32</span><span>25</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> <span class=\"fr\"><span>32</span><span>25</span></span></p><div class=\"why small\">Số bị trừ bằng hiệu cộng với số trừ: <span class=\"fr\"><span>2</span><span>5</span></span> + <span class=\"fr\"><span>22</span><span>25</span></span> = <span class=\"fr\"><span>10</span><span>25</span></span> + <span class=\"fr\"><span>22</span><span>25</span></span> = <span class=\"fr\"><span>32</span><span>25</span></span>.</div>"
+    },
+    {
+     "n": 4,
+     "de": "<div class=\"qs\"><b>Câu 4.</b> (0,5 điểm) Hình ảnh nào cho ta hai đường thẳng song song?</div><div class=\"opts c1\"><div><b>A.</b> Kim giờ và kim phút lúc 3 giờ</div><div><b>B.</b> Hai cạnh liền nhau của bảng lớp hình chữ nhật</div><div><b>C.</b> Hai đường ray tàu hoả trên đoạn đường thẳng</div><div><b>D.</b> Cột cờ và mặt sân phẳng</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án C:</b> Hai đường ray tàu hoả trên đoạn đường thẳng</p><div class=\"why small\">Hai đường thẳng song song không bao giờ cắt nhau, dù kéo dài mãi về hai phía.</div>"
+    },
+    {
+     "n": 5,
+     "de": "<div class=\"qs\"><b>Câu 5.</b> (0,5 điểm) Dãy số liệu: Số học sinh vắng mặt của một trường trong 7 ngày học lần lượt là 16; 15; 4; 18; 17; 9; 8.<br>Số liệu lớn nhất trong dãy là</div><div class=\"opts c4\"><div><b>A.</b> 4 học sinh</div><div><b>B.</b> 8 học sinh</div><div><b>C.</b> 16 học sinh</div><div><b>D.</b> 18 học sinh</div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án D:</b> 18 học sinh</p><div class=\"why small\">So sánh các số trong dãy, số lớn nhất là 18.</div>"
+    },
+    {
+     "n": 6,
+     "de": "<div class=\"qs\"><b>Câu 6.</b> (0,5 điểm) Tìm số thích hợp: □ × <span class=\"fr\"><span>1</span><span>7</span></span> = <span class=\"fr\"><span>1</span><span>2</span></span></div><div class=\"opts c2\"><div><b>A.</b> <span class=\"fr\"><span>1</span><span>14</span></span></div><div><b>B.</b> <span class=\"fr\"><span>7</span><span>2</span></span></div><div><b>C.</b> 4</div><div><b>D.</b> <span class=\"fr\"><span>2</span><span>9</span></span></div></div>",
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> <span class=\"fr\"><span>7</span><span>2</span></span></p><div class=\"why small\">Thừa số bằng tích chia cho thừa số kia: <span class=\"fr\"><span>1</span><span>2</span></span> : <span class=\"fr\"><span>1</span><span>7</span></span> = <span class=\"fr\"><span>1</span><span>2</span></span> × <span class=\"fr\"><span>7</span><span>1</span></span> = <span class=\"fr\"><span>7</span><span>2</span></span>.</div>"
+    }
+   ]
+  },
+  {
+   "ten": "PHẦN II. Tự luận (7 điểm)",
+   "dan": "",
+   "cau": [
+    {
+     "n": 7,
+     "de": "<div class=\"qs\"><b>Câu 7.</b> (2 điểm) Thực hiện các yêu cầu sau.</div><div class=\"tl-part\"><b>a)</b> Đặt tính rồi tính:<br><div class=\"opts c2 thluoi\"><div>102 × 24<br>………………………………<br>………………………………<br>………………………………<br>………………………………</div><div>247 : 13<br>………………………………<br>………………………………<br>………………………………<br>………………………………</div></div></div><div class=\"tl-part\"><b>b)</b> Tính:<br><div class=\"opts c2 thluoi\"><div><span class=\"fr\"><span>1</span><span>6</span></span> + <span class=\"fr\"><span>11</span><span>12</span></span> = …………………………</div><div><span class=\"fr\"><span>3</span><span>4</span></span> × <span class=\"fr\"><span>1</span><span>5</span></span> = …………………………</div></div></div>",
+     "giai": "<div class=\"why\"><b>a)</b> <ul class=\"st\"><li>102 × 24 = 2&nbsp;448 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li><li>247 : 13 = 19 (đặt tính đúng 0,25 đ; tính đúng 0,25 đ) <b class=\"pt\">(0,5 đ)</b></li></ul></div><div class=\"why\"><b>b)</b> <ul class=\"st\"><li><span class=\"fr\"><span>1</span><span>6</span></span> + <span class=\"fr\"><span>11</span><span>12</span></span> = <span class=\"fr\"><span>2</span><span>12</span></span> + <span class=\"fr\"><span>11</span><span>12</span></span> = <span class=\"fr\"><span>13</span><span>12</span></span> <b class=\"pt\">(0,5 đ)</b></li><li><span class=\"fr\"><span>3</span><span>4</span></span> × <span class=\"fr\"><span>1</span><span>5</span></span> = <span class=\"fr\"><span>3</span><span>20</span></span> <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 8,
+     "de": "<div class=\"qs\"><b>Câu 8.</b> (1 điểm) <span class=\"fr\"><span>3</span><span>4</span></span> của 20 m là bao nhiêu?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>20 × <span class=\"fr\"><span>3</span><span>4</span></span> = 15 (m). <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 15 m. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 9,
+     "de": "<div class=\"qs\"><b>Câu 9.</b> (1 điểm) <div class=\"figure\"><svg class=\"chart thv\" viewBox=\"0 0 200 102\" width=\"244\" height=\"124\" role=\"img\" aria-label=\"Hình bình hành\"><path d=\"M40 14h120l-28 60H12z\" fill=\"#f6f6f6\" stroke=\"#222\" stroke-width=\"1.6\"></path><text x=\"72\" y=\"92\" font-size=\"13\" text-anchor=\"middle\">35 cm</text><text x=\"152\" y=\"50\" font-size=\"13\" text-anchor=\"start\">18 cm</text></svg></div>Tổng độ dài các cạnh của hình bình hành trong hình là bao nhiêu?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>(35 + 18) × 2 = 106 (cm). <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 106 cm. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 10,
+     "de": "<div class=\"qs\"><b>Câu 10.</b> (2 điểm) Một mảnh vườn hình chữ nhật có chu vi 130 m, chiều dài hơn chiều rộng 7 m. Tính chiều dài mảnh vườn đó.</div><div class=\"tl-part\"><b>Bài giải</b><br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>Nửa chu vi mảnh vườn là: <b class=\"pt\">(0,25 đ)</b></li><li>130 : 2 = 65 (m). <b class=\"pt\">(0,5 đ)</b></li><li>Chiều dài mảnh vườn là: <b class=\"pt\">(0,25 đ)</b></li><li>(65 + 7) : 2 = 36 (m). <b class=\"pt\">(0,5 đ)</b></li><li>Đáp số: 36 m. <b class=\"pt\">(0,5 đ)</b></li></ul></div>"
+    },
+    {
+     "n": 11,
+     "de": "<div class=\"qs\"><b>Câu 11.</b> (1 điểm) Trung bình cộng của 3 số là 87. Tổng của 3 số đó là bao nhiêu?</div><div class=\"tl-part\">………………………………………………………………………………………<br>………………………………………………………………………………………<br>………………………………………………………………………………………<br></div>",
+     "giai": "<div class=\"why\"><ul class=\"st\"><li>87 × 3 = 261. <b class=\"pt\">(0,75 đ)</b></li><li>Đáp số: 261. <b class=\"pt\">(0,25 đ)</b></li></ul></div>"
+    }
+   ]
+  }
+ ]
+}
