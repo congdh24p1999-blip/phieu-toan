@@ -23,6 +23,8 @@ Lớp 10 – 12 của hai bộ học kì I, học kì II (26/12/2026): đề gi�
 
 Hai trang đề ôn học kì chỉ hiện đề của lớp đang chọn ở ô “Chọn lớp” (`chon_lop`, `LOP_JS`, `LOP_CSS` trong `sitegen.py`); link `#lop-9` mở thẳng lớp 9, `#cau-truc` mở phần cấu trúc đề. HTML vẫn chứa đủ 12 lớp, tắt JavaScript thì hiện hết.
 
+Trang đề tốt nghiệp và đề vào lớp 10 dùng chung khung `trang_bo` (`sitegen.py`): đầu trang có hai nút tải cả bộ, ô chọn mở từng mức đề hoặc phần đọc đề trên trang; link `#muc-chuan`, `#xem-de`, `#cau-5` mở đúng phần, `#cau-truc` mở phần cấu trúc đề.
+
 Trang bán phiếu làm cùng kiểu: ô “Chọn bộ phiếu” chỉ hiện bộ đang chọn. Dữ liệu từng bộ nằm trong `BAN_BO` (`sitegen.py`), khung một bộ dựng ở `_bo_sec`; link `#toan-9` (và link cũ `#gia`) mở thẳng bộ Toán 9, `#cach-mua` tới phần Cách mua.
 
 ## Đề đọc ngay trên trang (`de-xem/`)

@@ -146,6 +146,27 @@ ul.plain li{max-width:66ch}
 .mau p{margin:6px 0}
 .mau .sai{border-left:3px solid #c0392b;padding-left:10px}
 
+.chonlop{display:none;margin:20px 0 0}
+.js .chonlop{display:block}
+.chonlop label{display:block;font-weight:600;margin-bottom:6px}
+.chonlop span{display:block;position:relative;max-width:22rem}
+.chonlop span::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chonlop select{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;padding:10px 44px 10px 16px;font:600 1.05rem var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--accent);border-radius:10px;cursor:pointer}
+.chonlop select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.js .lop{display:none;margin-top:24px;scroll-margin-top:130px}
+.js .lop.mo{display:block}
+.dsde{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.dsde li{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.dsde b{display:block;line-height:1.35}
+.dsde small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}
+.dsde .tai{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none}
+.dsde .tai a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--accent);border-radius:10px;font-weight:600;font-size:.94rem;text-decoration:none;white-space:nowrap}
+.dsde .tai a:hover{background:var(--accent-soft)}
+@media (max-width:640px){.dsde .tai.w{display:grid;grid-template-columns:auto auto}.dsde .rong{display:none}.dsde .tai a{padding:0 11px}}
+.ctde{margin-top:28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.ctde>summary{cursor:pointer;font-weight:600;padding:14px 0}
+.ctde>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
 .dexem{background:#fff;color:#000;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-family:"Times New Roman","Liberation Serif","Noto Serif",serif;font-size:1.12rem;line-height:1.45;overflow-wrap:break-word}
 .dexem i{font-style:italic}
 .dexem sup{font-size:.7em;line-height:0}
@@ -229,6 +250,9 @@ ul.plain li{max-width:66ch}
 button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
 @media (max-width:640px){.dexem{padding:14px 12px;margin-left:-8px;margin-right:-8px}.dexem .opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.dexem .opts.thluoi.c4 div{overflow:hidden}.dexem .dt th,.dexem .dt td{padding:2px 6px}}
 
+#tai-ve{margin:18px 0 0;max-width:none}
+.lop+.note,script+.note{margin-top:22px}
+
 .moibar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;width:min(94vw,560px);box-sizing:border-box;display:flex;align-items:flex-start;gap:8px;background:var(--surface,var(--paper));color:var(--ink);border:1px solid var(--accent);border-radius:12px;padding:12px 6px 12px 16px;box-shadow:0 8px 26px rgba(0,0,0,.22);font-size:.95rem;line-height:1.45}
 .moibar p{margin:0;flex:1;min-width:0}
 .moibar a{color:var(--accent);font-weight:600}
@@ -275,83 +299,46 @@ button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
   <!--/DAUTRANG-->
   <main class="sheet">
     <h1>Đề ôn thi vào lớp 10</h1>
-    <p class="lead">15 đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả cuốn sách PDF, từng đề, hoặc trọn bộ bản Word để sửa đề.</p>
-    <nav class="toc" aria-label="Mục lục"><a href="#tai-ve">Tải về</a><a href="#cau-truc">Cấu trúc đề</a><a href="#muc-co-ban">Cơ bản</a><a href="#muc-chuan">Chuẩn</a><a href="#muc-nang-cao">Nâng cao</a><a href="#xem-de">Đọc đề số 5 trên trang</a></nav>
-    <section id="tai-ve">
-      <h2>Tải về</h2>
-      <div class="facts f4">
-        <div class="fact"><b>15 đề</b><span>xếp từ dễ đến khó</span></div>
-        <div class="fact"><b>120 phút</b><span>thang điểm 10</span></div>
-        <div class="fact"><b>270 câu</b><span>đều có lời giải</span></div>
-        <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
-      </div>
-      <p><a class="btnlink" href="de-on-vao-10/Bo-15-de-on-thi-vao-10-2027.pdf" download>Tải sách 15 đề (PDF, 121 trang, 4,9 MB)</a><a class="btnlink alt" href="de-on-vao-10/Toan9_V10_tron-bo.zip" download>Tải trọn bộ PDF và Word (6,9 MB)</a><a class="btnlink alt" href="#xem-de">Đọc một đề ngay trên trang</a></p>
-      <p class="note">Sách gồm bìa, cách dùng, mục lục, 15 đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
-      <p class="note">Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-9">bộ 6 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng câu</a>.</p>
-    </section>
-    <section id="cau-truc">
-      <h2>Cấu trúc đề</h2>
-      <p>Kiểu đề trắc nghiệm kết hợp tự luận, cả chương trình Toán 9. Cùng kiểu với đề tuyển sinh vào lớp 10 năm 2026 của một số tỉnh (như Sơn La, Quảng Ninh, Phú Thọ). Mỗi tỉnh ra đề theo cấu trúc riêng; thầy cô, các em nên xem thêm cấu trúc đề do Sở Giáo dục và Đào tạo tỉnh mình công bố. Tỉnh thi toàn tự luận vẫn dùng được phần tự luận của bộ đề.</p>
-      <div class="tblwrap"><table class="ctab">
-        <thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead>
-        <tbody>
-          <tr><td>I. Trắc nghiệm nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>12 câu</td><td>3 điểm</td></tr>
-          <tr><td>II. Tự luận, câu 13 – 17<small>mỗi câu 1 đ: biểu thức chứa căn; hàm số y = ax², phương trình bậc hai; giải bài toán bằng cách lập phương trình, hệ phương trình; xác suất; hình khối trong thực tiễn</small></td><td>5 câu</td><td>5 điểm</td></tr>
-          <tr><td>II. Tự luận, câu 18<small>hình học phẳng (đường tròn), ba ý a, b, c</small></td><td>1 câu</td><td>2 điểm</td></tr>
-          <tr class="tong"><td>Cả đề</td><td>18 câu</td><td>10 điểm</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">15 đề được chọn để ít trùng dạng câu nhất (113 dạng khác nhau, không câu nào lặp lại nguyên văn). Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 9, Ôn thi vào 10, cấu trúc “Trắc nghiệm 3 đ + tự luận 7 đ” rồi đổi mã đề.</p>
-    </section>
-    <section id="muc-co-ban">
-      <h2>Đề số 1 – 4 · Cơ bản</h2>
+    <p class="lead">15 đề ôn thi vào lớp 10 năm 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải và thang điểm. Miễn phí: tải cả sách, trọn bộ có bản Word để sửa, hoặc từng đề.</p>
+    
+    <script>document.documentElement.classList.add('js')</script>
+    <p id="tai-ve"><a class="btnlink" href="de-on-vao-10/Bo-15-de-on-thi-vao-10-2027.pdf" download>Tải sách 15 đề (PDF, 121 trang, 4,9&nbsp;MB)</a><a class="btnlink alt" href="de-on-vao-10/Toan9_V10_tron-bo.zip" download>Tải trọn bộ PDF và Word (6,9&nbsp;MB)</a></p>
+    <noscript><nav class="toc" aria-label="Mục lục"><a href="#muc-co-ban">Cơ bản: đề số 1 – 4</a><a href="#muc-chuan">Chuẩn: đề số 5 – 12</a><a href="#muc-nang-cao">Nâng cao: đề số 13 – 15</a><a href="#xem-de">Đọc đề số 5 ngay trên trang</a><a href="#cau-truc">Cấu trúc đề</a></nav></noscript>
+    <div class="chonlop"><label for="chonPhan">Tải từng đề, hoặc đọc một đề ngay trên trang</label><span><select id="chonPhan" autocomplete="off"><option value="" disabled selected hidden>Bấm để chọn</option><option value="muc-co-ban">Cơ bản: đề số 1 – 4</option><option value="muc-chuan">Chuẩn: đề số 5 – 12</option><option value="muc-nang-cao">Nâng cao: đề số 13 – 15</option><option value="xem-de">Đọc đề số 5 ngay trên trang</option></select></span></div>
+    <section class="lop" id="muc-co-ban">
+      <h2>Cơ bản: đề số 1 – 4</h2>
       <p class="muted">Làm quen cấu trúc đề, chắc các câu trắc nghiệm và các bài tự luận cơ bản: rút gọn căn thức, vẽ parabol, giải phương trình.</p>
-      <div class="cards">
-        <div class="card"><b>Đề số 1</b><p>Đề 3 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De1.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De1_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 2</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De2.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De2_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 3</b><p>Đề 3 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De3.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De3_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 4</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De4.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De4_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
+      <ul class="dsde">
+        <li><div><b>Đề số 1</b><small>3 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De1.pdf" download aria-label="Đề, Đề số 1">Đề</a><a href="de-on-vao-10/Toan9_V10_De1_Dap-an.pdf" download aria-label="Đáp án, Đề số 1">Đáp án</a></div></li>
+        <li><div><b>Đề số 2</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De2.pdf" download aria-label="Đề, Đề số 2">Đề</a><a href="de-on-vao-10/Toan9_V10_De2_Dap-an.pdf" download aria-label="Đáp án, Đề số 2">Đáp án</a></div></li>
+        <li><div><b>Đề số 3</b><small>3 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De3.pdf" download aria-label="Đề, Đề số 3">Đề</a><a href="de-on-vao-10/Toan9_V10_De3_Dap-an.pdf" download aria-label="Đáp án, Đề số 3">Đáp án</a></div></li>
+        <li><div><b>Đề số 4</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De4.pdf" download aria-label="Đề, Đề số 4">Đề</a><a href="de-on-vao-10/Toan9_V10_De4_Dap-an.pdf" download aria-label="Đáp án, Đề số 4">Đáp án</a></div></li>
+      </ul>
     </section>
-    <section id="muc-chuan">
-      <h2>Đề số 5 – 12 · Chuẩn</h2>
+    <section class="lop" id="muc-chuan">
+      <h2>Chuẩn: đề số 5 – 12</h2>
       <p class="muted">Độ khó gần đề tuyển sinh: bài toán thực tế, hình khối, chứng minh tứ giác nội tiếp và hệ thức trong đường tròn.</p>
-      <div class="cards">
-        <div class="card"><b>Đề số 5</b><p>Đề 2 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De5.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De5_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 6</b><p>Đề 4 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De6.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De6_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 7</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De7.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De7_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 8</b><p>Đề 3 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De8.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De8_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 9</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De9.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De9_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 10</b><p>Đề 3 trang, đáp án và lời giải 5 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De10.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De10_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 11</b><p>Đề 4 trang, đáp án và lời giải 6 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De11.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De11_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 12</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De12.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De12_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
+      <ul class="dsde">
+        <li><div><b>Đề số 5</b><small>2 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De5.pdf" download aria-label="Đề, Đề số 5">Đề</a><a href="de-on-vao-10/Toan9_V10_De5_Dap-an.pdf" download aria-label="Đáp án, Đề số 5">Đáp án</a></div></li>
+        <li><div><b>Đề số 6</b><small>4 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De6.pdf" download aria-label="Đề, Đề số 6">Đề</a><a href="de-on-vao-10/Toan9_V10_De6_Dap-an.pdf" download aria-label="Đáp án, Đề số 6">Đáp án</a></div></li>
+        <li><div><b>Đề số 7</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De7.pdf" download aria-label="Đề, Đề số 7">Đề</a><a href="de-on-vao-10/Toan9_V10_De7_Dap-an.pdf" download aria-label="Đáp án, Đề số 7">Đáp án</a></div></li>
+        <li><div><b>Đề số 8</b><small>3 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De8.pdf" download aria-label="Đề, Đề số 8">Đề</a><a href="de-on-vao-10/Toan9_V10_De8_Dap-an.pdf" download aria-label="Đáp án, Đề số 8">Đáp án</a></div></li>
+        <li><div><b>Đề số 9</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De9.pdf" download aria-label="Đề, Đề số 9">Đề</a><a href="de-on-vao-10/Toan9_V10_De9_Dap-an.pdf" download aria-label="Đáp án, Đề số 9">Đáp án</a></div></li>
+        <li><div><b>Đề số 10</b><small>3 trang<span class="rong">, đáp án và lời giải 5 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De10.pdf" download aria-label="Đề, Đề số 10">Đề</a><a href="de-on-vao-10/Toan9_V10_De10_Dap-an.pdf" download aria-label="Đáp án, Đề số 10">Đáp án</a></div></li>
+        <li><div><b>Đề số 11</b><small>4 trang<span class="rong">, đáp án và lời giải 6 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De11.pdf" download aria-label="Đề, Đề số 11">Đề</a><a href="de-on-vao-10/Toan9_V10_De11_Dap-an.pdf" download aria-label="Đáp án, Đề số 11">Đáp án</a></div></li>
+        <li><div><b>Đề số 12</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De12.pdf" download aria-label="Đề, Đề số 12">Đề</a><a href="de-on-vao-10/Toan9_V10_De12_Dap-an.pdf" download aria-label="Đáp án, Đề số 12">Đáp án</a></div></li>
+      </ul>
     </section>
-    <section id="muc-nang-cao">
-      <h2>Đề số 13 – 15 · Nâng cao</h2>
+    <section class="lop" id="muc-nang-cao">
+      <h2>Nâng cao: đề số 13 – 15</h2>
       <p class="muted">Thêm câu vận dụng: giá trị lớn nhất, nhỏ nhất, định lí Viète, ý c bài hình cần thêm một bước suy luận.</p>
-      <div class="cards">
-        <div class="card"><b>Đề số 13</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De13.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De13_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 14</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De14.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De14_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-        <div class="card"><b>Đề số 15</b><p>Đề 3 trang, đáp án và lời giải 4 trang.</p>
-          <p><a class="btnlink" href="de-on-vao-10/Toan9_V10_De15.pdf" download>Đề PDF</a><a class="btnlink" href="de-on-vao-10/Toan9_V10_De15_Dap-an.pdf" download>Đáp án PDF</a></p></div>
-      </div>
+      <ul class="dsde">
+        <li><div><b>Đề số 13</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De13.pdf" download aria-label="Đề, Đề số 13">Đề</a><a href="de-on-vao-10/Toan9_V10_De13_Dap-an.pdf" download aria-label="Đáp án, Đề số 13">Đáp án</a></div></li>
+        <li><div><b>Đề số 14</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De14.pdf" download aria-label="Đề, Đề số 14">Đề</a><a href="de-on-vao-10/Toan9_V10_De14_Dap-an.pdf" download aria-label="Đáp án, Đề số 14">Đáp án</a></div></li>
+        <li><div><b>Đề số 15</b><small>3 trang<span class="rong">, đáp án và lời giải 4 trang</span></small></div><div class="tai"><a href="de-on-vao-10/Toan9_V10_De15.pdf" download aria-label="Đề, Đề số 15">Đề</a><a href="de-on-vao-10/Toan9_V10_De15_Dap-an.pdf" download aria-label="Đáp án, Đề số 15">Đáp án</a></div></li>
+      </ul>
     </section>
-    <section id="xem-de">
+    <section class="lop" id="xem-de">
       <h2>Đọc ngay: đề ôn thi vào lớp 10 số 5</h2>
       <p class="muted">Mức Chuẩn, 18 câu, làm trong 120 phút. Tự làm trước, rồi bấm dưới từng câu để xem đáp án và lời giải.</p>
       <div class="nutde"><button type="button" class="btnlink" id="moHet" aria-pressed="false" hidden>Mở hết lời giải</button><a class="btnlink alt" href="de-on-vao-10/Toan9_V10_De5.pdf" download>Đề PDF</a><a class="btnlink alt" href="de-on-vao-10/Toan9_V10_De5_Dap-an.pdf" download>Đáp án PDF</a></div>
@@ -406,6 +393,46 @@ button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
       });
     })();
     </script>
+    <script>
+    (function(){
+      var o=document.getElementById('chonPhan');
+      function mo(id){
+        document.querySelectorAll('.lop').forEach(function(x){x.classList.toggle('mo',x.id===id)});
+        o.value=id;
+      }
+      function theoLink(){
+        var e=location.hash&&document.getElementById(location.hash.slice(1)),b=e&&e.closest('.lop');
+        if(b){var an=!b.classList.contains('mo');mo(b.id);if(an)e.scrollIntoView()}
+        else if(e&&e.id==='cau-truc')e.open=true;
+      }
+      o.addEventListener('change',function(){mo(o.value);history.replaceState(null,'','#'+o.value)});
+      addEventListener('hashchange',theoLink);
+      addEventListener('DOMContentLoaded',theoLink);
+      theoLink();
+    })();
+    </script>
+    <p class="note">Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-9">bộ 6 phiếu Toán 9 theo chủ đề hay ra thi, có lời giải từng câu</a>.</p>
+    <details class="ctde" id="cau-truc">
+      <summary>Cấu trúc đề, sách và file nén gồm gì</summary>
+      <div class="facts f4">
+        <div class="fact"><b>15 đề</b><span>xếp từ dễ đến khó</span></div>
+        <div class="fact"><b>120 phút</b><span>thang điểm 10</span></div>
+        <div class="fact"><b>270 câu</b><span>đều có lời giải</span></div>
+        <div class="fact"><b>Có Word</b><span>để sửa, trộn đề</span></div>
+      </div>
+      <p>Kiểu đề trắc nghiệm kết hợp tự luận, cả chương trình Toán 9. Cùng kiểu với đề tuyển sinh vào lớp 10 năm 2026 của một số tỉnh (như Sơn La, Quảng Ninh, Phú Thọ). Mỗi tỉnh ra đề theo cấu trúc riêng; thầy cô, các em nên xem thêm cấu trúc đề do Sở Giáo dục và Đào tạo tỉnh mình công bố. Tỉnh thi toàn tự luận vẫn dùng được phần tự luận của bộ đề.</p>
+      <div class="tblwrap"><table class="ctab">
+        <thead><tr><th>Phần</th><th>Số câu</th><th>Điểm</th></tr></thead>
+        <tbody>
+          <tr><td>I. Trắc nghiệm nhiều lựa chọn<small>0,25 đ mỗi câu</small></td><td>12 câu</td><td>3 điểm</td></tr>
+          <tr><td>II. Tự luận, câu 13 – 17<small>mỗi câu 1 đ: biểu thức chứa căn; hàm số y = ax², phương trình bậc hai; giải bài toán bằng cách lập phương trình, hệ phương trình; xác suất; hình khối trong thực tiễn</small></td><td>5 câu</td><td>5 điểm</td></tr>
+          <tr><td>II. Tự luận, câu 18<small>hình học phẳng (đường tròn), ba ý a, b, c</small></td><td>1 câu</td><td>2 điểm</td></tr>
+          <tr class="tong"><td>Cả đề</td><td>18 câu</td><td>10 điểm</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">15 đề được chọn để ít trùng dạng câu nhất (113 dạng khác nhau, không câu nào lặp lại nguyên văn). Cần thêm đề cùng cấu trúc: mở <a href="./">trang tạo đề</a>, chọn lớp 9, Ôn thi vào 10, cấu trúc “Trắc nghiệm 3 đ + tự luận 7 đ” rồi đổi mã đề.</p>
+      <p class="note">Sách gồm bìa, cách dùng, mục lục, 15 đề, đáp án, lời giải và thang điểm chi tiết, bảng đáp án nhanh phần trắc nghiệm và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
+    </details>
 
     <p class="stamp">Cập nhật: 27/12/2026</p>
   </main>
