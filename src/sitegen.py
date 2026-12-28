@@ -932,7 +932,7 @@ _HK2 = lambda g, ch: {'ten': f'Bộ 6 phiếu Toán {g} cả học kỳ II', 'mu
                       'pham': f'<b>Phạm vi:</b> đủ các chương học kỳ II, chương {ch} sách Toán {g} Kết nối tri thức.'}
 # lớp -> bộ phiếu; phần giới thiệu từng bộ dựng ở _bo_sec
 BAN_BO = {
-    6: {**_HK2(6, 'VI – IX'), 'kieu': 'tu_luan', 'cau_so': 90, 'phut': '60', 'trang': (13, 17),
+    6: {**_HK2(6, 'VI – IX'), 'kieu': 'tu_luan', 'cau_so': 90, 'phut': '60', 'trang': (13, 15),
         'phieu': [('Phân số và so sánh phân số', 'Rút gọn, quy đồng, sắp thứ tự, so sánh không cần quy đồng, tìm n để phân số là số nguyên.'),
                   ('Phép tính với phân số, hai bài toán về phân số', 'Bốn phép tính, tính hợp lí, tìm x, bài vòi nước, bài bán trứng, tổng dãy phân số.'),
                   ('Số thập phân và tỉ số phần trăm', 'Tính toán, làm tròn, ước lượng, tỉ lệ bản đồ, giảm giá hai lần, tiền nước theo bậc, bài phơi thóc.'),
@@ -945,7 +945,7 @@ BAN_BO = {
         <p>Thóc mới gặt có 100% − 20% = 80% chất khô: 172 · 80% = 137,6 (kg).</p>
         <p>Trong thóc khô, chất khô chiếm 100% − 14% = 86%. Khối lượng thóc khô: 137,6 : 86% = <b>160 (kg)</b>.</p>
         <p class="sai"><b>Lỗi hay sai:</b> lấy 20% − 14% = 6% rồi tính 172 − 172 · 6%. Hai tỉ số phần trăm này tính trên hai khối lượng khác nhau.</p>"""},
-    7: {**_HK2(7, 'VI – X'), 'kieu': 'tu_luan', 'cau_so': 90, 'phut': '60 – 75', 'trang': (12, 14),
+    7: {**_HK2(7, 'VI – X'), 'kieu': 'tu_luan', 'cau_so': 90, 'phut': '60 – 75', 'trang': (12, 13),
         'phieu': [('Tỉ lệ thức và dãy tỉ số bằng nhau', 'Lập tỉ lệ thức, tìm x, y, z, bài đồng thau, bài ba góc tam giác, chứng minh tỉ lệ thức.'),
                   ('Đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch', 'Nhận biết từ bảng số liệu, bánh răng, máy bơm, năng suất, chia theo tỉ lệ, vận tốc tăng 20%.'),
                   ('Biểu thức đại số và đa thức một biến', 'Giá trị biểu thức, cộng trừ nhân chia đa thức, tìm nghiệm, phép chia có dư, tìm hệ số.'),
@@ -958,7 +958,7 @@ BAN_BO = {
         <p>Vận tốc mới bằng 120% = 6/5 vận tốc dự định. Trên cùng quãng đường, vận tốc và thời gian tỉ lệ nghịch nên <i>t</i><sub>1</sub>/<i>t</i><sub>2</sub> = 6/5, tức là <i>t</i><sub>1</sub>/6 = <i>t</i><sub>2</sub>/5.</p>
         <p><i>t</i><sub>1</sub>/6 = <i>t</i><sub>2</sub>/5 = (<i>t</i><sub>1</sub> − <i>t</i><sub>2</sub>)/(6 − 5) = 0,5. Suy ra <i>t</i><sub>1</sub> = 6 · 0,5 = 3. Thời gian dự định là <b>3 giờ</b>.</p>
         <p class="sai"><b>Lỗi hay sai:</b> cho rằng thời gian giảm 20% và tính 0,5 : 20% = 2,5 giờ.</p>"""},
-    8: {**_HK2(8, 'VI – X'), 'kieu': 'tu_luan', 'cau_so': 90, 'phut': '60 – 75', 'trang': (13, 17),
+    8: {**_HK2(8, 'VI – X'), 'kieu': 'tu_luan', 'cau_so': 90, 'phut': '60 – 75', 'trang': (12, 17),
         'phieu': [('Phân thức đại số', 'Điều kiện xác định, rút gọn, bốn phép tính, tìm x nguyên để phân thức nguyên, bài vòi nước.'),
                   ('Phương trình bậc nhất một ẩn và giải bài toán bằng cách lập phương trình', 'Phương trình có mẫu số, tham số m, bài tuổi, chuyển động, giảm giá hai lần, nồng độ muối, năng suất.'),
                   ('Hàm số bậc nhất và đồ thị', 'Vẽ đồ thị, hệ số góc, hai đường thẳng song song và cắt nhau, điểm cố định, bài chọn hãng taxi.'),
