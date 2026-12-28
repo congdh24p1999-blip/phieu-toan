@@ -109,7 +109,7 @@ if __name__ == '__main__':
     wp = lambda n: Image.open(ROOT / 'ban-phieu' / f'{n}-trang1.webp').convert('RGB')
     with tempfile.TemporaryDirectory() as tmp:
         ve('og-ban-phieu.png', 'Phiếu ôn thi Toán có lời giải chi tiết',
-           'Toán 6 – 12 theo chủ đề · ôn thi vào lớp 10 · ôn tốt nghiệp', ['6 phiếu mỗi bộ', 'PDF và Word', 'Lời giải từng câu'],
+           'Toán 6 – 12 theo chủ đề · ôn thi vào lớp 10 · ôn tốt nghiệp', ['6 phiếu, 2 đề thi thử', 'PDF và Word', 'Lời giải từng câu'],
            [wp('toan12-phieu2'), wp('toan9-phieu2'), wp('toan8-phieu5')], nhan_gia='50.000 đ / bộ')
         ve('og-tang-phieu.png', 'Nhận 1 phiếu Toán 9 miễn phí qua Zalo',
            'Căn bậc hai và rút gọn biểu thức chứa căn, kèm lời giải chi tiết, bản PDF và Word', ['Miễn phí', 'Gửi qua Zalo'],
