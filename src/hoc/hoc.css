@@ -15,14 +15,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
 .dau.bai{display:grid;grid-template-columns:272px minmax(0,1fr);gap:48px}
 .khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:272px minmax(0,1fr);gap:48px}
-.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0 -12px;padding:22px 12px;font-size:.93rem;line-height:1.4}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;scrollbar-width:thin;margin:0 -12px;padding:18px 12px 8px;font-size:.93rem;line-height:1.4}
 .ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
 .ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .ben ol a{display:block;padding:8px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
 .ben .chua{padding:8px 10px;color:var(--muted)}
 .ben [aria-current]{background:var(--accent-soft)!important;color:var(--accent)!important;font-weight:600}
 .muc .het{display:inline-block;padding:8px 10px;font-weight:500}
-.trong{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+.trong{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 .trong li a{display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
 .trong b{display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border-radius:50%;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;line-height:1}
 .trong [aria-current] b{border-color:var(--accent)}
