@@ -184,4 +184,5 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 - **Dạng chỉ dùng ở trang bài học:** `hoc/cau-toan-9.js`, `hoc/cau-toan-10.js`, `hoc/cau-toan-11.js`, không vào ngân hàng chung để đề, phiếu theo mã cũ không đổi. `themGiai(loại, mã, hàm)` trong file này thêm lời giải có số liệu cho dạng của ngân hàng, cũng chỉ ở trang bài học.
 - **`bo`:** mã dạng của ngân hàng cố ý không đưa vào bài (ví dụ cần kiến thức của bài sau); không khai thì công cụ báo còn thiếu.
 - **`thi`:** số đề vào 10 có gặp dạng đó, đếm trên các đề ghi ở `THI` (`ghep-hoc.js`). Chưa đếm thì bỏ trống, không đoán. Đang tắt hiện (`HIEN_THI=false`) cho tới khi so được với đề gốc của Sở.
+- **Bảng trong câu (`.dt`):** trên điện thoại, bảng có tiêu đề từ 5 cột tự xoay dọc (`hoc.css`). `thu-hoc.js` sinh 25 câu mỗi dạng ở khổ điện thoại, câu nào rộng hơn khung thì báo mã dạng.
 - **Kiểm tra:** `node ../tools/kiem-tra-hoc.js` (câu hỏi, lời giải ra đúng đáp số), `node ../tools/thu-hoc.js` (trình duyệt). Xem thử không cần ngân hàng trên mạng: `node ../tools/ghep-hoc.js --xem <thư mục>`.
