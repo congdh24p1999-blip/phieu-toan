@@ -87,12 +87,13 @@ function mkPoly(r,o){
   const all=r.shuffle([{h:ph(o.correct),ok:1},...wr.map(w=>({h:ph(w),ok:0}))]);
   return{kind:'nlc',stem:o.stem,opts:all.map(z=>z.h),ans:all.findIndex(z=>z.ok),sol:o.sol,chk:o.chk};
 }
+/* o.giai (không bắt buộc): lời giải từng bước cho trang bài học, mỗi phần tử một bước; đề in và đáp án vẫn dùng sol */
 function mkTxt(r,o){
   const seen=new Set([o.correct]),wr=[];
   for(const w of o.wrongs){if(!seen.has(w)){seen.add(w);wr.push(w)}if(wr.length===3)break}
   if(wr.length<3)throw new Error('thiếu phương án nhiễu: '+o.stem);
   const all=r.shuffle([{h:o.correct,ok:1},...wr.map(w=>({h:w,ok:0}))]);
-  return{kind:'nlc',stem:o.stem,opts:all.map(z=>z.h),ans:all.findIndex(z=>z.ok),sol:o.sol,chk:o.chk};
+  return{kind:'nlc',stem:o.stem,opts:all.map(z=>z.h),ans:all.findIndex(z=>z.ok),sol:o.sol,...(o.giai&&{giai:o.giai}),chk:o.chk};
 }
 function mkNum(r,o){
   const f=o.f||fmt,okf=o.ok||(c=>c>0),seen=new Set([o.correct]),wr=[];
@@ -108,7 +109,7 @@ function mkNum(r,o){
   }
   if(wr.length<3)throw new Error('thiếu phương án nhiễu số: '+o.stem);
   const all=[o.correct,...wr].sort((a,b)=>a-b);
-  return{kind:'nlc',stem:o.stem,opts:all.map(f),ans:all.indexOf(o.correct),fixed:true,sol:o.sol,chk:o.chk};
+  return{kind:'nlc',stem:o.stem,opts:all.map(f),ans:all.indexOf(o.correct),fixed:true,sol:o.sol,...(o.giai&&{giai:o.giai}),chk:o.chk};
 }
 
 /* Phương án dạng tích nhân tử: mỗi phương án đi kèm đa thức khai triển, tự loại phương án nhiễu trùng đáp án. */

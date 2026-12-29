@@ -171,3 +171,7 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 ```
 
 `tcmp.js` so sánh với bản trước: tạo `core_prev.js` từ `git show HEAD:index.html` (phần script trước `const LS_KEY=`) rồi chạy `node tcmp.js`.
+
+## Trang bài học (`../hoc/`, bài mẫu 12/2026, chưa có lối vào từ trang chính)
+
+`node ../tools/ghep-hoc.js` (sau `build.sh`) dựng mỗi file `hoc/<môn>-<lớp>-bai-<n>.js` thành một trang `../hoc/<môn>-<lớp>/bai-<n>.html`: lý thuyết, mô phỏng, các dạng có cách giải, tự luyện chấm ngay. Câu hỏi lấy từ ngân hàng sẵn có qua mã dạng; công cụ dừng khi còn dạng của bài chưa xếp vào nhóm nào. Hàm chấm số lấy từ `online.js`. Lời giải từng bước: thêm `giai:[…]` vào dạng câu (đề in vẫn dùng `sol`). Xem thử: `node ../tools/ghep-hoc.js --xem <thư mục>`; kiểm tra: `node ../tools/thu-hoc.js`.

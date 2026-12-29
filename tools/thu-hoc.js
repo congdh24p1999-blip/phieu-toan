@@ -1,0 +1,65 @@
+/* Thử trang bài học bằng trình duyệt: node tools/thu-hoc.js [trang.html]   (sau tools/ghep-hoc.js).
+   Bấm hết câu hỏi nhanh, thử thách mô phỏng, bước giải, luyện từng dạng, nộp bài, đặt lại; ở khổ máy tính và điện thoại.
+   Ảnh ở src/out/hoc/. Thoát mã 1 nếu có lỗi. */
+const path=require('path'),fs=require('fs');
+let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
+const TR='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../hoc/toan-9/bai-18.html')),OUT=path.resolve(__dirname,'../src/out/hoc');
+fs.mkdirSync(OUT,{recursive:true});
+const fails=[],fail=m=>{fails.push(m);console.log('  LỖI',m)};
+/* điền một câu trả lời bất kì */
+async function tra(card){
+  const inp=await card.$('input');if(inp){await inp.fill('999');return}
+  if(await card.$('.dsn')){const n=(await card.$$('.y')).length;for(let j=0;j<n;j++)await (await card.$(`[data-j="${j}"][data-v="1"]`)).click();return}
+  await (await card.$('.pa button')).click();
+}
+async function chay(b,ten,o,toi){
+  const c=await b.newContext(o),p=await c.newPage(),loi=[];p.on('pageerror',e=>loi.push(e.message));
+  await p.route(/^https?:/,r=>r.abort());await p.goto(TR);
+  if(toi)await p.evaluate(()=>{document.documentElement.dataset.theme='dark'});
+  await p.waitForTimeout(200);await p.screenshot({path:`${OUT}/${ten}-dau.png`});
+  /* câu hỏi nhanh: bấm sai rồi bấm đúng */
+  for(const [i,h] of (await p.$$('.hoi')).entries()){
+    const d=await p.evaluate(k=>HOC.hoi[k].d,i),n=await h.$$('.da button');
+    await n[(d+1)%n.length].click();if(!/Chưa đúng/.test(await h.innerText()))fail('câu hỏi nhanh không báo sai');
+    await n[d].click();if(!/Đúng\./.test(await h.innerText()))fail('câu hỏi nhanh không báo đúng');
+  }
+  if(!await p.$('.buoc a[href="#ly"].xong'))fail('chưa ghi xong phần lý thuyết');
+  /* mô phỏng parabol: làm xong thử thách đầu */
+  if(await p.$('#sim')){
+    const dat=(s,v)=>p.evaluate(([s,v])=>{const e=document.querySelector(s);e.value=v;e.dispatchEvent(new Event('input'))},[s,v]);
+    await dat('#simA',-0.5);await dat('#simX',4);await dat('#simX',-4);
+    if(!await p.$('.buoc a[href="#mp"].xong'))fail('thử thách mô phỏng không ghi nhận');
+    await p.locator('.mp').screenshot({path:`${OUT}/${ten}-mp.png`});await dat('#simA',0);await p.click('#simMoi');
+  }
+  /* từng dạng: mở hết bước giải, làm 6 câu */
+  await p.evaluate(()=>document.querySelectorAll('.dg').forEach(d=>{d.open=true}));
+  const nd=await p.evaluate(()=>HOC.dang.length);
+  for(let i=0;i<nd;i++){
+    for(let k=0;k<6&&await p.locator(`#dg${i} .mo-buoc`).isVisible();k++)await p.click(`#dg${i} .mo-buoc`);
+    if(await p.$$eval(`#dg${i} .bg li`,l=>l.some(x=>x.hidden)))fail(`dạng ${i+1}: bước giải chưa mở hết`);
+    await p.click(`#dg${i} .bat`);await p.waitForSelector(`#dg${i} .cau`);
+    for(let k=0;k<6;k++){
+      await tra(await p.$(`#dg${i} .cau`));await p.click(`#dg${i} .cau .nut`);
+      const t=await p.innerText(`#dg${i} .cau`);if(!/Đúng|Chưa đúng/.test(t)||/undefined|NaN/.test(t))fail(`dạng ${i+1}: chấm lạ: ${t.slice(0,120)}`);
+      if(k<5)await p.click(`#dg${i} .cau .nut`);
+    }
+  }
+  await p.locator(`#dg${nd-1}`).screenshot({path:`${OUT}/${ten}-dang-cuoi.png`});await p.locator('#dg1').screenshot({path:`${OUT}/${ten}-dang-2.png`});
+  /* tự luyện: làm bừa, nộp, đổi câu; câu mới phải khác */
+  await p.click('#tuBat');await p.waitForSelector('#tuBox .cau');
+  const n=(await p.$$('#tuBox .cau')).length,so=await p.evaluate(()=>HOC.tu.so);if(n!==so)fail(`tự luyện có ${n} câu, cần ${so}`);
+  const de1=await p.innerText('#tuBox');for(const x of await p.$$('#tuBox .cau'))await tra(x);
+  await p.click('#nop');await p.waitForSelector('.diem');await p.waitForTimeout(700);
+  await p.screenshot({path:`${OUT}/${ten}-tu.png`});await p.locator('#tu').screenshot({path:`${OUT}/${ten}-tu-het.png`});
+  if((await p.$$('#tuBox .giai')).length+(await p.$$('#tuBox .ly')).length<so)fail('thiếu lời giải sau khi nộp');
+  if(await p.$('#laiSai')){await p.click('#laiSai');await p.waitForSelector('#nop')}
+  await p.click('#lai');await p.waitForTimeout(300);if(de1===await p.innerText('#tuBox'))fail('đặt lại mà câu không đổi');
+  const tr=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);if(tr[0]>tr[1])fail(`${ten}: tràn ngang ${tr}`);
+  await p.reload();if(!await p.$('.buoc a[href="#ly"].xong'))fail('tải lại trang mất tiến độ');
+  if(loi.length)fail(ten+': '+[...new Set(loi)].join(' | '));await c.close();
+}
+(async()=>{
+  const b=await pw.chromium.launch();
+  await Promise.all([chay(b,'may-tinh',{viewport:{width:1280,height:850}}),chay(b,'dien-thoai',{viewport:{width:390,height:844},hasTouch:true,isMobile:true},true)]);
+  await b.close();console.log(fails.length?`${fails.length} lỗi`:'trang bài học: đạt');process.exit(fails.length?1:0);
+})().catch(e=>{console.error(e);process.exit(1)});

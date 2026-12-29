@@ -45,7 +45,7 @@ function mkF(r,o){
   const push=q=>{if(!q||!Number.isFinite(q[0]))return;const h=hf(q);if(!seen.has(h)){seen.add(h);wr.push(h)}};
   for(const c of r.shuffle(o.cands||[])){if(wr.length<3)push(c)}
   for(let k=1;wr.length<3&&k<40;k++){push(Q(o.correct[0]+k,o.correct[1]));if(wr.length<3)push(Q(o.correct[0]-k,o.correct[1]))}
-  return mkTxt(r,{stem:o.stem,correct:hf(o.correct),wrongs:wr,sol:o.sol,chk:o.chk});
+  return mkTxt(r,{stem:o.stem,correct:hf(o.correct),wrongs:wr,sol:o.sol,giai:o.giai,chk:o.chk});
 }
 
 /* Giá trị lượng giác đặc biệt: [html, số] */

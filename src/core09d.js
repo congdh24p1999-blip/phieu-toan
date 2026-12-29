@@ -39,7 +39,8 @@ N9b('k9-18-prop',6,'NB',[18],r=>{
 N9b('k9-18-a',6,'TH',[18],r=>{
   for(;;){const x0=r.nz(-3,3),y0=r.nz(-9,9),a=Q(y0,x0*x0);if(a[0]===a[1]*1&&a[1]===1&&Math.abs(a[0])===1)continue;
     return mkF(r,{stem:`Biết đồ thị hàm số ${I('y')} = ${I('a')}${I('x')}${sup(2)} đi qua điểm ${I('A')}${pr9([x0,y0])}. Giá trị của ${I('a')} bằng`,correct:a,cands:[Q(x0*x0,y0),Q(y0,x0),Q(-y0,x0*x0),Q(y0,2*x0),Q(y0*x0*x0,1)],
-      sol:`A thuộc đồ thị nên ${sg(y0)} = a·(${sg(x0)})² ⇒ a = ${qh(a)}.`,chk:()=>true})}
+      sol:`A thuộc đồ thị nên ${sg(y0)} = a·(${sg(x0)})² ⇒ a = ${qh(a)}.`,
+      giai:[`Điểm A(${sg(x0)}; ${sg(y0)}) thuộc đồ thị nên toạ độ của A thoả mãn y = ax².`,`Thay x = ${sg(x0)}, y = ${sg(y0)}: ${sg(y0)} = a·(${sg(x0)})², tức là ${sg(y0)} = ${x0*x0===1?'':x0*x0}a.`,`Vậy a = ${qh(a)}. Dấu của a khớp với vị trí của A: tung độ ${y0>0?'dương, đồ thị nằm trên':'âm, đồ thị nằm dưới'} trục hoành.`],chk:()=>true})}
 });
 /* ===================== Bài 19: Phương trình bậc hai một ẩn ===================== */
 N9b('k9-19-which',6,'NB',[19],r=>{
@@ -159,7 +160,8 @@ DS9b('ds9-21-word',6,'VD',[21],r=>{
 /* ---------- Trả lời ngắn ---------- */
 TLN9b('t9-18-a',6,'TH',[18],r=>{
   const [a,x0]=r.pick([[.5,2],[.5,4],[-.5,2],[-.5,4],[2,3],[-2,3],[1.5,2],[-1.5,2],[.25,4],[3,2],[-3,2],[2.5,2]]),s=r.chance(.5)?1:-1,y0=a*x0*x0;
-  return{kind:'tln',stem:`Biết đồ thị hàm số ${I('y')} = ${I('a')}${I('x')}${sup(2)} đi qua điểm ${I('M')}(${sg(s*x0)}; ${sg(y0)}). Tìm ${I('a')}.`,ans:a,unit:'',sol:`${sg(y0)} = a·(${sg(s*x0)})² ⇒ a = ${fr(sg(y0),x0*x0)} = ${fmt(a)}.`,chk:()=>isInt(y0)};
+  return{kind:'tln',stem:`Biết đồ thị hàm số ${I('y')} = ${I('a')}${I('x')}${sup(2)} đi qua điểm ${I('M')}(${sg(s*x0)}; ${sg(y0)}). Tìm ${I('a')}.`,ans:a,unit:'',sol:`${sg(y0)} = a·(${sg(s*x0)})² ⇒ a = ${fr(sg(y0),x0*x0)} = ${fmt(a)}.`,
+    giai:[`Điểm M(${sg(s*x0)}; ${sg(y0)}) thuộc đồ thị nên thay x = ${sg(s*x0)}, y = ${sg(y0)} vào y = ax².`,`Ta có ${sg(y0)} = a·(${sg(s*x0)})² = ${x0*x0}a.`,`Vậy a = ${fr(sg(y0),x0*x0)} = ${fmt(a)}.`],chk:()=>isInt(y0)};
 });
 TLN9b('t9-19-root',6,'TH',[19],r=>{
   const Z=q9(r,{nz:true,opp:true}),ask=r.int(0,2),v=[Z.hi,Z.lo,Z.hi-Z.lo][ask];
@@ -168,7 +170,8 @@ TLN9b('t9-19-root',6,'TH',[19],r=>{
 });
 TLN9b('t9-19-real',6,'TH',[18,19],r=>{
   const h=r.pick([20,45,80,125,180,245,320]),t=Math.sqrt(h/5);
-  return{kind:'tln',stem:`Một vật rơi tự do từ độ cao ${h} m. Quãng đường rơi được sau ${I('t')} giây là ${I('s')} = 5${I('t')}${sup(2)} (mét). Sau bao nhiêu giây thì vật chạm đất?`,ans:t,unit:'giây',sol:`5t² = ${h} ⟺ t² = ${h/5} ⟺ t = ${t} (t > 0).`,chk:()=>isInt(t)};
+  return{kind:'tln',stem:`Một vật rơi tự do từ độ cao ${h} m. Quãng đường rơi được sau ${I('t')} giây là ${I('s')} = 5${I('t')}${sup(2)} (mét). Sau bao nhiêu giây thì vật chạm đất?`,ans:t,unit:'giây',sol:`5t² = ${h} ⟺ t² = ${h/5} ⟺ t = ${t} (t > 0).`,
+    giai:[`Vật chạm đất khi quãng đường rơi được bằng độ cao ban đầu: s = ${h}.`,`Thay vào công thức: 5t² = ${h}, suy ra t² = ${h/5}.`,`t = ${t} hoặc t = −${t}. Thời gian phải dương nên t = ${t} (giây).`],chk:()=>isInt(t)};
 });
 TLN9b('t9-20-expr',6,'VD',[20],r=>{
   for(;;){const a=r.pick([1,1,2]),S=r.nz(-6,6)*(a===2?1:1),P=r.nz(-9,9),b=-a*S,c=a*P;if(S*S-4*P<=0)continue;const ask=r.int(0,2),v=[S*S-2*P,S*S-4*P,S**3-3*S*P][ask];if(Math.abs(v)>999)continue;
