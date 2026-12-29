@@ -374,7 +374,7 @@ LX('tl',9,7,'tl9r-7-simp','TH',r=>{const a=r.int(2,6),d=r.pick([1,2,3,-1,-2]),b=
 /* Bài 21: Giải bài toán bằng cách lập phương trình */
 LX('nlc',9,21,'m9r-21-area','TH',r=>{const w=r.int(5,20),d=r.int(2,9),S=w*(w+d),X=I('x');
   return mkTxt(r,{stem:`Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng ${d} m và diện tích bằng ${S} m². Gọi ${X} (m) là chiều rộng của mảnh vườn (${X} &gt; 0). Phương trình nào sau đây đúng?`,correct:`${X}(${X} + ${d}) = ${S}`,wrongs:[`${X}(${X} ${MINUS} ${d}) = ${S}`,`2(2${X} + ${d}) = ${S}`,`${X}${sup(2)} + ${d} = ${S}`,`(${X} + ${d})${sup(2)} = ${S}`],
-    sol:`Chiều dài là ${X} + ${d} (m); diện tích ${X}(${X} + ${d}) = ${S}. (Giải ra ${X} = ${w}.)`,chk:()=>w*(w+d)===S})});
+    sol:`Chiều dài là ${X} + ${d} (m); diện tích ${X}(${X} + ${d}) = ${S}. (Giải ra ${X} = ${w}.)`,giai:[`Chiều rộng là x (m), chiều dài hơn chiều rộng ${d} m nên bằng x + ${d} (m).`,`Diện tích bằng chiều rộng nhân chiều dài: x(x + ${d}) = ${S}.`],chk:()=>w*(w+d)===S})});
 /* Bài 22: Bảng tần số và biểu đồ tần số */
 const l9Raw=r=>{const V=[5,6,7,8,9,10];for(;;){const c=V.map(()=>r.int(1,6));const n=c.reduce((a,b)=>a+b,0),mx=Math.max(...c);if(n>=18&&n<=24&&c.filter(x=>x===mx).length===1){const L=[];V.forEach((v,i)=>{for(let j=0;j<c[i];j++)L.push(v)});return{V,c,n,L:r.shuffle(L),mode:V[c.indexOf(mx)]}}}};
 LX('tl',9,22,'tl9r-22-raw','TH',r=>{const D=l9Raw(r),ge=D.c.slice(3).reduce((a,b)=>a+b,0);

@@ -94,10 +94,12 @@ const PAR9=[[1,2],[-1,2],[2,1],[-2,1],[2,2],[-2,2],[.5,2],[-.5,2],[1.5,2],[-1.5,
 N9b('k9-18-graph',6,'TH',[18],r=>{
   const [A,x0]=r.pick(PAR9),xx=(r.chance(.5)?1:-1)*x0,y0=A*x0*x0,q=Q(Math.round(A*4),4);
   return mkF(r,{stem:`Đường cong trong hình vẽ là đồ thị của hàm số ${I('y')} = ${I('a')}${I('x')}${sup(2)}. Giá trị của ${I('a')} bằng${fig9Par(A,[xx,y0])}`,correct:q,cands:[Q(-q[0],q[1]),Q(q[1],q[0]),Q(y0,xx),Q(2*q[0],q[1]),Q(q[0],2*q[1])],
-    sol:`Đồ thị đi qua điểm (${sg(xx)}; ${fmt(y0)}) nên ${fmt(y0)} = a·(${sg(xx)})² ⇒ a = ${qh(q)}.`,chk:()=>isInt(y0)});
+    sol:`Đồ thị đi qua điểm (${sg(xx)}; ${fmt(y0)}) nên ${fmt(y0)} = a·(${sg(xx)})² ⇒ a = ${qh(q)}.`,
+    giai:[`Theo các nét đứt trên hình, đồ thị đi qua điểm (${sg(xx)}; ${fmt(y0)}).`,`Thay vào y = ax²: ${fmt(y0)} = a·(${sg(xx)})² = ${xx*xx===1?'':xx*xx}a.`,`Vậy a = ${qh(q)}. Đồ thị nằm ${A>0?'trên':'dưới'} trục hoành, khớp với a ${A>0?'> 0':'< 0'}.`],chk:()=>isInt(y0)});
 });
 TLN9b('t9-18-graph',6,'TH',[18],r=>{
   for(;;){const [a,x0]=r.pick([[1,2],[-1,2],[2,1],[-2,1],[.5,2],[-.5,2],[2,2],[-2,2],[3,1],[-3,1]]),s=r.chance(.5)?1:-1,y0=a*x0*x0,x1=r.pick([3,4,-3,-4,5]),v=a*x1*x1;if(Math.abs(x1)===x0)continue;
     return{kind:'tln',stem:`Đường cong trong hình vẽ là đồ thị của hàm số ${I('y')} = ${I('a')}${I('x')}${sup(2)}.${fig9Par(a,[s*x0,y0])}Tính giá trị của hàm số tại ${I('x')} = ${sg(x1)}.`,ans:v,unit:'',
-      sol:`Đồ thị đi qua (${sg(s*x0)}; ${fmt(y0)}) nên a = ${fmt(y0)} : ${x0*x0} = ${fmt(a)}. Tại x = ${sg(x1)}: y = ${fmt(a)}·(${sg(x1)})² = ${fmt(v)}.`,chk:()=>isInt(v*100)}}
+      sol:`Đồ thị đi qua (${sg(s*x0)}; ${fmt(y0)}) nên a = ${fmt(y0)} : ${x0*x0} = ${fmt(a)}. Tại x = ${sg(x1)}: y = ${fmt(a)}·(${sg(x1)})² = ${fmt(v)}.`,
+      giai:[`Theo các nét đứt trên hình, đồ thị đi qua điểm (${sg(s*x0)}; ${fmt(y0)}).`,`Thay vào y = ax²: ${fmt(y0)} = a·(${sg(s*x0)})², suy ra a = ${fmt(y0)} : ${x0*x0} = ${fmt(a)}.`,`Tại x = ${sg(x1)}: y = ${fmt(a)}·(${sg(x1)})² = ${fmt(a)}·${x1*x1} = ${fmt(v)}.`],chk:()=>isInt(v*100)}}
 });

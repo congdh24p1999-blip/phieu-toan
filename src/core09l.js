@@ -99,7 +99,8 @@ N9('n9-v-parea',6,'VD',[18],r=>{
     const ans=x0*Math.abs(y0),co=(an<0?'−':'')+(ad===1?(Math.abs(an)===1?'':Math.abs(an)):fr(Math.abs(an),ad));
     return mkNum(r,{stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho parabol (${I('P')}): ${I('y')} = ${co}${I('x')}² và hai điểm ${I('B')}, ${I('C')} phân biệt thuộc (${I('P')}) cùng có tung độ bằng ${sgf9(y0)}. Diện tích tam giác ${I('OBC')} bằng`,
       correct:ans,cands:[2*ans,ans/2,x0*x0,Math.abs(y0)],ok:t=>t>0,
-      sol:`${sgf9(y0)} = ${co}x² ⇒ x² = ${x0*x0} ⇒ x = ±${x0}; BC = ${2*x0}. Khoảng cách từ O đến BC là ${Math.abs(y0)}. S = ${fr(1,2)}·${2*x0}·${Math.abs(y0)} = ${ans}.`,chk:()=>an*x0*x0/ad===y0})}
+      sol:`${sgf9(y0)} = ${co}x² ⇒ x² = ${x0*x0} ⇒ x = ±${x0}; BC = ${2*x0}. Khoảng cách từ O đến BC là ${Math.abs(y0)}. S = ${fr(1,2)}·${2*x0}·${Math.abs(y0)} = ${ans}.`,
+      giai:[`B, C có tung độ ${sgf9(y0)} nên hoành độ thoả mãn ${co}x² = ${sgf9(y0)}, suy ra x² = ${x0*x0}, x = ${x0} hoặc x = −${x0}.`,`Hai điểm là (−${x0}; ${sgf9(y0)}) và (${x0}; ${sgf9(y0)}) nên BC song song với Ox và BC = ${2*x0}.`,`Khoảng cách từ O đến BC bằng ${Math.abs(y0)} (giá trị tuyệt đối của tung độ).`,`Diện tích tam giác OBC: ${fr(1,2)}·${2*x0}·${Math.abs(y0)} = ${ans}.`],chk:()=>an*x0*x0/ad===y0})}
 });
 
 /* ---------- Ch. VI: đại lượng tỉ lệ với bình phương (Bắc Ninh) ---------- */
@@ -108,7 +109,8 @@ N9('n9-v-sq',6,'VD',[18],r=>{
     const stem=sc?`Lực ${I('F')} (N) của gió tác động vuông góc lên cánh buồm của một con thuyền tỉ lệ thuận với bình phương tốc độ ${I('v')} (m/s) của gió, tức là ${I('F')} = ${I('a')}${I('v')}² (${I('a')} là hằng số). Biết khi tốc độ gió bằng ${v1} m/s thì lực tác động lên cánh buồm là ${F1} N. Khi tốc độ gió bằng ${v2} m/s thì lực tác động lên cánh buồm là`
       :`Lực cản ${I('F')} (N) của không khí tác dụng lên một xe đua tỉ lệ thuận với bình phương tốc độ ${I('v')} (m/s) của xe: ${I('F')} = ${I('a')}${I('v')}² (${I('a')} là hằng số). Biết khi xe chạy với tốc độ ${v1} m/s thì lực cản là ${F1} N. Khi xe chạy với tốc độ ${v2} m/s thì lực cản là`;
     return mkNum(r,{stem,correct:F2,cands:[F1*v2/v1,a*v2,F1+a*(v2-v1),F1*v2],f:t=>vnd9(Math.round(t*100)/100)+' N',ok:t=>t>0&&isInt(t),
-      sol:`${F1} = a·${v1}² ⇒ a = ${a}. Khi v = ${v2}: F = ${a}·${v2}² = ${F2} N.`,chk:()=>a*v1*v1===F1})}
+      sol:`${F1} = a·${v1}² ⇒ a = ${a}. Khi v = ${v2}: F = ${a}·${v2}² = ${F2} N.`,
+      giai:[`Thay v = ${v1}, F = ${F1} vào F = av²: ${F1} = a·${v1}² = ${v1*v1}a, suy ra a = ${a}.`,`Công thức là F = ${a}v². Với v = ${v2}: F = ${a}·${v2}² = ${a}·${v2*v2} = ${vnd9(F2)} (N).`],chk:()=>a*v1*v1===F1})}
 });
 
 /* ---------- Ch. VII: biểu đồ tần số tương đối ghép nhóm (Bắc Ninh) ---------- */

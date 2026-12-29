@@ -206,14 +206,14 @@ NCq('nlc','k9n5-20-sym',9,2,6,'VD',[20],r=>{
       [`(${I('x')}<sub>1</sub> ${MINUS} ${I('x')}<sub>2</sub>)${sup(2)}`,S*S-4*P,`${I('S')}${sup(2)} ${MINUS} 4${I('P')}`,[S*S+4*P,S*S-2*P,S*S]]][k];
     return mkNum(r,{stem:`Gọi ${I('x')}<sub>1</sub>, ${I('x')}<sub>2</sub> là hai nghiệm của phương trình ${I('x')}${sup(2)} ${S<0?'+':MINUS} ${Math.abs(S)===1?'':Math.abs(S)}${S===0?'':I('x')} ${P<0?MINUS:'+'} ${Math.abs(P)} = 0. Giá trị của biểu thức ${E[0]} là`,correct:E[1],cands:E[3],ok:()=>true,
       sol:`Theo định lí Viète: ${I('S')} = ${I('x')}<sub>1</sub> + ${I('x')}<sub>2</sub> = ${sg(S)}, ${I('P')} = ${I('x')}<sub>1</sub>${I('x')}<sub>2</sub> = ${sg(P)}. ${E[0]} = ${E[2]} = ${sg(E[1])}.`,
-      chk:()=>[x1*x1+x2*x2,x1**3+x2**3,(x1-x2)**2][k]===E[1]})}
+      giai:[`Theo Viète: S = x₁ + x₂ = ${sg(S)}, P = x₁x₂ = ${sg(P)}.`,`Đưa biểu thức về tổng và tích: ${E[0]} = ${E[2]}.`,`Thay số: ${[`(${sg(S)})² − 2·${ngo(P)}`,`(${sg(S)})³ − 3·${ngo(S)}·${ngo(P)}`,`(${sg(S)})² − 4·${ngo(P)}`][k]} = ${sg(E[1])}.`],chk:()=>[x1*x1+x2*x2,x1**3+x2**3,(x1-x2)**2][k]===E[1]})}
 });
 /* Bài 18: đường thẳng cắt parabol, tổng tung độ giao điểm */
 NCq('nlc','k9n5-18-cut',9,2,6,'VD',[18,19],r=>{
   for(;;){const a=r.pick([1,2,-1,-2]),p=r.nz(-4,4),q=r.nz(-4,4);if(p===q||p===-q)continue;const m=a*(p+q),n=-a*p*q,v=a*(p*p+q*q);
     const line=`${I('y')} = ${m===0?'':(m===1?'':m===-1?MINUS:sg(m))+I('x')}${n===0?'':(m===0?sg(n):(n>0?' + ':` ${MINUS} `)+Math.abs(n))}`;
     return mkNum(r,{stem:`Đường thẳng ${line} cắt parabol ${I('y')} = ${a===1?'':a===-1?MINUS:sg(a)}${I('x')}${sup(2)} tại hai điểm ${I('A')}, ${I('B')}. Tổng tung độ của ${I('A')} và ${I('B')} là`,correct:v,cands:[a*(p+q)**2,a*(p+q),v+2*a*p*q,-v,p*p+q*q].filter(c=>c!==v),ok:()=>true,
-      sol:`Phương trình hoành độ giao điểm: ${a===1?'':a===-1?MINUS:sg(a)}${I('x')}${sup(2)} = ${line.split(' = ')[1]} có hai nghiệm ${I('x')} = ${sg(p)}, ${I('x')} = ${sg(q)}. Tung độ tương ứng: ${sg(a*p*p)} và ${sg(a*q*q)}, tổng bằng ${sg(v)}.`,chk:()=>a*p*p===m*p+n&&a*q*q===m*q+n})}
+      sol:`Phương trình hoành độ giao điểm: ${a===1?'':a===-1?MINUS:sg(a)}${I('x')}${sup(2)} = ${line.split(' = ')[1]} có hai nghiệm ${I('x')} = ${sg(p)}, ${I('x')} = ${sg(q)}. Tung độ tương ứng: ${sg(a*p*p)} và ${sg(a*q*q)}, tổng bằng ${sg(v)}.`,giai:[`Hoành độ giao điểm thoả mãn ${a===1?'':a===-1?MINUS:sg(a)}x² = ${line.split(' = ')[1]}, tức là ${eqQ(a,-m,-n)}.`,`Giải phương trình được x = ${sg(p)} và x = ${sg(q)}.`,`Thay vào hàm số của parabol: x = ${sg(p)} thì y = ${sg(a*p*p)}; x = ${sg(q)} thì y = ${sg(a*q*q)}.`,`Tổng tung độ: ${sg(a*p*p)} + ${ngo(a*q*q)} = ${sg(v)}.`],chk:()=>a*p*p===m*p+n&&a*q*q===m*q+n})}
 });
 /* Bài 24: tần số tương đối của nhóm còn thiếu */
 NCq('nlc','k9n5-24-miss',9,2,7,'VD',[23,24],r=>{

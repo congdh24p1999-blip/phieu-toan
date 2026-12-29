@@ -1,0 +1,28 @@
+/* Kiểm tra câu hỏi của các trang bài học: node tools/kiem-tra-hoc.js [số lần, mặc định 400]
+   Mọi dạng chấm máy có trong bài: sinh được câu, tự kiểm (chk) đúng, phương án không trùng, lời giải từng bước không có chữ lạ
+   và nhắc tới đáp số; dạng riêng (src/hoc/cau-*.js) phải có giai. Thoát mã 1 nếu có lỗi. */
+const fs=require('fs'),path=require('path'),vm=require('vm'),SRC=path.join(__dirname,'../src'),N=+process.argv[2]||400;
+vm.runInThisContext(fs.readFileSync(path.join(SRC,'core.js'),'utf8')+';globalThis.__h={T,RNG,fmtAns};');
+for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/^cau-.*\.js$/.test(f)))vm.runInThisContext(fs.readFileSync(path.join(SRC,'hoc',f),'utf8'));
+const {T,RNG,fmtAns}=__h,chu=s=>String(s).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'[$1/$2]').replace(/<sub>(\d)<\/sub>/g,(m,d)=>'₀₁₂'[d]).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³'[d]).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>'),gon=s=>chu(s).replace(/[\s.]/g,'').toLowerCase();
+/* đáp án là câu chữ hoặc hai giá trị: lời giải diễn đạt khác nên chỉ xem bằng mắt */
+const CHU=new Set(['k9-18-prop','k9-20-sum','k9-20-root','h9-19-giao']);
+let loi=0,dang=0;const dem={},bao=m=>{loi++;const k=m.split(/[ :]/)[0];if((dem[k]=(dem[k]||0)+1)<=2)console.log('LỖI',m)};
+for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.test(f))){const B=require(path.join(SRC,'hoc',f));
+  for(const id of B.dang.flatMap(d=>d.ids)){const k=['nlc','ds','tln'].find(k=>T[k][id]),t=T[k]&&T[k][id];if(!t){bao(`${f}: không có ${id}`);continue}dang++;
+    const de=new Set();
+    for(let i=0;i<N;i++){let q;try{q=t.gen(new RNG(`h${i}`))}catch(e){bao(`${id}: ${e.message}`);break}
+      de.add(q.stem+JSON.stringify(q.items||q.opts||''));
+      if(q.chk&&!q.chk())bao(`${id} #${i}: chk sai: ${chu(q.stem)}`);
+      if(k==='nlc'&&new Set(q.opts.map(gon)).size<4)bao(`${id} #${i}: phương án trùng`);
+      if(k==='tln'&&!Number.isFinite(q.ans))bao(`${id} #${i}: đáp số lạ`);
+      if(k==='ds')continue;
+      if(!q.giai){bao(`${id}: thiếu giai`);break}
+      const g=q.giai.map(chu),all=chu(q.stem)+' '+g.join(' ');
+      if(/undefined|NaN|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(all.replace(/> 0|= 0|− 0(?= =)/g,'')))bao(`${id} #${i}: chữ lạ: ${all.slice(0,400)}`);
+      const a=k==='tln'?fmtAns(q.ans):chu(q.opts[q.ans]).replace(/ (nghìn đồng|km|m|N)$/,'');
+      if(!CHU.has(id)&&!gon(g.join(' ')).includes(gon(a)))bao(`${id} #${i}: lời giải không ra đáp số ${a}: ${g[g.length-1]}`);
+    }
+    if(t.hoc&&de.size<Math.min(N,60)/2)bao(`${id}: chỉ có ${de.size} đề khác nhau`);
+  }}
+console.log(`${dang} dạng × ${N} câu, ${loi} lỗi`);process.exit(loi?1:0);

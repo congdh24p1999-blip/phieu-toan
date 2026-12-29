@@ -36,7 +36,7 @@ NCq('tln','t9nc-20-vi',9,2,6,'VDC',[20],r=>{
     const D=m=>2*p*m+p*p-q;
     return{kind:'tln',stem:`Cho phương trình ${I('x')}${sup(2)} ${MINUS} 2(${I('m')} + ${p})${I('x')} + ${I('m')}${sup(2)} + ${q} = 0 (${I('m')} là tham số). Tìm ${I('m')} để phương trình có hai nghiệm ${x12(1)}, ${x12(2)} thoả mãn ${x12(1)}${sup(2)} + ${x12(2)}${sup(2)} = ${T}.`,ans:m1,unit:'',
       sol:`Δ′ = (${I('m')} + ${p})${sup(2)} ${MINUS} (${I('m')}${sup(2)} + ${q}) = ${2*p}${I('m')} ${p*p-q<0?MINUS:'+'} ${Math.abs(p*p-q)} ≥ 0 ⟺ ${I('m')} ≥ ${ncQ(q-p*p,2*p)}. Viète: ${x12(1)} + ${x12(2)} = 2(${I('m')} + ${p}), ${x12(1)}${x12(2)} = ${I('m')}${sup(2)} + ${q}. ${x12(1)}${sup(2)} + ${x12(2)}${sup(2)} = 4(${I('m')} + ${p})${sup(2)} ${MINUS} 2(${I('m')}${sup(2)} + ${q}) = 2${I('m')}${sup(2)} + ${8*p}${I('m')} ${4*p*p-2*q<0?MINUS:'+'} ${Math.abs(4*p*p-2*q)} = ${T} ⟺ ${I('m')} = ${sg(m1)} hoặc ${I('m')} = ${sg(m2)}. Đối chiếu điều kiện, chỉ ${I('m')} = ${sg(m1)} thoả mãn (với ${I('m')} = ${sg(m2)} thì Δ′ = ${sg(D(m2))} < 0).`,
-      chk:()=>D(m1)>=0&&D(m2)<0&&2*m2*m2+8*p*m2+4*p*p-2*q===T}}
+      giai:[`Điều kiện có hai nghiệm: Δ′ = (m + ${p})² − (m² + ${q}) = ${2*p}m ${p*p-q<0?'−':'+'} ${Math.abs(p*p-q)} ≥ 0, tức là m ≥ ${ncQ(q-p*p,2*p)}.`,`Theo Viète: ${x12(1)} + ${x12(2)} = 2(m + ${p}), ${x12(1)}${x12(2)} = m² + ${q}.`,`${x12(1)}² + ${x12(2)}² = 4(m + ${p})² − 2(m² + ${q}) = 2m² + ${8*p}m${4*p*p===2*q?'':` ${4*p*p-2*q<0?'−':'+'} ${Math.abs(4*p*p-2*q)}`}.`,`Cho bằng ${T}, chuyển vế và chia cho 2: ${xquad(1,4*p,2*p*p-q-T/2,'m')} = 0, được m = ${sg(m1)} hoặc m = ${sg(m2)}.`,`Đối chiếu điều kiện: loại m = ${sg(m2)}, nhận m = ${sg(m1)}.`],chk:()=>D(m1)>=0&&D(m2)<0&&2*m2*m2+8*p*m2+4*p*p-2*q===T}}
 });
 /* Bài 20: số giá trị nguyên của tham số để phương trình có hai nghiệm dương phân biệt */
 NCq('tln','t9nc-20-pos',9,2,6,'VDC',[20],r=>{
@@ -45,7 +45,7 @@ NCq('tln','t9nc-20-pos',9,2,6,'VDC',[20],r=>{
     const ms=[];for(let m=-N;m<=N;m++)if(ok(m))ms.push(m);if(!ms.length)continue;
     return{kind:'tln',stem:`Cho phương trình ${I('x')}${sup(2)} ${MINUS} 2(${I('m')} + ${a})${I('x')} + ${I('m')}${sup(2)} ${MINUS} ${b*b} = 0 (${I('m')} là tham số). Có bao nhiêu số nguyên ${I('m')} thuộc đoạn [${MINUS}${N}; ${N}] để phương trình có hai nghiệm dương phân biệt?`,ans:ms.length,unit:'',
       sol:`Cần Δ′ > 0, ${I('S')} > 0, ${I('P')} > 0. Δ′ = (${I('m')} + ${a})${sup(2)} ${MINUS} ${I('m')}${sup(2)} + ${b*b} = ${2*a}${I('m')} + ${a*a+b*b} > 0 ⟺ ${I('m')} > ${MINUS}${ncQ(a*a+b*b,2*a)}; ${I('S')} = 2(${I('m')} + ${a}) > 0 ⟺ ${I('m')} > ${MINUS}${a}; ${I('P')} = ${I('m')}${sup(2)} ${MINUS} ${b*b} > 0 ⟺ ${I('m')} > ${b} hoặc ${I('m')} < ${MINUS}${b}. Vì ${I('m')} > ${MINUS}${a} ≥ ${MINUS}${b} nên loại trường hợp ${I('m')} < ${MINUS}${b}; kết hợp lại: ${I('m')} > ${b}. Các số nguyên thoả mãn trong [${MINUS}${N}; ${N}]: từ ${ms[0]} đến ${ms[ms.length-1]}, có ${ms.length} số.`,
-      chk:()=>ms.every((m,i)=>i===0||m===ms[i-1]+1)&&ms[0]===b+1}}
+      giai:[`Phương trình có hai nghiệm dương phân biệt khi Δ′ > 0, tổng S > 0 và tích P > 0.`,`Δ′ = (m + ${a})² − (m² − ${b*b}) = ${2*a}m + ${a*a+b*b} > 0 khi m > −${ncQ(a*a+b*b,2*a)}.`,`S = 2(m + ${a}) > 0 khi m > −${a}. P = m² − ${b*b} > 0 khi m > ${b} hoặc m &lt; −${b}.`,`Vì m > −${a} nên không thể có m &lt; −${b}. Kết hợp lại: m > ${b}, khi đó Δ′ > 0 cũng đúng.`,`Các số nguyên m từ ${ms[0]} đến ${ms[ms.length-1]}: có ${ms.length} số.`],chk:()=>ms.every((m,i)=>i===0||m===ms[i-1]+1)&&ms[0]===b+1}}
 });
 /* Bài 18, 21: cổng hình parabol, xe tải đi qua */
 NCq('tl','tl9nc-18-arch',9,2,6,'VDC',[18,21],r=>{

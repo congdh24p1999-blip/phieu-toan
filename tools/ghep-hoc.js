@@ -1,0 +1,144 @@
+/* Dựng trang bài học (lý thuyết, mô phỏng, các dạng, tự luyện) từ src/hoc/<môn>-<lớp>-bai-<n>.js ra ../hoc/<môn>-<lớp>/bai-<n>.html
+   Chạy sau build.sh: node tools/ghep-hoc.js            dựng trang thật
+                      node tools/ghep-hoc.js --xem <thư mục>   bản xem thử tự đứng một mình (kèm ngân hàng câu hỏi)
+   Một bài khai báo: mucTieu, lyThuyet [{t,h,hinh?,saiHay?,hoi{q,o,d,g}}], nhoNhanh, sim (tên file sim-<tên>.js, bỏ trống nếu bài không cần),
+   dang [{t, ids (mã dạng trong ngân hàng), thi? (số đề vào 10 có dạng này, xem THI), nhan, cach, vd{de,giai,hinh?}, sai}], tuLuyen {nlc,ds,tln}.
+   Dạng câu chỉ dùng ở trang bài học: src/hoc/cau-<môn>-<lớp>.js. Trang mục lục của lớp: ../hoc/<môn>-<lớp>/index.html.
+   Dừng dựng khi mã dạng không có, dạng không thuộc bài, hoặc có dạng chấm máy của riêng bài chưa xếp vào nhóm nào. */
+const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
+let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_process').execSync('npm root -g').toString().trim()+'/acorn')}
+const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
+vm.runInThisContext(rd('core.js')+';globalThis.__h={T,LESSON_TITLES,wsLessons,WS_CH_NAMES,ROM10:typeof ROM10!=="undefined"?ROM10:null};');
+const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
+vm.runInThisContext(cauRieng('toan',9));
+const {T,LESSON_TITLES,wsLessons,WS_CH_NAMES}=globalThis.__h,ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+/* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
+const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
+const DUNG=[ham('online.js','qzNum'),ham('ui.js','optClass'),ham('ui.js','prettyMath')].join('\n');
+const HEAD=rd('head.html'),MAU=HEAD.match(/:root \{[\s\S]*?\n\}\n:root\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0],
+  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
+const PHONG=HEAD.match(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/)[0];
+const BASE=rd('sitegen.py').match(/^BASE = '([^']+)'/m)[1];
+const V=f=>'?v='+crypto.createHash('sha1').update(fs.readFileSync(path.join(GOC,f))).digest('hex').slice(0,8);
+/* hình tĩnh */
+const truc=(w,h,ox,oy)=>`<path d="M4 ${oy}H${w-6}M${ox} ${h-4}V8" stroke="var(--muted)" stroke-width="1.5"/><path d="M${w-4} ${oy}l-8 -4v8zM${ox} 4l-4 8h8z" fill="var(--muted)"/><g fill="currentColor" font-size="14" font-style="italic" font-family="Times New Roman,serif"><text x="${w-14}" y="${oy-8}">x</text><text x="${ox+9}" y="15">y</text></g>`;
+const par=(ox,oy,ux,uy,a,b)=>{let d='';for(let i=0;i<=48;i++){const u=-b+2*b*i/48;d+=(i?'L':'M')+(ox+u*ux).toFixed(1)+' '+(oy-a*u*u*uy).toFixed(1)}return d};
+const cham_=(x,y,s,dx,dy,c)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ok)"/><text x="${x+dx}" y="${y+dy}" text-anchor="${c||'middle'}" fill="currentColor" font-size="14">${s}</text>`;
+const HINH={
+  haiParabol:()=>`<div class="haip">${[1,-1].map(k=>{const oy=k>0?150:30;return`<figure style="margin:0"><svg viewBox="0 0 200 180" role="img" aria-label="Parabol khi a ${k>0?'dương, nằm trên':'âm, nằm dưới'} trục hoành">${truc(200,180,100,oy)}<path d="${par(100,oy,30,20,k*.9,2.55)}" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M52 ${oy-k*46}H148" stroke="var(--ok)" stroke-dasharray="5 4" stroke-width="1.5"/><circle cx="52" cy="${oy-k*46}" r="4.5" fill="var(--ok)"/><circle cx="148" cy="${oy-k*46}" r="4.5" fill="var(--ok)"/><text x="${k>0?112:88}" y="${oy+(k>0?18:-9)}" fill="currentColor" font-size="14" font-style="italic" text-anchor="middle">O</text></svg><figcaption><i>a</i> ${k>0?'> 0: phía trên <i>Ox</i>, <i>O</i> thấp nhất':'< 0: phía dưới <i>Ox</i>, <i>O</i> cao nhất'}</figcaption></figure>`}).join('')}</div>`,
+  cong:()=>`<div class="cong"><svg viewBox="0 0 440 262" role="img" aria-label="Cổng parabol rộng 8 m, cao 4 m; xe tải rộng 4 m đi chính giữa">${truc(440,250,220,40)}<path d="M20 232H420" stroke="currentColor" stroke-width="2.5"/><path d="${par(220,40,45,48,-.25,4)}" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<rect x="130" y="97.6" width="180" height="134.4" fill="var(--accent-soft)" stroke="var(--muted)" stroke-width="1.5"/><text x="220" y="172" text-anchor="middle" fill="currentColor" font-size="14">Xe tải 4 m × 2,8 m</text><path d="M310 40V88" stroke="var(--pen)" stroke-width="2" stroke-dasharray="5 4"/>${cham_(310,88,'(2; −1)',12,2,'start')}${cham_(400,232,'(4; −4)',0,20)}${cham_(40,232,'(−4; −4)',0,20)}<text x="207" y="33" fill="currentColor" font-size="14" font-style="italic">O</text></svg></div>`,
+};
+const SIM={parabol:`<p class="dan">Kéo hệ số <i>a</i> và điểm M, xem công thức với hình thay đổi cùng lúc. Có thể chạm thẳng vào hình để dời M.</p>
+<div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="Đồ thị hàm số y = ax² thay đổi theo hệ số a"></svg><div class="dk">
+<label for="simA"><span>Hệ số <i>a</i> = <output id="oA"></output></span><input type="range" id="simA" min="-3" max="3" step="0.25"></label>
+<label for="simX"><span>Hoành độ của M: <i>x</i> = <output id="oX"></output></span><input type="range" id="simX" min="-6" max="6" step="0.5"></label>
+<p class="tinh" id="simT" aria-live="polite"></p><p>Để ý: <i>a</i> càng gần 0, parabol càng mở rộng.</p>
+<div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Đổi thử thách</button></div></div></div>`};
+SIM.giao=`<p class="dan">Parabol <i>y</i> = <i>x</i><sup>2</sup> đứng yên, em kéo đường thẳng <i>y</i> = <i>mx</i> + <i>n</i>. Số điểm chung luôn khớp với dấu của Δ.</p>
+<div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="Parabol y = x² và đường thẳng y = mx + n thay đổi"></svg><div class="dk">
+<label for="simA"><span>Hệ số góc <i>m</i> = <output id="oA"></output></span><input type="range" id="simA" min="-4" max="4" step="1"></label>
+<label for="simX"><span>Hệ số tự do <i>n</i> = <output id="oX"></output></span><input type="range" id="simX" min="-5" max="8" step="0.25"></label>
+<p class="tinh" id="simT" aria-live="polite"></p>
+<div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div>`;
+/* số đề vào 10 đã đếm: đọc bản chép lại trên huongnghiep.hocmai.vn (12/2026), mỗi đề đếm một lần cho một dạng */
+/* 29/12/2026: tạm không hiện vì mới đếm trên bản chép lại; so với đề gốc của Sở xong thì đổi HIEN_THI thành true */
+const HIEN_THI=false;
+const THI=!HIEN_THI?{}:{'toan-9':{n:10,ten:'đề thi vào lớp 10 năm 2026',nguon:'Hà Nội, Đà Nẵng, Nghệ An, Bắc Ninh, Hà Tĩnh, Hưng Yên, Lạng Sơn, Quảng Trị, Thái Nguyên, Tuyên Quang'}};
+const MD={NB:'Nhận biết',TH:'Thông hiểu',VD:'Vận dụng',VDC:'Vận dụng cao'},THU=['NB','TH','VD','VDC'];
+const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]),boThe=s=>s.replace(/<[^>]+>/g,'');
+function dung(B){
+  const loi=[],co=new Set(B.dang.flatMap(d=>d.ids));
+  for(const id of co){const k=loai(id);if(!k)loi.push(`không có dạng chấm máy ${id}`);else if(!(T[k][id].les||[]).includes(B.bai)||(T[k][id].g||8)!==B.lop)loi.push(`${id} không thuộc bài ${B.bai}`)}
+  for(const k of ['nlc','ds','tln'])for(const id in T[k]){const t=T[k][id];if((t.g||8)===B.lop&&!t.ext&&(t.les||[]).length&&Math.max(...t.les)===B.bai&&!Object.values(BAI).some(b=>b.dang.some(d=>d.ids.includes(id))))loi.push(`dạng ${id} chưa xếp vào nhóm nào`)}
+  B.lyThuyet.forEach(p=>{if(!(p.hoi.d<p.hoi.o.length))loi.push('câu hỏi nhanh thiếu đáp án: '+boThe(p.t))});
+  if(loi.length)throw new Error(`Bài ${B.lop}-${B.bai}: `+loi.join('; '));
+  const ten=LESSON_TITLES[B.lop][B.bai],L=wsLessons(B.lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',K=`${B.mon}-${B.lop}`,TH=THI[K],co_=new Set(CO[K]),tep=n=>`bai-${n}.html`,vi=L.findIndex(l=>l.n===B.bai),bx=[L[vi-1],L[vi+1]].map(l=>l&&co_.has(l.n)?l:null);
+  const muc=d=>{const m=[...new Set(d.ids.map(id=>T[loai(id)][id].lv))].sort((a,b)=>THU.indexOf(a)-THU.indexOf(b));return m.map((x,i)=>i?MD[x].toLowerCase():MD[x]).join(', ')};
+  const D={mon:B.mon,lop:B.lop,bai:B.bai,kho:[`mon/${B.mon}.js`,`lop/${B.lop}.js`].map(f=>goc+f+(XEM?'':V(f))),hoi:B.lyThuyet.map(p=>({d:p.hoi.d,g:p.hoi.g})),dang:B.dang.map(d=>d.ids),tenDang:B.dang.map(d=>d.t),tu:B.tuLuyen,rieng:B.dang.some(d=>d.ids.some(id=>T[loai(id)][id].hoc))||undefined};
+  const thu=`Bài ${B.bai}. ${ten}`,PHAN=[['ly','Lý thuyết'],...(B.sim?[['mp','Mô phỏng']]:[]),['dg','Dạng bài'],['tu','Tự luyện']];
+  const o=(k,i,t)=>`<li><a href="#${k}${i}" aria-label="${boThe(t)}"><b>${i+1}</b><span>${t}</span></a></li>`,tiep=k=>{const n=PHAN[PHAN.findIndex(p=>p[0]===k)+1];return`<div class="tiep"><a class="nut" href="#${n[0]}">Tiếp: ${n[1]}</a></div>`};
+  return`<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>${thu} – Toán ${B.lop}</title>
+<meta name="description" content="Toán ${B.lop}, bài ${B.bai}: ${B.moTa}">
+${XEM?`<meta name="claude:search" content="Bài học mẫu Toán ${B.lop}, bài ${B.bai}: ${B.moTa} Trang học và ôn tập cho học sinh.">`:''}<meta name="viewport" content="width=device-width,initial-scale=1">
+${XEM?'':`<link rel="canonical" href="${BASE}hoc/${K}/bai-${B.bai}.html">`}
+${PHONG}
+<style>
+${MAU}
+${rd('hoc/hoc.css')}${KH}
+</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header class="tren"><div class="dau bai"><a class="ten" href="${XEM?MUC_LUC:goc}">Xưởng đề Toán</a><button type="button" class="mucnut" aria-expanded="false"><span>${thu}</span></button>
+<nav class="buoc" aria-label="Các phần của bài">${PHAN.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('')}</nav></div></header>
+<div class="khung">
+<div class="ben"><nav class="muc" aria-label="Các bài trong chương"><h2>Toán ${B.lop} · Chương ${ROM[B.ch]}</h2><ol>${L.filter(l=>l.ch===B.ch).map(l=>`<li>${co_.has(l.n)?`<a href="${tep(l.n)}"${l.n===B.bai?' aria-current="page"':''}>Bài ${l.n}. ${l.title}</a>`:`<div class="chua">Bài ${l.n}. ${l.title}</div>`}</li>`).join('')}</ol><a class="het" href="${MUC_LUC}">Tất cả các chương</a></nav>
+<nav class="trong" aria-label="Trong phần đang xem"><h2></h2><ol data-cho="ly">${[...B.lyThuyet.map(p=>p.t),'Nhớ nhanh trước khi kiểm tra'].map((t,i)=>o('ly',i,t)).join('')}</ol><ol data-cho="dg">${B.dang.map((d,i)=>o('dg',i,d.t)).join('')}</ol><ol data-cho="tu"></ol><p id="tuDem"></p></nav></div>
+<main>
+<section class="phan" id="ly"><div class="mo"><p class="cap">Toán ${B.lop} · Chương ${ROM[B.ch]} · Bài ${B.bai}</p><h1>${ten}</h1><ul>${B.mucTieu.map(m=>`<li>${m}</li>`).join('')}</ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
+${B.lyThuyet.map((p,i)=>`<div class="lt" id="ly${i}"><h3>${i+1}. ${p.t}</h3>${p.h}${p.hinh?HINH[p.hinh]():''}${p.saiHay?`<div class="sai"><b>Hay sai:</b> ${p.saiHay}</div>`:''}<div class="hoi"><p><b>Hỏi nhanh.</b> ${p.hoi.q}</p><div class="da">${p.hoi.o.map(o=>`<button type="button">${o}</button>`).join('')}</div><p class="kq" role="status"></p></div></div>`).join('\n')}
+<div class="lt" id="ly${B.lyThuyet.length}"><h3>${B.lyThuyet.length+1}. Nhớ nhanh trước khi kiểm tra</h3><table class="nho">${B.nhoNhanh.map(([p,q])=>`<tr><th scope="row">${p}</th><td>${q}</td></tr>`).join('')}</table></div>${tiep('ly')}</section>
+${B.sim?`<section class="phan" id="mp"><h2>Mô phỏng</h2>${SIM[B.sim]}${tiep('mp')}</section>`:''}
+<section class="phan" id="dg" aria-label="Các dạng bài và cách giải">
+${B.dang.map((d,i)=>`<div class="dg" id="dg${i}"><h2>Dạng ${i+1}. ${d.t}</h2><p class="mucdo">${muc(d)}</p><div class="ruot">${TH&&d.thi?`<p class="gap">Gặp ở <b>${d.thi}/${TH.n}</b> đề vào lớp 10 đã đếm</p>`:''}
+<div><h3>Nhận ra dạng này</h3><p>${d.nhan}</p></div><div><h3>Cách giải</h3><ol>${d.cach.map(c=>`<li>${c}</li>`).join('')}</ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>${d.vd.de}</p>${d.vd.hinh?HINH[d.vd.hinh]():''}<div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg">${d.vd.giai.map(g=>`<li>${g}</li>`).join('')}</ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> ${d.sai}</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep">${i?`<a class="nut phu" href="#dg${i-1}">Dạng ${i}</a>`:''}${i<B.dang.length-1?`<a class="nut phu" href="#dg${i+1}">Tiếp: Dạng ${i+2}</a>`:'<a class="nut phu" href="#tu">Tiếp: Tự luyện cả bài</a>'}</div></div>`).join('\n')}</section>
+<section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">${B.tuLuyen.so} câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
+<nav class="ke" aria-label="Bài trước, bài sau">${bx.map((l,i)=>l?`<a href="${tep(l.n)}"><span>${i?'Bài tiếp theo':'Bài trước'}</span>Bài ${l.n}. ${l.title}</a>`:'').join('')||''}<a href="${MUC_LUC}"><span>Tất cả các bài</span>Mục lục Toán ${B.lop}</a></nav></section>
+</main></div>
+<script>const HOC=${JSON.stringify(D).replace(/</g,'\\u003c')};
+${DUNG}
+function themCau(){${D.rieng?cauRieng(B.mon,B.lop):''}}
+${rd('hoc/hoc.js')}${B.sim?rd(`hoc/sim-${B.sim}.js`):''}</script>
+${DEM}</body></html>
+`;}
+/* đếm lượt mở trang như các trang khác; bản xem thử không đếm */
+const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
+/* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
+const MUC_LUC=XEM?'index.html':'./';
+function mucLuc(mon,lop){
+  const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',nc=chs.find(c=>L.some(l=>l.ch===c&&co.has(l.n)));
+  const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;
+  const cu=c=>{const ls=L.filter(l=>l.ch===c),n=ls.filter(l=>co.has(l.n)).length;return`<details${n?' open':''}><summary>Chương ${ROM[c]}. ${WS_CH_NAMES[lop][c]||''}<span>${n?`${n} bài`:'chưa có trang học'}</span></summary><ol>${ls.map(the).join('')}</ol></details>`};
+  return`<!doctype html>
+<html lang="vi" class="hub">
+<head>
+<meta charset="utf-8">
+<title>Học Toán ${lop} theo từng bài – Xưởng đề Toán</title>
+<meta name="description" content="Học Toán ${lop} theo từng bài sách Kết nối tri thức: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện chấm ngay có lời giải.">
+${XEM?`<meta name="claude:search" content="Trang học Toán ${lop} theo từng bài: mục lục có tiến độ, mỗi bài có lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện chấm ngay. Trang ôn tập cho học sinh.">`:''}<meta name="viewport" content="width=device-width,initial-scale=1">
+${XEM?'':`<link rel="canonical" href="${BASE}hoc/${K}/">`}
+${PHONG}
+<style>
+${MAU}
+${rd('hoc/hoc.css')}</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header class="tren"><div class="dau"><a class="ten" href="${XEM?'#mo':goc}">Xưởng đề Toán</a><a class="ve" href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a></div></header>
+<main class="ml" id="mo"><h1>Học Toán ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. Đang có ${co.size} bài của chương ${ROM[nc]}; các bài khác em vẫn luyện câu hỏi được ở <a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>.</p>
+${[...chs].sort((p,q)=>(q===nc)-(p===nc)).map(cu).join('\n')}
+<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
+<script>{let M={};try{M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}}catch(e){}
+const N=${JSON.stringify(Object.fromEntries(Object.entries(BAI).filter(([k])=>k.startsWith(K+'-')).map(([k,B])=>[B.bai,[B.lyThuyet.length,B.dang.length]])))};
+document.querySelectorAll('[data-bai]').forEach(a=>{const n=a.dataset.bai,T=M['${K}-'+n];if(!T)return;const dem=o=>Object.keys(o||{}).length,[l,d]=N[n],e=a.querySelector('[data-tt]'),x=[];
+  const ly=dem(T.ly),dg=dem(T.dang);if(ly)x.push(ly>=l?'xong lý thuyết':'lý thuyết '+ly+'/'+l);if(dg)x.push('đạt '+dg+'/'+d+' dạng');if(T.best!=null)x.push('điểm cao nhất '+String(T.best).replace('.',','));
+  if(x.length){const s=x.join(' · ');e.textContent=s[0].toUpperCase()+s.slice(1);if(dg>=d&&T.best>=8)a.classList.add('xong')}});}</script>
+${DEM}</body></html>
+`;}
+/* giữ dấu trừ với phân số, số có dấu cách hàng nghìn và "x = 2" trên cùng một dòng (chỉ phần chữ, không đụng mã) */
+const lien=h=>h.replace(/−(<span class="fr"><span>(?:(?!<span).)*?<\/span><span>(?:(?!<span).)*?<\/span><\/span>)/g,'<span class="lien">−$1</span>').replace(/(\d) (?=\d{3}(?!\d))/g,'$1&nbsp;').replace(/(<\/i>|<\/sub>|<\/sup>|′) ([=≠>]) (?=−?\d)/g,'$1&nbsp;$2&nbsp;');
+const lienTrang=h=>{const i=h.indexOf('<main>'),j=h.indexOf('</main>');return h.slice(0,i)+h.slice(i,j).split(/(<svg[\s\S]*?<\/svg>)/).map((s,k)=>k%2?s:lien(s)).join('')+h.slice(j)};
+const F=fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.test(f)),BAI={},CO={};
+for(const f of F){const B=require(path.join(SRC,'hoc',f)),K=`${B.mon}-${B.lop}`;BAI[`${K}-${B.bai}`]=B;(CO[K]=CO[K]||[]).push(B.bai)}
+const ghi=(K,ten,h)=>{const ra=XEM?path.join(XEM,ten):path.join(GOC,'hoc',K,ten);fs.mkdirSync(path.dirname(ra),{recursive:true});fs.writeFileSync(ra,h);console.log('bài học',path.relative(GOC,ra),Math.round(h.length/1024)+' KB')};
+for(const B of Object.values(BAI)){ghi(`${B.mon}-${B.lop}`,`bai-${B.bai}.html`,lienTrang(dung(B)));
+  if(XEM)for(const k of [`mon/${B.mon}.js`,`lop/${B.lop}.js`]){fs.mkdirSync(path.join(XEM,path.dirname(k)),{recursive:true});fs.copyFileSync(path.join(GOC,k),path.join(XEM,k))}}
+for(const K in CO){const [m,l]=K.split('-');ghi(K,'index.html',mucLuc(m,+l))}

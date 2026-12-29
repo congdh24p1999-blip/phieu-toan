@@ -13,7 +13,7 @@ const bonKi=g=>['gk1','ck1','gk2','ck2'].map(k=>(g===8?'':g)+k).join(','),kiMot=
 const mon=(core,l)=>l.map(x=>`CORE=${core} ${x}`);
 /* việc lâu xếp trước để các lệnh kết thúc gần nhau */
 const NHOM={
-  'toan-dang-cau':[...chia(4,'node tools/kiem-tra-mau.js 500'),...chia(2,'node tools/kiem-tra-dap-an.js 150'),'node tools/kiem-tra-hop-ly.js 40'],
+  'toan-dang-cau':[...chia(4,'node tools/kiem-tra-mau.js 500'),...chia(2,'node tools/kiem-tra-dap-an.js 150'),'node tools/kiem-tra-hop-ly.js 40','node tools/kiem-tra-hoc.js 400'],
   'toan-de':[...chia(3,'node src/exttest.js'),...chia(2,'node tools/kiem-tra-lam-tron.js 60'),'node tools/kiem-tra-de-tieu-hoc.js 200','node tools/kiem-tra-tach.js','node tools/kiem-tra-chuong-ma-tran.js 5',
     'node tools/kiem-tra-kieu-tot-nghiep.js 60','node tools/kiem-tra-de-lop-1.js 300','node tools/kiem-tra-ma-tran-truong.js 150',
     ...MUC.map(m=>`node src/test.js 300 ${m}`),'node src/test.js 200 chuan 9ck1 pbnt','node src/test.js 200 chuan 12ck1 ql1'],
@@ -26,7 +26,7 @@ const NHOM={
   'khtn':mon('core-khtn.js',[...chia(3,'node tools/kiem-tra-mau.js 300'),'node tools/kiem-tra-dap-an.js 100',...[6,7,8,9].map(g=>`node tools/kiem-tra-khtn.js 1 ${g}`),'node tools/kiem-tra-hop-ly.js 30',
     ...['chuan','ds3'].map(c=>`node src/test.js 100 chuan ${[6,7,8,9].map(bonKi).join(',')} ${c}`)]),
   /* mở trang bằng trình duyệt thật: để riêng một nhóm, mỗi lúc hai trình duyệt, vì các bài thử chờ theo thời gian nên máy bận quá dễ báo lỗi nhầm */
-  'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-khtn.js'],
+  'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-hoc.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-khtn.js'],
 };
 const CUNG_LUC={'giao-dien':2};
 

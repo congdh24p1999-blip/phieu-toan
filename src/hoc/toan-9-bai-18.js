@@ -1,0 +1,60 @@
+/* Bài học: Toán 9, Bài 18. Hàm số y = ax² (a ≠ 0). Nội dung viết lại theo SGK Kết nối tri thức, tập 2.
+   Cách khai báo một bài: xem đầu file ../../tools/ghep-hoc.js */
+const {x,y,a,O,Ox,Oy,P2,f,am}=require('./ki-hieu.js');
+module.exports={
+  mon:'toan',lop:9,bai:18,ch:6,sim:'parabol',
+  moTa:'Lý thuyết trọng tâm, mô phỏng parabol, 5 dạng bài có phương pháp giải và câu hỏi tự luyện chấm ngay.',
+  mucTieu:[`Tính giá trị của hàm số ${y} = ${a}${P2} và lập bảng giá trị.`,`Vẽ parabol, nói được đỉnh, trục đối xứng, vị trí so với trục hoành.`,`Tìm hệ số ${a}, tìm điểm trên parabol và giải bài toán cổng, cầu, vật rơi.`],
+  lyThuyet:[
+    {t:`Hàm số ${y} = ${a}${P2}`,
+     h:`<p>Hàm số ${y} = ${a}${P2} (${a} ≠ 0) xác định với mọi số thực ${x}. Muốn tính ${y}, em <b>bình phương ${x} trước</b>, rồi mới nhân với ${a}.</p>
+        <p>Ví dụ quen thuộc: diện tích hình tròn <i>S</i> = π<i>r</i><sup>2</sup>; quãng đường vật rơi tự do <i>s</i> = 4,9<i>t</i><sup>2</sup>.</p>`,
+     saiHay:`Với ${y} = ${am}2${P2} và ${x} = ${am}3: (${am}3)<sup>2</sup> = 9 nên ${y} = ${am}2 · 9 = ${am}18. Viết ${y} = 18 là sai dấu.`,
+     hoi:{q:`Cho ${y} = ${am}${P2}. Tại ${x} = ${am}4, giá trị của ${y} là`,o:['16',am+'16','8',am+'8'],d:1,g:`(${am}4)<sup>2</sup> = 16, thêm dấu trừ ở trước: ${y} = ${am}16.`}},
+    {t:'Đồ thị là một parabol',
+     h:`<p>Đồ thị của hàm số ${y} = ${a}${P2} là một đường cong gọi là <b>parabol</b>:</p>
+        <ul><li>đỉnh là gốc toạ độ ${O};</li><li>trục đối xứng là trục tung ${Oy}: hai điểm (${x}; ${y}) và (${am}${x}; ${y}) cùng thuộc đồ thị;</li></ul>`,
+     hinh:'haiParabol',
+     hoi:{q:`Parabol ${y} = ${am}3${P2} nằm ở đâu?`,o:['Phía trên trục hoành','Phía dưới trục hoành','Bên phải trục tung','Bên trái trục tung'],d:1,g:`${a} = ${am}3 < 0 nên đồ thị nằm phía dưới trục hoành, ${O} là điểm cao nhất.`}},
+    {t:'Vẽ parabol bằng 5 điểm',
+     h:`<p>Lấy gốc ${O} và <b>hai cặp điểm đối xứng</b> qua ${Oy}, rồi nối bằng một đường cong trơn. Ví dụ ${y} = ${f(1,2)}${P2}:</p>
+        <div class="cuon"><table class="gt"><tr><th scope="row">${x}</th><td>${am}4</td><td>${am}2</td><td>0</td><td>2</td><td>4</td></tr><tr><th scope="row">${y}</th><td>8</td><td>2</td><td>0</td><td>2</td><td>8</td></tr></table></div>
+        <p>Hệ số có mẫu là 2 thì chọn ${x} chẵn để ${y} là số nguyên, chấm điểm cho dễ.</p>`,
+     saiHay:'Nối 5 điểm bằng các đoạn thẳng, hoặc vẽ đỉnh nhọn ở gốc toạ độ. Parabol là đường cong trơn.',
+     hoi:{q:`Điểm (3; 9) thuộc parabol ${y} = ${P2}. Điểm nào chắc chắn cũng thuộc parabol đó?`,o:[`(3; ${am}9)`,`(${am}3; ${am}9)`,`(${am}3; 9)`,'(9; 3)'],d:2,g:`Lấy đối xứng qua ${Oy}: đổi dấu hoành độ, giữ nguyên tung độ.`}},
+  ],
+  nhoNhanh:[[`Tính ${y}`,`Bình phương ${x} trước, nhân ${a} sau`],[`${a} > 0`,`Nằm trên ${Ox}, ${O} là điểm thấp nhất`],[`${a} < 0`,`Nằm dưới ${Ox}, ${O} là điểm cao nhất`],[`Tìm ${a}`,`Lấy một điểm khác ${O} trên đồ thị: ${a} = ${f(y,P2)}`]],
+  dang:[
+    {t:'Tính giá trị, kiểm tra điểm thuộc đồ thị',ids:['k9-18-val','k9-18-pt'],thi:6,
+     nhan:`Đề cho công thức hàm số và một giá trị ${x}, hoặc hỏi điểm nào thuộc đồ thị.`,
+     cach:[`Thay hoành độ vào ${a}${P2} rồi tính.`,`So kết quả với tung độ của điểm: bằng nhau thì điểm thuộc đồ thị, khác nhau thì không.`],
+     vd:{de:`Cho hàm số ${y} = ${am}2${P2}. Điểm nào thuộc đồ thị: <i>B</i>(2; ${am}8) hay <i>C</i>(${am}1; 2)?`,
+       giai:[`Với ${x} = 2: ${y} = ${am}2 · 2<sup>2</sup> = ${am}8, đúng bằng tung độ của <i>B</i>. Vậy <i>B</i> thuộc đồ thị.`,`Với ${x} = ${am}1: ${y} = ${am}2 · (${am}1)<sup>2</sup> = ${am}2, khác 2. Vậy <i>C</i> không thuộc đồ thị.`]},
+     sai:`Bấm máy thiếu ngoặc: ${am}1<sup>2</sup> ra ${am}1, còn (${am}1)<sup>2</sup> ra 1.`},
+    {t:`Tìm hệ số ${a}`,ids:['k9-18-a','t9-18-a','k9-18-graph','t9-18-graph'],thi:2,
+     nhan:`Đề nói đồ thị đi qua một điểm, hoặc cho hình vẽ parabol và hỏi ${a}.`,
+     cach:[`Lấy toạ độ một điểm trên đồ thị, khác gốc ${O}. Nếu cho hình, chọn điểm nằm đúng mắt lưới.`,`Thay vào ${y} = ${a}${P2} để được phương trình ẩn ${a}.`,`Giải ra ${a}, rồi nhìn dấu: đồ thị ở trên ${Ox} thì ${a} > 0, ở dưới thì ${a} < 0.`],
+     vd:{de:`Đồ thị hàm số ${y} = ${a}${P2} đi qua điểm <i>A</i>(${am}2; 6). Tìm ${a}.`,
+       giai:[`Thay ${x} = ${am}2, ${y} = 6: 6 = ${a} · (${am}2)<sup>2</sup>, tức là 6 = 4${a}.`,`Suy ra ${a} = ${f(6,4)} = ${f(3,2)}. Vì ${a} > 0, đồ thị nằm trên ${Ox}, khớp với điểm <i>A</i> có tung độ dương.`]},
+     sai:`Thay nhầm hoành độ với tung độ, hoặc quên bình phương nên ra ${a} = ${am}3.`},
+    {t:'Tính chất của parabol',ids:['k9-18-prop','ds9-18-fn'],thi:2,
+     nhan:'Câu nhiều lựa chọn hoặc đúng – sai hỏi về vị trí, đỉnh, trục đối xứng.',
+     cach:[`Nhìn dấu của ${a} để biết đồ thị ở trên hay dưới ${Ox}.`,`Dùng tính đối xứng qua ${Oy}: hai giá trị ${x} đối nhau cho cùng một ${y}.`,'Ý nào có số cụ thể thì thay số để kiểm tra, không đoán.'],
+     vd:{de:`Cho ${y} = ${am}${P2}. Khẳng định “Giá trị của hàm số tại ${x} = 3 lớn hơn tại ${x} = ${am}3” đúng hay sai?`,
+       giai:[`3 và ${am}3 là hai số đối nhau nên giá trị của hàm số tại đó bằng nhau.`,`Kiểm tra: ${am}3<sup>2</sup> = ${am}9 và ${am}(${am}3)<sup>2</sup> = ${am}9. Khẳng định sai.`]},
+     sai:`Nói trục đối xứng là ${Ox}. Trục đối xứng của parabol này là ${Oy}.`},
+    {t:'Tìm điểm trên parabol, tính diện tích',ids:['n9-v-parea'],thi:4,
+     nhan:'Đề cho tung độ và hỏi hoành độ, hoặc hỏi diện tích tam giác có đỉnh trên parabol.',
+     cach:[`Thay tung độ vào ${y} = ${a}${P2}, giải ra <b>hai</b> giá trị ${x} đối nhau.`,`Hai điểm có cùng tung độ nên đoạn nối chúng song song với ${Ox}; độ dài bằng hiệu hai hoành độ.`,`Diện tích tam giác đỉnh ${O}: nửa tích của đáy và khoảng cách từ ${O} đến đáy.`],
+     vd:{de:`Trên parabol ${y} = ${f(1,2)}${P2} lấy hai điểm <i>A</i>, <i>B</i> cùng có tung độ 8. Tính diện tích tam giác <i>OAB</i>.`,
+       giai:[`${f(1,2)}${P2} = 8 nên ${P2} = 16, suy ra ${x} = 4 hoặc ${x} = ${am}4.`,`<i>A</i>(${am}4; 8), <i>B</i>(4; 8) nên <i>AB</i> = 4 ${am} (${am}4) = 8.`,`Khoảng cách từ ${O} đến <i>AB</i> bằng 8. Diện tích: ${f(1,2)} · 8 · 8 = 32 (đơn vị diện tích).`]},
+     sai:`Chỉ lấy ${x} = 4 mà quên ${x} = ${am}4.`},
+    {t:'Bài toán thực tế: vật rơi, lực cản, cổng parabol',ids:['t9-19-real','n9-v-sq','t9-v-arch'],thi:0,
+     nhan:'Có cổng, cầu, vật rơi hoặc một đại lượng tỉ lệ với bình phương đại lượng khác.',
+     cach:[`Nếu là cổng, cầu: đặt gốc ${O} ở đỉnh, trục ${Oy} là trục đối xứng. Khi đó mọi điểm của cổng nằm dưới ${Ox} nên ${a} < 0.`,`Dùng kích thước đã cho để tìm ${a}.`,`Thay số liệu còn lại, rồi đổi về đúng đại lượng đề hỏi (chiều cao tính từ mặt đất, thời gian lấy giá trị dương).`],
+     vd:{de:'Cổng dạng parabol rộng 8 m, cao 4 m. Xe tải rộng 4 m, cao 2,8 m đi chính giữa cổng. Xe có qua được không?',hinh:'cong',
+       giai:[`Đặt ${O} ở đỉnh cổng. Hai chân cổng là (${am}4; ${am}4) và (4; ${am}4).`,`Thay vào ${y} = ${a}${P2}: ${am}4 = 16${a} nên ${a} = ${am}${f(1,4)}.`,`Mép xe cách trục giữa 2 m. Tại ${x} = 2: ${y} = ${am}${f(1,4)} · 4 = ${am}1, tức là cổng ở đó thấp hơn đỉnh 1 m.`,`Chiều cao của cổng tại mép xe: 4 ${am} 1 = 3 (m). Vì 3 > 2,8 nên xe qua được.`]},
+     sai:'So chiều cao xe với chiều cao ở đỉnh cổng (4 m) thay vì ở mép xe (3 m).'},
+  ],
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};
