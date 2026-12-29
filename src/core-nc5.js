@@ -535,7 +535,7 @@ NCq('nlc','k9n5-26-dice',9,2,8,'VD',[26],r=>{
   const cs=[[`tổng số chấm là số nguyên tố`,(a,b)=>[2,3,5,7,11].includes(a+b)],[`tích số chấm chia hết cho 6`,(a,b)=>a*b%6===0],[`hiệu số chấm (lớn trừ nhỏ) bằng ${2}`,(a,b)=>Math.abs(a-b)===2],[`tổng số chấm lớn hơn 8`,(a,b)=>a+b>8],[`có ít nhất một con xuất hiện mặt 6 chấm`,(a,b)=>a===6||b===6],[`số chấm của hai con khác nhau và tổng là số chẵn`,(a,b)=>a!==b&&(a+b)%2===0]],[txt,pr]=r.pick(cs);
   let c=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(pr(a,b))c++;const v=Q(c,36);
   return mkTxt(r,{stem:`Gieo đồng thời hai con xúc xắc cân đối và đồng chất. Xác suất của biến cố “${txt}” là`,correct:qh(v),wrongs:[Q(c+1,36),Q(c-1,36),Q(c,18),Q(c,30),Q(c+2,36)].filter(q=>q[0]>0&&q[0]<q[1]).map(qh),
-    sol:`Không gian mẫu có 6·6 = 36 kết quả đồng khả năng. Liệt kê các cặp (${I('a')}; ${I('b')}) thoả mãn: có ${c} kết quả. Xác suất bằng ${fr(c,36)}${v[1]===36?'':' = '+qh(v)}.`,chk:()=>c>0&&c<36});
+    sol:`Không gian mẫu có 6·6 = 36 kết quả đồng khả năng. Liệt kê các cặp (${I('a')}; ${I('b')}) thoả mãn: có ${c} kết quả. Xác suất bằng ${fr(c,36)}${v[1]===36?'':' = '+qh(v)}.`,giai:['Mỗi kết quả là một cặp (số chấm con thứ nhất; số chấm con thứ hai), nên n(Ω) = 6·6 = 36. Các kết quả đồng khả năng.',keCap([1,2,3,4,5,6],[1,2,3,4,5,6],pr,'Con thứ nhất'),`P = ${fr(c,36)}${v[1]===36?'':' = '+qh(v)}.`],chk:()=>c>0&&c<36});
 });
 /* Lớp 10, bài 25: nhị thức Newton */
 NCq('ds','ds10n5-25-binom',10,2,8,'VD',[25],r=>{

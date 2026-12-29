@@ -25,6 +25,7 @@ const daGap=new Set();
 function sinh(kind,id){
   const t=T[kind][id];let q;
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
+  if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
@@ -33,7 +34,9 @@ const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
 function cham(c){
   if(c.kind==='nlc')return c.a===c.q.ans?1:0;
   if(c.kind==='ds')return[0,.1,.25,.5,1][c.q.items.filter((x,i)=>c.a[i]===x.truth).length];
-  const v=qzNum(c.a);return Number.isFinite(v)&&Math.abs(v-c.q.ans)<1e-6*Math.max(1,Math.abs(c.q.ans))?1:0;
+  const v=qzNum(c.a),a=c.q.ans;if(!Number.isFinite(v))return 0;if(Math.abs(v-a)<1e-6*Math.max(1,Math.abs(a)))return 1;
+  /* câu có π phải làm tròn: thay π ≈ 3,14 hay bấm nút π đều được */
+  if(!HOC.pi||!HOC.pi.includes(c.id))return 0;const d=/hàng phần trăm/.test(c.q.stem)?.01:/hàng phần mười/.test(c.q.stem)?.1:1;return Math.abs(v-a*3.14/Math.PI)<=d*1.001?1:0;
 }
 const duLam=c=>c.kind==='ds'?c.q.items.every((_,i)=>c.a[i]!=null):c.a!=null&&String(c.a).trim()!=='';
 const donVi=q=>q.unit?(/^[A-Za-zÀ-ỹ]/.test(q.unit)?' ':'')+q.unit:'';
@@ -45,7 +48,7 @@ function veCau(c,so){
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
   if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;
@@ -83,8 +86,9 @@ HOC.dang.forEach((ids,i)=>{const box=$(`#dg${i} .luyen`),b=$(`#dg${i} .bat`);let
 const TL=$('#tuBox');let DE=[];
 function chonDe(){
   const cua=id=>HOC.dang.findIndex(d=>d.includes(id)),R=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]),dung=HOC.dang.map(()=>0),D=[];
-  for(const k of ['ds','tln','nlc']){const L=R(HOC.dang.flat().filter(id=>T[k][id]));
-    for(let n=0;n<HOC.tu[k]&&L.length;n++){L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
+  for(const k of ['ds','tln','nlc']){const co=HOC.dang.flat().filter(id=>T[k][id]);let L=R(co);
+    for(let n=0;n<HOC.tu[k]&&co.length;n++){if(!L.length)L=R(co);   /* hết dạng thì lấy lại, số khác */
+      L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
   const tt={nlc:0,ds:1,tln:2};return D.sort((p,q)=>tt[p.kind]-tt[q.kind]||LV[p.lv]-LV[q.lv]);
 }
 async function deMoi(ds){

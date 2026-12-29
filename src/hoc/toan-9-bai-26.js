@@ -1,0 +1,67 @@
+/* Bài học: Toán 9, Bài 26. Xác suất của biến cố liên quan tới phép thử. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,f,am}=require('./ki-hieu.js'),{bang}=require('./hinh.js');
+const O='Ω',E=i('E'),n=s=>`${i('n')}(${s})`,P=i('P')+`(${E})`,cap=(p,q)=>`(${p}; ${q})`;
+module.exports={
+  mon:'toan',lop:9,bai:26,ch:8,sim:'xucxac',
+  moTa:'Tính xác suất bốn bước, gieo hai xúc xắc, rút thẻ, lấy bi, ghép số từ hai túi, có mô phỏng bảng 36 kết quả.',
+  mucTieu:['Đếm đúng các kết quả thuận lợi cho một biến cố.','Trình bày đủ bốn bước tính xác suất.','Xử lí được các phép thử hai bước: hai xúc xắc, hai túi, rút hai lần.'],
+  lyThuyet:[
+    {t:'Kết quả thuận lợi',
+     h:`<p>Kết quả làm cho biến cố ${E} xảy ra gọi là <b>kết quả thuận lợi</b> cho ${E}.</p>
+        <p>Gieo một xúc xắc, biến cố ${E}: “Số chấm chia hết cho 3” có hai kết quả thuận lợi là 3 và 6.</p>`,
+     hoi:{q:'Gieo một xúc xắc. Biến cố “Số chấm là số nguyên tố” có bao nhiêu kết quả thuận lợi?',o:['2','4','3','1'],d:2,g:'Các số nguyên tố là 2, 3, 5. Số 1 không phải số nguyên tố.'}},
+    {t:'Công thức tính xác suất',
+     h:`<p>Nếu các kết quả của phép thử <b>đồng khả năng</b> (khả năng xảy ra như nhau) thì</p><p style="text-align:center;font-size:1.1em">${P} = ${f(n(E),n(O))}.</p>
+        <p>Các chữ cho biết đồng khả năng: “cân đối”, “đồng chất”, “cùng loại”, “ngẫu nhiên”.</p>
+        <p>Xác suất luôn từ 0 đến 1. Tính ra lớn hơn 1 là đã đếm sai.</p>`,
+     hoi:{q:'Rút ngẫu nhiên một thẻ từ hộp có 20 thẻ đánh số 1 đến 20. Xác suất rút được số chia hết cho 4 là',o:[f(1,20),f(1,4),f(1,5),f(4,5)],d:1,g:`Có 5 số: 4, 8, 12, 16, 20. ${f(5,20)} = ${f(1,4)}.`}},
+    {t:'Bốn bước trình bày',
+     h:`<ol><li>Mô tả không gian mẫu, tính ${n(O)}.</li><li>Giải thích vì sao các kết quả đồng khả năng.</li><li>Liệt kê kết quả thuận lợi, tính ${n(E)}.</li><li>Lập tỉ số ${f(n(E),n(O))} và rút gọn.</li></ol>
+        <p>Trong bài tự luận, bước 2 chỉ cần một câu nhưng hay bị quên.</p>`,
+     hoi:{q:'Hộp có 3 bi đỏ và 2 bi xanh cùng kích thước, lấy ngẫu nhiên một viên. Xác suất lấy được bi xanh là',o:[f(1,2),f(2,3),f(2,5),f(1,5)],d:2,g:'Có 5 viên đồng khả năng, 2 viên xanh. Không được tính là “có 2 màu nên xác suất bằng một nửa”.'}},
+    {t:'Phép thử hai bước',
+     h:`<p>Kẻ bảng như ở Bài 25, đánh dấu các ô thuận lợi rồi đếm. Với hai xúc xắc, bảng có 36 ô. Tổng số chấm bằng 5 có các ô ${cap(1,4)}, ${cap(2,3)}, ${cap(3,2)}, ${cap(4,1)}: xác suất ${f(4,36)} = ${f(1,9)}.</p>`,
+     saiHay:`Chỉ đếm ${cap(1,4)}, ${cap(2,3)} rồi dừng. Hai con xúc xắc khác nhau nên ${cap(1,4)} và ${cap(4,1)} là hai kết quả.`,
+     hoi:{q:'Gieo hai xúc xắc. Xác suất để hai con ra cùng số chấm là',o:[f(1,6),f(1,36),f(1,12),f(1,3)],d:0,g:`Có 6 ô: ${cap(1,1)}, ${cap(2,2)}, …, ${cap(6,6)}. ${f(6,36)} = ${f(1,6)}.`}},
+  ],
+  nhoNhanh:[['Xác suất',`${P} = ${f(n(E),n(O))}`],['Điều kiện','Các kết quả đồng khả năng'],['Hai xúc xắc',`${n(O)} = 36`],['“Ít nhất một”','Đếm phần ngược lại rồi lấy tất cả trừ đi'],['Kiểm tra','0 ≤ xác suất ≤ 1']],
+  dang:[
+    {t:'Một lần gieo, một lần rút',ids:['k9-26-card','t9-26-card','ds9-25-coin','ds9-25-card','ds9-v-pie'],
+     nhan:'Chỉ gieo một xúc xắc, rút một thẻ, chọn một người.',
+     cach:[`Đếm số kết quả của phép thử: ${n(O)}.`,'Viết hẳn các kết quả thuận lợi ra. Số chia hết cho 3 thì viết 3, 6, 9…','Lập tỉ số rồi rút gọn.'],
+     vd:{de:'Hộp có 25 thẻ cùng loại đánh số từ 1 đến 25. Rút ngẫu nhiên một thẻ. Tính xác suất của biến cố “Số trên thẻ là số chính phương”.',
+       giai:[`Không gian mẫu gồm các số từ 1 đến 25: ${n(O)} = 25.`,'Các thẻ cùng loại, rút ngẫu nhiên nên các kết quả đồng khả năng.',`Các số chính phương: 1, 4, 9, 16, 25. ${n(E)} = 5.`,`${P} = ${f(5,25)} = ${f(1,5)}.`]},
+     sai:'Đếm nhẩm nên sót số đầu hoặc số cuối, ở đây hay quên số 1.'},
+    {t:'Biến cố có chữ “hoặc”, chọn số có hai chữ số',ids:['n9-v-div','k9n5-26-card','ds9-26-num'],
+     nhan:'“Chia hết cho 4 hoặc cho 6”, “chia hết cho ít nhất một trong hai số”.',
+     cach:['Đếm số kết quả thoả mãn điều kiện thứ nhất, rồi điều kiện thứ hai.','Đếm số kết quả thoả mãn cả hai. Các số này đã bị đếm hai lần.','Số thuận lợi = (thứ nhất) + (thứ hai) − (cả hai).'],
+     vd:{de:'Chọn ngẫu nhiên một số từ 1 đến 30. Tính xác suất để số đó chia hết cho 2 hoặc cho 5.',
+       giai:[`${n(O)} = 30, các kết quả đồng khả năng.`,'Chia hết cho 2: có 15 số. Chia hết cho 5: 5, 10, 15, 20, 25, 30, có 6 số.','Chia hết cho cả hai, tức là chia hết cho 10: 10, 20, 30, có 3 số.',`${n(E)} = 15 + 6 ${am} 3 = 18, ${P} = ${f(18,30)} = ${f(3,5)}.`]},
+     sai:'Lấy 15 + 6 = 21: các số 10, 20, 30 bị tính hai lần. Từ 10 đến 99 có 90 số, không phải 89.'},
+    {t:'Gieo hai xúc xắc',ids:['k9-26-dice','k9n5-26-dice','t9-26-dice','ds9-26-dice'],
+     nhan:'Gieo hai con xúc xắc, hoặc một con hai lần liên tiếp, hỏi về tổng, hiệu, tích số chấm.',
+     cach:[`Mỗi kết quả là một cặp (số chấm con thứ nhất; số chấm con thứ hai), ${n(O)} = 36.`,'Cho số chấm con thứ nhất lần lượt từ 1 đến 6, tìm số chấm con thứ hai thoả mãn.','Nếu quá nhiều kết quả thuận lợi, đếm các kết quả không thuận lợi rồi lấy 36 trừ đi.'],
+     vd:{de:'Gieo đồng thời hai con xúc xắc cân đối. Tính xác suất để tích số chấm bằng 12.',
+       giai:['Không gian mẫu có 6 · 6 = 36 kết quả đồng khả năng.',`Tích bằng 12: ${cap(2,6)}, ${cap(3,4)}, ${cap(4,3)}, ${cap(6,2)}. Có 4 kết quả thuận lợi.`,`${P} = ${f(4,36)} = ${f(1,9)}.`]},
+     sai:`Tính ${n(O)} = 12 vì lấy 6 + 6, hoặc bỏ sót các cặp đảo ngược.`},
+    {t:'Lấy hai vật từ một hộp',ids:['k9-26-ball','t9-26-ball','ds9-26-ball','ds9-26-seq'],
+     nhan:'Một hộp, lấy hai viên cùng lúc hoặc lần lượt không trả lại.',
+     cach:['Đặt tên riêng cho từng viên, kể cả viên cùng màu: X1, X2, Đ1…','Liệt kê các cặp. Lấy cùng lúc thì không kể thứ tự, lấy lần lượt thì có kể.','Đếm số cặp thuận lợi. “Cùng màu” gồm cả hai trường hợp màu.'],
+     vd:{de:'Hộp có 3 bi xanh và 2 bi đỏ cùng kích thước. Lấy ngẫu nhiên đồng thời hai viên. Tính xác suất để hai viên cùng màu.',
+       giai:['Gọi các viên là X1, X2, X3, Đ1, Đ2.','Các cặp có thể: X1X2, X1X3, X1Đ1, X1Đ2, X2X3, X2Đ1, X2Đ2, X3Đ1, X3Đ2, Đ1Đ2. Có 10 kết quả đồng khả năng.','Cùng màu: X1X2, X1X3, X2X3, Đ1Đ2. Có 4 kết quả.',`${P} = ${f(4,10)} = ${f(2,5)}.`]},
+     sai:'Cho rằng chỉ có ba kết quả “hai xanh, hai đỏ, khác màu” rồi tính một phần ba. Ba kết quả này không đồng khả năng.'},
+    {t:'Hai túi, đồng xu kèm thẻ, ghép số',ids:['h9-26-xuthe','h9-26-haitui','t9-v-bags'],
+     nhan:'Mỗi kết quả ghép từ hai nguồn khác nhau: túi I và túi II, đồng xu và thẻ.',
+     cach:['Kẻ bảng: dòng là nguồn thứ nhất, cột là nguồn thứ hai.','Trong mỗi ô ghi luôn cái đề hỏi (tổng, tích, số ghép được).','Đếm ô thuận lợi, chia cho số ô của bảng.'],
+     vd:{de:'Túi I có ba thẻ ghi 1, 2, 3. Túi II có ba thẻ ghi 4, 5, 6. Rút từ mỗi túi một thẻ, ghép thành số có hai chữ số, thẻ túi I là chữ số hàng chục. Tính xác suất để số đó chia hết cho 3.',hinh:bang(['',4,5,6],[1,2,3].map(p=>[p,...[4,5,6].map(q=>10*p+q)])),
+       giai:['Bảng có 3 · 3 = 9 số, các kết quả đồng khả năng.','Các số chia hết cho 3: 15, 24, 36. Có 3 số.',`${P} = ${f(3,9)} = ${f(1,3)}.`]},
+     sai:'Đảo vai trò hai túi, ghép thành 41, 51… trong khi thẻ túi I phải là hàng chục.'},
+  ],
+  giai:{
+    'k9-26-card':['Các thẻ được rút với khả năng như nhau. Viết các số thoả mãn ra để đếm.','*'],
+    't9-26-card':['Các thẻ được rút với khả năng như nhau. Viết các số thoả mãn ra để đếm.','*'],
+    'n9-v-div':['Đếm số chia hết cho từng số, rồi trừ phần bị đếm hai lần.','*'],
+    'k9n5-26-card':['Đếm riêng hai điều kiện rồi trừ các số thoả mãn cả hai vì đã bị đếm hai lần.','*'],
+  },
+  tuLuyen:{so:10,nlc:4,ds:1,tln:5},
+};

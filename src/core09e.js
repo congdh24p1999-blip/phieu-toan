@@ -60,16 +60,16 @@ N9b('k9-24-grp',7,'TH',[24],r=>{
 });
 /* ===================== Bài 25: Phép thử ngẫu nhiên và không gian mẫu ===================== */
 const EXP9=r=>{const a=r.int(3,7),b=r.int(3,7),n=r.int(8,20);return r.pick([
-  {t:'Gieo một con xúc xắc cân đối một lần',n:6,list:'{1; 2; 3; 4; 5; 6}'},
-  {t:'Gieo một đồng xu cân đối hai lần liên tiếp',n:4,list:'{SS; SN; NS; NN}'},
-  {t:'Gieo đồng thời một đồng xu và một con xúc xắc',n:12},
-  {t:'Gieo một con xúc xắc cân đối hai lần liên tiếp',n:36},
-  {t:'Gieo một đồng xu cân đối ba lần liên tiếp',n:8},
-  {t:`Chọn ngẫu nhiên một bạn nam và một bạn nữ từ một nhóm có ${a} bạn nam và ${b} bạn nữ`,n:a*b},
-  {t:`Rút ngẫu nhiên một tấm thẻ từ hộp có ${n} tấm thẻ đánh số từ 1 đến ${n}`,n}])};
+  {t:'Gieo một con xúc xắc cân đối một lần',n:6,g:'Con xúc xắc có 6 mặt, mỗi mặt là một kết quả.',list:'{1; 2; 3; 4; 5; 6}'},
+  {t:'Gieo một đồng xu cân đối hai lần liên tiếp',n:4,g:'Lần thứ nhất có 2 kết quả (S, N), mỗi kết quả đi với 2 kết quả của lần thứ hai: 2·2 = 4.',list:'{SS; SN; NS; NN}'},
+  {t:'Gieo đồng thời một đồng xu và một con xúc xắc',n:12,g:'Đồng xu có 2 kết quả, mỗi kết quả đi với 6 kết quả của xúc xắc: 2·6 = 12.'},
+  {t:'Gieo một con xúc xắc cân đối hai lần liên tiếp',n:36,g:'Lần thứ nhất có 6 kết quả, mỗi kết quả đi với 6 kết quả của lần thứ hai: 6·6 = 36.'},
+  {t:'Gieo một đồng xu cân đối ba lần liên tiếp',n:8,g:'Mỗi lần gieo có 2 kết quả: 2·2·2 = 8.'},
+  {t:`Chọn ngẫu nhiên một bạn nam và một bạn nữ từ một nhóm có ${a} bạn nam và ${b} bạn nữ`,n:a*b,g:`Có ${a} cách chọn bạn nam, mỗi cách đi với ${b} cách chọn bạn nữ: ${a}·${b} = ${a*b}.`},
+  {t:`Rút ngẫu nhiên một tấm thẻ từ hộp có ${n} tấm thẻ đánh số từ 1 đến ${n}`,n,g:`Mỗi tấm thẻ là một kết quả, có ${n} tấm thẻ.`}])};
 N9b('k9-25-omega',8,'NB',[25],r=>{
   const E=EXP9(r);
-  return mkNum(r,{stem:`${E.t}. Số phần tử của không gian mẫu là`,correct:E.n,cands:[E.n*2,E.n/2,E.n+1,E.n-1,6,12],ok:x=>x>0&&isInt(x),sol:`Không gian mẫu của phép thử có ${E.n} phần tử.`,chk:()=>true});
+  return mkNum(r,{stem:`${E.t}. Số phần tử của không gian mẫu là`,correct:E.n,cands:[E.n*2,E.n/2,E.n+1,E.n-1,6,12],ok:x=>x>0&&isInt(x),sol:`Không gian mẫu của phép thử có ${E.n} phần tử.`,giai:['Xác định một kết quả của phép thử gồm những gì, rồi đếm số kết quả có thể.',E.g,`Không gian mẫu có ${E.n} phần tử.`],chk:()=>true});
 });
 N9b('k9-25-list',8,'NB',[25],r=>{
   const t=r.chance(.5);
@@ -85,15 +85,15 @@ N9b('k9-26-card',8,'TH',[26],r=>{
 N9b('k9-26-dice',8,'TH',[26],r=>{
   for(;;){const D=dice2(r);if(!D.n||D.n===36)continue;
     return mkF(r,{stem:`Gieo một con xúc xắc cân đối hai lần liên tiếp. Xác suất của biến cố “${D.txt}” là`,correct:Q(D.n,36),cands:[Q(D.n,6),Q(D.n,12),Q(36-D.n,36),Q(D.n+1,36),Q(D.n-1,36)],
-      sol:`n(Ω) = 36; có ${D.n} kết quả thuận lợi. P = ${fr(D.n,36)} = ${qh(Q(D.n,36))}.`,chk:()=>true})}
+      sol:`n(Ω) = 36; có ${D.n} kết quả thuận lợi. P = ${fr(D.n,36)} = ${qh(Q(D.n,36))}.`,giai:['Mỗi kết quả là một cặp (số chấm lần thứ nhất; số chấm lần thứ hai), nên n(Ω) = 6·6 = 36. Các kết quả đồng khả năng.',D.ke,`P = ${fr(D.n,36)}${D.n/36===Q(D.n,36)[0]/36?'':` = ${qh(Q(D.n,36))}`}.`],chk:()=>true})}
 });
 N9b('k9-26-ball',8,'TH',[26],r=>{
   const a=r.int(2,5),b=r.int(1,4),n=a+b,t=r.chance(.5);
   if(t)return mkF(r,{stem:`Một hộp có ${a} viên bi xanh và ${b} viên bi đỏ có cùng kích thước. Lấy ngẫu nhiên một viên bi. Xác suất lấy được viên bi đỏ là`,correct:Q(b,n),cands:[Q(a,n),Q(b,a),Q(1,2),Q(1,n)],
-    sol:`n(Ω) = ${n}; có ${b} kết quả thuận lợi. P = ${qh(Q(b,n))}.`,chk:()=>true});
+    sol:`n(Ω) = ${n}; có ${b} kết quả thuận lợi. P = ${qh(Q(b,n))}.`,giai:[`Hộp có ${a} + ${b} = ${n} viên bi, lấy một viên nên n(Ω) = ${n}. Các viên bi cùng kích thước nên các kết quả đồng khả năng.`,`Có ${b} viên bi đỏ nên có ${b} kết quả thuận lợi.`,`P = ${fr(b,n)}${Q(b,n)[1]===n?'':` = ${qh(Q(b,n))}`}.`],chk:()=>true});
   const all=n*(n-1)/2,same=a*(a-1)/2+b*(b-1)/2;
   return mkF(r,{stem:`Một hộp có ${a} viên bi xanh và ${b} viên bi đỏ có cùng kích thước. Lấy ngẫu nhiên đồng thời hai viên bi. Xác suất để hai viên bi lấy được cùng màu là`,correct:Q(same,all),cands:[Q(a*b,all),Q(same,n*n),Q(1,2),Q(same+1,all)],
-    sol:`Số cách lấy 2 viên: ${all}; cùng màu: ${a*(a-1)/2} (xanh) + ${b*(b-1)/2} (đỏ) = ${same}. P = ${qh(Q(same,all))}.`,chk:()=>same>0&&same<all});
+    sol:`Số cách lấy 2 viên: ${all}; cùng màu: ${a*(a-1)/2} (xanh) + ${b*(b-1)/2} (đỏ) = ${same}. P = ${qh(Q(same,all))}.`,giai:[`Đánh số ${n} viên bi. Lấy đồng thời hai viên là chọn một cặp không kể thứ tự: n(Ω) = ${n}·${n-1} : 2 = ${all}.`,`Cặp cùng màu xanh: ${a}·${a-1} : 2 = ${a*(a-1)/2}. Cặp cùng màu đỏ: ${b}·${b-1} : 2 = ${b*(b-1)/2}. Có ${same} kết quả thuận lợi.`,`P = ${fr(same,all)}${Q(same,all)[1]===all?'':` = ${qh(Q(same,all))}`}.`],chk:()=>same>0&&same<all});
 });
 
 /* ---------- Đúng/sai chương VIII ---------- */
@@ -173,11 +173,11 @@ TLN9b('t9-23-miss',7,'VD',[23],r=>{
 });
 TLN9b('t9-25-omega',8,'TH',[25],r=>{
   const a=r.int(2,5),b=r.int(2,5),c=r.int(3,6),E=r.pick([
-    {t:`Một hộp có ${c} viên bi được đánh số từ 1 đến ${c}. Lấy ngẫu nhiên đồng thời hai viên bi. Không gian mẫu có bao nhiêu phần tử?`,n:c*(c-1)/2},
-    {t:`Một lớp có ${a+3} bạn nam và ${b+3} bạn nữ. Chọn ngẫu nhiên một bạn nam và một bạn nữ để dẫn chương trình. Không gian mẫu có bao nhiêu phần tử?`,n:(a+3)*(b+3)},
-    {t:`Gieo một con xúc xắc cân đối rồi gieo một đồng xu cân đối. Không gian mẫu có bao nhiêu phần tử?`,n:12},
-    {t:`Rút ngẫu nhiên lần lượt hai tấm thẻ (không hoàn lại) từ hộp có ${c} tấm thẻ đánh số từ 1 đến ${c}. Không gian mẫu có bao nhiêu phần tử?`,n:c*(c-1)}]);
-  return{kind:'tln',stem:E.t,ans:E.n,unit:'',sol:`Liệt kê hoặc đếm theo từng bước: n(Ω) = ${E.n}.`,chk:()=>true};
+    {t:`Một hộp có ${c} viên bi được đánh số từ 1 đến ${c}. Lấy ngẫu nhiên đồng thời hai viên bi. Không gian mẫu có bao nhiêu phần tử?`,n:c*(c-1)/2,g:['Lấy đồng thời nên không phân biệt thứ tự: {1; 2} và {2; 1} là một kết quả.',`Liệt kê theo số nhỏ hơn: số 1 đi với ${c-1} số, số 2 đi với ${c-2} số, … Tổng cộng ${[...Array(c-1)].map((_,i)=>c-1-i).join(' + ')} = ${c*(c-1)/2}.`]},
+    {t:`Một lớp có ${a+3} bạn nam và ${b+3} bạn nữ. Chọn ngẫu nhiên một bạn nam và một bạn nữ để dẫn chương trình. Không gian mẫu có bao nhiêu phần tử?`,n:(a+3)*(b+3),g:['Mỗi kết quả là một cặp (bạn nam, bạn nữ).',`Lập bảng: ${a+3} dòng cho bạn nam, ${b+3} cột cho bạn nữ, mỗi ô là một kết quả: ${a+3}·${b+3} = ${(a+3)*(b+3)}.`]},
+    {t:`Gieo một con xúc xắc cân đối rồi gieo một đồng xu cân đối. Không gian mẫu có bao nhiêu phần tử?`,n:12,g:['Mỗi kết quả là một cặp (số chấm, mặt đồng xu).','Lập bảng 6 cột cho số chấm, 2 dòng cho S và N: 6·2 = 12.']},
+    {t:`Rút ngẫu nhiên lần lượt hai tấm thẻ (không hoàn lại) từ hộp có ${c} tấm thẻ đánh số từ 1 đến ${c}. Không gian mẫu có bao nhiêu phần tử?`,n:c*(c-1),g:['Mỗi kết quả là một cặp (số lần thứ nhất; số lần thứ hai), hai số khác nhau vì không trả thẻ lại.',`Bảng có ${c}·${c} = ${c*c} ô, bỏ ${c} ô có hai số trùng nhau, còn ${c*c} − ${c} = ${c*(c-1)}.`]}]);
+  return{kind:'tln',stem:E.t,ans:E.n,unit:'',sol:`Liệt kê hoặc đếm theo từng bước: n(Ω) = ${E.n}.`,giai:[...E.g,`Không gian mẫu có ${E.n} phần tử.`],chk:()=>true};
 });
 TLN9b('t9-26-card',8,'TH',[26],r=>{
   for(;;){const n=r.pick([10,20,25,40,50]),k=r.pick([2,3,4,5,6]),c=Math.floor(n/k),v=c/n;if(!isInt(v*100))continue;
@@ -185,12 +185,12 @@ TLN9b('t9-26-card',8,'TH',[26],r=>{
 });
 TLN9b('t9-26-dice',8,'VD',[26],r=>{
   for(;;){const D=dice2(r);if(!D.n||D.n===36)continue;const v=Math.round(D.n/36*100)/100;
-    return{kind:'tln',stem:`Gieo một con xúc xắc cân đối hai lần liên tiếp. Tính xác suất của biến cố “${D.txt}” (làm tròn kết quả đến hàng phần trăm).`,ans:v,unit:'',sol:`n(Ω) = 36; có ${D.n} kết quả thuận lợi; P = ${fr(D.n,36)} ≈ ${fmt(v)}.`,chk:()=>true}}
+    return{kind:'tln',stem:`Gieo một con xúc xắc cân đối hai lần liên tiếp. Tính xác suất của biến cố “${D.txt}” (làm tròn kết quả đến hàng phần trăm).`,ans:v,unit:'',sol:`n(Ω) = 36; có ${D.n} kết quả thuận lợi; P = ${fr(D.n,36)} ≈ ${fmt(v)}.`,giai:['Mỗi kết quả là một cặp (số chấm lần thứ nhất; số chấm lần thứ hai), nên n(Ω) = 6·6 = 36. Các kết quả đồng khả năng.',D.ke,`P = ${fr(D.n,36)} ${v*36===D.n?'=':'≈'} ${fmt(v)}.`],chk:()=>true}}
 });
 TLN9b('t9-26-ball',8,'VD',[26],r=>{
   const a=r.int(2,5),b=r.int(2,5),n=a+b,all=n*(n-1)/2,t=r.chance(.5),k=t?a*b:a*(a-1)/2+b*(b-1)/2,v=Math.round(k/all*100)/100;
   return{kind:'tln',stem:`Một hộp có ${a} viên bi xanh và ${b} viên bi đỏ. Lấy ngẫu nhiên đồng thời hai viên bi. Tính xác suất để hai viên bi lấy được ${t?'khác màu':'cùng màu'} (làm tròn kết quả đến hàng phần trăm).`,ans:v,unit:'',
-    sol:`n(Ω) = ${all}; số kết quả thuận lợi: ${t?`${a}·${b} = ${k}`:`${a*(a-1)/2} + ${b*(b-1)/2} = ${k}`}; P = ${fr(k,all)} ≈ ${fmt(v)}.`,chk:()=>true};
+    sol:`n(Ω) = ${all}; số kết quả thuận lợi: ${t?`${a}·${b} = ${k}`:`${a*(a-1)/2} + ${b*(b-1)/2} = ${k}`}; P = ${fr(k,all)} ≈ ${fmt(v)}.`,giai:[`Đánh số ${n} viên bi. Lấy đồng thời hai viên là chọn một cặp không kể thứ tự: n(Ω) = ${n}·${n-1} : 2 = ${all}.`,t?`Cặp khác màu gồm một viên xanh, một viên đỏ: ${a}·${b} = ${k} kết quả thuận lợi.`:`Cặp cùng xanh: ${a}·${a-1} : 2 = ${a*(a-1)/2}. Cặp cùng đỏ: ${b}·${b-1} : 2 = ${b*(b-1)/2}. Có ${k} kết quả thuận lợi.`,`P = ${fr(k,all)} ${Math.abs(k/all-v)<1e-9?'=':'≈'} ${fmt(v)}.`],chk:()=>true};
 });
 
 /* ---------- Tự luận (thống kê, xác suất) ---------- */

@@ -41,11 +41,12 @@ async function chay(b,tr,may,o,toi){
   if(await p.$('#sim')){
     await phan('mp');await p.screenshot({path:`${OUT}/${ten}-mp-trang.png`});
     const dat=(s,v)=>p.evaluate(([s,v])=>{const e=document.querySelector(s);e.value=v;e.dispatchEvent(new Event('input'))},[s,v]);
-    const giao=await p.evaluate(()=>/giao điểm/.test(document.querySelector('#simT').textContent));
-    if(giao){await dat('#simA',2);await dat('#simX',-1);await dat('#simX',-3)}
+    const dap=await p.evaluate(()=>JSON.parse(document.querySelector('#sim').dataset.dap||'null')),giao=!dap&&await p.evaluate(()=>/giao điểm/.test(document.querySelector('#simT').textContent));
+    if(dap)for(const [a,x] of dap){await dat('#simA',a);await dat('#simX',x);if(await p.evaluate(()=>/undefined|NaN/.test(document.querySelector('.mp').innerHTML)))fail('mô phỏng có số lạ')}   /* khung chung: bấm theo lời giải của thử thách */
+    else if(giao){await dat('#simA',2);await dat('#simX',-1);await dat('#simX',-3)}
     else{await dat('#simA',-0.5);await dat('#simX',4);await dat('#simX',-4)}
     if(!await p.$('.buoc a[href="#mp"].xong'))fail('thử thách mô phỏng không ghi nhận');
-    await p.locator('.mp').screenshot({path:`${OUT}/${ten}-mp.png`});if(!giao)await dat('#simA',0);await p.click('#simMoi');
+    await p.locator('.mp').screenshot({path:`${OUT}/${ten}-mp.png`});if(!giao&&!dap)await dat('#simA',0);await p.click('#simMoi');
   }
   /* từng dạng: mở hết bước giải, làm 6 câu */
   await phan('dg');

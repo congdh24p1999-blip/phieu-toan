@@ -210,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-19.html"><span>Bài tiếp theo</span>Bài 19. Phương trình bậc hai một ẩn</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":9,"bai":18,"kho":["../../mon/toan.js?v=ce1ff477","../../lop/9.js?v=136ffff4"],"hoi":[{"d":1,"g":"(−4)\u003csup>2\u003c/sup> = 16, thêm dấu trừ ở trước: \u003ci>y\u003c/i> = −16."},{"d":1,"g":"\u003ci>a\u003c/i> = −3 \u003c 0 nên đồ thị nằm phía dưới trục hoành, \u003ci>O\u003c/i> là điểm cao nhất."},{"d":2,"g":"Lấy đối xứng qua \u003ci>Oy\u003c/i>: đổi dấu hoành độ, giữ nguyên tung độ."}],"dang":[["k9-18-val","k9-18-pt"],["k9-18-a","t9-18-a","k9-18-graph","t9-18-graph"],["k9-18-prop","ds9-18-fn"],["n9-v-parea"],["t9-19-real","n9-v-sq","t9-v-arch"]],"tenDang":["Tính giá trị, kiểm tra điểm thuộc đồ thị","Tìm hệ số \u003ci>a\u003c/i>","Tính chất của parabol","Tìm điểm trên parabol, tính diện tích","Bài toán thực tế: vật rơi, lực cản, cổng parabol"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3}};
+<script>const HOC={"mon":"toan","lop":9,"bai":18,"kho":["../../mon/toan.js?v=271d13fb","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":1,"g":"(−4)\u003csup>2\u003c/sup> = 16, thêm dấu trừ ở trước: \u003ci>y\u003c/i> = −16."},{"d":1,"g":"\u003ci>a\u003c/i> = −3 \u003c 0 nên đồ thị nằm phía dưới trục hoành, \u003ci>O\u003c/i> là điểm cao nhất."},{"d":2,"g":"Lấy đối xứng qua \u003ci>Oy\u003c/i>: đổi dấu hoành độ, giữ nguyên tung độ."}],"dang":[["k9-18-val","k9-18-pt"],["k9-18-a","t9-18-a","k9-18-graph","t9-18-graph"],["k9-18-prop","ds9-18-fn"],["n9-v-parea"],["t9-19-real","n9-v-sq","t9-v-arch"]],"tenDang":["Tính giá trị, kiểm tra điểm thuộc đồ thị","Tìm hệ số \u003ci>a\u003c/i>","Tính chất của parabol","Tìm điểm trên parabol, tính diện tích","Bài toán thực tế: vật rơi, lực cản, cổng parabol"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -231,6 +231,14 @@ function prettyMath(h){
     .replace(/(\s)\/\/(\s)/g,'$1∥$2')
     /* dấu trừ đứng ngay trước phân số: tách ra một chút cho dễ nhìn */
     .replace(/−<span class="fr">/g,'−<span class="fr ng">');
+}
+/* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
+   Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
+function buocGiai(q,G){
+  if(q.giai||!G)return q.giai;
+  if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
+  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√])/u):b);
 }
 function themCau(){}
 /* Trang bài học: câu hỏi nhanh, mô phỏng, luyện từng dạng, tự luyện chấm ngay.
@@ -260,6 +268,7 @@ const daGap=new Set();
 function sinh(kind,id){
   const t=T[kind][id];let q;
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
+  if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
@@ -268,7 +277,9 @@ const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
 function cham(c){
   if(c.kind==='nlc')return c.a===c.q.ans?1:0;
   if(c.kind==='ds')return[0,.1,.25,.5,1][c.q.items.filter((x,i)=>c.a[i]===x.truth).length];
-  const v=qzNum(c.a);return Number.isFinite(v)&&Math.abs(v-c.q.ans)<1e-6*Math.max(1,Math.abs(c.q.ans))?1:0;
+  const v=qzNum(c.a),a=c.q.ans;if(!Number.isFinite(v))return 0;if(Math.abs(v-a)<1e-6*Math.max(1,Math.abs(a)))return 1;
+  /* câu có π phải làm tròn: thay π ≈ 3,14 hay bấm nút π đều được */
+  if(!HOC.pi||!HOC.pi.includes(c.id))return 0;const d=/hàng phần trăm/.test(c.q.stem)?.01:/hàng phần mười/.test(c.q.stem)?.1:1;return Math.abs(v-a*3.14/Math.PI)<=d*1.001?1:0;
 }
 const duLam=c=>c.kind==='ds'?c.q.items.every((_,i)=>c.a[i]!=null):c.a!=null&&String(c.a).trim()!=='';
 const donVi=q=>q.unit?(/^[A-Za-zÀ-ỹ]/.test(q.unit)?' ':'')+q.unit:'';
@@ -280,7 +291,7 @@ function veCau(c,so){
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
   if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;
@@ -318,8 +329,9 @@ HOC.dang.forEach((ids,i)=>{const box=$(`#dg${i} .luyen`),b=$(`#dg${i} .bat`);let
 const TL=$('#tuBox');let DE=[];
 function chonDe(){
   const cua=id=>HOC.dang.findIndex(d=>d.includes(id)),R=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]),dung=HOC.dang.map(()=>0),D=[];
-  for(const k of ['ds','tln','nlc']){const L=R(HOC.dang.flat().filter(id=>T[k][id]));
-    for(let n=0;n<HOC.tu[k]&&L.length;n++){L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
+  for(const k of ['ds','tln','nlc']){const co=HOC.dang.flat().filter(id=>T[k][id]);let L=R(co);
+    for(let n=0;n<HOC.tu[k]&&co.length;n++){if(!L.length)L=R(co);   /* hết dạng thì lấy lại, số khác */
+      L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
   const tt={nlc:0,ds:1,tln:2};return D.sort((p,q)=>tt[p.kind]-tt[q.kind]||LV[p.lv]-LV[q.lv]);
 }
 async function deMoi(ds){
