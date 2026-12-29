@@ -1,0 +1,50 @@
+/* Bài học: Toán 10, Bài 22. Ba đường conic. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,y,a,b,c,am,f,can,mu,sub,Ox}=require('./ki-hieu.js'),{doThi}=require('./hinh.js');
+const M=i('M'),F1=i('F')+sub(1),F2=i('F')+sub(2),Fx=i('F'),p=i('p'),xa=f(mu(x),mu(a)),yb=f(mu(y),mu(b)),q=(m,n)=>f(mu(m),n);
+const el=(a,b)=>t=>b*Math.sqrt(Math.max(0,1-t*t/a/a)),hy=(a,b)=>t=>b*Math.sqrt(Math.max(0,t*t/a/a-1));
+module.exports={
+  mon:'toan',lop:10,bai:22,ch:7,sim:'elip',
+  moTa:'Định nghĩa, phương trình chính tắc, tiêu điểm, tiêu cự của elip, hypebol, parabol và bài toán mái vòm, khúc cua, định vị.',
+  mucTieu:['Nhận ra ba đường conic qua phương trình chính tắc.','Tìm được tiêu điểm, tiêu cự, đường chuẩn.','Lập được phương trình và giải bài toán thực tế.'],
+  lyThuyet:[
+    {t:'Elip',
+     h:`<p>Elip gồm các điểm ${M} có <b>tổng khoảng cách</b> đến hai tiêu điểm không đổi: ${M}${F1} + ${M}${F2} = 2${a}, với ${F1}${F2} = 2${c} &lt; 2${a}.</p><p>Phương trình chính tắc ${xa} + ${yb} = 1 (${a} &gt; ${b} &gt; 0), ${mu(c)} = ${mu(a)} <b>${am}</b> ${mu(b)}. Tiêu điểm ${F1}(${am}${c}; 0), ${F2}(${c}; 0), tiêu cự 2${c}. Elip cắt hai trục tại (±${a}; 0), (0; ±${b}).</p>`,
+     hinh:doThi('Elip x²/25 + y²/9 = 1 với hai tiêu điểm (−4; 0), (4; 0)',{x:[-6,6],y:[-4,4],u:24,ham:[[el(5,3),-5,5],[t=>-el(5,3)(t),-5,5]],doan:[[-4,0,3,2.4,'ok'],[4,0,3,2.4,'ok']],diem:[[-4,0,'F₁',0,16],[4,0,'F₂',0,16],[3,2.4,'M']],vx:[],vy:[]}),
+     hoi:{q:`Elip ${q(x,25)} + ${q(y,9)} = 1 có tiêu cự bằng`,o:['4','8','16','10'],d:1,g:'c² = 25 − 9 = 16, c = 4, tiêu cự 2c = 8.'}},
+    {t:'Hypebol',
+     h:`<p>Hypebol gồm các điểm ${M} có <b>hiệu khoảng cách</b> đến hai tiêu điểm không đổi về độ lớn: |${M}${F1} ${am} ${M}${F2}| = 2${a}, với ${F1}${F2} = 2${c} &gt; 2${a}.</p><p>Phương trình chính tắc ${xa} ${am} ${yb} = 1 (${a}, ${b} &gt; 0), ${mu(c)} = ${mu(a)} <b>+</b> ${mu(b)}. Hypebol có hai nhánh, cắt ${Ox} tại (±${a}; 0).</p>`,
+     hinh:doThi('Hypebol x²/4 − y²/5 = 1 với hai tiêu điểm (−3; 0), (3; 0)',{x:[-6,6],y:[-4,4],u:24,ham:[[hy(2,2.236),2,5],[t=>-hy(2,2.236)(t),2,5],[hy(2,2.236),-5,-2],[t=>-hy(2,2.236)(t),-5,-2]],diem:[[-3,0,'F₁',0,16],[3,0,'F₂',0,16]],vx:[],vy:[]}),
+     saiHay:`Lẫn hai công thức tính ${c}: elip thì trừ, hypebol thì cộng.`,
+     hoi:{q:`Hypebol ${q(x,9)} ${am} ${q(y,16)} = 1 có tiêu điểm`,o:[`(±5; 0)`,`(±${can(7)}; 0)`,'(±3; 0)','(0; ±5)'],d:0,g:'c² = 9 + 16 = 25, c = 5.'}},
+    {t:'Parabol',
+     h:`<p>Parabol gồm các điểm ${M} <b>cách đều</b> tiêu điểm ${Fx} và đường chuẩn Δ.</p><p>Phương trình chính tắc ${mu(y)} = 2${p}${x} (${p} &gt; 0), tiêu điểm ${Fx}( ${f(p,2)}; 0 ), đường chuẩn ${x} = ${am}${f(p,2)}.</p><p>Tìm nhanh: hệ số của ${x} chia 4 được hoành độ tiêu điểm. Ví dụ ${mu(y)} = 8${x} có ${Fx}(2; 0), đường chuẩn ${x} = ${am}2.</p>`,
+     hinh:doThi('Parabol y² = 4x, tiêu điểm F(1; 0), đường chuẩn x = −1',{x:[-2,6],y:[-4,4],u:25,ham:[[t=>2*Math.sqrt(t),0,1],[t=>2*Math.sqrt(t),1,5],[t=>-2*Math.sqrt(t),0,1],[t=>-2*Math.sqrt(t),1,5]],doan:[[-1,-4,-1,4,'muted',1],[1,0,3,3.464,'ok'],[-1,3.464,3,3.464,'ok']],diem:[[1,0,'F',4,17],[3,3.464,'M',6,-12]],chu:[[-1.55,-.65,'−1']]}),
+     hoi:{q:`Đường chuẩn của ${mu(y)} = 6${x} là`,o:[`${x} = 3`,`${x} = ${am}3`,`${x} = ${am}1,5`,`${x} = 1,5`],d:2,g:'2p = 6, p = 3, đường chuẩn x = −p/2 = −1,5.'}},
+    {t:'Nhận dạng và ứng dụng',
+     h:`<ul><li>Hai bình phương, dấu cộng, bằng 1: elip.</li><li>Hai bình phương, dấu trừ, bằng 1: hypebol.</li><li>Chỉ ${y} có bình phương: parabol.</li></ul><p>Trong thực tế: mái vòm nửa elip, ánh sáng xuất phát từ một tiêu điểm của elip phản xạ qua tiêu điểm kia; hệ thống định vị dùng hiệu thời gian nên quỹ tích là hypebol; chảo ăng ten, đèn pha dùng parabol.</p>`,
+     hoi:{q:'Hai trạm phát tín hiệu cùng lúc. Các vị trí nhận hai tín hiệu lệch nhau một khoảng thời gian không đổi nằm trên',o:['elip','hypebol','parabol','đường tròn'],d:1,g:'Thời gian lệch không đổi nên hiệu khoảng cách không đổi: một nhánh hypebol.'}},
+  ],
+  nhoNhanh:[['Elip',`${xa} + ${yb} = 1, ${mu(c)} = ${mu(a)} ${am} ${mu(b)}`],['Hypebol',`${xa} ${am} ${yb} = 1, ${mu(c)} = ${mu(a)} + ${mu(b)}`],['Parabol',`${mu(y)} = 2${p}${x}, ${Fx}(${p}/2; 0)`],['Tiêu cự',`2${c}`],['Elip',`${M}${F1} + ${M}${F2} = 2${a}`],['Hypebol',`|${M}${F1} ${am} ${M}${F2}| = 2${a}`]],
+  dang:[
+    {t:'Nhận dạng, tìm tiêu điểm, tiêu cự',ids:['k10-22-which','k10-22-ell','k10-22-hyp','k10-22-par','ds10-22-conic','ds10-22-hyp','t10-22-focal','t10j-22-dir'],
+     nhan:'Đề cho phương trình chính tắc.',
+     cach:['Xác định đó là đường nào.','Đọc a², b² (hoặc 2p).','Tính c: elip trừ, hypebol cộng. Trả lời đúng c hay 2c.'],
+     vd:{de:`Tìm tiêu điểm và tiêu cự của ${q(x,169)} + ${q(y,144)} = 1.`,giai:[`Elip, ${mu(a)} = 169, ${mu(b)} = 144.`,`${mu(c)} = 169 ${am} 144 = 25, ${c} = 5.`,`Tiêu điểm (${am}5; 0), (5; 0), tiêu cự 10.`]},
+     sai:'Trả lời tiêu cự bằng c. Tiêu cự là 2c.'},
+    {t:'Lập phương trình chính tắc',ids:['k10-22-find','k10j-22-ellA','k10j-22-parM'],
+     nhan:'Đề cho tiêu điểm, độ dài 2a, tiêu cự hoặc điểm đi qua.',
+     cach:['Viết dạng chính tắc.','Tìm a², b² từ dữ kiện. Elip qua (a; 0) cho ngay a.','Parabol: thay điểm vào y² = 2px để tìm 2p.'],
+     vd:{de:`Lập phương trình chính tắc của hypebol có tiêu điểm (${can(13)}; 0) và cắt ${Ox} tại (3; 0).`,giai:[`${a} = 3, ${c} = ${can(13)}.`,`${mu(b)} = ${mu(c)} ${am} ${mu(a)} = 13 ${am} 9 = 4.`,`${q(x,9)} ${am} ${q(y,4)} = 1.`]},
+     sai:'Để nguyên a, b ở mẫu mà quên bình phương.'},
+    {t:'Bài toán thực tế',ids:['t10-22-arch','t10j-22-loran','t10j-22-curve'],
+     nhan:'Mái vòm, hầm, khúc cua, định vị tàu thuỷ.',
+     cach:['Chọn hoặc đọc hệ trục, ghi rõ gốc toạ độ.','Xác định a, b hoặc p từ kích thước.','Thay toạ độ điểm cần tìm vào phương trình.'],
+     vd:{de:'Hầm có mặt cắt nửa elip, rộng 20 m, cao 6 m. Tính chiều cao của hầm tại điểm cách tâm 8 m.',giai:[`${a} = 10, ${b} = 6: ${q(x,100)} + ${q(y,36)} = 1.`,`Thay ${x} = 8: ${f(mu(y),36)} = 1 ${am} 0,64 = 0,36.`,`${mu(y)} = 12,96, ${y} = 3,6. Hầm cao 3,6 m.`]},
+     sai:'Lấy a bằng cả chiều rộng. a chỉ là một nửa.'},
+  ],
+  giai:{
+    'k10-22-which':['*'],'k10-22-ell':['*'],'k10-22-hyp':['Với hypebol, c² = a² + b².','*'],'k10-22-par':['*'],'t10-22-focal':['*'],'t10j-22-dir':['*'],'k10-22-find':['*'],'k10j-22-ellA':['*'],'k10j-22-parM':['*'],
+    't10-22-arch':['Thay hoành độ của điểm vào phương trình elip rồi tìm y.','*'],'t10j-22-loran':['Hiệu khoảng cách bằng vận tốc nhân độ lệch thời gian, không đổi, nên tàu nằm trên một nhánh hypebol.','*'],'t10j-22-curve':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

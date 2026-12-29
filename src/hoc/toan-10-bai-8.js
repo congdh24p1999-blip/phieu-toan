@@ -1,0 +1,50 @@
+/* Bài học: Toán 10, Bài 8. Tổng và hiệu của hai vectơ. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,am,can,v,va,vk}=require('./ki-hieu.js'),{phang}=require('./hinh.js');
+const A=i('A'),B=i('B'),C=i('C'),D=i('D'),O=i('O'),I_=i('I'),M=i('M'),G=i('G'),F1=v('<i>F</i><sub>1</sub>'),F2=v('<i>F</i><sub>2</sub>'),F3=v('<i>F</i><sub>3</sub>');
+module.exports={
+  mon:'toan',lop:10,bai:8,ch:4,sim:'hailuc',
+  moTa:'Quy tắc ba điểm, quy tắc hình bình hành, vectơ đối, quy tắc hiệu, tính chất trung điểm và trọng tâm; độ dài vectơ tổng và bài toán tổng hợp lực, vận tốc.',
+  mucTieu:['Thu gọn được tổng, hiệu nhiều vectơ bằng quy tắc ba điểm.','Tính được độ dài của vectơ tổng, vectơ hiệu.','Vận dụng vào bài tổng hợp lực, vận tốc thuyền trên sông.'],
+  lyThuyet:[
+    {t:'Quy tắc ba điểm',
+     h:`<p>Với ba điểm ${A}, ${B}, ${C} bất kì: <b>${v('AB')} + ${v('BC')} = ${v('AC')}</b>.</p><p>Điểm cuối của vectơ trước trùng điểm đầu của vectơ sau thì “nối” lại được. Đọc ngược cũng hay dùng: chèn điểm ${M} vào giữa, ${v('AB')} = ${v('AM')} + ${v('MB')}.</p><p>Phép cộng vectơ có tính giao hoán, kết hợp nên đổi chỗ thoải mái để ghép.</p>`,
+     hinh:phang('Quy tắc ba điểm: AB cộng BC bằng AC',{A:[0,0],B:[1.7,1.5],C:[4,.5]},{mui:['AB',['BC','ok'],['AC','pen']],w:260}),
+     saiHay:`Từ quy tắc ba điểm suy ra ${A}${B} + ${B}${C} = ${A}${C}. Đẳng thức độ dài đó chỉ đúng khi ${B} nằm giữa ${A} và ${C}.`,
+     hoi:{q:`${v('MN')} + ${v('PQ')} + ${v('NP')} bằng`,o:[v('MP'),v('MQ'),v('NQ'),v('QM')],d:1,g:'Đổi chỗ: MN + NP + PQ = MP + PQ = MQ.'}},
+    {t:'Quy tắc hình bình hành',
+     h:`<p>${A}${B}${C}${D} là hình bình hành thì <b>${v('AB')} + ${v('AD')} = ${v('AC')}</b>.</p><p>Hai vectơ phải <b>chung điểm đầu</b>. Tổng là đường chéo đi từ điểm đầu chung đó.</p>`,
+     hinh:phang('Quy tắc hình bình hành: AB cộng AD bằng AC',{A:[0,0],B:[2.8,0],C:[3.8,1.7],D:[1,1.7]},{mo:['BC','DC'],mui:['AB',['AD','ok'],['AC','pen']],w:250}),
+     hoi:{q:`Hình bình hành ${A}${B}${C}${D}: ${v('CB')} + ${v('CD')} bằng`,o:[v('CA'),v('AC'),v('BD'),v('DB')],d:0,g:'Chung điểm đầu C, đường chéo đi từ C là CA.'}},
+    {t:'Vectơ đối và quy tắc hiệu',
+     h:`<p>Vectơ đối của ${va('a')} là ${am}${va('a')}: cùng độ dài, ngược hướng. ${am}${v('AB')} = ${v('BA')}.</p><p>${va('a')} ${am} ${va('b')} = ${va('a')} + (${am}${va('b')}). Từ đó có quy tắc hiệu: <b>${v('OB')} ${am} ${v('OA')} = ${v('AB')}</b> với mọi điểm ${O}.</p>`,
+     saiHay:`${v('OB')} ${am} ${v('OA')} là ${v('AB')} chứ không phải ${v('BA')}: đi từ điểm cuối của vectơ bị trừ đi tới điểm cuối của vectơ đứng trước.`,
+     hoi:{q:`${v('AC')} ${am} ${v('AD')} bằng`,o:[v('CD'),v('DC'),v('AD'),vk],d:1,g:'AC − AD = DC: từ D (vectơ trừ) đến C.'}},
+    {t:'Trung điểm, trọng tâm và lực cân bằng',
+     h:`<ul><li>${I_} là trung điểm ${A}${B} ⇔ ${v('IA')} + ${v('IB')} = ${vk}.</li><li>${G} là trọng tâm tam giác ${A}${B}${C} ⇔ ${v('GA')} + ${v('GB')} + ${v('GC')} = ${vk}.</li></ul><p>Hai lực ${F1}, ${F2} cùng đặt vào một điểm thì hợp lực là ${F1} + ${F2}. Vật đứng yên khi tổng các lực bằng ${vk}, nên lực thứ ba ${F3} = ${am}(${F1} + ${F2}).</p>`,
+     hoi:{q:`Hai lực vuông góc, độ lớn 6 N và 8 N, cùng tác dụng vào một vật. Hợp lực có độ lớn`,o:['14 N','2 N','10 N','48 N'],d:2,g:'Hình bình hành là hình chữ nhật, đường chéo √(36 + 64) = 10.'}},
+  ],
+  nhoNhanh:[['Ba điểm',`${v('AB')} + ${v('BC')} = ${v('AC')}`],['Hình bình hành',`${v('AB')} + ${v('AD')} = ${v('AC')}`],['Hiệu',`${v('OB')} ${am} ${v('OA')} = ${v('AB')}`],['Trung điểm',`${v('IA')} + ${v('IB')} = ${vk}`],['Trọng tâm',`${v('GA')} + ${v('GB')} + ${v('GC')} = ${vk}`]],
+  dang:[
+    {t:'Thu gọn tổng, hiệu; chọn đẳng thức đúng',ids:['k10-8-rule','k10-8-pgram','k10i-8-simp','k10i-8-mid','ds10-7-nb-vec'],
+     nhan:'Đề cho một dãy tổng, hiệu vectơ hoặc hỏi đẳng thức nào đúng.',
+     cach:[`Đổi mọi dấu trừ thành cộng vectơ đối: ${am}${v('AB')} = ${v('BA')}.`,'Đổi chỗ sao cho điểm cuối vectơ trước trùng điểm đầu vectơ sau.','Nối lại, chỉ còn điểm đầu tiên và điểm cuối cùng.'],
+     vd:{de:`Thu gọn ${v('AB')} ${am} ${v('CD')} + ${v('BD')} ${am} ${v('AC')}.`,giai:[`Đổi dấu trừ: ${v('AB')} + ${v('DC')} + ${v('BD')} + ${v('CA')}.`,`Sắp lại: ${v('AB')} + ${v('BD')} + ${v('DC')} + ${v('CA')}.`,`Nối lần lượt được ${v('AA')} = ${vk}.`]},
+     sai:'Nối hai vectơ chung điểm đầu bằng quy tắc ba điểm. Chung điểm đầu phải dùng quy tắc hình bình hành.'},
+    {t:'Độ dài của vectơ tổng, vectơ hiệu',ids:['k10-8-len','ds10i-8-eq','t10i-8-rect','t10r-8-sub'],
+     nhan:'Đề hỏi độ dài |…| của tổng hoặc hiệu trong hình vuông, hình chữ nhật, tam giác đều.',
+     cach:['Thu gọn biểu thức thành một vectơ rồi mới tính độ dài.','Không thu gọn được: viết theo hai cạnh vuông góc rồi dùng định lí Pythagore.'],
+     vd:{de:`Tam giác đều ${A}${B}${C} cạnh 6. Tính |${v('AB')} + ${v('AC')}|.`,giai:[`Gọi ${M} là trung điểm ${B}${C}, hình bình hành dựng trên ${A}${B}, ${A}${C} có đường chéo dài gấp đôi ${A}${M}.`,`${A}${M} = ${can('36 '+am+' 9')} = 3${can(3)}.`,`|${v('AB')} + ${v('AC')}| = 6${can(3)}.`]},
+     sai:`Cộng độ dài: |${v('AB')} + ${v('AC')}| = 6 + 6 = 12. Chỉ đúng khi hai vectơ cùng hướng.`},
+    {t:'Tổng hợp lực, vận tốc',ids:['t10i-8-force','h10-8-luc'],
+     nhan:'Đề nói về lực, thuyền qua sông, máy bay gặp gió.',
+     cach:['Vẽ hai vectơ chung gốc và hình bình hành.','Vuông góc: dùng định lí Pythagore.',`Hai lực bằng nhau, góc 60°: hình thoi, đường chéo dài bằng ${can(3)} lần cạnh. Góc 120°: đường chéo bằng cạnh.`],
+     vd:{de:'Hai người cùng kéo một vật bằng hai lực 100 N, hai lực tạo với nhau góc 60°. Tính độ lớn hợp lực, làm tròn đến hàng đơn vị.',giai:['Hình bình hành dựng trên hai lực là hình thoi cạnh 100, góc nhọn 60°.',`Nửa đường chéo dài là đường cao của tam giác đều cạnh 100: 50${can(3)}.`,`Hợp lực: 100${can(3)} ≈ 173 (N).`]},
+     sai:'Lấy 100 + 100 = 200 N. Hai lực phải cùng hướng mới cộng thẳng độ lớn.'},
+  ],
+  giai:{
+    'k10-8-rule':['*'],'k10-8-pgram':['Hai vectơ chung điểm đầu thì dùng quy tắc hình bình hành.','AB + AD = AC, còn O là trung điểm của AC và BD nên OA và OC đối nhau.','*'],'k10i-8-simp':['*'],'k10i-8-mid':['*'],'k10-8-len':['*'],
+    't10i-8-rect':['*'],'t10r-8-sub':['*'],'t10i-8-force':['*'],
+  },
+  bo:['t10-8-len'],   /* cần tích của vectơ với một số và tích vô hướng, học ở Bài 9, 11 */
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

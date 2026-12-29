@@ -1,0 +1,46 @@
+/* Bài học: Toán 10, Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,am,f}=require('./ki-hieu.js');
+const E=i('E'),A=i('A'),Om='Ω',P=s=>`${i('P')}(${s})`,N=s=>`${i('n')}(${s})`,C=(a,b)=>`C<span class="ss"><sup>${a}</sup><sub>${b}</sub></span>`,Ed=`<span class="ol">${E}</span>`;
+module.exports={
+  mon:'toan',lop:10,bai:27,ch:9,sim:'xucxac',
+  moTa:'Tính xác suất bằng tổ hợp, sơ đồ hình cây và biến cố đối trong các bài lấy bi, chọn người, gieo xúc xắc, xếp hàng.',
+  mucTieu:['Dùng được tổ hợp để đếm trong bài toán xác suất.','Dùng được sơ đồ hình cây khi phép thử có nhiều bước.','Biết khi nào chuyển sang biến cố đối.'],
+  lyThuyet:[
+    {t:'Dùng tổ hợp để tính xác suất',
+     h:`<p>Phép thử chọn ngẫu nhiên <b>đồng thời</b> ${i('k')} phần tử từ ${i('n')} phần tử: ${N(Om)} = ${C(i('k'),i('n'))}.</p><p>Ví dụ: hộp có 4 bi đỏ, 6 bi xanh, lấy 3 viên. Xác suất có đúng 2 viên đỏ:</p><p style="text-align:center;font-size:1.1em">${f(`${C(2,4)} · ${C(1,6)}`,C(3,10))} = ${f('6 · 6',120)} = 0,3</p>`,
+     saiHay:'Mẫu dùng tổ hợp mà tử dùng chỉnh hợp (hoặc ngược lại). Tử và mẫu phải đếm theo cùng một kiểu.',
+     hoi:{q:'Hộp có 5 bi đỏ, 3 bi xanh. Lấy đồng thời 2 viên. Xác suất cả hai viên đỏ là',o:[f(5,14),f(25,64),f(2,5),f(5,8)],d:0,g:'C(2,5) : C(2,8) = 10 : 28 = 5/14.'}},
+    {t:'Dùng sơ đồ hình cây',
+     h:`<p>Phép thử gồm vài bước, mỗi bước ít kết quả thì vẽ cây, đếm số nhánh cuối. Tung đồng xu 3 lần có 8 nhánh, đúng một lần ngửa có 3 nhánh (NSS, SNS, SSN), xác suất ${f(3,8)}.</p><p>Gieo xúc xắc hai lần thì dùng bảng 6 hàng, 6 cột, có 36 ô.</p>`,
+     hoi:{q:'Gieo xúc xắc hai lần. Xác suất tổng số chấm bằng 10 là',o:[f(1,12),f(1,11),f(1,18),f(1,9)],d:0,g:'(4; 6), (5; 5), (6; 4): 3/36 = 1/12.'}},
+    {t:'Xác suất của biến cố đối',
+     h:`<p style="text-align:center;font-size:1.1em">${P(E)} = 1 ${am} ${P(Ed)}</p><p>Đề có “<b>ít nhất một</b>”, “không phải tất cả” thì tính biến cố đối trước.</p><p>Ví dụ: chọn 3 bạn từ 5 nam, 4 nữ. Xác suất có ít nhất một nữ: 1 ${am} ${f(C(3,5),C(3,9))} = 1 ${am} ${f(10,84)} = ${f(37,42)}.</p>`,
+     hoi:{q:'Tung đồng xu 4 lần. Xác suất có ít nhất một lần ngửa là',o:[f(1,16),f(15,16),f(1,4),f(1,2)],d:1,g:'1 − P(cả bốn lần sấp) = 1 − 1/16.'}},
+    {t:'Xếp hàng ngẫu nhiên',
+     h:`<p>Xếp ${i('n')} người thành hàng: ${N(Om)} = ${i('n')}!.</p><ul><li>Hai người cạnh nhau: buộc thành khối, có 2 · (${i('n')} ${am} 1)! cách, xác suất ${f(2,i('n'))}.</li><li>Hai người ở hai đầu: có 2 · (${i('n')} ${am} 2)! cách.</li></ul>`,
+     saiHay:'Tính không gian mẫu theo kiểu này nhưng đếm biến cố theo kiểu khác, ví dụ mẫu là n! còn tử là số cách chọn chỗ cho hai người.',
+     hoi:{q:'Xếp 6 bạn thành hàng ngang. Xác suất để An và Bình đứng cạnh nhau là',o:[f(1,6),f(1,3),f(1,15),f(2,5)],d:1,g:'2 · 5! : 6! = 2/6 = 1/3.'}},
+  ],
+  nhoNhanh:[['Lấy đồng thời k',`${N(Om)} = ${C(i('k'),i('n'))}`],['Gieo xúc xắc 2 lần','36 kết quả'],['Tung đồng xu n lần','2ⁿ kết quả'],['Ít nhất một',`1 ${am} ${P('không có')}`],['Xếp hàng',`${N(Om)} = ${i('n')}!`],['Tử và mẫu','Đếm cùng một kiểu']],
+  dang:[
+    {t:'Gieo xúc xắc, tung đồng xu, rút thẻ',ids:['k10-27-dice','k10-27-coin','k10-27-card','ds10-27-dice','ds10-27-card','t10-27-dice'],
+     nhan:'Không gian mẫu nhỏ, liệt kê được.',
+     cach:['Ghi n(Ω): 36, 2ⁿ hoặc số thẻ.','Liệt kê kết quả thuận lợi theo thứ tự để khỏi sót.','Chia rồi rút gọn.'],
+     vd:{de:'Gieo xúc xắc hai lần. Tính xác suất để hai lần gieo có số chấm khác nhau.',giai:['Biến cố đối: hai lần cùng số chấm, có 6 kết quả (1; 1), …, (6; 6).',`Xác suất cần tìm: 1 ${am} ${f(6,36)} = ${f(5,6)}.`]},
+     sai:'Lấy n(Ω) = 12 vì 6 + 6.'},
+    {t:'Lấy bi, chọn người',ids:['k10-27-balls','ds10-27-balls','ds10-27-team','t10-27-balls','t10j-27-mix'],
+     nhan:'Lấy đồng thời, chọn ngẫu nhiên một nhóm.',
+     cach:['n(Ω) là tổ hợp lấy từ tổng số.','Tách theo màu, theo nam nữ, mỗi loại một tổ hợp rồi nhân.','Nhiều khả năng thì cộng.'],
+     vd:{de:'Hộp có 5 bi trắng, 4 bi đen. Lấy đồng thời 3 viên. Tính xác suất để 3 viên cùng màu.',giai:[`${N(Om)} = ${C(3,9)} = 84.`,`Cùng trắng: ${C(3,5)} = 10. Cùng đen: ${C(3,4)} = 4.`,`Xác suất: ${f('10 + 4',84)} = ${f(1,6)}.`]},
+     sai:'Nhân 10 · 4. Cùng trắng hoặc cùng đen là hai khả năng nên phải cộng.'},
+    {t:'Biến cố đối, xếp hàng',ids:['k10-27-least','k10-27-seat','t10-27-least'],
+     nhan:'Đề có “ít nhất một”, “đứng cạnh nhau”, “ở hai đầu”.',
+     cach:['Phát biểu biến cố đối.','Tính xác suất của biến cố đối.','Lấy 1 trừ đi.'],
+     vd:{de:'Xếp ngẫu nhiên 5 bạn thành hàng ngang, trong đó có An và Bình. Tính xác suất để An và Bình không đứng cạnh nhau.',giai:[`Xác suất đứng cạnh nhau: ${f('2 · 4!','5!')} = ${f(2,5)}.`,`Không đứng cạnh nhau: 1 ${am} ${f(2,5)} = ${f(3,5)}.`]},
+     sai:'Tính trực tiếp “ít nhất một” rồi bỏ sót trường hợp có hai, có ba.'},
+  ],
+  giai:{
+    'k10-27-dice':['*'],'k10-27-coin':['*'],'k10-27-card':['*'],'t10-27-dice':['Liệt kê các cặp số chấm thuận lợi.','*'],'k10-27-balls':['*'],'t10-27-balls':['Đếm bằng tổ hợp, chọn trắng và chọn đen.','*'],'t10j-27-mix':['*'],'k10-27-least':['*'],'k10-27-seat':['*'],'t10-27-least':['Biến cố đối: không có bạn nữ nào.','*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

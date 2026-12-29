@@ -1,0 +1,48 @@
+/* Bài học: Toán 10, Bài 11. Tích vô hướng của hai vectơ. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,x,y,am,f,can,v,va,vk,m,mu,giua}=require('./ki-hieu.js'),{phang}=require('./hinh.js');
+const A=i('A'),B=i('B'),C=i('C'),D=i('D'),O=i('O'),H=i('H'),u=va('u'),w=va('v'),g=`(${u}, ${w})`;
+module.exports={
+  mon:'toan',lop:10,bai:11,ch:4,sim:'tichvh',
+  moTa:'Góc giữa hai vectơ, tích vô hướng, biểu thức toạ độ, điều kiện vuông góc, tính góc, độ dài và công của lực.',
+  mucTieu:['Xác định đúng góc giữa hai vectơ.','Tính được tích vô hướng theo độ dài và góc, hoặc theo toạ độ.','Dùng tích vô hướng để tính góc, xét vuông góc, tính công của lực.'],
+  lyThuyet:[
+    {t:'Góc giữa hai vectơ',
+     h:`<p>Đưa hai vectơ về <b>chung điểm đầu</b> ${O}: ${v('OA')} = ${u}, ${v('OB')} = ${w}. Góc giữa hai vectơ là ∠AOB, từ 0° đến 180°.</p><ul><li>Cùng hướng: 0°. Ngược hướng: 180°. Vuông góc: 90°.</li></ul><p>Tam giác đều ${A}${B}${C}: góc giữa ${v('AB')} và ${v('AC')} là 60°, nhưng góc giữa ${v('AB')} và ${v('BC')} là 120°.</p>`,
+     hinh:phang('Tam giác đều ABC, góc giữa AB và BC là góc ngoài 120°',{A:[0,0],B:[2.4,0],C:[1.2,2.08],E:[4.2,0]},{noi:['AC'],mo:['BE'],mui:['AB',['BC','ok']],goc:[['EBC','120°',17]],an:['E'],lech:{B:[0,17]},w:270}),
+     saiHay:'Thấy hai vectơ nằm trên hai cạnh thì lấy luôn góc của tam giác. Phải xem chúng có chung điểm đầu không.',
+     hoi:{q:`Hình vuông ${A}${B}${C}${D}. Góc giữa ${v('AB')} và ${v('CA')} là`,o:['45°','90°','135°','180°'],d:2,g:'AB và AC tạo góc 45°, CA ngược hướng AC nên góc là 180° − 45° = 135°.'}},
+    {t:'Tích vô hướng',
+     h:`${giua(`${u} · ${w} = |${u}| · |${w}| · cos ${g}`)}<p>Kết quả là một <b>số</b>, không phải vectơ.</p><ul><li>${u} ⊥ ${w} ⇔ ${u} · ${w} = 0 (hai vectơ khác ${vk})</li><li>${u} · ${u} = |${u}|², gọi là bình phương vô hướng.</li><li>Góc nhọn thì tích dương, góc tù thì tích âm.</li></ul>`,
+     hoi:{q:`|${u}| = 4, |${w}| = 3, góc giữa chúng là 120°. ${u} · ${w} bằng`,o:['6',`${am}6`,'12',`${am}12`],d:1,g:'4 · 3 · cos 120° = 12 · (−0,5) = −6.'}},
+    {t:'Biểu thức toạ độ',
+     h:`<p>${u} = (${x}; ${y}), ${w} = (${x}′; ${y}′):</p><ul><li>${u} · ${w} = ${x}${x}′ + ${y}${y}′</li><li>${u} ⊥ ${w} ⇔ ${x}${x}′ + ${y}${y}′ = 0</li><li>cos ${g} = ${f(`${x}${x}′ + ${y}${y}′`,`${can(`${mu(x)} + ${mu(y)}`)} · ${can(`${x}′² + ${y}′²`)}`)}</li></ul>`,
+     saiHay:'Lẫn với điều kiện cùng phương. Vuông góc: nhân hoành với hoành, tung với tung rồi cộng. Cùng phương: nhân chéo rồi trừ.',
+     hoi:{q:`Vectơ nào vuông góc với (3; ${am}2)?`,o:['(3; 2)',`(${am}3; 2)`,'(2; 3)',`(2; ${am}3)`],d:2,g:'3 · 2 + (−2) · 3 = 0.'}},
+    {t:'Tính chất và công của lực',
+     h:`<ul><li>${u} · ${w} = ${w} · ${u}, ${u} · (${w} + ${va('t')}) = ${u} · ${w} + ${u} · ${va('t')}</li><li>(${u} + ${w})² = |${u}|² + 2${u} · ${w} + |${w}|²</li><li>(${u} + ${w}) · (${u} ${am} ${w}) = |${u}|² ${am} |${w}|²</li></ul><p>Lực ${va('F')} làm vật dịch chuyển theo ${va('s')} sinh công ${i('A')} = ${va('F')} · ${va('s')} = |${va('F')}| · |${va('s')}| · cos φ, với φ là góc giữa lực và hướng dịch chuyển.</p>`,
+     hoi:{q:`|${u}| = 1, |${w}| = 2, ${u} ⊥ ${w}. |${u} + ${w}| bằng`,o:['3',can(5),'5','1'],d:1,g:'|u + v|² = 1 + 0 + 4 = 5.'}},
+  ],
+  nhoNhanh:[['Theo góc',`|${u}| · |${w}| · cos ${g}`],['Theo toạ độ',`${x}${x}′ + ${y}${y}′`],['Vuông góc','Tích bằng 0'],['Góc giữa hai vectơ','Phải chung điểm đầu'],['Độ dài tổng','Bình phương rồi lấy căn']],
+  dang:[
+    {t:'Tích vô hướng trong hình vuông, tam giác đều',ids:['k10-11-shape','k10i-11-sq','ds10n5-11-rect'],
+     nhan:'Đề cho hình vuông, tam giác đều, hình chữ nhật và hỏi tích của hai vectơ cạnh, đường chéo.',
+     cach:['Đưa về chung điểm đầu để tìm góc, hoặc','phân tích theo hai cạnh vuông góc rồi nhân ra, các tích vuông góc bằng 0.'],
+     vd:{de:`Hình chữ nhật ${A}${B}${C}${D} có ${A}${B} = 5, ${A}${D} = 2. Tính ${v('AC')} · ${v('BD')}.`,giai:[`${v('AC')} = ${v('AB')} + ${v('AD')}, ${v('BD')} = ${v('AD')} ${am} ${v('AB')}.`,`${v('AC')} · ${v('BD')} = ${A}${D}² ${am} ${A}${B}² = 4 ${am} 25 = ${am}21.`]},
+     sai:'Lấy góc ở đỉnh hình trong khi hai vectơ không chung điểm đầu.'},
+    {t:'Tính bằng toạ độ: tích, góc, vuông góc',ids:['k10-11-dot','k10-11-angle','k10-11-perp','ds10-11-dot','t10-11-dot','t10i-11-angle','t10i-11-coord','h10-11-tructam'],
+     nhan:'Đề cho toạ độ các vectơ hoặc ba đỉnh tam giác.',
+     cach:['Lập toạ độ hai vectơ.','Tích: hoành nhân hoành cộng tung nhân tung.','Góc: chia tích cho tích hai độ dài rồi tìm góc.',`Trực tâm ${H}(${x}; ${y}): giải hệ ${v('AH')} · ${v('BC')} = 0 và ${v('BH')} · ${v('AC')} = 0.`],
+     vd:{de:`Cho ${A}(1; 1), ${B}(4; 2), ${C}(3; 5). Chứng tỏ tam giác ${A}${B}${C} vuông và tính góc ${A}.`,giai:[`${v('BA')} = (${am}3; ${am}1), ${v('BC')} = (${am}1; 3): tích bằng 3 ${am} 3 = 0, tam giác vuông tại ${B}.`,`${v('AB')} = (3; 1), ${v('AC')} = (2; 4): tích bằng 10.`,`cos ${A} = ${f(10,`${can(10)} · ${can(20)}`)} = ${f(can(2),2)}, ∠A = 45°.`]},
+     sai:`Tính góc ${A} mà dùng ${v('AB')} và ${v('CA')}. Hai vectơ phải cùng xuất phát từ ${A}.`},
+    {t:'Độ dài qua bình phương, công của lực',ids:['k10i-11-norm','ds10i-11-mag','t10-11-work'],
+     nhan:`Đề cho |${u}|, |${w}| và góc, hỏi |${u} ± ${w}|; hoặc hỏi công của lực kéo.`,
+     cach:[`Bình phương: |${u} ± ${w}|² = |${u}|² ± 2${u} · ${w} + |${w}|².`,'Thay số rồi lấy căn.','Công: lực nhân quãng đường nhân côsin góc giữa chúng.'],
+     vd:{de:`|${u}| = 3, |${w}| = 5, góc giữa chúng là 60°. Tính |${u} ${am} ${w}|.`,giai:[`${u} · ${w} = 3 · 5 · ${f(1,2)} = 7,5.`,`|${u} ${am} ${w}|² = 9 ${am} 15 + 25 = 19.`,`|${u} ${am} ${w}| = ${can(19)}.`]},
+     sai:`Viết |${u} + ${w}| = |${u}| + |${w}|.`},
+  ],
+  giai:{
+    'k10-11-shape':['*'],'k10i-11-sq':['*'],'k10-11-dot':['*'],'k10-11-angle':['Tính tích vô hướng, tính hai độ dài rồi chia.','*'],'k10-11-perp':['Vuông góc thì tích vô hướng bằng 0.','*'],
+    't10-11-dot':['Tính toạ độ hai vectơ AB, AC trước. Góc BAC là góc giữa hai vectơ này.','*'],'t10i-11-angle':['*'],'t10i-11-coord':[['Chứng tỏ',['Vuông tại A khi tích vô hướng của hai vectơ AB và AC bằng 0.','*']],['',['Có thể tính từng tích. Cách nhanh hơn: đổi BA = −AB rồi đặt AB làm nhân tử chung.','*']]],'k10i-11-norm':['Bình phương độ dài rồi khai triển.','*'],'t10-11-work':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

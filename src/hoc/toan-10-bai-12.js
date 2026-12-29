@@ -1,0 +1,48 @@
+/* Bài học: Toán 10, Bài 12. Số gần đúng và sai số. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,a,am,f,can,sub}=require('./ki-hieu.js');
+const ab='<span class="ol"><i>a</i></span>',d=i('d'),De='Δ'+sub('a'),de='δ'+sub('a');
+module.exports={
+  mon:'toan',lop:10,bai:12,ch:5,
+  moTa:'Số gần đúng, sai số tuyệt đối, độ chính xác, sai số tương đối và cách viết số quy tròn của số gần đúng có độ chính xác cho trước.',
+  mucTieu:['Hiểu cách ghi a ± d và tìm được khoảng chứa số đúng.','So sánh được độ chính xác của hai phép đo bằng sai số tương đối.','Viết được số quy tròn khi biết độ chính xác.'],
+  lyThuyet:[
+    {t:'Số gần đúng và sai số tuyệt đối',
+     h:`<p>Kết quả đo, kết quả bấm máy thường chỉ là <b>số gần đúng</b> ${a} của số đúng ${ab}.</p><p>Sai số tuyệt đối: ${De} = |${ab} ${am} ${a}|. Số này cho biết ${a} lệch bao nhiêu so với số đúng.</p><p>Ví dụ: ${can(2)} = 1,41421…, lấy ${a} = 1,41 thì ${De} ≈ 0,0042.</p>`,
+     hoi:{q:'Lấy 0,33 làm giá trị gần đúng của 1/3. Sai số tuyệt đối',o:['bằng 0,03','nhỏ hơn 0,004','lớn hơn 0,01','bằng 0'],d:1,g:'1/3 − 0,33 = 0,00333… < 0,004.'}},
+    {t:'Độ chính xác',
+     h:`<p>Thường không biết đúng ${ab} nên cũng không tính được ${De}. Khi biết chắc ${De} ≤ ${d} thì viết <b>${ab} = ${a} ± ${d}</b>, gọi ${d} là độ chính xác. Khi đó ${a} ${am} ${d} ≤ ${ab} ≤ ${a} + ${d}.</p><p>Đo bằng dụng cụ có vạch chia thì ${d} bằng <b>một nửa</b> khoảng chia nhỏ nhất. Thước chia đến 1 cm cho ${d} = 0,5 cm.</p>`,
+     hoi:{q:'Bao gạo ghi 5 ± 0,2 kg. Khối lượng thực của bao gạo nằm trong đoạn',o:['[5; 5,2]','[4,8; 5,2]','[4,9; 5,1]','[4,8; 5]'],d:1,g:'Từ 5 − 0,2 đến 5 + 0,2.'}},
+    {t:'Sai số tương đối',
+     h:`<p>${de} = ${f(De,`|${a}|`)}, thường viết dưới dạng phần trăm. Biết ${ab} = ${a} ± ${d} thì ${de} ≤ ${f(d,`|${a}|`)}.</p><p>Sai số tương đối càng nhỏ, phép đo càng chính xác. Dùng nó để so hai phép đo các vật có cỡ khác nhau.</p><p>Ví dụ: đo cầu 500 m sai không quá 1 m có ${de} ≤ 0,2%. Đo bàn 1 m sai không quá 1 cm có ${de} ≤ 1%. Phép đo cầu chính xác hơn dù sai số tuyệt đối lớn hơn.</p>`,
+     saiHay:'So độ chính xác của hai phép đo bằng sai số tuyệt đối. Phải chia cho giá trị đo.',
+     hoi:{q:`Đo được 40 ± 0,2 (cm). Sai số tương đối không vượt quá`,o:['0,2%','0,5%','2%','5%'],d:1,g:'0,2 : 40 = 0,005 = 0,5%.'}},
+    {t:'Quy tròn số gần đúng',
+     h:`<p>Quy tắc: nhìn chữ số ngay bên phải hàng quy tròn. Nhỏ hơn 5 thì giữ nguyên, từ 5 trở lên thì cộng thêm 1 vào hàng quy tròn.</p><p>Khi biết độ chính xác ${d} mà đề không nói rõ quy tròn đến hàng nào, ta quy tròn đến <b>hàng thấp nhất mà ${d} nhỏ hơn một đơn vị của hàng đó</b>, tức là hàng liền trước chữ số khác 0 đầu tiên của ${d}.</p><p>Ví dụ: ${a} = 581 268, ${d} = 200 (hàng trăm) nên quy tròn đến hàng nghìn: 581 000.</p>`,
+     saiHay:`Quy tròn đến đúng hàng của ${d}. Phải lên một hàng nữa: ${d} ở hàng trăm thì quy tròn đến hàng nghìn.`,
+     hoi:{q:`${a} = 3,1463 với ${d} = 0,002. Số quy tròn là`,o:['3,146','3,15','3,1','3,14'],d:1,g:'d ở hàng phần nghìn nên quy tròn đến hàng phần trăm. Chữ số tiếp theo là 6 nên được 3,15.'}},
+  ],
+  nhoNhanh:[['Sai số tuyệt đối',`|${ab} ${am} ${a}|`],[`${ab} = ${a} ± ${d}`,`${a} ${am} ${d} ≤ ${ab} ≤ ${a} + ${d}`],['Sai số tương đối',`Không quá ${d} : |${a}|`],['Vạch chia',`${d} bằng nửa khoảng chia`],['Quy tròn',`Lên một hàng so với ${d}`]],
+  dang:[
+    {t:'Quy tròn số',ids:['k10-12-round','k10-12-prec','k10i-12-sqrt','k10i-12-prec2','t10-12-prec'],
+     nhan:'Đề hỏi số quy tròn, có thể cho kèm độ chính xác d.',
+     cach:['Đề nói rõ hàng: quy tròn đến hàng đó.',`Đề cho ${d}: tìm hàng của chữ số khác 0 đầu tiên trong ${d}, quy tròn đến hàng lớn hơn liền kề.`,'Nhìn chữ số ngay bên phải để giữ nguyên hay cộng 1.'],
+     vd:{de:`Viết số quy tròn của ${a} = 28 713 với độ chính xác ${d} = 40.`,giai:[`${d} = 40 ở hàng chục nên quy tròn đến hàng trăm.`,'Chữ số hàng chục của 28 713 là 1 &lt; 5, giữ nguyên hàng trăm.','Số quy tròn là 28 700.']},
+     sai:'Viết 28 700 thành 287. Các hàng bị bỏ ở phần nguyên phải thay bằng số 0.'},
+    {t:'Sai số tuyệt đối, độ chính xác',ids:['k10-12-abs','k10i-12-interval','k10i-12-errbound','ds10i-12-pi','t10-12-err','t10i-12-scale'],
+     nhan:`Đề cho ${a} ± ${d}, hoặc hỏi sai số khi thay số đúng bằng số gần đúng.`,
+     cach:['Đọc a ± d thành đoạn [a − d; a + d].','Sai số của tổng hai số đo không vượt quá tổng hai độ chính xác.','Đo bằng vạch chia: d bằng nửa khoảng chia.'],
+     vd:{de:'Ba cạnh tam giác đo được 6 ± 0,1; 8 ± 0,1; 9 ± 0,2 (cm). Chu vi tam giác nằm trong đoạn nào?',giai:['Tổng ba số đo: 6 + 8 + 9 = 23.','Tổng ba độ chính xác: 0,1 + 0,1 + 0,2 = 0,4.','Chu vi từ 22,6 cm đến 23,4 cm.']},
+     sai:'Chu vi hình chữ nhật có hai chiều dài, hai chiều rộng nên sai số cũng phải nhân 2.'},
+    {t:'Sai số tương đối, so sánh hai phép đo',ids:['k10-12-rel','ds10i-12-meas','t10i-12-perim'],
+     nhan:'Đề hỏi phép đo nào chính xác hơn, sai số bao nhiêu phần trăm.',
+     cach:['Tính d : a cho từng phép đo, đổi ra phần trăm.','Số nào nhỏ hơn thì phép đo đó chính xác hơn.'],
+     vd:{de:'Đo chiều dài phòng được 8 ± 0,05 (m), đo chiều dài bút được 14 ± 0,1 (cm). Phép đo nào chính xác hơn?',giai:['Phòng: 0,05 : 8 = 0,625%.','Bút: 0,1 : 14 ≈ 0,714%.','Phép đo phòng có sai số tương đối nhỏ hơn nên chính xác hơn.']},
+     sai:'Quên cùng đơn vị giữa d và a trong một phép đo.'},
+  ],
+  giai:{
+    'k10-12-round':['*'],'k10-12-prec':['*'],'k10i-12-sqrt':['*'],'k10i-12-prec2':['*'],'t10-12-prec':['Xác định hàng của chữ số khác 0 đầu tiên trong d.','*'],
+    'k10-12-abs':['Tính hiệu giữa số đúng và số gần đúng.','*'],'k10i-12-interval':['*'],'k10i-12-errbound':['*'],'t10-12-err':['Nửa chu vi là tổng chiều dài và chiều rộng, sai số cũng cộng lại.','*'],'t10i-12-scale':['*'],
+    'k10-12-rel':['So sai số tương đối của hai phép đo.','*'],'t10i-12-perim':[['chu vi',['Cộng sai số của từng cạnh.','*']],['',['Sai số tương đối: lấy độ chính xác chia cho số đo.','*']]],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

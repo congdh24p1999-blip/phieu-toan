@@ -1,0 +1,47 @@
+/* Bài học: Toán 10, Bài 17. Dấu của tam thức bậc hai. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,y,a,b,c,m,am,f,can,mu,D,D1,x1,x2,Ox}=require('./ki-hieu.js'),{doThi,bang}=require('./hinh.js');
+const fx=`${i('f')}(${x})`,R='ℝ';
+module.exports={
+  mon:'toan',lop:10,bai:17,ch:6,sim:'tamthuc',
+  moTa:'Tam thức bậc hai, định lí về dấu, bất phương trình bậc hai, tìm tham số để tam thức luôn dương hoặc luôn âm và bài toán thực tế.',
+  mucTieu:['Lập được bảng xét dấu của tam thức bậc hai.','Giải được bất phương trình bậc hai.','Tìm được tham số để bất phương trình đúng với mọi x.'],
+  lyThuyet:[
+    {t:'Tam thức bậc hai',
+     h:`<p>${fx} = ${a}${mu(x)} + ${b}${x} + ${c} với ${a} ≠ 0. Nghiệm của tam thức là nghiệm của phương trình ${fx} = 0, tính bằng ${D} = ${mu(b)} ${am} 4${a}${c} (hoặc ${D1} khi ${b} chẵn).</p><p>Xét dấu ${fx} là tìm xem với ${x} nào thì ${fx} &gt; 0, với ${x} nào thì ${fx} &lt; 0. Trên đồ thị: phần nằm trên ${Ox} là dương, phần nằm dưới ${Ox} là âm.</p>`,
+     hoi:{q:'Biểu thức nào là tam thức bậc hai?',o:[`2${x} ${am} 5`,`3${mu(x)} ${am} ${x}`,`${mu(x,3)} + ${mu(x)}`,`0${mu(x)} + 4${x} + 1`],d:1,g:'3x² − x có a = 3 ≠ 0, b = −1, c = 0.'}},
+    {t:'Định lí về dấu của tam thức bậc hai',
+     h:`<ul><li>${D} &lt; 0: ${fx} <b>cùng dấu với ${a}</b> với mọi ${x}.</li><li>${D} = 0: ${fx} cùng dấu với ${a} với mọi ${x} khác nghiệm kép ${am}${f(b,`2${a}`)}.</li><li>${D} &gt; 0, hai nghiệm ${x1} &lt; ${x2}: <b>trong khoảng hai nghiệm trái dấu với ${a}, ngoài khoảng hai nghiệm cùng dấu với ${a}</b>.</li></ul><p>Ví dụ ${fx} = ${mu(x)} ${am} 5${x} + 6 có hai nghiệm 2 và 3, ${a} = 1 &gt; 0:</p>`+bang([x,`(${am}∞; 2)`,'2','(2; 3)','3','(3; +∞)'],[[fx,'+','0','−','0','+']]),
+     saiHay:'Thuộc lòng “trong trái, ngoài cùng” nhưng quên so với dấu của a. Nếu a âm thì trong khoảng hai nghiệm tam thức dương.',
+     hoi:{q:`${fx} = ${am}${mu(x)} + 4 dương khi`,o:[`${x} &lt; ${am}2 hoặc ${x} &gt; 2`,`${am}2 &lt; ${x} &lt; 2`,`mọi ${x}`,`${x} &gt; 2`],d:1,g:'Hai nghiệm −2 và 2, a = −1 < 0 nên trong khoảng hai nghiệm tam thức dương.'}},
+    {t:'Bất phương trình bậc hai',
+     h:`<ol><li>Chuyển hết về một vế, được ${fx} so với 0.</li><li>Tìm nghiệm, xét dấu ${fx}.</li><li>Chọn phần có dấu đề yêu cầu. Dấu ≤, ≥ thì lấy cả nghiệm, dấu &lt;, &gt; thì không lấy.</li></ol><p>Ví dụ ${mu(x)} ${am} 5${x} + 6 ≤ 0 có tập nghiệm [2; 3]; ${mu(x)} ${am} 5${x} + 6 &gt; 0 có tập nghiệm (${am}∞; 2) ∪ (3; +∞).</p>`,
+     saiHay:`Từ ${mu(x)} &gt; 9 suy ra ${x} &gt; 3. Còn thiếu ${x} &lt; ${am}3.`,
+     hoi:{q:`Tập nghiệm của ${mu(x)} ${am} 4${x} + 4 &gt; 0 là`,o:[R,'∅',`${R} \\ {2}`,'(2; +∞)'],d:2,g:'(x − 2)² > 0 với mọi x khác 2.'}},
+    {t:`Tam thức không đổi dấu trên ${R}`,
+     h:`<ul><li>${fx} &gt; 0 với mọi ${x} ⇔ ${a} &gt; 0 và ${D} &lt; 0</li><li>${fx} ≥ 0 với mọi ${x} ⇔ ${a} &gt; 0 và ${D} ≤ 0</li><li>${fx} &lt; 0 với mọi ${x} ⇔ ${a} &lt; 0 và ${D} &lt; 0</li></ul><p>Hệ số của ${mu(x)} có chứa ${m} thì phải <b>xét riêng trường hợp hệ số đó bằng 0</b>, vì khi ấy không còn là tam thức bậc hai.</p>`,
+     hoi:{q:`${mu(x)} + 2${x} + ${m} &gt; 0 với mọi ${x} khi`,o:[`${m} &gt; 1`,`${m} ≥ 1`,`${m} &lt; 1`,`${m} &gt; 0`],d:0,g:'Δ′ = 1 − m < 0 nên m > 1.'}},
+  ],
+  nhoNhanh:[['Hai nghiệm','Trong trái, ngoài cùng (so với a)'],[`${D} &lt; 0`,'Cùng dấu a với mọi x'],['Dấu ≤, ≥','Lấy cả nghiệm'],['Luôn dương',`${a} &gt; 0 và ${D} &lt; 0`],['Luôn âm',`${a} &lt; 0 và ${D} &lt; 0`],['a có tham số','Xét riêng a = 0']],
+  dang:[
+    {t:'Xét dấu, giải bất phương trình bậc hai',ids:['k10-17-sign','k10-17-solve','k10-17-graph','k10-17-dom','ds10-17-tri','ds10-17-nb-sign','t10-17-int'],
+     nhan:'Đề hỏi tập nghiệm, số nghiệm nguyên, tập xác định của hàm số có căn.',
+     cach:['Tìm hai nghiệm của tam thức.','Áp dụng định lí về dấu, chú ý dấu của a.','Đếm nghiệm nguyên: xem có lấy đầu mút không.'],
+     vd:{de:`Bất phương trình 2${mu(x)} ${am} 7${x} + 3 &lt; 0 có bao nhiêu nghiệm nguyên?`,giai:[`${D} = 49 ${am} 24 = 25. Hai nghiệm ${f(1,2)} và 3.`,`${a} = 2 &gt; 0 nên tam thức âm khi ${f(1,2)} &lt; ${x} &lt; 3.`,'Các số nguyên: 1; 2. Có 2 nghiệm nguyên.']},
+     sai:'Lấy cả số 3 trong khi dấu là “&lt;”.'},
+    {t:'Tìm tham số để tam thức không đổi dấu',ids:['k10-17-alw','k10j-17-aDelta','ds10j-17-param','t10-17-m','t10nc-17-all'],
+     nhan:`Đề có cụm “với mọi ${x} ∈ ${R}”, “nghiệm đúng với mọi ${x}”, “vô nghiệm”.`,
+     cach:['Hệ số a có tham số thì xét a = 0 trước.','Ghi điều kiện về a và Δ.','Giải bất phương trình bậc hai ẩn m.',`“${fx} ≤ 0 vô nghiệm” nghĩa là ${fx} &gt; 0 với mọi ${x}.`],
+     vd:{de:`Tìm ${m} để ${mu(x)} ${am} 2${m}${x} + 3${m} + 4 &gt; 0 với mọi ${x}.`,giai:[`${a} = 1 &gt; 0 nên cần ${D1} &lt; 0.`,`${D1} = ${mu(m)} ${am} 3${m} ${am} 4 = (${m} + 1)(${m} ${am} 4).`,`${D1} &lt; 0 khi ${am}1 &lt; ${m} &lt; 4.`]},
+     sai:`Lấy ${D} &gt; 0. Luôn dương là không cắt trục hoành nên ${D} phải âm.`},
+    {t:'Bài toán thực tế',ids:['t10-17-real','t10j-17-fall'],
+     nhan:'Độ cao của vật theo thời gian, hỏi khoảng thời gian vật ở trên hoặc dưới một mức.',
+     cach:['Viết bất phương trình theo đề.','Chuyển về một vế, tìm hai nghiệm.','Đối chiếu t ≥ 0 rồi trả lời đúng câu hỏi (thời điểm hay khoảng thời gian).'],
+     vd:{de:`Độ cao của bóng sau ${i('t')} giây là ${i('h')} = ${am}5${mu(i('t'))} + 15${i('t')} (m). Bóng ở độ cao trên 10 m trong bao lâu?`,giai:[`${am}5${mu(i('t'))} + 15${i('t')} &gt; 10 ⇔ ${mu(i('t'))} ${am} 3${i('t')} + 2 &lt; 0.`,`1 &lt; ${i('t')} &lt; 2.`,'Bóng ở trên 10 m trong 1 giây.']},
+     sai:'Chia hai vế cho số âm mà quên đổi chiều bất phương trình.'},
+  ],
+  giai:{
+    'k10-17-sign':['*'],'k10-17-solve':['Tìm hai nghiệm của tam thức rồi xét dấu.','*'],'k10-17-graph':['Đọc hai giao điểm với trục hoành.','*'],'k10-17-dom':['Biểu thức trong căn phải không âm.','*'],'t10-17-int':['*'],
+    'k10-17-alw':['*'],'k10j-17-aDelta':['*'],'t10-17-m':['Hệ số của x² bằng 1 > 0 nên cần Δ′ < 0.'.replace('>','&gt;').replace('<','&lt;'),'*'],'t10nc-17-all':['Hệ số của x² có tham số nên xét riêng trường hợp bằng 0.','*'],'t10-17-real':['*'],'t10j-17-fall':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

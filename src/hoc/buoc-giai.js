@@ -4,5 +4,5 @@
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
-  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√])/u):b);
+  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
 }

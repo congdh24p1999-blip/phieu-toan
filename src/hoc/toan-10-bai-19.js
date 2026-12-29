@@ -1,0 +1,48 @@
+/* Bài học: Toán 10, Bài 19. Phương trình đường thẳng. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,y,a,b,c,am,f,he,v,va,sub,Ox,Oy}=require('./ki-hieu.js'),{doThi}=require('./hinh.js');
+const A=i('A'),B=i('B'),C=i('C'),M=i('M'),t=i('t'),dl=i('d'),x0=x+sub(0),y0=y+sub(0);
+module.exports={
+  mon:'toan',lop:10,bai:19,ch:7,
+  moTa:'Vectơ pháp tuyến, vectơ chỉ phương, phương trình tổng quát, phương trình tham số và cách viết phương trình đường thẳng trong tam giác.',
+  mucTieu:['Đọc được vectơ pháp tuyến, vectơ chỉ phương từ phương trình.','Viết được phương trình tổng quát và phương trình tham số.','Viết được phương trình đường cao, trung tuyến, trung trực.'],
+  lyThuyet:[
+    {t:'Vectơ pháp tuyến và phương trình tổng quát',
+     h:`<p>Vectơ ${va('n')} khác vectơ-không và <b>vuông góc</b> với đường thẳng ${dl} là vectơ pháp tuyến của ${dl}.</p><p>${dl} đi qua ${M}(${x0}; ${y0}), có vectơ pháp tuyến ${va('n')} = (${a}; ${b}):</p><p style="text-align:center">${a}(${x} ${am} ${x0}) + ${b}(${y} ${am} ${y0}) = 0</p><p>Thu gọn được phương trình tổng quát ${a}${x} + ${b}${y} + ${c} = 0. Ngược lại, nhìn phương trình này đọc ngay ${va('n')} = (${a}; ${b}).</p><p>Hình dưới là ${x} + 2${y} ${am} 4 = 0 với ${va('n')} = (1; 2) và ${va('u')} = (2; ${am}1).</p>`,
+     hinh:doThi('Đường thẳng x + 2y − 4 = 0, vectơ pháp tuyến n(1; 2), vectơ chỉ phương u(2; −1)',{x:[-2,6],y:[-1,4],u:36,ham:[[t=>(4-t)/2,-2,6,'muted']],vec:[[2,1,3,3,'ok'],[2,1,4,0]],vx:[2,4],vy:[2],diem:[[2,1,'M',-12,10]],chu:[[3.3,3.1,'n'],[4.35,.35,'u']]}),
+     hoi:{q:`Đường thẳng 3${x} ${am} ${y} + 5 = 0 có một vectơ pháp tuyến là`,o:['(3; 1)',`(3; ${am}1)`,'(1; 3)',`(${am}1; 5)`],d:1,g:'Hệ số của x là 3, của y là −1.'}},
+    {t:'Vectơ chỉ phương và phương trình tham số',
+     h:`<p>Vectơ ${va('u')} khác vectơ-không có giá <b>song song hoặc trùng</b> với ${dl} là vectơ chỉ phương của ${dl}.</p><p>${dl} đi qua ${M}(${x0}; ${y0}), có vectơ chỉ phương ${va('u')} = (${a}; ${b}):</p><p style="text-align:center">${he(`${x} = ${x0} + ${a}${t}`,`${y} = ${y0} + ${b}${t}`)}</p><p>Mỗi giá trị của ${t} cho một điểm của ${dl}.</p>`,
+     saiHay:`Đọc nhầm: hệ số của ${t} là vectơ chỉ phương, số không có ${t} là toạ độ điểm.`,
+     hoi:{q:`Đường thẳng ${he(`${x} = 2 ${am} ${t}`,`${y} = 3${t}`)} đi qua điểm nào và có vectơ chỉ phương nào?`,o:[`(2; 0) và (${am}1; 3)`,`(2; 3) và (${am}1; 0)`,`(${am}1; 3) và (2; 0)`,'(2; 0) và (1; 3)'],d:0,g:'Cho t = 0 được điểm (2; 0). Hệ số của t là −1 và 3.'}},
+    {t:'Đổi giữa hai vectơ, hai dạng phương trình',
+     h:`<p>${va('n')} = (${a}; ${b}) thì ${va('u')} = (${am}${b}; ${a}) hoặc (${b}; ${am}${a}). Cách nhớ: <b>đổi chỗ hai toạ độ và đổi dấu một số</b>.</p><ul><li>${dl} song song với ${dl}′: hai đường có cùng vectơ pháp tuyến, cùng vectơ chỉ phương.</li><li>${dl} vuông góc với ${dl}′: vectơ chỉ phương của ${dl}′ là vectơ pháp tuyến của ${dl}.</li></ul>`,
+     hoi:{q:`${dl} có vectơ chỉ phương (2; 5). Một vectơ pháp tuyến của ${dl} là`,o:['(2; 5)','(5; 2)',`(5; ${am}2)`,`(${am}2; ${am}5)`],d:2,g:'Đổi chỗ, đổi dấu một số: (5; −2). Thử: 2 · 5 + 5 · (−2) = 0.'}},
+    {t:'Các đường hay gặp trong tam giác',
+     h:`<ul><li><b>Đường thẳng ${A}${B}</b>: vectơ chỉ phương ${v('AB')}.</li><li><b>Đường cao kẻ từ ${A}</b>: đi qua ${A}, vectơ pháp tuyến ${v('BC')}.</li><li><b>Trung tuyến kẻ từ ${A}</b>: đi qua ${A} và trung điểm của ${B}${C}.</li><li><b>Trung trực của ${A}${B}</b>: đi qua trung điểm ${A}${B}, vectơ pháp tuyến ${v('AB')}.</li></ul><p>${Ox} có phương trình ${y} = 0, ${Oy} có phương trình ${x} = 0.</p>`,
+     saiHay:`Đường cao kẻ từ ${A} mà lấy ${v('BC')} làm vectơ chỉ phương. Đường cao vuông góc với ${B}${C} nên ${v('BC')} là vectơ pháp tuyến.`,
+     hoi:{q:`Đường trung trực của ${A}${B} nhận vectơ nào làm vectơ pháp tuyến?`,o:[`Vectơ vuông góc với ${v('AB')}`,v('AB'),v('OA'),v('OB')],d:1,g:'Trung trực vuông góc với AB nên vectơ AB là vectơ pháp tuyến.'}},
+  ],
+  nhoNhanh:[[`${va('n')} = (${a}; ${b})`,`${a}(${x} ${am} ${x0}) + ${b}(${y} ${am} ${y0}) = 0`],[`${va('u')} = (${a}; ${b})`,`${x} = ${x0} + ${a}${t}, ${y} = ${y0} + ${b}${t}`],['Đổi n sang u','Đổi chỗ, đổi dấu một số'],['Đường cao từ A',`Pháp tuyến ${v('BC')}`],['Trung trực AB',`Qua trung điểm, pháp tuyến ${v('AB')}`]],
+  dang:[
+    {t:'Đọc vectơ, đọc điểm từ phương trình',ids:['k10-19-vec','k10-19-on','k10j-19-axis','ds10-19-nb-line','ds10j-19-param'],
+     nhan:'Đề cho phương trình, hỏi vectơ pháp tuyến, chỉ phương, điểm thuộc đường thẳng.',
+     cach:['Phương trình tổng quát: hệ số của x, y là vectơ pháp tuyến.','Phương trình tham số: hệ số của t là vectơ chỉ phương.','Điểm thuộc đường thẳng: thay toạ độ, vế trái phải bằng 0.'],
+     vd:{de:`Cho ${dl}: 4${x} + 3${y} ${am} 5 = 0. Tìm một vectơ chỉ phương và kiểm tra ${M}(${am}1; 3) có thuộc ${dl} không.`,giai:[`${va('n')} = (4; 3) nên ${va('u')} = (3; ${am}4).`,`Thay ${M}: 4 · (${am}1) + 3 · 3 ${am} 5 = 0. ${M} thuộc ${dl}.`]},
+     sai:'Mọi vectơ cùng phương với vectơ đúng cũng đúng. Đừng loại (−3; 4) khi đã có (3; −4).'},
+    {t:'Viết phương trình đường thẳng',ids:['k10-19-par','k10-19-two','k10-19-perp','k10j-19-conv','t10-19-line','t10p-19-area'],
+     nhan:'Đề cho hai điểm, hoặc một điểm và một đường song song, vuông góc.',
+     cach:['Tìm một điểm và một vectơ (pháp tuyến hoặc chỉ phương).','Cần phương trình tổng quát thì đổi về vectơ pháp tuyến.','Viết phương trình, thu gọn, thay điểm vào để thử lại.'],
+     vd:{de:`Viết phương trình tổng quát của đường thẳng qua ${A}(1; ${am}2) và ${B}(3; 4).`,giai:[`${v('AB')} = (2; 6), chọn ${va('u')} = (1; 3) nên ${va('n')} = (3; ${am}1).`,`3(${x} ${am} 1) ${am} (${y} + 2) = 0, tức là 3${x} ${am} ${y} ${am} 5 = 0.`,`Thử ${B}: 9 ${am} 4 ${am} 5 = 0, đúng.`]},
+     sai:`Dùng ${v('AB')} làm vectơ pháp tuyến. ${v('AB')} nằm trên đường thẳng nên là vectơ chỉ phương.`},
+    {t:'Đường cao, trung tuyến, trung trực',ids:['t10j-19-alt','t10p-19-bis','h10-19-cao'],
+     nhan:'Đề cho toạ độ ba đỉnh tam giác hoặc hai đầu đoạn thẳng.',
+     cach:['Đường cao: lấy vectơ của cạnh đối diện làm pháp tuyến.','Trung tuyến: tìm trung điểm rồi viết đường thẳng qua hai điểm.','Trung trực: trung điểm và vectơ của đoạn thẳng.'],
+     vd:{de:`Tam giác ${A}${B}${C} có ${A}(1; 4), ${B}(${am}2; 0), ${C}(4; 2). Viết phương trình đường cao kẻ từ ${A}.`,giai:[`${v('BC')} = (6; 2), chọn ${va('n')} = (3; 1).`,`Qua ${A}(1; 4): 3(${x} ${am} 1) + (${y} ${am} 4) = 0.`,`3${x} + ${y} ${am} 7 = 0.`]},
+     sai:'Đường cao từ A nhưng lại cho đi qua B hoặc C.'},
+  ],
+  giai:{
+    'k10-19-vec':['*'],'k10-19-on':['Lần lượt thay toạ độ từng điểm vào vế trái, chọn điểm cho kết quả 0.','*'],'k10j-19-axis':['*'],'k10-19-par':['*'],'k10-19-two':['*'],'k10-19-perp':['*'],'k10j-19-conv':['*'],
+    't10-19-line':['Tìm vectơ AB, đổi sang vectơ pháp tuyến rồi viết phương trình.','*'],'t10p-19-area':['Tìm giao điểm với hai trục, được tam giác vuông tại O.','*'],'t10j-19-alt':['*'],'t10p-19-bis':['Trung trực đi qua trung điểm và vuông góc với AB.','*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

@@ -1,0 +1,48 @@
+/* Bài học: Toán 10, Bài 21. Đường tròn trong mặt phẳng toạ độ. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,y,a,b,c,m,am,f,can,mu,v,sub}=require('./ki-hieu.js'),{doThi}=require('./hinh.js');
+const A=i('A'),B=i('B'),M=i('M'),I_=i('I'),R=i('R'),x0=x+sub(0),y0=y+sub(0),Cc=`(${i('C')})`;
+module.exports={
+  mon:'toan',lop:10,bai:21,ch:7,
+  moTa:'Phương trình đường tròn theo tâm và bán kính, dạng khai triển, điều kiện để là đường tròn và phương trình tiếp tuyến tại một điểm.',
+  mucTieu:['Đọc được tâm, bán kính từ hai dạng phương trình.','Viết được phương trình đường tròn khi biết đủ dữ kiện.','Viết được phương trình tiếp tuyến tại một điểm của đường tròn.'],
+  lyThuyet:[
+    {t:'Phương trình đường tròn',
+     h:`<p>Đường tròn tâm ${I_}(${a}; ${b}), bán kính ${R}:</p><p style="text-align:center;font-size:1.1em">(${x} ${am} ${a})² + (${y} ${am} ${b})² = ${mu(R)}</p><p>Ví dụ (${x} ${am} 2)² + (${y} + 1)² = 9 có tâm (2; ${am}1), bán kính 3. Tâm là các số làm mỗi ngoặc bằng 0.</p>`,
+     saiHay:`Đọc bán kính là 9. Vế phải là ${mu(R)} nên phải lấy căn.`,
+     hoi:{q:`(${x} + 3)² + ${mu(y)} = 5 có tâm và bán kính là`,o:[`(${am}3; 0) và ${can(5)}`,`(3; 0) và ${can(5)}`,`(${am}3; 0) và 5`,`(${am}3; 1) và ${can(5)}`],d:0,g:'x + 3 = 0 khi x = −3, y = 0. R = √5.'}},
+    {t:'Dạng khai triển',
+     h:`<p>${mu(x)} + ${mu(y)} ${am} 2${a}${x} ${am} 2${b}${y} + ${c} = 0 là phương trình đường tròn khi <b>${mu(a)} + ${mu(b)} ${am} ${c} &gt; 0</b>. Khi đó tâm (${a}; ${b}), ${R} = ${can(`${mu(a)} + ${mu(b)} ${am} ${c}`)}.</p><p>Cách tìm tâm: lấy hệ số của ${x}, của ${y} chia cho ${am}2.</p><p>Ví dụ ${mu(x)} + ${mu(y)} ${am} 4${x} + 6${y} ${am} 3 = 0: tâm (2; ${am}3), ${R} = ${can(`4 + 9 + 3`)} = 4.</p>`,
+     saiHay:`Hệ số của ${mu(x)} và ${mu(y)} phải bằng nhau. ${mu(x)} + 2${mu(y)} ${am} 4${x} = 0 không phải đường tròn.`,
+     hoi:{q:`${mu(x)} + ${mu(y)} + 2${x} ${am} 8${y} + 1 = 0 có bán kính`,o:['1','4',can(18),'16'],d:1,g:'Tâm (−1; 4), R² = 1 + 16 − 1 = 16, R = 4.'}},
+    {t:'Viết phương trình đường tròn',
+     h:`<p>Luôn đi tìm tâm và bán kính:</p><ul><li>Biết tâm ${I_} và một điểm ${A}: ${R} = ${I_}${A}.</li><li>Biết đường kính ${A}${B}: tâm là trung điểm ${A}${B}, ${R} = ${f(A+B,2)}.</li><li>Biết tâm và đường thẳng tiếp xúc: ${R} bằng khoảng cách từ tâm đến đường thẳng.</li><li>Đi qua ba điểm: tâm cách đều ba điểm, giải hệ ${I_}${A} = ${I_}${B}, ${I_}${A} = ${I_}${i('C')}.</li></ul>`,
+     hoi:{q:`Đường tròn tâm ${i('O')} tiếp xúc với 3${x} + 4${y} ${am} 10 = 0 có bán kính`,o:['10','5','2',can(10)],d:2,g:'R = d(O, Δ) = 10 : 5 = 2.'}},
+    {t:'Tiếp tuyến tại một điểm thuộc đường tròn',
+     h:`<p>Tiếp tuyến của ${Cc} tại ${M} vuông góc với bán kính ${I_}${M}, nên nhận ${v('IM')} làm <b>vectơ pháp tuyến</b> và đi qua ${M}.</p><p>Ví dụ (${x} ${am} 1)² + (${y} ${am} 1)² = 5, ${M}(3; 2): ${v('IM')} = (2; 1), tiếp tuyến 2(${x} ${am} 3) + (${y} ${am} 2) = 0, tức là 2${x} + ${y} ${am} 8 = 0.</p>`,
+     hinh:doThi('Tiếp tuyến tại M(3; 2) của đường tròn tâm I(1; 1)',{x:[-2,5],y:[-2,5],u:32,tron:[[1,1,Math.sqrt(5),'muted']],ham:[[t=>8-2*t,1.5,5]],vec:[[1,1,3,2,'ok']],diem:[[1,1,'I',-10,10],[3,2,'M',14,-4]],vx:[1,3],vy:[2]}),
+     saiHay:`Cho tiếp tuyến đi qua tâm ${I_}. Tiếp tuyến đi qua tiếp điểm ${M}.`,
+     hoi:{q:`Tiếp tuyến của ${mu(x)} + ${mu(y)} = 25 tại ${M}(3; 4) là`,o:[`3${x} + 4${y} = 0`,`3${x} + 4${y} ${am} 25 = 0`,`4${x} ${am} 3${y} = 0`,`3${x} + 4${y} + 25 = 0`],d:1,g:'OM = (3; 4): 3(x − 3) + 4(y − 4) = 0, tức là 3x + 4y − 25 = 0.'}},
+  ],
+  nhoNhanh:[['Tâm (a; b), bán kính R',`(${x} ${am} ${a})² + (${y} ${am} ${b})² = ${mu(R)}`],['Dạng khai triển','Tâm: hệ số chia −2'],['Điều kiện',`${mu(a)} + ${mu(b)} ${am} ${c} &gt; 0`],['Đường kính AB','Tâm là trung điểm AB'],['Tiếp tuyến tại M',`Qua ${M}, pháp tuyến ${v('IM')}`]],
+  dang:[
+    {t:'Tìm tâm, bán kính, điều kiện là đường tròn',ids:['k10-21-center','k10-21-gen','k10-21-is','ds10-21-cir','ds10-21-nb-cir','ds10j-21-gen','t10-21-R','t10-21-m'],
+     nhan:'Đề cho phương trình, hỏi tâm, bán kính, hoặc tìm m để là đường tròn.',
+     cach:['Dạng ngoặc bình phương: đọc thẳng.','Dạng khai triển: chia hệ số x, y cho −2 để có tâm.','Tính a² + b² − c. Dương thì là đường tròn, lấy căn được R.'],
+     vd:{de:`Tìm tâm và bán kính của ${mu(x)} + ${mu(y)} ${am} 6${x} + 2${y} + 5 = 0.`,giai:[`${a} = 3, ${b} = ${am}1, ${c} = 5.`,`${mu(a)} + ${mu(b)} ${am} ${c} = 9 + 1 ${am} 5 = 5 &gt; 0.`,`Tâm (3; ${am}1), ${R} = ${can(5)}.`]},
+     sai:'Cộng c thay vì trừ c khi tính bán kính.'},
+    {t:'Viết phương trình đường tròn',ids:['k10-21-eq','k10j-21-AB','t10j-21-3pts','t10j-21-tanO','h10-21-dk'],
+     nhan:'Đề cho tâm và điểm đi qua, đường kính, ba điểm hoặc đường tiếp xúc.',
+     cach:['Tìm tâm trước, rồi tìm R².','Ba điểm: viết IA² = IB² và IA² = IC², bình phương triệt tiêu, còn hệ bậc nhất.','Viết phương trình, thay một điểm để thử.'],
+     vd:{de:`Viết phương trình đường tròn đường kính ${A}${B} với ${A}(${am}1; 2), ${B}(3; 6).`,giai:[`Tâm ${I_} là trung điểm ${A}${B}: ${I_}(1; 4).`,`${mu(R)} = ${I_}${A}² = 4 + 4 = 8.`,`(${x} ${am} 1)² + (${y} ${am} 4)² = 8.`]},
+     sai:`Lấy ${R} = ${A}${B} khi ${A}${B} là đường kính.`},
+    {t:'Phương trình tiếp tuyến',ids:['k10-21-tan','t10-21-tan'],
+     nhan:'Đề có “tiếp tuyến của đường tròn tại điểm M”.',
+     cach:['Tìm tâm I.','Tính vectơ IM, dùng làm vectơ pháp tuyến.','Viết đường thẳng qua M, thu gọn.'],
+     vd:{de:`Viết phương trình tiếp tuyến của (${x} + 1)² + (${y} ${am} 2)² = 10 tại ${M}(2; 3).`,giai:[`${I_}(${am}1; 2), ${v('IM')} = (3; 1).`,`3(${x} ${am} 2) + (${y} ${am} 3) = 0.`,`3${x} + ${y} ${am} 9 = 0.`]},
+     sai:`Dùng ${v('IM')} làm vectơ chỉ phương. Khi đó ra đường thẳng ${I_}${M}, không phải tiếp tuyến.`},
+  ],
+  giai:{
+    'k10-21-center':['*'],'k10-21-gen':['*'],'k10-21-is':['*'],'k10-21-eq':['*'],'k10j-21-AB':['*'],'k10-21-tan':['*'],'t10-21-R':['*'],'t10-21-m':['*'],'t10-21-tan':['*'],'t10j-21-3pts':['*'],'t10j-21-tanO':['Đường tròn tiếp xúc với AB nên R bằng khoảng cách từ O đến AB.','*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

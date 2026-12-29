@@ -1,0 +1,48 @@
+/* Bài học: Toán 10, Bài 10. Vectơ trong mặt phẳng toạ độ. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,x,y,am,f,can,v,va,vk,m,sub,mu}=require('./ki-hieu.js'),{doThi}=require('./hinh.js');
+const A=i('A'),B=i('B'),C=i('C'),D=i('D'),G=i('G'),M=i('M'),O=i('O'),k=i('k'),xx=s=>x+sub(s),yy=s=>y+sub(s);
+module.exports={
+  mon:'toan',lop:10,bai:10,ch:4,
+  moTa:'Toạ độ của vectơ và của điểm, phép toán theo toạ độ, độ dài, trung điểm, trọng tâm, điều kiện cùng phương, thẳng hàng, hình bình hành.',
+  mucTieu:['Đọc và tính được toạ độ của vectơ, của điểm.','Dùng toạ độ để tính độ dài, trung điểm, trọng tâm.','Dùng toạ độ để xét thẳng hàng, tìm đỉnh hình bình hành.'],
+  lyThuyet:[
+    {t:'Toạ độ của vectơ và của điểm',
+     h:`<p>${va('i')}, ${va('j')} là hai vectơ đơn vị trên ${i('Ox')}, ${i('Oy')}. Nếu ${va('u')} = ${x}${va('i')} + ${y}${va('j')} thì viết ${va('u')} = (${x}; ${y}).</p><p>Toạ độ của điểm ${M} chính là toạ độ của ${v('OM')}.</p><p>Toạ độ của ${v('AB')} lấy <b>điểm cuối trừ điểm đầu</b>: ${v('AB')} = (${xx('B')} ${am} ${xx('A')}; ${yy('B')} ${am} ${yy('A')}).</p>`,
+     hinh:doThi('Vectơ AB với A(−2; 1), B(1; 3)',{x:[-3,3],y:[-1,4],u:38,vec:[[-2,1,1,3]],doan:[[-2,1,1,1,'muted',1],[1,1,1,3,'muted',1]],diem:[[-2,1,'A',-10,12],[1,3,'B',12,-6]],vx:[-2,1],vy:[3],chu:[[-.7,.72,'3'],[1.25,2,'2']]}),
+     saiHay:'Lấy điểm đầu trừ điểm cuối. Khi đó được toạ độ của vectơ BA.',
+     hoi:{q:`${A}(3; ${am}1), ${B}(1; 4). Toạ độ của ${v('AB')} là`,o:['(4; 3)',`(2; ${am}5)`,`(${am}2; 5)`,`(${am}2; 3)`],d:2,g:'(1 − 3; 4 − (−1)) = (−2; 5).'}},
+    {t:'Phép toán theo toạ độ',
+     h:`<p>${va('u')} = (${x}; ${y}), ${va('v')} = (${x}′; ${y}′):</p><ul><li>${va('u')} ± ${va('v')} = (${x} ± ${x}′; ${y} ± ${y}′), ${k}${va('u')} = (${k}${x}; ${k}${y})</li><li>${va('u')} = ${va('v')} khi ${x} = ${x}′ và ${y} = ${y}′</li><li>|${va('u')}| = ${can(`${mu(x)} + ${mu(y)}`)}, ${A}${B} = ${can(`(${xx('B')} ${am} ${xx('A')})² + (${yy('B')} ${am} ${yy('A')})²`)}</li></ul>`,
+     hoi:{q:`${va('u')} = (2; ${am}1), ${va('v')} = (1; 3). 2${va('u')} ${am} ${va('v')} bằng`,o:[`(3; ${am}5)`,'(5; 1)',`(3; 1)`,`(1; ${am}4)`],d:0,g:'2u = (4; −2), trừ (1; 3) được (3; −5).'}},
+    {t:'Trung điểm, trọng tâm, hình bình hành',
+     h:`<ul><li>Trung điểm ${A}${B}: ( ${f(`${xx('A')} + ${xx('B')}`,2)}; ${f(`${yy('A')} + ${yy('B')}`,2)} )</li><li>Trọng tâm tam giác ${A}${B}${C}: ( ${f(`${xx('A')} + ${xx('B')} + ${xx('C')}`,3)}; ${f(`${yy('A')} + ${yy('B')} + ${yy('C')}`,3)} )</li><li>${A}${B}${C}${D} là hình bình hành ⇔ ${v('AB')} = ${v('DC')}, với ${A}, ${B}, ${C} không thẳng hàng.</li></ul>`,
+     saiHay:`Viết điều kiện hình bình hành là ${v('AB')} = ${v('CD')}. Phải đi vòng theo thứ tự đỉnh: ${v('AB')} = ${v('DC')}.`,
+     hoi:{q:`${A}(1; 2), ${B}(4; 0), ${C}(${am}2; 7). Trọng tâm tam giác ${A}${B}${C} là`,o:['(3; 9)','(1; 3)','(1,5; 4,5)','(3; 1)'],d:1,g:'((1 + 4 − 2)/3; (2 + 0 + 7)/3) = (1; 3).'}},
+    {t:'Cùng phương, thẳng hàng',
+     h:`<p>${va('u')} = (${x}; ${y}) và ${va('v')} = (${x}′; ${y}′) với ${va('v')} ≠ ${vk} cùng phương khi có số ${k} để ${x} = ${k}${x}′, ${y} = ${k}${y}′. Tính nhanh: <b>${x}${y}′ ${am} ${x}′${y} = 0</b>.</p><p>${A}, ${B}, ${C} thẳng hàng khi ${v('AB')} và ${v('AC')} cùng phương.</p>`,
+     hoi:{q:`${va('u')} = (4; ${am}6) cùng phương với vectơ nào?`,o:['(2; 3)',`(${am}2; 3)`,'(6; 4)','(4; 6)'],d:1,g:'(4; −6) = −2 · (−2; 3).'}},
+  ],
+  nhoNhanh:[[v('AB'),'Cuối trừ đầu'],['Độ dài',can(`${mu(x)} + ${mu(y)}`)],['Trung điểm','Cộng chia 2'],['Trọng tâm','Cộng chia 3'],['Cùng phương',`${x}${y}′ ${am} ${x}′${y} = 0`],['Hình bình hành',`${v('AB')} = ${v('DC')}`]],
+  dang:[
+    {t:'Tính toạ độ, độ dài, trung điểm, trọng tâm',ids:['k10-10-coord','k10-10-mid','k10-10-ops','k10-10-len','ds10-10-nb-coord','t10i-10-G'],
+     nhan:'Đề cho toạ độ các điểm hoặc vectơ và hỏi một phép tính.',
+     cach:['Ghi công thức trước rồi mới thay số.','Tính riêng hoành độ và tung độ.','Để ý dấu khi trừ số âm.'],
+     vd:{de:`Cho ${A}(2; ${am}3), ${B}(${am}4; 5). Tính ${v('AB')}, độ dài ${A}${B} và toạ độ trung điểm ${A}${B}.`,giai:[`${v('AB')} = (${am}4 ${am} 2; 5 + 3) = (${am}6; 8).`,`${A}${B} = ${can('36 + 64')} = 10.`,`Trung điểm: ( ${f(`2 ${am} 4`,2)}; ${f(`${am}3 + 5`,2)} ) = (${am}1; 1).`]},
+     sai:'Tính trung điểm mà lấy hiệu chia 2.'},
+    {t:'Cùng phương, thẳng hàng',ids:['k10-10-para','k10i-10-col','t10-10-para','h10-10-truc'],
+     nhan:`Đề hỏi ${m} để hai vectơ cùng phương, ba điểm thẳng hàng, hoặc tìm điểm trên trục toạ độ.`,
+     cach:[`Lập hai vectơ rồi dùng ${x}${y}′ ${am} ${x}′${y} = 0.`,`Điểm thuộc ${i('Ox')} có dạng (${x}; 0), thuộc ${i('Oy')} có dạng (0; ${y}).`],
+     vd:{de:`Tìm ${m} để ${A}(1; 2), ${B}(3; 5), ${C}(${m}; 11) thẳng hàng.`,giai:[`${v('AB')} = (2; 3), ${v('AC')} = (${m} ${am} 1; 9).`,`Cùng phương: 2 · 9 ${am} 3(${m} ${am} 1) = 0.`,`${m} ${am} 1 = 6, ${m} = 7.`]},
+     sai:'Nhân nhầm: hoành độ vectơ này phải nhân với tung độ vectơ kia.'},
+    {t:'Hình bình hành và bài toán chuyển động',ids:['k10-10-pgram','ds10-10-coord','ds10i-10-tri','t10i-10-move'],
+     nhan:`Tìm đỉnh thứ tư của hình bình hành, hoặc vị trí của vật sau một thời gian.`,
+     cach:[`Gọi ${D}(${x}; ${y}), viết ${v('AB')} = ${v('DC')} rồi so từng toạ độ.`,`Chuyển động thẳng đều với vận tốc ${va('v')} sau ${i('t')} giờ: ${v('AB')} = ${i('t')}${va('v')}.`],
+     vd:{de:`Cho ${A}(1; 1), ${B}(4; 2), ${C}(5; 6). Tìm ${D} để ${A}${B}${C}${D} là hình bình hành.`,giai:[`${v('AB')} = (3; 1), ${v('DC')} = (5 ${am} ${x}; 6 ${am} ${y}).`,`5 ${am} ${x} = 3 và 6 ${am} ${y} = 1, nên ${D}(2; 5).`,`Kiểm tra: ${A}, ${B}, ${C} không thẳng hàng vì ${v('AC')} = (4; 5) không cùng phương với (3; 1).`]},
+     sai:'Đọc sai thứ tự đỉnh nên ra điểm D của hình bình hành khác.'},
+  ],
+  giai:{
+    'k10-10-coord':['Biết hai điểm thì lấy toạ độ điểm cuối trừ điểm đầu. Biết cách viết theo i, j thì đọc hai hệ số.','*'],'k10-10-mid':['*'],'k10-10-ops':['Nhân từng toạ độ rồi cộng.','*'],'k10-10-len':['*'],'t10i-10-G':['Cộng ba hoành độ, ba tung độ rồi chia 3.','*'],
+    'k10-10-para':['*'],'t10-10-para':['*'],'k10i-10-col':['*'],'k10-10-pgram':['*'],'t10i-10-move':['Quãng đường đi được sau t giờ ứng với vectơ tv.','*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

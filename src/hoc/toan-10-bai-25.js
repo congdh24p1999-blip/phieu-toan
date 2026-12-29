@@ -1,0 +1,45 @@
+/* Bài học: Toán 10, Bài 25. Nhị thức Newton. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,a,b,am,f,mu,can,sub}=require('./ki-hieu.js'),{bang}=require('./hinh.js');
+const n=i('n'),k=i('k'),C=(a,b)=>`C<span class="ss"><sup>${a}</sup><sub>${b}</sub></span>`,ab=n=>`(${a} + ${b})<sup>${n}</sup>`;
+module.exports={
+  mon:'toan',lop:10,bai:25,ch:8,
+  moTa:'Khai triển nhị thức Newton với số mũ 4 và 5, tìm hệ số của một luỹ thừa, số hạng không chứa x, tổng các hệ số.',
+  mucTieu:['Khai triển được (a + b)⁴, (a + b)⁵.','Tìm được hệ số, số hạng theo yêu cầu.','Dùng được khai triển để tính nhanh, tính gần đúng.'],
+  lyThuyet:[
+    {t:'Công thức khai triển',
+     h:`<p style="text-align:center">${ab(4)} = ${mu(a,4)} + 4${mu(a,3)}${b} + 6${mu(a)}${mu(b)} + 4${a}${mu(b,3)} + ${mu(b,4)}</p><p style="text-align:center">${ab(5)} = ${mu(a,5)} + 5${mu(a,4)}${b} + 10${mu(a,3)}${mu(b)} + 10${mu(a)}${mu(b,3)} + 5${a}${mu(b,4)} + ${mu(b,5)}</p><ul><li>${ab(4)} có 5 số hạng, ${ab(5)} có 6 số hạng.</li><li>Số mũ của ${a} giảm dần, số mũ của ${b} tăng dần, tổng hai số mũ luôn bằng số mũ của nhị thức.</li></ul>`,
+     hoi:{q:`Khai triển (${x} + 2)<sup>5</sup> có bao nhiêu số hạng?`,o:['4','5','6','10'],d:2,g:'n = 5 thì có n + 1 = 6 số hạng.'}},
+    {t:'Hệ số là các số tổ hợp',
+     h:`<p>Các hệ số của ${ab(4)} là ${C(0,4)}, ${C(1,4)}, ${C(2,4)}, ${C(3,4)}, ${C(4,4)}. Tam giác Pascal cho nhanh các số này: mỗi số bằng tổng hai số phía trên nó.</p>`+bang(['Số mũ','Hệ số'],[['2','1 &nbsp; 2 &nbsp; 1'],['3','1 &nbsp; 3 &nbsp; 3 &nbsp; 1'],['4','1 &nbsp; 4 &nbsp; 6 &nbsp; 4 &nbsp; 1'],['5','1 &nbsp; 5 &nbsp; 10 &nbsp; 10 &nbsp; 5 &nbsp; 1']]),
+     hoi:{q:`Hệ số của ${mu(a,3)}${mu(b)} trong ${ab(5)} là`,o:['5','6','10','20'],d:2,g:'C(2,5) = 10.'}},
+    {t:'Số hạng tổng quát',
+     h:`<p>Mỗi số hạng của (${i('A')} + ${i('B')})<sup>${n}</sup> có dạng</p><p style="text-align:center;font-size:1.1em">${C(k,n)} ${mu(i('A'),`${n} ${am} ${k}`)} ${mu(i('B'),k)}, &nbsp; ${k} = 0; 1; …; ${n}</p><p>${i('A')}, ${i('B')} là <b>cả cụm</b> trong ngoặc, gồm cả hệ số và dấu.</p><p>Ví dụ (2${x} ${am} 3)<sup>4</sup>: ${i('A')} = 2${x}, ${i('B')} = ${am}3. Số hạng chứa ${mu(x)} ứng với ${k} = 2: 6 · (2${x})² · (${am}3)² = 6 · 4 · 9${mu(x)} = 216${mu(x)}.</p>`,
+     saiHay:`Viết (2${x})² = 2${mu(x)}. Phải luỹ thừa cả số 2.`,
+     hoi:{q:`Số hạng chứa ${x} trong (${x} ${am} 2)<sup>4</sup> là`,o:[`32${x}`,`${am}32${x}`,`${am}8${x}`,`8${x}`],d:1,g:'4 · x · (−2)³ = −32x.'}},
+    {t:'Tổng các hệ số, tính nhanh',
+     h:`<ul><li>Tổng tất cả các hệ số của đa thức bằng giá trị tại <b>${x} = 1</b>. Tổng các hệ số của (2${x} ${am} 3)<sup>4</sup> là (${am}1)<sup>4</sup> = 1.</li><li>Cộng ${ab(n)} với (${a} ${am} ${b})<sup>${n}</sup> thì các số hạng có ${b} mũ lẻ triệt tiêu.</li><li>Tính gần đúng: 1,01<sup>5</sup> ≈ 1 + 5 · 0,01 = 1,05.</li></ul>`,
+     hoi:{q:`Tổng các hệ số trong khai triển (3${x} ${am} 1)<sup>5</sup> bằng`,o:['32','1 024','−32','243'],d:0,g:'Thay x = 1: 2⁵ = 32.'}},
+  ],
+  nhoNhanh:[['Mũ 4','1; 4; 6; 4; 1'],['Mũ 5','1; 5; 10; 10; 5; 1'],['Số hạng',`${C(k,n)} ${mu(i('A'),`${n} ${am} ${k}`)} ${mu(i('B'),k)}`],['Số số hạng',`${n} + 1`],['Tổng hệ số',`Thay ${x} = 1`],['Dấu trừ',`${i('B')} gồm cả dấu`]],
+  dang:[
+    {t:'Khai triển, nhận biết số hạng',ids:['k10-25-exp','k10j-25-terms','ds10-25-nb-newton','t10j-25-kth'],
+     nhan:'Đề yêu cầu khai triển, hỏi số hạng thứ mấy.',
+     cach:['Ghi dãy hệ số 1; 4; 6; 4; 1 hoặc 1; 5; 10; 10; 5; 1.','Viết luỹ thừa của A giảm, của B tăng.','Số hạng thứ m ứng với k = m − 1.'],
+     vd:{de:`Khai triển (${x} ${am} 3)<sup>4</sup>.`,giai:[`${mu(x,4)} + 4${mu(x,3)}(${am}3) + 6${mu(x)}(${am}3)² + 4${x}(${am}3)³ + (${am}3)⁴.`,`= ${mu(x,4)} ${am} 12${mu(x,3)} + 54${mu(x)} ${am} 108${x} + 81.`]},
+     sai:'Đếm số hạng thứ 4 thành k = 4. Số hạng đầu ứng với k = 0.'},
+    {t:'Tìm hệ số, số hạng không chứa x',ids:['k10-25-coef','k10-25-const','k10j-25-xy','t10-25-coef','t10-25-const','ds10-25-newton','ds10n5-25-binom'],
+     nhan:`Đề hỏi hệ số của ${mu(x)}, ${mu(x,3)}, hoặc số hạng không chứa ${x}.`,
+     cach:['Xác định A, B gồm cả hệ số và dấu.','Viết số hạng tổng quát, gom số mũ của x.','Cho số mũ bằng yêu cầu để tìm k (không chứa x thì mũ bằng 0), rồi thay k tính.'],
+     vd:{de:`Tìm hệ số của ${mu(x,3)} trong khai triển (3${x} ${am} 2)<sup>5</sup>.`,giai:[`Số hạng chứa ${mu(x,3)} ứng với ${k} = 2: ${C(2,5)}(3${x})³(${am}2)².`,`= 10 · 27 · 4${mu(x,3)}.`,'Hệ số bằng 1 080.']},
+     sai:'Trả lời hệ số kèm cả x³, hoặc trả lời số tổ hợp 10 mà quên nhân 27 · 4.'},
+    {t:'Tổng các hệ số, tính giá trị',ids:['k10-25-sum','ds10j-25-cmp','t10j-25-surd'],
+     nhan:'Đề hỏi tổng các hệ số, tính tổng hai luỹ thừa có căn.',
+     cach:['Tổng hệ số: thay x = 1.','Có căn: khai triển cả hai rồi cộng, phần chứa căn mũ lẻ mất đi.'],
+     vd:{de:`Tính (1 + ${can(3)})<sup>4</sup> + (1 ${am} ${can(3)})<sup>4</sup>.`,giai:[`Các số hạng chứa ${can(3)} mũ lẻ triệt tiêu, còn 2(1 + 6 · 3 + 9).`,'= 2 · 28 = 56.']},
+     sai:'Thay x = 0 để tính tổng hệ số. Khi đó chỉ được hệ số tự do.'},
+  ],
+  giai:{
+    'k10-25-exp':['*'],'k10j-25-terms':['*'],'t10j-25-kth':['*'],'k10-25-coef':['*'],'k10-25-const':['*'],'k10j-25-xy':['*'],'t10-25-coef':['Viết số hạng chứa luỹ thừa cần tìm rồi tính hệ số.','*'],'t10-25-const':['Viết số hạng tổng quát, cho số mũ của x bằng 0.','*'],'k10-25-sum':['*'],'t10j-25-surd':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};
