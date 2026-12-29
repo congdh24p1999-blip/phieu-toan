@@ -23,36 +23,51 @@
 }
 /* Trang bài học: dùng màu, chữ của head.html (đoạn :root lấy từ đó) */
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:70px;scroll-behavior:smooth}
+/* phần đứng yên: thanh trên (--dau) và cột trái; chỉ nội dung bài cuộn. Chừa sẵn chỗ cho thanh cuộn để đổi phần dài, ngắn không xê dịch */
+:root{--dau:60px}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}.lt,.cau{scroll-margin-top:calc(var(--dau) + 16px)}.phan,.dg{scroll-margin-top:400px}   /* mở link có #ly, #dg… thì trình duyệt vẫn ở đầu trang */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-body);overflow-x:clip}
 a{color:var(--accent)}h1,h2,h3,p,ul,ol{margin:0}
 h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance}
 i{font-family:"Times New Roman",Times,serif;font-size:1.08em}sup{line-height:0;font-size:.72em}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dau{display:flex;align-items:center;gap:14px;max-width:1160px;margin:0 auto;padding:14px 20px}
-.dau a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink)}
+.tren{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.dau{display:flex;align-items:center;gap:14px;max-width:1180px;height:var(--dau);margin:0 auto;padding:0 20px}
+.dau a.ten,.dau a.ve{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink)}
 .dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
-.khung{max-width:1160px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px}
-.muc{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:.92rem;line-height:1.4;padding-right:6px}
-.muc h2{font-size:1.15rem;margin-bottom:8px}
-.muc details{border-top:1px solid var(--line)}.muc summary{padding:11px 0;font-weight:600;cursor:pointer}
-.muc ol{list-style:none;padding:0 0 10px}.muc li{padding:7px 10px;border-radius:8px;color:var(--muted)}
-.muc li[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.muc a{color:inherit;text-decoration:none}.muc li a{display:block;margin:-7px -10px;padding:7px 10px;border-radius:8px;color:var(--ink)}.muc a:hover{text-decoration:underline}
+.dau.bai{display:grid;grid-template-columns:272px minmax(0,1fr);gap:48px}
+.khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:272px minmax(0,1fr);gap:48px}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0 -12px;padding:22px 12px;font-size:.93rem;line-height:1.4}
+.ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
+.ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ben ol a{display:block;padding:8px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
+.ben .chua{padding:8px 10px;color:var(--muted)}
+.ben [aria-current]{background:var(--accent-soft)!important;color:var(--accent)!important;font-weight:600}
+.muc .het{display:inline-block;padding:8px 10px;font-weight:500}
+.trong{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+.trong li a{display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}
+.trong b{display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border-radius:50%;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;line-height:1}
+.trong [aria-current] b{border-color:var(--accent)}
+.trong .xong b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.trong .lam b{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.trong .lech b{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.trong ol[data-cho=tu]{grid-template-columns:repeat(4,1fr);gap:6px}.trong ol[data-cho=tu] a{grid-template-columns:minmax(0,1fr);justify-items:center;padding:7px 0}.trong ol[data-cho=tu] b{width:32px;height:32px;margin:0;font-size:.92rem}.trong ol[data-cho=tu] span{display:none}
+#tuDem{color:var(--muted);margin-top:10px}
 .mucnut{display:none}
-main{max-width:780px}.mo h1{font-size:clamp(1.9rem,5vw,2.9rem)}
+main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9rem)}
 .mo .cap{color:var(--muted);margin-bottom:6px}
 .mo ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:7px}
 .mo li{padding-left:24px;position:relative}.mo li::before{content:"";position:absolute;left:3px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--fill)}
-.buoc{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);margin:22px 0 0;padding:8px 0;border-bottom:1px solid var(--line)}
-.buoc a{display:grid;place-items:center;min-height:44px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;text-align:center;line-height:1.2}
-.buoc a[aria-current]{background:var(--accent-soft);color:var(--accent)}
-.buoc a.xong::after{content:"đã xong";display:block;font-size:.75rem;font-weight:500;color:var(--ok)}
-.phan{padding-top:40px}.phan>h2{font-size:1.75rem;margin-bottom:6px}.phan>.dan{color:var(--muted);margin-bottom:18px}
+.buoc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:800px;height:100%}
+.buoc a{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);text-decoration:none;font-weight:600;text-align:center;line-height:1.2}
+.buoc a:hover{color:var(--ink)}.buoc a[aria-current]{color:var(--accent)}
+.buoc a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+.buoc a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.buoc a.xong::before{background:var(--ok);border-color:var(--ok)}
+.phan>h2,.dg>h2{font-size:1.75rem;margin-bottom:6px}.phan>.dan{color:var(--muted);margin-bottom:18px}.mo+h2{margin-top:36px;font-size:1.45rem}
+.tiep{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.tiep a{display:inline-flex;align-items:center;text-decoration:none}.tiep a:only-child{margin-left:auto}
 .lt{padding:22px 0;border-top:1px solid var(--line)}.lt:first-of-type{border-top:0;padding-top:4px}
 .lt h3{font-size:1.2rem;line-height:1.35;margin-bottom:8px}.lt p+p,.lt ul,.lt ul+p,.lt .cuon,.lt .cuon+p{margin-top:10px}.lt ul{padding-left:20px}
-.cuon{overflow-x:auto}.gt{border-collapse:collapse;text-align:center;background:var(--surface)}.gt td,.gt th{border:1px solid var(--line);padding:7px 17px}
+.cuon{overflow-x:auto}.gt{border-collapse:collapse;text-align:center;background:var(--surface)}.gt tr>:first-child{white-space:nowrap}.gt td,.gt th{border:1px solid var(--line);padding:7px 17px}
 .sai{margin-top:14px;padding:11px 14px;border-radius:var(--radius);background:var(--warn-bg);color:var(--warn-ink)}
 .hoi{margin-top:16px;padding:14px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
 .hoi .da{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -65,17 +80,13 @@ main{max-width:780px}.mo h1{font-size:clamp(1.9rem,5vw,2.9rem)}
 .nho{margin-top:14px;border-collapse:collapse;width:100%;background:var(--surface);border-radius:var(--radius);overflow:hidden}
 .nho th,.nho td{padding:11px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}.nho tr:first-child>*{border-top:0}.nho th{width:32%;white-space:nowrap}
 .mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.mp svg{width:100%;height:auto;display:block;touch-action:pan-y}.mp .dk{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.mp svg{align-self:center;width:100%;max-width:max(250px,calc((100vh - var(--dau) - 150px)*.814));margin:0 auto;height:auto;display:block;touch-action:pan-y}.mp .dk{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .mp label{display:grid;gap:2px;font-weight:600}.mp label output{color:var(--accent)}.mp input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
 .mp .tinh{font-size:1.02rem}.mp .tt{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
 .mp .tt ol{padding-left:20px;margin:6px 0 10px}.mp .tt li{padding:3px 0}.mp .tt li.ok{color:var(--ok);font-weight:600}
-.dg{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:12px}
-.dg>summary{list-style:none;display:flex;gap:10px 14px;align-items:center;padding:15px 18px;cursor:pointer;font-weight:600;font-size:1.05rem;line-height:1.35}
-.dg>summary::-webkit-details-marker{display:none}.dg>summary>span:first-child{flex:1}
-.dg>summary::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}.dg[open]>summary::after{transform:rotate(-135deg)}
-.mucdo{font-size:.85rem;font-weight:500;color:var(--muted);white-space:nowrap}
-.dg .ruot{padding:0 18px 18px;display:grid;gap:16px}.dg h4{margin:0 0 4px;font-size:1rem}.dg ol{padding-left:22px}.dg ol li+li{margin-top:5px}
-.vd{border-top:1px solid var(--line);padding-top:14px}.vd .bg{margin:10px 0 0;list-style:none;padding:0;display:grid;gap:8px}
+.mucdo{color:var(--muted);margin-bottom:20px}
+.dg .ruot{display:grid;gap:20px}.dg h3{margin:0 0 4px;font-size:1.1rem;line-height:1.35}.dg ol{padding-left:22px}.dg ol li+li{margin-top:5px}
+.vd{padding:16px 18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.vd .bg{margin:10px 0 0;list-style:none;padding:0;display:grid;gap:8px}
 .vd .bg li{margin:0;padding:9px 13px;background:var(--bg);border-radius:9px}
 .nut{min-height:46px;padding:9px 20px;border-radius:var(--radius);border:0;background:var(--fill);color:var(--on-fill);font-weight:700}
 .nut.phu{background:none;border:1.5px solid var(--accent);color:var(--accent)}.nut:hover{filter:brightness(1.05)}.hang{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -102,20 +113,26 @@ main{max-width:780px}.mo h1{font-size:clamp(1.9rem,5vw,2.9rem)}
 .diem ul{list-style:none;padding:0;display:grid;gap:3px}.diem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;line-height:1.4;padding:4px 0}
 .nho-chu{font-size:.9rem;color:var(--muted);margin-top:12px}
 sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}.lt>ol li+li{margin-top:5px}.lt>ol+p{margin-top:10px}.rt,.lien{white-space:nowrap}
-.buoc:not(:has([href="#mp"])){grid-template-columns:repeat(3,1fr)}
 .ke{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
 .ke a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}.ke a:hover{border-color:var(--accent)}.ke span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
 /* trang mục lục của lớp */
-.ml{max-width:820px;margin:0 auto;padding:10px 20px 70px}.ml h1{font-size:clamp(1.8rem,5vw,2.6rem)}.ml .dan{color:var(--muted);margin:12px 0 22px;max-width:62ch}
-.ml details{border-top:1px solid var(--line)}.ml summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:600;font-size:1.08rem;cursor:pointer;list-style:none}.ml summary::-webkit-details-marker{display:none}.ml summary span{font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.ml{max-width:820px;margin:0 auto;padding:30px 20px 70px}.ml h1{font-size:clamp(1.8rem,5vw,2.6rem)}.ml .dan{color:var(--muted);margin:12px 0 22px;max-width:62ch}
+.ml details{border-top:1px solid var(--line)}.ml summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:600;font-size:1.08rem;cursor:pointer;list-style:none}.ml summary::-webkit-details-marker{display:none}.ml summary span{flex:none;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .ml ol{list-style:none;padding:0 0 16px;display:grid;gap:8px}.ml .chua{padding:6px 16px;color:var(--muted)}
 .ml .bai{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none}.ml .bai:hover{border-color:var(--accent)}.ml .bai b{font-weight:600}.ml .bai .tt{font-size:.9rem;color:var(--muted)}.ml .bai.xong .tt{color:var(--ok);font-weight:600}
 /* tiếp: phân số, góc, vectơ lấy từ head.html */
-@media(max-width:900px){.khung{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px 60px}.dau{padding:10px 16px}
-  .muc{position:static;max-height:none;padding:0}.muc:not(.mo-ra)>:not(.mucnut){display:none}.mucnut{display:block;width:100%;min-height:44px;margin-bottom:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-weight:600}.muc.mo-ra{margin-bottom:22px}}
-@media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.88rem}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.dg>summary{flex-wrap:wrap}.dg>summary>span:first-child{flex:1 1 75%}.mucdo{order:3;flex-basis:100%}
+@media(max-width:900px){:root{--dau:98px}.hub{--dau:56px}.lt,.cau{scroll-margin-top:calc(var(--dau) + 62px)}.dau{padding:0 16px}
+  .dau.bai{display:block;padding:0}.dau.bai .ten{display:none}.buoc{height:46px;max-width:none;padding:0 8px;gap:0}
+  .mucnut{display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:0 16px;border:0;background:none;font-weight:600;text-align:left}.mucnut span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mucnut::after{content:"Đổi bài";flex:none;font-size:.88rem;font-weight:600;color:var(--accent)}.mucnut[aria-expanded=true]::after{content:"Đóng"}
+  .khung{display:block;padding:0 16px}.ben{display:contents}main{padding:20px 0 70px}
+  .muc{display:none;position:fixed;z-index:9;top:calc(var(--dau) + 1px);left:0;right:0;max-height:calc(100dvh - var(--dau) - 1px);overflow:auto;overscroll-behavior:contain;padding:16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgb(0 0 0/.16);line-height:1.4}.muc.mo-ra{display:block}.muc ol a{padding:11px 10px}
+  .trong{position:sticky;z-index:4;top:calc(var(--dau) + 1px);margin:0 -16px;padding:4px 12px;border-top:0;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:8px}
+  .trong h2{margin:0;flex:none;font-size:.88rem;color:var(--muted);font-family:var(--font-body)}.trong ol,.trong ol[data-cho=tu]{list-style:none;margin:0;padding:0;flex:1;display:flex;gap:0}.trong li{flex:1;max-width:52px}.trong li a,.trong ol[data-cho=tu] a{display:grid!important;grid-template-columns:minmax(0,1fr);place-items:center;height:44px;padding:0;background:none!important;text-decoration:none;color:var(--ink)}.trong li span{display:none}
+  .trong b,.trong ol[data-cho=tu] b{width:30px;height:30px;margin:0;font-size:.9rem}.trong [aria-current] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}.ben .trong [aria-current]{background:none!important}#tuDem{margin:0;font-size:.88rem;white-space:nowrap}#tuDem span{display:none}}
+@media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.9rem;gap:5px}.buoc a::before{width:7px;height:7px}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.mp svg{max-width:max(250px,calc((100vh - var(--dau) - 330px)*.814))}
   .cau{padding:14px}.haip{gap:8px}.diem{grid-template-columns:minmax(0,1fr)}.nho th{white-space:normal}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nhac{align-self:center}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .figure{text-align:center;margin:5px 0}
 .hw{position:relative;display:inline-block;white-space:nowrap;padding-top:.12em;line-height:1.15}
@@ -142,54 +159,58 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
-<header class="dau"><a href="../../">Xưởng đề Toán</a><a class="ve" href="../../?tuluyen=1">Tự luyện</a></header>
+<header class="tren"><div class="dau bai"><a class="ten" href="../../">Xưởng đề Toán</a><button type="button" class="mucnut" aria-expanded="false"><span>Bài 19. Phương trình bậc hai một ẩn</span></button>
+<nav class="buoc" aria-label="Các phần của bài"><a href="#ly">Lý thuyết</a><a href="#mp">Mô phỏng</a><a href="#dg">Dạng bài</a><a href="#tu">Tự luyện</a></nav></div></header>
 <div class="khung">
-<nav class="muc" aria-label="Mục lục Toán 9"><button type="button" class="mucnut" aria-expanded="false">Mục lục Toán 9</button><h2><a href="./">Toán 9</a></h2>
-<details><summary>Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn</summary><ol><li>Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn</li><li>Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn</li><li>Bài 3. Giải bài toán bằng cách lập hệ phương trình</li></ol></details><details><summary>Chương II. Phương trình và bất phương trình bậc nhất một ẩn</summary><ol><li>Bài 4. Phương trình quy về phương trình bậc nhất một ẩn</li><li>Bài 5. Bất đẳng thức và tính chất</li><li>Bài 6. Bất phương trình bậc nhất một ẩn</li></ol></details><details><summary>Chương III. Căn bậc hai và căn bậc ba</summary><ol><li>Bài 7. Căn bậc hai và căn thức bậc hai</li><li>Bài 8. Khai căn bậc hai với phép nhân và phép chia</li><li>Bài 9. Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai</li><li>Bài 10. Căn bậc ba và căn thức bậc ba</li></ol></details><details><summary>Chương IV. Hệ thức lượng trong tam giác vuông</summary><ol><li>Bài 11. Tỉ số lượng giác của góc nhọn</li><li>Bài 12. Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng</li></ol></details><details><summary>Chương V. Đường tròn</summary><ol><li>Bài 13. Mở đầu về đường tròn</li><li>Bài 14. Cung và dây của một đường tròn</li><li>Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên</li><li>Bài 16. Vị trí tương đối của đường thẳng và đường tròn</li><li>Bài 17. Vị trí tương đối của hai đường tròn</li></ol></details><details open><summary>Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn</summary><ol><li><a href="bai-18.html">Bài 18. Hàm số y = ax² (a ≠ 0)</a></li><li aria-current="page">Bài 19. Phương trình bậc hai một ẩn</li><li><a href="bai-20.html">Bài 20. Định lí Viète và ứng dụng</a></li><li><a href="bai-21.html">Bài 21. Giải bài toán bằng cách lập phương trình</a></li></ol></details><details><summary>Chương VII. Tần số và tần số tương đối</summary><ol><li>Bài 22. Bảng tần số và biểu đồ tần số</li><li>Bài 23. Bảng tần số tương đối và biểu đồ tần số tương đối</li><li>Bài 24. Bảng tần số, tần số tương đối ghép nhóm và biểu đồ</li></ol></details><details><summary>Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản</summary><ol><li>Bài 25. Phép thử ngẫu nhiên và không gian mẫu</li><li>Bài 26. Xác suất của biến cố liên quan tới phép thử</li></ol></details><details><summary>Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp</summary><ol><li>Bài 27. Góc nội tiếp</li><li>Bài 28. Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác</li><li>Bài 29. Tứ giác nội tiếp</li><li>Bài 30. Đa giác đều</li></ol></details><details><summary>Chương X. Một số hình khối trong thực tiễn</summary><ol><li>Bài 31. Hình trụ và hình nón</li><li>Bài 32. Hình cầu</li></ol></details></nav>
+<div class="ben"><nav class="muc" aria-label="Các bài trong chương"><h2>Toán 9 · Chương VI</h2><ol><li><a href="bai-18.html">Bài 18. Hàm số y = ax² (a ≠ 0)</a></li><li><a href="bai-19.html" aria-current="page">Bài 19. Phương trình bậc hai một ẩn</a></li><li><a href="bai-20.html">Bài 20. Định lí Viète và ứng dụng</a></li><li><a href="bai-21.html">Bài 21. Giải bài toán bằng cách lập phương trình</a></li></ol><a class="het" href="./">Tất cả các chương</a></nav>
+<nav class="trong" aria-label="Trong phần đang xem"><h2></h2><ol data-cho="ly"><li><a href="#ly0" aria-label="Phương trình bậc hai một ẩn"><b>1</b><span>Phương trình bậc hai một ẩn</span></a></li><li><a href="#ly1" aria-label="Hai trường hợp giải nhanh: thiếu b hoặc thiếu c"><b>2</b><span>Hai trường hợp giải nhanh: thiếu <i>b</i> hoặc thiếu <i>c</i></span></a></li><li><a href="#ly2" aria-label="Công thức nghiệm"><b>3</b><span>Công thức nghiệm</span></a></li><li><a href="#ly3" aria-label="Công thức nghiệm thu gọn, khi b chẵn"><b>4</b><span>Công thức nghiệm thu gọn, khi <i>b</i> chẵn</span></a></li><li><a href="#ly4" aria-label="Nhớ nhanh trước khi kiểm tra"><b>5</b><span>Nhớ nhanh trước khi kiểm tra</span></a></li></ol><ol data-cho="dg"><li><a href="#dg0" aria-label="Nhận dạng phương trình, xác định hệ số"><b>1</b><span>Nhận dạng phương trình, xác định hệ số</span></a></li><li><a href="#dg1" aria-label="Tính Δ, Δ′ và xét số nghiệm"><b>2</b><span>Tính Δ, Δ′ và xét số nghiệm</span></a></li><li><a href="#dg2" aria-label="Giải phương trình bậc hai"><b>3</b><span>Giải phương trình bậc hai</span></a></li><li><a href="#dg3" aria-label="Giao điểm của parabol và đường thẳng"><b>4</b><span>Giao điểm của parabol và đường thẳng</span></a></li><li><a href="#dg4" aria-label="Bài toán thực tế dẫn đến phương trình bậc hai"><b>5</b><span>Bài toán thực tế dẫn đến phương trình bậc hai</span></a></li></ol><ol data-cho="tu"></ol><p id="tuDem"></p></nav></div>
 <main>
-<div class="mo" id="mo"><p class="cap">Toán 9 · Chương VI · Bài 19</p><h1>Phương trình bậc hai một ẩn</h1><ul><li>Nhận ra phương trình bậc hai và đọc đúng hệ số <i>a</i>, <i>b</i>, <i>c</i>.</li><li>Tính Δ hoặc Δ′ để biết phương trình có mấy nghiệm, rồi giải.</li><li>Tìm giao điểm của parabol với đường thẳng, giải bài toán thực tế dẫn đến phương trình bậc hai.</li></ul></div>
-<nav class="buoc" aria-label="Các phần của bài"><a href="#ly">Lý thuyết</a><a href="#mp">Mô phỏng</a><a href="#dg">Dạng bài</a><a href="#tu">Tự luyện</a></nav>
-<section class="phan" id="ly"><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
-<div class="lt"><h3>Phương trình bậc hai một ẩn</h3><p>Là phương trình có dạng <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0, trong đó <i>a</i>, <i>b</i>, <i>c</i> là các số đã cho và <b><i>a</i>&nbsp;≠&nbsp;0</b>.</p>
+<section class="phan" id="ly"><div class="mo"><p class="cap">Toán 9 · Chương VI · Bài 19</p><h1>Phương trình bậc hai một ẩn</h1><ul><li>Nhận ra phương trình bậc hai và đọc đúng hệ số <i>a</i>, <i>b</i>, <i>c</i>.</li><li>Tính Δ hoặc Δ′ để biết phương trình có mấy nghiệm, rồi giải.</li><li>Tìm giao điểm của parabol với đường thẳng, giải bài toán thực tế dẫn đến phương trình bậc hai.</li></ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
+<div class="lt" id="ly0"><h3>1. Phương trình bậc hai một ẩn</h3><p>Là phương trình có dạng <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0, trong đó <i>a</i>, <i>b</i>, <i>c</i> là các số đã cho và <b><i>a</i>&nbsp;≠&nbsp;0</b>.</p>
         <p>Hệ số lấy <b>kèm dấu</b> đứng trước nó. Phương trình 2<i>x</i><sup>2</sup> − 5<i>x</i> + 1 = 0 có <i>a</i>&nbsp;=&nbsp;2, <i>b</i>&nbsp;=&nbsp;−5, <i>c</i>&nbsp;=&nbsp;1.</p><div class="sai"><b>Hay sai:</b> Với 3<i>x</i><sup>2</sup> − 7 = 0, viết <i>b</i>&nbsp;=&nbsp;−7 là sai. Không có số hạng chứa <i>x</i> nên <i>b</i>&nbsp;=&nbsp;0, còn <i>c</i>&nbsp;=&nbsp;−7.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Phương trình <i>x</i><sup>2</sup> − 4<i>x</i>&nbsp;=&nbsp;0 có các hệ số là</p><div class="da"><button type="button"><i>a</i>&nbsp;=&nbsp;1, <i>b</i>&nbsp;=&nbsp;−4, <i>c</i>&nbsp;=&nbsp;0</button><button type="button"><i>a</i>&nbsp;=&nbsp;1, <i>b</i>&nbsp;=&nbsp;4, <i>c</i>&nbsp;=&nbsp;0</button><button type="button"><i>a</i>&nbsp;=&nbsp;0, <i>b</i>&nbsp;=&nbsp;−4, <i>c</i>&nbsp;=&nbsp;1</button><button type="button"><i>a</i>&nbsp;=&nbsp;1, <i>b</i>&nbsp;=&nbsp;0, <i>c</i>&nbsp;=&nbsp;−4</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt"><h3>Hai trường hợp giải nhanh: thiếu <i>b</i> hoặc thiếu <i>c</i></h3><ul><li><b>Thiếu <i>c</i></b> (<i>c</i>&nbsp;=&nbsp;0): đặt <i>x</i> làm nhân tử chung. Ví dụ 3<i>x</i><sup>2</sup> − 6<i>x</i>&nbsp;=&nbsp;0 viết thành 3<i>x</i>(<i>x</i> − 2) = 0, nên <i>x</i>&nbsp;=&nbsp;0 hoặc <i>x</i>&nbsp;=&nbsp;2.</li>
+<div class="lt" id="ly1"><h3>2. Hai trường hợp giải nhanh: thiếu <i>b</i> hoặc thiếu <i>c</i></h3><ul><li><b>Thiếu <i>c</i></b> (<i>c</i>&nbsp;=&nbsp;0): đặt <i>x</i> làm nhân tử chung. Ví dụ 3<i>x</i><sup>2</sup> − 6<i>x</i>&nbsp;=&nbsp;0 viết thành 3<i>x</i>(<i>x</i> − 2) = 0, nên <i>x</i>&nbsp;=&nbsp;0 hoặc <i>x</i>&nbsp;=&nbsp;2.</li>
         <li><b>Thiếu <i>b</i></b> (<i>b</i>&nbsp;=&nbsp;0): đưa về <i>x</i><sup>2</sup> = số. Ví dụ 2<i>x</i><sup>2</sup> − 18 = 0 viết thành <i>x</i><sup>2</sup>&nbsp;=&nbsp;9, nên <i>x</i>&nbsp;=&nbsp;3 hoặc <i>x</i>&nbsp;=&nbsp;−3.</li></ul>
         <p>Phương trình như (<i>x</i> − 1)<sup>2</sup>&nbsp;=&nbsp;16 cũng làm như trường hợp thứ hai: <i>x</i> − 1 = 4 hoặc <i>x</i> − 1 = −4.</p><div class="sai"><b>Hay sai:</b> Chia cả hai vế của 3<i>x</i><sup>2</sup>&nbsp;=&nbsp;6<i>x</i> cho <i>x</i> rồi kết luận <i>x</i>&nbsp;=&nbsp;2. Làm vậy mất nghiệm <i>x</i>&nbsp;=&nbsp;0.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Phương trình <i>x</i><sup>2</sup> + 9 = 0 có mấy nghiệm?</p><div class="da"><button type="button">Vô nghiệm</button><button type="button">1 nghiệm</button><button type="button">2 nghiệm</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt"><h3>Công thức nghiệm</h3><p>Với phương trình <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0 (<i>a</i>&nbsp;≠&nbsp;0), tính <b>Δ = <i>b</i><sup>2</sup> − 4<i>a</i><i>c</i></b>:</p>
+<div class="lt" id="ly2"><h3>3. Công thức nghiệm</h3><p>Với phương trình <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0 (<i>a</i>&nbsp;≠&nbsp;0), tính <b>Δ = <i>b</i><sup>2</sup> − 4<i>a</i><i>c</i></b>:</p>
         <div class="cuon"><table class="gt"><tr><th scope="row">Δ > 0</th><td>Hai nghiệm phân biệt: <i>x</i><sub>1</sub> = <span class="fr"><span>−<i>b</i> + <span class="rt">√<span class="ov">Δ</span></span></span><span>2<i>a</i></span></span>, <i>x</i><sub>2</sub> = <span class="fr"><span>−<i>b</i> − <span class="rt">√<span class="ov">Δ</span></span></span><span>2<i>a</i></span></span></td></tr><tr><th scope="row">Δ = 0</th><td>Nghiệm kép: <i>x</i><sub>1</sub> = <i>x</i><sub>2</sub> = <span class="lien">−<span class="fr"><span><i>b</i></span><span>2<i>a</i></span></span></span></td></tr><tr><th scope="row">Δ < 0</th><td>Vô nghiệm</td></tr></table></div>
         <p>Nếu <i>a</i> và <i>c</i> <b>trái dấu</b> thì Δ > 0, phương trình chắc chắn có hai nghiệm phân biệt.</p><div class="sai"><b>Hay sai:</b> Với <i>b</i>&nbsp;=&nbsp;−5, viết <i>b</i><sup>2</sup>&nbsp;=&nbsp;−25. Đúng phải là (−5)<sup>2</sup>&nbsp;=&nbsp;25.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Phương trình <i>x</i><sup>2</sup> + 3<i>x</i> + 5 = 0 có Δ bằng</p><div class="da"><button type="button">29</button><button type="button">11</button><button type="button">−11</button><button type="button">−17</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt"><h3>Công thức nghiệm thu gọn, khi <i>b</i> chẵn</h3><p>Đặt <i>b</i>&nbsp;=&nbsp;2<i>b</i>′ và tính <b>Δ′ = <i>b</i>′<sup>2</sup> − <i>a</i><i>c</i></b>. Số sẽ nhỏ hơn 4 lần so với Δ nên dễ tính.</p>
+<div class="lt" id="ly3"><h3>4. Công thức nghiệm thu gọn, khi <i>b</i> chẵn</h3><p>Đặt <i>b</i>&nbsp;=&nbsp;2<i>b</i>′ và tính <b>Δ′ = <i>b</i>′<sup>2</sup> − <i>a</i><i>c</i></b>. Số sẽ nhỏ hơn 4 lần so với Δ nên dễ tính.</p>
         <ul><li>Δ′&nbsp;>&nbsp;0: hai nghiệm <i>x</i><sub>1</sub> = <span class="fr"><span>−<i>b</i>′ + <span class="rt">√<span class="ov">Δ′</span></span></span><span><i>a</i></span></span>, <i>x</i><sub>2</sub> = <span class="fr"><span>−<i>b</i>′ − <span class="rt">√<span class="ov">Δ′</span></span></span><span><i>a</i></span></span>;</li><li>Δ′&nbsp;=&nbsp;0: nghiệm kép <i>x</i><sub>1</sub> = <i>x</i><sub>2</sub> = <span class="lien">−<span class="fr"><span><i>b</i>′</span><span><i>a</i></span></span></span>;</li><li>Δ′ < 0: vô nghiệm.</li></ul><div class="sai"><b>Hay sai:</b> Trộn hai công thức: tính Δ′ nhưng lại chia cho 2<i>a</i>. Dùng Δ′ thì mẫu là <i>a</i>, dùng Δ thì mẫu là 2<i>a</i>.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Phương trình <i>x</i><sup>2</sup> − 6<i>x</i> + 5 = 0 có Δ′ bằng</p><div class="da"><button type="button">16</button><button type="button">4</button><button type="button">14</button><button type="button">31</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt"><h3>Nhớ nhanh trước khi kiểm tra</h3><table class="nho"><tr><th scope="row">Thiếu <i>c</i></th><td>Đặt <i>x</i> làm nhân tử chung, luôn có nghiệm <i>x</i>&nbsp;=&nbsp;0</td></tr><tr><th scope="row">Thiếu <i>b</i></th><td>Đưa về <i>x</i><sup>2</sup> = số, lấy cả hai giá trị đối nhau</td></tr><tr><th scope="row">Δ</th><td><i>b</i><sup>2</sup> − 4<i>a</i><i>c</i>; nghiệm chia cho 2<i>a</i></td></tr><tr><th scope="row">Δ′ (<i>b</i> chẵn)</th><td><i>b</i>′<sup>2</sup> − <i>a</i><i>c</i>; nghiệm chia cho <i>a</i></td></tr><tr><th scope="row"><i>a</i>, <i>c</i> trái dấu</th><td>Luôn có hai nghiệm phân biệt</td></tr></table></div></section>
+<div class="lt" id="ly4"><h3>5. Nhớ nhanh trước khi kiểm tra</h3><table class="nho"><tr><th scope="row">Thiếu <i>c</i></th><td>Đặt <i>x</i> làm nhân tử chung, luôn có nghiệm <i>x</i>&nbsp;=&nbsp;0</td></tr><tr><th scope="row">Thiếu <i>b</i></th><td>Đưa về <i>x</i><sup>2</sup> = số, lấy cả hai giá trị đối nhau</td></tr><tr><th scope="row">Δ</th><td><i>b</i><sup>2</sup> − 4<i>a</i><i>c</i>; nghiệm chia cho 2<i>a</i></td></tr><tr><th scope="row">Δ′ (<i>b</i> chẵn)</th><td><i>b</i>′<sup>2</sup> − <i>a</i><i>c</i>; nghiệm chia cho <i>a</i></td></tr><tr><th scope="row"><i>a</i>, <i>c</i> trái dấu</th><td>Luôn có hai nghiệm phân biệt</td></tr></table></div><div class="tiep"><a class="nut" href="#mp">Tiếp: Mô phỏng</a></div></section>
 <section class="phan" id="mp"><h2>Mô phỏng</h2><p class="dan">Parabol <i>y</i> = <i>x</i><sup>2</sup> đứng yên, em kéo đường thẳng <i>y</i> = <i>mx</i> + <i>n</i>. Số điểm chung luôn khớp với dấu của Δ.</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="Parabol y = x² và đường thẳng y = mx + n thay đổi"></svg><div class="dk">
 <label for="simA"><span>Hệ số góc <i>m</i> = <output id="oA"></output></span><input type="range" id="simA" min="-4" max="4" step="1"></label>
 <label for="simX"><span>Hệ số tự do <i>n</i> = <output id="oX"></output></span><input type="range" id="simX" min="-5" max="8" step="0.25"></label>
 <p class="tinh" id="simT" aria-live="polite"></p>
-<div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div></section>
-<section class="phan" id="dg"><h2>Các dạng bài và cách giải</h2><p class="dan">Mỗi dạng có cách nhận ra, các bước giải, một ví dụ mẫu và câu luyện chấm ngay. Số lần gặp trong đề thi được đếm trên bản chép lại của 10 đề thi vào lớp 10 năm 2026: Hà Nội, Đà Nẵng, Nghệ An, Bắc Ninh, Hà Tĩnh, Hưng Yên, Lạng Sơn, Quảng Trị, Thái Nguyên, Tuyên Quang.</p>
-<details class="dg" id="dg0" open><summary><span>Dạng 1. Nhận dạng phương trình, xác định hệ số</span><span class="mucdo">Nhận biết, thông hiểu</span></summary><div class="ruot">
-<div><h4>Nhận ra dạng này</h4><p>Đề hỏi phương trình nào là bậc hai, hoặc yêu cầu đưa về dạng <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0.</p></div><div><h4>Cách giải</h4><ol><li>Khai triển, chuyển hết sang vế trái và thu gọn.</li><li>Kiểm tra số mũ cao nhất của <i>x</i> là 2 và hệ số của <i>x</i><sup>2</sup> khác 0.</li><li>Đọc <i>a</i>, <i>b</i>, <i>c</i> kèm dấu; số hạng nào không có thì hệ số bằng 0.</li></ol></div>
-<div class="vd"><h4>Ví dụ mẫu</h4><p>Đưa phương trình (<i>x</i> − 3)<sup>2</sup>&nbsp;=&nbsp;2<i>x</i> + 1 về dạng <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0 và nêu các hệ số.</p><ol class="bg"><li>Khai triển vế trái: <i>x</i><sup>2</sup> − 6<i>x</i> + 9 = 2<i>x</i> + 1.</li><li>Chuyển vế, đổi dấu: <i>x</i><sup>2</sup> − 6<i>x</i> − 2<i>x</i> + 9 − 1 = 0.</li><li>Thu gọn: <i>x</i><sup>2</sup> − 8<i>x</i> + 8 = 0. Vậy <i>a</i>&nbsp;=&nbsp;1, <i>b</i>&nbsp;=&nbsp;−8, <i>c</i>&nbsp;=&nbsp;8.</li></ol><div class="hang"><button type="button" class="nut phu mo-buoc" hidden>Xem bước giải đầu tiên</button></div></div>
-<div class="sai" style="margin:0"><b>Hay sai:</b> Chuyển vế mà quên đổi dấu, hoặc đọc hệ số khi chưa thu gọn.</div><div><button type="button" class="nut bat">Luyện dạng này</button><div class="luyen"></div></div></div></details>
-<details class="dg" id="dg1"><summary><span>Dạng 2. Tính Δ, Δ′ và xét số nghiệm</span><span class="mucdo">Nhận biết, thông hiểu</span></summary><div class="ruot"><p class="gap">Gặp ở <b>1/10</b> đề vào lớp 10 đã đếm</p>
-<div><h4>Nhận ra dạng này</h4><p>Đề hỏi giá trị của biệt thức, hoặc hỏi phương trình có mấy nghiệm mà không cần giải.</p></div><div><h4>Cách giải</h4><ol><li>Ghi ra <i>a</i>, <i>b</i>, <i>c</i>. Nếu <i>b</i> chẵn, tính Δ′ cho gọn.</li><li>Thay số, số âm phải để trong ngoặc.</li><li>So với 0: lớn hơn 0 thì hai nghiệm phân biệt, bằng 0 thì nghiệm kép, nhỏ hơn 0 thì vô nghiệm.</li></ol></div>
-<div class="vd"><h4>Ví dụ mẫu</h4><p>Phương trình 2<i>x</i><sup>2</sup> − 3<i>x</i> + 4 = 0 có mấy nghiệm?</p><ol class="bg"><li><i>a</i>&nbsp;=&nbsp;2, <i>b</i>&nbsp;=&nbsp;−3, <i>c</i>&nbsp;=&nbsp;4.</li><li>Δ = (−3)<sup>2</sup> − 4 · 2 · 4 = 9 − 32 = −23.</li><li>Δ < 0 nên phương trình vô nghiệm.</li></ol><div class="hang"><button type="button" class="nut phu mo-buoc" hidden>Xem bước giải đầu tiên</button></div></div>
-<div class="sai" style="margin:0"><b>Hay sai:</b> Khi <i>c</i> âm, −4<i>a</i><i>c</i> thành số dương. Nhiều bạn vẫn trừ nên sai Δ.</div><div><button type="button" class="nut bat">Luyện dạng này</button><div class="luyen"></div></div></div></details>
-<details class="dg" id="dg2"><summary><span>Dạng 3. Giải phương trình bậc hai</span><span class="mucdo">Thông hiểu</span></summary><div class="ruot"><p class="gap">Gặp ở <b>5/10</b> đề vào lớp 10 đã đếm</p>
-<div><h4>Nhận ra dạng này</h4><p>Đề yêu cầu giải phương trình, tìm tập nghiệm, nghiệm lớn nhất hoặc nhỏ nhất.</p></div><div><h4>Cách giải</h4><ol><li>Thiếu <i>b</i> hoặc thiếu <i>c</i>: giải nhanh, không cần Δ.</li><li>Đủ ba hệ số: tính Δ (hoặc Δ′), rồi dùng công thức nghiệm.</li><li>Thay một nghiệm vào phương trình ban đầu để thử lại, hoặc bấm máy kiểm tra.</li></ol></div>
-<div class="vd"><h4>Ví dụ mẫu</h4><p>Giải phương trình 2<i>x</i><sup>2</sup> + <i>x</i> − 6 = 0.</p><ol class="bg"><li><i>a</i>&nbsp;=&nbsp;2, <i>b</i>&nbsp;=&nbsp;1, <i>c</i>&nbsp;=&nbsp;−6. Δ = 1<sup>2</sup> − 4 · 2 · (−6) = 49 > 0, <span class="rt">√<span class="ov">Δ</span></span> = 7.</li><li><i>x</i><sub>1</sub> = <span class="fr"><span>−1 + 7</span><span>4</span></span> = <span class="fr"><span>3</span><span>2</span></span>; <i>x</i><sub>2</sub> = <span class="fr"><span>−1 − 7</span><span>4</span></span> = −2.</li><li>Thử lại với <i>x</i>&nbsp;=&nbsp;−2: 2 · 4 − 2 − 6 = 0, đúng. Vậy phương trình có hai nghiệm <span class="fr"><span>3</span><span>2</span></span> và −2.</li></ol><div class="hang"><button type="button" class="nut phu mo-buoc" hidden>Xem bước giải đầu tiên</button></div></div>
-<div class="sai" style="margin:0"><b>Hay sai:</b> Chia mỗi <span class="rt">√<span class="ov">Δ</span></span> cho 2<i>a</i> mà quên chia −<i>b</i>. Cả tử số −<i>b</i> ± <span class="rt">√<span class="ov">Δ</span></span> đều phải chia.</div><div><button type="button" class="nut bat">Luyện dạng này</button><div class="luyen"></div></div></div></details>
-<details class="dg" id="dg3"><summary><span>Dạng 4. Giao điểm của parabol và đường thẳng</span><span class="mucdo">Thông hiểu, vận dụng</span></summary><div class="ruot">
-<div><h4>Nhận ra dạng này</h4><p>Đề cho parabol <i>y</i> = <i>a</i><i>x</i><sup>2</sup> và một đường thẳng, hỏi số điểm chung hoặc toạ độ giao điểm.</p></div><div><h4>Cách giải</h4><ol><li>Viết phương trình hoành độ giao điểm: cho hai vế phải bằng nhau.</li><li>Chuyển về dạng bậc hai. Số nghiệm chính là số điểm chung.</li><li>Giải ra <i>x</i>, rồi thay vào hàm số để tìm <i>y</i>.</li></ol></div>
-<div class="vd"><h4>Ví dụ mẫu</h4><p>Tìm toạ độ giao điểm của parabol <i>y</i> = <i>x</i><sup>2</sup> và đường thẳng <i>y</i> = <i>x</i> + 2.</p><ol class="bg"><li>Phương trình hoành độ giao điểm: <i>x</i><sup>2</sup> = <i>x</i> + 2, tức là <i>x</i><sup>2</sup> − <i>x</i> − 2 = 0.</li><li>Δ = (−1)<sup>2</sup> − 4 · 1 · (−2) = 9 > 0, nên <i>x</i>&nbsp;=&nbsp;2 hoặc <i>x</i>&nbsp;=&nbsp;−1: có hai giao điểm.</li><li><i>x</i>&nbsp;=&nbsp;2 thì <i>y</i>&nbsp;=&nbsp;4; <i>x</i>&nbsp;=&nbsp;−1 thì <i>y</i>&nbsp;=&nbsp;1. Hai giao điểm là (2; 4) và (−1; 1).</li></ol><div class="hang"><button type="button" class="nut phu mo-buoc" hidden>Xem bước giải đầu tiên</button></div></div>
-<div class="sai" style="margin:0"><b>Hay sai:</b> Tìm được <i>x</i> rồi dừng. Giao điểm là một điểm nên phải có đủ cả <i>x</i> và <i>y</i>.</div><div><button type="button" class="nut bat">Luyện dạng này</button><div class="luyen"></div></div></div></details>
-<details class="dg" id="dg4"><summary><span>Dạng 5. Bài toán thực tế dẫn đến phương trình bậc hai</span><span class="mucdo">Thông hiểu, vận dụng</span></summary><div class="ruot">
-<div><h4>Nhận ra dạng này</h4><p>Đề cho sẵn công thức (độ cao, doanh thu) hoặc cho diện tích, thể tích và hỏi một kích thước.</p></div><div><h4>Cách giải</h4><ol><li>Gọi ẩn, ghi điều kiện của ẩn ngay từ đầu.</li><li>Thay số liệu vào công thức để có phương trình bậc hai, rồi giải.</li><li>Đối chiếu từng nghiệm với điều kiện, loại nghiệm không hợp, trả lời kèm đơn vị.</li></ol></div>
-<div class="vd"><h4>Ví dụ mẫu</h4><p>Một vật được ném lên từ mặt đất, độ cao sau <i>t</i> giây là <i>h</i>&nbsp;=&nbsp;20<i>t</i> − 5<i>t</i><sup>2</sup> (mét). Sau bao lâu vật ở độ cao 15 m?</p><ol class="bg"><li>Cho <i>h</i>&nbsp;=&nbsp;15, với <i>t</i>&nbsp;>&nbsp;0: 20<i>t</i> − 5<i>t</i><sup>2</sup>&nbsp;=&nbsp;15.</li><li>Chuyển vế và chia cho 5: <i>t</i><sup>2</sup> − 4<i>t</i> + 3 = 0. Δ′ = (−2)<sup>2</sup> − 3 = 1 nên <i>t</i>&nbsp;=&nbsp;1 hoặc <i>t</i>&nbsp;=&nbsp;3.</li><li>Cả hai đều thoả mãn: vật ở độ cao 15 m sau 1 giây (lúc bay lên) và sau 3 giây (lúc rơi xuống).</li></ol><div class="hang"><button type="button" class="nut phu mo-buoc" hidden>Xem bước giải đầu tiên</button></div></div>
-<div class="sai" style="margin:0"><b>Hay sai:</b> Giữ cả nghiệm âm của độ dài, thời gian; hoặc ngược lại, loại nhầm một nghiệm dương vẫn hợp lí.</div><div><button type="button" class="nut bat">Luyện dạng này</button><div class="luyen"></div></div></div></details></section>
-<section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div></section>
-<nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-18.html"><span>Bài trước</span>Bài 18. Hàm số y = ax² (a ≠ 0)</a><a href="bai-20.html"><span>Bài tiếp theo</span>Bài 20. Định lí Viète và ứng dụng</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav>
+<div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div><div class="tiep"><a class="nut" href="#dg">Tiếp: Dạng bài</a></div></section>
+<section class="phan" id="dg" aria-label="Các dạng bài và cách giải">
+<div class="dg" id="dg0"><h2>Dạng 1. Nhận dạng phương trình, xác định hệ số</h2><p class="mucdo">Nhận biết, thông hiểu</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề hỏi phương trình nào là bậc hai, hoặc yêu cầu đưa về dạng <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0.</p></div><div><h3>Cách giải</h3><ol><li>Khai triển, chuyển hết sang vế trái và thu gọn.</li><li>Kiểm tra số mũ cao nhất của <i>x</i> là 2 và hệ số của <i>x</i><sup>2</sup> khác 0.</li><li>Đọc <i>a</i>, <i>b</i>, <i>c</i> kèm dấu; số hạng nào không có thì hệ số bằng 0.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Đưa phương trình (<i>x</i> − 3)<sup>2</sup>&nbsp;=&nbsp;2<i>x</i> + 1 về dạng <i>a</i><i>x</i><sup>2</sup> + <i>b</i><i>x</i> + <i>c</i>&nbsp;=&nbsp;0 và nêu các hệ số.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Khai triển vế trái: <i>x</i><sup>2</sup> − 6<i>x</i> + 9 = 2<i>x</i> + 1.</li><li>Chuyển vế, đổi dấu: <i>x</i><sup>2</sup> − 6<i>x</i> − 2<i>x</i> + 9 − 1 = 0.</li><li>Thu gọn: <i>x</i><sup>2</sup> − 8<i>x</i> + 8 = 0. Vậy <i>a</i>&nbsp;=&nbsp;1, <i>b</i>&nbsp;=&nbsp;−8, <i>c</i>&nbsp;=&nbsp;8.</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Chuyển vế mà quên đổi dấu, hoặc đọc hệ số khi chưa thu gọn.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg1">Tiếp: Dạng 2</a></div></div>
+<div class="dg" id="dg1"><h2>Dạng 2. Tính Δ, Δ′ và xét số nghiệm</h2><p class="mucdo">Nhận biết, thông hiểu</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề hỏi giá trị của biệt thức, hoặc hỏi phương trình có mấy nghiệm mà không cần giải.</p></div><div><h3>Cách giải</h3><ol><li>Ghi ra <i>a</i>, <i>b</i>, <i>c</i>. Nếu <i>b</i> chẵn, tính Δ′ cho gọn.</li><li>Thay số, số âm phải để trong ngoặc.</li><li>So với 0: lớn hơn 0 thì hai nghiệm phân biệt, bằng 0 thì nghiệm kép, nhỏ hơn 0 thì vô nghiệm.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Phương trình 2<i>x</i><sup>2</sup> − 3<i>x</i> + 4 = 0 có mấy nghiệm?</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li><i>a</i>&nbsp;=&nbsp;2, <i>b</i>&nbsp;=&nbsp;−3, <i>c</i>&nbsp;=&nbsp;4.</li><li>Δ = (−3)<sup>2</sup> − 4 · 2 · 4 = 9 − 32 = −23.</li><li>Δ < 0 nên phương trình vô nghiệm.</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Khi <i>c</i> âm, −4<i>a</i><i>c</i> thành số dương. Nhiều bạn vẫn trừ nên sai Δ.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg0">Dạng 1</a><a class="nut phu" href="#dg2">Tiếp: Dạng 3</a></div></div>
+<div class="dg" id="dg2"><h2>Dạng 3. Giải phương trình bậc hai</h2><p class="mucdo">Thông hiểu</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề yêu cầu giải phương trình, tìm tập nghiệm, nghiệm lớn nhất hoặc nhỏ nhất.</p></div><div><h3>Cách giải</h3><ol><li>Thiếu <i>b</i> hoặc thiếu <i>c</i>: giải nhanh, không cần Δ.</li><li>Đủ ba hệ số: tính Δ (hoặc Δ′), rồi dùng công thức nghiệm.</li><li>Thay một nghiệm vào phương trình ban đầu để thử lại, hoặc bấm máy kiểm tra.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Giải phương trình 2<i>x</i><sup>2</sup> + <i>x</i> − 6 = 0.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li><i>a</i>&nbsp;=&nbsp;2, <i>b</i>&nbsp;=&nbsp;1, <i>c</i>&nbsp;=&nbsp;−6. Δ = 1<sup>2</sup> − 4 · 2 · (−6) = 49 > 0, <span class="rt">√<span class="ov">Δ</span></span> = 7.</li><li><i>x</i><sub>1</sub> = <span class="fr"><span>−1 + 7</span><span>4</span></span> = <span class="fr"><span>3</span><span>2</span></span>; <i>x</i><sub>2</sub> = <span class="fr"><span>−1 − 7</span><span>4</span></span> = −2.</li><li>Thử lại với <i>x</i>&nbsp;=&nbsp;−2: 2 · 4 − 2 − 6 = 0, đúng. Vậy phương trình có hai nghiệm <span class="fr"><span>3</span><span>2</span></span> và −2.</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Chia mỗi <span class="rt">√<span class="ov">Δ</span></span> cho 2<i>a</i> mà quên chia −<i>b</i>. Cả tử số −<i>b</i> ± <span class="rt">√<span class="ov">Δ</span></span> đều phải chia.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg1">Dạng 2</a><a class="nut phu" href="#dg3">Tiếp: Dạng 4</a></div></div>
+<div class="dg" id="dg3"><h2>Dạng 4. Giao điểm của parabol và đường thẳng</h2><p class="mucdo">Thông hiểu, vận dụng</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề cho parabol <i>y</i> = <i>a</i><i>x</i><sup>2</sup> và một đường thẳng, hỏi số điểm chung hoặc toạ độ giao điểm.</p></div><div><h3>Cách giải</h3><ol><li>Viết phương trình hoành độ giao điểm: cho hai vế phải bằng nhau.</li><li>Chuyển về dạng bậc hai. Số nghiệm chính là số điểm chung.</li><li>Giải ra <i>x</i>, rồi thay vào hàm số để tìm <i>y</i>.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Tìm toạ độ giao điểm của parabol <i>y</i> = <i>x</i><sup>2</sup> và đường thẳng <i>y</i> = <i>x</i> + 2.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Phương trình hoành độ giao điểm: <i>x</i><sup>2</sup> = <i>x</i> + 2, tức là <i>x</i><sup>2</sup> − <i>x</i> − 2 = 0.</li><li>Δ = (−1)<sup>2</sup> − 4 · 1 · (−2) = 9 > 0, nên <i>x</i>&nbsp;=&nbsp;2 hoặc <i>x</i>&nbsp;=&nbsp;−1: có hai giao điểm.</li><li><i>x</i>&nbsp;=&nbsp;2 thì <i>y</i>&nbsp;=&nbsp;4; <i>x</i>&nbsp;=&nbsp;−1 thì <i>y</i>&nbsp;=&nbsp;1. Hai giao điểm là (2; 4) và (−1; 1).</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Tìm được <i>x</i> rồi dừng. Giao điểm là một điểm nên phải có đủ cả <i>x</i> và <i>y</i>.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg2">Dạng 3</a><a class="nut phu" href="#dg4">Tiếp: Dạng 5</a></div></div>
+<div class="dg" id="dg4"><h2>Dạng 5. Bài toán thực tế dẫn đến phương trình bậc hai</h2><p class="mucdo">Thông hiểu, vận dụng</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề cho sẵn công thức (độ cao, doanh thu) hoặc cho diện tích, thể tích và hỏi một kích thước.</p></div><div><h3>Cách giải</h3><ol><li>Gọi ẩn, ghi điều kiện của ẩn ngay từ đầu.</li><li>Thay số liệu vào công thức để có phương trình bậc hai, rồi giải.</li><li>Đối chiếu từng nghiệm với điều kiện, loại nghiệm không hợp, trả lời kèm đơn vị.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Một vật được ném lên từ mặt đất, độ cao sau <i>t</i> giây là <i>h</i>&nbsp;=&nbsp;20<i>t</i> − 5<i>t</i><sup>2</sup> (mét). Sau bao lâu vật ở độ cao 15 m?</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Cho <i>h</i>&nbsp;=&nbsp;15, với <i>t</i>&nbsp;>&nbsp;0: 20<i>t</i> − 5<i>t</i><sup>2</sup>&nbsp;=&nbsp;15.</li><li>Chuyển vế và chia cho 5: <i>t</i><sup>2</sup> − 4<i>t</i> + 3 = 0. Δ′ = (−2)<sup>2</sup> − 3 = 1 nên <i>t</i>&nbsp;=&nbsp;1 hoặc <i>t</i>&nbsp;=&nbsp;3.</li><li>Cả hai đều thoả mãn: vật ở độ cao 15 m sau 1 giây (lúc bay lên) và sau 3 giây (lúc rơi xuống).</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Giữ cả nghiệm âm của độ dài, thời gian; hoặc ngược lại, loại nhầm một nghiệm dương vẫn hợp lí.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg3">Dạng 4</a><a class="nut phu" href="#tu">Tiếp: Tự luyện cả bài</a></div></div></section>
+<section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
+<nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-18.html"><span>Bài trước</span>Bài 18. Hàm số y = ax² (a ≠ 0)</a><a href="bai-20.html"><span>Bài tiếp theo</span>Bài 20. Định lí Viète và ứng dụng</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
 </main></div>
 <script>const HOC={"mon":"toan","lop":9,"bai":19,"kho":["../../mon/toan.js?v=ce1ff477","../../lop/9.js?v=136ffff4"],"hoi":[{"d":0,"g":"Số đứng trước \u003ci>x\u003c/i> là −4 nên \u003ci>b\u003c/i> = −4; không có hệ số tự do nên \u003ci>c\u003c/i> = 0."},{"d":0,"g":"\u003ci>x\u003c/i>\u003csup>2\u003c/sup> = −9 không xảy ra, vì bình phương của một số không bao giờ âm."},{"d":2,"g":"Δ = 3\u003csup>2\u003c/sup> − 4 · 1 · 5 = 9 − 20 = −11 \u003c 0. Phương trình vô nghiệm."},{"d":1,"g":"\u003ci>b\u003c/i>′ = −3 nên Δ′ = (−3)\u003csup>2\u003c/sup> − 1 · 5 = 4. Số 16 là Δ, gấp 4 lần Δ′."}],"dang":[["k9-19-which","k9p-19-std","ds9-19-eq"],["k9-19-delta","k9-19-dp","k9-19-count"],["k9-19-solve","t9-19-root","ds9-19-solve","h9-19-khuyet"],["h9-19-giao","k9n5-18-cut"],["t9p-19-throw","t9p-19-garden","t9p-19-box","k9p-19-pho"]],"tenDang":["Nhận dạng phương trình, xác định hệ số","Tính Δ, Δ′ và xét số nghiệm","Giải phương trình bậc hai","Giao điểm của parabol và đường thẳng","Bài toán thực tế dẫn đến phương trình bậc hai"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"rieng":true};
 function qzNum(s){
@@ -294,7 +315,8 @@ const luu=()=>{try{const M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}
 function veTD(){
   const x={ly:HOC.hoi.every((_,i)=>TD.ly[i]),mp:!!TD.sim,dg:HOC.dang.every((_,i)=>TD.dang[i]),tu:(TD.best||0)>=8};
   for(const k in x)$(`.buoc a[href="#${k}"]`)?.classList.toggle('xong',x[k]);
-  HOC.dang.forEach((_,i)=>{const e=$(`#dg${i} .mucdo`);if(e){e.dataset.g=e.dataset.g||e.textContent;e.textContent=e.dataset.g+(TD.dang[i]?' · đã đạt':'')}});
+  HOC.hoi.forEach((_,i)=>$(`.trong a[href="#ly${i}"]`).classList.toggle('xong',!!TD.ly[i]));
+  HOC.dang.forEach((_,i)=>{$(`.trong a[href="#dg${i}"]`).classList.toggle('xong',!!TD.dang[i]);const e=$(`#dg${i} .mucdo`);e.dataset.g=e.dataset.g||e.textContent;e.textContent=e.dataset.g+(TD.dang[i]?' · đã đạt':'')});
 }
 /* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18 */
 const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
@@ -333,7 +355,7 @@ function veCau(c,so){
 let dem=0;
 function theCau(c,so,nut){   /* thẻ câu hỏi, tự vẽ lại khi trả lời */
   c.ma='o'+(++dem);const el=document.createElement('section');el.className='cau';
-  const ve=()=>{el.innerHTML=veCau(c,so);el.classList.toggle('d',c.xong&&cham(c)===1);el.classList.toggle('s',c.xong&&cham(c)<1);const i=$('input',el);if(i&&c.a!=null)i.value=c.a;if(nut)el.append(nut(c,ve))};
+  const ve=()=>{el.innerHTML=veCau(c,so);el.classList.toggle('d',c.xong&&cham(c)===1);el.classList.toggle('s',c.xong&&cham(c)<1);const i=$('input',el);if(i&&c.a!=null)i.value=c.a;if(nut){const n=nut(c,ve),g=$('.giai',el);g?g.before(n):el.append(n)}};   /* nút đứng trên lời giải để bấm tiếp không phải tìm nút */
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||c.xong)return;
     const giu=s=>{ve();$(s,el)?.focus({preventScroll:true})};
     if(b.dataset.a){c.a=+b.dataset.a;giu(`[data-a="${b.dataset.a}"]`)}
@@ -350,16 +372,16 @@ $$('.hoi').forEach((h,i)=>h.addEventListener('click',e=>{const b=e.target.closes
   kq.innerHTML=j===D.d?`<b>Đúng.</b> ${D.g}`:'Chưa đúng, em đọc lại phần trên rồi chọn lại.';
   if(j===D.d){TD.ly[i]=1;luu()}}));
 /* ---- bước giải ví dụ: mở từng bước ---- */
-$$('.vd').forEach(v=>{const L=$$('.bg li',v),b=$('.mo-buoc',v);let n=0;L.forEach(l=>l.hidden=true);b.hidden=false;
-  b.onclick=()=>{L[n++].hidden=false;b.textContent=n<L.length?'Xem bước tiếp theo':'';b.hidden=n>=L.length}});
+$$('.vd').forEach(v=>{const L=$$('.bg li',v),b=$('.mo-buoc',v);let n=0;L.forEach(l=>l.hidden=true);b.parentNode.hidden=false;
+  b.onclick=()=>{L[n++].hidden=false;b.textContent=`Xem bước tiếp theo (${n}/${L.length})`;b.parentNode.hidden=n>=L.length}});
 /* ---- luyện từng dạng: đúng 2 câu liên tiếp là đạt ---- */
 HOC.dang.forEach((ids,i)=>{const box=$(`#dg${i} .luyen`),b=$(`#dg${i} .bat`);let lien=0,k=Math.floor(Math.random()*ids.length);
   const moi=async()=>{try{await napKho()}catch(e){box.innerHTML=LOI;return}
     const id=ids[k++%ids.length],c=sinh(loai(id),id);b.hidden=true;box.innerHTML='';
     box.append(theCau(c,'Luyện dạng này',(c,ve)=>{const d=document.createElement('div');d.className='hang';
       const n=document.createElement('button');n.type='button';n.className='nut'+(c.xong?' phu':'');n.textContent=c.xong?'Đổi câu mới':'Kiểm tra';
-      n.onclick=()=>{if(c.xong){moi();return}if(!duLam(c))return;c.xong=true;lien=cham(c)===1?lien+1:0;ve();if(lien>=2&&!TD.dang[i]){TD.dang[i]=1;luu()}};
-      d.append(n);if(c.xong){const s=document.createElement('p');s.style.alignSelf='center';s.textContent=lien>=2?'Em đã nắm được dạng này.':lien===1?'Đúng thêm một câu nữa là đạt dạng này.':'Xem lại phương pháp giải rồi thử câu mới nhé.';d.append(s)}return d}))};
+      n.onclick=()=>{if(c.xong){moi();return}if(!duLam(c)){$('.nhac',d).textContent=c.kind==='ds'?'Em trả lời đủ bốn ý rồi bấm kiểm tra.':'Em trả lời rồi bấm kiểm tra.';return}c.xong=true;lien=cham(c)===1?lien+1:0;ve();if(lien>=2&&!TD.dang[i]){TD.dang[i]=1;luu()}};
+      d.append(n);const s=document.createElement('p');s.className='nhac';d.append(s);if(c.xong)s.textContent=lien>=2?'Em đã nắm được dạng này.':lien===1?'Đúng thêm một câu nữa là đạt dạng này.':'Xem lại cách giải rồi thử câu mới nhé.';return d}))};
   b.onclick=()=>{dem1('hoc-luyen');moi()}});
 /* ---- tự luyện cả bài ---- */
 const TL=$('#tuBox');let DE=[];
@@ -373,33 +395,63 @@ async function deMoi(ds){
   try{await napKho()}catch(e){TL.innerHTML=LOI;$('#tuBat').hidden=false;return}
   $('#tuBat').hidden=true;DE=ds||chonDe();veDe();
 }
+const oTu=$('.trong ol[data-cho=tu]'),dem2=$('#tuDem');
 function veDe(){
-  TL.innerHTML='<div id="tuDiem" role="status"></div>';DE.forEach((c,i)=>TL.append(theCau(c,'Câu '+(i+1))));
-  const h=document.createElement('div');h.className='hang';h.innerHTML='<button type="button" class="nut" id="nop">Nộp bài</button><button type="button" class="nut phu" id="lai">Đặt lại, đổi câu mới</button>';TL.append(h);
-  const p=document.createElement('p');p.className='nho-chu';p.id='tuDem';TL.append(p);demCau();
-  $('#nop').onclick=nop;$('#lai').onclick=()=>{dem1('hoc-doi-cau');deMoi();$('#tu').scrollIntoView()};
+  TL.innerHTML='<div id="tuDiem" role="status"></div>';DE.forEach((c,i)=>{const e=theCau(c,'Câu '+(i+1));e.id='cau'+i;TL.append(e)});
+  oTu.innerHTML=DE.map((_,i)=>`<li><a href="#cau${i}" aria-label="Câu ${i+1}"><b>${i+1}</b></a></li>`).join('');
+  const h=document.createElement('div');h.className='hang';h.id='tuNut';h.innerHTML='<button type="button" class="nut" id="nop">Nộp bài</button><button type="button" class="nut phu" id="lai">Đặt lại, đổi câu mới</button><p class="nhac" role="status"></p>';TL.append(h);
+  $('#nop').onclick=nop;$('#lai').onclick=()=>{dem1('hoc-doi-cau');deMoi()};demCau();hien('tu',dg,0);
 }
-function demCau(){const p=$('#tuDem');if(p)p.textContent=`Đã trả lời ${DE.filter(duLam).length}/${DE.length} câu. Câu bỏ trống tính 0 điểm.`}
+let nhac=false;
+function demCau(){nhac=false;$('#tuNut .nhac').textContent='';dem2.innerHTML=`<span>Đã trả lời </span>${DE.filter(duLam).length}/${DE.length}<span> câu</span>`;$$('a',oTu).forEach((a,i)=>a.classList.toggle('lam',duLam(DE[i])))}
 TL.addEventListener('tra-loi',demCau);
 function nop(){
+  const thieu=DE.map((c,i)=>duLam(c)?0:i+1).filter(Boolean);
+  if(thieu.length&&!nhac){nhac=true;$('#tuNut .nhac').textContent=`Em chưa làm xong câu ${thieu.join(', ')}. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.`;return}
   dem1('hoc-nop');DE.forEach(c=>{c.xong=true;c.ve()});const s=DE.reduce((t,c)=>t+cham(c),0),d=Math.round(s/DE.length*100)/10;
   TD.best=Math.max(TD.best||0,d);TD.n=(TD.n||0)+1;luu();
   const theo=HOC.dang.map((ids,i)=>{const L=DE.filter(c=>ids.includes(c.id));return{i,n:L.length,ok:L.filter(c=>cham(c)===1).length}}).filter(x=>x.n),yeu=theo.filter(x=>x.ok<x.n);
-  $('#tuDiem').innerHTML=`<div class="diem"><div class="to">${String(d).replace('.',',')}<small>/10</small></div><div><b>${d>=8?'Em nắm chắc bài này.':d>=5?'Gần được rồi, còn vài chỗ cần xem lại.':'Em nên học lại phương pháp giải trước khi làm đề mới.'}</b><ul>${theo.map(x=>`<li><span>${HOC.tenDang[x.i]}</span><span>${x.ok}/${x.n} câu${x.ok<x.n?` · <a href="#dg${x.i}">học lại</a>`:''}</span></li>`).join('')}</ul></div></div>`;
-  $('#nop').hidden=true;$('#tuDem').textContent=`Điểm cao nhất của em ở bài này: ${String(TD.best).replace('.',',')}. Kết quả chỉ lưu trên máy này.`;$('#lai').className='nut';
-  if(yeu.length){const b=document.createElement('button');b.type='button';b.className='nut phu';b.id='laiSai';b.textContent='Chỉ làm lại dạng sai, số khác';b.onclick=()=>{deMoi(DE.filter(c=>cham(c)<1).map(c=>Object.assign(sinh(c.kind,c.id),{cua:c.cua})));$('#tu').scrollIntoView()};$('#lai').after(b)}
-  $('#tu').scrollIntoView();
+  $('#tuDiem').innerHTML=`<div class="diem"><div class="to">${String(d).replace('.',',')}<small>/10</small></div><div><b>${d>=8?'Em nắm chắc bài này.':d>=5?'Gần được rồi, còn vài chỗ cần xem lại.':'Em nên học lại cách giải trước khi làm đề mới.'}</b><ul>${theo.map(x=>`<li><span>${HOC.tenDang[x.i]}</span><span>${x.ok}/${x.n} câu${x.ok<x.n?` · <a href="#dg${x.i}">học lại</a>`:''}</span></li>`).join('')}</ul></div></div>`;
+  $$('a',oTu).forEach((a,i)=>a.className=cham(DE[i])===1?'xong':'lech');dem2.innerHTML=`${DE.filter(c=>cham(c)===1).length}/${DE.length}<span> câu đúng</span>`;
+  $('#nop').hidden=true;$('#tuNut .nhac').textContent=`Điểm cao nhất của em ở bài này: ${String(TD.best).replace('.',',')}. Kết quả chỉ lưu trên máy này.`;$('#lai').className='nut';
+  if(yeu.length){const b=document.createElement('button');b.type='button';b.className='nut phu';b.id='laiSai';b.textContent='Chỉ làm lại dạng sai, số khác';b.onclick=()=>deMoi(DE.filter(c=>cham(c)<1).map(c=>Object.assign(sinh(c.kind,c.id),{cua:c.cua})));$('#lai').after(b)}
+  $('#tuDiem').append($('#tuNut'));hien('tu',dg,0);   /* điểm và nút làm tiếp ở đầu, lời giải từng câu ở dưới */
 }
 $('#tuBat').onclick=()=>deMoi();
-/* link tới một dạng thì mở dạng đó ra */
-const moDang=()=>{const e=/^#dg\d+$/.test(location.hash)&&$(location.hash);if(e)e.open=true};addEventListener('hashchange',moDang);moDang();
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dg"]');if(a&&$(a.getAttribute('href')).tagName==='DETAILS')$(a.getAttribute('href')).open=true});
-/* thanh bước: đánh dấu phần đang xem */
-const BUOC=$$('.buoc a'),danhDau=()=>{const y=innerHeight*.35;let k=0;BUOC.forEach((a,i)=>{if($(a.getAttribute('href')).getBoundingClientRect().top<y)k=i});BUOC.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
-addEventListener('scroll',danhDau,{passive:true});danhDau();
-$('.mucnut').onclick=e=>{const m=$('.muc');e.target.setAttribute('aria-expanded',m.classList.toggle('mo-ra'))};
+/* ---- mỗi lần chỉ hiện một phần (và một dạng); thanh trên, cột trái đứng yên; quay lại phần nào thì về đúng chỗ đang đọc ---- */
+const PH=$$('.phan').map(e=>e.id),CHO={},TEN={ly:'Trong phần này',dg:'Các dạng',tu:'Câu hỏi'};let ph='',dg=0;
+const noi=()=>ph==='dg'?'dg'+dg:ph,cuon=y=>scrollTo({top:y,behavior:'instant'});
+function hien(p,d=dg,y){
+  if(ph)CHO[noi()]=scrollY;ph=p;dg=d;
+  PH.forEach(k=>$('#'+k).hidden=k!==p);$$('.dg').forEach((e,i)=>e.hidden=i!==d);
+  $$('.buoc a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const co=TEN[p]&&(p!=='tu'||DE.length>0);$('.trong').hidden=!co;$('.trong h2').textContent=TEN[p]||'';$$('.trong ol').forEach(o=>o.hidden=o.dataset.cho!==p);dem2.hidden=p!=='tu';
+  cuon(y??CHO[noi()]??0);soi();try{history.replaceState(null,'','#'+noi())}catch(e){}
+}
+/* đánh dấu ý, dạng, câu đang xem ở cột trái */
+let khoa=null;
+function soi(){
+  const A=$$(`.trong ol[data-cho="${ph}"] a`);if(!A.length)return;let k=0;
+  if(ph==='dg')k=dg;else if(khoa!=null)k=khoa;
+  else{const y=(parseFloat(getComputedStyle($(A[0].getAttribute('href'))).scrollMarginTop)||0)+innerHeight*.2;A.forEach((a,i)=>{if($(a.getAttribute('href')).getBoundingClientRect().top<y)k=i})}
+  A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+addEventListener('scroll',soi,{passive:true});for(const t of ['wheel','touchmove','keydown'])addEventListener(t,()=>{khoa=null},{passive:true});
+function toi(h){
+  const m=/^#(ly|dg|cau)(\d+)$/.exec(h);khoa=null;
+  if(PH.includes(h.slice(1))){hien(h.slice(1));return true}
+  if(!m||!$(h))return false;
+  if(m[1]==='dg'){hien('dg',+m[2]);return true}
+  hien(m[1]==='ly'?'ly':'tu');khoa=+m[2];$(h).scrollIntoView({behavior:'instant'});soi();return true;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&toi(a.getAttribute('href')))e.preventDefault()});
+addEventListener('hashchange',()=>toi(location.hash));
+const nutBai=$('.mucnut'),mucBai=$('.muc'),dongMuc=v=>{mucBai.classList.toggle('mo-ra',v);nutBai.setAttribute('aria-expanded',v)};
+nutBai.onclick=()=>dongMuc(!mucBai.classList.contains('mo-ra'));
+document.addEventListener('click',e=>{if(!e.target.closest('.muc,.mucnut'))dongMuc(false)});addEventListener('keydown',e=>{if(e.key==='Escape')dongMuc(false)});
 addEventListener('sim-dat',()=>{if(!TD.sim){TD.sim=1;luu()}});
-veTD();
+veTD();try{history.scrollRestoration='manual'}catch(e){}
+if(!toi(location.hash))hien('ly',0,0);
 }
 /* Mô phỏng số giao điểm của parabol y = x² và đường thẳng y = mx + n, gắn với Δ của x² − mx − n = 0 */
 {

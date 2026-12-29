@@ -177,7 +177,8 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 `node ../tools/ghep-hoc.js` (bước cuối của `build.sh`) dựng mỗi file `hoc/<môn>-<lớp>-bai-<n>.js` thành `../hoc/<môn>-<lớp>/bai-<n>.html` (lý thuyết, mô phỏng, các dạng có cách giải, tự luyện chấm ngay) và trang mục lục `../hoc/<môn>-<lớp>/index.html` có tiến độ. Lối vào: trang Tự luyện, lớp có tên trong `TU_HOC` (`tuluyen.js`).
 
 - **Thêm bài:** viết file khai báo theo mẫu `hoc/toan-9-bai-19.js`; công cụ dừng khi còn dạng của bài chưa xếp vào nhóm nào. Mô phỏng chỉ làm khi bài cần hình (`hoc/sim-*.js`). Người dạy môn đọc lý thuyết, cách giải trước khi đưa lên.
+- **Bố cục:** thanh trên (các phần) và cột trái (bài trong chương, mục trong phần) đứng yên, chỉ nội dung cuộn; mỗi lần hiện một phần, một dạng, quay lại thì về chỗ đang đọc. Màn hẹp: cột trái thành hàng số dưới thanh trên. Không thêm khối nào vào vùng đứng yên có chiều cao đổi theo nội dung; `thu-hoc.js` báo lỗi nếu vùng này xê dịch.
 - **Lời giải từng bước:** thêm `giai:[…]` vào dạng câu (đề in, PDF vẫn dùng `sol`).
 - **Dạng chỉ dùng ở trang bài học:** `hoc/cau-toan-9.js`, không vào ngân hàng chung để đề, phiếu theo mã cũ không đổi.
-- **`thi`:** số đề vào 10 có gặp dạng đó, đếm trên các đề ghi ở `THI` (`ghep-hoc.js`). Chưa đếm thì bỏ trống, không đoán.
+- **`thi`:** số đề vào 10 có gặp dạng đó, đếm trên các đề ghi ở `THI` (`ghep-hoc.js`). Chưa đếm thì bỏ trống, không đoán. Đang tắt hiện (`HIEN_THI=false`) cho tới khi so được với đề gốc của Sở.
 - **Kiểm tra:** `node ../tools/kiem-tra-hoc.js` (câu hỏi, lời giải ra đúng đáp số), `node ../tools/thu-hoc.js` (trình duyệt). Xem thử không cần ngân hàng trên mạng: `node ../tools/ghep-hoc.js --xem <thư mục>`.
