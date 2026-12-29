@@ -130,7 +130,9 @@ function soi(){
   const A=$$(`.trong ol[data-cho="${ph}"] a`);if(!A.length)return;let k=0;
   if(ph==='dg')k=dg;else if(khoa!=null)k=khoa;
   else{const y=(parseFloat(getComputedStyle($(A[0].getAttribute('href'))).scrollMarginTop)||0)+innerHeight*.2;A.forEach((a,i)=>{if($(a.getAttribute('href')).getBoundingClientRect().top<y)k=i})}
+  if(A[k].hasAttribute('aria-current'))return;
   A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const B=$('.ben'),q=A[k].getBoundingClientRect(),w=B.getBoundingClientRect();if(w.height){if(q.bottom>w.bottom)B.scrollTop+=q.bottom-w.bottom+8;else if(q.top<w.top)B.scrollTop-=w.top-q.top+8}   /* màn thấp: mục đang xem luôn nằm trong cột trái */
 }
 addEventListener('scroll',soi,{passive:true});for(const t of ['wheel','touchmove','keydown'])addEventListener(t,()=>{khoa=null},{passive:true});
 function toi(h){
