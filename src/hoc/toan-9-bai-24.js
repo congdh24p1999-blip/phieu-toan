@@ -1,0 +1,61 @@
+/* Bài học: Toán 9, Bài 24. Bảng tần số, tần số tương đối ghép nhóm và biểu đồ. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,a,b,m,f,am}=require('./ki-hieu.js'),{bang,cot,hai}=require('./hinh.js');
+const n=i('n'),N1=['[150; 155)','[155; 160)','[160; 165)','[165; 170)'];
+module.exports={
+  mon:'toan',lop:9,bai:24,ch:7,
+  moTa:'Ghép nhóm số liệu, lập bảng tần số và tần số tương đối ghép nhóm, đọc biểu đồ các cột liền nhau.',
+  mucTieu:['Đếm đúng số liệu thuộc mỗi nhóm, kể cả số liệu nằm ở mép nhóm.','Tính được tần số tương đối của từng nhóm và của nhiều nhóm gộp lại.','Đọc được biểu đồ tần số tương đối ghép nhóm dạng cột và dạng đoạn thẳng.'],
+  lyThuyet:[
+    {t:'Vì sao phải ghép nhóm',
+     h:`<p>Đo chiều cao của 40 bạn thì gần như mỗi bạn một số, bảng tần số sẽ rất dài mà không thấy được gì. Khi đó ta gom các số liệu gần nhau vào một nhóm.</p>
+        <p>Nhóm <b>[${a}; ${b})</b> gồm các số liệu ${x} thoả mãn ${a} ≤ ${x} < ${b}. Độ dài nhóm là ${b} ${am} ${a}.</p>
+        <p>Dấu [ là có lấy, dấu ) là không lấy. Bạn cao đúng 155 cm thuộc nhóm [155; 160), không thuộc nhóm [150; 155).</p>`,
+     saiHay:'Tính số liệu ở mép vào cả hai nhóm. Mỗi số liệu chỉ thuộc đúng một nhóm, là nhóm bắt đầu bằng số đó.',
+     hoi:{q:'Bạn cân nặng 50 kg thuộc nhóm nào?',o:['[45; 50)','[50; 55)','Cả hai nhóm','Không thuộc nhóm nào'],d:1,g:'[45; 50) không lấy 50, còn [50; 55) có lấy 50.'}},
+    {t:'Bảng tần số ghép nhóm',
+     h:`<p>Chiều cao (cm) của 40 học sinh:</p>${bang(['Nhóm',...N1],[['Tần số',6,12,16,6],['Tần số tương đối','15%','30%','40%','15%']])}
+        <p>Tần số của nhóm là số số liệu thuộc nhóm đó. Tần số tương đối vẫn tính như bài trước: chia cho cỡ mẫu rồi nhân với 100%.</p>`,
+     hoi:{q:'Tỉ lệ học sinh cao dưới 160 cm là',o:['30%','45%','18%','85%'],d:1,g:'Gộp hai nhóm đầu: 15% + 30% = 45%.'}},
+    {t:'Biểu đồ dạng cột: các cột liền nhau',
+     h:`<p>Mỗi nhóm là một cột, đáy cột chạy từ đầu này đến đầu kia của nhóm nên các cột <b>nằm sát nhau</b>.</p>${cot('Biểu đồ tần số tương đối ghép nhóm dạng cột',[150,155,160,165,170],[15,30,40,15],{lien:true,max:50,buoc:10,pt:true,truc:'Chiều cao (cm)',dung:'%'})}`,
+     hoi:{q:'Trong biểu đồ trên, cột cao nhất ứng với nhóm',o:['[155; 160)','[160; 165)','[165; 170)','[150; 155)'],d:1,g:'Cột 40% nằm giữa hai mốc 160 và 165.'}},
+    {t:'Biểu đồ dạng đoạn thẳng: dùng điểm giữa nhóm',
+     h:`<p>Mỗi nhóm được đại diện bởi số ở chính giữa, bằng ${f(`${a} + ${b}`,2)}. Chấm các điểm có hoành độ là số đại diện, tung độ là tần số tương đối, rồi nối lại.</p>${cot('Biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng',['152,5','157,5','162,5','167,5'],[15,30,40,15],{duong:true,max:50,buoc:10,pt:true,truc:'Chiều cao (cm)',dung:'%'})}`,
+     hoi:{q:'Giá trị đại diện của nhóm [40; 50) là',o:['40','45','50','10'],d:1,g:`${f('40 + 50',2)} = 45. Số 10 là độ dài của nhóm.`}},
+  ],
+  nhoNhanh:[[`Nhóm [${a}; ${b})`,`${a} ≤ ${x} < ${b}: lấy đầu trái, không lấy đầu phải`],['Độ dài nhóm',`${b} ${am} ${a}`],['Giá trị đại diện',f(`${a} + ${b}`,2)],['Biểu đồ cột ghép nhóm','Các cột liền nhau'],['Tỉ lệ của nhiều nhóm','Cộng các tần số tương đối']],
+  dang:[
+    {t:'Ghép nhóm từ dãy số liệu',ids:['k9-24-grp','t9-24-grp','k9-24-len'],
+     nhan:'Đề cho dãy số liệu chưa ghép, hỏi tần số hoặc tần số tương đối của một nhóm.',
+     cach:[`Viết điều kiện của nhóm: ${a} ≤ ${x} < ${b}.`,'Đọc từng số liệu, đánh dấu số thuộc nhóm. Để ý số nằm ở mép.','Cần phần trăm thì chia cho cỡ mẫu rồi nhân với 100%.'],
+     vd:{de:'Thời gian (phút) đi từ nhà đến trường của 20 bạn: 5, 12, 20, 8, 15, 25, 10, 30, 18, 22, 7, 14, 10, 28, 16, 9, 20, 35, 11, 13. Tính tần số tương đối của nhóm [10; 20).',
+       giai:[`Nhóm [10; 20) gồm các số ${x} với 10 ≤ ${x} < 20.`,'Các số thuộc nhóm: 12, 15, 10, 18, 14, 10, 16, 11, 13. Lấy số 10, không lấy số 20.',`Tần số của nhóm là 9, tần số tương đối là ${f(9,20)} · 100% = 45%.`]},
+     sai:'Đếm cả hai số 20 vào nhóm [10; 20), thành 11 số.'},
+    {t:'Đọc bảng ghép nhóm',ids:['t9-24-tab','t9p-24-count','t9p-24-under','k9n5-24-miss','ds9-24-grp','ds9p-24-palm'],
+     nhan:'Đề cho bảng đã ghép nhóm, hỏi tỉ lệ từ một mốc trở lên, dưới một mốc, hoặc đổi phần trăm ra số lượng.',
+     cach:['Tìm cỡ mẫu bằng cách cộng các tần số (nếu đề chưa cho).','Chọn các nhóm nằm trọn trong khoảng cần tính rồi cộng lại.','Từ số lượng ra phần trăm: chia cho cỡ mẫu. Từ phần trăm ra số lượng: nhân với cỡ mẫu.'],
+     vd:{de:'Bảng cho biết cân nặng của học sinh lớp 9A. Có bao nhiêu phần trăm học sinh nặng từ 50 kg trở lên?',hinh:bang(['Nhóm (kg)','[40; 45)','[45; 50)','[50; 55)','[55; 60)'],[['Tần số',7,13,12,8]]),
+       giai:['Cỡ mẫu: 7 + 13 + 12 + 8 = 40.','Từ 50 kg trở lên gồm hai nhóm [50; 55) và [55; 60): 12 + 8 = 20 học sinh.',`Tỉ lệ: ${f(20,40)} · 100% = 50%.`]},
+     sai:'Bỏ sót nhóm bắt đầu đúng ở mốc. “Từ 50 trở lên” có lấy nhóm [50; 55).'},
+    {t:'Đọc biểu đồ ghép nhóm',ids:['k9-24-hist','n9-v-hist','k9p-24-hist','t9-24-hist'],
+     nhan:'Biểu đồ có các cột sát nhau, số ghi ở mép cột là đầu của các nhóm.',
+     cach:['Xem trục đứng ghi tần số hay phần trăm.','Đọc hai mép của cột để biết nhóm, đọc số trên đầu cột.','Cộng các cột thuộc khoảng cần tính. Nếu cần số lượng thì nhân phần trăm với cỡ mẫu.'],
+     vd:{de:'Biểu đồ cho biết thời gian tự học mỗi ngày của 200 học sinh. Có bao nhiêu bạn tự học từ 60 phút đến dưới 120 phút?',hinh:cot('Biểu đồ thời gian tự học',[30,60,90,120,150],[18,36,30,16],{lien:true,max:50,buoc:10,pt:true,truc:'Thời gian (phút)',dung:'%'}),
+       giai:['Khoảng từ 60 đến dưới 120 gồm hai nhóm [60; 90) và [90; 120).','Tỉ lệ: 36% + 30% = 66%.','Số học sinh: 200 · 66% = 132 (bạn).']},
+     sai:'Trả lời 66 bạn. 66 là phần trăm, còn phải nhân với 200.'},
+  ],
+  giai:{
+    'k9-24-grp':[['Đếm',['Nhóm lấy đầu trái, không lấy đầu phải.','*']],['',['Cộng các tần số để có cỡ mẫu, rồi lấy tần số của nhóm chia cho cỡ mẫu.','*']]],
+    't9-24-grp':['Đếm các số liệu thuộc nhóm, lấy đầu trái, không lấy đầu phải. Sau đó chia cho cỡ mẫu.','*'],
+    'k9-24-len':['Độ dài nhóm bằng đầu phải trừ đầu trái.','*'],
+    't9-24-tab':['Cỡ mẫu là tổng các tần số. Cộng tần số của các nhóm từ mốc đó trở lên rồi chia cho cỡ mẫu.','*'],
+    't9p-24-count':['Đổi phần trăm ra số lượng: lấy cỡ mẫu nhân với tần số tương đối của nhóm.','*'],
+    't9p-24-under':['Cộng tần số của các nhóm nằm hẳn phía dưới mốc, rồi chia cho cỡ mẫu.','*'],
+    'k9n5-24-miss':['Tìm tần số còn thiếu bằng cách lấy cỡ mẫu trừ các tần số đã biết, rồi mới tính phần trăm.','*'],
+    'k9-24-hist':[['Cột cao nhất',['Nhóm có tần số lớn nhất ứng với cột cao nhất. Đọc hai mép của cột để biết nhóm.','*']],['',['Cỡ mẫu bằng tổng tần số của tất cả các cột.','*']]],
+    'n9-v-hist':['Trục đứng ghi phần trăm. Tìm các cột nằm trong khoảng cần tính, cộng phần trăm rồi nhân với cỡ mẫu.','*'],
+    'k9p-24-hist':['Chọn các cột từ mốc đó trở lên rồi cộng phần trăm.','*'],
+    't9-24-hist':['Cộng tần số các cột để có cỡ mẫu, rồi lấy tần số của nhóm chia cho cỡ mẫu.','*'],
+  },
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+};

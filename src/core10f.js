@@ -185,7 +185,9 @@ N10b('k10-26-comp',9,'NB',[26],r=>{
 });
 /* hai con xúc xắc: các biến cố đếm bằng máy */
 const DICE2=[['tổng số chấm bằng ',(a,b,s)=>a+b===s,[4,12]],['tổng số chấm lớn hơn ',(a,b,s)=>a+b>s,[6,10]],['tích số chấm là số chẵn',(a,b)=>a*b%2===0],['hai mặt có số chấm bằng nhau',(a,b)=>a===b],['có ít nhất một mặt ',(a,b,s)=>a===s||b===s,[1,6],' chấm'],['hiệu số chấm (lớn trừ nhỏ) bằng ',(a,b,s)=>Math.abs(a-b)===s,[1,4]]];
-const dice2=r=>{const D=r.pick(DICE2),s=D[2]?r.int(D[2][0],D[2][1]):0;let n=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(D[1](a,b,s))n++;return{txt:D[0]+(D[2]?s:'')+(D[3]||''),n}};
+/* kể các cặp (x; y) thoả điều kiện cho lời giải từng bước: ít thì ghi hết, nhiều thì đếm theo giá trị thứ nhất */
+const keCap=(A,B,ok,lan='Số thứ nhất')=>{const L=A.map(a=>B.filter(b=>ok(a,b)).map(b=>`(${a}; ${b})`)),n=L.flat().length;return n<=9?`Các kết quả thuận lợi: ${L.flat().join(', ')}. Có ${n} kết quả.`:`${lan} là ${A.join('; ')} thì lần lượt có ${L.map(l=>l.length).join('; ')} kết quả thuận lợi, tổng cộng ${n} kết quả.`};
+const dice2=r=>{const D=r.pick(DICE2),s=D[2]?r.int(D[2][0],D[2][1]):0;let n=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(D[1](a,b,s))n++;return{txt:D[0]+(D[2]?s:'')+(D[3]||''),n,ke:keCap([1,2,3,4,5,6],[1,2,3,4,5,6],(a,b)=>D[1](a,b,s),'Lần gieo thứ nhất')}};
 N10b('k10-27-dice',9,'TH',[26,27],r=>{
   const E=dice2(r),p=Q(E.n,36);
   return mkF(r,{stem:`Gieo một con xúc xắc cân đối và đồng chất hai lần liên tiếp. Xác suất của biến cố "${E.txt}" là`,correct:p,cands:[Q(E.n,6),Q(E.n+1,36),Q(E.n-1,36),qsub(Q(1),p),Q(E.n,12)].filter(x=>x[0]>0&&x[0]<x[1]),

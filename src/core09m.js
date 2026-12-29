@@ -74,7 +74,7 @@ TLN9b('t9-v-bags',8,'TH',[25,26],r=>{
     const ev=r.int(0,2),E=[['Tích hai số ghi trên hai tấm thẻ là số lẻ',(x,y)=>x*y%2===1],['Tổng hai số ghi trên hai tấm thẻ là số chẵn',(x,y)=>(x+y)%2===0],['Tích hai số ghi trên hai tấm thẻ chia hết cho 3',(x,y)=>x*y%3===0]][ev];
     let f=0;A.forEach(x=>B.forEach(y=>{if(E[1](x,y))f++}));const P=f/(m*n),ans=Math.round(P*100)/100;if(f===0||f===m*n||!fit4(ans))continue;
     return{kind:'tln',stem:`Túi ${I('A')} chứa ${m} tấm thẻ màu đỏ được đánh số ${A.join('; ')}; túi ${I('B')} chứa ${n} tấm thẻ màu xanh được đánh số ${B.join('; ')}. Lấy ngẫu nhiên từ mỗi túi một tấm thẻ. Tính xác suất của biến cố “${E[0]}” (làm tròn kết quả đến hàng phần trăm).`,ans,
-      sol:`Không gian mẫu có ${m}·${n} = ${m*n} kết quả đồng khả năng. Đếm các cặp thuận lợi được ${f} cặp. P = ${fr(f,m*n)} ≈ ${fmt(ans)}.`,chk:()=>f>0}}
+      sol:`Không gian mẫu có ${m}·${n} = ${m*n} kết quả đồng khả năng. Đếm các cặp thuận lợi được ${f} cặp. P = ${fr(f,m*n)} ≈ ${fmt(ans)}.`,giai:[`Mỗi kết quả là một cặp (số ở túi A; số ở túi B): n(Ω) = ${m}·${n} = ${m*n}, các kết quả đồng khả năng.`,keCap(A,B,E[1],'Số lấy từ túi A'),`P = ${fr(f,m*n)} ${Math.abs(P-ans)<1e-9?'=':'≈'} ${fmt(ans)}.`],chk:()=>f>0}}
 });
 
 /* ---------- Trả lời ngắn: trả nợ dần mỗi tháng một khoản bằng nhau (Khánh Hòa, Phần III câu 16) ---------- */

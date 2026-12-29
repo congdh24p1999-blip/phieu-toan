@@ -1,0 +1,72 @@
+/* Bài học: Toán 9, Bài 31. Hình trụ và hình nón. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,f,can}=require('./ki-hieu.js'),{tru,non,hai}=require('./hinh.js');
+const r=i('r'),h=i('h'),l=i('l'),V=i('V'),S=i('S'),xq=`${S}<sub>xq</sub>`,tp=`${S}<sub>tp</sub>`,mu=(s,n=2)=>`${s}<sup>${n}</sup>`,giua=s=>`<p style="text-align:center;font-size:1.1em">${s}</p>`;
+module.exports={
+  mon:'toan',lop:9,bai:31,ch:10,sim:'khaitrien',
+  moTa:'Diện tích xung quanh, thể tích hình trụ và hình nón, tính ngược bán kính, chiều cao, bài toán thực tế; có mô phỏng khai triển hình nón.',
+  mucTieu:['Nhận ra bán kính đáy, chiều cao, đường sinh trên hình và khi quay hình phẳng.','Dùng đúng công thức diện tích xung quanh và thể tích.','Giải được bài thực tế: đổi đơn vị, ghép khối, khoét khối.'],
+  lyThuyet:[
+    {t:'Hình trụ',
+     h:`<p>Quay hình chữ nhật quanh một cạnh cố định được hình trụ. Cạnh cố định là chiều cao ${h}, cạnh kề với nó quét thành đáy và là bán kính ${r}.</p>${tru()}
+        ${giua(`${xq} = 2π${r}${h}, &nbsp; ${V} = π${mu(r)}${h}.`)}
+        <p>Trải mặt xung quanh ra được hình chữ nhật có một cạnh là chu vi đáy 2π${r}, cạnh kia là ${h}. Diện tích toàn phần cộng thêm hai đáy: ${tp} = 2π${r}${h} + 2π${mu(r)}.</p>`,
+     saiHay:'Đề cho đường kính mà thay luôn vào chỗ bán kính. Việc đầu tiên là chia đôi đường kính.',
+     hoi:{q:'Hình trụ có bán kính đáy 3 cm, chiều cao 5 cm. Thể tích là',o:['30π cm³','45π cm³','15π cm³','75π cm³'],d:1,g:`${V} = π · ${mu(3)} · 5 = 45π (cm³). Số 30π là diện tích xung quanh.`}},
+    {t:'Hình nón',
+     h:`<p>Quay tam giác vuông quanh một cạnh góc vuông cố định được hình nón. Cạnh cố định là chiều cao ${h}, cạnh góc vuông kia là bán kính ${r}, cạnh huyền là <b>đường sinh</b> ${l}.</p>${non()}
+        ${giua(`${mu(l)} = ${mu(r)} + ${mu(h)}, &nbsp; ${xq} = π${r}${l}, &nbsp; ${V} = ${f(1,3)}π${mu(r)}${h}.`)}
+        <p>Thể tích hình nón bằng một phần ba thể tích hình trụ cùng đáy, cùng chiều cao.</p>`,
+     saiHay:`Dùng ${h} trong diện tích xung quanh, hoặc dùng ${l} trong thể tích. Diện tích xung quanh đi với đường sinh, thể tích đi với chiều cao.`,
+     hoi:{q:'Hình nón có bán kính đáy 6 cm, chiều cao 8 cm. Diện tích xung quanh là',o:['48π cm²','60π cm²','96π cm²','36π cm²'],d:1,g:`${l} = ${can('36 + 64')} = 10, ${xq} = π · 6 · 10 = 60π (cm²).`}},
+    {t:'Mặt xung quanh hình nón trải phẳng',
+     h:`<p>Cắt hình nón theo một đường sinh rồi trải ra, được hình quạt tròn có bán kính ${l} và cung dài bằng chu vi đáy 2π${r}. Từ đó góc của hình quạt bằng ${f(r,l)} · 360°.</p>
+        <p>Muốn làm chiếc mũ sinh nhật bán kính đáy 10 cm, đường sinh 30 cm thì cắt hình quạt bán kính 30 cm, góc ${f(10,30)} · 360° = 120°.</p>`,
+     hoi:{q:'Hình nón có bán kính đáy 5 cm, đường sinh 20 cm. Mặt xung quanh trải ra là hình quạt có góc',o:['45°','90°','60°','120°'],d:1,g:`${f(5,20)} · 360° = 90°.`}},
+    {t:'Đổi đơn vị trong bài thực tế',
+     h:`<ul><li>1 dm³ = 1 lít, 1 m³ = 1000 lít, 1 lít = 1000 cm³.</li><li>Đổi mọi độ dài về cùng một đơn vị trước khi tính.</li><li>Chỉ thay π ≈ 3,14 và làm tròn ở bước cuối cùng.</li></ul>`,
+     hoi:{q:'Bình hình trụ chứa 5000 cm³ nước, tức là',o:['50 lít','5 lít','0,5 lít','500 lít'],d:1,g:'1000 cm³ = 1 dm³ = 1 lít.'}},
+  ],
+  nhoNhanh:[['Hình trụ',`${xq} = 2π${r}${h}, ${V} = π${mu(r)}${h}`],['Hình nón',`${xq} = π${r}${l}, ${V} = ${f(1,3)}π${mu(r)}${h}`],['Đường sinh',`${mu(l)} = ${mu(r)} + ${mu(h)}`],['Toàn phần','Cộng diện tích đáy: trụ hai đáy, nón một đáy'],['1 lít','1 dm³ = 1000 cm³']],
+  dang:[
+    {t:'Tìm bán kính, chiều cao, đường sinh',ids:['k9-31-rot','k9q-31-rot','m9p-31-h'],
+     nhan:'“Quay hình chữ nhật (tam giác vuông) quanh cạnh … cố định”, hoặc cho hai trong ba số bán kính, chiều cao, đường sinh của hình nón và hỏi số còn lại.',
+     cach:['Cạnh cố định nằm trên trục: đó là chiều cao.','Cạnh vuông góc với cạnh cố định quét thành đáy: đó là bán kính.','Với tam giác vuông, cạnh huyền là đường sinh. Thiếu một trong ba số thì dùng định lí Pythagore.'],
+     vd:{de:`Tam giác ${i('ABC')} vuông tại ${i('A')}, ${i('AB')} = 9 cm, ${i('AC')} = 12 cm. Quay tam giác quanh cạnh ${i('AC')} cố định. Tìm ${r}, ${h}, ${l} của hình nón.`,
+       giai:[`Cạnh cố định là ${i('AC')} nên ${h} = 12 cm.`,`${i('AB')} vuông góc với ${i('AC')} nên ${r} = 9 cm.`,`${l} = ${i('BC')} = ${can('81 + 144')} = 15 (cm).`]},
+     sai:'Quay quanh cạnh khác nhưng vẫn lấy chiều cao như cũ. Đổi cạnh cố định thì bán kính và chiều cao đổi chỗ cho nhau.'},
+    {t:'Tính diện tích, thể tích theo công thức',ids:['k9-31-coneL','k9-31-cylV','k9-31-cylS','k9-31-cone','k9q-31-coneS','m9l-31-cyl','t9-31-cyl','t9-31-cone','t9l-31-cone','ds9p-31-cyl','ds9p-31-cone'],
+     nhan:'Cho đủ hai trong ba số bán kính, chiều cao, đường sinh.',
+     cach:['Ghi ra bán kính (nhớ chia đôi nếu cho đường kính), chiều cao, đường sinh.','Hình nón thiếu đường sinh hoặc chiều cao: tìm bằng định lí Pythagore.','Chọn công thức theo câu hỏi. Cần nguyên liệu để phủ, dán: diện tích. Cần sức chứa: thể tích.','Thay số, để π lại, cuối cùng mới tính gần đúng.'],
+     vd:{de:'Một chiếc phễu hình nón có đường kính miệng 12 cm, chiều cao 8 cm. Tính diện tích tôn làm phễu (không tính mép dán) và sức chứa của phễu.',
+       giai:[`${r} = 12 : 2 = 6 (cm), ${h} = 8 cm.`,`${l} = ${can(`${mu(6)} + ${mu(8)}`)} = 10 (cm).`,`Diện tích tôn: ${xq} = π · 6 · 10 = 60π ≈ 188,5 (cm²).`,`Sức chứa: ${V} = ${f(1,3)}π · ${mu(6)} · 8 = 96π ≈ 301,6 (cm³).`]},
+     sai:'Phễu không có đáy mà vẫn tính diện tích toàn phần. Đọc kĩ xem vật có nắp, có đáy không.'},
+    {t:'Tính ngược bán kính, chiều cao',ids:['h9-31-nguoc'],
+     nhan:'Cho diện tích hoặc thể tích, hỏi bán kính hoặc chiều cao.',
+     cach:['Viết công thức có chứa đại lượng cần tìm.','Thay các số đã biết vào.','Chia hai vế cho π rồi giải phương trình.'],
+     vd:{de:'Hình nón có thể tích 48π cm³, bán kính đáy 4 cm. Tính chiều cao và diện tích xung quanh.',
+       giai:[`${f(1,3)}π · ${mu(4)} · ${h} = 48π, nên 16${h} = 144.`,`${h} = 9 (cm).`,`${l} = ${can('16 + 81')} = ${can(97)} (cm), ${xq} = 4${can(97)}π ≈ 123,8 (cm²).`]},
+     sai:`Quên nhân 3 khi khử ${f(1,3)} ở công thức thể tích hình nón.`},
+    {t:'Bài thực tế: đổi lít, ghép và khoét khối',ids:['h9-31-lit','h9-31-ghep'],
+     nhan:'Bồn nước, thùng sơn, lều, khối gỗ bị khoét.',
+     cach:['Tách vật thành các khối đã biết công thức.','Ghép thêm thì cộng thể tích, khoét bỏ thì trừ thể tích.','Đổi đơn vị đúng theo câu hỏi rồi mới làm tròn.'],
+     vd:{de:'Một thùng hình trụ có đường kính đáy 40 cm, cao 50 cm (đo trong lòng). Thùng đựng đầy nước thì rót được nhiều nhất bao nhiêu chai 1,5 lít?',
+       giai:[`${r} = 20 cm. ${V} = π · ${mu(20)} · 50 = 20 000π (cm³).`,'20 000π cm³ = 20π dm³ = 20π lít ≈ 62,83 lít.','62,83 : 1,5 ≈ 41,9. Rót đầy được nhiều nhất 41 chai.']},
+     sai:'Làm tròn 41,9 thành 42 chai. Nước không đủ cho chai thứ 42, phải lấy phần nguyên.'},
+  ],
+  pi:['t9-31-cyl','t9-31-cone','t9l-31-cone','h9-31-lit'],
+  giai:{
+    'k9-31-rot':['Cạnh cố định là chiều cao, cạnh vuông góc với nó là bán kính đáy.','*'],
+    'k9q-31-rot':['Cạnh cố định là chiều cao, cạnh vuông góc với nó là bán kính đáy.','*'],
+    'k9-31-coneL':['Diện tích xung quanh hình nón: π nhân bán kính đáy nhân đường sinh.','*'],
+    'k9-31-cylV':[['hình nón',['Thể tích hình nón bằng một phần ba thể tích hình trụ cùng đáy, cùng chiều cao.','*']],['',['Thể tích hình trụ bằng diện tích đáy nhân chiều cao.','*']]],
+    'k9-31-cylS':[['toàn phần',['Diện tích toàn phần bằng diện tích xung quanh cộng diện tích hai đáy.','*']],['',['Diện tích xung quanh hình trụ bằng chu vi đáy nhân chiều cao.','*']]],
+    'k9-31-cone':['Hình nón dùng đường sinh khi tính diện tích, dùng chiều cao khi tính thể tích.','*'],
+    'k9q-31-coneS':['Diện tích xung quanh hình nón: π nhân bán kính đáy nhân đường sinh.','*'],
+    'm9l-31-cyl':['Xác định bán kính đáy và chiều cao rồi thay vào công thức.','*'],
+    't9-31-cyl':['Thể tích hình trụ bằng diện tích đáy nhân chiều cao.','*'],
+    't9-31-cone':['Lấy nửa đường kính để có bán kính, tìm đường sinh bằng định lí Pythagore, rồi tính diện tích xung quanh.','*'],
+    't9l-31-cone':['Thể tích hình nón bằng một phần ba diện tích đáy nhân chiều cao.','*'],
+    'm9p-31-h':['Bán kính đáy, chiều cao và đường sinh là ba cạnh của một tam giác vuông, đường sinh là cạnh huyền.','*'],
+  },
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+};

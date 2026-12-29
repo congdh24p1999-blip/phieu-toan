@@ -212,7 +212,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-18.html"><span>Bài trước</span>Bài 18. Hàm số y = ax² (a ≠ 0)</a><a href="bai-20.html"><span>Bài tiếp theo</span>Bài 20. Định lí Viète và ứng dụng</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":9,"bai":19,"kho":["../../mon/toan.js?v=ce1ff477","../../lop/9.js?v=136ffff4"],"hoi":[{"d":0,"g":"Số đứng trước \u003ci>x\u003c/i> là −4 nên \u003ci>b\u003c/i> = −4; không có hệ số tự do nên \u003ci>c\u003c/i> = 0."},{"d":0,"g":"\u003ci>x\u003c/i>\u003csup>2\u003c/sup> = −9 không xảy ra, vì bình phương của một số không bao giờ âm."},{"d":2,"g":"Δ = 3\u003csup>2\u003c/sup> − 4 · 1 · 5 = 9 − 20 = −11 \u003c 0. Phương trình vô nghiệm."},{"d":1,"g":"\u003ci>b\u003c/i>′ = −3 nên Δ′ = (−3)\u003csup>2\u003c/sup> − 1 · 5 = 4. Số 16 là Δ, gấp 4 lần Δ′."}],"dang":[["k9-19-which","k9p-19-std","ds9-19-eq"],["k9-19-delta","k9-19-dp","k9-19-count"],["k9-19-solve","t9-19-root","ds9-19-solve","h9-19-khuyet"],["h9-19-giao","k9n5-18-cut"],["t9p-19-throw","t9p-19-garden","t9p-19-box","k9p-19-pho"]],"tenDang":["Nhận dạng phương trình, xác định hệ số","Tính Δ, Δ′ và xét số nghiệm","Giải phương trình bậc hai","Giao điểm của parabol và đường thẳng","Bài toán thực tế dẫn đến phương trình bậc hai"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"rieng":true};
+<script>const HOC={"mon":"toan","lop":9,"bai":19,"kho":["../../mon/toan.js?v=271d13fb","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":0,"g":"Số đứng trước \u003ci>x\u003c/i> là −4 nên \u003ci>b\u003c/i> = −4; không có hệ số tự do nên \u003ci>c\u003c/i> = 0."},{"d":0,"g":"\u003ci>x\u003c/i>\u003csup>2\u003c/sup> = −9 không xảy ra, vì bình phương của một số không bao giờ âm."},{"d":2,"g":"Δ = 3\u003csup>2\u003c/sup> − 4 · 1 · 5 = 9 − 20 = −11 \u003c 0. Phương trình vô nghiệm."},{"d":1,"g":"\u003ci>b\u003c/i>′ = −3 nên Δ′ = (−3)\u003csup>2\u003c/sup> − 1 · 5 = 4. Số 16 là Δ, gấp 4 lần Δ′."}],"dang":[["k9-19-which","k9p-19-std","ds9-19-eq"],["k9-19-delta","k9-19-dp","k9-19-count"],["k9-19-solve","t9-19-root","ds9-19-solve","h9-19-khuyet"],["h9-19-giao","k9n5-18-cut"],["t9p-19-throw","t9p-19-garden","t9p-19-box","k9p-19-pho"]],"tenDang":["Nhận dạng phương trình, xác định hệ số","Tính Δ, Δ′ và xét số nghiệm","Giải phương trình bậc hai","Giao điểm của parabol và đường thẳng","Bài toán thực tế dẫn đến phương trình bậc hai"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -234,6 +234,14 @@ function prettyMath(h){
     /* dấu trừ đứng ngay trước phân số: tách ra một chút cho dễ nhìn */
     .replace(/−<span class="fr">/g,'−<span class="fr ng">');
 }
+/* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
+   Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
+function buocGiai(q,G){
+  if(q.giai||!G)return q.giai;
+  if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
+  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√])/u):b);
+}
 function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 9: bù những dạng SGK và đề vào 10 có mà ngân hàng chưa có câu chấm máy.
    Không đăng kí vào ngân hàng chung (core.js) để đề, phiếu theo mã cũ không đổi. Chạy sau khi tải mon/toan.js, lop/9.js.
    Kiểm tra: node tools/kiem-tra-hoc.js */
@@ -241,7 +249,7 @@ function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 9: bù 
 const X=I('x'),X2=X+sup(2),n1=X+sub(1),n2=X+sub(2),ng=n=>n<0?`(${sg(n)})`:sg(n),dau=n=>n<0?'−':'+';
 /* x² + bx + c */
 const bac2=(b,c,v=X)=>v+sup(2)+(b?` ${dau(b)} ${Math.abs(b)===1?'':Math.abs(b)}${v}`:'')+(c?` ${dau(c)} ${Math.abs(c)}`:'');
-const them=(kind,id,l,lv,gen)=>{T[kind][id]={id,g:9,hk:2,ch:6,les:[l],lv,hoc:true,gen}};
+const them=(kind,id,l,lv,gen)=>{T[kind][id]={id,g:9,hk:2,ch:l<22?6:l<25?7:l<27?8:l<31?9:10,les:[l],lv,hoc:true,gen}};
 
 /* ---- Bài 19 ---- */
 them('tln','h9-19-khuyet',19,'TH',r=>{const k=r.int(0,2);
@@ -300,6 +308,90 @@ them('tln','h9-21-rate',21,'VD',r=>{const tien=r.chance(.6),p=tien?r.int(4,12):r
       :`Dân số của một xã hiện nay là ${so(A)} người. Sau 2 năm, dân số xã đó là ${so(B)} người. Biết tỉ lệ tăng dân số hai năm như nhau, hỏi mỗi năm dân số xã đó tăng bao nhiêu phần trăm?`,ans:p,unit:'%',sol:`x = ${p}%.`,
     giai:[`Gọi ${tien?'lãi suất':'tỉ lệ tăng'} mỗi năm là x, viết dưới dạng số thập phân, x > 0.`,`Sau 1 năm có ${so(A)}(1 + x). Sau 2 năm có ${so(A)}(1 + x)², nên ${so(A)}(1 + x)² = ${so(B)}.`,
       `(1 + x)² = ${so(B)} : ${so(A)} = ${String(((100+p)**2/1e4).toFixed(4)).replace(/0+$/,'').replace('.',',')}, suy ra 1 + x = ${fmt((100+p)/100)} hoặc 1 + x = −${fmt((100+p)/100)}.`,`Vì x > 0 nên x = ${fmt(p/100)} = ${p}%.`],chk:()=>Math.abs(A*(1+p/100)**2-B)<1e-6}});
+
+/* ---- Bài 26 ---- */
+const pso=(a,b)=>{const g=(m,n)=>n?g(n,m%n):m,d=g(a,b);return[a/d,b/d]},lam2=v=>Math.round(v*100)/100;
+/* câu xác suất trắc nghiệm: k kết quả thuận lợi trên n */
+const cauXS=(r,stem,k,n,giai)=>{const G=g=>fr(...pso(g,n)),gt=(a,b)=>a/b,D=k/n,W=[];for(const [a,b] of r.shuffle([[k+1,n],[k-1,n],[n-k,n],[k+2,n],[k,n+k],[k+3,n],[k-2,n]]))if(a>0&&a<b&&Math.abs(gt(a,b)-D)>1e-9&&!W.some(w=>Math.abs(gt(...w)-gt(a,b))<1e-9))W.push([a,b]);
+  return mkTxt(r,{stem,correct:G(k),wrongs:W.slice(0,3).map(w=>fr(...pso(...w))),sol:`P = ${fr(k,n)}.`,giai:[...giai,`P = ${fr(k,n)}${pso(k,n)[1]===n?'':` = ${G(k)}`}.`],chk:()=>k>0&&k<n})};
+them('nlc','h9-26-xuthe',26,'TH',r=>{const n=r.int(4,8),S=[...Array(n).keys()].map(i=>i+1),B=r.pick([['số chẵn',v=>v%2===0],['số lẻ',v=>v%2===1],[`số lớn hơn ${n-2}`,v=>v>n-2],['số chia hết cho 3',v=>v%3===0]]),m=r.pick(['mặt sấp','mặt ngửa']),K=m==='mặt sấp'?'S':'N',L=S.filter(B[1]);
+  return cauXS(r,`Bạn Hà gieo một đồng xu cân đối và rút ngẫu nhiên một thẻ từ hộp có ${n} thẻ ghi các số 1, 2, …, ${n}. Xác suất của biến cố “Đồng xu xuất hiện ${m} và thẻ rút được ghi ${B[0]}” là`,L.length,2*n,
+    [`Kẻ bảng 2 dòng (S, N), ${n} cột (thẻ 1 đến ${n}): không gian mẫu có 2 · ${n} = ${2*n} kết quả. Đồng xu cân đối, thẻ rút ngẫu nhiên nên các kết quả đồng khả năng.`,`Kết quả thuận lợi: ${L.map(v=>`(${K}; ${v})`).join(', ')}. Có ${L.length} kết quả.`])});
+them('tln','h9-26-haitui',26,'VD',r=>{for(;;){const A=r.shuffle([1,2,3,4,5,6]).slice(0,r.int(2,3)).sort(),B=r.shuffle([0,1,2,3,4,5,6,7]).slice(0,r.int(3,4)).sort(),V=[],m=r.int(2,5)*10+r.int(1,8);
+  const e=r.pick([['chia hết cho 3',v=>v%3===0],['là số chẵn',v=>v%2===0],['chia hết cho 5',v=>v%5===0],[`lớn hơn ${m}`,v=>v>m]]);for(const a of A)for(const b of B)V.push(10*a+b);const T1=V.filter(e[1]),n=V.length;if(!T1.length||T1.length>n-2)continue;const p=lam2(T1.length/n),kh=Math.abs(p-T1.length/n)<1e-9;
+  return{kind:'tln',stem:`Túi I có các thẻ ghi số ${A.join('; ')}. Túi II có các thẻ ghi số ${B.join('; ')}. Rút ngẫu nhiên từ mỗi túi một thẻ rồi ghép thành số có hai chữ số, thẻ túi I là chữ số hàng chục, thẻ túi II là chữ số hàng đơn vị. Tính xác suất để số tạo thành ${e[0]} (viết dưới dạng số thập phân, làm tròn đến hàng phần trăm nếu cần).`,ans:p,unit:'',sol:`P = ${fr(T1.length,n)}.`,
+    giai:[`Kẻ bảng ${A.length} dòng, ${B.length} cột, được ${A.length} · ${B.length} = ${n} số đồng khả năng: ${V.join(', ')}.`,`Các số ${e[0]}: ${T1.join(', ')}. Có ${T1.length} số.`,`P = ${fr(T1.length,n)} ${kh?'=':'≈'} ${fmt(p)}.`],chk:()=>true}}});
+
+/* ---- Bài 27 ---- */
+const O_=I('O'),AB_=I('AB');
+them('tln','h9-27-day',27,'VD',r=>{const a=r.int(4,11)*10,c=r.int(3,10)*10;if(a===c)return T.tln['h9-27-day'].gen(r);
+  /* AB, CD cắt nhau tại X trong đường tròn; cung nhỏ AC = a, cung nhỏ BD = c; góc AXC = (a+c)/2 */
+  const P={A:onC(1,180+a/2-10),C:onC(1,180-a/2-10),B:onC(1,c/2+12),D:onC(1,-c/2+12)},[x1,y1]=P.A,[x2,y2]=P.B,[x3,y3]=P.C,[x4,y4]=P.D,t=((x3-x1)*(y4-y3)-(y3-y1)*(x4-x3))/((x2-x1)*(y4-y3)-(y2-y1)*(x4-x3));P.X=[x1+t*(x2-x1),y1+t*(y2-y1)];P.O=[0,0];
+  const h=fig9(P,{circ:[['O',1]],segs:[['A','B'],['C','D']],dashed:[['A','D']],lc:'O',w:180,h:180,off:{X:[0,-9],O:[-2,14]}}),v=(a+c)/2;
+  return{kind:'tln',stem:`Hai dây ${AB_} và ${I('CD')} của đường tròn (${O_}) cắt nhau tại điểm ${I('X')} nằm trong đường tròn (hình vẽ).${h}Biết cung nhỏ ${I('AC')} có số đo ${a}°, cung nhỏ ${I('BD')} có số đo ${c}°. Tính số đo góc ${I('AXC')} (đơn vị: độ).`,ans:v,unit:'°',sol:`∠AXC = ${v}°.`,
+    giai:[`Nối AD để đưa về hai góc nội tiếp.`,`Góc ADC chắn cung nhỏ AC nên ∠ADC = ${a}° : 2 = ${a/2}°. Góc DAB chắn cung nhỏ BD nên ∠DAB = ${c}° : 2 = ${c/2}°.`,`Góc AXC là góc ngoài tại X của tam giác AXD nên ∠AXC = ∠ADC + ∠DAB = ${a/2}° + ${c/2}° = ${v}°.`],chk:()=>{const u=[P.A[0]-P.X[0],P.A[1]-P.X[1]],w=[P.C[0]-P.X[0],P.C[1]-P.X[1]];return Math.abs(Math.acos((u[0]*w[0]+u[1]*w[1])/Math.hypot(...u)/Math.hypot(...w))*180/Math.PI-v)<1e-6}}});
+them('tln','h9-27-dk',27,'TH',r=>{const g=r.int(18,72),k=r.int(0,1),P={O:[0,0],A:[-1,0],B:[1,0],C:onC(1,2*g)};if(k)P.D=onC(1,g>45?235:300);
+  const segs=[['A','B'],['A','C'],['C','B'],...(k?[['A','D'],['D','C']]:[])],h=fig9(P,{circ:[['O',1]],segs,right:k?[]:[['A','C','B']],lc:'O',off:{O:[0,13]},w:180,h:180});
+  return k?{kind:'tln',stem:`Cho đường tròn (${O_}) đường kính ${AB_}. Điểm ${I('C')} thuộc đường tròn sao cho ∠${I('BAC')} = ${g}°; điểm ${I('D')} thuộc cung ${AB_} không chứa ${I('C')} (hình vẽ).${h}Tính số đo góc ${I('ADC')} (đơn vị: độ).`,ans:90-g,unit:'°',sol:`∠ADC = ∠ABC = ${90-g}°.`,
+      giai:['AB là đường kính nên góc nội tiếp ACB chắn nửa đường tròn, ∠ACB = 90°.',`Tam giác ABC vuông tại C: ∠ABC = 90° − ${g}° = ${90-g}°.`,`∠ADC và ∠ABC cùng chắn cung AC nên bằng nhau: ∠ADC = ${90-g}°.`],chk:()=>true}
+    :{kind:'tln',stem:`Cho đường tròn (${O_}) đường kính ${AB_} và điểm ${I('C')} thuộc đường tròn sao cho ∠${I('BAC')} = ${g}° (hình vẽ).${h}Tính số đo góc ${I('ABC')} (đơn vị: độ).`,ans:90-g,unit:'°',sol:`∠ABC = ${90-g}°.`,
+      giai:['AB là đường kính nên góc nội tiếp ACB chắn nửa đường tròn, ∠ACB = 90°.',`Tam giác ABC vuông tại C nên ∠ABC = 90° − ${g}° = ${90-g}°.`],chk:()=>true}});
+
+/* ---- Bài 28 ---- */
+them('tln','h9-28-bic',28,'VD',r=>{const A=r.int(20,60)*2,k=r.int(0,1),B=2*r.int(15,Math.floor((180-A)/2)-15),C=180-A-B;
+  return k?{kind:'tln',stem:`Cho tam giác ${I('ABC')} có ∠${I('A')} = ${A}°. Gọi ${I('I')} là tâm đường tròn nội tiếp tam giác. Tính số đo góc ${I('BIC')} (đơn vị: độ).`,ans:90+A/2,unit:'°',sol:`∠BIC = ${90+A/2}°.`,
+      giai:['I là giao điểm ba đường phân giác trong nên ∠IBC và ∠ICB lần lượt bằng nửa ∠B và nửa ∠C.',`∠B + ∠C = 180° − ${A}° = ${180-A}°, suy ra ∠IBC + ∠ICB = ${180-A}° : 2 = ${90-A/2}°.`,`Trong tam giác BIC: ∠BIC = 180° − ${90-A/2}° = ${90+A/2}°.`],chk:()=>true}
+    :{kind:'tln',stem:`Cho tam giác ${I('ABC')} có ∠${I('B')} = ${B}°, ∠${I('C')} = ${C}°. Gọi ${I('I')} là tâm đường tròn nội tiếp tam giác. Tính số đo góc ${I('BIC')} (đơn vị: độ).`,ans:180-(B+C)/2,unit:'°',sol:`∠BIC = ${180-(B+C)/2}°.`,
+      giai:[`BI, CI là các tia phân giác: ∠IBC = ${B}° : 2 = ${B/2}°, ∠ICB = ${C}° : 2 = ${C/2}°.`,`Trong tam giác BIC: ∠BIC = 180° − (${B/2}° + ${C/2}°) = ${180-(B+C)/2}°.`],chk:()=>true}});
+them('nlc','h9-28-canh',28,'TH',r=>{const k=r.int(1,9),noi=r.chance(.5),a=noi?6*k:3*k,R=`${k===1?'':k}√3`;   /* r = a√3/6 = k√3 khi a = 6k; R = a√3/3 = k√3 khi a = 3k */
+  return mkNum(r,{stem:`Đường tròn ${noi?'nội tiếp':'ngoại tiếp'} một tam giác đều có bán kính ${R} cm. Độ dài cạnh của tam giác đều đó là`,correct:a,cands:[3*k,6*k,2*k,9*k,12*k,k],f:v=>v+' cm',sol:`a = ${a} cm.`,
+    giai:[`Tam giác đều cạnh a có ${noi?`r = ${fr('a√3',6)}`:`R = ${fr('a√3',3)}`}.`,`${fr('a√3',noi?6:3)} = ${R}, suy ra a = ${k===1?'':`${noi?6:3} · ${k} = `}${a} (cm).`],chk:()=>Math.abs(a*Math.sqrt(3)/(noi?6:3)-k*Math.sqrt(3))<1e-9})});
+them('tln','h9-28-r',28,'VD',r=>{const [p,q,h]=r.pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[20,21,29],[15,20,25],[10,24,26]]),[b,c]=r.chance(.5)?[p,q]:[q,p],R=(p+q-h)/2,bc=r.chance(.5);
+  return{kind:'tln',stem:`Cho tam giác ${I('ABC')} vuông tại ${I('A')} có ${I('AB')} = ${b} cm, ${bc?I('BC')+` = ${h}`:I('AC')+` = ${c}`} cm. Tính bán kính đường tròn nội tiếp tam giác (đơn vị: cm).`,ans:R,unit:'cm',sol:`r = ${R}.`,
+    giai:[bc?`Theo định lí Pythagore: AC² = ${h}² − ${b}² = ${c*c}, AC = ${c} cm.`:`Theo định lí Pythagore: BC² = ${b}² + ${c}² = ${h*h}, BC = ${h} cm.`,`Diện tích tam giác: S = ${b} · ${c} : 2 = ${p*q/2} (cm²).`,`Mặt khác S = r(AB + AC + BC) : 2 = r · ${p+q+h} : 2 = ${(p+q+h)/2}r.`,`${(p+q+h)/2}r = ${p*q/2}, suy ra r = ${R} (cm).`],chk:()=>R*(p+q+h)/2===p*q/2}});
+
+/* ---- Bài 29 ---- */
+them('tln','h9-29-hcn',29,'TH',r=>{const [p,q,h]=r.pick([[6,8,10],[12,16,20],[10,24,26],[9,12,15],[5,12,13],[8,15,17],[7,24,25],[18,24,30],[16,30,34]]),k=r.int(0,2);
+  if(k===0)return{kind:'tln',stem:`Hình chữ nhật ${I('ABCD')} có ${I('AB')} = ${q} cm, ${I('BC')} = ${p} cm. Tính bán kính đường tròn ngoại tiếp hình chữ nhật (đơn vị: cm).`,ans:h/2,unit:'cm',sol:`R = ${fmt(h/2)}.`,giai:['Tâm đường tròn ngoại tiếp là giao điểm hai đường chéo, đường chéo AC là đường kính.',`AC² = ${q}² + ${p}² = ${h*h}, AC = ${h} cm.`,`R = ${h} : 2 = ${fmt(h/2)} (cm).`],chk:()=>p*p+q*q===h*h};
+  if(k===1)return{kind:'tln',stem:`Hình chữ nhật có chiều dài ${q} cm nội tiếp đường tròn bán kính ${fmt(h/2)} cm. Tính diện tích hình chữ nhật (đơn vị: cm²).`,ans:p*q,unit:'cm²',sol:`S = ${p*q}.`,giai:[`Đường chéo hình chữ nhật là đường kính: 2 · ${fmt(h/2)} = ${h} (cm).`,`Chiều rộng: √(${h}² − ${q}²) = √${p*p} = ${p} (cm).`,`Diện tích: ${q} · ${p} = ${p*q} (cm²).`],chk:()=>true};
+  const R=r.int(2,20);return{kind:'tln',stem:`Tính diện tích hình vuông nội tiếp đường tròn bán kính ${R} cm (đơn vị: cm²).`,ans:2*R*R,unit:'cm²',sol:`S = ${2*R*R}.`,giai:[`Đường chéo hình vuông là đường kính, bằng ${2*R} cm.`,`Gọi cạnh hình vuông là a. Theo định lí Pythagore: a² + a² = ${2*R}² = ${4*R*R}.`,`Diện tích hình vuông là a² = ${4*R*R} : 2 = ${2*R*R} (cm²).`],chk:()=>true}});
+them('tln','h9-29-ngoai',29,'TH',r=>{const a=r.int(60,120),b=r.int(60,120);if(a===90)return T.tln['h9-29-ngoai'].gen(r);const k=r.int(0,1);
+  if(k)return{kind:'tln',stem:`Cho tứ giác ${I('ABCD')} nội tiếp đường tròn có ∠${I('A')} = ${a}°. Trên tia đối của tia ${I('CB')} lấy điểm ${I('E')}. Tính số đo góc ${I('DCE')} (đơn vị: độ).`,ans:a,unit:'°',sol:`∠DCE = ${a}°.`,giai:[`∠A và ∠BCD là hai góc đối của tứ giác nội tiếp: ∠BCD = 180° − ${a}° = ${180-a}°.`,`∠DCE kề bù với ∠BCD: ∠DCE = 180° − ${180-a}° = ${a}°.`,'Góc ngoài tại một đỉnh bằng góc trong ở đỉnh đối diện.'],chk:()=>true};
+  const m=r.int(2,5),n=r.int(1,4),t=180/(m+n);if(m===n||!Number.isInteger(t))return T.tln['h9-29-ngoai'].gen(r);
+  return{kind:'tln',stem:`Tứ giác ${I('ABCD')} nội tiếp đường tròn có ∠${I('A')} : ∠${I('C')} = ${m} : ${n}. Tính số đo góc ${I('A')} (đơn vị: độ).`,ans:m*t,unit:'°',sol:`∠A = ${m*t}°.`,giai:['∠A và ∠C là hai góc đối của tứ giác nội tiếp nên ∠A + ∠C = 180°.',`Chia 180° thành ${m} + ${n} = ${m+n} phần bằng nhau, mỗi phần ${t}°.`,`∠A = ${m} · ${t}° = ${m*t}°.`],chk:()=>true}});
+/* nhận ra lí do để kết luận tứ giác nội tiếp trong bài đường cao */
+them('nlc','h9-29-cm',29,'VD',r=>{const A=r.pick(['A','B','C']),[B,C]=['A','B','C'].filter(x=>x!==A),k=r.int(0,2),g=s=>`∠${I(s)}`,tg=s=>[...s].sort().join(''),TG=`Cho tam giác nhọn ${I('ABC')}, các đường cao ${I(B+'E')} và ${I(C+'F')} cắt nhau tại ${I('H')} (${I('E')} thuộc ${I(tg(A+C))}, ${I('F')} thuộc ${I(tg(A+B))}). `;
+  const H=[`Tứ giác nào sau đây nội tiếp đường tròn đường kính ${I(A+'H')}?`,`Tứ giác nào sau đây nội tiếp đường tròn đường kính ${I(B+C)}?`,`Tâm đường tròn ngoại tiếp tứ giác ${I(B+'CEF'.replace('C',C))} là`][k];
+  if(k===2)return mkTxt(r,{stem:TG+H,correct:`Trung điểm của ${I(B+C)}`,wrongs:[`Trung điểm của ${I(A+'H')}`,`Điểm ${I('H')}`,`Trung điểm của ${I('EF')}`],sol:`Hai tam giác vuông chung cạnh huyền ${B+C}.`,giai:[`${B}E và ${C}F là đường cao nên hai góc ${B}E${C} và ${B}F${C} đều bằng 90°.`,`Tam giác ${B}E${C} và tam giác ${B}F${C} vuông, chung cạnh huyền ${B+C}, nên bốn điểm ${B}, ${C}, E, F cùng thuộc đường tròn đường kính ${B+C}.`,`Tâm là trung điểm của ${B+C}.`],chk:()=>true});
+  const D=k===0?A+'EHF':B+C+'EF';
+  return mkTxt(r,{stem:TG+H,correct:I(D),wrongs:[k===0?B+C+'EF':A+'EHF',B+'FHC'.replace('C',C),A+'E'+C+'F',A+B+'HE'].map(I),sol:D,giai:k===0?[`${B}E ⊥ ${tg(A+C)} nên ∠${A}EH = 90°. ${C}F ⊥ ${tg(A+B)} nên ∠${A}FH = 90°.`,`Hai tam giác ${A}EH và ${A}FH vuông, chung cạnh huyền ${A}H, nên ${A}, E, H, F cùng thuộc đường tròn đường kính ${A}H.`,`Tứ giác cần tìm là ${D}.`]:[`${B}E, ${C}F là đường cao nên ∠${B}E${C} = ∠${B}F${C} = 90°.`,`Hai tam giác vuông này chung cạnh huyền ${B+C} nên ${B}, ${C}, E, F cùng thuộc đường tròn đường kính ${B+C}.`,`Tứ giác cần tìm là ${D}.`],chk:()=>true})});
+
+/* ---- Bài 31 ---- */
+const tron1=v=>Math.round(v*10)/10;
+them('tln','h9-31-nguoc',31,'VD',r=>{const R=r.int(2,9),k=r.int(0,3),h=r.int(3,k===2?6:15);
+  if(k===0)return{kind:'tln',stem:`Hình trụ có diện tích xung quanh ${2*R*h}π cm² và chiều cao ${h} cm. Tính bán kính đáy (đơn vị: cm).`,ans:R,unit:'cm',sol:`r = ${R}.`,giai:['Viết công thức có đại lượng cần tìm: S_xq = 2πrh.'.replace('S_xq','S'+sub('xq')),`Thay số: 2π · r · ${h} = ${2*R*h}π, tức là ${2*h}r = ${2*R*h}.`,`r = ${2*R*h} : ${2*h} = ${R} (cm).`],chk:()=>true};
+  if(k===1)return{kind:'tln',stem:`Hình trụ có thể tích ${R*R*h}π cm³ và bán kính đáy ${R} cm. Tính chiều cao (đơn vị: cm).`,ans:h,unit:'cm',sol:`h = ${h}.`,giai:['Viết công thức có đại lượng cần tìm: V = πr²h.',`Thay số: π · ${R}² · h = ${R*R*h}π, tức là ${R*R}h = ${R*R*h}.`,`h = ${R*R*h} : ${R*R} = ${h} (cm).`],chk:()=>true};
+  if(k===2)return{kind:'tln',stem:`Hình nón có thể tích ${R*R*h}π cm³ và bán kính đáy ${R} cm. Tính chiều cao (đơn vị: cm).`,ans:3*h,unit:'cm',sol:`h = ${3*h}.`,giai:[`Thể tích hình nón: V = ${fr(1,3)}πr²h.`,`Thay số: ${fr(1,3)}π · ${R}² · h = ${R*R*h}π, nên ${R*R}h = 3 · ${R*R*h} = ${3*R*R*h}.`,`h = ${3*R*R*h} : ${R*R} = ${3*h} (cm).`],chk:()=>true};
+  const l=R+r.int(2,9);return{kind:'tln',stem:`Hình nón có diện tích xung quanh ${R*l}π cm² và đường sinh ${l} cm. Tính bán kính đáy (đơn vị: cm).`,ans:R,unit:'cm',sol:`r = ${R}.`,giai:[`Diện tích xung quanh hình nón: S${sub('xq')} = πrl.`,`Thay số: π · r · ${l} = ${R*l}π, nên r = ${R*l} : ${l} = ${R} (cm).`],chk:()=>true}});
+them('tln','h9-31-lit',31,'VD',r=>{const [ten,R,h]=r.pick([['Một thùng nước hình trụ',r.int(4,8)*5,r.int(5,12)*10],['Một thùng sơn hình trụ',r.int(10,16),r.int(20,36)],['Một bể cá hình trụ',r.int(4,7)*5,r.int(4,8)*10]]),dk=r.chance(.5),V=Math.PI*R*R*h/1000;if(Math.abs(V*10-Math.floor(V*10)-.5)<.03)return T.tln['h9-31-lit'].gen(r);
+  return{kind:'tln',stem:`${ten} có ${dk?`đường kính đáy ${2*R} cm`:`bán kính đáy ${R} cm`} và chiều cao ${h} cm (đo ở trong lòng). Hỏi khi đầy, thùng chứa được bao nhiêu lít? (làm tròn kết quả đến hàng phần mười)`.replace('thùng chứa',ten.includes('bể')?'bể chứa':'thùng chứa'),ans:tron1(V),unit:'lít',sol:`V ≈ ${fmt(tron1(V))} lít.`,
+    giai:[...(dk?[`Bán kính đáy: ${2*R} : 2 = ${R} (cm).`]:[]),`V = πr²h = π · ${R}² · ${h} = ${R*R*h}π (cm³).`,`1 lít = 1 dm³ = 1000 cm³ nên V = ${fmt(R*R*h/1000)}π dm³ ≈ ${fmtAns(tron1(V))} lít.`],chk:()=>Math.abs(V*10-Math.floor(V*10)-.5)>.02}});
+them('tln','h9-31-ghep',31,'VD',r=>{const R=r.int(2,9),h=r.int(4,14),k=3*r.int(1,4),V=R*R*h+R*R*k/3,kh=r.chance(.5);
+  if(kh&&k<h)return{kind:'tln',stem:`Từ một khối gỗ hình trụ có bán kính đáy ${R} cm, chiều cao ${h} cm, người ta khoét bỏ một hình nón có cùng đáy với hình trụ và chiều cao ${k} cm. Thể tích phần gỗ còn lại bằng ${I('k')}π cm³. Tìm ${I('k')}.`,ans:R*R*h-R*R*k/3,unit:'',sol:`k = ${R*R*h-R*R*k/3}.`,
+    giai:[`Phần còn lại bằng hình trụ bớt đi hình nón.`,`Hình trụ: π · ${R}² · ${h} = ${R*R*h}π (cm³).`,`Hình nón: ${fr(1,3)}π · ${R}² · ${k} = ${R*R*k/3}π (cm³).`,`Còn lại: ${R*R*h}π − ${R*R*k/3}π = ${R*R*h-R*R*k/3}π (cm³).`],chk:()=>true};
+  return{kind:'tln',stem:`Một chiếc lều gồm phần thân hình trụ có bán kính đáy ${R} m, chiều cao ${h} m và phần mái hình nón có cùng bán kính đáy, chiều cao ${k} m. Thể tích của cả lều bằng ${I('k')}π m³. Tìm ${I('k')}.`,ans:V,unit:'',sol:`k = ${V}.`,
+    giai:['Thể tích cả lều bằng thể tích hình trụ cộng thể tích hình nón.',`Hình trụ: π · ${R}² · ${h} = ${R*R*h}π (m³).`,`Hình nón: ${fr(1,3)}π · ${R}² · ${k} = ${R*R*k/3}π (m³).`,`Cả lều: ${R*R*h}π + ${R*R*k/3}π = ${V}π (m³).`],chk:()=>true}});
+
+/* ---- Bài 32 ---- */
+them('tln','h9-32-nguoc',32,'VD',r=>{const R=r.int(2,12),k=r.int(0,2),V=4*R**3/3;
+  if(k===0)return{kind:'tln',stem:`Một mặt cầu có diện tích ${4*R*R}π cm². Tính bán kính của mặt cầu (đơn vị: cm).`,ans:R,unit:'cm',sol:`R = ${R}.`,giai:[`S = 4πR² nên 4πR² = ${4*R*R}π.`,`R² = ${4*R*R} : 4 = ${R*R}, R > 0 nên R = ${R} (cm).`],chk:()=>true};
+  if(k===1)return{kind:'tln',stem:`Một hình cầu có thể tích ${Number.isInteger(V)?V+'π':fr(4*R**3+'π',3)} cm³. Tính bán kính của hình cầu (đơn vị: cm).`,ans:R,unit:'cm',sol:`R = ${R}.`,giai:[`V = ${fr(4,3)}πR³ nên ${fr(4,3)}R³ = ${Number.isInteger(V)?V:fr(4*R**3,3)}.`,`R³ = ${R**3}, suy ra R = ${R} (cm).`],chk:()=>true};
+  const m=r.pick([2,3]);return{kind:'tln',stem:`Bán kính của một quả bóng tăng gấp ${m} lần thì thể tích của nó tăng gấp bao nhiêu lần?`+` (Lúc đầu bán kính là ${R} cm.)`,ans:m**3,unit:'lần',sol:`${m}³ = ${m**3}.`,giai:[`Bán kính lúc sau: ${m} · ${R} = ${m*R} (cm).`,`Thể tích lúc đầu ${fr(4,3)}π · ${R}³, lúc sau ${fr(4,3)}π · ${m*R}³.`,`Tỉ số hai thể tích: (${m*R} : ${R})³ = ${m}³ = ${m**3} (lần).`],chk:()=>true}});
+them('tln','h9-32-hop',32,'VD',r=>{const R=r.int(3,9),n=r.int(2,4),k=r.int(0,1),tr=2*n*R**3,c=4*n*R**3/3;
+  if(k&&Number.isInteger(c))return{kind:'tln',stem:`Một hộp hình trụ chứa vừa khít ${n} quả bóng hình cầu bán kính ${R} cm xếp chồng lên nhau (bóng chạm hai đáy và mặt bên của hộp). Phần không gian trong hộp không bị bóng chiếm có thể tích ${I('k')}π cm³. Tìm ${I('k')}.`,ans:tr-c,unit:'',sol:`k = ${tr-c}.`,
+    giai:[`Hộp có bán kính đáy ${R} cm, chiều cao bằng ${n} đường kính bóng: ${n} · ${2*R} = ${2*n*R} (cm).`,`Thể tích hộp: π · ${R}² · ${2*n*R} = ${tr}π (cm³).`,`Thể tích ${n} quả bóng: ${n} · ${fr(4,3)}π · ${R}³ = ${c}π (cm³).`,`Phần còn trống: ${tr}π − ${c}π = ${tr-c}π (cm³).`],chk:()=>true};
+  const h=r.int(4,12);return{kind:'tln',stem:`Một viên thuốc gồm phần giữa hình trụ bán kính đáy ${R} mm, chiều cao ${h} mm và hai đầu là hai nửa hình cầu cùng bán kính ${R} mm. Diện tích bề mặt của viên thuốc bằng ${I('k')}π mm². Tìm ${I('k')}.`,ans:2*R*h+4*R*R,unit:'',sol:`k = ${2*R*h+4*R*R}.`,
+    giai:['Bề mặt viên thuốc gồm mặt xung quanh hình trụ và hai nửa mặt cầu, tức là một mặt cầu. Hai đáy hình trụ bị che, không tính.',`Mặt xung quanh hình trụ: 2π · ${R} · ${h} = ${2*R*h}π (mm²).`,`Mặt cầu: 4π · ${R}² = ${4*R*R}π (mm²).`,`Tổng: ${2*R*h}π + ${4*R*R}π = ${2*R*h+4*R*R}π (mm²).`],chk:()=>true}});
 }
 }
 /* Trang bài học: câu hỏi nhanh, mô phỏng, luyện từng dạng, tự luyện chấm ngay.
@@ -329,6 +421,7 @@ const daGap=new Set();
 function sinh(kind,id){
   const t=T[kind][id];let q;
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
+  if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
@@ -337,7 +430,9 @@ const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
 function cham(c){
   if(c.kind==='nlc')return c.a===c.q.ans?1:0;
   if(c.kind==='ds')return[0,.1,.25,.5,1][c.q.items.filter((x,i)=>c.a[i]===x.truth).length];
-  const v=qzNum(c.a);return Number.isFinite(v)&&Math.abs(v-c.q.ans)<1e-6*Math.max(1,Math.abs(c.q.ans))?1:0;
+  const v=qzNum(c.a),a=c.q.ans;if(!Number.isFinite(v))return 0;if(Math.abs(v-a)<1e-6*Math.max(1,Math.abs(a)))return 1;
+  /* câu có π phải làm tròn: thay π ≈ 3,14 hay bấm nút π đều được */
+  if(!HOC.pi||!HOC.pi.includes(c.id))return 0;const d=/hàng phần trăm/.test(c.q.stem)?.01:/hàng phần mười/.test(c.q.stem)?.1:1;return Math.abs(v-a*3.14/Math.PI)<=d*1.001?1:0;
 }
 const duLam=c=>c.kind==='ds'?c.q.items.every((_,i)=>c.a[i]!=null):c.a!=null&&String(c.a).trim()!=='';
 const donVi=q=>q.unit?(/^[A-Za-zÀ-ỹ]/.test(q.unit)?' ':'')+q.unit:'';
@@ -349,7 +444,7 @@ function veCau(c,so){
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
   if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;
@@ -387,8 +482,9 @@ HOC.dang.forEach((ids,i)=>{const box=$(`#dg${i} .luyen`),b=$(`#dg${i} .bat`);let
 const TL=$('#tuBox');let DE=[];
 function chonDe(){
   const cua=id=>HOC.dang.findIndex(d=>d.includes(id)),R=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]),dung=HOC.dang.map(()=>0),D=[];
-  for(const k of ['ds','tln','nlc']){const L=R(HOC.dang.flat().filter(id=>T[k][id]));
-    for(let n=0;n<HOC.tu[k]&&L.length;n++){L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
+  for(const k of ['ds','tln','nlc']){const co=HOC.dang.flat().filter(id=>T[k][id]);let L=R(co);
+    for(let n=0;n<HOC.tu[k]&&co.length;n++){if(!L.length)L=R(co);   /* hết dạng thì lấy lại, số khác */
+      L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
   const tt={nlc:0,ds:1,tln:2};return D.sort((p,q)=>tt[p.kind]-tt[q.kind]||LV[p.lv]-LV[q.lv]);
 }
 async function deMoi(ds){
