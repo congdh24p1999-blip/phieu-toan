@@ -181,6 +181,7 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 - **Lời giải từng bước:** mọi dạng trắc nghiệm, trả lời ngắn của bài phải có. Hai chỗ khai: `giai:[…]` trong dạng câu (khi cần số liệu của câu), hoặc mục `giai` của file bài, `'*'` là chỗ chèn `sol` sẵn có (`hoc/buoc-giai.js`). Đề in, PDF vẫn chỉ dùng `sol`.
 - **Hình:** hình tĩnh gọi từ `hoc/hinh.js` (hình tròn, tam giác, biểu đồ, bảng, khối tròn xoay), dùng màu của trang nên hợp cả nền tối. Góc viết `∠ABC`, lúc dựng tự đổi thành dấu mũ như trong đề.
 - **Mô phỏng hai thanh kéo:** khung chung `hoc/sim-chung.js`, chữ và khoảng kéo khai ở `KEO` (`ghep-hoc.js`); `dap` là lời giải các thử thách để `thu-hoc.js` bấm thử.
-- **Dạng chỉ dùng ở trang bài học:** `hoc/cau-toan-9.js`, không vào ngân hàng chung để đề, phiếu theo mã cũ không đổi.
+- **Dạng chỉ dùng ở trang bài học:** `hoc/cau-toan-9.js`, không vào ngân hàng chung để đề, phiếu theo mã cũ không đổi. `themGiai(loại, mã, hàm)` trong file này thêm lời giải có số liệu cho dạng của ngân hàng, cũng chỉ ở trang bài học.
+- **`bo`:** mã dạng của ngân hàng cố ý không đưa vào bài (ví dụ cần kiến thức của bài sau); không khai thì công cụ báo còn thiếu.
 - **`thi`:** số đề vào 10 có gặp dạng đó, đếm trên các đề ghi ở `THI` (`ghep-hoc.js`). Chưa đếm thì bỏ trống, không đoán. Đang tắt hiện (`HIEN_THI=false`) cho tới khi so được với đề gốc của Sở.
 - **Kiểm tra:** `node ../tools/kiem-tra-hoc.js` (câu hỏi, lời giải ra đúng đáp số), `node ../tools/thu-hoc.js` (trình duyệt). Xem thử không cần ngân hàng trên mạng: `node ../tools/ghep-hoc.js --xem <thư mục>`.

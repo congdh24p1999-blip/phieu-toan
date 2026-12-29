@@ -2,7 +2,7 @@
    Chạy sau build.sh: node tools/ghep-hoc.js            dựng trang thật
                       node tools/ghep-hoc.js --xem <thư mục>   bản xem thử tự đứng một mình (kèm ngân hàng câu hỏi)
    Một bài khai báo: mucTieu, lyThuyet [{t,h,hinh?,saiHay?,hoi{q,o,d,g}}], nhoNhanh, sim (tên file sim-<tên>.js, bỏ trống nếu bài không cần),
-   giai {mã dạng: các bước} cho dạng chưa có lời giải từng bước trong ngân hàng (xem src/hoc/buoc-giai.js); pi [mã dạng] câu làm tròn có π, chấm đúng cả khi thay π ≈ 3,14; hinh là tên trong HINH hoặc HTML từ src/hoc/hinh.js,
+   giai {mã dạng: các bước} cho dạng chưa có lời giải từng bước trong ngân hàng (xem src/hoc/buoc-giai.js); bo [mã dạng] của ngân hàng cố ý không đưa vào bài (cần kiến thức bài sau); pi [mã dạng] câu làm tròn có π, chấm đúng cả khi thay π ≈ 3,14; hinh là tên trong HINH hoặc HTML từ src/hoc/hinh.js,
    dang [{t, ids (mã dạng trong ngân hàng), thi? (số đề vào 10 có dạng này, xem THI), nhan, cach, vd{de,giai,hinh?}, sai}], tuLuyen {nlc,ds,tln}.
    Dạng câu chỉ dùng ở trang bài học: src/hoc/cau-<môn>-<lớp>.js. Trang mục lục của lớp: ../hoc/<môn>-<lớp>/index.html.
    Dừng dựng khi mã dạng không có, dạng không thuộc bài, hoặc có dạng chấm máy của riêng bài chưa xếp vào nhóm nào. */
@@ -19,7 +19,7 @@ const DUNG=[ham('online.js','qzNum'),ham('ui.js','optClass'),ham('ui.js','pretty
 /* góc viết như trong đề: ∠ABC thành ABC có dấu mũ */
 const gocMu=(()=>{const f=vm.runInThisContext('('+ham('ui.js','prettyMath')+')');return h=>h.replace(/∠\s*(<i>[^<]*<\/i>|[A-Z]{1,3})/g,m=>f(m))})();
 const HEAD=rd('head.html'),MAU=HEAD.match(/:root \{[\s\S]*?\n\}\n:root\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0],
-  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
+  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|cs|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
 const PHONG=HEAD.match(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/)[0];
 const BASE=rd('sitegen.py').match(/^BASE = '([^']+)'/m)[1];
 const V=f=>'?v='+crypto.createHash('sha1').update(fs.readFileSync(path.join(GOC,f))).digest('hex').slice(0,8);
@@ -46,6 +46,11 @@ SIM.giao=`<p class="dan">Parabol <i>y</i> = <i>x</i><sup>2</sup> đứng yên, e
 <div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div>`;
 /* mô phỏng hai thanh kéo dùng khung chung sim-chung.js: [lời dẫn, tên hình, nhãn A, [min,max,step], nhãn X, [min,max,step], chữ nút] */
 const KEO={
+  hethang:['Mỗi phương trình bậc nhất hai ẩn là một đường thẳng. d₁ đứng yên, em đổi hai hệ số của d₂: <i>y</i> = <i>ax</i> + <i>b</i> rồi xem hệ có mấy nghiệm.','Hai đường thẳng d₁ và d₂ trên mặt phẳng toạ độ','Hệ số <i>a</i>','-3,3,0.5','Hệ số <i>b</i>','-4,5,0.5','Làm lại từ đầu'],
+  tiso:['Tam giác ABC vuông tại A. Đổi góc B, đổi cạnh huyền rồi xem tỉ số nào thay đổi, tỉ số nào giữ nguyên.','Tam giác ABC vuông tại A với góc B thay đổi','Góc B','10,75,5','Cạnh huyền BC','4,10,1','Làm lại từ đầu'],
+  quat:['Đổi số đo cung và bán kính, xem độ dài cung và diện tích hình quạt thay đổi thế nào.','Hình quạt tròn tâm O','Số đo cung','10,360,10','Bán kính R','2,10,1','Làm lại từ đầu'],
+  dttron:['Đổi khoảng cách từ tâm O đến đường thẳng <i>a</i> và bán kính, rồi so sánh hai số đó.','Đường thẳng a và đường tròn tâm O','Khoảng cách <i>d</i> từ O đến <i>a</i>','0,8,0.5','Bán kính R','2,7,0.5','Làm lại từ đầu'],
+  haitron:['Đường tròn (O) có bán kính 5 cm. Đổi khoảng cách hai tâm và bán kính của (O′), xem năm vị trí của hai đường tròn.','Hai đường tròn (O) và (O′)','Đoạn nối tâm OO′','0,12,0.5','Bán kính R′','1,7,0.5','Làm lại từ đầu'],
   xucxac:['Chọn tổng số chấm cần xét, xem các kết quả thuận lợi trên bảng 36 ô. Kéo thanh thứ hai để máy gieo thử nhiều lần rồi so tần số tương đối với xác suất.','Bảng 36 kết quả khi gieo hai con xúc xắc','Tổng số chấm','2,12,1','Số lần gieo thử','0,2000,100','Gieo lại từ đầu'],
   goc:['Kéo điểm C chạy trên đường tròn (chạm thẳng vào hình cũng được) và đổi số đo cung nhỏ AB. Xem khi nào ∠ACB giữ nguyên, khi nào thay đổi.','Góc nội tiếp ACB chắn cung AB','Số đo cung nhỏ AB','20,180,10','Vị trí của C','0,355,5','Làm lại từ đầu'],
   tamgiac:['Đổi hai góc B và C, xem tâm đường tròn ngoại tiếp O và tâm đường tròn nội tiếp I di chuyển ra sao.','Tam giác ABC cùng đường tròn ngoại tiếp tâm O và đường tròn nội tiếp tâm I','Góc B','20,100,5','Góc C','20,100,5','Làm lại từ đầu'],
@@ -69,13 +74,13 @@ const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]),boThe=s=>s.replace(/<[^>]+>/
 function dung(B){
   const loi=[],co=new Set(B.dang.flatMap(d=>d.ids));
   for(const id of co){const k=loai(id);if(!k)loi.push(`không có dạng chấm máy ${id}`);else if(!(T[k][id].les||[]).includes(B.bai)||(T[k][id].g||8)!==B.lop)loi.push(`${id} không thuộc bài ${B.bai}`)}
-  for(const k of ['nlc','ds','tln'])for(const id in T[k]){const t=T[k][id];if((t.g||8)===B.lop&&!t.ext&&(t.les||[]).length&&Math.max(...t.les)===B.bai&&!Object.values(BAI).some(b=>b.dang.some(d=>d.ids.includes(id))))loi.push(`dạng ${id} chưa xếp vào nhóm nào`)}
+  for(const k of ['nlc','ds','tln'])for(const id in T[k]){const t=T[k][id];if((t.g||8)===B.lop&&!t.ext&&(t.les||[]).length&&Math.max(...t.les)===B.bai&&!(B.bo||[]).includes(id)&&!Object.values(BAI).some(b=>b.dang.some(d=>d.ids.includes(id))))loi.push(`dạng ${id} chưa xếp vào nhóm nào`)}
   for(const id in B.giai||{})if(!co.has(id))loi.push(`giai: ${id} không có trong bài`);
   B.lyThuyet.forEach(p=>{if(!(p.hoi.d<p.hoi.o.length))loi.push('câu hỏi nhanh thiếu đáp án: '+boThe(p.t))});
   if(loi.length)throw new Error(`Bài ${B.lop}-${B.bai}: `+loi.join('; '));
   const ten=LESSON_TITLES[B.lop][B.bai],L=wsLessons(B.lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',K=`${B.mon}-${B.lop}`,TH=THI[K],co_=new Set(CO[K]),tep=n=>`bai-${n}.html`,vi=L.findIndex(l=>l.n===B.bai),bx=[L[vi-1],L[vi+1]].map(l=>l&&co_.has(l.n)?l:null);
   const muc=d=>{const m=[...new Set(d.ids.map(id=>T[loai(id)][id].lv))].sort((a,b)=>THU.indexOf(a)-THU.indexOf(b));return m.map((x,i)=>i?MD[x].toLowerCase():MD[x]).join(', ')};
-  const D={mon:B.mon,lop:B.lop,bai:B.bai,kho:[`mon/${B.mon}.js`,`lop/${B.lop}.js`].map(f=>goc+f+(XEM?'':V(f))),hoi:B.lyThuyet.map(p=>({d:p.hoi.d,g:gocMu(p.hoi.g)})),dang:B.dang.map(d=>d.ids),tenDang:B.dang.map(d=>d.t),tu:B.tuLuyen,giai:B.giai,pi:B.pi,rieng:B.dang.some(d=>d.ids.some(id=>T[loai(id)][id].hoc))||undefined};
+  const D={mon:B.mon,lop:B.lop,bai:B.bai,kho:[`mon/${B.mon}.js`,`lop/${B.lop}.js`].map(f=>goc+f+(XEM?'':V(f))),hoi:B.lyThuyet.map(p=>({d:p.hoi.d,g:gocMu(p.hoi.g)})),dang:B.dang.map(d=>d.ids),tenDang:B.dang.map(d=>d.t),tu:B.tuLuyen,giai:B.giai,pi:B.pi,rieng:B.dang.some(d=>d.ids.some(id=>{const t=T[loai(id)][id];return t.hoc||t.themGiai}))||undefined};
   const thu=`Bài ${B.bai}. ${ten}`,PHAN=[['ly','Lý thuyết'],...(B.sim?[['mp','Mô phỏng']]:[]),['dg','Dạng bài'],['tu','Tự luyện']];
   const o=(k,i,t)=>`<li><a href="#${k}${i}" aria-label="${boThe(t)}"><b>${i+1}</b><span>${t}</span></a></li>`,tiep=k=>{const n=PHAN[PHAN.findIndex(p=>p[0]===k)+1];return`<div class="tiep"><a class="nut" href="#${n[0]}">Tiếp: ${n[1]}</a></div>`};
   return`<!doctype html>
@@ -123,10 +128,11 @@ ${DEM}</body></html>
 const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
 /* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
 const MUC_LUC=XEM?'index.html':'./';
+const HK1={'toan-9':5};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
 function mucLuc(mon,lop){
-  const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`;
+  const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`,het=co.size===L.length,h1=HK1[K],hai=h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;
-  const cu=c=>{const ls=L.filter(l=>l.ch===c),n=ls.filter(l=>co.has(l.n)).length;return`<details${n?' open':''}><summary>Chương ${ROM[c]}. ${WS_CH_NAMES[lop][c]||''}<span>${n?`${n} bài`:'chưa có trang học'}</span></summary><ol>${ls.map(the).join('')}</ol></details>`};
+  const cu=c=>{const ls=L.filter(l=>l.ch===c),n=ls.filter(l=>co.has(l.n)).length;return`<details${n&&!hai?' open':''}><summary>Chương ${ROM[c]}. ${WS_CH_NAMES[lop][c]||''}<span>${n?`${n} bài`:'chưa có trang học'}</span></summary><ol>${ls.map(the).join('')}</ol></details>`};
   return`<!doctype html>
 <html lang="vi" class="hub">
 <head>
@@ -143,14 +149,14 @@ ${rd('hoc/hoc.css')}</style>
 </head>
 <body>
 <header class="tren"><div class="dau"><a class="ten" href="${XEM?'#mo':goc}">Xưởng đề Toán</a><a class="ve" href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a></div></header>
-<main class="ml" id="mo"><h1>Học Toán ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. Đang có ${co.size} bài của ${doan}; các bài khác em vẫn luyện câu hỏi được ở <a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>.</p>
-${[...chs].sort((p,q)=>coCh.includes(q)-coCh.includes(p)||p-q).map(cu).join('\n')}
+<main class="ml" id="mo"><h1>Học Toán ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. ${het?`Đủ ${co.size} bài của cả năm, chọn chương để xem các bài. Muốn làm cả đề kiểm tra thì sang ${TL}.`:`Đang có ${co.size} bài của ${doan}; các bài khác em vẫn luyện câu hỏi được ở ${TL}.`}</p>
+${hai?[['I',chs.filter(c=>c<=h1)],['II',chs.filter(c=>c>h1)]].map(([k,cs])=>`<h2>Học kì ${k}</h2>\n${cs.map(cu).join('\n')}`).join('\n'):[...chs].sort((p,q)=>coCh.includes(q)-coCh.includes(p)||p-q).map(cu).join('\n')}
 <p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
 <script>{let M={};try{M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}}catch(e){}
 const N=${JSON.stringify(Object.fromEntries(Object.entries(BAI).filter(([k])=>k.startsWith(K+'-')).map(([k,B])=>[B.bai,[B.lyThuyet.length,B.dang.length]])))};
 document.querySelectorAll('[data-bai]').forEach(a=>{const n=a.dataset.bai,T=M['${K}-'+n];if(!T)return;const dem=o=>Object.keys(o||{}).length,[l,d]=N[n],e=a.querySelector('[data-tt]'),x=[];
   const ly=dem(T.ly),dg=dem(T.dang);if(ly)x.push(ly>=l?'xong lý thuyết':'lý thuyết '+ly+'/'+l);if(dg)x.push('đạt '+dg+'/'+d+' dạng');if(T.best!=null)x.push('điểm cao nhất '+String(T.best).replace('.',','));
-  if(x.length){const s=x.join(' · ');e.textContent=s[0].toUpperCase()+s.slice(1);if(dg>=d&&T.best>=8)a.classList.add('xong')}});}</script>
+  if(x.length){a.closest('details').open=true;const s=x.join(' · ');e.textContent=s[0].toUpperCase()+s.slice(1);if(dg>=d&&T.best>=8)a.classList.add('xong')}});}</script>
 ${DEM}</body></html>
 `;}
 /* giữ dấu trừ với phân số, số có dấu cách hàng nghìn và "x = 2" trên cùng một dòng (chỉ phần chữ, không đụng mã) */
