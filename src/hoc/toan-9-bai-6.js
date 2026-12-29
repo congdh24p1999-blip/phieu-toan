@@ -1,0 +1,60 @@
+/* Bài học: Toán 9, Bài 6. Bất phương trình bậc nhất một ẩn. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,x,a,b,am,mu,f}=require('./ki-hieu.js'),{bang}=require('./hinh.js');
+module.exports={
+  mon:'toan',lop:9,bai:6,ch:2,
+  moTa:'Bất phương trình bậc nhất một ẩn, cách giải, nghiệm nguyên, bài toán thực tế có “ít nhất”, “nhiều nhất”; mỗi dạng có cách giải và câu luyện.',
+  mucTieu:['Nhận ra bất phương trình bậc nhất một ẩn, kiểm tra một số có là nghiệm.','Giải được bất phương trình, kể cả khi có ngoặc và mẫu số.','Lập bất phương trình cho bài thực tế và làm tròn đúng chiều.'],
+  lyThuyet:[
+    {t:'Bất phương trình bậc nhất một ẩn',
+     h:`<p>Bất phương trình bậc nhất một ẩn có dạng <b>${a}${x} + ${b} < 0</b> (hoặc >, ≤, ≥), với ${a}, ${b} đã cho và ${a} ≠ 0.</p>
+        <p>Số ${x}<sub>0</sub> là <b>nghiệm</b> nếu thay vào được một khẳng định đúng. Giải bất phương trình là tìm tất cả các nghiệm, thường là vô số số.</p>
+        <p>Ví dụ ${am}2${x} + 10 > 0: thay ${x} = 3 được 4 > 0 đúng nên 3 là nghiệm; thay ${x} = 5 được 0 > 0 sai nên 5 không phải nghiệm.</p>`,
+     hoi:{q:'Bất phương trình nào là bất phương trình bậc nhất một ẩn?',o:[`0${x} + 3 > 0`,`${mu(x)} ${am} 1 < 0`,`4 ${am} 3${x} ≤ 0`,`${f(1,x)} > 2`],d:2,g:`4 ${am} 3${x} = ${am}3${x} + 4, hệ số ${a} = ${am}3 khác 0.`}},
+    {t:'Cách giải',
+     h:`<ol><li>Chuyển số hạng tự do sang vế phải và <b>đổi dấu</b> nó: ${a}${x} < ${am}${b}.</li><li>Chia hai vế cho ${a}. <b>${a} > 0 giữ chiều, ${a} < 0 đổi chiều.</b></li></ol>
+        <p>Ví dụ ${am}4${x} + 12 ≥ 0: ${am}4${x} ≥ ${am}12, chia cho ${am}4 và đổi chiều được ${x} ≤ 3.</p>`,
+     saiHay:'Đổi chiều khi chuyển vế. Chuyển vế chỉ đổi dấu số hạng, chiều của bất phương trình giữ nguyên.',
+     hoi:{q:`Nghiệm của bất phương trình ${am}5${x} ${am} 10 < 0 là`,o:[`${x} < ${am}2`,`${x} > ${am}2`,`${x} < 2`,`${x} > 2`],d:1,g:`${am}5${x} < 10, chia cho ${am}5 thì đổi chiều: ${x} > ${am}2.`}},
+    {t:'Có ngoặc, có mẫu số',
+     h:`<p>Đưa về dạng quen thuộc trước khi giải:</p><ul><li>Có mẫu là số: nhân hai vế với mẫu chung (số dương nên giữ chiều).</li><li>Bỏ ngoặc, chuyển các số hạng chứa ${x} sang một vế, các số sang vế kia.</li></ul>
+        <p>Ví dụ ${f(`${x} ${am} 1`,2)} > ${f(`${x} + 2`,3)}: nhân với 6 được 3(${x} ${am} 1) > 2(${x} + 2), 3${x} ${am} 3 > 2${x} + 4, ${x} > 7.</p>`,
+     saiHay:'Nhân với mẫu chung mà bỏ sót số hạng không có mẫu. Mọi số hạng ở cả hai vế đều phải nhân.',
+     hoi:{q:`Nhân hai vế của ${f(x,4)} ${am} 1 < ${f(x,2)} với 4 được`,o:[`${x} ${am} 1 < 2${x}`,`${x} ${am} 4 < 2${x}`,`${x} ${am} 4 > 2${x}`,`${x} ${am} 4 < ${x}`],d:1,g:`${am}1 nhân 4 được ${am}4, ${f(x,2)} nhân 4 được 2${x}. Số 4 dương nên giữ chiều.`}},
+    {t:'Bài toán thực tế',
+     h:`<ol><li>Đặt ẩn, ghi điều kiện (số đồ vật là số tự nhiên).</li><li>Đổi câu có “không quá”, “ít nhất” thành bất phương trình.</li><li>Giải rồi chọn số theo câu hỏi.</li></ol>${bang(['Kết quả giải','Câu hỏi','Trả lời'],[[`${x} ≤ 12,8`,'nhiều nhất bao nhiêu quyển','12'],[`${x} ≥ 12,2`,'ít nhất bao nhiêu chuyến','13']])}`,
+     saiHay:'Làm tròn 12,8 thành 13. Mua 13 quyển thì vượt số tiền đang có.',
+     hoi:{q:`Mỗi xe chở được 45 người. Cần ít nhất bao nhiêu xe để chở 200 người?`,o:['4 xe','4,4 xe','5 xe','6 xe'],d:2,g:`45${x} ≥ 200 nên ${x} ≥ 4,44… Số xe là số tự nhiên nên cần ít nhất 5 xe.`}},
+  ],
+  nhoNhanh:[['Dạng',`${a}${x} + ${b} < 0, ${a} ≠ 0`],['Chuyển vế','Đổi dấu số hạng, giữ chiều'],['Chia cho số âm','Đổi chiều'],['Nhiều nhất','Lấy số nguyên lớn nhất thoả mãn'],['Ít nhất','Lấy số nguyên nhỏ nhất thoả mãn']],
+  dang:[
+    {t:'Nhận ra bất phương trình, kiểm tra nghiệm',ids:['k9-6-which','k9o-6-issol'],
+     nhan:'Đề hỏi bất phương trình nào là bậc nhất một ẩn, hoặc số nào là nghiệm.',
+     cach:['Bậc nhất một ẩn: chỉ có một chữ, số mũ 1, hệ số khác 0, ẩn không ở mẫu.','Kiểm tra nghiệm: thay số vào từng vế rồi xem khẳng định đúng hay sai.'],
+     vd:{de:`Trong các số ${am}2; 0; 3, số nào là nghiệm của bất phương trình 5 ${am} 2${x} ≤ 3${x} ${am} 4?`,
+       giai:[`${x} = ${am}2: 9 ≤ ${am}10, sai.`,`${x} = 0: 5 ≤ ${am}4, sai.`,`${x} = 3: ${am}1 ≤ 5, đúng. Chỉ có 3 là nghiệm.`]},
+     sai:'Thay số âm mà quên ngoặc nên nhầm dấu.'},
+    {t:'Giải bất phương trình',ids:['k9-6-solve','k9o-6-solset','t9o-6-bound','ds9-6-ineq'],
+     nhan:'Đề yêu cầu giải hoặc hỏi nghiệm của bất phương trình.',
+     cach:['Bỏ mẫu, bỏ ngoặc nếu có.','Ẩn về một vế, số về vế kia.','Chia cho hệ số của ẩn, nhìn dấu của nó để quyết định chiều.'],
+     vd:{de:`Giải bất phương trình 2(${x} ${am} 3) ≥ 5${x} + 9.`,
+       giai:[`2${x} ${am} 6 ≥ 5${x} + 9.`,`2${x} ${am} 5${x} ≥ 9 + 6, tức là ${am}3${x} ≥ 15.`,`Chia hai vế cho ${am}3, đổi chiều: ${x} ≤ ${am}5.`]},
+     sai:`Từ ${am}3${x} ≥ 15 viết ${x} ≥ ${am}5.`},
+    {t:'Tìm nghiệm nguyên',ids:['k9-6-int','t9o-6-maxint','t9-6-int','t9-5-cmp','n9-v-intineq','h9-6-dua'],
+     nhan:'Hỏi số nguyên lớn nhất, nhỏ nhất, hoặc đếm số nghiệm nguyên dương.',
+     cach:['Giải bất phương trình như thường.','Đổi kết quả ra số thập phân để dễ nhìn.',`Để ý dấu bằng: ${x} < 4 thì số nguyên lớn nhất là 3, còn ${x} ≤ 4 thì là 4.`],
+     vd:{de:`Bất phương trình ${f(`2${x} ${am} 1`,3)} < ${f(`${x} + 5`,2)} có bao nhiêu nghiệm nguyên dương?`,
+       giai:[`Nhân hai vế với 6: 2(2${x} ${am} 1) < 3(${x} + 5).`,`4${x} ${am} 2 < 3${x} + 15, nên ${x} < 17.`,'Các số nguyên dương nhỏ hơn 17 là 1, 2, …, 16. Có 16 nghiệm nguyên dương.']},
+     sai:'Đếm cả số 17, hoặc đếm cả số 0.'},
+    {t:'Bài toán thực tế',ids:['k9-6-real','t9-6-real','t9-v-debt','ds9-v-plan'],
+     nhan:'Có “tối đa”, “ít nhất”, “không vượt quá”, “đủ tiền”; so sánh hai gói cước.',
+     cach:['Đặt ẩn là đại lượng được hỏi.','Viết số tiền (điểm, khối lượng) theo ẩn: phần cố định cộng phần tính theo ẩn.','So với giới hạn đã cho, giải, rồi làm tròn đúng chiều.'],
+     vd:{de:'Lan có 200 nghìn đồng, muốn mua một hộp bút 35 nghìn đồng và một số quyển vở giá 12 nghìn đồng một quyển. Lan mua được nhiều nhất bao nhiêu quyển vở?',
+       giai:[`Gọi ${x} là số quyển vở, ${x} là số tự nhiên.`,`35 + 12${x} ≤ 200, nên 12${x} ≤ 165, ${x} ≤ 13,75.`,'Lan mua được nhiều nhất 13 quyển.']},
+     sai:'Quên phần tiền cố định (hộp bút, tiền mở cửa taxi).'},
+  ],
+  giai:{
+    'k9-6-which':['*'],'k9o-6-issol':['*'],'k9-6-solve':['*'],'k9o-6-solset':['*'],'t9o-6-bound':['*'],'k9-6-int':['*'],'t9o-6-maxint':['*'],'t9-6-int':['*'],'t9-5-cmp':['*'],'n9-v-intineq':['*'],
+    'k9-6-real':['*'],'t9-6-real':['*'],'t9-v-debt':['*'],
+  },
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+};

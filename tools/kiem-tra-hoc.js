@@ -5,9 +5,10 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),SRC=path.join(__dir
 vm.runInThisContext(fs.readFileSync(path.join(SRC,'hoc/buoc-giai.js'),'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(SRC,'core.js'),'utf8')+';globalThis.__h={T,RNG,fmtAns};');
 for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/^cau-.*\.js$/.test(f)))vm.runInThisContext(fs.readFileSync(path.join(SRC,'hoc',f),'utf8'));
-const {T,RNG,fmtAns}=__h,chu=s=>String(s).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'[$1/$2]').replace(/<sub>(\d)<\/sub>/g,(m,d)=>'₀₁₂'[d]).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³'[d]).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>'),gon=s=>chu(s).replace(/[\s.]/g,'').toLowerCase();
+const {T,RNG,fmtAns}=__h,chu=s=>String(s).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'[$1/$2]').replace(/<sub>(\d)<\/sub>/g,(m,d)=>'₀₁₂'[d]).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³'[d]).replace(/(<span class="rows"><span>.*?<\/span>)(?=<span>)/g,'$1 & ').replace(/<\/?[a-z][^<>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>'),gon=s=>chu(s).replace(/[\s.]/g,'').toLowerCase();
 /* đáp án là câu chữ hoặc hai giá trị: lời giải diễn đạt khác nên chỉ xem bằng mắt */
-const CHU=new Set(['k9-18-prop','k9-20-sum','k9-20-root','h9-19-giao','m9l-25-what','k9-25-list','m9l-25-coin2','k9-27-semi','k9-28-circum','k9-28-R','k9-28-pos','k9-29-which','k9-30-def','k9q-31-rot']);
+const CHU=new Set(['k9-18-prop','k9-20-sum','k9-20-root','h9-19-giao','m9l-25-what','k9-25-list','m9l-25-coin2','k9-27-semi','k9-28-circum','k9-28-R','k9-28-pos','k9-29-which','k9-30-def','k9q-31-rot','k9p-1-model','k9p-1-axis','k9-4-prod','k9p-4-sq','k9-4-cond','k9o-5-true','k9-5-prop','m9l-5-mul','k9-6-which','k9p-7-approx','k9-11-def','k9o-11-ratio','k9q-11-prop','k9q-12-rel','k9o-13-def','k9-13-pos','k9-13-sym','k9o-13-symm','k9p-15-pizza','k9-17-pos','n9-v-mix','k9o-6-solset']),
+  KHONG=new Set(['k9-1-which','k9p-1-axis','h9-1-tinh','h9-1-he','k9-2-count']);   /* số 0 trong đề là cố ý: 3x + 0y = 9 */
 let loi=0,dang=0;const dem={},bao=m=>{loi++;const k=m.split(/[ :]/)[0];if((dem[k]=(dem[k]||0)+1)<=2)console.log('LỖI',m)};
 for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.test(f))){const B=require(path.join(SRC,'hoc',f));
   for(const id of B.dang.flatMap(d=>d.ids)){const k=['nlc','ds','tln'].find(k=>T[k][id]),t=T[k]&&T[k][id];if(!t){bao(`${f}: không có ${id}`);continue}dang++;
@@ -20,7 +21,7 @@ for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.te
       if(k==='ds')continue;
       q.giai=buocGiai(q,(B.giai||{})[id]);if(!q.giai){bao(`${id}: thiếu giai`);break}
       const g=q.giai.map(chu),all=chu(q.stem)+' '+g.join(' ');
-      if(/undefined|NaN|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(all.replace(/> 0|= 0|− 0(?= =)/g,'')))bao(`${id} #${i}: chữ lạ: ${all.slice(0,400)}`);
+      if(/undefined|NaN|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(KHONG.has(id)?'':all.replace(/> 0|= 0|− 0(?= =)/g,'')))bao(`${id} #${i}: chữ lạ: ${all.slice(0,400)}`);
       const a=k==='tln'?fmtAns(q.ans):chu(q.opts[q.ans]).replace(/ (nghìn đồng|km|cm[²³]?|m|N)$/,'');
       if(!CHU.has(id)&&!gon(g.join(' ')).includes(gon(a)))bao(`${id} #${i}: lời giải không ra đáp số ${a}: ${g[g.length-1]}`);
     }

@@ -1,0 +1,60 @@
+/* Bài học: Toán 9, Bài 4. Phương trình quy về phương trình bậc nhất một ẩn. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,x,y,a,b,c,am,mu,giua,f}=require('./ki-hieu.js');
+module.exports={
+  mon:'toan',lop:9,bai:4,ch:2,
+  moTa:'Phương trình tích, phương trình chứa ẩn ở mẫu, điều kiện xác định và nghiệm ngoại lai, bài toán lập phương trình; mỗi dạng có cách giải và câu luyện.',
+  mucTieu:['Giải được phương trình tích và đưa phương trình khác về dạng tích.','Tìm điều kiện xác định, giải phương trình chứa ẩn ở mẫu đủ bốn bước.','Biết loại nghiệm không thoả mãn điều kiện.'],
+  lyThuyet:[
+    {t:'Phương trình tích',
+     h:`<p>Một tích bằng 0 khi có ít nhất một thừa số bằng 0. Vì vậy:</p>${giua(`(${a}${x} + ${b})(${c}${x} + ${i('d')}) = 0 khi ${a}${x} + ${b} = 0 hoặc ${c}${x} + ${i('d')} = 0.`)}
+        <p>Giải hai phương trình bậc nhất rồi lấy <b>tất cả</b> các nghiệm. Ví dụ (2${x} ${am} 6)(${x} + 5) = 0 cho ${x} = 3 hoặc ${x} = ${am}5.</p>`,
+     saiHay:`Dùng cách này khi vế phải khác 0. (${x} ${am} 1)(${x} + 2) = 4 không suy ra được ${x} ${am} 1 = 4 hoặc ${x} + 2 = 4.`,
+     hoi:{q:`Phương trình (3${x} + 6)(${x} ${am} 4) = 0 có các nghiệm là`,o:[`2 và ${am}4`,`${am}2 và 4`,`${am}2 và ${am}4`,`${am}6 và 4`],d:1,g:`3${x} + 6 = 0 cho ${x} = ${am}2; ${x} ${am} 4 = 0 cho ${x} = 4.`}},
+    {t:'Đưa về phương trình tích',
+     h:`<p>Phương trình chưa có dạng tích thì làm hai bước:</p><ol><li>Chuyển hết sang vế trái để vế phải bằng 0, rồi phân tích vế trái thành nhân tử (đặt nhân tử chung, dùng hằng đẳng thức).</li><li>Giải phương trình tích.</li></ol>
+        <p>Ví dụ ${mu(x)} ${am} 9 = 4(${x} ${am} 3): chuyển vế được (${x} ${am} 3)(${x} + 3) ${am} 4(${x} ${am} 3) = 0, tức là (${x} ${am} 3)(${x} ${am} 1) = 0. Nghiệm là 3 và 1.</p>`,
+     saiHay:`Chia hai vế cho ${x} ${am} 3. Làm vậy mất nghiệm ${x} = 3, vì khi đó mình đã chia cho 0.`,
+     hoi:{q:`Phương trình ${mu(x)} = 5${x} có`,o:['một nghiệm là 5','hai nghiệm là 0 và 5','một nghiệm là 0',`hai nghiệm là 5 và ${am}5`],d:1,g:`${mu(x)} ${am} 5${x} = 0, ${x}(${x} ${am} 5) = 0. Chia hai vế cho ${x} sẽ mất nghiệm 0.`}},
+    {t:'Điều kiện xác định',
+     h:`<p>Phương trình có ẩn ở mẫu chỉ có nghĩa khi <b>mọi mẫu khác 0</b>. Điều kiện đó gọi là điều kiện xác định, viết tắt ĐKXĐ.</p>
+        <p>Cho từng mẫu khác 0 rồi giải. Phương trình ${f(3,`${x} ${am} 2`)} + ${f(1,`2${x} + 8`)} = 1 có ĐKXĐ ${x} ≠ 2 và ${x} ≠ ${am}4.</p><p>Mẫu là ${mu(x)} ${am} 25 thì phân tích thành (${x} ${am} 5)(${x} + 5), nên cần ${x} ≠ 5 và ${x} ≠ ${am}5.</p>`,
+     hoi:{q:`ĐKXĐ của phương trình ${f(x,`${x} + 1`)} = ${f(5,`${mu(x)} ${am} 1`)} là`,o:[`${x} ≠ ${am}1`,`${x} ≠ 1`,`${x} ≠ 1 và ${x} ≠ ${am}1`,`${x} ≠ 0`],d:2,g:`${mu(x)} ${am} 1 = (${x} ${am} 1)(${x} + 1) nên cần cả hai điều kiện.`}},
+    {t:'Bốn bước giải phương trình chứa ẩn ở mẫu',
+     h:`<ol><li>Tìm điều kiện xác định.</li><li>Quy đồng mẫu hai vế rồi khử mẫu.</li><li>Giải phương trình vừa nhận được.</li><li><b>Đối chiếu</b> từng giá trị với ĐKXĐ. Giá trị thoả mãn mới là nghiệm.</li></ol>
+        <p>Ví dụ ${f(`${x} + 1`,`${x} ${am} 3`)} = ${f(4,`${x} ${am} 3`)}: ĐKXĐ ${x} ≠ 3. Khử mẫu được ${x} + 1 = 4, ${x} = 3. Giá trị này bị loại, nên phương trình <b>vô nghiệm</b>.</p>`,
+     saiHay:'Bỏ bước 4. Giải ra x = 3 rồi viết luôn đáp số, trong khi x = 3 làm mẫu bằng 0.',
+     hoi:{q:`Khử mẫu một phương trình có ĐKXĐ ${x} ≠ 2, ${x} ≠ ${am}2 rồi giải ra ${x} = 2 và ${x} = 7. Kết luận đúng là`,o:['phương trình có hai nghiệm 2 và 7','phương trình có một nghiệm 7','phương trình có một nghiệm 2','phương trình vô nghiệm'],d:1,g:`${x} = 2 không thoả mãn ĐKXĐ nên bị loại, còn ${x} = 7.`}},
+  ],
+  nhoNhanh:[['Tích bằng 0','Từng thừa số bằng 0'],['Vế phải khác 0','Chuyển vế cho bằng 0 trước'],['Không chia hai vế cho biểu thức chứa ẩn','Chia là mất nghiệm'],['ĐKXĐ','Mọi mẫu khác 0'],['Bước cuối','Đối chiếu điều kiện']],
+  dang:[
+    {t:'Phương trình tích',ids:['k9-4-prod','k9p-4-sq','t9-4-prod','t9p-4-sq2'],
+     nhan:`Vế trái là tích các nhân tử, hoặc là hiệu hai bình phương, vế phải bằng 0.`,
+     cach:['Kiểm tra vế phải đã bằng 0 chưa.',`Chưa có tích thì đặt nhân tử chung hoặc dùng ${mu('A')} ${am} ${mu('B')} = (${i('A')} ${am} ${i('B')})(${i('A')} + ${i('B')}).`,'Cho từng thừa số bằng 0, giải ra tất cả các nghiệm.'],
+     vd:{de:`Giải phương trình ${mu(`(3${x} + 1)`)} = ${mu(`(${x} ${am} 5)`)}.`,
+       giai:[`Chuyển vế: ${mu(`(3${x} + 1)`)} ${am} ${mu(`(${x} ${am} 5)`)} = 0.`,`Hiệu hai bình phương: (3${x} + 1 ${am} ${x} + 5)(3${x} + 1 + ${x} ${am} 5) = 0, tức là (2${x} + 6)(4${x} ${am} 4) = 0.`,`2${x} + 6 = 0 cho ${x} = ${am}3; 4${x} ${am} 4 = 0 cho ${x} = 1.`,`Phương trình có hai nghiệm ${x} = ${am}3 và ${x} = 1.`]},
+     sai:`Từ hai bình phương bằng nhau suy ra 3${x} + 1 = ${x} ${am} 5 và chỉ được một nghiệm. Còn trường hợp hai biểu thức đối nhau.`},
+    {t:'Tìm điều kiện xác định',ids:['k9-4-cond'],
+     nhan:'Đề hỏi “điều kiện xác định của phương trình”.',
+     cach:['Liệt kê các mẫu có chứa ẩn.','Cho từng mẫu khác 0 và giải.','Nối các điều kiện bằng chữ “và”.'],
+     vd:{de:`Tìm điều kiện xác định của phương trình ${f(2,`3${x} ${am} 12`)} ${am} ${f(x,`${mu(x)} + 1`)} = 0.`,
+       giai:[`3${x} ${am} 12 ≠ 0 khi ${x} ≠ 4.`,`${mu(x)} + 1 ≥ 1 nên luôn khác 0, không cần thêm điều kiện.`,`ĐKXĐ: ${x} ≠ 4.`]},
+     sai:'Cho cả tử khác 0. Tử được phép bằng 0.'},
+    {t:'Phương trình chứa ẩn ở mẫu',ids:['m9r-4-frac','h9-4-loai','k9-4-frac','t9-4-sum','ds9-4-eq','ds9p-4-frac'],
+     nhan:'Ẩn nằm dưới mẫu, hỏi nghiệm, tập nghiệm hoặc tổng các nghiệm.',
+     cach:['ĐKXĐ.','Mẫu chung là tích các mẫu khác nhau (phân tích mẫu trước). Quy đồng, khử mẫu.','Giải: đưa về bậc nhất hoặc về phương trình tích.','Đối chiếu ĐKXĐ rồi mới trả lời.'],
+     vd:{de:`Giải phương trình ${f(`${x} + 2`,`${x} ${am} 2`)} ${am} ${f(1,x)} = ${f(2,`${x}(${x} ${am} 2)`)}.`,
+       giai:[`ĐKXĐ: ${x} ≠ 0 và ${x} ≠ 2.`,`Quy đồng với mẫu chung ${x}(${x} ${am} 2) rồi khử mẫu: ${x}(${x} + 2) ${am} (${x} ${am} 2) = 2.`,`${mu(x)} + ${x} + 2 = 2, tức là ${x}(${x} + 1) = 0, nên ${x} = 0 hoặc ${x} = ${am}1.`,`${x} = 0 bị loại. Phương trình có một nghiệm ${x} = ${am}1.`]},
+     sai:`Quên dấu ngoặc khi trừ: ${am}(${x} ${am} 2) = ${am}${x} + 2.`},
+    {t:'Bài toán thực tế',ids:['t9p-4-house','t9p-4-work'],
+     nhan:'Mảnh đất chia phần, hai người làm chung rồi một người nghỉ.',
+     cach:['Đặt ẩn, ghi điều kiện.','Diện tích: viết kích thước còn lại theo ẩn. Công việc: mỗi giờ làm được một phần mấy.','Lập phương trình, giải, đối chiếu cả điều kiện của đề.'],
+     vd:{de:'Hai đội cùng làm thì 12 ngày xong một con đường. Làm chung 8 ngày thì đội một chuyển đi, đội hai làm tiếp 7 ngày nữa mới xong. Nếu làm một mình thì mỗi đội cần bao nhiêu ngày?',
+       giai:[`Gọi ${y} (ngày) là thời gian đội hai làm một mình xong, ${y} > 12. Mỗi ngày đội hai làm được ${f(1,y)} con đường.`,`8 ngày làm chung được ${f(8,12)} = ${f(2,3)} con đường, còn lại ${f(1,3)}.`,`${f(7,y)} = ${f(1,3)} nên ${y} = 21, thoả mãn.`,`Mỗi ngày đội một làm được ${f(1,12)} ${am} ${f(1,21)} = ${f(1,28)} con đường. Đội một cần 28 ngày, đội hai cần 21 ngày.`]},
+     sai:'Chỉ tính phần đội hai làm sau khi đội một nghỉ mà quên phần đã làm chung.'},
+  ],
+  giai:{
+    'k9-4-prod':['*'],'k9p-4-sq':['*'],'t9-4-prod':['Tích bằng 0 khi có một thừa số bằng 0. Cho từng thừa số bằng 0.','*'],'t9p-4-sq2':['*'],
+    'k9-4-cond':['*'],'m9r-4-frac':['*'],'t9p-4-house':['*'],'t9p-4-work':['*'],
+  },
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+};

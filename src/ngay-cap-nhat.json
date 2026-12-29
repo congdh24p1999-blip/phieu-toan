@@ -8,7 +8,7 @@
   "d": "2026-12-28"
  },
  "can-cu.html": {
-  "h": "29a26ed4e04d5c39",
+  "h": "6228f9accc50e0d5",
   "d": "2026-12-29"
  },
  "de-on-hk1.html": {
@@ -84,7 +84,43 @@
   "d": "2026-12-25"
  },
  "hoc/toan-9/": {
-  "h": "89e68683a2b2923e",
+  "h": "3beb61f9729f454c",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-1.html": {
+  "h": "5a47ae32c1daeffa",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-10.html": {
+  "h": "156986a08f555b6e",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-11.html": {
+  "h": "4b15967e51d3acf4",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-12.html": {
+  "h": "183fc70dbc64e55a",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-13.html": {
+  "h": "e22dba0403e573c2",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-14.html": {
+  "h": "8c966e2c37210e1e",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-15.html": {
+  "h": "cdf6500904836400",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-16.html": {
+  "h": "b47650bf41f502df",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-17.html": {
+  "h": "cd7efb01479d9a32",
   "d": "2026-12-29"
  },
  "hoc/toan-9/bai-18.html": {
@@ -93,6 +129,10 @@
  },
  "hoc/toan-9/bai-19.html": {
   "h": "a61f1069dddbcccf",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-2.html": {
+  "h": "bc48c74fc215d5ba",
   "d": "2026-12-29"
  },
  "hoc/toan-9/bai-20.html": {
@@ -135,6 +175,10 @@
   "h": "bdd727ea80e8f97a",
   "d": "2026-12-29"
  },
+ "hoc/toan-9/bai-3.html": {
+  "h": "9d9e6fd1c7c11c4d",
+  "d": "2026-12-29"
+ },
  "hoc/toan-9/bai-30.html": {
   "h": "f6488d4cac9ff53b",
   "d": "2026-12-29"
@@ -145,6 +189,30 @@
  },
  "hoc/toan-9/bai-32.html": {
   "h": "083614bdef961834",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-4.html": {
+  "h": "068c2887baa28a5d",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-5.html": {
+  "h": "d71c890b94891b8d",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-6.html": {
+  "h": "b42bd8a092831d83",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-7.html": {
+  "h": "fa7e4667f2d2a503",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-8.html": {
+  "h": "b7b47742fab4c233",
+  "d": "2026-12-29"
+ },
+ "hoc/toan-9/bai-9.html": {
+  "h": "5d618ccb4e4ae456",
   "d": "2026-12-29"
  },
  "huong-dan-thu-diem.html": {

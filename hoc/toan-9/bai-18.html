@@ -117,7 +117,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .ke a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}.ke a:hover{border-color:var(--accent)}.ke span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
 /* trang mục lục của lớp */
 .ml{max-width:820px;margin:0 auto;padding:30px 20px 70px}.ml h1{font-size:clamp(1.8rem,5vw,2.6rem)}.ml .dan{color:var(--muted);margin:12px 0 22px;max-width:62ch}
-.ml details{border-top:1px solid var(--line)}.ml summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:600;font-size:1.08rem;cursor:pointer;list-style:none}.ml summary::-webkit-details-marker{display:none}.ml summary span{flex:none;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.ml details{border-top:1px solid var(--line)}.ml summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:600;font-size:1.08rem;cursor:pointer;list-style:none}.ml h2{font-size:1.35rem;margin:26px 0 10px}.ml summary::-webkit-details-marker{display:none}.ml summary::after{content:'';flex:none;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;margin:0 4px 4px 0;transition:transform .15s}.ml details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}.ml summary:hover{color:var(--accent)}.ml summary span{flex:none;margin-left:auto;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .ml ol{list-style:none;padding:0 0 16px;display:grid;gap:8px}.ml .chua{padding:6px 16px;color:var(--muted)}
 .ml .bai{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none}.ml .bai:hover{border-color:var(--accent)}.ml .bai b{font-weight:600}.ml .bai .tt{font-size:.9rem;color:var(--muted)}.ml .bai.xong .tt{color:var(--ok);font-weight:600}
 /* tiếp: phân số, góc, vectơ lấy từ head.html */
@@ -133,7 +133,13 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 @media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.9rem;gap:5px}.buoc a::before{width:7px;height:7px}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.mp svg{max-width:max(250px,calc((100vh - var(--dau) - 330px)*.814))}
   .cau{padding:14px}.haip{gap:8px}.diem{grid-template-columns:minmax(0,1fr)}.nho th{white-space:normal}}
 .nhac{align-self:center}
+/* ngoặc của hệ có phân số cao hơn hệ thường */
+.cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.cs{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
+.cs>.br{font-size:2.4em;font-weight:200;line-height:1;margin-right:3px;transform:scaleX(.8)}
+.cs>.rows{display:flex;flex-direction:column;gap:2px;text-align:left}
+.cs.c4>.br{font-size:4.6em;transform:scaleX(.6)}
 .figure{text-align:center;margin:5px 0}
 .hw{position:relative;display:inline-block;white-space:nowrap;padding-top:.12em;line-height:1.15}
 .hw::before,.hw::after{content:"";position:absolute;top:.08em;width:50%;border-top:.07em solid currentColor;box-sizing:border-box}
@@ -208,7 +214,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <div class="sai" style="margin:0"><b>Hay sai:</b> So chiều cao xe với chiều cao ở đỉnh cổng (4 m) thay vì ở mép xe (3 m).</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg3">Dạng 4</a><a class="nut phu" href="#tu">Tiếp: Tự luyện cả bài</a></div></div></section>
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
-<nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-19.html"><span>Bài tiếp theo</span>Bài 19. Phương trình bậc hai một ẩn</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
+<nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-17.html"><span>Bài trước</span>Bài 17. Vị trí tương đối của hai đường tròn</a><a href="bai-19.html"><span>Bài tiếp theo</span>Bài 19. Phương trình bậc hai một ẩn</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
 </main></div>
 <script>const HOC={"mon":"toan","lop":9,"bai":18,"kho":["../../mon/toan.js?v=271d13fb","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":1,"g":"(−4)\u003csup>2\u003c/sup> = 16, thêm dấu trừ ở trước: \u003ci>y\u003c/i> = −16."},{"d":1,"g":"\u003ci>a\u003c/i> = −3 \u003c 0 nên đồ thị nằm phía dưới trục hoành, \u003ci>O\u003c/i> là điểm cao nhất."},{"d":2,"g":"Lấy đối xứng qua \u003ci>Oy\u003c/i>: đổi dấu hoành độ, giữ nguyên tung độ."}],"dang":[["k9-18-val","k9-18-pt"],["k9-18-a","t9-18-a","k9-18-graph","t9-18-graph"],["k9-18-prop","ds9-18-fn"],["n9-v-parea"],["t9-19-real","n9-v-sq","t9-v-arch"]],"tenDang":["Tính giá trị, kiểm tra điểm thuộc đồ thị","Tìm hệ số \u003ci>a\u003c/i>","Tính chất của parabol","Tìm điểm trên parabol, tính diện tích","Bài toán thực tế: vật rơi, lực cản, cổng parabol"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3}};
 function qzNum(s){

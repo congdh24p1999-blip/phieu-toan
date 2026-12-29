@@ -84,6 +84,7 @@ async function mucLuc(b,f){
   const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await c.newPage(),loi=[];p.on('pageerror',e=>loi.push(e.message));
   await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+f);const n=await p.$$eval('[data-bai]',l=>l.map(a=>a.getAttribute('href')));
   if(!n.length)fail('mục lục không có bài nào');for(const h of n)if(!fs.existsSync(path.join(path.dirname(f),h)))fail('mục lục: thiếu trang '+h);
+  if(await p.$('details:not([open]) [data-bai]'))await p.click('summary');   /* chương gập lại: bấm mở, đã học thì phải tự mở */
   await p.click('[data-bai]');await p.waitForSelector('.hoi');const d=await p.evaluate(()=>HOC.hoi[0].d);await (await p.$$('.hoi .da button'))[d].click();
   await p.goto('file://'+f);if(!/Lý thuyết 1\//.test(await p.innerText('[data-tt]')))fail('mục lục không hiện tiến độ');
   await p.screenshot({path:`${OUT}/muc-luc.png`});const tr=await p.evaluate(()=>[Math.max(innerWidth,document.documentElement.scrollWidth),screen.width]);if(tr[0]>tr[1])fail('mục lục tràn ngang '+tr);
