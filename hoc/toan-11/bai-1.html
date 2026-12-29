@@ -95,6 +95,10 @@ main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9re
 .cau.d{border-color:#1b7350}.cau.s{border-color:#c2382b}
 .cau .so{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:4px}.cau .so span{font-weight:600}.cau.d .so span{color:#1b7350}.cau.s .so span{color:#b3261e}
 .cau svg{max-width:100%;height:auto}.cau .figure{text-align:center;margin:8px 0}
+/* bảng số liệu trong câu: có kẻ ô; rộng hơn khung thì vuốt ngang ngay trong khung; trên điện thoại bảng từ 5 cột xoay dọc để thấy đủ số liệu */
+.cau table{display:block;width:fit-content;max-width:100%;overflow-x:auto;margin:10px auto;border-collapse:separate;border-spacing:0;text-align:center;line-height:1.35}
+.cau table :is(td,th){padding:7px 11px;border:solid #b9c0ca;border-width:0 1px 1px 0;background:#fff}.cau table tr>:first-child{border-left-width:1px}.cau table>:first-child>tr:first-child>*{border-top-width:1px}
+.cau .dt th{font-weight:600;white-space:nowrap}.cau .dt:has(th) tr>:first-child{position:sticky;left:0;font-weight:600;text-align:left}
 .cau .pa{display:grid;gap:8px;margin-top:10px}.pa.c4{grid-template-columns:repeat(4,1fr)}.pa.c2{grid-template-columns:repeat(2,1fr)}
 .pa button{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:1.5px solid #c9ced6;border-radius:10px;background:#fff;color:#111;text-align:left}
 .pa button.on{border-color:#95530b;background:#fdf1dc}.pa button.key{border-color:#1b7350;background:#dff1ec}.pa button.wr{border-color:#b3261e;background:#fbe9e7}.pa button:disabled{cursor:default}
@@ -131,6 +135,9 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
   .trong h2{margin:0;flex:none;font-size:.88rem;color:var(--muted);font-family:var(--font-body)}.trong ol,.trong ol[data-cho=tu]{list-style:none;margin:0;padding:0;flex:1;display:flex;gap:0}.trong li{flex:1;max-width:52px}.trong li a,.trong ol[data-cho=tu] a{display:grid!important;grid-template-columns:minmax(0,1fr);place-items:center;height:44px;padding:0;background:none!important;text-decoration:none;color:var(--ink)}.trong li span{display:none}
   .trong b,.trong ol[data-cho=tu] b{width:30px;height:30px;margin:0;font-size:.9rem}.trong [aria-current] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}.ben .trong [aria-current]{background:none!important}#tuDem{margin:0;font-size:.88rem;white-space:nowrap}#tuDem span{display:none}}
 @media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.9rem;gap:5px}.buoc a::before{width:7px;height:7px}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.mp svg{max-width:max(250px,calc((100vh - var(--dau) - 330px)*.814))}
+  .cau .dt:has(th):has(tr>:nth-child(5)){display:grid;grid-auto-flow:column;justify-content:start}.cau .dt:has(th):has(tr>:nth-child(5)){grid-template-rows:repeat(5,auto)}.cau .dt:has(th):has(tr>:nth-child(6)){grid-template-rows:repeat(6,auto)}.cau .dt:has(th):has(tr>:nth-child(7)){grid-template-rows:repeat(7,auto)}.cau .dt:has(th):has(tr>:nth-child(8)){grid-template-rows:repeat(8,auto)}.cau .dt:has(th):has(tr>:nth-child(9)){grid-template-rows:repeat(9,auto)}.cau .dt:has(th):has(tr>:nth-child(10)){grid-template-rows:repeat(10,auto)}.cau .dt:has(th):has(tr>:nth-child(11)){grid-template-rows:repeat(11,auto)}.cau .dt:has(th):has(tr>:nth-child(12)){grid-template-rows:repeat(12,auto)}
+  .cau .dt:has(th):has(tr>:nth-child(5)) :is(thead,tbody,tr){display:contents}.cau .dt:has(th):has(tr>:nth-child(5)) :is(td,th){border-width:0 1px 1px 0!important;padding:5px 14px;display:block;white-space:nowrap}.cau .dt:has(th):has(tr>:nth-child(5)) tr>:first-child{border-top-width:1px!important;text-align:center}.cau .dt:has(th):has(tr>:nth-child(5))>:first-child>tr:first-child>*{border-left-width:1px!important}
+  .cau .dt:not(:has(th)) td{padding:6px 5px}.cau .dt:not(:has(th)):has(td:nth-child(10)) td{padding:6px 2px;min-width:30px;font-size:.92rem}
   .cau{padding:14px}.haip{gap:8px}.diem{grid-template-columns:minmax(0,1fr)}.nho th{white-space:normal}}
 .nhac{align-self:center}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}

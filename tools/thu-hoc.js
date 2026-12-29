@@ -74,6 +74,9 @@ async function chay(b,tr,may,o,toi){
   if((await p.$$('#tuBox .giai')).length+(await p.$$('#tuBox .ly')).length<so)fail('thiếu lời giải sau khi nộp');
   if(await p.$('#laiSai')){await p.click('#laiSai');await p.waitForSelector('#nop')}
   await p.click('#lai');await p.waitForTimeout(300);if(de1===await p.innerText('#tuBox'))fail('đặt lại mà câu không đổi');
+  /* mọi dạng của bài, mỗi dạng 25 câu kèm lời giải: không câu nào rộng hơn khung (đề ngẫu nhiên nên một lượt làm bài không đủ bắt) */
+  if(may==='dien-thoai')for(const m of await p.evaluate(()=>{const e=document.createElement('section'),R=[];e.className='cau';document.querySelector('#tuBox').append(e);
+    for(const id of new Set(HOC.dang.flat())){let d=0;for(let j=0;j<25;j++){const c=sinh(['nlc','ds','tln'].find(k=>T[k][id]),id);c.xong=true;c.ma='do';e.innerHTML=veCau(c,'Đo');d=Math.max(d,e.scrollWidth-e.clientWidth)}if(d>0)R.push(`${id} rộng hơn khung ${d}px`)}e.remove();return R}))fail(m);
   const rong=await p.evaluate(()=>[Math.max(innerWidth,document.documentElement.scrollWidth),screen.width]);if(rong[0]>rong[1])fail('tràn ngang '+rong);
   {const a=await p.$$eval('.phan',l=>l.filter(e=>!e.hidden)[0].id);if(a!=='tu')fail('đổi câu mà rời phần tự luyện')}
   await p.reload();await p.waitForTimeout(200);if(await p.evaluate(()=>scrollY))fail('tải lại trang bị cuộn lệch');if(!await p.$('.buoc a[href="#ly"].xong'))fail('tải lại trang mất tiến độ');
