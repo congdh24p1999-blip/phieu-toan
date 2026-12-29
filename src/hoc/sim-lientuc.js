@@ -1,0 +1,10 @@
+/* f(x) = x² với x < 1; x + k với x > 1; f(1) = m. Tìm k, m để f liên tục tại x = 1 */
+{
+const ox=120,oy=290,u=52,X=x=>ox+x*u,Y=y=>oy-y*u;
+moPhong({a:2,x:0,dap:[[0,3],[0,1]],oa:v=>simSo(v),ox:v=>simSo(v),
+  ve(k,m){let d='';for(let i=0;i<=60;i++){const x=-1.9+2.9*i/60;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}const p=1+k,cg=p===1,lt=cg&&m===1,ho=(y,c)=>`<circle cx="${X(1)}" cy="${Y(y).toFixed(1)}" r="5.5" fill="var(--surface)" stroke="${c}" stroke-width="2.5"/>`,kb=k===0?'':k>0?' + '+simSo(k):' − '+simSo(-k);
+    return{svg:`${[-2,-1,1,2,3,4].map(i=>`<path class="l" d="M${X(i)} ${oy+118}V60"/><text x="${X(i)+(i===1?9:0)}" y="${oy+17}" text-anchor="middle">${i<0?'−'+-i:i}</text>`).join('')}${[-2,-1,1,2,3,4].map(i=>`<path class="l" d="M12 ${Y(i)}H338"/><text x="${ox-6}" y="${Y(i)+4}" text-anchor="end">${i<0?'−'+-i:i}</text>`).join('')}<path class="t" d="M12 ${oy}H340M${ox} ${oy+118}V56"/>
+<path class="c" d="${d}"/><path class="d" d="M${X(1)} ${Y(p).toFixed(1)}L${X(4.1)} ${Y(4.1+k).toFixed(1)}"/>${lt?'':ho(1,'var(--accent)')+(cg?'':ho(p,'var(--ok)'))}<circle cx="${X(1)}" cy="${Y(m).toFixed(1)}" r="6" fill="var(--pen)"/><rect x="0" y="0" width="350" height="52" fill="var(--surface)"/><text x="14" y="22" style="font-size:15px;fill:var(--accent);font-weight:700">x &lt; 1: y = x²</text><text x="140" y="22" style="font-size:15px;fill:var(--ok);font-weight:700">x &gt; 1: y = x${kb}</text><text x="14" y="44" style="font-size:15px;fill:var(--pen);font-weight:700">f(1) = ${simSo(m)}</text>`,
+      chu:`Giới hạn trái tại 1: <b>1</b>. Giới hạn phải tại 1: 1${kb} = <b>${simSo(p)}</b>.<br>${cg?`Hai giới hạn bằng nhau nên giới hạn tại 1 bằng 1. f(1) = ${simSo(m)}.<br><b>${lt?'Hàm số liên tục tại x = 1, đồ thị là đường liền.':'f(1) khác 1 nên hàm số vẫn gián đoạn tại x = 1.'}</b>`:'Hai giới hạn khác nhau nên không có giới hạn tại 1. <b>Hàm số gián đoạn tại x = 1.</b>'}`}},
+  tt:[['Tạo trường hợp có giới hạn tại 1 mà hàm số vẫn gián đoạn.',(k,m)=>k===0&&m!==1],['Chỉnh cả hai thanh để hàm số liên tục tại x = 1.',(k,m)=>k===0&&m===1]]});
+}

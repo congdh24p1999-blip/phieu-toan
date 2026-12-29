@@ -1,0 +1,40 @@
+/* Bài học: Toán 11, Bài 33. Đạo hàm cấp hai. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,f,x,y,mu,sub}=require('./ki-hieu.js');
+const F=i('f'),t=i('t'),s=i('s'),v=i('v'),a=i('a'),b=i('b'),e=i('e'),w='ω',ph='φ',A=i('A');
+module.exports={
+  mon:'toan',lop:11,bai:33,ch:9,
+  moTa:'Khái niệm và cách tính đạo hàm cấp hai, gia tốc của chuyển động, dao động điều hoà.',
+  mucTieu:['Tính được đạo hàm cấp hai của các hàm số quen thuộc.','Hiểu gia tốc là đạo hàm cấp hai của quãng đường.','Giải được bài chuyển động có vận tốc, gia tốc.'],
+  lyThuyet:[
+    {t:'Khái niệm đạo hàm cấp hai',
+     h:`<p>Lấy đạo hàm của ${y} = ${F}(${x}) được ${y}′ = ${F}′(${x}). Lấy đạo hàm <b>một lần nữa</b> được đạo hàm cấp hai: ${y}″ = (${F}′(${x}))′, kí hiệu ${F}″(${x}).</p><p>${F}(${x}) = ${mu(x,3)} − 4${mu(x)}: ${F}′(${x}) = 3${mu(x)} − 8${x}, ${F}″(${x}) = 6${x} − 8.</p>`,
+     saiHay:`Muốn tính ${F}″(2) mà thay ${x} = 2 vào ${F}′(${x}) rồi mới lấy đạo hàm: được 0. Phải lấy đạo hàm hai lần trước, thay số sau cùng.`,
+     hoi:{q:`${F}(${x}) = ${mu(x,3)}. ${F}″(2) bằng`,o:['12','6','8','0'],d:0,g:'f″(x) = 6x.'}},
+    {t:'Đạo hàm cấp hai của hàm lượng giác, hàm mũ',
+     h:`<ul><li>${y} = sin ${a}${x}: ${y}′ = ${a} cos ${a}${x}, ${y}″ = −${mu(a)} sin ${a}${x}.</li><li>${y} = cos ${a}${x}: ${y}″ = −${mu(a)} cos ${a}${x}.</li><li>${y} = ${mu(e,`${a}${x}`)}: ${y}″ = ${mu(a)}${mu(e,`${a}${x}`)}.</li></ul><p>Mỗi lần lấy đạo hàm nhân thêm một thừa số ${a}, nên sau hai lần có ${mu(a)}.</p>`,
+     hoi:{q:`Đạo hàm cấp hai của ${y} = cos 3${x} là`,o:[`−3 cos 3${x}`,`9 cos 3${x}`,`−9 cos 3${x}`,`−9 sin 3${x}`],d:2,g:'y′ = −3 sin 3x, y″ = −9 cos 3x.'}},
+    {t:'Gia tốc',
+     h:`<p>Vật chuyển động thẳng theo ${s} = ${s}(${t}):</p><ul><li>vận tốc ${v}(${t}) = ${s}′(${t});</li><li>gia tốc ${a}(${t}) = ${v}′(${t}) = ${s}″(${t}).</li></ul><p>Vật dừng lại khi ${v} = 0. Vận tốc chuyển từ tăng sang giảm (hoặc ngược lại) khi gia tốc đổi dấu.</p>`,
+     hoi:{q:`${s}(${t}) = ${mu(t,3)} − 3${mu(t)} (mét). Gia tốc tại ${t} = 2 giây là`,o:['0 m/s²','6 m/s²','12 m/s²','−4 m/s²'],d:1,g:'a(t) = 6t − 6, a(2) = 6.'}},
+    {t:'Dao động',
+     h:`<p>Vật dao động theo ${s}(${t}) = ${A} cos(${w}${t} + ${ph}) thì:</p><ul><li>${v}(${t}) = −${w}${A} sin(${w}${t} + ${ph});</li><li>${a}(${t}) = −${w}²${A} cos(${w}${t} + ${ph}) = −${w}²${s}(${t}).</li></ul><p>Phương trình có thêm hằng số, như ${s} = 5 + 0,4 sin(…), thì hằng số mất đi khi lấy đạo hàm.</p><p>Bấm máy nhớ để chế độ <b>radian</b>.</p>`,
+     saiHay:`Chỉ nhân ${w} một lần. Gia tốc phải có ${w}².`,
+     hoi:{q:`${s}(${t}) = 2 cos 3${t}. Gia tốc lúc ${t} = 0 là`,o:['−6','18','−18','0'],d:2,g:'−3² · 2 · cos 0 = −18.'}},
+  ],
+  nhoNhanh:[['Đạo hàm cấp hai','Lấy đạo hàm hai lần'],['Thay số','Sau khi đã lấy đủ hai lần'],[`sin ${a}${x}`,`−${mu(a)} sin ${a}${x}`],[mu(e,`${a}${x}`),`${mu(a)}${mu(e,`${a}${x}`)}`],['Vận tốc',`${s}′(${t})`],['Gia tốc',`${s}″(${t})`]],
+  dang:[
+    {t:'Tính đạo hàm cấp hai',ids:['m11-9-d2','k11p-33-form','k11p-33-val','m11r-33-trig','t11-9-d2','t11p-33-ab','ds11-9-poly','ds11y-9-rat'],
+     nhan:`Hỏi ${F}″(${x}) hoặc ${F}″ tại một điểm.`,
+     cach:[`Tính ${F}′(${x}), rút gọn.`,`Lấy đạo hàm lần nữa được ${F}″(${x}).`,'Thay số cuối cùng.'],
+     vd:{de:`${F}(${x}) = ${mu(x,4)} − 2${mu(x)} + 5. Tính ${F}″(−1).`,giai:[`${F}′(${x}) = 4${mu(x,3)} − 4${x}.`,`${F}″(${x}) = 12${mu(x)} − 4, ${F}″(−1) = 8.`]},
+     sai:'Dừng ở đạo hàm cấp một.'},
+    {t:'Vận tốc và gia tốc',ids:['m11-9-mean','m11-9-accel','t11-9-vel0','t11p-33-osc','ds11-9-motion'],
+     nhan:'Cho phương trình chuyển động, hỏi vận tốc, gia tốc.',
+     cach:[`Tính ${v} = ${s}′, ${a} = ${s}″.`,'Đề cho điều kiện (gia tốc bằng 0, vận tốc bằng 0) thì giải tìm thời điểm.','Thay thời điểm vào đại lượng đề hỏi.'],
+     vd:{de:`${s}(${t}) = ${mu(t,3)} − 9${mu(t)} + 15${t}. Tính vận tốc lúc gia tốc bằng 0.`,giai:[`${v} = 3${mu(t)} − 18${t} + 15, ${a} = 6${t} − 18.`,`${a} = 0 khi ${t} = 3, ${v}(3) = 27 − 54 + 15 = −12.`]},
+     sai:'Tìm được thời điểm rồi thay vào s thay vì v.'},
+  ],
+  giai:{'m11-9-d2':['*'],'k11p-33-form':['*'],'k11p-33-val':['*'],'m11r-33-trig':['*'],'t11-9-d2':['*'],'t11p-33-ab':['*'],'m11-9-mean':['*'],'m11-9-accel':['*'],'t11-9-vel0':['*'],'t11p-33-osc':['*']},
+  pi:['t11p-33-osc'],
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

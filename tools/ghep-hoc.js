@@ -11,7 +11,7 @@ let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_proce
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
 vm.runInThisContext(rd('core.js')+';globalThis.__h={T,LESSON_TITLES,wsLessons,WS_CH_NAMES,ROM10:typeof ROM10!=="undefined"?ROM10:null};');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
-for(const l of [9,10])vm.runInThisContext(cauRieng('toan',l));
+for(const l of [9,10,11])vm.runInThisContext(cauRieng('toan',l));
 const {T,LESSON_TITLES,wsLessons,WS_CH_NAMES}=globalThis.__h,ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
@@ -19,7 +19,7 @@ const DUNG=[ham('online.js','qzNum'),ham('ui.js','optClass'),ham('ui.js','pretty
 /* góc viết như trong đề: ∠ABC thành ABC có dấu mũ */
 const gocMu=(()=>{const f=vm.runInThisContext('('+ham('ui.js','prettyMath')+')');return h=>h.replace(/∠\s*(<i>[^<]*<\/i>|[A-Z]{1,3})/g,m=>f(m))})();
 const HEAD=rd('head.html'),MAU=HEAD.match(/:root \{[\s\S]*?\n\}\n:root\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0],
-  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|cs|ss|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
+  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|cs|ss|lm|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
 const PHONG=HEAD.match(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/)[0];
 const BASE=rd('sitegen.py').match(/^BASE = '([^']+)'/m)[1];
 const V=f=>'?v='+crypto.createHash('sha1').update(fs.readFileSync(path.join(GOC,f))).digest('hex').slice(0,8);
@@ -63,7 +63,18 @@ const KEO={
   tichvh:['Vectơ <i>a</i> có độ dài 5. Đổi góc và độ dài của <i>b</i>, xem tích vô hướng dương, âm hay bằng 0.','Hai vectơ a, b chung gốc và hình chiếu của b lên a','Góc (<i>a</i>, <i>b</i>)','0,180,5','Độ dài của <i>b</i>','1,6,0.5','Làm lại từ đầu'],
   dinhpar:['Parabol <i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + 1 luôn đi qua điểm (0; 1). Đổi <i>a</i> và <i>b</i>, xem đỉnh di chuyển.','Parabol y = ax² + bx + 1 cùng đỉnh và trục đối xứng','Hệ số <i>a</i>','-2,2,0.5','Hệ số <i>b</i>','-4,4,1','Làm lại từ đầu'],
   tamthuc:['Đồ thị của <i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i><sup>2</sup> − 2<i>x</i> + <i>c</i>). Đổi <i>a</i>, <i>c</i>, đối chiếu phần trên, phần dưới trục hoành với bảng dấu ở cuối hình.','Đồ thị tam thức bậc hai và dấu của nó trên trục số','Hệ số <i>a</i>','-1,1,2','Số <i>c</i>','-3,4,1','Làm lại từ đầu'],
-  elip:['Elip có <i>a</i> = 5. Đổi <i>b</i> rồi cho M chạy một vòng, cộng hai khoảng cách từ M đến hai tiêu điểm.','Elip với hai tiêu điểm F₁, F₂ và điểm M','Số <i>b</i>','1,5,0.5','Vị trí của M','0,360,10','Làm lại từ đầu']};
+  elip:['Elip có <i>a</i> = 5. Đổi <i>b</i> rồi cho M chạy một vòng, cộng hai khoảng cách từ M đến hai tiêu điểm.','Elip với hai tiêu điểm F₁, F₂ và điểm M','Số <i>b</i>','1,5,0.5','Vị trí của M','0,360,10','Làm lại từ đầu'],
+  luonggiac:['Điểm M bắt đầu từ A(1; 0), quay góc α rồi quay thêm một số vòng. Hoành độ của M là côsin, tung độ là sin.','Đường tròn lượng giác và điểm M biểu diễn góc α','Góc α','0,360,15','Số vòng quay thêm','-2,2,1','Làm lại từ đầu'],
+  songsin:['Đồ thị <i>y</i> = <i>A</i> sin <i>bx</i>. Đổi <i>A</i> để kéo sóng cao, thấp; đổi <i>b</i> để sóng dày, thưa.','Đồ thị hàm số y = A sin bx trên đoạn từ 0 đến 4π','Số <i>A</i>','0.5,3,0.5','Số <i>b</i>','0.5,3,0.5','Làm lại từ đầu'],
+  ptsin:['Nghiệm của phương trình sin <i>x</i> = <i>m</i> là hoành độ giao điểm của đồ thị <i>y</i> = sin <i>x</i> với đường thẳng <i>y</i> = <i>m</i>. Kéo đường thẳng và đổi đoạn cần xét.','Đồ thị y = sin x và đường thẳng y = m','Số <i>m</i>','-1.5,1.5,0.25','Xét đoạn từ 0 đến','1,4,1','Làm lại từ đầu'],
+  capso:['Hai cấp số cùng có số hạng đầu bằng 1. Một dãy mỗi bước cộng thêm <i>d</i>, một dãy mỗi bước nhân với <i>q</i>.','Tám số hạng đầu của cấp số cộng và cấp số nhân','Công sai <i>d</i>','1,10,1','Công bội <i>q</i>','0.5,3,0.5','Làm lại từ đầu'],
+  chieu:['Hình vuông ABCD được chiếu xuống mặt phẳng (P). Đổi độ nghiêng của hình vuông và hướng của tia chiếu, xem tính chất nào giữ nguyên.','Hình vuông ABCD và hình chiếu A′B′C′D′ trên mặt phẳng (P)','Độ nghiêng của hình vuông','0,90,15','Tia chiếu lệch so với phương đứng','-45,45,15','Làm lại từ đầu'],
+  dayso:['Mỗi chấm là một số hạng. Chọn độ rộng ε của dải quanh số 2, rồi tìm xem từ số hạng nào trở đi mọi chấm đều nằm trong dải.','Các số hạng của dãy số tiến dần về 2','Số ε','0.2,1.6,0.1','Xét từ số hạng thứ','1,20,1','Làm lại từ đầu'],
+  lientuc:['Hàm số có hai công thức nối nhau tại <i>x</i> = 1. Kéo nhánh bên phải lên xuống và đổi giá trị <i>f</i>(1) để đồ thị liền nét.','Đồ thị hàm số cho bằng hai công thức, nối nhau tại x = 1','Nhánh phải <i>y</i> = <i>x</i> + <i>k</i>, <i>k</i>','-2,2,0.5','Giá trị <i>f</i>(1)','-1,4,0.5','Làm lại từ đầu'],
+  mulog:['Đổi cơ số <i>a</i>, xem đồ thị hàm số mũ và hàm số lôgarit cùng thay đổi. M chạy trên đồ thị mũ, N chạy trên đồ thị lôgarit.','Đồ thị hàm số mũ và hàm số lôgarit cùng cơ số','Cơ số <i>a</i>','0.25,4,0.25','Hoành độ của M','-3,3,0.5','Làm lại từ đầu'],
+  gocmat:['Hình chóp S.ABCD có đáy là hình vuông, SA vuông góc với đáy. Đổi chiều cao và cạnh đáy, xem góc của hai cạnh bên với đáy.','Hình chóp S.ABCD có SA vuông góc với đáy','Chiều cao SA','1,8,0.5','Cạnh đáy AB','3,7,0.5','Làm lại từ đầu'],
+  doclap:['Hai người bắn độc lập, A là biến cố người thứ nhất trúng, B là biến cố người thứ hai trúng. Hình vuông cạnh 1 được chia theo hai xác suất, mỗi phần diện tích là một trường hợp.','Hình vuông cạnh 1 chia thành bốn phần theo hai xác suất','Xác suất của A','0.1,1,0.1','Xác suất của B','0.1,1,0.1','Làm lại từ đầu'],
+  tieptuyen:['M cố định trên đồ thị, N cách M một đoạn <i>h</i> theo phương ngang. Giảm <i>h</i> về 0, xem cát tuyến MN tiến tới đường thẳng nào.','Parabol y = x²/2, cát tuyến MN và tiếp tuyến tại M','Hoành độ của M','-2,2,0.5','Khoảng <i>h</i>','0,2,0.1','Làm lại từ đầu']};
 for(const k in KEO){const [d,t,a,ra,x,rx,n]=KEO[k],th=(id,o,l,r)=>{const [p,q,s]=r.split(',');return`<label for="${id}"><span>${l}: <output id="${o}"></output></span><input type="range" id="${id}" min="${p}" max="${q}" step="${s}"></label>`};
   SIM[k]=`<p class="dan">${d}</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="${t}"></svg><div class="dk">
@@ -135,7 +146,7 @@ ${DEM}</body></html>
 const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
 /* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
 const MUC_LUC=XEM?'index.html':'./';
-const HK1={'toan-9':5,'toan-10':5};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
+const HK1={'toan-9':5,'toan-10':5,'toan-11':5};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
 function mucLuc(mon,lop){
   const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`,het=co.size===L.length,h1=HK1[K],hai=h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;

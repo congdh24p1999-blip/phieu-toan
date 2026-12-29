@@ -12,7 +12,7 @@ function phang(ten,P,o={}){
   for(const [t,r,l] of o.tron||[]){const c=S(P[t]||t);s+=`<circle cx="${F(c[0])}" cy="${F(c[1])}" r="${F(r*k)}" fill="none" stroke="var(--${l||'muted'})" stroke-width="1.8"/>`}
   for(const [t,r,a,b] of o.cung||[]){const p=S(dg(a,r,P[t])),q=S(dg(b,r,P[t]));s+=`<path d="M${p.map(F)}A${F(r*k)} ${F(r*k)} 0 ${b-a>180?1:0} 0 ${q.map(F)}" fill="none" stroke="var(--pen)" stroke-width="4.5"/>`}
   if(o.to)s+=`<path d="M${o.to.map(n=>Q[n].map(F)).join('L')}Z" fill="var(--accent-soft)"/>`;
-  for(const t of o.noi||[])s+=L(t,'stroke="currentColor" stroke-width="1.8"');for(const t of o.dam||[])s+=L(t,'stroke="var(--accent)" stroke-width="2.6"');for(const t of o.mo||[])s+=L(t,'stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"');
+  for(const t of o.noi||[])s+=L(t,'stroke="currentColor" stroke-width="1.8"');for(const t of o.dam||[])s+=L(t,'stroke="var(--accent)" stroke-width="2.6"');for(const t of o.mo||[])s+=L(t,'stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"');for(const t of o.dut||[])s+=L(t,'stroke="var(--accent)" stroke-width="2.6" stroke-dasharray="6 5"');
   for(const m of o.mui||[]){const [t,l]=Array.isArray(m)?m:[m,'accent'];s+=muiTen(Q[t[0]],Q[t[1]],l)}
   const hg=(v,p)=>{const d=[Q[p][0]-Q[v][0],Q[p][1]-Q[v][1]],l=Math.hypot(...d);return[d[0]/l,d[1]/l]};
   for(const [a,v,b] of o.vuong||[]){const u=hg(v,a),w=hg(v,b),V=Q[v],m=11;s+=`<path d="M${F(V[0]+u[0]*m)} ${F(V[1]+u[1]*m)}l${F(w[0]*m)} ${F(w[1]*m)}l${F(-u[0]*m)} ${F(-u[1]*m)}" fill="none" stroke="var(--pen)" stroke-width="1.6"/>`}
@@ -74,4 +74,13 @@ function trucSo(ten,khoang,so,o={}){
   s+=`<path d="M8 ${y0}H${W-10}" stroke="currentColor" stroke-width="1.6"/><path d="M${W-4} ${y0}l-9 -4v8z" fill="currentColor"/>`+so.map(v=>`<path d="M${F(X(v))} ${y0-4}v8" stroke="currentColor"/>`+chu(X(v),y0+20,String(v).replace('-','−'),'style="font-size:14px"')).join('');
   return bao(W,y0+30,ten,s);
 }
-module.exports={doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};
+/* hình không gian vẽ bằng phang(), nét khuất đứt. Mỗi hàm nhận f(điểm, tr) trả thêm {P: điểm thêm, noi, mo, dam, to, …}; tr(X, Y, k) là điểm chia XY theo tỉ số k (mặc định trung điểm).
+   chop: S.ABCD đáy hình bình hành (vg: SA vuông góc đáy; deu: S trên tâm O); tuDien: ABCD; hop: hình hộp ABCD.A′B′C′D′; langTru: ABC.A′B′C′. Tên có dấu phẩy thì cạnh viết ['A′','B′'] */
+const tr=(p,q,k=.5)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],khong=(P,noi,mo)=>(ten,f=()=>({}))=>{const o=f(P,tr)||{},T={tam:null,...o,noi:[...noi,...(o.noi||[])],mo:[...mo.filter(e=>!(o.dut||[]).some(d=>String([...d])===String([...e]))),...(o.mo||[])]};delete T.P;if(!T.tam)delete T.tam;return phang(ten,{...P,...(o.P||{})},T)};
+const DAY={A:[1.1,1.05],B:[0,0],C:[2.9,0],D:[4,1.05]},CHOP=[['SB','SC','SD','BC','CD'],['SA','AB','AD']];
+const chop=khong({S:[1.7,3.5],...DAY},...CHOP),chopVg=khong({S:[1.1,3.6],...DAY},...CHOP),chopDeu=khong({S:[2,3.5],...DAY},...CHOP);
+const tuDien=khong({A:[1.5,3],B:[0,.8],C:[1.3,-.5],D:[3.4,.8]},['AB','AC','AD','BC','CD'],['BD']);
+const HP={A:[1,.9],B:[0,0],C:[2.7,0],D:[3.7,.9],'A′':[1,3.1],'B′':[0,2.2],'C′':[2.7,2.2],'D′':[3.7,3.1]};
+const hop=khong(HP,['BC','CD',['A′','B′'],['B′','C′'],['C′','D′'],['D′','A′'],['B','B′'],['C','C′'],['D','D′']],['AB','AD',['A','A′']]);
+const langTru=khong({A:[0,.6],B:[1.2,-.3],C:[3,.6],'A′':[0,3],'B′':[1.2,2.1],'C′':[3,3]},['AB','BC',['A','A′'],['B','B′'],['C','C′'],['A′','B′'],['B′','C′'],['C′','A′']],['AC']);
+module.exports={tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};
