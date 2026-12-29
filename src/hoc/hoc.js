@@ -13,10 +13,12 @@ function veTD(){
   for(const k in x)$(`.buoc a[href="#${k}"]`)?.classList.toggle('xong',x[k]);
   HOC.dang.forEach((_,i)=>{const e=$(`#dg${i} .mucdo`);if(e){e.dataset.g=e.dataset.g||e.textContent;e.textContent=e.dataset.g+(TD.dang[i]?' · đã đạt':'')}});
 }
+/* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18 */
+const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
-const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).catch(e=>{nap=null;throw e});
+const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).catch(e=>{nap=null;throw e});
 const LOI='<p class="sai">Chưa tải được câu hỏi. Em kiểm tra mạng rồi bấm lại nhé.</p>';
 const daGap=new Set();
 function sinh(kind,id){
@@ -73,7 +75,7 @@ HOC.dang.forEach((ids,i)=>{const box=$(`#dg${i} .luyen`),b=$(`#dg${i} .bat`);let
       const n=document.createElement('button');n.type='button';n.className='nut'+(c.xong?' phu':'');n.textContent=c.xong?'Đổi câu mới':'Kiểm tra';
       n.onclick=()=>{if(c.xong){moi();return}if(!duLam(c))return;c.xong=true;lien=cham(c)===1?lien+1:0;ve();if(lien>=2&&!TD.dang[i]){TD.dang[i]=1;luu()}};
       d.append(n);if(c.xong){const s=document.createElement('p');s.style.alignSelf='center';s.textContent=lien>=2?'Em đã nắm được dạng này.':lien===1?'Đúng thêm một câu nữa là đạt dạng này.':'Xem lại phương pháp giải rồi thử câu mới nhé.';d.append(s)}return d}))};
-  b.onclick=moi});
+  b.onclick=()=>{dem1('hoc-luyen');moi()}});
 /* ---- tự luyện cả bài ---- */
 const TL=$('#tuBox');let DE=[];
 function chonDe(){
@@ -90,12 +92,12 @@ function veDe(){
   TL.innerHTML='<div id="tuDiem" role="status"></div>';DE.forEach((c,i)=>TL.append(theCau(c,'Câu '+(i+1))));
   const h=document.createElement('div');h.className='hang';h.innerHTML='<button type="button" class="nut" id="nop">Nộp bài</button><button type="button" class="nut phu" id="lai">Đặt lại, đổi câu mới</button>';TL.append(h);
   const p=document.createElement('p');p.className='nho-chu';p.id='tuDem';TL.append(p);demCau();
-  $('#nop').onclick=nop;$('#lai').onclick=()=>{deMoi();$('#tu').scrollIntoView()};
+  $('#nop').onclick=nop;$('#lai').onclick=()=>{dem1('hoc-doi-cau');deMoi();$('#tu').scrollIntoView()};
 }
 function demCau(){const p=$('#tuDem');if(p)p.textContent=`Đã trả lời ${DE.filter(duLam).length}/${DE.length} câu. Câu bỏ trống tính 0 điểm.`}
 TL.addEventListener('tra-loi',demCau);
 function nop(){
-  DE.forEach(c=>{c.xong=true;c.ve()});const s=DE.reduce((t,c)=>t+cham(c),0),d=Math.round(s/DE.length*100)/10;
+  dem1('hoc-nop');DE.forEach(c=>{c.xong=true;c.ve()});const s=DE.reduce((t,c)=>t+cham(c),0),d=Math.round(s/DE.length*100)/10;
   TD.best=Math.max(TD.best||0,d);TD.n=(TD.n||0)+1;luu();
   const theo=HOC.dang.map((ids,i)=>{const L=DE.filter(c=>ids.includes(c.id));return{i,n:L.length,ok:L.filter(c=>cham(c)===1).length}}).filter(x=>x.n),yeu=theo.filter(x=>x.ok<x.n);
   $('#tuDiem').innerHTML=`<div class="diem"><div class="to">${String(d).replace('.',',')}<small>/10</small></div><div><b>${d>=8?'Em nắm chắc bài này.':d>=5?'Gần được rồi, còn vài chỗ cần xem lại.':'Em nên học lại phương pháp giải trước khi làm đề mới.'}</b><ul>${theo.map(x=>`<li><span>${HOC.tenDang[x.i]}</span><span>${x.ok}/${x.n} câu${x.ok<x.n?` · <a href="#dg${x.i}">học lại</a>`:''}</span></li>`).join('')}</ul></div></div>`;

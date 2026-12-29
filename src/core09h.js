@@ -126,12 +126,12 @@ N9b('k9-21-move',6,'TH',[21],r=>{
   const D=r.pick([60,80,90,100,120,150]),k=r.pick([5,10,15]),t=r.pick([.5,1]),X=I('x');
   return mkTxt(r,{stem:`Một xe máy đi quãng đường ${D} km. Nếu tăng vận tốc thêm ${k} km/h thì đến sớm hơn ${fmt(t)} giờ. Gọi ${X} (km/h) là vận tốc dự định (${X} > 0). Phương trình nào sau đây mô tả bài toán?`,
     correct:`${fr(D,X)} ${MINUS} ${fr(D,`${X} + ${k}`)} = ${fmt(t)}`,wrongs:[`${fr(D,`${X} + ${k}`)} ${MINUS} ${fr(D,X)} = ${fmt(t)}`,`${fr(D,X)} + ${fr(D,`${X} + ${k}`)} = ${fmt(t)}`,`${fr(D,X)} ${MINUS} ${fr(D,`${X} ${MINUS} ${k}`)} = ${fmt(t)}`,`${D}${X} ${MINUS} ${D}(${X} + ${k}) = ${fmt(t)}`],
-    sol:`Thời gian dự định ${fr(D,'x')}, thời gian thực tế ${fr(D,`x + ${k}`)}; thời gian dự định nhiều hơn ${fmt(t)} giờ.`,chk:()=>true});
+    sol:`Thời gian dự định ${fr(D,'x')}, thời gian thực tế ${fr(D,`x + ${k}`)}; thời gian dự định nhiều hơn ${fmt(t)} giờ.`,giai:[`Thời gian dự định là ${fr(D,'x')} giờ; khi tăng vận tốc, thời gian đi là ${fr(D,`x + ${k}`)} giờ.`,`Đi nhanh hơn thì tốn ít thời gian hơn, nên lấy thời gian dự định trừ thời gian thực tế.`,`Đến sớm hơn ${fmt(t)} giờ: ${fr(D,'x')} − ${fr(D,`x + ${k}`)} = ${fmt(t)}.`],chk:()=>true});
 });
 N9b('k9-21-num',6,'TH',[21],r=>{
   const n=r.int(3,15),P=n*(n+2),t=r.chance(.5),X=I('x');
   return mkNum(r,{stem:`Tích của hai số ${t?'chẵn':'lẻ'} liên tiếp bằng ${t?(2*n)*(2*n+2):(2*n+1)*(2*n+3)}. Số nhỏ hơn trong hai số đó (là số dương) bằng`,correct:t?2*n:2*n+1,cands:[t?2*n+2:2*n+3,t?2*n-2:2*n-1,n,t?2*n+1:2*n],ok:x=>x>0,
-    sol:`Gọi x là số nhỏ hơn: x(x + 2) = ${t?(2*n)*(2*n+2):(2*n+1)*(2*n+3)} ⟺ ${xquad(1,2,-(t?(2*n)*(2*n+2):(2*n+1)*(2*n+3)))} = 0 ⇒ x = ${t?2*n:2*n+1} (nhận).`,chk:()=>P>0});
+    sol:`Gọi x là số nhỏ hơn: x(x + 2) = ${t?(2*n)*(2*n+2):(2*n+1)*(2*n+3)} ⟺ ${xquad(1,2,-(t?(2*n)*(2*n+2):(2*n+1)*(2*n+3)))} = 0 ⇒ x = ${t?2*n:2*n+1} (nhận).`,giai:[`Gọi số nhỏ hơn là x (x > 0) thì số lớn hơn là x + 2, vì hai số ${t?'chẵn':'lẻ'} liên tiếp hơn kém nhau 2 đơn vị.`,`x(x + 2) = ${(t?2*n:2*n+1)*(t?2*n+2:2*n+3)}, tức là ${xquad(1,2,-(t?2*n:2*n+1)*(t?2*n+2:2*n+3))} = 0.`,`Δ′ = 1 + ${(t?2*n:2*n+1)*(t?2*n+2:2*n+3)} = ${(t?2*n+1:2*n+2)**2}, nên x = −1 + ${t?2*n+1:2*n+2} = ${t?2*n:2*n+1} (nhận) hoặc x = −${t?2*n+2:2*n+3} (loại).`,`Số nhỏ hơn là ${t?2*n:2*n+1}.`],chk:()=>P>0});
 });
 DS9b('ds9-21-move',6,'VD',[21],r=>{
   for(;;){const v=r.pick([30,36,40,45,48,50,60]),k=r.pick([5,6,10,12,15]),t=r.pick([.5,1,1.5]),D=t*v*(v+k)/k;if(!isInt(D)||D>300||D<40)continue;const c=-D*k/t;
@@ -144,7 +144,7 @@ DS9b('ds9-21-move',6,'VD',[21],r=>{
 TLN9b('t9-21-rect',6,'TH',[21],r=>{
   const w=r.int(4,20),d=r.int(2,9),S=w*(w+d),t=r.chance(.5);
   return{kind:'tln',stem:`Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng ${d} m và diện tích ${S} m². Tính ${t?'chiều rộng':'chu vi'} của mảnh vườn (đơn vị: m).`,ans:t?w:2*(2*w+d),unit:'m',
-    sol:`Gọi x (m) là chiều rộng: x(x + ${d}) = ${S} ⇒ x = ${w}. ${t?'':`Chu vi: 2(${w} + ${w+d}) = ${2*(2*w+d)} (m).`}`,chk:()=>true};
+    sol:`Gọi x (m) là chiều rộng: x(x + ${d}) = ${S} ⇒ x = ${w}. ${t?'':`Chu vi: 2(${w} + ${w+d}) = ${2*(2*w+d)} (m).`}`,giai:[`Gọi x (m) là chiều rộng, x > 0. Chiều dài là x + ${d} (m).`,`Diện tích bằng ${S} m² nên x(x + ${d}) = ${S}, tức là ${eqQ(1,d,-S)}.`,`Δ = ${d}² + 4·${S} = ${(2*w+d)**2}, √Δ = ${2*w+d}. Hai nghiệm là x = ${w} (nhận) và x = −${w+d} (loại).`,t?`Chiều rộng của mảnh vườn là ${w} m.`:`Chiều rộng ${w} m, chiều dài ${w+d} m. Chu vi: 2(${w} + ${w+d}) = ${2*(2*w+d)} (m).`],chk:()=>true};
 });
 /* ---------- Bài 22 – 23: Bảng tần số, tần số tương đối ---------- */
 DS9b('ds9-22-tab',7,'NB',[22],r=>{

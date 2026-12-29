@@ -9,6 +9,8 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
   ['tl100','100% tự luận kiểu Hà Nội','5 bài tự luận theo hình thức đề Hà Nội 2026.'],
   ['tlhcm','100% tự luận kiểu TP.HCM','8 bài tự luận, nhiều bài toán thực tế, theo hình thức đề TP.HCM 2026.'],
   ['mc40','40 câu trắc nghiệm','Toàn bộ là câu nhiều phương án lựa chọn.']];
+/* lớp đã có trang bài học (../hoc/toan-<lớp>/, dựng bằng tools/ghep-hoc.js) */
+const TU_HOC={9:'chương VI, Bài 18 đến 21'};
 let TU={};
 function tuLoad(){let o={};try{o=JSON.parse(localStorage.getItem(TU_KEY)||'{}')||{}}catch(e){}
   TU=Object.assign({g:9,what:'bai',les:{},n:10,d:'chuan',mode:'luyen',tl:'tln',k:'gk1',s:'chuan'},o);
@@ -67,6 +69,7 @@ function tuRender(){
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp và nội dung rồi làm ngay trên điện thoại hoặc máy tính. Làm câu nào biết đúng sai câu đó, có lời giải từng câu. Không cần tài khoản.</p>
       <p class="qznote goiy">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>
+      ${TU_HOC[g]?`<p class="qznote goiy">Muốn học lại từ đầu? <a href="hoc/toan-${g}/"><b>Học Toán ${g} theo từng bài</b></a>: lý thuyết trọng tâm, các dạng bài và cách giải, rồi tự luyện (${TU_HOC[g]}).</p>`:''}
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
       <div class="tuf"><span class="tul">Em muốn luyện</span>${tuCards('what',whats,TU.what)}</div>
       ${body}

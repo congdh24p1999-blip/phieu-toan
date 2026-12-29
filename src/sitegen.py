@@ -1362,10 +1362,18 @@ ngay('vat-li.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT /
 ngay('hoa-hoc.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'hoa').glob('*.js'))))
 ngay('sinh-hoc.html', ''.join(q.read_text(encoding='utf8') for q in sorted((ROOT / 'src' / 'sinh').glob('*.js'))))
 ngay('khoa-hoc-tu-nhien.html', ''.join(q.read_text(encoding='utf8') for d in ('khtn', 'sinh') for q in sorted((ROOT / 'src' / d).glob('*.js'))))
+# trang bài học: hoc/<môn>-<lớp>/bai-<n>.html do tools/ghep-hoc.js dựng sau; ngày lấy theo file nguồn trong src/hoc/
+HOC = []
+for q in sorted((ROOT / 'src' / 'hoc').glob('*-bai-*.js')):
+    k, n = q.stem.rsplit('-bai-', 1)
+    ngay(f'hoc/{k}/bai-{n}.html', q.read_text(encoding='utf8'))
+    HOC.append((k, int(n)))
+for k in sorted({k for k, _ in HOC}):
+    ngay(f'hoc/{k}/', ' '.join(str(n) for kk, n in HOC if kk == k))
 urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
         ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), ('de-on-vao-10.html', 'de-on-vao-10.html'),
         ('phieu-khtn-7.html', 'phieu-khtn-7.html'), ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
-        ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')] + [(hk2_trang(g), hk2_trang(g)) for g in HK2_G]
+        ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')] + [(hk2_trang(g), hk2_trang(g)) for g in HK2_G] + [(f, f) for k in sorted({k for k, _ in HOC}) for f in [f'hoc/{k}/'] + [f'hoc/{k}/bai-{n}.html' for kk, n in sorted(HOC) if kk == k]]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{NGAY[f]["d"]}</lastmod></url>\n' for u, f in urls) + '</urlset>\n', encoding='utf8')
 NGAY_F.write_text(json.dumps(dict(sorted(NGAY.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8')

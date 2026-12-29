@@ -292,28 +292,28 @@ NP9('k9p-19-std','TH',[19],r=>{
   const p=r.int(2,4),q=r.nz(-4,4),s=r.int(-5,5),a=p*p-1,b=2*p*q,c=q*q-s;
   return mkTxt(r,{stem:`Đưa phương trình (${linP9(p,q)})${sup(2)} = ${I('x')}${sup(2)}${s?` ${s<0?MINUS:'+'} ${Math.abs(s)}`:''} về dạng ${I('a')}${I('x')}${sup(2)} + ${I('b')}${I('x')} + ${I('c')} = 0, ta được`,correct:`${xquad(a,b,c)} = 0`,
     wrongs:[`${xquad(p*p,b,c)} = 0`,`${xquad(a,p*q,c)} = 0`,`${xquad(a,b,q*q+s)} = 0`,`${xquad(p*p+1,b,c)} = 0`],
-    sol:`(${linP9(p,q)})² = ${xquad(p*p,b,q*q)}. Chuyển vế: ${xquad(p*p,b,q*q)} − x²${s?` ${s<0?'+':'−'} ${Math.abs(s)}`:''} = 0 ⟺ ${xquad(a,b,c)} = 0.`,chk:()=>[0,1,-2].every(x=>(p*x+q)**2-x*x-s===a*x*x+b*x+c)});
+    sol:`(${linP9(p,q)})² = ${xquad(p*p,b,q*q)}. Chuyển vế: ${xquad(p*p,b,q*q)} − x²${s?` ${s<0?'+':'−'} ${Math.abs(s)}`:''} = 0 ⟺ ${xquad(a,b,c)} = 0.`,giai:[`Khai triển vế trái: (${linP9(p,q)})² = ${xquad(p*p,b,q*q)}.`,`Chuyển vế phải sang trái, nhớ đổi dấu: ${xquad(p*p,b,q*q)} − x²${s?` ${s<0?'+':'−'} ${Math.abs(s)}`:''} = 0.`,`Thu gọn: ${xquad(a,b,c)} = 0.`],chk:()=>[0,1,-2].every(x=>(p*x+q)**2-x*x-s===a*x*x+b*x+c)});
 });
 TLNP9('t9p-19-throw','TH',[19],r=>{
   const k=r.int(2,6),v=r1(9.8*k/2);
   return{kind:'tln',stem:`Độ cao ${I('h')} (mét) so với mặt đất của một vật được phóng thẳng đứng lên trên từ mặt đất với vận tốc ban đầu ${dP9(v)} m/s cho bởi công thức ${I('h')} = ${dP9(v)}${I('t')} ${MINUS} 4,9${I('t')}${sup(2)}, trong đó ${I('t')} (giây) là thời gian kể từ khi phóng. Hỏi sau bao nhiêu giây kể từ khi phóng, vật rơi trở lại mặt đất?`,ans:k,unit:'giây',
-    sol:`h = 0 ⟺ t(${dP9(v)} − 4,9t) = 0 ⟺ t = 0 (lúc phóng) hoặc t = ${dP9(v)} : 4,9 = ${k}. Vậy sau ${k} giây vật rơi trở lại mặt đất.`,chk:()=>near(v-4.9*k,0)};
+    sol:`h = 0 ⟺ t(${dP9(v)} − 4,9t) = 0 ⟺ t = 0 (lúc phóng) hoặc t = ${dP9(v)} : 4,9 = ${k}. Vậy sau ${k} giây vật rơi trở lại mặt đất.`,giai:[`Vật ở mặt đất khi h = 0, tức là ${dP9(v)}t − 4,9t² = 0.`,`Phương trình không có hệ số tự do nên đặt nhân tử chung: t(${dP9(v)} − 4,9t) = 0.`,`t = 0 hoặc t = ${dP9(v)} : 4,9 = ${k}.`,`t = 0 là lúc phóng nên loại. Vật rơi trở lại mặt đất sau ${k} giây.`],chk:()=>near(v-4.9*k,0)};
 });
 TLNP9('t9p-19-garden','TH',[19],r=>{
   const w=r.int(8,25),d=r.int(2,9),L=w+d,S=w*L;
   return{kind:'tln',stem:`Một mảnh vườn hình chữ nhật có chiều rộng nhỏ hơn chiều dài ${d} m và có diện tích bằng ${S} m². Tính chiều dài của mảnh vườn (đơn vị: m).`,ans:L,unit:'m',
-    sol:`Gọi chiều dài là x (m), x > ${d}: x(x − ${d}) = ${S} ⟺ ${xquad(1,-d,-S)} = 0 ⟺ x = ${L} (nhận) hoặc x = ${-w} (loại).`,chk:()=>L*(L-d)===S};
+    sol:`Gọi chiều dài là x (m), x > ${d}: x(x − ${d}) = ${S} ⟺ ${xquad(1,-d,-S)} = 0 ⟺ x = ${L} (nhận) hoặc x = ${-w} (loại).`,giai:[`Gọi chiều dài là x (m), điều kiện x > ${d}. Chiều rộng là x − ${d} (m).`,`Diện tích bằng ${S} m² nên x(x − ${d}) = ${S}, tức là ${xquad(1,-d,-S)} = 0.`,`Δ = ${d}² + 4·${S} = ${d*d+4*S}, √Δ = ${2*w+d}. Hai nghiệm là x = ${L} và x = −${w}.`,`Vì x > ${d} nên nhận x = ${L}. Chiều dài mảnh vườn là ${L} m.`],chk:()=>L*(L-d)===S};
 });
 TLNP9('t9p-19-box','VD',[19],r=>{
   const c=r.int(2,8),m=r.int(3,12),V=c*m*m,x=m+2*c;
   return{kind:'tln',stem:`Từ một tấm tôn hình vuông, người ta cắt bỏ bốn hình vuông có cạnh ${c} cm ở bốn góc, sau đó gập thành một chiếc thùng dạng hình hộp chữ nhật không nắp có thể tích ${V} cm³. Tính độ dài cạnh của tấm tôn ban đầu (đơn vị: cm).`,ans:x,unit:'cm',
-    sol:`Gọi cạnh tấm tôn là x (cm), x > ${2*c}. Đáy thùng là hình vuông cạnh x − ${2*c}, chiều cao ${c}: ${c}(x − ${2*c})² = ${V} ⟺ (x − ${2*c})² = ${m*m} ⟺ x − ${2*c} = ${m} (vì x − ${2*c} > 0) ⟺ x = ${x}.`,chk:()=>c*(x-2*c)**2===V};
+    sol:`Gọi cạnh tấm tôn là x (cm), x > ${2*c}. Đáy thùng là hình vuông cạnh x − ${2*c}, chiều cao ${c}: ${c}(x − ${2*c})² = ${V} ⟺ (x − ${2*c})² = ${m*m} ⟺ x − ${2*c} = ${m} (vì x − ${2*c} > 0) ⟺ x = ${x}.`,giai:[`Gọi cạnh tấm tôn là x (cm), điều kiện x > ${2*c} vì đã cắt mỗi bên ${c} cm.`,`Đáy thùng là hình vuông cạnh x − ${2*c}, chiều cao ${c} nên thể tích là ${c}(x − ${2*c})² = ${V}.`,`(x − ${2*c})² = ${V} : ${c} = ${m*m}, suy ra x − ${2*c} = ${m} hoặc x − ${2*c} = −${m}.`,`Cạnh đáy phải dương nên x − ${2*c} = ${m}, x = ${x}. Cạnh tấm tôn là ${x} cm.`],chk:()=>c*(x-2*c)**2===V};
 });
 NP9('k9p-19-pho','VD',[19],r=>{
   for(;;){const k=r.int(2,5),x1=r.int(20,35),x2=r.int(36,60),A=k*(x1+x2),R=k*x1*x2,lo=Math.ceil((x1+x2)/2/5)*5,hi=lo+20;
     const ok=[x1,x2].filter(x=>x>=lo&&x<=hi);if(ok.length!==1)continue;const ans=ok[0];
     return mkNum(r,{stem:`Doanh thu (nghìn đồng) trong một ngày của một cửa hàng bán phở được mô hình hoá bởi ${I('f')}(${I('x')}) = ${I('x')}(${A} ${MINUS} ${k}${I('x')}) với ${lo} ≤ ${I('x')} ≤ ${hi}, trong đó ${I('x')} (nghìn đồng) là giá bán một bát phở. Để doanh thu trong ngày đạt ${fth10(R)} nghìn đồng thì giá bán mỗi bát phở là`,correct:ans,cands:[x1+x2-ans,ans+5,ans-5,Math.round(A/k/2)],ok:x=>x>0,f:v=>`${v} nghìn đồng`,
-      sol:`x(${A} − ${k}x) = ${R} ⟺ ${k}x² − ${A}x + ${R} = 0 ⟺ x² − ${x1+x2}x + ${x1*x2} = 0 ⟺ x = ${x1} hoặc x = ${x2}. Chỉ x = ${ans} thoả mãn ${lo} ≤ x ≤ ${hi}.`,chk:()=>ans*(A-k*ans)===R})}
+      sol:`x(${A} − ${k}x) = ${R} ⟺ ${k}x² − ${A}x + ${R} = 0 ⟺ x² − ${x1+x2}x + ${x1*x2} = 0 ⟺ x = ${x1} hoặc x = ${x2}. Chỉ x = ${ans} thoả mãn ${lo} ≤ x ≤ ${hi}.`,giai:[`Doanh thu đạt ${fth10(R)} nghìn đồng nên x(${A} − ${k}x) = ${fth10(R)}.`,`Chuyển vế rồi chia cả hai vế cho ${k}: x² − ${x1+x2}x + ${fth10(x1*x2)} = 0.`,`Δ = ${x1+x2}² − 4·${fth10(x1*x2)} = ${(x2-x1)**2}, √Δ = ${x2-x1}. Hai nghiệm là x = ${x1} và x = ${x2}.`,`Đối chiếu điều kiện ${lo} ≤ x ≤ ${hi}: chỉ nhận x = ${ans}. Giá bán mỗi bát phở là ${ans} nghìn đồng.`],chk:()=>ans*(A-k*ans)===R})}
 });
 
 /* ===================== Bài 22: Bảng tần số và biểu đồ tần số ===================== */

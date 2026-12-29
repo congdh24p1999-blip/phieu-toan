@@ -172,6 +172,12 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 
 `tcmp.js` so sánh với bản trước: tạo `core_prev.js` từ `git show HEAD:index.html` (phần script trước `const LS_KEY=`) rồi chạy `node tcmp.js`.
 
-## Trang bài học (`../hoc/`, bài mẫu 12/2026, chưa có lối vào từ trang chính)
+## Trang bài học (`../hoc/`)
 
-`node ../tools/ghep-hoc.js` (sau `build.sh`) dựng mỗi file `hoc/<môn>-<lớp>-bai-<n>.js` thành một trang `../hoc/<môn>-<lớp>/bai-<n>.html`: lý thuyết, mô phỏng, các dạng có cách giải, tự luyện chấm ngay. Câu hỏi lấy từ ngân hàng sẵn có qua mã dạng; công cụ dừng khi còn dạng của bài chưa xếp vào nhóm nào. Hàm chấm số lấy từ `online.js`. Lời giải từng bước: thêm `giai:[…]` vào dạng câu (đề in vẫn dùng `sol`). Xem thử: `node ../tools/ghep-hoc.js --xem <thư mục>`; kiểm tra: `node ../tools/thu-hoc.js`.
+`node ../tools/ghep-hoc.js` (bước cuối của `build.sh`) dựng mỗi file `hoc/<môn>-<lớp>-bai-<n>.js` thành `../hoc/<môn>-<lớp>/bai-<n>.html` (lý thuyết, mô phỏng, các dạng có cách giải, tự luyện chấm ngay) và trang mục lục `../hoc/<môn>-<lớp>/index.html` có tiến độ. Lối vào: trang Tự luyện, lớp có tên trong `TU_HOC` (`tuluyen.js`).
+
+- **Thêm bài:** viết file khai báo theo mẫu `hoc/toan-9-bai-19.js`; công cụ dừng khi còn dạng của bài chưa xếp vào nhóm nào. Mô phỏng chỉ làm khi bài cần hình (`hoc/sim-*.js`). Người dạy môn đọc lý thuyết, cách giải trước khi đưa lên.
+- **Lời giải từng bước:** thêm `giai:[…]` vào dạng câu (đề in, PDF vẫn dùng `sol`).
+- **Dạng chỉ dùng ở trang bài học:** `hoc/cau-toan-9.js`, không vào ngân hàng chung để đề, phiếu theo mã cũ không đổi.
+- **`thi`:** số đề vào 10 có gặp dạng đó, đếm trên các đề ghi ở `THI` (`ghep-hoc.js`). Chưa đếm thì bỏ trống, không đoán.
+- **Kiểm tra:** `node ../tools/kiem-tra-hoc.js` (câu hỏi, lời giải ra đúng đáp số), `node ../tools/thu-hoc.js` (trình duyệt). Xem thử không cần ngân hàng trên mạng: `node ../tools/ghep-hoc.js --xem <thư mục>`.

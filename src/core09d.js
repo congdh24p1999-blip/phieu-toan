@@ -17,6 +17,11 @@ const q9=(r,o={})=>{for(;;){const a=r.pick(o.as||[1,1,1,2,-1,3,-2]),p=r.int(-6,6
   const b=-a*(p+q),c=a*p*q;if(Math.abs(b)>30||Math.abs(c)>60)continue;return{a,b,c,p,q,lo:Math.min(p,q),hi:Math.max(p,q),D:b*b-4*a*c}}};
 const set9=xs=>`{${[...new Set(xs)].sort((u,v)=>u-v).map(sg).join('; ')}}`;
 const coef9=k=>k===1?'':k===-1?MINUS:sg(k);
+/* số âm viết trong ngoặc: 4·(−3) */
+const ngo=n=>n<0?`(${sg(n)})`:sg(n);
+/* ba bước đầu khi giải ax² + bx + c = 0 có hai nghiệm nguyên, dùng cho giai */
+const giaiQ=(a,b,c)=>{const D=b*b-4*a*c,s=Math.sqrt(D),x=k=>(-b+k*s)/(2*a),v=k=>`${fr(`${sg(-b)} ${k>0?'+':'−'} ${s}`,sg(2*a))} = ${sg(x(k))}`;
+  return[`Hệ số: a = ${sg(a)}, b = ${sg(b)}, c = ${sg(c)}.`,`Δ = b² − 4ac = (${sg(b)})² − 4·${ngo(a)}·${ngo(c)} = ${D} > 0, √Δ = ${s}.`,`Hai nghiệm: ${x12(1)} = ${v(1)}; ${x12(2)} = ${v(-1)}.`]};
 /* m với hệ số: "x² − 2px + m" */
 const xpm=(p)=>`${I('x')}${sup(2)} ${p>0?MINUS:'+'} ${Math.abs(2*p)}${I('x')} + ${I('m')}`;
 
@@ -24,17 +29,17 @@ const xpm=(p)=>`${I('x')}${sup(2)} ${p>0?MINUS:'+'} ${Math.abs(2*p)}${I('x')} + 
 N9b('k9-18-val',6,'NB',[18],r=>{
   const a=r.pick([[1,1],[2,1],[-1,1],[-2,1],[3,1],[-3,1],[1,2],[-1,2]]),x0=r.nz(-3,3)*a[1],y0=a[0]*x0*x0/a[1];
   return mkNum(r,{stem:`Cho hàm số ${yax(a)}. Giá trị của hàm số tại ${I('x')} = ${sg(x0)} bằng`,correct:y0,ok:()=>true,cands:[-y0,a[0]*x0/a[1],2*y0,x0*x0,y0+x0],
-    sol:`Thay x = ${sg(x0)}: y = ${qh(a)}·(${sg(x0)})² = ${sg(y0)}.`,chk:()=>isInt(y0)});
+    sol:`Thay x = ${sg(x0)}: y = ${qh(a)}·(${sg(x0)})² = ${sg(y0)}.`,giai:[`Bình phương trước: (${sg(x0)})² = ${x0*x0}.`,`Nhân với hệ số a = ${qh(a)}: y = ${qh(a)}·${x0*x0} = ${sg(y0)}.`],chk:()=>isInt(y0)});
 });
 N9b('k9-18-pt',6,'NB',[18],r=>{
   const a=r.pick([1,2,-1,-2,3,-3]),x0=r.nz(-3,3),y0=a*x0*x0,W=[[x0,-y0],[y0,x0],[x0,a*x0],[x0,y0+1],[-x0,-y0],[x0*2,y0*2]].filter(p=>a*p[0]*p[0]!==p[1]);
-  return mkTxt(r,{stem:`Điểm nào sau đây thuộc đồ thị hàm số ${yax([a,1])}?`,correct:pr9([x0,y0]),wrongs:W.map(pr9),sol:`Với x = ${sg(x0)} thì y = ${sg(a)}·(${sg(x0)})² = ${sg(y0)}. Điểm ${pr9([x0,y0])} thuộc đồ thị.`,chk:()=>true});
+  return mkTxt(r,{stem:`Điểm nào sau đây thuộc đồ thị hàm số ${yax([a,1])}?`,correct:pr9([x0,y0]),wrongs:W.map(pr9),sol:`Với x = ${sg(x0)} thì y = ${sg(a)}·(${sg(x0)})² = ${sg(y0)}. Điểm ${pr9([x0,y0])} thuộc đồ thị.`,giai:[`Điểm thuộc đồ thị khi thay hoành độ vào ${coef9(a)}x² ra đúng tung độ.`,`Với x = ${sg(x0)}: y = ${coef9(a)}${Math.abs(a)===1?'':'·'}(${sg(x0)})² = ${sg(y0)}, đúng bằng tung độ của điểm ${pr9([x0,y0])}.`,`Vậy điểm ${pr9([x0,y0])} thuộc đồ thị. Thay ba điểm còn lại đều không khớp.`],chk:()=>true});
 });
 N9b('k9-18-prop',6,'NB',[18],r=>{
   const a=r.pick([[1,1],[2,1],[-1,1],[-3,1],[1,2],[-1,3]]),up=a[0]>0;
   const T=[`Nằm phía trên trục hoành, ${I('O')} là điểm thấp nhất của đồ thị.`,`Nằm phía dưới trục hoành, ${I('O')} là điểm cao nhất của đồ thị.`];
   return mkTxt(r,{stem:`Nhận xét nào sau đây đúng về đồ thị của hàm số ${yax(a)}?`,correct:T[up?0:1],wrongs:[T[up?1:0],`Nhận trục hoành làm trục đối xứng.`,`Là một đường thẳng đi qua gốc tọa độ.`,`Không đi qua gốc tọa độ ${I('O')}.`],
-    sol:`Đồ thị hàm số y = ax² là một parabol đỉnh O, nhận Oy làm trục đối xứng; a = ${qh(a)} ${up?'> 0 nên đồ thị nằm phía trên trục hoành':'< 0 nên đồ thị nằm phía dưới trục hoành'}.`,chk:()=>true});
+    sol:`Đồ thị hàm số y = ax² là một parabol đỉnh O, nhận Oy làm trục đối xứng; a = ${qh(a)} ${up?'> 0 nên đồ thị nằm phía trên trục hoành':'< 0 nên đồ thị nằm phía dưới trục hoành'}.`,giai:[`Đồ thị y = ax² (a ≠ 0) là parabol đỉnh O, đối xứng qua Oy. Vì vậy loại các ý nói đồ thị là đường thẳng, không đi qua O hoặc nhận trục hoành làm trục đối xứng.`,`a = ${qh(a)} ${up?'> 0 nên mọi điểm khác O đều có tung độ dương: đồ thị nằm phía trên trục hoành, O là điểm thấp nhất.':'< 0 nên mọi điểm khác O đều có tung độ âm: đồ thị nằm phía dưới trục hoành, O là điểm cao nhất.'}`],chk:()=>true});
 });
 N9b('k9-18-a',6,'TH',[18],r=>{
   for(;;){const x0=r.nz(-3,3),y0=r.nz(-9,9),a=Q(y0,x0*x0);if(a[0]===a[1]*1&&a[1]===1&&Math.abs(a[0])===1)continue;
@@ -47,12 +52,12 @@ N9b('k9-19-which',6,'NB',[19],r=>{
   const a=r.nz(-4,4),b=r.int(-6,6),c=r.nz(-9,9);
   return mkTxt(r,{stem:'Phương trình nào sau đây là phương trình bậc hai một ẩn?',correct:eqQ(a,b,c),
     wrongs:[`${xlin(b||2,c)} = 0`,`${I('x')}${sup(3)} ${MINUS} ${Math.abs(a)}${I('x')}${sup(2)} + ${Math.abs(c)} = 0`,`0${I('x')}${sup(2)} + ${xlin(b||3,c)} = 0`,`${fr(1,I('x')+sup(2))} + ${xlin(b||1,c)} = 0`],
-    sol:`Phương trình bậc hai một ẩn có dạng ax² + bx + c = 0 (a ≠ 0). Chỉ ${eqQ(a,b,c)} có dạng đó (a = ${sg(a)}).`,chk:()=>true});
+    sol:`Phương trình bậc hai một ẩn có dạng ax² + bx + c = 0 (a ≠ 0). Chỉ ${eqQ(a,b,c)} có dạng đó (a = ${sg(a)}).`,giai:[`Phương trình bậc hai một ẩn có dạng ax² + bx + c = 0 với a ≠ 0.`,`Loại phương trình không có x², phương trình có x³ và phương trình có hệ số của x² bằng 0.`,`Còn lại ${eqQ(a,b,c)}, có a = ${sg(a)} ≠ 0.`],chk:()=>true});
 });
 N9b('k9-19-delta',6,'NB',[19],r=>{
   const a=r.nz(-3,3),b=r.int(-7,7),c=r.nz(-8,8),D=b*b-4*a*c;
   return mkNum(r,{stem:`Biệt thức Δ của phương trình ${eqQ(a,b,c)} bằng`,correct:D,ok:()=>true,cands:[b*b+4*a*c,-b*b-4*a*c,b*b-a*c,4*a*c-b*b],
-    sol:`Δ = b² − 4ac = (${sg(b)})² − 4·(${sg(a)})·(${sg(c)}) = ${sg(D)}.`,chk:()=>true});
+    sol:`Δ = b² − 4ac = (${sg(b)})² − 4·(${sg(a)})·(${sg(c)}) = ${sg(D)}.`,giai:[`Hệ số: a = ${sg(a)}, b = ${sg(b)}, c = ${sg(c)}.`,`Thay vào Δ = b² − 4ac: Δ = (${sg(b)})² − 4·${ngo(a)}·${ngo(c)}.`,`Δ = ${b*b} ${a*c>0?'−':'+'} ${Math.abs(4*a*c)} = ${sg(D)}.`],chk:()=>true});
 });
 N9b('k9-19-count',6,'TH',[19],r=>{
   const t=r.int(0,2);let a,b,c;
@@ -61,49 +66,49 @@ N9b('k9-19-count',6,'TH',[19],r=>{
   else{for(;;){a=r.pick([1,2,3,-1,-2]);b=r.int(-5,5);c=r.int(-9,9)*(a>0?1:-1);if(b*b-4*a*c<0&&c)break}}
   const D=b*b-4*a*c,L=['Phương trình vô nghiệm.','Phương trình có nghiệm kép.','Phương trình có hai nghiệm phân biệt.'];
   return mkTxt(r,{stem:`Khẳng định nào sau đây đúng về phương trình ${eqQ(a,b,c)}?`,correct:L[t],wrongs:[...L.filter((_,i)=>i!==t),'Phương trình có vô số nghiệm.'],
-    sol:`Δ = (${sg(b)})² − 4·(${sg(a)})·(${sg(c)}) = ${sg(D)}${D>0?' > 0':D<0?' < 0':''} nên ${L[t].charAt(0).toLowerCase()+L[t].slice(1)}`,chk:()=>(t===2&&D>0)||(t===1&&D===0)||(t===0&&D<0)});
+    sol:`Δ = (${sg(b)})² − 4·(${sg(a)})·(${sg(c)}) = ${sg(D)}${D>0?' > 0':D<0?' < 0':''} nên ${L[t].charAt(0).toLowerCase()+L[t].slice(1)}`,giai:[`Hệ số: a = ${sg(a)}, b = ${sg(b)}, c = ${sg(c)}.`,`Δ = b² − 4ac = (${sg(b)})² − 4·${ngo(a)}·${ngo(c)} = ${sg(D)}.`,`Δ ${D>0?'> 0':D<0?'< 0':'= 0'} nên ${L[t].charAt(0).toLowerCase()+L[t].slice(1)}`],chk:()=>(t===2&&D>0)||(t===1&&D===0)||(t===0&&D<0)});
 });
 N9b('k9-19-solve',6,'TH',[19],r=>{
   const Z=q9(r,{nz:true,opp:true});
   return mkTxt(r,{stem:`Tập nghiệm của phương trình ${eqQ(Z.a,Z.b,Z.c)} là`,correct:`${I('S')} = ${set9([Z.p,Z.q])}`,wrongs:[[-Z.p,-Z.q],[Z.p,-Z.q],[-Z.p,Z.q],[Z.p],[Z.p+Z.q,Z.p*Z.q]].map(s=>`${I('S')} = ${set9(s)}`),
-    sol:`Δ = ${sg(Z.D)} > 0, √Δ = ${Math.sqrt(Z.D)}. Phương trình có hai nghiệm x = ${sg(Z.lo)} và x = ${sg(Z.hi)}.`,chk:()=>Z.D>0});
+    sol:`Δ = ${sg(Z.D)} > 0, √Δ = ${Math.sqrt(Z.D)}. Phương trình có hai nghiệm x = ${sg(Z.lo)} và x = ${sg(Z.hi)}.`,giai:[...giaiQ(Z.a,Z.b,Z.c),`Vậy S = ${set9([Z.p,Z.q])}.`],chk:()=>Z.D>0});
 });
 N9b('k9-19-dp',6,'TH',[19],r=>{
   const a=r.nz(-3,3),bp=r.nz(-5,5),c=r.nz(-8,8),D1=bp*bp-a*c;
   return mkNum(r,{stem:`Với phương trình ${eqQ(a,2*bp,c)}, biệt thức thu gọn Δ′ bằng`,correct:D1,ok:()=>true,cands:[4*bp*bp-4*a*c,bp*bp+a*c,bp-a*c,4*bp*bp-a*c],
-    sol:`b = ${sg(2*bp)} nên b′ = ${sg(bp)}; Δ′ = b′² − ac = ${pp10(`${sg(bp*bp)} − ${sg(a)}·${sg(c)}`)} = ${sg(D1)}.`,chk:()=>true});
+    sol:`b = ${sg(2*bp)} nên b′ = ${sg(bp)}; Δ′ = b′² − ac = ${pp10(`${sg(bp*bp)} − ${sg(a)}·${sg(c)}`)} = ${sg(D1)}.`,giai:[`b = ${sg(2*bp)} nên b′ = b : 2 = ${sg(bp)}. Các hệ số còn lại: a = ${sg(a)}, c = ${sg(c)}.`,`Δ′ = b′² − ac = (${sg(bp)})² − ${ngo(a)}·${ngo(c)}. Công thức này không có số 4.`,`Δ′ = ${bp*bp} ${a*c>0?'−':'+'} ${Math.abs(a*c)} = ${sg(D1)}.`],chk:()=>true});
 });
 /* ===================== Bài 20: Định lí Viète và ứng dụng ===================== */
 N9b('k9-20-sum',6,'NB',[20],r=>{
   const Z=q9(r,{nz:true,opp:true}),S=Q(-Z.b,Z.a),P=Q(Z.c,Z.a),H=(s,p)=>`${x12(1)} + ${x12(2)} = ${qh(s)}; ${x12(1)}${x12(2)} = ${qh(p)}`;
   return mkTxt(r,{stem:`Gọi ${x12(1)}, ${x12(2)} là hai nghiệm của phương trình ${eqQ(Z.a,Z.b,Z.c)}. Khẳng định nào sau đây đúng?`,correct:H(S,P),wrongs:[H([-S[0],S[1]],P),H(S,[-P[0],P[1]]),H([-S[0],S[1]],[-P[0],P[1]]),H(P,S)],
-    sol:`Theo định lí Viète: ${x12(1)} + ${x12(2)} = ${fr(MINUS+'b','a')} = ${qh(S)}; ${x12(1)}${x12(2)} = ${fr('c','a')} = ${qh(P)}.`,chk:()=>Z.D>0});
+    sol:`Theo định lí Viète: ${x12(1)} + ${x12(2)} = ${fr(MINUS+'b','a')} = ${qh(S)}; ${x12(1)}${x12(2)} = ${fr('c','a')} = ${qh(P)}.`,giai:[`Hệ số: a = ${sg(Z.a)}, b = ${sg(Z.b)}, c = ${sg(Z.c)}. Δ = ${Z.D} > 0 nên phương trình có hai nghiệm.`,`Tổng hai nghiệm: ${x12(1)} + ${x12(2)} = −b : a = ${sg(-Z.b)} : ${ngo(Z.a)} = ${qh(S)}.`,`Tích hai nghiệm: ${x12(1)}${x12(2)} = c : a = ${sg(Z.c)} : ${ngo(Z.a)} = ${qh(P)}.`],chk:()=>Z.D>0});
 });
 N9b('k9-20-root',6,'TH',[20],r=>{
   for(;;){const a=r.nz(-4,4),c=r.nz(-9,9),t=r.chance(.5);if(Math.abs(c)===Math.abs(a))continue;const b=t?-a-c:a+c,x2=t?Q(c,a):Q(-c,a),one=t?'1':MINUS+'1';
     const H=(u,v)=>`${x12(1)} = ${u}; ${x12(2)} = ${v}`;
     return mkTxt(r,{stem:`Phương trình ${eqQ(a,b,c)} có hai nghiệm là`,correct:H(one,qh(x2)),wrongs:[H(t?MINUS+'1':'1',qh([-x2[0],x2[1]])),H(one,qh([-x2[0],x2[1]])),H(t?MINUS+'1':'1',qh(x2)),H(one,qh(Q(x2[1],x2[0])))],
       sol:t?`a + b + c = ${sg(a)} + (${sg(b)}) + (${sg(c)}) = 0 nên phương trình có nghiệm ${x12(1)} = 1, ${x12(2)} = ${fr('c','a')} = ${qh(x2)}.`:`a − b + c = ${sg(a)} − (${sg(b)}) + (${sg(c)}) = 0 nên phương trình có nghiệm ${x12(1)} = −1, ${x12(2)} = ${fr(MINUS+'c','a')} = ${qh(x2)}.`,
-      chk:()=>(t?a+b+c:a-b+c)===0})}
+      giai:[t?`Cộng các hệ số: a + b + c = ${sg(a)} + ${ngo(b)} + ${ngo(c)} = 0, nên một nghiệm là ${x12(1)} = 1.`:`a − b + c = ${sg(a)} − ${ngo(b)} + ${ngo(c)} = 0, nên một nghiệm là ${x12(1)} = −1.`,t?`Tích hai nghiệm bằng c : a nên ${x12(2)} = c : a = ${sg(c)} : ${ngo(a)} = ${qh(x2)}.`:`Tích hai nghiệm bằng c : a nên ${x12(2)} = −c : a = ${sg(-c)} : ${ngo(a)} = ${qh(x2)}.`],chk:()=>(t?a+b+c:a-b+c)===0})}
 });
 N9b('k9-20-find',6,'TH',[20],r=>{
   for(;;){const u=r.int(-7,9),v=r.int(-7,9),S=u+v,P=u*v;if(!S||!P||S===P||S===-P)continue;
     return mkTxt(r,{stem:`Hai số ${I('u')}, ${I('v')} có ${I('u')} + ${I('v')} = ${sg(S)} và ${I('u')}${I('v')} = ${sg(P)} là hai nghiệm của phương trình nào sau đây?`,correct:eqQ(1,-S,P),wrongs:[eqQ(1,S,P),eqQ(1,-P,S),eqQ(1,S,-P),eqQ(1,-S,-P)],
-      sol:`Nếu u + v = S và uv = P thì u, v là hai nghiệm của x² − Sx + P = 0, tức là ${eqQ(1,-S,P)}.`,chk:()=>true})}
+      sol:`Nếu u + v = S và uv = P thì u, v là hai nghiệm của x² − Sx + P = 0, tức là ${eqQ(1,-S,P)}.`,giai:[`Hai số có tổng S, tích P là hai nghiệm của phương trình x² − Sx + P = 0. Chú ý dấu trừ trước S.`,`Thay S = ${sg(S)}, P = ${sg(P)}: x² − ${ngo(S)}x + ${ngo(P)} = 0, tức là ${eqQ(1,-S,P)}.`],chk:()=>true})}
 });
 N9b('k9-20-expr',6,'TH',[20],r=>{
   for(;;){const S=r.nz(-6,6),P=r.nz(-9,9);if(S*S-4*P<=0)continue;const v=S*S-2*P;
     return mkNum(r,{stem:`Gọi ${x12(1)}, ${x12(2)} là hai nghiệm của phương trình ${eqQ(1,-S,P)}. Giá trị của ${x12(1)}${sup(2)} + ${x12(2)}${sup(2)} bằng`,correct:v,ok:()=>true,cands:[S*S+2*P,S*S-P,S*S,S*S-4*P,S-2*P],
-      sol:`Δ = ${S*S-4*P} > 0. Theo Viète: ${x12(1)} + ${x12(2)} = ${sg(S)}, ${x12(1)}${x12(2)} = ${sg(P)}; ${x12(1)}² + ${x12(2)}² = (${x12(1)} + ${x12(2)})² − 2${x12(1)}${x12(2)} = ${S*S} − (${sg(2*P)}) = ${sg(v)}.`,chk:()=>true})}
+      sol:`Δ = ${S*S-4*P} > 0. Theo Viète: ${x12(1)} + ${x12(2)} = ${sg(S)}, ${x12(1)}${x12(2)} = ${sg(P)}; ${x12(1)}² + ${x12(2)}² = (${x12(1)} + ${x12(2)})² − 2${x12(1)}${x12(2)} = ${S*S} − (${sg(2*P)}) = ${sg(v)}.`,giai:[`Δ = ${S*S-4*P} > 0 nên phương trình có hai nghiệm. Theo Viète: ${x12(1)} + ${x12(2)} = ${sg(S)}, ${x12(1)}${x12(2)} = ${sg(P)}.`,`Đưa về tổng và tích: ${x12(1)}² + ${x12(2)}² = (${x12(1)} + ${x12(2)})² − 2${x12(1)}${x12(2)}.`,`Thay số: (${sg(S)})² − 2·${ngo(P)} = ${S*S} ${P>0?'−':'+'} ${Math.abs(2*P)} = ${sg(v)}.`],chk:()=>true})}
 });
 /* ===================== Bài 21: Giải bài toán bằng cách lập phương trình ===================== */
 N9b('k9-21-model',6,'TH',[21],r=>{
   const w=r.int(4,15),d=r.int(2,8),S=w*(w+d),t=r.chance(.5);
   const X=I('x');
   return t?mkTxt(r,{stem:`Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng ${d} m và diện tích bằng ${S} m². Gọi ${X} (m) là chiều rộng của mảnh vườn (${X} > 0). Phương trình nào sau đây mô tả bài toán?`,correct:`${X}(${X} + ${d}) = ${S}`,
-      wrongs:[`${X}(${X} ${MINUS} ${d}) = ${S}`,`2(${X} + ${X} + ${d}) = ${S}`,`${X} + ${X} + ${d} = ${S}`,`${X}${sup(2)} + ${d} = ${S}`],sol:`Chiều dài là x + ${d} (m); diện tích x(x + ${d}) = ${S}.`,chk:()=>true})
+      wrongs:[`${X}(${X} ${MINUS} ${d}) = ${S}`,`2(${X} + ${X} + ${d}) = ${S}`,`${X} + ${X} + ${d} = ${S}`,`${X}${sup(2)} + ${d} = ${S}`],sol:`Chiều dài là x + ${d} (m); diện tích x(x + ${d}) = ${S}.`,giai:[`Chiều rộng là x (m), chiều dài hơn chiều rộng ${d} m nên bằng x + ${d} (m).`,`Diện tích bằng chiều rộng nhân chiều dài: x(x + ${d}) = ${S}.`],chk:()=>true})
    :mkTxt(r,{stem:`Tích của hai số tự nhiên liên tiếp bằng ${w*(w+1)}. Gọi ${X} là số nhỏ hơn. Phương trình nào sau đây mô tả bài toán?`,correct:`${X}(${X} + 1) = ${w*(w+1)}`,
-      wrongs:[`${X}(${X} ${MINUS} 1) = ${w*(w+1)}`,`${X} + ${X} + 1 = ${w*(w+1)}`,`${X}${sup(2)} + 1 = ${w*(w+1)}`,`2${X}(${X} + 1) = ${w*(w+1)}`],sol:`Số lớn hơn là x + 1; tích x(x + 1) = ${w*(w+1)}.`,chk:()=>true});
+      wrongs:[`${X}(${X} ${MINUS} 1) = ${w*(w+1)}`,`${X} + ${X} + 1 = ${w*(w+1)}`,`${X}${sup(2)} + 1 = ${w*(w+1)}`,`2${X}(${X} + 1) = ${w*(w+1)}`],sol:`Số lớn hơn là x + 1; tích x(x + 1) = ${w*(w+1)}.`,giai:[`Hai số tự nhiên liên tiếp hơn kém nhau 1 đơn vị. Số nhỏ là x thì số lớn là x + 1.`,`Tích của hai số bằng ${w*(w+1)}: x(x + 1) = ${w*(w+1)}.`],chk:()=>true});
 });
 
 /* ---------- Đúng/sai ---------- */
@@ -166,7 +171,7 @@ TLN9b('t9-18-a',6,'TH',[18],r=>{
 TLN9b('t9-19-root',6,'TH',[19],r=>{
   const Z=q9(r,{nz:true,opp:true}),ask=r.int(0,2),v=[Z.hi,Z.lo,Z.hi-Z.lo][ask];
   return{kind:'tln',stem:`Tìm ${['nghiệm lớn nhất','nghiệm nhỏ nhất','hiệu của nghiệm lớn và nghiệm nhỏ'][ask]} của phương trình ${eqQ(Z.a,Z.b,Z.c)}.`,ans:v,unit:'',
-    sol:`Δ = ${Z.D}, √Δ = ${Math.sqrt(Z.D)}; hai nghiệm là ${sg(Z.lo)} và ${sg(Z.hi)}. Kết quả: ${sg(v)}.`,chk:()=>Z.D>0};
+    sol:`Δ = ${Z.D}, √Δ = ${Math.sqrt(Z.D)}; hai nghiệm là ${sg(Z.lo)} và ${sg(Z.hi)}. Kết quả: ${sg(v)}.`,giai:[...giaiQ(Z.a,Z.b,Z.c),[`Nghiệm lớn nhất là ${sg(Z.hi)}.`,`Nghiệm nhỏ nhất là ${sg(Z.lo)}.`,`Hiệu của nghiệm lớn và nghiệm nhỏ: ${sg(Z.hi)} − ${ngo(Z.lo)} = ${sg(v)}.`][ask]],chk:()=>Z.D>0};
 });
 TLN9b('t9-19-real',6,'TH',[18,19],r=>{
   const h=r.pick([20,45,80,125,180,245,320]),t=Math.sqrt(h/5);
@@ -176,17 +181,17 @@ TLN9b('t9-19-real',6,'TH',[18,19],r=>{
 TLN9b('t9-20-expr',6,'VD',[20],r=>{
   for(;;){const a=r.pick([1,1,2]),S=r.nz(-6,6)*(a===2?1:1),P=r.nz(-9,9),b=-a*S,c=a*P;if(S*S-4*P<=0)continue;const ask=r.int(0,2),v=[S*S-2*P,S*S-4*P,S**3-3*S*P][ask];if(Math.abs(v)>999)continue;
     return{kind:'tln',stem:`Gọi ${x12(1)}, ${x12(2)} là hai nghiệm của phương trình ${eqQ(a,b,c)}. Không giải phương trình, tính ${[`${x12(1)}${sup(2)} + ${x12(2)}${sup(2)}`,`(${x12(1)} ${MINUS} ${x12(2)})${sup(2)}`,`${x12(1)}${sup(3)} + ${x12(2)}${sup(3)}`][ask]}.`,ans:v,unit:'',
-      sol:`Δ = ${b*b-4*a*c} > 0. Viète: S = ${x12(1)} + ${x12(2)} = ${sg(S)}, P = ${x12(1)}${x12(2)} = ${sg(P)}. ${['S² − 2P','S² − 4P','S³ − 3SP'][ask]} = ${sg(v)}.`,chk:()=>true}}
+      sol:`Δ = ${b*b-4*a*c} > 0. Viète: S = ${x12(1)} + ${x12(2)} = ${sg(S)}, P = ${x12(1)}${x12(2)} = ${sg(P)}. ${['S² − 2P','S² − 4P','S³ − 3SP'][ask]} = ${sg(v)}.`,giai:[`Δ = ${b*b-4*a*c} > 0 nên phương trình có hai nghiệm. Theo Viète: S = ${x12(1)} + ${x12(2)} = ${sg(S)}, P = ${x12(1)}${x12(2)} = ${sg(P)}.`,`Đưa biểu thức về tổng và tích: ${[`${x12(1)}² + ${x12(2)}² = S² − 2P`,`(${x12(1)} − ${x12(2)})² = S² − 4P`,`${x12(1)}³ + ${x12(2)}³ = S³ − 3SP`][ask]}.`,`Thay số: ${[`(${sg(S)})² − 2·${ngo(P)}`,`(${sg(S)})² − 4·${ngo(P)}`,`(${sg(S)})³ − 3·${ngo(S)}·${ngo(P)}`][ask]} = ${sg(v)}.`],chk:()=>true}}
 });
 TLN9b('t9-20-m',6,'VD',[20],r=>{
   const p=r.pick([1,2,3,-1,-2,-3]),m1=p*p-r.int(1,8),T=4*p*p-2*m1;
   return{kind:'tln',stem:`Tìm ${I('m')} để phương trình ${xpm(p)} = 0 có hai nghiệm ${x12(1)}, ${x12(2)} thoả mãn ${x12(1)}${sup(2)} + ${x12(2)}${sup(2)} = ${T}.`,ans:m1,unit:'',
-    sol:`Cần Δ′ = ${p*p} − m ≥ 0 ⟺ m ≤ ${p*p}. Viète: S = ${sg(2*p)}, P = m; ${x12(1)}² + ${x12(2)}² = ${4*p*p} − 2m = ${T} ⟺ m = ${sg(m1)} (thoả mãn).`,chk:()=>m1<=p*p};
+    sol:`Cần Δ′ = ${p*p} − m ≥ 0 ⟺ m ≤ ${p*p}. Viète: S = ${sg(2*p)}, P = m; ${x12(1)}² + ${x12(2)}² = ${4*p*p} − 2m = ${T} ⟺ m = ${sg(m1)} (thoả mãn).`,giai:[`Điều kiện có hai nghiệm: Δ′ = ${p*p} − m ≥ 0, tức là m ≤ ${p*p}.`,`Theo Viète: ${x12(1)} + ${x12(2)} = ${sg(2*p)}, ${x12(1)}${x12(2)} = m.`,`${x12(1)}² + ${x12(2)}² = (${x12(1)} + ${x12(2)})² − 2${x12(1)}${x12(2)} = ${4*p*p} − 2m.`,`${4*p*p} − 2m = ${T} suy ra m = ${sg(m1)}. Giá trị này thoả mãn m ≤ ${p*p} nên nhận.`],chk:()=>m1<=p*p};
 });
 TLN9b('t9-21-move',6,'VD',[21],r=>{
   for(;;){const v=r.pick([30,36,40,45,48,50,54,60]),k=r.pick([5,6,10,12,15]),t=r.pick([.5,1,1.5,2]),D=t*v*(v+k)/k;if(!isInt(D)||D>300||D<40)continue;
     return{kind:'tln',stem:`Một ô tô đi từ ${I('A')} đến ${I('B')} dài ${D} km. Lúc về, xe tăng vận tốc thêm ${k} km/h nên thời gian về ít hơn thời gian đi ${fmt(t)} giờ. Tính vận tốc của ô tô lúc đi (đơn vị: km/h).`,ans:v,unit:'km/h',
-      sol:`Gọi x (km/h) là vận tốc lúc đi (x > 0): ${fr(D,'x')} − ${fr(D,`x + ${k}`)} = ${fmt(t)} ⟺ ${eqQ(1,k,-D*k/t)} ⇒ x = ${v}.`,chk:()=>Math.abs(D/v-D/(v+k)-t)<1e-9}}
+      sol:`Gọi x (km/h) là vận tốc lúc đi (x > 0): ${fr(D,'x')} − ${fr(D,`x + ${k}`)} = ${fmt(t)} ⟺ ${eqQ(1,k,-D*k/t)} ⇒ x = ${v}.`,giai:[`Gọi x (km/h) là vận tốc lúc đi, x > 0. Vận tốc lúc về là x + ${k} (km/h).`,`Thời gian về ít hơn thời gian đi ${fmt(t)} giờ: ${fr(D,'x')} − ${fr(D,`x + ${k}`)} = ${fmt(t)}.`,`Quy đồng, khử mẫu: ${D}(x + ${k}) − ${D}x = ${t===1?'':fmt(t)}x(x + ${k}), thu gọn được ${eqQ(1,k,-D*k/t)}.`,`Δ = ${k}² + 4·${D*k/t} = ${(2*v+k)**2}, √Δ = ${2*v+k}. Hai nghiệm là x = ${v} (nhận) và x = −${v+k} (loại vì x > 0).`,`Vận tốc của ô tô lúc đi là ${v} km/h.`],chk:()=>Math.abs(D/v-D/(v+k)-t)<1e-9}}
 });
 
 /* ---------- Tự luận ---------- */
