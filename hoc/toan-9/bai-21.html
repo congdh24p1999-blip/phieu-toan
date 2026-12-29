@@ -314,13 +314,15 @@ function cham(c){
 }
 const duLam=c=>c.kind==='ds'?c.q.items.every((_,i)=>c.a[i]!=null):c.a!=null&&String(c.a).trim()!=='';
 const donVi=q=>q.unit?(/^[A-Za-zÀ-ỹ]/.test(q.unit)?' ':'')+q.unit:'';
+/* lời giải trong ngân hàng viết ẩn x, y bằng chữ thường: cho nghiêng như trong đề */
+const ngh=h=>{let t='';return String(h).split(/(<[^>]+>)/).map(s=>{if(s[0]==='<'){t=s;return s}return t==='<i>'?s:s.replace(/(?<![\p{L}&])[xy](?!\p{L})/gu,'<i>$&</i>')}).join('')};
 function veCau(c,so){
   const q=c.q,k=c.xong,d=k?cham(c):0,tt=k?(d===1?'Đúng':d>0?`Đúng ${q.items.filter((x,i)=>c.a[i]===x.truth).length}/4 ý`:duLam(c)?'Chưa đúng':'Bỏ trống'):'';
   let h=`<div class="so">${so}<span>${tt}</span></div><div>${q.stem}</div>`;
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
-  if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${x.why}</div>`:''}</div>`).join('');
+  if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
   if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${g}</li>`).join('')}</ol>`:q.sol}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;

@@ -110,7 +110,7 @@ function mucLuc(mon,lop){
 <meta charset="utf-8">
 <title>Học Toán ${lop} theo từng bài – Xưởng đề Toán</title>
 <meta name="description" content="Học Toán ${lop} theo từng bài sách Kết nối tri thức: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện chấm ngay có lời giải.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+${XEM?`<meta name="claude:search" content="Trang học Toán ${lop} theo từng bài: mục lục có tiến độ, mỗi bài có lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện chấm ngay. Trang ôn tập cho học sinh.">`:''}<meta name="viewport" content="width=device-width,initial-scale=1">
 ${XEM?'':`<link rel="canonical" href="${BASE}hoc/${K}/">`}
 ${PHONG}
 <style>
