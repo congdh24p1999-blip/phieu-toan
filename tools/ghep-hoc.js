@@ -11,7 +11,7 @@ let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_proce
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
 vm.runInThisContext(rd('core.js')+';globalThis.__h={T,LESSON_TITLES,wsLessons,WS_CH_NAMES,ROM10:typeof ROM10!=="undefined"?ROM10:null};');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
-vm.runInThisContext(cauRieng('toan',9));
+for(const l of [9,10])vm.runInThisContext(cauRieng('toan',l));
 const {T,LESSON_TITLES,wsLessons,WS_CH_NAMES}=globalThis.__h,ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
@@ -19,7 +19,7 @@ const DUNG=[ham('online.js','qzNum'),ham('ui.js','optClass'),ham('ui.js','pretty
 /* góc viết như trong đề: ∠ABC thành ABC có dấu mũ */
 const gocMu=(()=>{const f=vm.runInThisContext('('+ham('ui.js','prettyMath')+')');return h=>h.replace(/∠\s*(<i>[^<]*<\/i>|[A-Z]{1,3})/g,m=>f(m))})();
 const HEAD=rd('head.html'),MAU=HEAD.match(/:root \{[\s\S]*?\n\}\n:root\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0],
-  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|cs|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
+  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|cs|ss|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
 const PHONG=HEAD.match(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/)[0];
 const BASE=rd('sitegen.py').match(/^BASE = '([^']+)'/m)[1];
 const V=f=>'?v='+crypto.createHash('sha1').update(fs.readFileSync(path.join(GOC,f))).digest('hex').slice(0,8);
@@ -56,7 +56,14 @@ const KEO={
   tamgiac:['Đổi hai góc B và C, xem tâm đường tròn ngoại tiếp O và tâm đường tròn nội tiếp I di chuyển ra sao.','Tam giác ABC cùng đường tròn ngoại tiếp tâm O và đường tròn nội tiếp tâm I','Góc B','20,100,5','Góc C','20,100,5','Làm lại từ đầu'],
   tugiac:['A, B, C cố định trên đường tròn. Kéo D vào trong, ra ngoài hoặc đúng trên đường tròn rồi xem tổng hai góc đối ∠B và ∠D.','Tứ giác ABCD với A, B, C nằm trên đường tròn','Hướng của D','235,305,5','D nằm','65,140,5','Làm lại từ đầu'],
   quay:['Chọn số cạnh rồi quay đa giác đều quanh tâm O, thuận chiều kim đồng hồ. Tìm các góc quay làm hình trùng khít với chính nó.','Đa giác đều quay quanh tâm O','Số cạnh','3,6,1','Góc quay','0,360,6','Làm lại từ đầu'],
-  khaitrien:['Đổi bán kính đáy <i>r</i> và đường sinh <i>l</i>, xem mặt xung quanh của hình nón trải phẳng ra thành hình quạt nào.','Hình nón và hình khai triển mặt xung quanh','Bán kính đáy <i>r</i>','1,6,0.5','Đường sinh <i>l</i>','7,12,0.5','Làm lại từ đầu']};
+  khaitrien:['Đổi bán kính đáy <i>r</i> và đường sinh <i>l</i>, xem mặt xung quanh của hình nón trải phẳng ra thành hình quạt nào.','Hình nón và hình khai triển mặt xung quanh','Bán kính đáy <i>r</i>','1,6,0.5','Đường sinh <i>l</i>','7,12,0.5','Làm lại từ đầu'],
+  nuamp:['Dời điểm M, thay toạ độ của M vào vế trái rồi xem M nằm phía nào của đường thẳng d.','Đường thẳng x + 2y = 4 chia mặt phẳng toạ độ thành hai nửa','Hoành độ của M','-5,5,0.5','Tung độ của M','-5,5,0.5','Làm lại từ đầu'],
+  nuatron:['Mỗi góc từ 0° đến 180° ứng với một điểm trên nửa đường tròn đơn vị: hoành độ là côsin, tung độ là sin.','Nửa đường tròn đơn vị với hai góc α và β','Góc α','0,180,5','Góc β','0,180,5','Làm lại từ đầu'],
+  hailuc:['Vectơ <i>u</i> có độ dài 5. Đổi độ dài của <i>v</i> và góc giữa hai vectơ, xem độ dài của tổng.','Tổng của hai vectơ u, v theo quy tắc hình bình hành','Góc giữa <i>u</i> và <i>v</i>','0,180,5','Độ dài của <i>v</i>','1,6,0.5','Làm lại từ đầu'],
+  tichvh:['Vectơ <i>a</i> có độ dài 5. Đổi góc và độ dài của <i>b</i>, xem tích vô hướng dương, âm hay bằng 0.','Hai vectơ a, b chung gốc và hình chiếu của b lên a','Góc (<i>a</i>, <i>b</i>)','0,180,5','Độ dài của <i>b</i>','1,6,0.5','Làm lại từ đầu'],
+  dinhpar:['Parabol <i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + 1 luôn đi qua điểm (0; 1). Đổi <i>a</i> và <i>b</i>, xem đỉnh di chuyển.','Parabol y = ax² + bx + 1 cùng đỉnh và trục đối xứng','Hệ số <i>a</i>','-2,2,0.5','Hệ số <i>b</i>','-4,4,1','Làm lại từ đầu'],
+  tamthuc:['Đồ thị của <i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i><sup>2</sup> − 2<i>x</i> + <i>c</i>). Đổi <i>a</i>, <i>c</i>, đối chiếu phần trên, phần dưới trục hoành với bảng dấu ở cuối hình.','Đồ thị tam thức bậc hai và dấu của nó trên trục số','Hệ số <i>a</i>','-1,1,2','Số <i>c</i>','-3,4,1','Làm lại từ đầu'],
+  elip:['Elip có <i>a</i> = 5. Đổi <i>b</i> rồi cho M chạy một vòng, cộng hai khoảng cách từ M đến hai tiêu điểm.','Elip với hai tiêu điểm F₁, F₂ và điểm M','Số <i>b</i>','1,5,0.5','Vị trí của M','0,360,10','Làm lại từ đầu']};
 for(const k in KEO){const [d,t,a,ra,x,rx,n]=KEO[k],th=(id,o,l,r)=>{const [p,q,s]=r.split(',');return`<label for="${id}"><span>${l}: <output id="${o}"></output></span><input type="range" id="${id}" min="${p}" max="${q}" step="${s}"></label>`};
   SIM[k]=`<p class="dan">${d}</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="${t}"></svg><div class="dk">
@@ -128,7 +135,7 @@ ${DEM}</body></html>
 const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
 /* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
 const MUC_LUC=XEM?'index.html':'./';
-const HK1={'toan-9':5};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
+const HK1={'toan-9':5,'toan-10':5};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
 function mucLuc(mon,lop){
   const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`,het=co.size===L.length,h1=HK1[K],hai=h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;

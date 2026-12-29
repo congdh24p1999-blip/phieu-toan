@@ -1,0 +1,45 @@
+/* Bài học: Toán 10, Bài 24. Hoán vị, chỉnh hợp và tổ hợp. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,am,f,sub}=require('./ki-hieu.js');
+const n=i('n'),k=i('k'),kh=(L,a,b)=>`${L}<span class="ss"><sup>${a}</sup><sub>${b}</sub></span>`,C=(a,b)=>kh('C',a,b),Ah=(a,b)=>kh('A',a,b),P=a=>'P'+sub(a);
+module.exports={
+  mon:'toan',lop:10,bai:24,ch:8,
+  moTa:'Hoán vị, chỉnh hợp, tổ hợp, cách phân biệt chọn có thứ tự và không có thứ tự, bài toán chọn người, chọn điểm, đường chéo đa giác.',
+  mucTieu:['Phân biệt được khi nào dùng hoán vị, chỉnh hợp, tổ hợp.','Tính được số cách chọn có điều kiện.','Giải được bài đếm tam giác, đường chéo và tìm n.'],
+  lyThuyet:[
+    {t:'Hoán vị',
+     h:`<p>Xếp <b>tất cả</b> ${n} phần tử theo một thứ tự là một hoán vị. Số hoán vị: ${P(n)} = ${n}! = ${n}(${n} ${am} 1)…2 · 1.</p><p>Quy ước 0! = 1. Ví dụ xếp 5 bạn vào 5 ghế có 5! = 120 cách.</p>`,
+     hoi:{q:'Xếp 4 quyển sách khác nhau lên giá theo hàng ngang có',o:['4 cách','16 cách','24 cách','256 cách'],d:2,g:'4! = 24.'}},
+    {t:'Chỉnh hợp',
+     h:`<p>Lấy ${k} phần tử từ ${n} phần tử <b>và xếp thứ tự</b> là một chỉnh hợp chập ${k} của ${n}. Số chỉnh hợp:</p><p style="text-align:center;font-size:1.1em">${Ah(k,n)} = ${n}(${n} ${am} 1)…(${n} ${am} ${k} + 1) = ${f(`${n}!`,`(${n} ${am} ${k})!`)}</p><p>Ví dụ chọn lớp trưởng, lớp phó, thủ quỹ từ 10 bạn: ${Ah(3,10)} = 10 · 9 · 8 = 720. Tính nhanh: nhân ${k} số giảm dần bắt đầu từ ${n}.</p>`,
+     hoi:{q:`${Ah(2,7)} bằng`,o:['14','21','42','49'],d:2,g:'7 · 6 = 42.'}},
+    {t:'Tổ hợp',
+     h:`<p>Lấy ${k} phần tử từ ${n} phần tử, <b>không kể thứ tự</b>, là một tổ hợp chập ${k} của ${n}. Số tổ hợp:</p><p style="text-align:center;font-size:1.1em">${C(k,n)} = ${f(Ah(k,n),`${k}!`)} = ${f(`${n}!`,`${k}!(${n} ${am} ${k})!`)}</p><p>Ví dụ chọn 3 bạn từ 10 bạn đi trực nhật: ${C(3,10)} = ${f('10 · 9 · 8','3 · 2 · 1')} = 120.</p><p>Tính chất: ${C(k,n)} = ${C(`${n} ${am} ${k}`,n)}; ${C(0,n)} = ${C(n,n)} = 1; ${C(1,n)} = ${n}.</p>`,
+     hoi:{q:`${C(8,10)} bằng`,o:['45','90','80','720'],d:0,g:'C(8,10) = C(2,10) = 10 · 9 : 2 = 45.'}},
+    {t:'Có thứ tự hay không có thứ tự',
+     h:`<p>Tự hỏi: <b>đổi chỗ hai phần tử vừa chọn có ra kết quả khác không?</b></p><ul><li>Khác: chỉnh hợp (chức vụ khác nhau, giải nhất nhì ba, chữ số, vectơ).</li><li>Không khác: tổ hợp (nhóm trực nhật, tập hợp con, tam giác, đoạn thẳng).</li></ul><p>“Có ít nhất một” thường làm bằng phần bù: tất cả ${am} không có.</p>`,
+     saiHay:'Chọn 2 bạn đi trực nhật mà dùng chỉnh hợp. Chọn An rồi Bình cũng là chọn Bình rồi An.',
+     hoi:{q:'Từ 6 điểm không có ba điểm thẳng hàng, số vectơ khác vectơ-không có điểm đầu, điểm cuối trong 6 điểm là',o:[C(2,6),Ah(2,6),'6!','6²'],d:1,g:'Vectơ AB khác vectơ BA nên có thứ tự: A(2,6) = 30.'}},
+  ],
+  nhoNhanh:[['Xếp cả n phần tử',`${n}!`],['Chọn k, có thứ tự',Ah(k,n)],['Chọn k, không thứ tự',C(k,n)],['Liên hệ',`${Ah(k,n)} = ${k}! · ${C(k,n)}`],['Có ít nhất một','Tất cả trừ không có'],['Đường chéo đa giác',`${C(2,n)} ${am} ${n}`]],
+  dang:[
+    {t:'Nhận biết và tính hoán vị, chỉnh hợp, tổ hợp',ids:['k10-24-form','k10-24-AC','ds10-23-nb-count','t10j-24-subset','t10j-24-word','h10-24-canh'],
+     nhan:'Xếp hàng, chọn chức vụ, chọn nhóm, viết dãy kí tự.',
+     cach:['Lấy tất cả hay lấy một phần?','Có kể thứ tự không?','Có được lặp lại không? Được lặp thì dùng quy tắc nhân, mỗi vị trí đủ n cách.','Phải đứng cạnh nhau: buộc thành một khối, nhớ nhân số cách đổi chỗ trong khối.'],
+     vd:{de:'Xếp 5 bạn, trong đó có An và Bình, thành một hàng dọc sao cho An và Bình đứng cạnh nhau. Có bao nhiêu cách?',giai:['Coi An và Bình là một khối, cùng 3 bạn còn lại là 4 vị trí: 4! = 24 cách.','Trong khối, An và Bình đổi chỗ được: 2 cách.','24 · 2 = 48 cách.']},
+     sai:'Quên nhân 2 cho cách đổi chỗ trong khối.'},
+    {t:'Chọn nhóm có điều kiện',ids:['k10-24-mix','k10-24-least','k10j-24-color','ds10-24-count','ds10n5-24-digit','t10-24-least'],
+     nhan:'Chọn đội có đủ nam và nữ, có ít nhất một nữ, các viên bi cùng màu.',
+     cach:['Ghi rõ nhóm được chọn gồm những gì.','Mỗi loại một tổ hợp, các loại trong cùng một cách chọn thì nhân.','Nhiều khả năng thì cộng. “Ít nhất một” thì lấy phần bù.'],
+     vd:{de:'Một nhóm có 6 nam, 4 nữ. Có bao nhiêu cách chọn 3 người trong đó có ít nhất 1 nữ?',giai:[`Chọn 3 người bất kì: ${C(3,10)} = 120.`,`Chọn 3 người toàn nam: ${C(3,6)} = 20.`,`Có ít nhất 1 nữ: 120 ${am} 20 = 100 cách.`]},
+     sai:`Chọn trước 1 nữ rồi chọn 2 người bất kì trong số còn lại: ${C(1,4)} · ${C(2,9)}. Cách này đếm trùng.`},
+    {t:'Đếm hình, tìm n',ids:['k10-24-geo','t10-24-geo','t10-24-eq'],
+     nhan:'Số đoạn thẳng, tam giác, đường chéo; phương trình có tổ hợp, chỉnh hợp.',
+     cach:['Đoạn thẳng, tam giác: tổ hợp chập 2, chập 3 của số điểm.','Đường chéo: số đoạn thẳng nối các đỉnh trừ số cạnh.',`Tìm ${n}: viết ${C(2,n)} = ${f(`${n}(${n} ${am} 1)`,2)}, giải phương trình, chỉ nhận số tự nhiên đủ lớn.`],
+     vd:{de:'Đa giác lồi có 27 đường chéo thì có bao nhiêu cạnh?',giai:[`${C(2,n)} ${am} ${n} = 27, tức là ${f(`${n}(${n} ${am} 1)`,2)} ${am} ${n} = 27.`,`${n}² ${am} 3${n} ${am} 54 = 0, ${n} = 9 hoặc ${n} = ${am}6.`,'Đa giác có 9 cạnh.']},
+     sai:'Quên loại nghiệm âm, hoặc nhận n nhỏ hơn k.'},
+  ],
+  giai:{
+    'k10-24-form':['*'],'k10-24-AC':['*'],'t10j-24-subset':['*'],'t10j-24-word':[['khác nhau',['Các chữ cái khác nhau và có thứ tự nên dùng chỉnh hợp.','*']],['',['Các chữ cái được lặp lại nên dùng quy tắc nhân.','*']]],'k10-24-mix':['*'],'k10-24-least':['Dùng phần bù.','*'],'k10j-24-color':[['cùng màu',['Chia hai trường hợp: cùng xanh, cùng đỏ.','*']],['',['*']]],'t10-24-least':['Lấy tất cả trừ các cách chọn chỉ có nam hoặc chỉ có nữ.','*'],'k10-24-geo':['*'],'t10-24-geo':['Số đoạn thẳng nối hai đỉnh trừ đi số cạnh.','*'],'t10-24-eq':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

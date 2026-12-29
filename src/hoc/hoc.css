@@ -110,5 +110,6 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 @media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.9rem;gap:5px}.buoc a::before{width:7px;height:7px}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.mp svg{max-width:max(250px,calc((100vh - var(--dau) - 330px)*.814))}
   .cau{padding:14px}.haip{gap:8px}.diem{grid-template-columns:minmax(0,1fr)}.nho th{white-space:normal}}
 .nhac{align-self:center}
+.cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}

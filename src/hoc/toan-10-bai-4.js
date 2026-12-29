@@ -1,0 +1,53 @@
+/* Bài học: Toán 10, Bài 4. Hệ bất phương trình bậc nhất hai ẩn. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,x,y,a,b,am,heN}=require('./ki-hieu.js'),{doThi,bang}=require('./hinh.js');
+const F=i('F'),O=i('O'),A=i('A'),B=i('B'),C=i('C');
+const hinhA=doThi('Miền nghiệm là tứ giác OABC với A(6; 0), B(4; 2), C(0; 4)',{x:[-1,9],y:[-1,7],u:30,mien:[[[0,0],[6,0],[4,2],[0,4]]],doan:[[-1.5,7.5,7.5,-1.5],[-1.5,4.75,10,-1,'ok']],diem:[[6,0,'A',0,-14],[4,2,'B',10,-9],[0,4,'C',13,-9]],vx:[2,8],vy:[2,6]});
+module.exports={
+  mon:'toan',lop:10,bai:4,ch:2,
+  moTa:'Hệ bất phương trình bậc nhất hai ẩn, cách tìm miền nghiệm và đỉnh, tìm giá trị lớn nhất, nhỏ nhất của biểu thức và bài toán tối ưu.',
+  mucTieu:['Biểu diễn được miền nghiệm của hệ, tìm được toạ độ các đỉnh.',`Tìm được giá trị lớn nhất, nhỏ nhất của ${F} = ${a}${x} + ${b}${y} trên miền đa giác.`,'Lập và giải được bài toán chọn phương án có lợi nhất.'],
+  lyThuyet:[
+    {t:'Hệ bất phương trình và nghiệm',
+     h:`<p>Hệ bất phương trình bậc nhất hai ẩn gồm hai hay nhiều bất phương trình bậc nhất hai ẩn ${x}, ${y}. Cặp số là nghiệm của hệ khi nó là nghiệm của <b>tất cả</b> bất phương trình trong hệ.</p><p>Ví dụ hệ ${heN(`${x} + ${y} ≤ 6`,`${x} ${am} ${y} ≥ 1`)}: (4; 1) là nghiệm vì 5 ≤ 6 và 3 ≥ 1. (3; 3) không là nghiệm vì 0 ≥ 1 sai, dù bất phương trình đầu đúng.</p>`,
+     hoi:{q:`Điểm nào thuộc miền nghiệm của hệ ${heN(`${x} + ${y} ≤ 5`,`${x} ≥ 1`,`${y} ≥ 0`)}?`,o:['(0; 3)','(2; 4)','(3; 1)',`(4; ${am}1)`],d:2,g:'(3; 1): 4 ≤ 5, 3 ≥ 1, 1 ≥ 0 đều đúng. Mỗi điểm còn lại sai một bất phương trình.'}},
+    {t:'Biểu diễn miền nghiệm của hệ',
+     h:`<ol><li>Trên cùng hệ trục, vẽ bờ của từng bất phương trình.</li><li>Với mỗi bất phương trình, gạch bỏ nửa mặt phẳng không phải miền nghiệm.</li><li>Phần không bị gạch là miền nghiệm của hệ.</li></ol><p>Hình dưới là miền nghiệm của ${heN(`${x} + ${y} ≤ 6`,`${x} + 2${y} ≤ 8`,`${x} ≥ 0`,`${y} ≥ 0`)} (phần tô màu): tứ giác ${O}${A}${B}${C}.</p>`,
+     hinh:hinhA,
+     saiHay:`Quên ${x} ≥ 0, ${y} ≥ 0 nên vẽ miền nghiệm kéo dài ra ngoài góc phần tư thứ nhất.`,
+     hoi:{q:`Trong hình trên, ${B} là giao điểm của hai đường nào?`,o:[`${x} + ${y} = 6 và ${x} + 2${y} = 8`,`${x} + ${y} = 6 và ${y} = 0`,`${x} + 2${y} = 8 và ${x} = 0`,`${x} = 0 và ${y} = 0`],d:0,g:'Giải hệ x + y = 6, x + 2y = 8 được y = 2, x = 4.'}},
+    {t:'Tìm đỉnh của miền đa giác',
+     h:`<p>Mỗi đỉnh là giao điểm của <b>hai bờ</b> và phải thoả mãn các bất phương trình còn lại.</p><p>Hai đường ${x} + ${y} = 6 và ${x} + 2${y} = 8 cắt trục ${i('Ox')} tại (6; 0) và (8; 0). Chỉ (6; 0) là đỉnh, vì (8; 0) không thoả mãn ${x} + ${y} ≤ 6.</p>`,
+     saiHay:'Lấy mọi giao điểm làm đỉnh. Giao điểm nằm ngoài miền nghiệm thì bỏ.',
+     hoi:{q:`Trong hệ trên, điểm (0; 6) có là đỉnh của miền nghiệm không?`,o:['Có, vì là giao điểm hai bờ',`Không, vì 0 + 2 · 6 &gt; 8`,'Không, vì nằm trên trục tung','Có, vì x = 0'],d:1,g:'(0; 6) không thoả mãn x + 2y ≤ 8 nên nằm ngoài miền nghiệm.'}},
+    {t:'Giá trị lớn nhất, nhỏ nhất đạt tại đỉnh',
+     h:`<p>Trên miền đa giác, biểu thức ${F}(${x}; ${y}) = ${a}${x} + ${b}${y} đạt giá trị lớn nhất, nhỏ nhất tại <b>một trong các đỉnh</b>. Chỉ cần tính ${F} tại các đỉnh rồi so sánh.</p><p>Với miền ${O}${A}${B}${C} ở trên và ${F} = 2${x} + 3${y}:</p>`+bang(['Đỉnh','(0; 0)','(6; 0)','(4; 2)','(0; 4)'],[[F,'0','12','14','12']])+'<p>Giá trị lớn nhất là 14, đạt tại (4; 2).</p>',
+     hoi:{q:`Cũng miền đó, giá trị lớn nhất của ${F} = ${x} + 4${y} là`,o:['6','12','16','18'],d:2,g:'Tại (0; 0), (6; 0), (4; 2), (0; 4) F bằng 0, 6, 12, 16.'}},
+  ],
+  nhoNhanh:[['Nghiệm của hệ','Thoả mãn mọi bất phương trình'],['Miền nghiệm','Phần không bị gạch'],['Đỉnh','Giao của hai bờ, nằm trong miền nghiệm'],['Lớn nhất, nhỏ nhất',`Tính ${F} tại từng đỉnh`],['Số sản phẩm',`Luôn có ${x} ≥ 0, ${y} ≥ 0`]],
+  dang:[
+    {t:'Nhận dạng, kiểm tra điểm thuộc miền nghiệm',ids:['k10-4-which','k10-4-pt','k10i-4-notin','t10i-4-lattice'],
+     nhan:'Đề hỏi điểm nào thuộc hoặc không thuộc miền nghiệm, có bao nhiêu điểm nguyên.',
+     cach:['Thay điểm vào từng bất phương trình. Sai một cái là loại ngay.',`Đếm điểm nguyên: cho ${x} chạy từng giá trị, tìm ${y} lớn nhất cho mỗi ${x}.`],
+     vd:{de:`Có bao nhiêu điểm nguyên thuộc miền nghiệm của ${heN(`${x} + 2${y} ≤ 4`,`${x} ≥ 0`,`${y} ≥ 0`)}?`,
+       giai:[`${y} = 0: ${x} từ 0 đến 4, có 5 điểm.`,`${y} = 1: ${x} ≤ 2, có 3 điểm. ${y} = 2: ${x} ≤ 0, có 1 điểm.`,'Tất cả có 5 + 3 + 1 = 9 điểm.']},
+     sai:`Quên các điểm nằm trên trục, ứng với ${x} = 0 hoặc ${y} = 0.`},
+    {t:'Tìm đỉnh, giá trị lớn nhất và nhỏ nhất',ids:['k10-4-vert','k10-4-max','k10i-4-min','ds10-4-sys','t10-4-max'],
+     nhan:`Đề cho hệ và biểu thức ${F}(${x}; ${y}).`,
+     cach:['Vẽ miền nghiệm, đánh dấu các đỉnh.','Giải hệ hai bờ để có toạ độ từng đỉnh.',`Tính ${F} tại các đỉnh, lập bảng rồi chọn số lớn nhất hoặc nhỏ nhất.`],
+     vd:{de:`Tìm giá trị nhỏ nhất của ${F} = 3${x} ${am} 2${y} trên miền nghiệm của ${heN(`${x} + ${y} ≤ 6`,`${x} + 2${y} ≤ 8`,`${x} ≥ 0`,`${y} ≥ 0`)}.`,hinh:hinhA,
+       giai:['Các đỉnh: (0; 0), (6; 0), (4; 2), (0; 4).',`Giá trị của ${F} lần lượt là 0; 18; 8; ${am}8.`,`Giá trị nhỏ nhất là ${am}8, đạt tại (0; 4).`]},
+     sai:'Hệ số âm thì giá trị nhỏ nhất thường không ở gốc toạ độ. Phải tính đủ mọi đỉnh.'},
+    {t:'Bài toán tối ưu',ids:['ds10i-4-prod','t10-4-real','t10i-4-diet'],
+     nhan:'Xưởng làm hai loại sản phẩm, gia đình mua hai loại thức ăn; hỏi lãi lớn nhất hoặc chi phí nhỏ nhất.',
+     cach:[`Gọi ${x}, ${y} là số lượng hai loại, ${x} ≥ 0, ${y} ≥ 0.`,'Lập bảng: mỗi hàng là một nguồn lực (máy, giờ công, nguyên liệu), mỗi hàng cho một bất phương trình.',`Viết ${F} là tiền lãi hoặc chi phí.`,`Vẽ miền nghiệm, tính ${F} tại các đỉnh rồi trả lời.`],
+     vd:{de:'Mỗi bánh nướng cần 2 lạng bột và 1 lạng đường, lãi 5 nghìn đồng. Mỗi bánh dẻo cần 1 lạng bột và 1 lạng đường, lãi 4 nghìn đồng. Có 10 lạng bột và 7 lạng đường. Lãi nhiều nhất bao nhiêu?',
+       giai:[`Gọi ${x}, ${y} là số bánh nướng, bánh dẻo: ${heN(`2${x} + ${y} ≤ 10`,`${x} + ${y} ≤ 7`,`${x} ≥ 0`,`${y} ≥ 0`)}.`,`Lãi ${F} = 5${x} + 4${y} (nghìn đồng).`,`Hai bờ cắt nhau tại (3; 4). Các đỉnh: (0; 0), (5; 0), (3; 4), (0; 7).`,`${F} tại các đỉnh: 0; 25; 31; 28. Lãi nhiều nhất 31 nghìn đồng khi làm 3 bánh nướng, 4 bánh dẻo.`]},
+     sai:'Viết bất phương trình theo từng loại bánh. Phải viết theo từng nguyên liệu.'},
+  ],
+  giai:{
+    'k10-4-which':['Mọi bất phương trình trong hệ đều phải bậc nhất với hai ẩn x, y.','*'],'k10-4-pt':['*'],'k10i-4-notin':['Tìm điểm làm sai ít nhất một bất phương trình.','*'],'t10i-4-lattice':['Tìm miền nghiệm, rồi cho x nhận từng giá trị nguyên và đếm số giá trị nguyên của y.','*'],
+    'k10-4-vert':['Đỉnh là giao của hai bờ và phải thoả mãn mọi bất phương trình của hệ.','*'],'k10-4-max':['Giá trị lớn nhất, nhỏ nhất đạt tại đỉnh nên chỉ cần tính F ở các đỉnh.','*'],'k10i-4-min':['Giá trị nhỏ nhất đạt tại đỉnh.','*'],'t10-4-max':['Tìm các đỉnh rồi tính F tại từng đỉnh.','*'],
+    't10-4-real':['*'],'t10i-4-diet':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

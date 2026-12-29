@@ -97,7 +97,7 @@ const CTX10i3=[
 N10i('k10i-3-model2','TH',[3],r=>{
   for(;;){const C=r.pick(CTX10i3),p=r.int(2,15),q=r.int(2,15);if(p===q)continue;const M=r.int(5,40)*10,o2={'≥':'≤','≤':'≥'}[C.op],sOp={'≥':'&gt;','≤':'&lt;'}[C.op];
     return mkTxt(r,{stem:`${C.s(p,q,M)} ${C.ask}`,correct:`${p}${I('x')} + ${q}${I('y')} ${C.op} ${M}`,wrongs:[`${p}${I('x')} + ${q}${I('y')} ${o2} ${M}`,`${q}${I('x')} + ${p}${I('y')} ${C.op} ${M}`,`${p}${I('x')} + ${q}${I('y')} ${sOp} ${M}`],
-      sol:`Tổng ${C.op==='≤'?'(tiền/khối lượng)':'(lãi/prôtêin)'} là ${p}x + ${q}y; điều kiện "${C.op==='≤'?'không quá':'không dưới, ít nhất'} ${M}" cho ${p}x + ${q}y ${C.op} ${M}.`,chk:()=>true})}
+      sol:`Tổng cần xét là ${p}x + ${q}y; điều kiện "${C.op==='≤'?'không quá':'không dưới, ít nhất'} ${M}" cho ${p}x + ${q}y ${C.op} ${M}.`,chk:()=>true})}
 });
 N10i('k10i-3-param','VD',[3],r=>{
   for(;;){const x0=r.nz(-4,4),y0=r.nz(-4,4),a=r.nz(-5,5),c=r.int(-12,12),op=r.pick(['<','≤','>','≥']);
@@ -250,9 +250,9 @@ N10i('k10i-7-dir','NB',[7],r=>{
   const [A,B,C]=r.shuffle(['A','B','C','M','N','P']).slice(0,3),t=r.chance(.5);
   const V=s=>Vv(s);
   if(t)return mkTxt(r,{stem:`Cho ba điểm ${I(A)}, ${I(B)}, ${I(C)} thẳng hàng, trong đó điểm ${I(B)} nằm giữa hai điểm ${I(A)} và ${I(C)}. Khẳng định nào sau đây đúng?`,correct:`Hai vectơ ${V(A+B)} và ${V(A+C)} cùng hướng.`,wrongs:[`Hai vectơ ${V(A+B)} và ${V(B+C)} ngược hướng.`,`Hai vectơ ${V(B+A)} và ${V(B+C)} cùng hướng.`,`Hai vectơ ${V(A+C)} và ${V(C+B)} cùng hướng.`],
-    sol:`B nằm giữa A và C nên ${A+B}, ${A+C}, ${B+C} cùng hướng (từ ${A} sang ${C}); còn ${B+A} ngược hướng với ${B+C}.`,chk:()=>true});
+    sol:`${B} nằm giữa ${A} và ${C} nên ${A+B}, ${A+C}, ${B+C} cùng hướng (từ ${A} sang ${C}); còn ${B+A} ngược hướng với ${B+C}.`,chk:()=>true});
   return mkTxt(r,{stem:`Cho ba điểm ${I(A)}, ${I(B)}, ${I(C)} thẳng hàng, trong đó điểm ${I(B)} nằm giữa hai điểm ${I(A)} và ${I(C)}. Khẳng định nào sau đây đúng?`,correct:`Hai vectơ ${V(B+A)} và ${V(B+C)} ngược hướng.`,wrongs:[`Hai vectơ ${V(B+A)} và ${V(B+C)} cùng hướng.`,`Hai vectơ ${V(A+B)} và ${V(C+B)} cùng hướng.`,`Hai vectơ ${V(A+C)} và ${V(B+A)} cùng hướng.`],
-    sol:`Từ B, vectơ ${B+A} hướng về phía A, vectơ ${B+C} hướng về phía C nên chúng ngược hướng.`,chk:()=>true});
+    sol:`Từ ${B}, vectơ ${B+A} hướng về phía ${A}, vectơ ${B+C} hướng về phía ${C} nên chúng ngược hướng.`,chk:()=>true});
 });
 N10i('k10i-7-theory','NB',[7],r=>{
   const T0=[`Vectơ-không cùng phương với mọi vectơ.`,`Hai vectơ cùng phương với một vectơ khác vectơ-không thì cùng phương với nhau.`,`Hai vectơ bằng nhau thì có cùng độ dài.`,`Độ dài của vectơ ${Vv('AB')} bằng độ dài đoạn thẳng ${I('AB')}.`,`Hai vectơ đối nhau thì cùng phương.`,`Nếu ${Vv('AB')} = ${Vv('DC')} thì ${Vv('AD')} = ${Vv('BC')}.`];

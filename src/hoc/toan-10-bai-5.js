@@ -1,0 +1,50 @@
+/* Bài học: Toán 10, Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,x,y,am,f,can,mu,sub}=require('./ki-hieu.js'),{doThi,bang}=require('./hinh.js');
+const al='α',M=i('M'),O=i('O'),P=i('P'),x0=x+sub(0),y0=y+sub(0),s2='sin²α',c2='cos²α',c3=can(3),c2_=can(2);
+module.exports={
+  mon:'toan',lop:10,bai:5,ch:3,sim:'nuatron',
+  moTa:'Nửa đường tròn đơn vị, sin, côsin, tang, côtang của góc từ 0° đến 180°, góc bù nhau, dấu của giá trị lượng giác và tính giá trị biểu thức.',
+  mucTieu:['Hiểu sin, côsin của góc tù qua toạ độ điểm trên nửa đường tròn đơn vị.','Nhớ quan hệ của hai góc bù nhau và dấu của từng giá trị.','Biết một giá trị lượng giác thì tính được các giá trị còn lại.'],
+  lyThuyet:[
+    {t:'Định nghĩa bằng nửa đường tròn đơn vị',
+     h:`<p>Nửa đường tròn tâm ${O}, bán kính 1, nằm phía trên trục ${i('Ox')}. Với góc ${al} từ 0° đến 180°, lấy điểm ${M}(${x0}; ${y0}) trên nửa đường tròn sao cho ∠xOM = ${al}. Khi đó:</p>
+        <ul><li>cos ${al} = ${x0} (hoành độ), sin ${al} = ${y0} (tung độ);</li><li>tan ${al} = ${f(y0,x0)} khi ${al} ≠ 90°;</li><li>cot ${al} = ${f(x0,y0)} khi ${al} ≠ 0° và ${al} ≠ 180°.</li></ul>`,
+     hinh:doThi('Nửa đường tròn đơn vị với điểm M ứng với góc 130°',{x:[-1.35,1.45],y:[-.25,1.35],u:105,ham:[[t=>Math.sqrt(Math.max(0,1-t*t)),-1,1],[t=>Math.sqrt(Math.max(0,.0324-t*t)),-.1157,.18,'ok']],doan:[[0,0,-.643,.766,'pen'],[-.643,.766,-.643,0,'muted',1],[-.643,.766,0,.766,'muted',1]],vx:[-1,1],diem:[[-.643,.766,'M',-14,-10]],chu:[[.2,.2,'α'],[-.643,-.13,'x₀'],[.1,.8,'y₀']],kO:1}),
+     saiHay:'Lẫn sin với côsin. Côsin theo trục ngang (x), sin theo trục đứng (y).',
+     hoi:{q:`Điểm ${M} trên nửa đường tròn đơn vị có toạ độ (${am}0,6; 0,8) ứng với góc ${al}. Khi đó`,o:[`sin ${al} = ${am}0,6`,`cos ${al} = 0,8`,`tan ${al} = ${am}${f(4,3)}`,`${al} là góc nhọn`],d:2,g:'sin α = 0,8, cos α = −0,6 nên tan α = 0,8 : (−0,6) = −4/3. Hoành độ âm nên α là góc tù.'}},
+    {t:'Dấu và bảng giá trị đặc biệt',
+     h:`<p>sin ${al} ≥ 0 với mọi góc từ 0° đến 180°. Khi ${al} tù thì cos ${al}, tan ${al}, cot ${al} đều <b>âm</b>.</p>`+bang([al,'0°','30°','45°','60°','90°'],[['sin','0',f(1,2),f(c2_,2),f(c3,2),'1'],['cos','1',f(c3,2),f(c2_,2),f(1,2),'0'],['tan','0',f(c3,3),'1',c3,'∥'],['cot','∥',c3,'1',f(c3,3),'0']])+'<p>Dấu ∥ nghĩa là không xác định.</p>',
+     hoi:{q:`Góc ${al} tù. Số nào dương?`,o:[`cos ${al}`,`tan ${al}`,`sin ${al} · cos ${al}`,`sin ${al} ${am} cos ${al}`],d:3,g:'sin α > 0 và cos α < 0 nên sin α − cos α > 0.'}},
+    {t:'Hai góc bù nhau, phụ nhau',
+     h:`<p>Hai góc bù nhau (tổng 180°): <b>sin bằng nhau</b>, còn côsin, tang, côtang đối nhau.</p><ul><li>sin(180° ${am} ${al}) = sin ${al}</li><li>cos(180° ${am} ${al}) = ${am}cos ${al}</li><li>tan(180° ${am} ${al}) = ${am}tan ${al}</li><li>cot(180° ${am} ${al}) = ${am}cot ${al}</li></ul><p>Nhờ vậy tính được góc tù: cos 120° = ${am}cos 60° = ${am}${f(1,2)}, sin 135° = sin 45° = ${f(c2_,2)}.</p><p>Hai góc phụ nhau (tổng 90°): sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia.</p>`,
+     hoi:{q:'tan 150° bằng',o:[f(c3,3),`${am}${f(c3,3)}`,`${am}${c3}`,c3],d:1,g:'150° bù với 30° nên tan 150° = −tan 30° = −√3/3.'}},
+    {t:'Hệ thức giữa các giá trị lượng giác',
+     h:`<ul><li>${s2} + ${c2} = 1</li><li>tan ${al} = ${f(`sin ${al}`,`cos ${al}`)}, cot ${al} = ${f(`cos ${al}`,`sin ${al}`)}, tan ${al} · cot ${al} = 1</li><li>1 + tan²${al} = ${f(1,c2)}, 1 + cot²${al} = ${f(1,s2)}</li></ul><p>Ví dụ: ${al} tù và sin ${al} = ${f(5,13)}. Ta có ${c2} = 1 ${am} ${f(25,169)} = ${f(144,169)}. Vì ${al} tù nên cos ${al} = ${am}${f(12,13)}, tan ${al} = ${am}${f(5,12)}.</p>`,
+     saiHay:`Lấy căn xong quên xét dấu. ${al} tù thì cos ${al} phải mang dấu trừ.`,
+     hoi:{q:`Góc ${al} tù có sin ${al} = 0,6. cos ${al} bằng`,o:['0,8',`${am}0,8`,'0,4',`${am}0,4`],d:1,g:'cos²α = 1 − 0,36 = 0,64 và cos α < 0 nên cos α = −0,8.'}},
+  ],
+  nhoNhanh:[[`${M} trên nửa đường tròn`,`(cos ${al}; sin ${al})`],['Góc bù','sin bằng, ba cái kia đối nhau'],['Góc tù','Chỉ sin dương'],['Hệ thức gốc',`${s2} + ${c2} = 1`],[`Biết tan ${al}`,`Chia tử và mẫu cho cos ${al}`]],
+  dang:[
+    {t:'Giá trị đặc biệt, góc bù, xét dấu',ids:['k10-5-val','k10-5-supp','k10-5-sign','k10i-5-unit','ds10-5-nb-trig','ds10i-5-ident'],
+     nhan:'Đề hỏi giá trị của góc đặc biệt, dấu, hoặc đẳng thức đúng sai.',
+     cach:['Góc tù: đổi về góc bù (180° trừ đi), sin giữ nguyên, ba giá trị kia thêm dấu trừ.','Tra bảng góc nhọn.'],
+     vd:{de:'Tính sin 120°, cos 120°, tan 120°.',giai:['120° bù với 60°.',`sin 120° = sin 60° = ${f(c3,2)}.`,`cos 120° = ${am}cos 60° = ${am}${f(1,2)}; tan 120° = ${am}tan 60° = ${am}${c3}.`]},
+     sai:'Thêm dấu trừ cho cả sin của góc tù.'},
+    {t:'Biết một giá trị, tính các giá trị còn lại',ids:['k10-5-given','k10-5-tan','ds10-5-trig','t10i-5-sc','h10-5-bp'],
+     nhan:`Đề cho sin ${al}, cos ${al} hoặc tan ${al} cùng khoảng của góc.`,
+     cach:[`Cho sin hoặc côsin: dùng ${s2} + ${c2} = 1, xét góc nhọn hay tù để chọn dấu.`,`Cho tan ${al} và biểu thức bậc nhất theo sin, côsin: chia cả tử và mẫu cho cos ${al}.`,`Biểu thức chỉ có ${s2}, ${c2}: thay ${c2} = 1 ${am} ${s2}, không cần xét dấu.`],
+     vd:{de:`Cho tan ${al} = 2. Tính ${P} = ${f(`3sin ${al} ${am} cos ${al}`,`sin ${al} + 2cos ${al}`)}.`,
+       giai:[`tan ${al} xác định nên cos ${al} ≠ 0. Chia cả tử và mẫu cho cos ${al}: ${P} = ${f(`3tan ${al} ${am} 1`,`tan ${al} + 2`)}.`,`Thay tan ${al} = 2: ${P} = ${f(`6 ${am} 1`,'2 + 2')} = ${f(5,4)}.`]},
+     sai:`Từ tan ${al} = 2 suy ra sin ${al} = 2, cos ${al} = 1. Sin không thể lớn hơn 1.`},
+    {t:'Tính giá trị biểu thức chứa góc đặc biệt',ids:['k10-5-expr','t10-5-expr'],
+     nhan:'Biểu thức có nhiều góc đặc biệt, có cả bình phương.',
+     cach:['Đổi góc tù về góc nhọn.','Thay số, tính bình phương trước. cos²135° là (cos 135°)² nên không âm.','Có góc lạ như 20°, 70°, 160°: ghép cặp bù hoặc phụ.'],
+     vd:{de:`Tính ${P} = 4cos²150° ${am} 2sin 30° + tan 45°.`,giai:[`cos 150° = ${am}${f(c3,2)} nên cos²150° = ${f(3,4)}.`,`${P} = 4 · ${f(3,4)} ${am} 2 · ${f(1,2)} + 1 = 3 ${am} 1 + 1 = 3.`]},
+     sai:`Viết cos²135° = ${am}${f(1,2)}. Bình phương thì không âm.`},
+  ],
+  giai:{
+    'k10-5-val':['*'],'k10-5-supp':['*'],'k10-5-sign':['Góc tù ứng với điểm M có hoành độ âm, tung độ dương.','*'],'k10i-5-unit':['*'],'k10-5-given':['*'],'k10-5-tan':['*'],
+    't10i-5-sc':['*'],'k10-5-expr':['*'],'t10-5-expr':['*'],
+  },
+  tuLuyen:{so:8,nlc:5,ds:1,tln:2},
+};

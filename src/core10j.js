@@ -147,7 +147,7 @@ N10i('k10j-18-cond','NB',[18],r=>{
 N10i('k10j-18-num','TH',[18],r=>{
   const E=sqQ10(r),n=E.ok.length;
   return mkTxt(r,{stem:`Số nghiệm của phương trình ${sqQH(E)} là`,correct:String(n),wrongs:['0','1','2','3'].filter(x=>x!==String(n)),
-    sol:`Điều kiện x ≥ ${sg(E.c)}. Bình phương: 2x² ${pm(sg(E.p))}x ${E.q<0?'−':'+'} ${Math.abs(E.q)} = (${xlin(1,-E.c)})² ⇔ ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0 ⇔ x = ${sg(E.x1)} hoặc x = ${sg(E.x2)}. Đối chiếu điều kiện, phương trình có ${n} nghiệm.`.replace('+ 0x','').replace('− 0x',''),chk:()=>E.ok.every(x=>2*x*x+E.p*x+E.q===(x-E.c)**2)});
+    sol:`Điều kiện x ≥ ${sg(E.c)}. Bình phương: 2x²${E.p?` ${E.p<0?'−':'+'} ${Math.abs(E.p)===1?'':Math.abs(E.p)}x`:''}${E.q?` ${E.q<0?'−':'+'} ${Math.abs(E.q)}`:''} = (${xlin(1,-E.c)})² ⇔ ${xquad(1,-(E.x1+E.x2),E.x1*E.x2)} = 0 ⇔ x = ${sg(E.x1)} hoặc x = ${sg(E.x2)}. Đối chiếu điều kiện, phương trình có ${n} nghiệm.`,chk:()=>E.ok.every(x=>2*x*x+E.p*x+E.q===(x-E.c)**2)});
 });
 TLN10i('t10j-18-prod','TH',[18],r=>{
   const E=r.chance(.5)?sqQ10(r):sqLin10(r),isQ=E.p!==undefined,ask=r.chance(.5);
@@ -284,7 +284,7 @@ TLN10i('t10j-22-dir','NB',[22],r=>{
     sol:`y² = 2px với 2p = ${k}, p = ${fmt(k/2)}. Tiêu điểm F(${fmt(k/4)}; 0), đường chuẩn x = −${fmt(k/4)}. Vậy m = ${fmt(t?k/4:-k/4)}.`,chk:()=>true};
 });
 TLN10i('t10j-22-loran','VD',[22],r=>{
-  const AB=r.pick([200,300,400,500]),v=300000,dt=r.pick([0.0002,0.0003,0.0004,0.0005]),d=v*dt;if(d>=AB)return T.tln['t10j-22-loran'].gen(r);
+  const AB=r.pick([200,300,400,500]),v=300000,dt=r.pick([0.0002,0.0003,0.0004,0.0005]),d=Math.round(v*dt);if(d>=AB)return T.tln['t10j-22-loran'].gen(r);
   const a=d/2,c=AB/2,b2=c*c-a*a,ask=r.chance(.5);
   return{kind:'tln',stem:`Hai trạm phát tín hiệu vô tuyến đặt tại hai vị trí ${I('A')}, ${I('B')} cách nhau ${AB} km. Tại cùng một thời điểm, hai trạm phát tín hiệu với vận tốc 300 000 km/s để một tàu thuỷ thu và đo độ lệch thời gian: tín hiệu từ ${I('A')} đến sớm hơn tín hiệu từ ${I('B')} là ${dec10(dt)} s. Khi đó tàu thuỷ thuộc một nhánh của hypebol có phương trình chính tắc ${fr(`${I('x')}${sup(2)}`,`${I('a')}${sup(2)}`)} ${MINUS} ${fr(`${I('y')}${sup(2)}`,`${I('b')}${sup(2)}`)} = 1 (hai tiêu điểm là ${I('A')}, ${I('B')}, đơn vị: km). Tính ${ask?I('a'):`${I('b')}${sup(2)}`}.`,ans:ask?a:b2,unit:'',
     sol:`|MB − MA| = 300 000·${dec10(dt)} = ${d} km = 2a ⇒ a = ${a}; 2c = AB = ${AB} ⇒ c = ${c}; b² = c² − a² = ${c*c} − ${a*a} = ${b2}.`,chk:()=>b2>0};

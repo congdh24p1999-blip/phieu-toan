@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bài 5. Giá trị lượng giác của một góc từ 0° đến 180° – Toán 10</title>
+<meta name="description" content="Toán 10, bài 5: Nửa đường tròn đơn vị, sin, côsin, tang, côtang của góc từ 0° đến 180°, góc bù nhau, dấu của giá trị lượng giác và tính giá trị biểu thức.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/phieu-toan/hoc/toan-10/bai-5.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg:#f7f2e8; --surface:#fffdf8; --ink:#18161c; --muted:#5f5b63; --line:#e2d9c8;
+  --accent:#95530b; --fill:#eaa543; --on-fill:#1a1206; --ok:#1b7350; --accent-soft:#f8e8cd; --on-accent:#fff; --pen:#c2382b;
+  --warn-bg:#fbe5da; --warn-ink:#86330f;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:10px;
+}
+:root[data-theme="dark"] {
+  --bg:#0a0e1a; --surface:#131826; --ink:#eeebe3; --muted:#a0a6b8; --line:#2a3042;
+  --accent:#f3b65b; --fill:#f3b65b; --on-fill:#1a1206; --ok:#5fd3a0; --accent-soft:#35291a; --on-accent:#1a1206; --pen:#ff7a70;
+  --warn-bg:#3a1f16; --warn-ink:#f6b89d; color-scheme:dark;
+}
+/* Trang bài học: dùng màu, chữ của head.html (đoạn :root lấy từ đó) */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+/* phần đứng yên: thanh trên (--dau) và cột trái; chỉ nội dung bài cuộn. Chừa sẵn chỗ cho thanh cuộn để đổi phần dài, ngắn không xê dịch */
+:root{--dau:60px}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}.lt,.cau{scroll-margin-top:calc(var(--dau) + 16px)}.phan,.dg{scroll-margin-top:400px}   /* mở link có #ly, #dg… thì trình duyệt vẫn ở đầu trang */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-body);overflow-x:clip}
+a{color:var(--accent)}h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance}
+i{font-family:"Times New Roman",Times,serif;font-size:1.08em}sup{line-height:0;font-size:.72em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tren{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.dau{display:flex;align-items:center;gap:14px;max-width:1180px;height:var(--dau);margin:0 auto;padding:0 20px}
+.dau a.ten,.dau a.ve{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink)}
+.dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
+.dau.bai{display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
+.khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
+.ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
+.ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ben ol a{display:block;padding:6px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
+.ben .chua{padding:6px 10px;color:var(--muted)}
+.ben [aria-current]{background:var(--accent-soft)!important;color:var(--accent)!important;font-weight:600}
+.muc .het{display:inline-block;padding:6px 10px;font-weight:500}
+.trong{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.trong li a{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:9px;align-items:start}
+.trong b{display:grid;place-items:center;width:22px;height:22px;margin-top:-1px;border-radius:50%;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;line-height:1}
+.trong [aria-current] b{border-color:var(--accent)}
+.trong .xong b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.trong .lam b{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.trong .lech b{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.trong ol[data-cho=tu]{grid-template-columns:repeat(4,1fr);gap:6px}.trong ol[data-cho=tu] a{grid-template-columns:minmax(0,1fr);justify-items:center;padding:7px 0}.trong ol[data-cho=tu] b{width:32px;height:32px;margin:0;font-size:.92rem}.trong ol[data-cho=tu] span{display:none}
+#tuDem{color:var(--muted);margin-top:10px}
+.mucnut{display:none}
+main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9rem)}
+.mo .cap{color:var(--muted);margin-bottom:6px}
+.mo ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:7px}
+.mo li{padding-left:24px;position:relative}.mo li::before{content:"";position:absolute;left:3px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--fill)}
+.buoc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:800px;height:100%}
+.buoc a{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);text-decoration:none;font-weight:600;text-align:center;line-height:1.2}
+.buoc a:hover{color:var(--ink)}.buoc a[aria-current]{color:var(--accent)}
+.buoc a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+.buoc a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.buoc a.xong::before{background:var(--ok);border-color:var(--ok)}
+.phan>h2,.dg>h2{font-size:1.75rem;margin-bottom:6px}.phan>.dan{color:var(--muted);margin-bottom:18px}.mo+h2{margin-top:36px;font-size:1.45rem}
+.tiep{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.tiep a{display:inline-flex;align-items:center;text-decoration:none}.tiep a:only-child{margin-left:auto}
+.lt{padding:22px 0;border-top:1px solid var(--line)}.lt:first-of-type{border-top:0;padding-top:4px}
+.lt h3{font-size:1.2rem;line-height:1.35;margin-bottom:8px}.lt p+p,.lt ul,.lt ul+p,.lt .cuon,.lt .cuon+p{margin-top:10px}.lt ul{padding-left:20px}
+.cuon{overflow-x:auto}.gt{border-collapse:collapse;text-align:center;background:var(--surface)}.gt tr>:first-child{white-space:nowrap}.gt td,.gt th{border:1px solid var(--line);padding:7px 17px}
+.sai{margin-top:14px;padding:11px 14px;border-radius:var(--radius);background:var(--warn-bg);color:var(--warn-ink)}
+.hoi{margin-top:16px;padding:14px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.hoi .da{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hoi .da button{min-height:44px;padding:8px 15px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);text-align:left}
+.hoi .da button:hover{border-color:var(--accent)}
+.hoi .da .dung{border-color:var(--ok);color:var(--ok);font-weight:700}.hoi .da .lech{border-color:var(--pen);color:var(--pen)}
+.hoi .kq{margin-top:10px}
+.haip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;text-align:center;font-size:.92rem}
+.haip svg,.cong svg{width:100%;height:auto;display:block}.cong{max-width:440px;margin:12px auto}
+.nho{margin-top:14px;border-collapse:collapse;width:100%;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.nho th,.nho td{padding:11px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}.nho tr:first-child>*{border-top:0}.nho th{width:32%;white-space:nowrap}
+.mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mp svg{align-self:start;width:100%;max-width:max(250px,calc((100vh - var(--dau) - 150px)*.814));margin:0 auto;height:auto;display:block;touch-action:pan-y}.mp .dk{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.mp label{display:grid;gap:2px;font-weight:600}.mp label output{color:var(--accent)}.mp input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
+.mp .tinh{font-size:1.02rem;min-height:6.6em}.mp .tt{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.mp .tt ol{padding-left:20px;margin:6px 0 10px}.mp .tt li{padding:3px 0}.mp .tt li.ok{color:var(--ok);font-weight:600}
+.mucdo{color:var(--muted);margin-bottom:20px}
+.dg .ruot{display:grid;gap:20px}.dg h3{margin:0 0 4px;font-size:1.1rem;line-height:1.35}.dg ol{padding-left:22px}.dg ol li+li{margin-top:5px}
+.vd{padding:16px 18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.vd .bg{margin:10px 0 0;list-style:none;padding:0;display:grid;gap:8px}
+.vd .bg li{margin:0;padding:9px 13px;background:var(--bg);border-radius:9px}
+.nut{min-height:46px;padding:9px 20px;border-radius:var(--radius);border:0;background:var(--fill);color:var(--on-fill);font-weight:700}
+.nut.phu{background:none;border:1.5px solid var(--accent);color:var(--accent)}.nut:hover{filter:brightness(1.05)}.hang{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+/* tờ câu hỏi: nền trắng, chữ đen như phiếu in, để hình vẽ hiện đúng ở cả hai nền */
+.cau{background:#fff;color:#111;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;font-size:1.03rem}
+.cau.d{border-color:#1b7350}.cau.s{border-color:#c2382b}
+.cau .so{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:4px}.cau .so span{font-weight:600}.cau.d .so span{color:#1b7350}.cau.s .so span{color:#b3261e}
+.cau svg{max-width:100%;height:auto}.cau .figure{text-align:center;margin:8px 0}
+.cau .pa{display:grid;gap:8px;margin-top:10px}.pa.c4{grid-template-columns:repeat(4,1fr)}.pa.c2{grid-template-columns:repeat(2,1fr)}
+.pa button{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:1.5px solid #c9ced6;border-radius:10px;background:#fff;color:#111;text-align:left}
+.pa button.on{border-color:#95530b;background:#fdf1dc}.pa button.key{border-color:#1b7350;background:#dff1ec}.pa button.wr{border-color:#b3261e;background:#fbe9e7}.pa button:disabled{cursor:default}
+.cau .y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid #e6e8ec}
+.cau .y .ly{grid-column:1/-1;color:#444;font-size:.95rem}
+.dsn{display:flex;gap:6px}.dsn button{min-width:64px;min-height:44px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111;font-weight:600}
+.dsn button.on{background:#95530b;border-color:#95530b;color:#fff}.dsn button.key{border-color:#1b7350;box-shadow:0 0 0 2px #1b7350}.dsn button:disabled{cursor:default}
+.tln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:600}
+.tln input{width:140px;min-height:46px;padding:8px 12px;border:1.5px solid #b9c0ca;border-radius:9px;background:#fff;color:#111;font-size:1.05rem}
+.tln button{min-width:46px;min-height:46px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111}
+.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
+.giai{margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
+.cau .nut.phu{border-color:#95530b;color:#95530b}
+.diem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;padding:20px 22px;border-radius:14px;background:var(--accent-soft);margin-top:14px}
+.diem .to{font:600 3.1rem/1 var(--font-display);color:var(--accent)}.diem .to small{font-size:1.2rem}
+.diem ul{list-style:none;padding:0;display:grid;gap:3px}.diem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;line-height:1.4;padding:4px 0}
+.nho-chu{font-size:.9rem;color:var(--muted);margin-top:12px}
+sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}.lt>ol li+li{margin-top:5px}.lt>ol+p{margin-top:10px}.rt,.lien{white-space:nowrap}
+.ke{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
+.ke a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}.ke a:hover{border-color:var(--accent)}.ke span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+/* trang mục lục của lớp */
+.ml{max-width:820px;margin:0 auto;padding:30px 20px 70px}.ml h1{font-size:clamp(1.8rem,5vw,2.6rem)}.ml .dan{color:var(--muted);margin:12px 0 22px;max-width:62ch}
+.ml details{border-top:1px solid var(--line)}.ml summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:600;font-size:1.08rem;cursor:pointer;list-style:none}.ml h2{font-size:1.35rem;margin:26px 0 10px}.ml summary::-webkit-details-marker{display:none}.ml summary::after{content:'';flex:none;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;margin:0 4px 4px 0;transition:transform .15s}.ml details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}.ml summary:hover{color:var(--accent)}.ml summary span{flex:none;margin-left:auto;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.ml ol{list-style:none;padding:0 0 16px;display:grid;gap:8px}.ml .chua{padding:6px 16px;color:var(--muted)}
+.ml .bai{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none}.ml .bai:hover{border-color:var(--accent)}.ml .bai b{font-weight:600}.ml .bai .tt{font-size:.9rem;color:var(--muted)}.ml .bai.xong .tt{color:var(--ok);font-weight:600}
+/* tiếp: phân số, góc, vectơ lấy từ head.html */
+@media(max-width:900px){:root{--dau:98px}.hub{--dau:56px}.lt,.cau{scroll-margin-top:calc(var(--dau) + 62px)}.dau{padding:0 16px}
+  .dau.bai{display:block;padding:0}.dau.bai .ten{display:none}.buoc{height:46px;max-width:none;padding:0 8px;gap:0}
+  .mucnut{display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:0 16px;border:0;background:none;font-weight:600;text-align:left}.mucnut span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mucnut::after{content:"Đổi bài";flex:none;font-size:.88rem;font-weight:600;color:var(--accent)}.mucnut[aria-expanded=true]::after{content:"Đóng"}
+  .khung{display:block;padding:0 16px}.ben{display:contents}main{padding:20px 0 70px}
+  .muc{display:none;position:fixed;z-index:9;top:calc(var(--dau) + 1px);left:0;right:0;max-height:calc(100dvh - var(--dau) - 1px);overflow:auto;overscroll-behavior:contain;padding:16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgb(0 0 0/.16);line-height:1.4;font-size:.95rem}.muc.mo-ra{display:block}.muc ol a{padding:11px 10px}
+  .trong{position:sticky;z-index:4;top:calc(var(--dau) + 1px);margin:0 -16px;padding:4px 12px;border-top:0;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:8px}
+  .trong h2{margin:0;flex:none;font-size:.88rem;color:var(--muted);font-family:var(--font-body)}.trong ol,.trong ol[data-cho=tu]{list-style:none;margin:0;padding:0;flex:1;display:flex;gap:0}.trong li{flex:1;max-width:52px}.trong li a,.trong ol[data-cho=tu] a{display:grid!important;grid-template-columns:minmax(0,1fr);place-items:center;height:44px;padding:0;background:none!important;text-decoration:none;color:var(--ink)}.trong li span{display:none}
+  .trong b,.trong ol[data-cho=tu] b{width:30px;height:30px;margin:0;font-size:.9rem}.trong [aria-current] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}.ben .trong [aria-current]{background:none!important}#tuDem{margin:0;font-size:.88rem;white-space:nowrap}#tuDem span{display:none}}
+@media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.9rem;gap:5px}.buoc a::before{width:7px;height:7px}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.mp svg{max-width:max(250px,calc((100vh - var(--dau) - 330px)*.814))}
+  .cau{padding:14px}.haip{gap:8px}.diem{grid-template-columns:minmax(0,1fr)}.nho th{white-space:normal}}
+.nhac{align-self:center}
+.cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
+/* ngoặc của hệ có phân số cao hơn hệ thường */
+.cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+.rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.cs{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
+.cs>.br{font-size:2.4em;font-weight:200;line-height:1;margin-right:3px;transform:scaleX(.8)}
+.cs>.rows{display:flex;flex-direction:column;gap:2px;text-align:left}
+.cs.c4>.br{font-size:4.6em;transform:scaleX(.6)}
+.ss{display:inline-block;vertical-align:-0.42em;line-height:1;margin-left:1px;text-align:left}.ss>sup,.ss>sub{display:block;position:static;top:auto;bottom:auto;font-size:.7em;vertical-align:baseline;line-height:1.15}
+.figure{text-align:center;margin:5px 0}
+.hw{position:relative;display:inline-block;white-space:nowrap;padding-top:.12em;line-height:1.15}
+.hw::before,.hw::after{content:"";position:absolute;top:.08em;width:50%;border-top:.07em solid currentColor;box-sizing:border-box}
+.hw::before{left:0;transform-origin:100% 0;transform:rotate(calc(var(--hr)*-1))}
+.hw::after{right:0;transform-origin:0 0;transform:rotate(var(--hr))}
+.hw.h1{--hr:36deg;margin:0 .03em;padding-top:.2em}
+.hw.h1::before,.hw.h1::after{width:38%;top:.1em}
+.hw.h1::before{left:14%}.hw.h1::after{right:6%}
+.hw.hn{--hr:9deg}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.95em}
+.fr.ng{margin-left:.25em}
+.ol{text-decoration:overline}
+.ig{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin:0 1px}
+.ig>.is{font-size:2.1em;line-height:.9;font-style:normal;font-weight:300;display:inline-block;margin-right:1px}
+.ig>.ib{display:inline-flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-height:3em;font-size:.7em;line-height:1;margin:0 3px 0 1px;padding:0 0 1px}
+.ig>.ib>small{font-size:1em}
+.vc{position:relative;display:inline-block;padding-top:.5em;line-height:1;white-space:nowrap}
+.vc::before{content:"";position:absolute;left:.06em;right:.18em;top:.28em;border-top:.065em solid currentColor}
+.vc::after{content:"";position:absolute;right:.02em;top:calc(.28em - .17em);border-left:.3em solid currentColor;border-top:.2em solid transparent;border-bottom:.2em solid transparent}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header class="tren"><div class="dau bai"><a class="ten" href="../../">Xưởng đề Toán</a><button type="button" class="mucnut" aria-expanded="false"><span>Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°</span></button>
+<nav class="buoc" aria-label="Các phần của bài"><a href="#ly">Lý thuyết</a><a href="#mp">Mô phỏng</a><a href="#dg">Dạng bài</a><a href="#tu">Tự luyện</a></nav></div></header>
+<div class="khung">
+<div class="ben"><nav class="muc" aria-label="Các bài trong chương"><h2>Toán 10 · Chương III</h2><ol><li><a href="bai-5.html" aria-current="page">Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°</a></li><li><a href="bai-6.html">Bài 6. Hệ thức lượng trong tam giác</a></li></ol><a class="het" href="./">Tất cả các chương</a></nav>
+<nav class="trong" aria-label="Trong phần đang xem"><h2></h2><ol data-cho="ly"><li><a href="#ly0" aria-label="Định nghĩa bằng nửa đường tròn đơn vị"><b>1</b><span>Định nghĩa bằng nửa đường tròn đơn vị</span></a></li><li><a href="#ly1" aria-label="Dấu và bảng giá trị đặc biệt"><b>2</b><span>Dấu và bảng giá trị đặc biệt</span></a></li><li><a href="#ly2" aria-label="Hai góc bù nhau, phụ nhau"><b>3</b><span>Hai góc bù nhau, phụ nhau</span></a></li><li><a href="#ly3" aria-label="Hệ thức giữa các giá trị lượng giác"><b>4</b><span>Hệ thức giữa các giá trị lượng giác</span></a></li><li><a href="#ly4" aria-label="Nhớ nhanh trước khi kiểm tra"><b>5</b><span>Nhớ nhanh trước khi kiểm tra</span></a></li></ol><ol data-cho="dg"><li><a href="#dg0" aria-label="Giá trị đặc biệt, góc bù, xét dấu"><b>1</b><span>Giá trị đặc biệt, góc bù, xét dấu</span></a></li><li><a href="#dg1" aria-label="Biết một giá trị, tính các giá trị còn lại"><b>2</b><span>Biết một giá trị, tính các giá trị còn lại</span></a></li><li><a href="#dg2" aria-label="Tính giá trị biểu thức chứa góc đặc biệt"><b>3</b><span>Tính giá trị biểu thức chứa góc đặc biệt</span></a></li></ol><ol data-cho="tu"></ol><p id="tuDem"></p></nav></div>
+<main>
+<section class="phan" id="ly"><div class="mo"><p class="cap">Toán 10 · Chương III · Bài 5</p><h1>Giá trị lượng giác của một góc từ 0° đến 180°</h1><ul><li>Hiểu sin, côsin của góc tù qua toạ độ điểm trên nửa đường tròn đơn vị.</li><li>Nhớ quan hệ của hai góc bù nhau và dấu của từng giá trị.</li><li>Biết một giá trị lượng giác thì tính được các giá trị còn lại.</li></ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
+<div class="lt" id="ly0"><h3>1. Định nghĩa bằng nửa đường tròn đơn vị</h3><p>Nửa đường tròn tâm <i>O</i>, bán kính 1, nằm phía trên trục <i>Ox</i>. Với góc α từ 0° đến 180°, lấy điểm <i>M</i>(<i>x</i><sub>0</sub>; <i>y</i><sub>0</sub>) trên nửa đường tròn sao cho ∠xOM = α. Khi đó:</p>
+        <ul><li>cos α = <i>x</i><sub>0</sub> (hoành độ), sin α = <i>y</i><sub>0</sub> (tung độ);</li><li>tan α = <span class="fr"><span><i>y</i><sub>0</sub></span><span><i>x</i><sub>0</sub></span></span> khi α ≠ 90°;</li><li>cot α = <span class="fr"><span><i>x</i><sub>0</sub></span><span><i>y</i><sub>0</sub></span></span> khi α ≠ 0° và α ≠ 180°.</li></ul><div class="cong" style="max-width:340.2px"><svg viewBox="0 0 324 198" role="img" aria-label="Nửa đường tròn đơn vị với điểm M ứng với góc 130°"><clipPath id="c49522"><rect x="8" y="8" width="308" height="182"/></clipPath><g clip-path="url(#c49522)"></g><path d="M6 156.8H316M156.8 192V8" stroke="var(--muted)" stroke-width="1.5"/><path d="M320 156.8l-9 -4v8zM156.8 4l-4 9h8z" fill="var(--muted)"/><g clip-path="url(#c49522)"><path d="M51.8 156.8L54.4 133.4L57 124L59.6 116.9L62.3 111L64.9 105.9L67.5 101.4L70.1 97.4L72.8 93.8L75.4 90.4L78 87.3L80.6 84.4L83.3 81.8L85.9 79.3L88.5 77L91.1 74.8L93.8 72.8L96.4 70.8L99 69.1L101.6 67.4L104.3 65.8L106.9 64.4L109.5 63L112.1 61.7L114.8 60.5L117.4 59.4L120 58.4L122.6 57.5L125.3 56.6L127.9 55.8L130.5 55.1L133.1 54.4L135.8 53.9L138.4 53.4L141 52.9L143.6 52.6L146.3 52.3L148.9 52L151.5 51.9L154.1 51.8L156.8 51.8L159.4 51.8L162 51.9L164.6 52L167.3 52.3L169.9 52.6L172.5 52.9L175.1 53.4L177.8 53.9L180.4 54.4L183 55.1L185.6 55.8L188.3 56.6L190.9 57.5L193.5 58.4L196.1 59.4L198.8 60.5L201.4 61.7L204 63L206.6 64.4L209.3 65.8L211.9 67.4L214.5 69.1L217.1 70.8L219.8 72.8L222.4 74.8L225 77L227.6 79.3L230.2 81.8L232.9 84.4L235.5 87.3L238.1 90.4L240.8 93.8L243.4 97.4L246 101.4L248.6 105.9L251.3 111L253.9 116.9L256.5 124L259.1 133.4L261.8 156.8" fill="none" stroke="var(--accent)" stroke-width="2.6"/><path d="M144.6 142.3L145 142L145.4 141.7L145.8 141.4L146.2 141.1L146.5 140.8L146.9 140.6L147.3 140.4L147.7 140.2L148.1 139.9L148.5 139.8L148.9 139.6L149.3 139.4L149.6 139.2L150 139.1L150.4 138.9L150.8 138.8L151.2 138.7L151.6 138.6L152 138.5L152.4 138.4L152.8 138.3L153.1 138.2L153.5 138.1L153.9 138.1L154.3 138L154.7 138L155.1 137.9L155.5 137.9L155.9 137.9L156.2 137.9L156.6 137.9L157 137.9L157.4 137.9L157.8 137.9L158.2 137.9L158.6 137.9L159 138L159.3 138L159.7 138.1L160.1 138.2L160.5 138.2L160.9 138.3L161.3 138.4L161.7 138.5L162.1 138.6L162.5 138.7L162.8 138.9L163.2 139L163.6 139.1L164 139.3L164.4 139.5L164.8 139.6L165.2 139.8L165.6 140L165.9 140.2L166.3 140.5L166.7 140.7L167.1 140.9L167.5 141.2L167.9 141.5L168.3 141.8L168.7 142.1L169.1 142.4L169.4 142.7L169.8 143.1L170.2 143.5L170.6 143.9L171 144.3L171.4 144.8L171.8 145.3L172.2 145.8L172.5 146.4L172.9 147L173.3 147.7L173.7 148.4L174.1 149.2L174.5 150.2L174.9 151.4L175.3 152.9L175.7 156.7" fill="none" stroke="var(--ok)" stroke-width="2.6"/><path d="M156.8 156.8L89.2 76.3" fill="none" stroke="var(--pen)" stroke-width="2.6"/><path d="M89.2 76.3L89.2 156.8" fill="none" stroke="var(--muted)" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M89.2 76.3L156.8 76.3" fill="none" stroke="var(--muted)" stroke-width="2.6" stroke-dasharray="6 5"/></g><path d="M51.8 153.8v6" stroke="var(--muted)"/><text x="51.8" y="173.8" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="0" style="font-size:12.5px">−1</text><path d="M261.8 153.8v6" stroke="var(--muted)"/><text x="261.8" y="173.8" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="0" style="font-size:12.5px">1</text><text x="314" y="147.8" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >x</text><text x="169.8" y="17" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >y</text><circle cx="89.2" cy="76.3" r="3.6" fill="var(--pen)"/><text x="75.2" y="71.3" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >M</text><text x="177.8" y="140.8" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="0" style="font-size:14px">α</text><text x="89.2" y="175.4" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="0" style="font-size:14px">x₀</text><text x="167.3" y="77.8" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="0" style="font-size:14px">y₀</text></svg></div><div class="sai"><b>Hay sai:</b> Lẫn sin với côsin. Côsin theo trục ngang (x), sin theo trục đứng (y).</div><div class="hoi"><p><b>Hỏi nhanh.</b> Điểm <i>M</i> trên nửa đường tròn đơn vị có toạ độ (−0,6; 0,8) ứng với góc α. Khi đó</p><div class="da"><button type="button">sin α = −0,6</button><button type="button">cos α = 0,8</button><button type="button">tan α = <span class="lien">−<span class="fr"><span>4</span><span>3</span></span></span></button><button type="button">α là góc nhọn</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly1"><h3>2. Dấu và bảng giá trị đặc biệt</h3><p>sin α ≥ 0 với mọi góc từ 0° đến 180°. Khi α tù thì cos α, tan α, cot α đều <b>âm</b>.</p><div class="cuon"><table class="gt"><tr><th scope="row">α</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td></tr><tr><th scope="row">sin</th><td>0</td><td><span class="fr"><span>1</span><span>2</span></span></td><td><span class="fr"><span><span class="rt">√<span class="ov">2</span></span></span><span>2</span></span></td><td><span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>2</span></span></td><td>1</td></tr><tr><th scope="row">cos</th><td>1</td><td><span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>2</span></span></td><td><span class="fr"><span><span class="rt">√<span class="ov">2</span></span></span><span>2</span></span></td><td><span class="fr"><span>1</span><span>2</span></span></td><td>0</td></tr><tr><th scope="row">tan</th><td>0</td><td><span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>3</span></span></td><td>1</td><td><span class="rt">√<span class="ov">3</span></span></td><td>∥</td></tr><tr><th scope="row">cot</th><td>∥</td><td><span class="rt">√<span class="ov">3</span></span></td><td>1</td><td><span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>3</span></span></td><td>0</td></tr></table></div><p>Dấu ∥ nghĩa là không xác định.</p><div class="hoi"><p><b>Hỏi nhanh.</b> Góc α tù. Số nào dương?</p><div class="da"><button type="button">cos α</button><button type="button">tan α</button><button type="button">sin α · cos α</button><button type="button">sin α − cos α</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly2"><h3>3. Hai góc bù nhau, phụ nhau</h3><p>Hai góc bù nhau (tổng 180°): <b>sin bằng nhau</b>, còn côsin, tang, côtang đối nhau.</p><ul><li>sin(180° − α) = sin α</li><li>cos(180° − α) = −cos α</li><li>tan(180° − α) = −tan α</li><li>cot(180° − α) = −cot α</li></ul><p>Nhờ vậy tính được góc tù: cos 120° = −cos 60° = <span class="lien">−<span class="fr"><span>1</span><span>2</span></span></span>, sin 135° = sin 45° = <span class="fr"><span><span class="rt">√<span class="ov">2</span></span></span><span>2</span></span>.</p><p>Hai góc phụ nhau (tổng 90°): sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia.</p><div class="hoi"><p><b>Hỏi nhanh.</b> tan 150° bằng</p><div class="da"><button type="button"><span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>3</span></span></button><button type="button">−<span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>3</span></span></button><button type="button">−<span class="rt">√<span class="ov">3</span></span></button><button type="button"><span class="rt">√<span class="ov">3</span></span></button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly3"><h3>4. Hệ thức giữa các giá trị lượng giác</h3><ul><li>sin²α + cos²α = 1</li><li>tan α = <span class="fr"><span>sin α</span><span>cos α</span></span>, cot α = <span class="fr"><span>cos α</span><span>sin α</span></span>, tan α · cot α = 1</li><li>1 + tan²α = <span class="fr"><span>1</span><span>cos²α</span></span>, 1 + cot²α = <span class="fr"><span>1</span><span>sin²α</span></span></li></ul><p>Ví dụ: α tù và sin α = <span class="fr"><span>5</span><span>13</span></span>. Ta có cos²α = 1 − <span class="fr"><span>25</span><span>169</span></span> = <span class="fr"><span>144</span><span>169</span></span>. Vì α tù nên cos α = <span class="lien">−<span class="fr"><span>12</span><span>13</span></span></span>, tan α = <span class="lien">−<span class="fr"><span>5</span><span>12</span></span></span>.</p><div class="sai"><b>Hay sai:</b> Lấy căn xong quên xét dấu. α tù thì cos α phải mang dấu trừ.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Góc α tù có sin α = 0,6. cos α bằng</p><div class="da"><button type="button">0,8</button><button type="button">−0,8</button><button type="button">0,4</button><button type="button">−0,4</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly4"><h3>5. Nhớ nhanh trước khi kiểm tra</h3><table class="nho"><tr><th scope="row"><i>M</i> trên nửa đường tròn</th><td>(cos α; sin α)</td></tr><tr><th scope="row">Góc bù</th><td>sin bằng, ba cái kia đối nhau</td></tr><tr><th scope="row">Góc tù</th><td>Chỉ sin dương</td></tr><tr><th scope="row">Hệ thức gốc</th><td>sin²α + cos²α = 1</td></tr><tr><th scope="row">Biết tan α</th><td>Chia tử và mẫu cho cos α</td></tr></table></div><div class="tiep"><a class="nut" href="#mp">Tiếp: Mô phỏng</a></div></section>
+<section class="phan" id="mp"><h2>Mô phỏng</h2><p class="dan">Mỗi góc từ 0° đến 180° ứng với một điểm trên nửa đường tròn đơn vị: hoành độ là côsin, tung độ là sin.</p>
+<div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="Nửa đường tròn đơn vị với hai góc α và β"></svg><div class="dk">
+<label for="simA"><span>Góc α: <output id="oA"></output></span><input type="range" id="simA" min="0" max="180" step="5"></label>
+<label for="simX"><span>Góc β: <output id="oX"></output></span><input type="range" id="simX" min="0" max="180" step="5"></label>
+<p class="tinh" id="simT" aria-live="polite"></p>
+<div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div><div class="tiep"><a class="nut" href="#dg">Tiếp: Dạng bài</a></div></section>
+<section class="phan" id="dg" aria-label="Các dạng bài và cách giải">
+<div class="dg" id="dg0"><h2>Dạng 1. Giá trị đặc biệt, góc bù, xét dấu</h2><p class="mucdo">Nhận biết, thông hiểu</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề hỏi giá trị của góc đặc biệt, dấu, hoặc đẳng thức đúng sai.</p></div><div><h3>Cách giải</h3><ol><li>Góc tù: đổi về góc bù (180° trừ đi), sin giữ nguyên, ba giá trị kia thêm dấu trừ.</li><li>Tra bảng góc nhọn.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Tính sin 120°, cos 120°, tan 120°.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>120° bù với 60°.</li><li>sin 120° = sin 60° = <span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>2</span></span>.</li><li>cos 120° = −cos 60° = <span class="lien">−<span class="fr"><span>1</span><span>2</span></span></span>; tan 120° = −tan 60° = −<span class="rt">√<span class="ov">3</span></span>.</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Thêm dấu trừ cho cả sin của góc tù.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg1">Tiếp: Dạng 2</a></div></div>
+<div class="dg" id="dg1"><h2>Dạng 2. Biết một giá trị, tính các giá trị còn lại</h2><p class="mucdo">Thông hiểu, vận dụng</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Đề cho sin α, cos α hoặc tan α cùng khoảng của góc.</p></div><div><h3>Cách giải</h3><ol><li>Cho sin hoặc côsin: dùng sin²α + cos²α = 1, xét góc nhọn hay tù để chọn dấu.</li><li>Cho tan α và biểu thức bậc nhất theo sin, côsin: chia cả tử và mẫu cho cos α.</li><li>Biểu thức chỉ có sin²α, cos²α: thay cos²α = 1 − sin²α, không cần xét dấu.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Cho tan α = 2. Tính <i>P</i> = <span class="fr"><span>3sin α − cos α</span><span>sin α + 2cos α</span></span>.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>tan α xác định nên cos α ≠ 0. Chia cả tử và mẫu cho cos α: <i>P</i> = <span class="fr"><span>3tan α − 1</span><span>tan α + 2</span></span>.</li><li>Thay tan α = 2: <i>P</i> = <span class="fr"><span>6 − 1</span><span>2 + 2</span></span> = <span class="fr"><span>5</span><span>4</span></span>.</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Từ tan α = 2 suy ra sin α = 2, cos α = 1. Sin không thể lớn hơn 1.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg0">Dạng 1</a><a class="nut phu" href="#dg2">Tiếp: Dạng 3</a></div></div>
+<div class="dg" id="dg2"><h2>Dạng 3. Tính giá trị biểu thức chứa góc đặc biệt</h2><p class="mucdo">Thông hiểu</p><div class="ruot">
+<div><h3>Nhận ra dạng này</h3><p>Biểu thức có nhiều góc đặc biệt, có cả bình phương.</p></div><div><h3>Cách giải</h3><ol><li>Đổi góc tù về góc nhọn.</li><li>Thay số, tính bình phương trước. cos²135° là (cos 135°)² nên không âm.</li><li>Có góc lạ như 20°, 70°, 160°: ghép cặp bù hoặc phụ.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Tính <i>P</i>&nbsp;=&nbsp;4cos²150° − 2sin 30° + tan 45°.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>cos 150° = −<span class="fr"><span><span class="rt">√<span class="ov">3</span></span></span><span>2</span></span> nên cos²150° = <span class="fr"><span>3</span><span>4</span></span>.</li><li><i>P</i>&nbsp;=&nbsp;4 · <span class="fr"><span>3</span><span>4</span></span> − 2 · <span class="fr"><span>1</span><span>2</span></span> + 1 = 3 − 1 + 1 = 3.</li></ol></div>
+<div class="sai" style="margin:0"><b>Hay sai:</b> Viết cos²135° = <span class="lien">−<span class="fr"><span>1</span><span>2</span></span></span>. Bình phương thì không âm.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
+<div class="tiep"><a class="nut phu" href="#dg1">Dạng 2</a><a class="nut phu" href="#tu">Tiếp: Tự luyện cả bài</a></div></div></section>
+<section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
+<nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-4.html"><span>Bài trước</span>Bài 4. Hệ bất phương trình bậc nhất hai ẩn</a><a href="bai-6.html"><span>Bài tiếp theo</span>Bài 6. Hệ thức lượng trong tam giác</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 10</a></nav></section>
+</main></div>
+<script>const HOC={"mon":"toan","lop":10,"bai":5,"kho":["../../mon/toan.js?v=271d13fb","../../lop/10.js?v=0a20c09a"],"hoi":[{"d":2,"g":"sin α = 0,8, cos α = −0,6 nên tan α = 0,8 : (−0,6) = −4/3. Hoành độ âm nên α là góc tù."},{"d":3,"g":"sin α > 0 và cos α \u003c 0 nên sin α − cos α > 0."},{"d":1,"g":"150° bù với 30° nên tan 150° = −tan 30° = −√3/3."},{"d":1,"g":"cos²α = 1 − 0,36 = 0,64 và cos α \u003c 0 nên cos α = −0,8."}],"dang":[["k10-5-val","k10-5-supp","k10-5-sign","k10i-5-unit","ds10-5-nb-trig","ds10i-5-ident"],["k10-5-given","k10-5-tan","ds10-5-trig","t10i-5-sc","h10-5-bp"],["k10-5-expr","t10-5-expr"]],"tenDang":["Giá trị đặc biệt, góc bù, xét dấu","Biết một giá trị, tính các giá trị còn lại","Tính giá trị biểu thức chứa góc đặc biệt"],"tu":{"so":8,"nlc":5,"ds":1,"tln":2},"giai":{"k10-5-val":["*"],"k10-5-supp":["*"],"k10-5-sign":["Góc tù ứng với điểm M có hoành độ âm, tung độ dương.","*"],"k10i-5-unit":["*"],"k10-5-given":["*"],"k10-5-tan":["*"],"t10i-5-sc":["*"],"k10-5-expr":["*"],"t10-5-expr":["*"]},"rieng":true};
+function qzNum(s){
+  if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
+  if(!t)return NaN;
+  if(/^-?\d+\/\d+$/.test(t)){const [a,b]=t.split('/').map(Number);return b?a/b:NaN}
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');   /* 1.500 ⇒ 1500 khi có dấu chấm ngăn cách hàng nghìn */
+  t=t.replace(',','.');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?Number(t):NaN;
+}
+function optClass(opts){
+  if(opts.some(o=>o.indexOf('class="fr"')>=0))return 'c2';
+  const m=Math.max(...opts.map(o=>strip(o).length));
+  return m<=12?'c4':m<=34?'c2':'c1';
+}
+function prettyMath(h){
+  const hat=x=>{const t=x.replace(/<[^>]+>/g,'');return `<span class="hw ${t.length>1?'hn':'h1'}"><i>${t}</i></span>`;};
+  return h
+    .replace(/∠\s*(<i>[^<]*<\/i>|[A-Za-z]{1,3})/g,(m,x)=>hat(x))
+    .replace(/(\s)\/\/(\s)/g,'$1∥$2')
+    /* dấu trừ đứng ngay trước phân số: tách ra một chút cho dễ nhìn */
+    .replace(/−<span class="fr">/g,'−<span class="fr ng">');
+}
+/* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
+   Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
+function buocGiai(q,G){
+  if(q.giai||!G)return q.giai;
+  if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
+  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
+}
+function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 10: bù những dạng SGK có mà ngân hàng chưa có câu chấm máy, và lời giải có số liệu cho vài dạng của ngân hàng.
+   Không đăng kí vào ngân hàng chung (core.js) để đề, phiếu theo mã cũ không đổi. Chạy sau khi tải mon/toan.js, lop/10.js.
+   Kiểm tra: node tools/kiem-tra-hoc.js */
+{
+const X=I('x'),Y=I('y'),am=MINUS,X2=X+sup(2),ng=n=>n<0?`(${sg(n)})`:sg(n),dau=n=>n<0?'−':'+',Ab=Math.abs,ucln=(a,b)=>b?ucln(b,a%b):Ab(a),v_=s=>vc(I(s)),P_=(t,[a,b])=>`${I(t)}(${sg(a)}; ${sg(b)})`,to=([a,b])=>`(${sg(a)}; ${sg(b)})`;
+const nx=(s,n)=>n?`(${tru(s,n)})`:s;
+/* ax + by, bỏ hạng tử bằng 0 và hệ số 1 */
+const hs=(n,s)=>(n<0?'−':'')+(Ab(n)===1?'':Ab(n))+s,axby=(a,b,p=X,q=Y)=>a?hs(a,p)+(b?` ${dau(b)} ${hs(Ab(b),q)}`:''):hs(b,q),duong=(a,b,c)=>axby(a,b)+(c?` ${dau(c)} ${Ab(c)}`:'')+' = 0',tru=(s,n)=>n?`${s} ${dau(-n)} ${Ab(n)}`:s;
+const them=(kind,id,l,lv,gen)=>{T[kind][id]={id,g:10,hk:l<15?1:2,ch:[2,4,6,11,14,18,22,25,27].findIndex(n=>l<=n)+1,les:[l],lv,hoc:true,gen}};
+const themGiai=(kind,id,f)=>{const t=T[kind][id],g=t.gen;t.themGiai=true;t.gen=r=>{const q=g(r);q.giai=f(q);return q}};
+const diem=(r,m=6)=>[r.int(-m,m),r.int(-m,m)],vt=(A,B)=>[B[0]-A[0],B[1]-A[1]],gon=([a,b])=>{const g=ucln(a,b)||1,s=a<0||(!a&&b<0)?-1:1;return[s*a/g,s*b/g]};
+
+/* ---- Bài 1 ---- */
+const DK=['điều kiện đủ nhưng không phải điều kiện cần','điều kiện cần nhưng không phải điều kiện đủ','điều kiện cần và đủ','không phải điều kiện cần, cũng không phải điều kiện đủ'];
+them('nlc','h10-1-candu',1,'TH',r=>{const a=r.int(2,9),b=a+r.int(1,5),k=r.pick([[6,3],[6,2],[4,2],[9,3],[10,5],[12,4],[15,5],[8,4]]),n=I('n'),A=I('a'),B=I('b'),TG='Tứ giác '+I('ABCD');
+  const L=[
+    [`${X} = ${a}`,`${X2} = ${a*a}`,0,`${X} = ${a} thì ${X2} = ${a*a}: đúng.`,`${X2} = ${a*a} thì ${X} có thể bằng −${a}: sai.`],
+    [`${n} chia hết cho ${k[0]}`,`${n} chia hết cho ${k[1]}`,0,`${n} chia hết cho ${k[0]} thì chia hết cho ${k[1]}: đúng.`,`${n} = ${k[1]} chia hết cho ${k[1]} nhưng không chia hết cho ${k[0]}: sai.`],
+    [`${X} > ${b}`,`${X} > ${a}`,0,`${X} > ${b} mà ${b} > ${a} nên ${X} > ${a}: đúng.`,`${X} = ${b} lớn hơn ${a} nhưng không lớn hơn ${b}: sai.`],
+    [`${TG} là hình thoi`,`${TG} có hai đường chéo vuông góc`,0,'Hình thoi có hai đường chéo vuông góc: đúng.','Có tứ giác hai đường chéo vuông góc nhưng không cắt nhau tại trung điểm mỗi đường nên không là hình thoi: sai.'],
+    [`${TG} là hình chữ nhật`,`${TG} có hai đường chéo bằng nhau`,0,'Hình chữ nhật có hai đường chéo bằng nhau: đúng.','Hình thang cân có hai đường chéo bằng nhau nhưng nói chung không là hình chữ nhật: sai.'],
+    [`${A} = 0`,`${A}${B} = 0`,0,`${A} = 0 thì ${A}${B} = 0: đúng.`,`${A}${B} = 0 thì có thể ${B} = 0 còn ${A} khác 0: sai.`],
+    [`Tam giác ${I('ABC')} có hai góc bằng 60°`,`Tam giác ${I('ABC')} là tam giác đều`,2,'Hai góc bằng 60° thì góc còn lại cũng bằng 60°, tam giác đều: đúng.','Tam giác đều thì mọi góc bằng 60°: đúng.'],
+    [`${n} chia hết cho 2 và cho 3`,`${n} chia hết cho 6`,2,`2 và 3 nguyên tố cùng nhau nên ${n} chia hết cho 6: đúng.`,`${n} chia hết cho 6 thì chia hết cho cả 2 và 3: đúng.`],
+    [`${A} > ${B}`,`${A}${sup(2)} > ${B}${sup(2)}`,3,`${A} = 1, ${B} = −${a}: ${A} > ${B} nhưng 1 < ${a*a}, sai.`,`${A} = −${a}, ${B} = 1: ${a*a} > 1 nhưng ${A} < ${B}, sai.`]];
+  let [p,q,t,w1,w2]=r.pick(L);if(t===0&&r.chance(.45)){[p,q]=[q,p];[w1,w2]=[w2,w1];t=1}
+  return mkTxt(r,{stem:`Xét hai mệnh đề ${I('P')}: “${p}” và ${I('Q')}: “${q}”. Khi đó ${I('P')} là`,correct:DK[t]+` để có ${I('Q')}`,wrongs:DK.filter((_,i)=>i!==t).map(s=>s+` để có ${I('Q')}`),sol:DK[t]+'.',
+    giai:[`Xét P ⇒ Q. ${w1}`,`Xét Q ⇒ P. ${w2}`,`P ⇒ Q đúng thì P là điều kiện đủ, Q ⇒ P đúng thì P là điều kiện cần. Vậy P là ${DK[t]} để có Q.`],chk:()=>true})});
+
+/* ---- Bài 5 ---- */
+them('tln','h10-5-bp',5,'TH',r=>{for(;;){const [m,n]=r.pick([[1,2],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[1,4]]),a=r.nz(-5,6),b=r.nz(-5,6),k=r.chance(.5),v=(a*m*m+b*(n*n-m*m))/(n*n);if(a===b||Math.abs(v*100-Math.round(v*100))>1e-9)continue;
+  const s=sup(2),al='α',[f1,f2]=k?['sin','cos']:['cos','sin'],bt=`${a===1?'':a===-1?'−':sg(a)}${f1}${s}${al} ${dau(b)} ${Ab(b)===1?'':Ab(b)}${f2}${s}${al}`;
+  return{kind:'tln',stem:`Cho góc ${al} thoả mãn ${f1} ${al} = ${fr(m,n)}. Tính ${I('P')} = ${bt}.`,ans:v,unit:'',sol:`P = ${fmt(v)}.`,
+    giai:[`${f1}²${al} = ${fr(m*m,n*n)}.`,`sin²${al} + cos²${al} = 1 nên ${f2}²${al} = 1 − ${fr(m*m,n*n)} = ${fr(n*n-m*m,n*n)}. Không cần biết góc nhọn hay tù.`,`P = ${sg(a)} · ${fr(m*m,n*n)} ${dau(b)} ${Ab(b)} · ${fr(n*n-m*m,n*n)} = ${qh(Q(a*m*m+b*(n*n-m*m),n*n))}${Number.isInteger(v)?'':` = ${fmt(v)}`}.`],chk:()=>true}}});
+
+/* ---- Bài 6 ---- */
+them('tln','h10-6-thap',6,'VD',r=>{const d=r.int(4,16)*5,a=r.int(25,40),b=a+r.int(10,30),S=g=>Math.sin(g*Math.PI/180),bc=d*S(a)/S(b-a),h=bc*S(b);if(Ab(h*10-Math.floor(h*10)-.5)<.06||h>150)return T.tln['h10-6-thap'].gen(r);
+  return{kind:'tln',stem:`Từ hai điểm ${I('A')}, ${I('B')} trên mặt đất cách nhau ${d} m, người ta nhìn đỉnh ${I('C')} của một toà tháp dưới các góc ${a}° và ${b}° so với mặt đất. Biết ${I('A')}, ${I('B')} và chân tháp ${I('D')} thẳng hàng, ${I('B')} nằm giữa ${I('A')} và ${I('D')}. Tính chiều cao ${I('CD')} của tháp (đơn vị: m, làm tròn kết quả đến hàng phần mười).`,ans:Math.round(h*10)/10,unit:'m',sol:`CD ≈ ${fmt(Math.round(h*10)/10)} m.`,
+    giai:[`∠CBD = ${b}° là góc ngoài của tam giác ABC nên ∠ACB = ${b}° − ${a}° = ${b-a}°.`,`Định lí sin trong tam giác ABC: BC = ${fr(`AB · sin ${a}°`,`sin ${b-a}°`)} = ${fr(`${d} · sin ${a}°`,`sin ${b-a}°`)} ≈ ${fmt(Math.round(bc*100)/100)} (m).`,`Tam giác BCD vuông tại D: CD = BC · sin ${b}° ≈ ${fmt(Math.round(h*10)/10)} (m).`],chk:()=>true}});
+
+/* ---- Bài 8 ---- */
+them('tln','h10-8-luc',8,'TH',r=>{const F=r.int(4,30)*10,g=r.pick([60,90,120]),h=g===120?F:F*Math.sqrt(g===60?3:2);
+  return{kind:'tln',stem:`Hai lực cùng có độ lớn ${F} N, cùng tác dụng vào một vật và tạo với nhau góc ${g}°. Tính độ lớn của hợp lực (đơn vị: N${g===120?'':', làm tròn kết quả đến hàng đơn vị'}).`,ans:Math.round(h),unit:'N',sol:`${Math.round(h)} N.`,
+    giai:['Hai lực bằng nhau nên hình bình hành dựng trên hai lực là hình thoi, hợp lực là đường chéo xuất phát từ điểm đặt.',
+      g===90?`Góc ${g}° nên hình thoi là hình vuông cạnh ${F}. Đường chéo bằng ${F}${rt(2)} ≈ ${Math.round(h)}.`:g===60?`Đường chéo này gồm hai đường cao của hai tam giác đều cạnh ${F}: 2 · ${fr(`${F}${rt(3)}`,2)} = ${F}${rt(3)} ≈ ${Math.round(h)}.`:`Đường chéo chia góc 120° thành hai góc 60°, tạo thành hai tam giác đều cạnh ${F}. Đường chéo bằng ${F}.`,`Hợp lực có độ lớn ${g===120?'':'khoảng '}${Math.round(h)} N.`],chk:()=>true}});
+
+/* ---- Bài 10 ---- */
+them('tln','h10-10-truc',10,'TH',r=>{for(;;){const ox=r.chance(.5),m=r.int(-7,7),u=[r.nz(-3,3),r.nz(-3,3)],p=r.nz(-3,3),q=r.nz(-3,3);if(p===q||ucln(...u)!==1)continue;const M=ox?[m,0]:[0,m],A=[M[0]+p*u[0],M[1]+p*u[1]],B=[M[0]+q*u[0],M[1]+q*u[1]];if([...A,...B].some(z=>Ab(z)>12))continue;
+  const c=vt(A,B),t=ox?'x':'y';
+  return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho hai điểm ${P_('A',A)} và ${P_('B',B)}. Điểm ${I('M')} thuộc trục ${I(ox?'Ox':'Oy')} sao cho ba điểm ${I('A')}, ${I('B')}, ${I('M')} thẳng hàng. Tìm ${ox?'hoành độ':'tung độ'} của ${I('M')}.`,ans:m,unit:'',sol:`M${to(M)}.`,
+    giai:[`M thuộc ${ox?'Ox nên M(x; 0)':'Oy nên M(0; y)'}.`,`${v_('AB')} = ${to(c)}, ${v_('AM')} = ${ox?`(${tru('x',A[0])}; ${sg(-A[1])})`:`(${sg(-A[0])}; ${tru('y',A[1])})`}.`,
+      ox?`Cùng phương: ${sg(c[0])} · ${ng(-A[1])} − ${ng(c[1])} · (${tru('x',A[0])}) = 0.`:`Cùng phương: ${sg(c[0])} · (${tru('y',A[1])}) − ${ng(c[1])} · ${ng(-A[0])} = 0.`,`Giải ra ${t} = ${sg(m)}.`],chk:()=>true}}});
+
+/* ---- Bài 11 ---- */
+them('tln','h10-11-tructam',11,'VD',r=>{for(;;){const A=diem(r),B=diem(r),C=diem(r),bc=vt(B,C),ac=vt(A,C),D=bc[0]*ac[1]-bc[1]*ac[0];if(!D)continue;const c1=bc[0]*A[0]+bc[1]*A[1],c2=ac[0]*B[0]+ac[1]*B[1],x=(c1*ac[1]-c2*bc[1])/D,y=(bc[0]*c2-ac[0]*c1)/D;if(!Number.isInteger(x)||!Number.isInteger(y)||Ab(x)>12||Ab(y)>12||[A,B,C].some(p=>p[0]===x&&p[1]===y))continue;
+  return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho tam giác ${I('ABC')} có ${P_('A',A)}, ${P_('B',B)}, ${P_('C',C)}. Gọi ${I('H')}(${X}; ${Y}) là trực tâm của tam giác. Tính ${X} + ${Y}.`,ans:x+y,unit:'',sol:`H(${sg(x)}; ${sg(y)}).`,
+    giai:[`${v_('BC')} = ${to(bc)}, ${v_('AC')} = ${to(ac)}.`,`AH ⊥ BC: ${axby(bc[0],bc[1],nx('x',A[0]),nx('y',A[1]))} = 0, tức là ${axby(bc[0],bc[1],'x','y')} = ${sg(c1)}.`,`BH ⊥ AC: ${axby(ac[0],ac[1],nx('x',B[0]),nx('y',B[1]))} = 0, tức là ${axby(ac[0],ac[1],'x','y')} = ${sg(c2)}.`,`Giải hệ: x = ${sg(x)}, y = ${sg(y)}. Vậy x + y = ${sg(x+y)}.`],chk:()=>bc[0]*(x-A[0])+bc[1]*(y-A[1])===0&&ac[0]*(x-B[0])+ac[1]*(y-B[1])===0}}});
+
+/* ---- Bài 16 ---- */
+them('tln','h10-16-cong',16,'VD',r=>{for(;;){const w=r.int(4,30)*2,h=r.int(3,40),d=r.int(1,w/2-1),y=4*h*d*(w-d)/(w*w),a=w/2,x=a-d;if(Ab(y*10-Math.round(y*10))>1e-9||h/w<.4||h/w>1.6)continue;const nguoc=r.chance(.4);
+  return{kind:'tln',stem:nguoc?`Một chiếc cổng có dạng parabol, khoảng cách giữa hai chân cổng là ${w} m. Từ một điểm trên mặt đất, nằm giữa hai chân cổng và cách một chân cổng ${d} m, người ta đo được chiều cao thẳng đứng lên tới cổng là ${fmt(y)} m. Tính chiều cao của cổng (đơn vị: m).`:`Một chiếc cổng có dạng parabol, khoảng cách giữa hai chân cổng là ${w} m, chiều cao của cổng là ${h} m. Tại một điểm trên mặt đất, nằm giữa hai chân cổng và cách một chân cổng ${d} m, chiều cao thẳng đứng từ mặt đất lên tới cổng bằng bao nhiêu mét?`,ans:nguoc?h:y,unit:'m',sol:`${fmt(nguoc?h:y)} m.`,
+    giai:[`Chọn gốc O ở chân cổng này, trục Ox trên mặt đất. Parabol cắt Ox tại x = 0 và x = ${w} nên có dạng y = ax(x − ${w}).`,
+      nguoc?`Parabol đi qua (${d}; ${fmt(y)}): a · ${d} · (${d} − ${w}) = ${fmt(y)}, tức là −${d*(w-d)}a = ${fmt(y)}, a = −${qh(Q(4*h,w*w))}.`:`Đỉnh là (${a}; ${h}): a · ${a} · (−${a}) = ${h}, nên a = −${qh(Q(h,a*a))}.`,
+      nguoc?`Chiều cao của cổng là tung độ đỉnh, ứng với x = ${a}: ${qh(Q(h,a*a))} · ${a} · ${a} = ${h} (m).`:`Thay x = ${d}: y = −${qh(Q(h,a*a))} · ${d} · (${d} − ${w}) = ${fmt(y)} (m).`],chk:()=>Ab(h*(1-x*x/a/a)-y)<1e-9}}});
+
+/* ---- Bài 19 ---- */
+them('tln','h10-19-cao',19,'TH',r=>{for(;;){const A=diem(r),B=diem(r),C=diem(r),bc=vt(B,C),n=gon(bc),ab=vt(A,B);if(!bc[0]||!bc[1]||bc[0]*ab[1]===bc[1]*ab[0])continue;const k=r.nz(-3,3),D=[A[0]-k*n[1],A[1]+k*n[0]];if(D.some(z=>Ab(z)>14))continue;const c=-(n[0]*A[0]+n[1]*A[1]),h=r.chance(.5);
+  return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho tam giác ${I('ABC')} có ${P_('A',A)}, ${P_('B',B)}, ${P_('C',C)}. Đường cao kẻ từ ${I('A')} đi qua điểm ${I('D')}(${h?`${I('m')}; ${sg(D[1])}`:`${sg(D[0])}; ${I('m')}`}). Tìm ${I('m')}.`,ans:D[h?0:1],unit:'',sol:`m = ${sg(D[h?0:1])}.`,
+    giai:[`Đường cao kẻ từ A vuông góc với BC nên có vectơ pháp tuyến ${v_('BC')} = ${to(bc)}${n[0]!==bc[0]?`, chọn (${sg(n[0])}; ${sg(n[1])})`:''}.`,`Phương trình: ${axby(n[0],n[1],nx('x',A[0]),nx('y',A[1]))} = 0, tức là ${duong(n[0],n[1],c).replace(/<\/?i>/g,'')}.`,`Thay ${h?`y = ${sg(D[1])}`:`x = ${sg(D[0])}`} vào phương trình, được ${h?'x':'y'} = ${sg(D[h?0:1])}. Vậy m = ${sg(D[h?0:1])}.`],chk:()=>n[0]*D[0]+n[1]*D[1]+c===0}}});
+
+/* ---- Bài 20 ---- */
+them('tln','h10-20-cach',20,'TH',r=>{const [a,b,n]=r.pick([[3,4,5],[4,3,5],[3,-4,5],[4,-3,5],[6,8,10],[8,-6,10]]),c=r.nz(-9,9);let e;do e=r.nz(-15,15);while(e===c);const k=r.pick([1,1,2,-1,3]),d=Ab(c-e)/n;
+  return{kind:'tln',stem:`Tính khoảng cách giữa hai đường thẳng song song ${I('d')}${sub(1)}: ${duong(a,b,c)} và ${I('d')}${sub(2)}: ${duong(k*a,k*b,k*e)}.`,ans:d,unit:'',sol:`${fmt(d)}.`,
+    giai:[...(k===1?[]:[`Chia hai vế phương trình của d₂ cho ${sg(k)} để hai phương trình có cùng hệ số của x, y: ${duong(a,b,e).replace(/<\/?i>/g,'')}.`]),`Lấy M thuộc d₁. Khi đó ${axby(a,b,'x','y')} = ${sg(-c)}, với (x; y) là toạ độ của M.`,`d(M, d₂) = ${fr(`|${sg(-c)} ${dau(e)} ${Ab(e)}|`,rt(`${a*a} + ${b*b}`))} = ${fr(Ab(c-e),n)}${Number.isInteger(d)||Ab(c-e)%n===0?` = ${fmt(d)}`:` = ${fmt(d)}`}. Đó là khoảng cách giữa hai đường thẳng.`],chk:()=>true}});
+
+/* ---- Bài 21 ---- */
+them('tln','h10-21-dk',21,'TH',r=>{for(;;){const c=diem(r,5),u=[r.int(-5,5),r.int(-5,5)];if(!u[0]&&!u[1])continue;const A=[c[0]-u[0],c[1]-u[1]],B=[c[0]+u[0],c[1]+u[1]],m=u[0]**2+u[1]**2;
+  return{kind:'tln',stem:`Trong mặt phẳng toạ độ ${I('Oxy')}, cho hai điểm ${P_('A',A)} và ${P_('B',B)}. Đường tròn đường kính ${I('AB')} có phương trình (${X} ${am} ${I('a')})${sup(2)} + (${Y} ${am} ${I('b')})${sup(2)} = ${I('m')}. Tính ${I('a')} + ${I('b')} + ${I('m')}.`,ans:c[0]+c[1]+m,unit:'',sol:`Tâm ${to(c)}, R² = ${m}.`,
+    giai:[`Tâm I là trung điểm AB: I( ${fr(`${sg(A[0])} ${dau(B[0])} ${Ab(B[0])}`,2)}; ${fr(`${sg(A[1])} ${dau(B[1])} ${Ab(B[1])}`,2)} ) = ${to(c)}. Vậy a = ${sg(c[0])}, b = ${sg(c[1])}.`,`Bán kính bằng IA (một nửa AB): m = IA² = ${ng(-u[0])}² + ${ng(-u[1])}² = ${m}.`,`a + b + m = ${sg(c[0])} + ${ng(c[1])} + ${m} = ${sg(c[0]+c[1]+m)}.`],chk:()=>true}}});
+
+/* ---- Bài 23: lập số ---- */
+/* đếm số có k chữ số lấy từ ds: khac = các chữ số khác nhau; dk: '', 'chan', 'le', 'nam', 'lon' (chữ số đầu từ h trở lên). Trả [các bước, kết quả] */
+const demSo=(ds,k,khac,dk,h)=>{const n=ds.length,co0=ds[0]===0?1:0,H=['nghìn','trăm','chục','đơn vị'].slice(4-k),nhan=L=>(L.length>1?L.join(' · ')+' = ':'')+fmt(L.reduce((a,b)=>a*b,1)),tich=L=>L.reduce((a,b)=>a*b,1);
+  const cu=[...(co0?['chữ số đầu khác 0']:[]),khac?'các chữ số khác nhau':'các chữ số được lặp lại'].join(', ');
+  if(!dk||dk==='lon'){const F=dk?ds.filter(d=>d>=h).length:n-co0,L=[F];for(let i=1;i<k;i++)L.push(khac?n-i:n);
+    const t=tich(L)-(dk&&!khac&&ds.includes(h)&&co0?1:0);
+    return[[`Có ${n} chữ số để chọn, ${cu}.`,...H.map((t,i)=>`Hàng ${t}: ${L[i]} cách${i===0?(dk?` (chữ số từ ${h} trở lên)`:co0?' (khác 0)':''):khac?` (khác ${i===1?'chữ số':'các chữ số'} đã chọn)`:''}.`),`Theo quy tắc nhân: ${nhan(L)} số.${t!==tich(L)?` Trong đó có số ${fmt(h*10**(k-1))} không lớn hơn ${fmt(h*10**(k-1))} nên bỏ đi, còn ${fmt(t)} số.`:''}`],t]}
+  const E=ds.filter(d=>dk==='chan'?d%2===0:dk==='le'?d%2===1:d%5===0),ten={chan:'số chẵn',le:'số lẻ',nam:'chia hết cho 5'}[dk],mo=`Điều kiện “${ten}” nằm ở hàng đơn vị: chọn từ ${E.join('; ')}. ${cu[0].toUpperCase()+cu.slice(1)}.`;
+  const con=(dv0)=>{const L=[];for(let i=0;i<k-1;i++)L.push(khac?(dv0||!co0?n-1-i:i===0?n-2:n-1-i):i===0?n-co0:n);return L},ta=L=>H.slice(0,k-1).map((t,i)=>`hàng ${t} ${L[i]} cách`).join(', ');
+  if(khac&&co0&&E.includes(0)){const L1=con(true),E2=E.length-1,L2=con(false);return[[mo,`Hàng đơn vị là 0: ${ta(L1)}. Có ${nhan(L1)} số.`,...(E2?[`Hàng đơn vị khác 0: ${E2} cách; ${ta(L2)} (chữ số đầu khác 0 và khác hàng đơn vị). Có ${nhan([E2,...L2])} số.`,`Tổng: ${fmt(tich(L1))} + ${fmt(E2*tich(L2))} = ${fmt(tich(L1)+E2*tich(L2))} số.`]:[])],tich(L1)+E2*tich(L2)]}
+  const L=con(false);return[[mo,`Hàng đơn vị: ${E.length} cách. Sau đó ${ta(L)}.`,`Theo quy tắc nhân: ${nhan([E.length,...L])} số.`],E.length*tich(L)]};
+const loiSo=q=>{const s=q.stem.replace(/<[^>]+>/g,''),m=s.match(/\{([\d; ]+)\}/),ds=m?m[1].split('; ').map(Number):[0,1,2,3,4,5,6,7,8,9],k=+s.match(/(\d) chữ số/)[1],l=s.match(/lớn hơn ([\d ]+)/),h=l?+l[1].trim()[0]:0;
+  const [g,t]=demSo(ds,k,/khác nhau/.test(s),l?'lon':/số chẵn/.test(s)?'chan':/số lẻ/.test(s)?'le':/hết cho 5/.test(s)?'nam':'',h),d=q.kind==='tln'?q.ans:+String(q.opts[q.ans]).replace(/<[^>]+>|\s/g,'');
+  if(t!==d)throw new Error(`demSo lệch: ${s} ${t} ≠ ${d}`);return g};
+themGiai('nlc','k10-23-num',loiSo);themGiai('nlc','k10j-23-digits',loiSo);themGiai('tln','t10-23-num',loiSo);
+
+/* ---- Bài 24 ---- */
+them('tln','h10-24-canh',24,'VD',r=>{const n=r.int(4,7),k=r.chance(.5),g=fact10(n-1),v=k?2*g:fact10(n)-2*g,[p,q]=r.pick([['An','Bình'],['Mai','Lan'],['Hùng','Dũng'],['Nam','Hoa']]);
+  return{kind:'tln',stem:`Có bao nhiêu cách xếp ${n} bạn, trong đó có ${p} và ${q}, thành một hàng ngang sao cho ${p} và ${q} ${k?'':'không '}đứng cạnh nhau?`,ans:v,unit:'',sol:`${v} cách.`,
+    giai:[`${k?'':'Đếm phần bù: tính số cách để hai bạn đứng cạnh nhau. '}Coi ${p} và ${q} là một khối, cùng ${n-2} bạn còn lại là ${n-1} vị trí: ${n-1}! = ${g} cách.`,`Trong khối, hai bạn đổi chỗ được: 2 cách. Có 2 · ${g} = ${2*g} cách đứng cạnh nhau.`,...(k?[]:[`Tất cả có ${n}! = ${fact10(n)} cách xếp. Số cách không đứng cạnh nhau: ${fact10(n)} − ${2*g} = ${v}.`])],chk:()=>true}});
+
+/* ---- Bài 26 ---- */
+them('tln','h10-26-the',26,'TH',r=>{const N=r.pick([20,25,50]),[a,b]=r.pick([[2,3],[2,5],[3,4],[3,5],[4,6],[4,5],[2,7],[3,7]]),L=a*b/ucln(a,b),A=Math.floor(N/a),B=Math.floor(N/b),C=Math.floor(N/L),va=r.chance(.35)&&C>0,v=(va?C:A+B-C)/N;
+  return{kind:'tln',stem:`Một hộp có ${N} tấm thẻ cùng loại được đánh số từ 1 đến ${N}. Rút ngẫu nhiên một tấm thẻ. Tính xác suất để số ghi trên thẻ chia hết cho ${va?`cả ${a} và ${b}`:`${a} hoặc chia hết cho ${b}`}.`,ans:v,unit:'',sol:`${fmt(v)}.`,
+    giai:va?[`Không gian mẫu có ${N} phần tử.`,`Chia hết cho cả ${a} và ${b} tức là chia hết cho ${L}: ${Array.from({length:C},(_,i)=>L*(i+1)).join('; ')}, có ${C} số.`,`Xác suất: ${C} : ${N} = ${fmt(v)}.`]
+      :[`Không gian mẫu có ${N} phần tử.`,`Chia hết cho ${a}: ${A} số. Chia hết cho ${b}: ${B} số.`,C?`Chia hết cho cả hai (chia hết cho ${L}): ${C} số, bị đếm hai lần nên trừ đi: ${A} + ${B} − ${C} = ${A+B-C}.`:`Không có số nào chia hết cho cả hai: ${A} + ${B} = ${A+B}.`,`Xác suất: ${A+B-C} : ${N} = ${fmt(v)}.`],chk:()=>true}});
+
+/* ---- Bài 27: hai con xúc xắc, kể kết quả thuận lợi thay vì chỉ ghi tổng số ---- */
+const keXucXac=q=>{const e=q.stem.match(/biến cố "([^"]+)"/)[1],D=DICE2.find(d=>e.startsWith(d[0])),s=D[2]?+e.slice(D[0].length).match(/\d+/)[0]:0,M=[1,2,3,4,5,6],n=M.flatMap(a=>M.filter(b=>D[1](a,b,s))).length,p=Q(n,36);
+  return['Gieo hai lần thì n(Ω) = 6 · 6 = 36.',keCap(M,M,(a,b)=>D[1](a,b,s),'Lần gieo thứ nhất'),`P(A) = ${fr(n,36)}${q.kind==='tln'?` ${Ab(n/36-q.ans)<1e-9?'=':'≈'} ${fmt(q.ans)}`:p[1]===36?'':` = ${qh(p)}`}.`]};
+themGiai('nlc','k10-27-dice',keXucXac);themGiai('tln','t10-27-dice',keXucXac);
+}
+}
+/* Trang bài học: câu hỏi nhanh, mô phỏng, luyện từng dạng, tự luyện chấm ngay.
+   Ngân hàng câu hỏi (mon/toan.js, lop/<lớp>.js) chỉ tải khi học sinh tới phần cần dùng.
+   Hàm chấm số, xếp phương án, viết kí hiệu lấy thẳng từ online.js, ui.js lúc dựng trang (tools/ghep-hoc.js). */
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KHOA=`${HOC.mon}-${HOC.lop}-${HOC.bai}`,LV={NB:0,TH:1,VD:2,VDC:3};
+/* ---- tiến độ: chỉ lưu trên máy học sinh ---- */
+let TD={};try{TD=(JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{})[KHOA]||{}}catch(e){}
+TD.ly=TD.ly||{};TD.dang=TD.dang||{};
+const luu=()=>{try{const M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{};M[KHOA]=TD;localStorage.setItem('xdt-hoc',JSON.stringify(M))}catch(e){}veTD()};
+function veTD(){
+  const x={ly:HOC.hoi.every((_,i)=>TD.ly[i]),mp:!!TD.sim,dg:HOC.dang.every((_,i)=>TD.dang[i]),tu:(TD.best||0)>=8};
+  for(const k in x)$(`.buoc a[href="#${k}"]`)?.classList.toggle('xong',x[k]);
+  HOC.hoi.forEach((_,i)=>$(`.trong a[href="#ly${i}"]`).classList.toggle('xong',!!TD.ly[i]));
+  HOC.dang.forEach((_,i)=>{$(`.trong a[href="#dg${i}"]`).classList.toggle('xong',!!TD.dang[i]);const e=$(`#dg${i} .mucdo`);e.dataset.g=e.dataset.g||e.textContent;e.textContent=e.dataset.g+(TD.dang[i]?' · đã đạt':'')});
+}
+/* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18 */
+const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
+/* ---- tải ngân hàng câu hỏi ---- */
+let nap=null;
+const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
+const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).catch(e=>{nap=null;throw e});
+const LOI='<p class="sai">Chưa tải được câu hỏi. Em kiểm tra mạng rồi bấm lại nhé.</p>';
+const daGap=new Set();
+function sinh(kind,id){
+  const t=T[kind][id];let q;
+  for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
+  if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
+  daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
+  return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
+}
+const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
+/* ---- chấm: thang điểm câu đúng – sai như đề thi (1 ý 0,1; 2 ý 0,25; 3 ý 0,5; 4 ý 1) ---- */
+function cham(c){
+  if(c.kind==='nlc')return c.a===c.q.ans?1:0;
+  if(c.kind==='ds')return[0,.1,.25,.5,1][c.q.items.filter((x,i)=>c.a[i]===x.truth).length];
+  const v=qzNum(c.a),a=c.q.ans;if(!Number.isFinite(v))return 0;if(Math.abs(v-a)<1e-6*Math.max(1,Math.abs(a)))return 1;
+  /* câu có π phải làm tròn: thay π ≈ 3,14 hay bấm nút π đều được */
+  if(!HOC.pi||!HOC.pi.includes(c.id))return 0;const d=/hàng phần trăm/.test(c.q.stem)?.01:/hàng phần mười/.test(c.q.stem)?.1:1;return Math.abs(v-a*3.14/Math.PI)<=d*1.001?1:0;
+}
+const duLam=c=>c.kind==='ds'?c.q.items.every((_,i)=>c.a[i]!=null):c.a!=null&&String(c.a).trim()!=='';
+const donVi=q=>q.unit?(/^[A-Za-zÀ-ỹ]/.test(q.unit)?' ':'')+q.unit:'';
+/* lời giải trong ngân hàng viết ẩn x, y bằng chữ thường: cho nghiêng như trong đề */
+const ngh=h=>{let t='';return String(h).split(/(<[^>]+>)/).map(s=>{if(s[0]==='<'){t=s;return s}return t==='<i>'?s:s.replace(/(?<![\p{L}&])[xy](?!\p{L})/gu,'<i>$&</i>')}).join('')};
+function veCau(c,so){
+  const q=c.q,k=c.xong,d=k?cham(c):0,tt=k?(d===1?'Đúng':d>0?`Đúng ${q.items.filter((x,i)=>c.a[i]===x.truth).length}/4 ý`:duLam(c)?'Chưa đúng':'Bỏ trống'):'';
+  let h=`<div class="so">${so}<span>${tt}</span></div><div>${q.stem}</div>`;
+  if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
+  if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
+  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
+}
+let dem=0;
+function theCau(c,so,nut){   /* thẻ câu hỏi, tự vẽ lại khi trả lời */
+  c.ma='o'+(++dem);const el=document.createElement('section');el.className='cau';
+  const ve=()=>{el.innerHTML=veCau(c,so);el.classList.toggle('d',c.xong&&cham(c)===1);el.classList.toggle('s',c.xong&&cham(c)<1);const i=$('input',el);if(i&&c.a!=null)i.value=c.a;if(nut){const n=nut(c,ve),g=$('.giai',el);g?g.before(n):el.append(n)}};   /* nút đứng trên lời giải để bấm tiếp không phải tìm nút */
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||c.xong)return;
+    const giu=s=>{ve();$(s,el)?.focus({preventScroll:true})};
+    if(b.dataset.a){c.a=+b.dataset.a;giu(`[data-a="${b.dataset.a}"]`)}
+    else if(b.dataset.j){c.a[+b.dataset.j]=b.dataset.v==='1';giu(`[data-j="${b.dataset.j}"][data-v="${b.dataset.v}"]`)}
+    else if('dau' in b.dataset){const i=$('input',el);i.value=/^[-−]/.test(i.value)?i.value.slice(1):'-'+i.value;c.a=i.value;i.focus()}
+    el.dispatchEvent(new Event('tra-loi',{bubbles:true}))});
+  el.addEventListener('input',e=>{c.a=e.target.value;el.dispatchEvent(new Event('tra-loi',{bubbles:true}))});
+  c.ve=ve;ve();return el;
+}
+/* ---- câu hỏi nhanh trong phần lý thuyết ---- */
+$$('.hoi').forEach((h,i)=>h.addEventListener('click',e=>{const b=e.target.closest('.da button');if(!b)return;
+  const j=[...b.parentNode.children].indexOf(b),D=HOC.hoi[i],kq=$('.kq',h);
+  $$('.da button',h).forEach((x,k)=>x.className=k===j?(j===D.d?'dung':'lech'):'');
+  kq.innerHTML=j===D.d?`<b>Đúng.</b> ${D.g}`:'Chưa đúng, em đọc lại phần trên rồi chọn lại.';
+  if(j===D.d){TD.ly[i]=1;luu()}}));
+/* ---- bước giải ví dụ: mở từng bước ---- */
+$$('.vd').forEach(v=>{const L=$$('.bg li',v),b=$('.mo-buoc',v);let n=0;L.forEach(l=>l.hidden=true);b.parentNode.hidden=false;
+  b.onclick=()=>{L[n++].hidden=false;b.textContent=`Xem bước tiếp theo (${n}/${L.length})`;b.parentNode.hidden=n>=L.length}});
+/* ---- luyện từng dạng: đúng 2 câu liên tiếp là đạt ---- */
+HOC.dang.forEach((ids,i)=>{const box=$(`#dg${i} .luyen`),b=$(`#dg${i} .bat`);let lien=0,k=Math.floor(Math.random()*ids.length);
+  const moi=async()=>{try{await napKho()}catch(e){box.innerHTML=LOI;return}
+    const id=ids[k++%ids.length],c=sinh(loai(id),id);b.hidden=true;box.innerHTML='';
+    box.append(theCau(c,'Luyện dạng này',(c,ve)=>{const d=document.createElement('div');d.className='hang';
+      const n=document.createElement('button');n.type='button';n.className='nut'+(c.xong?' phu':'');n.textContent=c.xong?'Đổi câu mới':'Kiểm tra';
+      n.onclick=()=>{if(c.xong){moi();return}if(!duLam(c)){$('.nhac',d).textContent=c.kind==='ds'?'Em trả lời đủ bốn ý rồi bấm kiểm tra.':'Em trả lời rồi bấm kiểm tra.';return}c.xong=true;lien=cham(c)===1?lien+1:0;ve();if(lien>=2&&!TD.dang[i]){TD.dang[i]=1;luu()}};
+      d.append(n);const s=document.createElement('p');s.className='nhac';d.append(s);if(c.xong)s.textContent=lien>=2?'Em đã nắm được dạng này.':lien===1?'Đúng thêm một câu nữa là đạt dạng này.':'Xem lại cách giải rồi thử câu mới nhé.';return d}))};
+  b.onclick=()=>{dem1('hoc-luyen');moi()}});
+/* ---- tự luyện cả bài ---- */
+const TL=$('#tuBox');let DE=[];
+function chonDe(){
+  const cua=id=>HOC.dang.findIndex(d=>d.includes(id)),R=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]),dung=HOC.dang.map(()=>0),D=[];
+  for(const k of ['ds','tln','nlc']){const co=HOC.dang.flat().filter(id=>T[k][id]);let L=R(co);
+    for(let n=0;n<HOC.tu[k]&&co.length;n++){if(!L.length)L=R(co);   /* hết dạng thì lấy lại, số khác */
+      L.sort((p,q)=>dung[cua(p)]-dung[cua(q)]);const id=L.shift();dung[cua(id)]++;const c=sinh(k,id);c.cua=cua(id);D.push(c)}}   /* rải đều các dạng của bài */
+  const tt={nlc:0,ds:1,tln:2};return D.sort((p,q)=>tt[p.kind]-tt[q.kind]||LV[p.lv]-LV[q.lv]);
+}
+async function deMoi(ds){
+  try{await napKho()}catch(e){TL.innerHTML=LOI;$('#tuBat').hidden=false;return}
+  $('#tuBat').hidden=true;DE=ds||chonDe();veDe();
+}
+const oTu=$('.trong ol[data-cho=tu]'),dem2=$('#tuDem');
+function veDe(){
+  TL.innerHTML='<div id="tuDiem" role="status"></div>';DE.forEach((c,i)=>{const e=theCau(c,'Câu '+(i+1));e.id='cau'+i;TL.append(e)});
+  oTu.innerHTML=DE.map((_,i)=>`<li><a href="#cau${i}" aria-label="Câu ${i+1}"><b>${i+1}</b></a></li>`).join('');
+  const h=document.createElement('div');h.className='hang';h.id='tuNut';h.innerHTML='<button type="button" class="nut" id="nop">Nộp bài</button><button type="button" class="nut phu" id="lai">Đặt lại, đổi câu mới</button><p class="nhac" role="status"></p>';TL.append(h);
+  $('#nop').onclick=nop;$('#lai').onclick=()=>{dem1('hoc-doi-cau');deMoi()};demCau();hien('tu',dg,0);
+}
+let nhac=false;
+function demCau(){nhac=false;$('#tuNut .nhac').textContent='';dem2.innerHTML=`<span>Đã trả lời </span>${DE.filter(duLam).length}/${DE.length}<span> câu</span>`;$$('a',oTu).forEach((a,i)=>a.classList.toggle('lam',duLam(DE[i])))}
+TL.addEventListener('tra-loi',demCau);
+function nop(){
+  const thieu=DE.map((c,i)=>duLam(c)?0:i+1).filter(Boolean);
+  if(thieu.length&&!nhac){nhac=true;$('#tuNut .nhac').textContent=`Em chưa làm xong câu ${thieu.join(', ')}. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.`;return}
+  dem1('hoc-nop');DE.forEach(c=>{c.xong=true;c.ve()});const s=DE.reduce((t,c)=>t+cham(c),0),d=Math.round(s/DE.length*100)/10;
+  TD.best=Math.max(TD.best||0,d);TD.n=(TD.n||0)+1;luu();
+  const theo=HOC.dang.map((ids,i)=>{const L=DE.filter(c=>ids.includes(c.id));return{i,n:L.length,ok:L.filter(c=>cham(c)===1).length}}).filter(x=>x.n),yeu=theo.filter(x=>x.ok<x.n);
+  $('#tuDiem').innerHTML=`<div class="diem"><div class="to">${String(d).replace('.',',')}<small>/10</small></div><div><b>${d>=8?'Em nắm chắc bài này.':d>=5?'Gần được rồi, còn vài chỗ cần xem lại.':'Em nên học lại cách giải trước khi làm đề mới.'}</b><ul>${theo.map(x=>`<li><span>${HOC.tenDang[x.i]}</span><span>${x.ok}/${x.n} câu${x.ok<x.n?` · <a href="#dg${x.i}">học lại</a>`:''}</span></li>`).join('')}</ul></div></div>`;
+  $$('a',oTu).forEach((a,i)=>a.className=cham(DE[i])===1?'xong':'lech');dem2.innerHTML=`${DE.filter(c=>cham(c)===1).length}/${DE.length}<span> câu đúng</span>`;
+  $('#nop').hidden=true;$('#tuNut .nhac').textContent=`Điểm cao nhất của em ở bài này: ${String(TD.best).replace('.',',')}. Kết quả chỉ lưu trên máy này.`;$('#lai').className='nut';
+  if(yeu.length){const b=document.createElement('button');b.type='button';b.className='nut phu';b.id='laiSai';b.textContent='Chỉ làm lại dạng sai, số khác';b.onclick=()=>deMoi(DE.filter(c=>cham(c)<1).map(c=>Object.assign(sinh(c.kind,c.id),{cua:c.cua})));$('#lai').after(b)}
+  $('#tuDiem').append($('#tuNut'));hien('tu',dg,0);   /* điểm và nút làm tiếp ở đầu, lời giải từng câu ở dưới */
+}
+$('#tuBat').onclick=()=>deMoi();
+/* ---- mỗi lần chỉ hiện một phần (và một dạng); thanh trên, cột trái đứng yên; quay lại phần nào thì về đúng chỗ đang đọc ---- */
+const PH=$$('.phan').map(e=>e.id),CHO={},TEN={ly:'Trong phần này',dg:'Các dạng',tu:'Câu hỏi'};let ph='',dg=0;
+const noi=()=>ph==='dg'?'dg'+dg:ph,cuon=y=>scrollTo({top:y,behavior:'instant'});
+function hien(p,d=dg,y){
+  if(ph)CHO[noi()]=scrollY;ph=p;dg=d;
+  PH.forEach(k=>$('#'+k).hidden=k!==p);$$('.dg').forEach((e,i)=>e.hidden=i!==d);
+  $$('.buoc a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const co=TEN[p]&&(p!=='tu'||DE.length>0);$('.trong').hidden=!co;$('.trong h2').textContent=TEN[p]||'';$$('.trong ol').forEach(o=>o.hidden=o.dataset.cho!==p);dem2.hidden=p!=='tu';
+  cuon(y??CHO[noi()]??0);soi();try{history.replaceState(null,'','#'+noi())}catch(e){}
+}
+/* đánh dấu ý, dạng, câu đang xem ở cột trái */
+let khoa=null;
+function soi(){
+  const A=$$(`.trong ol[data-cho="${ph}"] a`);if(!A.length)return;let k=0;
+  if(ph==='dg')k=dg;else if(khoa!=null)k=khoa;
+  else{const y=(parseFloat(getComputedStyle($(A[0].getAttribute('href'))).scrollMarginTop)||0)+innerHeight*.2;A.forEach((a,i)=>{if($(a.getAttribute('href')).getBoundingClientRect().top<y)k=i})}
+  if(A[k].hasAttribute('aria-current'))return;
+  A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const B=$('.ben'),q=A[k].getBoundingClientRect(),w=B.getBoundingClientRect();if(w.height){if(q.bottom>w.bottom)B.scrollTop+=q.bottom-w.bottom+8;else if(q.top<w.top)B.scrollTop-=w.top-q.top+8}   /* màn thấp: mục đang xem luôn nằm trong cột trái */
+}
+addEventListener('scroll',soi,{passive:true});for(const t of ['wheel','touchmove','keydown'])addEventListener(t,()=>{khoa=null},{passive:true});
+function toi(h){
+  const m=/^#(ly|dg|cau)(\d+)$/.exec(h);khoa=null;
+  if(PH.includes(h.slice(1))){hien(h.slice(1));return true}
+  if(!m||!$(h))return false;
+  if(m[1]==='dg'){hien('dg',+m[2]);return true}
+  hien(m[1]==='ly'?'ly':'tu');khoa=+m[2];$(h).scrollIntoView({behavior:'instant'});soi();return true;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&toi(a.getAttribute('href')))e.preventDefault()});
+addEventListener('hashchange',()=>toi(location.hash));
+const nutBai=$('.mucnut'),mucBai=$('.muc'),dongMuc=v=>{mucBai.classList.toggle('mo-ra',v);nutBai.setAttribute('aria-expanded',v)};
+nutBai.onclick=()=>dongMuc(!mucBai.classList.contains('mo-ra'));
+document.addEventListener('click',e=>{if(!e.target.closest('.muc,.mucnut'))dongMuc(false)});addEventListener('keydown',e=>{if(e.key==='Escape')dongMuc(false)});
+addEventListener('sim-dat',()=>{if(!TD.sim){TD.sim=1;luu()}});
+veTD();try{history.scrollRestoration='manual'}catch(e){}
+if(!toi(location.hash))hien('ly',0,0);
+}
+/* Khung chung của các mô phỏng hai thanh kéo (#simA, #simX): vẽ lại, đánh dấu thử thách, báo xong bằng sự kiện sim-dat.
+   c: {a, x (giá trị đầu), chan(a,x) (sửa cho hợp lệ), ve(a,x) (trả {svg, chu}), oa, ox (cách viết số), tt [[câu, (a,x)=>đạt chưa]], dap [[a,x]] lời giải để thu-hoc.js bấm thử, moi() , keo(x,y,a) (chạm vào hình trả x)} */
+const moPhong=c=>{
+  const $=s=>document.querySelector(s),S=$('#sim'),tl=v=>v;let a=c.a,x=c.x,dung=false;const xong=new Set();
+  S.dataset.dap=JSON.stringify(c.dap);
+  S.innerHTML='<style>#sim .l{stroke:var(--line);stroke-width:1.2;fill:none}#sim .t{stroke:var(--muted);stroke-width:1.8;fill:none}#sim .c{stroke:var(--accent);stroke-width:3;fill:none}#sim .d{stroke:var(--ok);stroke-width:3;fill:none}#sim .p{stroke:var(--pen);stroke-width:3;fill:none}#sim text{fill:var(--muted);font-size:13px}#sim .n{fill:var(--ink);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--surface);stroke-width:5px}</style><g id="simV"></g>';
+  const ve=()=>{if(c.chan)[a,x]=c.chan(a,x);const k=c.ve(a,x);$('#simV').innerHTML=k.svg;$('#simT').innerHTML=prettyMath(k.chu);$('#simA').value=a;$('#simX').value=x;$('#oA').textContent=(c.oa||tl)(a);$('#oX').textContent=(c.ox||tl)(x);
+    if(dung)c.tt.forEach((t,i)=>{if(t[1](a,x))xong.add(i)});
+    $('#simTT').innerHTML=prettyMath(c.tt.map((t,i)=>`<li class="${xong.has(i)?'ok':''}">${t[0]}${xong.has(i)?' Đã làm được.':''}</li>`).join(''));
+    if(xong.size===c.tt.length)dispatchEvent(new CustomEvent('sim-dat'))};
+  $('#simA').oninput=e=>{a=+e.target.value;dung=true;ve()};$('#simX').oninput=e=>{x=+e.target.value;dung=true;ve()};
+  $('#simMoi').onclick=()=>{xong.clear();dung=false;a=c.a;x=c.x;if(c.moi)c.moi();ve()};
+  if(c.keo){const k=e=>{const r=S.getBoundingClientRect();x=c.keo((e.clientX-r.left)/r.width*350,(e.clientY-r.top)/r.height*430,a);dung=true;ve()};
+    S.addEventListener('pointerdown',e=>{S.setPointerCapture(e.pointerId);k(e)});S.addEventListener('pointermove',e=>{if(e.buttons)k(e)})}
+  ve();
+};
+const simSo=(v,n=1)=>String(Math.round(v*10**n)/10**n).replace('.',',').replace('-','−'),simD=g=>[Math.cos(g*Math.PI/180),-Math.sin(g*Math.PI/180)],
+  simCung=(x,y,r,g1,g2)=>{const [a,b]=simD(g1),[c,d]=simD(g2);return`M${(x+r*a).toFixed(1)} ${(y+r*b).toFixed(1)}A${r} ${r} 0 ${g2-g1>180?1:0} 0 ${(x+r*c).toFixed(1)} ${(y+r*d).toFixed(1)}`},
+  simCham=(x,y,s,m,dx=0,dy=-12)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${m}"/><text class="n" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle">${s}</text>`;
+/* Nửa đường tròn đơn vị: hai góc α, β, toạ độ điểm là (cos; sin) */
+{
+const R=140,ox=175,oy=230,tr=v=>`${Math.abs(v*1000-Math.round(v*1000))<1e-6?'=':'≈'} ${simSo(v,3)}`,so=v=>tr(v).replace(/ (.*)/,' <b>$1</b>');
+moPhong({a:40,x:100,dap:[[120,60],[150,60],[40,140]],oa:v=>v+'°',ox:v=>v+'°',
+  ve(a,b){const [c,s]=simD(a),[d,t]=simD(b),mx=ox+R*c,my=oy+R*s,nx=ox+R*d,ny=oy+R*t;
+    return{svg:`<path class="t" d="M12 ${oy}H338M${ox} ${oy+16}V66"/><path class="t" d="${simCung(ox,oy,R,0,180)}"/><path class="l" d="M${mx.toFixed(1)} ${my.toFixed(1)}V${oy}M${mx.toFixed(1)} ${my.toFixed(1)}H${ox}M${nx.toFixed(1)} ${ny.toFixed(1)}V${oy}M${nx.toFixed(1)} ${ny.toFixed(1)}H${ox}" stroke-dasharray="5 4"/><path class="c" d="M${ox} ${oy}L${mx.toFixed(1)} ${my.toFixed(1)}"/><path class="d" d="M${ox} ${oy}L${nx.toFixed(1)} ${ny.toFixed(1)}"/>${a?`<path class="c" d="${simCung(ox,oy,30,0,a)}"/>`:''}${b?`<path class="d" d="${simCung(ox,oy,42,0,b)}"/>`:''}${simCham(mx,my,'M','var(--accent)',c*18,s*18+5)}${simCham(nx,ny,'N','var(--ok)',d*18,t*18+5)}<text x="${ox+R}" y="${oy+18}" text-anchor="middle">1</text><text x="${ox-R}" y="${oy+18}" text-anchor="middle">−1</text><text x="${ox+8}" y="${oy+18}">O</text><text x="334" y="${oy-8}" text-anchor="end">x</text><text x="${ox+9}" y="74">y</text>
+<text x="18" y="292" style="fill:var(--accent);font-weight:700;font-size:15px">α = ${a}°: M(cos α; sin α)</text><text x="18" y="316" style="font-size:15px">cos α ${tr(c)}, sin α ${tr(-s)}</text><text x="18" y="356" style="fill:var(--ok);font-weight:700;font-size:15px">β = ${b}°: N(cos β; sin β)</text><text x="18" y="380" style="font-size:15px">cos β ${tr(d)}, sin β ${tr(-t)}</text>`,
+      chu:`cos α ${so(c)}, sin α ${so(-s)}.<br>${a>90?'α là góc tù nên cos α âm, sin α vẫn dương.':a===90?'α = 90°: cos α = 0, sin α = 1, tan α không xác định.':a===0?'α = 0°: M ở vị trí (1; 0).':'α là góc nhọn nên cos α, sin α đều dương.'}<br>${a+b===180&&a!==90?'α và β bù nhau: hai sin bằng nhau, hai côsin đối nhau.':`α + β = ${a+b}°.`}`}},
+  tt:[['Tìm một góc α có cos α = −0,5.',a=>a===120],['Tìm góc tù α có sin α = 0,5.',a=>a===150],['Kéo β để hai điểm M, N đối xứng nhau qua trục <i>Oy</i>. Khi đó α + β bằng bao nhiêu?',(a,b)=>a+b===180&&a!==90]]});
+}
+</script>
+<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>
+</body></html>

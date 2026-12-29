@@ -1,0 +1,52 @@
+/* Bài học: Toán 10, Bài 7. Các khái niệm mở đầu (vectơ). Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {i,am,can,v,va,vk}=require('./ki-hieu.js'),{phang}=require('./hinh.js');
+const A=i('A'),B=i('B'),C=i('C'),D=i('D'),O=i('O'),k3=Math.sqrt(3)/2;
+const luc=o=>phang('Lục giác đều ABCDEF tâm O',{A:[-1,0],B:[-.5,k3],C:[.5,k3],D:[1,0],E:[.5,-k3],F:[-.5,-k3],O:[0,0]},{noi:['AB','BC','CD','DE','EF','FA'],mo:['AD','BE','CF'],w:230,lech:{O:[4,-13]},...o});
+module.exports={
+  mon:'toan',lop:10,bai:7,ch:4,
+  moTa:'Vectơ, độ dài, giá của vectơ, hai vectơ cùng phương, cùng hướng, bằng nhau, vectơ-không; đếm vectơ và nhận biết vectơ bằng nhau trên hình.',
+  mucTieu:['Phân biệt được cùng phương, cùng hướng và bằng nhau.','Tìm được các vectơ bằng nhau trong hình bình hành, lục giác đều.','Đếm được số vectơ tạo từ các điểm cho trước.'],
+  lyThuyet:[
+    {t:'Vectơ và độ dài',
+     h:`<p><b>Vectơ</b> là một đoạn thẳng có hướng. ${v('AB')} có điểm đầu ${A}, điểm cuối ${B}.</p><ul><li>Độ dài của ${v('AB')} là khoảng cách ${A}${B}, kí hiệu |${v('AB')}|.</li><li>Vectơ-không ${vk} có điểm đầu trùng điểm cuối: ${v('AA')} = ${v('BB')} = ${vk}, độ dài bằng 0.</li></ul><p>Vectơ dùng để biểu diễn đại lượng có cả độ lớn và hướng: lực, vận tốc, độ dịch chuyển.</p>`,
+     saiHay:`${v('AB')} và ${v('BA')} là hai vectơ khác nhau dù độ dài bằng nhau.`,
+     hoi:{q:'Đại lượng nào biểu diễn được bằng vectơ?',o:['Khối lượng','Thời gian','Vận tốc của gió','Diện tích'],d:2,g:'Gió có độ lớn và có hướng thổi.'}},
+    {t:'Cùng phương, cùng hướng',
+     h:`<p>Đường thẳng đi qua điểm đầu và điểm cuối gọi là <b>giá</b> của vectơ. Hai vectơ <b>cùng phương</b> khi hai giá song song hoặc trùng nhau.</p><p>Hai vectơ cùng phương thì hoặc <b>cùng hướng</b>, hoặc <b>ngược hướng</b>. Vectơ-không cùng phương, cùng hướng với mọi vectơ.</p><p>${A}, ${B}, ${C} thẳng hàng khi và chỉ khi ${v('AB')} và ${v('AC')} cùng phương.</p>`,
+     hinh:phang('Vectơ AB và CD cùng hướng, ngược hướng với EF',{A:[0,1.6],B:[2,2.1],C:[.3,.8],D:[2.8,1.425],E:[3.2,.8],F:[1.6,.4]},{mui:['AB','CD',['EF','pen']],w:270}),
+     saiHay:'Nói hai vectơ cùng hướng khi chúng không cùng phương. Phải cùng phương trước rồi mới xét hướng.',
+     hoi:{q:`Trong hình trên, cặp vectơ ngược hướng là`,o:[`${v('AB')} và ${v('CD')}`,`${v('CD')} và ${v('EF')}`,'không có cặp nào ngược hướng','cả ba cặp đều ngược hướng'],d:1,g:'CD hướng sang phải, EF hướng sang trái, giá song song.'}},
+    {t:'Hai vectơ bằng nhau',
+     h:`<p>${va('a')} = ${va('b')} khi hai vectơ <b>cùng hướng</b> và <b>cùng độ dài</b>.</p><p>Tứ giác ${A}${B}${C}${D} là hình bình hành thì ${v('AB')} = ${v('DC')} và ${v('AD')} = ${v('BC')}.</p><p>${O} là trung điểm ${A}${B} thì ${v('AO')} = ${v('OB')}.</p>`,
+     hinh:phang('Hình bình hành ABCD với hai vectơ AB và DC bằng nhau',{A:[.8,1.6],B:[3.6,1.6],C:[2.8,0],D:[0,0]},{noi:['AD','BC'],mui:['AB',['DC','ok']],w:240}),
+     saiHay:`Viết ${v('AB')} = ${v('CD')} trong hình bình hành ${A}${B}${C}${D}. Hai vectơ này ngược hướng, đúng phải là ${v('DC')}.`,
+     hoi:{q:`Cho hình vuông ${A}${B}${C}${D}. Đẳng thức nào đúng?`,o:[`${v('AC')} = ${v('BD')}`,`${v('AB')} = ${v('AD')}`,`${v('BC')} = ${v('AD')}`,`${v('AB')} = ${v('CD')}`],d:2,g:'BC và AD cùng hướng, cùng độ dài. Các cặp khác cùng độ dài nhưng khác hướng.'}},
+    {t:'Đếm vectơ',
+     h:`<p>Mỗi cặp điểm <b>có thứ tự</b> (điểm đầu, điểm cuối) cho một vectơ. Với ${i('n')} điểm phân biệt có ${i('n')}(${i('n')} ${am} 1) vectơ khác vectơ-không.</p><p>Tìm các vectơ bằng ${v('AB')} trong lục giác đều: tìm các đoạn song song và bằng ${A}${B} rồi ghi theo đúng chiều. Có ${v('AB')} = ${v('FO')} = ${v('OC')} = ${v('ED')}.</p>`,
+     hinh:luc({mui:['AB',['FO','ok'],['OC','ok'],['ED','ok']]}),
+     hoi:{q:'Có 4 điểm phân biệt. Số vectơ khác vectơ-không có điểm đầu, điểm cuối là hai trong 4 điểm đó là',o:['4','6','12','16'],d:2,g:'4 · 3 = 12. Đoạn thẳng chỉ có 6, nhưng mỗi đoạn cho hai vectơ.'}},
+  ],
+  nhoNhanh:[['Cùng phương','Giá song song hoặc trùng'],['Bằng nhau','Cùng hướng và cùng độ dài'],['Hình bình hành',`${v('AB')} = ${v('DC')}`],['Vectơ-không','Cùng hướng với mọi vectơ'],['Đếm vectơ',`${i('n')}(${i('n')} ${am} 1)`]],
+  dang:[
+    {t:'Nhận biết khái niệm, hướng của vectơ',ids:['k10i-7-dir','k10i-7-theory','k10i-7-qty'],
+     nhan:'Đề hỏi khẳng định nào đúng về cùng phương, cùng hướng, vectơ-không.',
+     cach:['Vẽ nhanh hình ra nháp, đánh mũi tên.','So giá trước, hướng sau, độ dài cuối cùng.'],
+     vd:{de:`Cho ${B} nằm giữa ${A} và ${C}. Hai vectơ ${v('AB')} và ${v('CB')} cùng hướng hay ngược hướng?`,giai:[`Vẽ ${A}, ${B}, ${C} từ trái sang phải.`,`${v('AB')} hướng sang phải, ${v('CB')} hướng sang trái.`,'Hai vectơ ngược hướng.']},
+     sai:'Chỉ nhìn tên điểm mà không vẽ hình.'},
+    {t:'Vectơ bằng nhau và độ dài',ids:['k10-7-eq','m10x-7-equal','ds10i-7-rect','ds10i-7-hex','ds10r-7-sq','t10i-7-len'],
+     nhan:'Cho hình bình hành, hình chữ nhật, hình vuông, lục giác đều.',
+     cach:['Bằng nhau: cùng hướng và cùng độ dài.','Độ dài: đưa về độ dài đoạn thẳng, thường dùng định lí Pythagore.'],
+     vd:{de:`Hình vuông ${A}${B}${C}${D} cạnh 4, tâm ${O}. Tính |${v('AO')}| và tìm vectơ bằng ${v('AO')}.`,giai:[`${A}${C} = 4${can(2)} nên |${v('AO')}| = 2${can(2)}.`,`${O} là trung điểm ${A}${C} nên ${v('AO')} = ${v('OC')}.`]},
+     sai:`Thấy |${v('AC')}| = |${v('BD')}| thì viết ${v('AC')} = ${v('BD')}.`},
+    {t:'Đếm số vectơ',ids:['k10-7-count','k10-7-hex','t10x-7-count','t10i-7-count'],
+     nhan:'Đề hỏi có bao nhiêu vectơ thoả mãn điều kiện.',
+     cach:['Đếm tất cả: số điểm nhân số điểm trừ 1.','Có điều kiện cùng hướng hoặc bằng: liệt kê các đoạn song song trên hình rồi ghi chiều.'],
+     vd:{de:`Lục giác đều ${A}${B}${C}${D}EF tâm ${O}. Tìm các vectơ bằng ${v('BC')} có điểm đầu, điểm cuối trong các đỉnh và ${O}.`,hinh:luc({}),giai:[`Các đoạn song song và bằng ${B}${C}: ${A}${O}, ${O}${D}, ${i('FE')}.`,`Ghi theo chiều từ trái sang phải như ${v('BC')}: ${v('AO')}, ${v('OD')}, ${v('FE')}.`,`Có 3 vectơ khác ${v('BC')}, tính cả ${v('BC')} là 4.`]},
+     sai:'Đề nói “kể cả chính nó” mà quên cộng 1, hoặc đếm cả vectơ ngược chiều.'},
+  ],
+  giai:{
+    'k10i-7-dir':['Vẽ ba điểm theo thứ tự trên một đường thẳng rồi đánh mũi tên.','*'],'k10i-7-theory':['*'],'k10i-7-qty':['Tìm đại lượng có hướng.','*'],'k10-7-eq':['*'],'m10x-7-equal':['*'],'t10i-7-len':['Độ dài vectơ bằng độ dài đoạn thẳng nối điểm đầu với điểm cuối.','*'],
+    'k10-7-count':['*'],'k10-7-hex':['*'],'t10x-7-count':['*'],'t10i-7-count':['Tìm các đoạn song song trên hình rồi ghi theo đúng chiều.','*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

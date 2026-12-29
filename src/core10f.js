@@ -205,7 +205,7 @@ N10b('k10-27-balls',9,'TH',[27],r=>{
     sol:`n(Ω) = ${CH(a+b,k)} = ${N}; n(A) = ${CH(a,i)}${k-i?'·'+CH(b,k-i):''} = ${F}. P(A) = ${fr(F,N)} = ${qh(p)}.`,chk:()=>F>0&&F<N});
 });
 N10b('k10-27-least',9,'VD',[27],r=>{
-  const a=r.int(3,8),b=r.int(3,8),k=r.int(2,4),N=nC10(a+b,k),p=qsub(Q(1),Q(nC10(b,k),N));
+  const a=r.int(3,8),b0=r.int(3,8),k=r.int(2,4),b=Math.max(b0,k),N=nC10(a+b,k),p=qsub(Q(1),Q(nC10(b,k),N));   /* đủ nam để có thể chọn toàn nam, không thì xác suất bằng 1 */
   return mkF(r,{stem:`Một nhóm có ${a} học sinh nữ và ${b} học sinh nam. Chọn ngẫu nhiên ${k} học sinh. Xác suất để trong ${k} học sinh được chọn có ít nhất một học sinh nữ là`,correct:p,cands:[Q(nC10(b,k),N),Q(a*nC10(a+b-1,k-1),N),Q(nC10(a,k),N),qsub(Q(1),Q(nC10(a,k),N))].filter(x=>x[0]>0&&x[0]<x[1]),
     sol:`Biến cố đối: "không có học sinh nữ", có ${CH(b,k)} = ${nC10(b,k)} kết quả. P = 1 − ${fr(nC10(b,k),N)} = ${qh(p)}.`,chk:()=>true});
 });

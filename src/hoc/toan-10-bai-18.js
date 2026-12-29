@@ -1,0 +1,46 @@
+/* Bài học: Toán 10, Bài 18. Phương trình quy về phương trình bậc hai. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,x,am,can,mu,he}=require('./ki-hieu.js');
+const F=`${i('f')}(${x})`,G=`${i('g')}(${x})`;
+module.exports={
+  mon:'toan',lop:10,bai:18,ch:6,
+  moTa:'Phương trình chứa căn dạng √f(x) = √g(x) và √f(x) = g(x): cách bình phương hai vế, thử lại, đếm nghiệm và bài toán thực tế.',
+  mucTieu:['Giải được phương trình có hai căn bậc hai.','Giải được phương trình có một căn và một biểu thức.','Biết vì sao phải thử lại và không bỏ sót bước này.'],
+  lyThuyet:[
+    {t:`Dạng ${can(F)} = ${can(G)}`,
+     h:`<ol><li>Bình phương hai vế: ${F} = ${G}.</li><li>Giải phương trình vừa được.</li><li><b>Thử lại</b> từng giá trị vào phương trình ban đầu, hoặc kiểm tra ${F} ≥ 0.</li></ol><p>Ví dụ ${can(`${mu(x)} ${am} 3${x} + 2`)} = ${can(`${x} ${am} 1`)}: bình phương được ${mu(x)} ${am} 4${x} + 3 = 0, ${x} = 1 hoặc ${x} = 3. Thử lại: ${x} = 1 cho 0 = 0, ${x} = 3 cho ${can(2)} = ${can(2)}. Cả hai đều là nghiệm.</p>`,
+     saiHay:'Chỉ giải f(x) = g(x) rồi kết luận. Hai vế bằng nhau nhưng cùng âm thì căn không có nghĩa.',
+     hoi:{q:`Phương trình ${can(`2${x} ${am} 5`)} = ${can(`${x} ${am} 3`)} có tập nghiệm`,o:['{2}','∅','{8}',`{${am}2}`],d:1,g:'2x − 5 = x − 3 cho x = 2. Khi đó x − 3 = −1 < 0, căn không có nghĩa.'}},
+    {t:`Dạng ${can(F)} = ${G}`,
+     h:`<p>Vế trái không âm nên vế phải cũng phải không âm:</p><p style="text-align:center;font-size:1.1em">${can(F)} = ${G} ⇔ ${he(`${G} ≥ 0`,`${F} = [${G}]²`)}</p><p>Không cần đặt thêm ${F} ≥ 0, vì ${F} bằng một bình phương thì đã không âm.</p>`,
+     saiHay:`Quên bình phương cả vế phải: (${x} ${am} 2)² = ${mu(x)} ${am} 4${x} + 4, không phải ${mu(x)} ${am} 4.`,
+     hoi:{q:`Điều kiện của vế phải khi giải ${can(`3${x} + 1`)} = ${x} ${am} 1 là`,o:[`${x} ≥ 1`,`${x} ≤ 1`,`${x} ≥ ${am}1`,'không cần điều kiện'],d:0,g:'x − 1 ≥ 0 nên x ≥ 1.'}},
+    {t:'Vì sao phải thử lại',
+     h:`<p>Bình phương hai vế có thể sinh thêm nghiệm. Từ ${am}3 = 3 (sai), bình phương được 9 = 9 (đúng).</p><p>Ví dụ ${can(`${x} + 3`)} = ${x} ${am} 3: bình phương được ${mu(x)} ${am} 7${x} + 6 = 0, ${x} = 1 hoặc ${x} = 6. Thử ${x} = 1: vế trái 2, vế phải ${am}2, loại. Thử ${x} = 6: 3 = 3, nhận. Tập nghiệm {6}.</p>`,
+     hoi:{q:`Bình phương hai vế của ${can(`${x} + 7`)} = ${x} + 1 được ${x} = 2 hoặc ${x} = ${am}3. Nghiệm của phương trình là`,o:['2 và −3','chỉ có 2','chỉ có −3','không có'],d:1,g:'x = −3: vế trái 2, vế phải −2, loại. x = 2: 3 = 3, nhận.'}},
+    {t:'Chuyển vế trước khi bình phương',
+     h:`<p>Nếu có số hạng đứng cạnh căn thì phải <b>để riêng căn ở một vế</b> rồi mới bình phương.</p><p>Ví dụ ${can(`2${x} + 1`)} + 1 = ${x}: chuyển vế ${can(`2${x} + 1`)} = ${x} ${am} 1. Điều kiện ${x} ≥ 1, bình phương: 2${x} + 1 = ${mu(x)} ${am} 2${x} + 1, tức là ${mu(x)} ${am} 4${x} = 0. Nhận ${x} = 4, loại ${x} = 0.</p>`,
+     hoi:{q:`Giải ${can(`${x} + 5`)} ${am} ${x} = 3, bước đầu nên là`,o:['bình phương luôn hai vế',`chuyển vế: ${can(`${x} + 5`)} = ${x} + 3`,`đặt ${x} = 5`,`bỏ căn: ${x} + 5 ${am} ${x} = 9`],d:1,g:'Để riêng căn một vế rồi bình phương mới hết căn.'}},
+  ],
+  nhoNhanh:[['Hai căn','Bình phương, giải, thử lại'],['Một căn','Vế không có căn phải ≥ 0'],['Bình phương vế phải','Nhớ hằng đẳng thức'],['Thử lại','Luôn làm, thay vào phương trình đầu'],['Có số cạnh căn','Chuyển vế trước']],
+  dang:[
+    {t:`Dạng ${can(F)} = ${can(G)}`,ids:['k10-18-sq1','t10-18-sum'],
+     nhan:'Hai vế đều là căn bậc hai.',
+     cach:['Bình phương hai vế, thu về phương trình bậc hai.','Giải, rồi thử từng giá trị vào biểu thức trong căn đơn giản hơn.','Trả lời tập nghiệm hoặc tổng các nghiệm nhận được.'],
+     vd:{de:`Giải ${can(`2${mu(x)} ${am} 3${x} ${am} 1`)} = ${can(`${mu(x)} + 2${x} ${am} 5`)}.`,giai:[`Bình phương: 2${mu(x)} ${am} 3${x} ${am} 1 = ${mu(x)} + 2${x} ${am} 5, tức là ${mu(x)} ${am} 5${x} + 4 = 0.`,`${x} = 1 hoặc ${x} = 4.`,`Thử ${x} = 1: 1 + 2 ${am} 5 = ${am}2 &lt; 0, loại. Thử ${x} = 4: 16 + 8 ${am} 5 = 19 ≥ 0, nhận.`,`Tập nghiệm {4}.`]},
+     sai:'Cộng cả nghiệm đã loại khi tính tổng các nghiệm.'},
+    {t:`Dạng ${can(F)} = ${G}`,ids:['k10-18-sq2','k10j-18-lin','k10j-18-cond','k10j-18-num','ds10-18-eq','ds10j-18-lin','ds10j-18-quad','t10-18-root','t10j-18-prod','t10r-18-lin'],
+     nhan:'Một vế là căn, vế kia là đa thức.',
+     cach:['Đặt điều kiện cho vế không có căn ≥ 0.','Bình phương hai vế, khai triển hằng đẳng thức.','Giải phương trình bậc hai, đối chiếu điều kiện.'],
+     vd:{de:`Giải ${can(`2${mu(x)} ${am} 5${x} + 4`)} = ${x} ${am} 2.`,giai:[`Điều kiện ${x} ≥ 2.`,`Bình phương: 2${mu(x)} ${am} 5${x} + 4 = ${mu(x)} ${am} 4${x} + 4, tức là ${mu(x)} ${am} ${x} = 0.`,`${x} = 0 hoặc ${x} = 1, đều nhỏ hơn 2 nên bị loại.`,'Phương trình vô nghiệm.']},
+     sai:'Thấy phương trình bậc hai có hai nghiệm thì trả lời luôn “2 nghiệm”.'},
+    {t:'Bài toán thực tế dẫn đến phương trình chứa căn',ids:['t10j-18-meet'],
+     nhan:'Bài toán có quãng đường xiên, dùng định lí Pythagore, hai người gặp nhau.',
+     cach:['Gọi ẩn trên đoạn thẳng, viết đoạn xiên bằng căn.','Lập phương trình theo thời gian hoặc theo tổng quãng đường.','Giải như dạng 2, chọn nghiệm hợp với đề.'],
+     vd:{de:`Thang dài hơn khoảng cách từ chân thang đến tường 2 m và chạm tường ở độ cao 4 m. Tính chiều dài thang.`,giai:[`Gọi khoảng cách chân thang đến tường là ${x} (m), ${x} &gt; 0. Thang dài ${can(`${mu(x)} + 16`)} = ${x} + 2.`,`Bình phương: ${mu(x)} + 16 = ${mu(x)} + 4${x} + 4, ${x} = 3.`,'Thang dài 5 m.']},
+     sai:'Quên đổi đơn vị vận tốc và quãng đường về cùng loại.'},
+  ],
+  giai:{
+    'k10-18-sq1':['*'],'t10-18-sum':['*'],'k10-18-sq2':['*'],'k10j-18-lin':['*'],'k10j-18-cond':['*'],'k10j-18-num':['*'],'t10-18-root':['*'],'t10j-18-prod':['*'],'t10r-18-lin':['*'],'t10j-18-meet':['*'],
+  },
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};
