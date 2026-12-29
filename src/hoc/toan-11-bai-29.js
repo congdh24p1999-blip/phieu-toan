@@ -1,0 +1,43 @@
+/* Bài học: Toán 11, Bài 29. Công thức cộng xác suất. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,f,sub}=require('./ki-hieu.js');
+const A=i('A'),B=i('B'),P=s=>`${i('P')}(${s})`,n=s=>`${i('n')}(${s})`,dA=`<span class="ol">${A}</span>`,C=(k,m)=>`C<span class="ss"><sup>${k}</sup><sub>${m}</sub></span>`;
+module.exports={
+  mon:'toan',lop:11,bai:29,ch:8,
+  moTa:'Biến cố xung khắc, công thức cộng xác suất cho hai biến cố xung khắc và cho hai biến cố bất kì, dùng biến cố đối.',
+  mucTieu:['Nhận ra hai biến cố xung khắc.','Dùng đúng công thức cộng trong từng trường hợp.','Tính được xác suất “ít nhất một” bằng biến cố đối.'],
+  lyThuyet:[
+    {t:'Biến cố xung khắc',
+     h:`<p>${A} và ${B} <b>xung khắc</b> nếu chúng không thể cùng xảy ra: ${A} ∩ ${B} = ∅.</p><ul><li>Gieo xúc xắc: “ra số chẵn” và “ra số lẻ” xung khắc.</li><li>“Ra số chẵn” và “ra số nguyên tố” không xung khắc vì có chung kết quả 2.</li></ul><p>Hai biến cố đối nhau thì xung khắc. Ngược lại chưa chắc: “ra 1 chấm” và “ra 2 chấm” xung khắc nhưng không phải là đối nhau.</p>`,
+     hoi:{q:'Rút một lá bài. Cặp biến cố nào xung khắc?',o:['“Lá cơ” và “lá át”','“Lá màu đỏ” và “lá rô”','“Lá cơ” và “lá bích”','“Lá át” và “lá màu đen”'],d:2,g:'Một lá không thể vừa là cơ vừa là bích.'}},
+    {t:'Công thức cộng cho hai biến cố xung khắc',
+     h:`<p>${A}, ${B} xung khắc thì</p><p style="text-align:center;font-size:1.1em">${P(`${A} ∪ ${B}`)} = ${P(A)} + ${P(B)}</p><p>Dùng khi chia bài toán thành các trường hợp không trùng nhau. Lấy hai viên bi cùng màu: hoặc cùng đỏ, hoặc cùng xanh, hai trường hợp xung khắc nên cộng xác suất.</p>`,
+     hoi:{q:`${A}, ${B} xung khắc, ${P(A)} = 0,3; ${P(B)} = 0,45. ${P(`${A} ∪ ${B}`)} bằng`,o:['0,135','0,75','0,615','0,15'],d:1,g:'0,3 + 0,45 = 0,75.'}},
+    {t:'Công thức cộng tổng quát',
+     h:`<p>Với hai biến cố bất kì:</p><p style="text-align:center;font-size:1.1em">${P(`${A} ∪ ${B}`)} = ${P(A)} + ${P(B)} − ${P(`${A}${B}`)}</p><p>Phải trừ ${P(`${A}${B}`)} vì phần chung đã được tính hai lần. Công thức cũng dùng để tìm ngược ${P(`${A}${B}`)} khi biết ba xác suất kia.</p>`,
+     saiHay:`Cộng ${P(A)} + ${P(B)} khi đề không nói xung khắc.`,
+     hoi:{q:`${P(A)} = 0,5; ${P(B)} = 0,4; ${P(`${A} ∪ ${B}`)} = 0,7. ${P(`${A}${B}`)} bằng`,o:['0,9','0,2','0,1','0,3'],d:1,g:'0,5 + 0,4 − 0,7 = 0,2.'}},
+    {t:'Dùng biến cố đối',
+     h:`<p>${P(A)} = 1 − ${P(dA)}. Đề có chữ “<b>ít nhất một</b>”, “<b>không cùng màu</b>” thì tính biến cố đối thường nhanh hơn.</p><p>Hộp có 4 trắng, 5 đen, lấy 3 quả. “Có ít nhất một quả trắng” đối với “cả 3 quả đều đen”: ${i('P')} = 1 − ${f(C(3,5),C(3,9))} = 1 − ${f(10,84)} = ${f(37,42)}.</p>`,
+     hoi:{q:'Biến cố đối của “có ít nhất một viên đỏ” là',o:['có đúng một viên đỏ','có nhiều nhất một viên đỏ','không có viên đỏ nào','mọi viên đều đỏ'],d:2,g:'Ít nhất một nghĩa là từ 1 trở lên, phủ định là 0 viên.'}},
+  ],
+  nhoNhanh:[['Xung khắc',`${A}${B} = ∅`],['Xung khắc thì',`${P(`${A} ∪ ${B}`)} = ${P(A)} + ${P(B)}`],['Bất kì thì',`trừ thêm ${P(`${A}${B}`)}`],['Ít nhất một',`1 − ${i('P')}(không có)`],['Không cùng màu',`1 − ${i('P')}(cùng màu)`],['Lấy đồng thời','Đếm bằng tổ hợp']],
+  dang:[
+    {t:'Áp dụng công thức cộng',ids:['m11-8-mutex-add','m11-8-add','t11-8-union','ds11-8-die'],
+     nhan:'Cho sẵn các xác suất, hỏi xác suất còn lại.',
+     cach:['Xem đề có nói “xung khắc” không.','Xung khắc: cộng thẳng. Không: dùng công thức có trừ phần chung.','Kiểm tra kết quả nằm trong đoạn [0; 1].'],
+     vd:{de:`${P(A)} = 0,6; ${P(B)} = 0,3; ${P(`${A}${B}`)} = 0,1. Tính ${P(`${A} ∪ ${B}`)}.`,giai:['0,6 + 0,3 − 0,1 = 0,8.']},
+     sai:'Nhầm xung khắc với độc lập rồi nhân hai xác suất.'},
+    {t:'Bài toán lớp học, thẻ đánh số',ids:['m11-8-union-count','m11y-8-cards','t11-8-class'],
+     nhan:'Có số người, số thẻ thuộc từng nhóm và thuộc cả hai nhóm, hỏi “ít nhất một”.',
+     cach:['Đếm số phần tử từng nhóm và phần chung.',`Tính ${n(`${A} ∪ ${B}`)} = ${n(A)} + ${n(B)} − ${n(`${A}${B}`)}.`,'Chia cho tổng số phần tử.'],
+     vd:{de:'Lớp 40 học sinh, 25 em thích Toán, 18 em thích Văn, 10 em thích cả hai. Tính xác suất chọn được em thích ít nhất một môn.',giai:['25 + 18 − 10 = 33.',`${i('P')} = ${f(33,40)}.`]},
+     sai:'Quên trừ số em thích cả hai môn, có khi ra xác suất lớn hơn 1.'},
+    {t:'Lấy nhiều vật cùng lúc',ids:['m11-8-same','m11y-8-atleast','t11-8-draw','t11y-8-mixed','t11y-8-noreplace','ds11-8-urn'],
+     nhan:'Lấy 2, 3 viên bi, hỏi cùng màu, khác màu, ít nhất một.',
+     cach:['Số kết quả của không gian mẫu tính bằng tổ hợp (lấy đồng thời).','Chia trường hợp xung khắc rồi cộng, hoặc tính biến cố đối.','Lấy lần lượt không trả lại: lần sau tổng số vật giảm đi 1.'],
+     vd:{de:'Hộp có 5 bi đỏ, 4 bi xanh. Lấy đồng thời 2 viên. Tính xác suất hai viên cùng màu.',giai:[`Số cách lấy: ${C(2,9)} = 36.`,`Cùng đỏ ${C(2,5)} = 10, cùng xanh ${C(2,4)} = 6.`,`${i('P')} = ${f(10,36)} + ${f(6,36)} = ${f(4,9)}.`]},
+     sai:'Lấy đồng thời mà lại đếm có thứ tự ở tử, không thứ tự ở mẫu.'},
+  ],
+  giai:{'m11-8-mutex-add':['*'],'m11-8-add':['*'],'t11-8-union':['*'],'m11-8-union-count':['*'],'m11y-8-cards':['*'],'t11-8-class':['*'],'m11-8-same':['*'],'m11y-8-atleast':['*'],'t11-8-draw':['*'],'t11y-8-mixed':['*'],'t11y-8-noreplace':['*']},
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

@@ -1,0 +1,11 @@
+/* Đồ thị y = a^x và y = log_a x đối xứng nhau qua đường thẳng y = x */
+{
+const ox=165,oy=235,u=34,X=x=>ox+x*u,Y=y=>oy-y*u;
+const duong=(f,p,q)=>{let d='',t=0;for(let i=0;i<=300;i++){const x=p+(q-p)*i/300,y=f(x);if(!isFinite(y)||Math.abs(y)>7){t=0;continue}d+=(t++?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}return d};
+moPhong({a:2,x:1,dap:[[0.5,1],[2,0],[3,1]],oa:v=>simSo(v,2),ox:v=>simSo(v),
+  ve(a,x){const y=a**x,L=x=>Math.log(x)/Math.log(a),tr=y<=4.9;
+    return{svg:`<defs><clipPath id="kh"><rect x="0" y="54" width="350" height="350"/></clipPath></defs>${[-4,-3,-2,-1,1,2,3,4,5].map(i=>`<path class="l" d="M${X(i)} 60V400M4 ${Y(i)}H346"/>`).join('')}<path class="t" d="M4 ${oy}H346M${ox} 402V58"/><g clip-path="url(#kh)"><path d="M${X(-5)} ${Y(-5)}L${X(5)} ${Y(5)}" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.5"/><path class="c" d="${duong(t=>a**t,-4.8,5.3)}"/>${a===1?'':`<path class="d" d="${duong(L,.002,5.3)}"/>`}</g><text x="${X(1)}" y="${oy+16}" text-anchor="middle">1</text><text x="${ox-6}" y="${Y(1)+4}" text-anchor="end">1</text><text x="${X(4.6)}" y="${Y(4.95)}" text-anchor="end">y = x</text>
+${tr&&a!==1?`<path class="l" d="M${X(x).toFixed(1)} ${Y(y).toFixed(1)}L${X(y).toFixed(1)} ${Y(x).toFixed(1)}" stroke-dasharray="3 3"/>${simCham(X(x),Y(y),'M','var(--accent)',-12,-8)}${simCham(X(y),Y(x),'N','var(--ok)',13,17)}`:''}<text x="14" y="24" style="fill:var(--accent);font-weight:700;font-size:15px">y = ${simSo(a,2)}ˣ</text><text x="14" y="46" style="fill:var(--ok);font-weight:700;font-size:15px">y = log x, cơ số ${simSo(a,2)}</text>`,
+      chu:a===1?'a = 1: 1ˣ luôn bằng 1, đồ thị là đường nằm ngang. Vì vậy hàm số mũ và hàm số lôgarit đều đòi hỏi cơ số khác 1.':`M(${simSo(x)}; ${simSo(y,2)}) nằm trên đồ thị hàm số mũ, N(${simSo(y,2)}; ${simSo(x)}) nằm trên đồ thị hàm số lôgarit.${tr?'':' (M ở ngoài khung hình.)'}<br>Hai đồ thị đối xứng nhau qua đường thẳng <i>y</i> = <i>x</i>.<br>${a>1?'a &gt; 1: cả hai hàm số <b>đồng biến</b>.':'0 &lt; a &lt; 1: cả hai hàm số <b>nghịch biến</b>.'}`}},
+  tt:[['Chọn cơ số để cả hai hàm số nghịch biến.',a=>a<1],['Dời M tới điểm mà mọi đồ thị y = aˣ đều đi qua.',(a,x)=>x===0],['Tìm vị trí để N có toạ độ (3; 1).',(a,x)=>a===3&&x===1]]});
+}

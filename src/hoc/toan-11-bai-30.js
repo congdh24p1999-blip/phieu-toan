@@ -1,0 +1,43 @@
+/* Bài học: Toán 11, Bài 30. Công thức nhân xác suất cho hai biến cố độc lập. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {i,f}=require('./ki-hieu.js');
+const A=i('A'),B=i('B'),p=i('p'),q=i('q'),P=s=>`${i('P')}(${s})`,ov=s=>`<span class="ol">${s}</span>`,dA=ov(A),dB=ov(B);
+module.exports={
+  mon:'toan',lop:11,bai:30,ch:8,sim:'doclap',
+  moTa:'Công thức nhân xác suất, các bài toán hai xạ thủ, hai máy, hai túi bi: cả hai, đúng một, ít nhất một, không ai.',
+  mucTieu:['Dùng đúng công thức nhân khi hai biến cố độc lập.','Tính được xác suất “cả hai”, “đúng một”, “ít nhất một”.','Phân biệt độc lập với xung khắc.'],
+  lyThuyet:[
+    {t:'Công thức nhân',
+     h:`<p>${A}, ${B} <b>độc lập</b> thì</p><p style="text-align:center;font-size:1.1em">${P(`${A}${B}`)} = ${P(A)} · ${P(B)}</p><p>Ngược lại, nếu ${P(`${A}${B}`)} ≠ ${P(A)} · ${P(B)} thì ${A} và ${B} không độc lập. Đây là cách kiểm tra bằng số.</p>`,
+     hoi:{q:`${A}, ${B} độc lập, ${P(A)} = 0,4; ${P(B)} = 0,5. ${P(`${A}${B}`)} bằng`,o:['0,9','0,2','0,1','0,7'],d:1,g:'0,4 · 0,5 = 0,2.'}},
+    {t:'Bốn trường hợp của hai biến cố độc lập',
+     h:`<p>Đặt ${P(A)} = ${p}, ${P(B)} = ${q}:</p><ul><li>Cả hai xảy ra: ${p}${q}.</li><li>Không biến cố nào xảy ra: (1 − ${p})(1 − ${q}).</li><li>Đúng một biến cố xảy ra: ${p}(1 − ${q}) + (1 − ${p})${q}.</li><li>Ít nhất một biến cố xảy ra: 1 − (1 − ${p})(1 − ${q}).</li></ul><p>Phần Mô phỏng cho thấy bốn trường hợp là bốn phần diện tích của một hình vuông cạnh 1.</p>`,
+     saiHay:`Trượt cả hai tính là 1 − ${p}${q}. Đó là xác suất “không phải cả hai cùng trúng”, tức là có ít nhất một người trượt.`,
+     hoi:{q:'Hai người bắn độc lập, xác suất trúng 0,8 và 0,7. Xác suất cả hai cùng trượt là',o:['0,44','0,06','0,56','0,5'],d:1,g:'0,2 · 0,3 = 0,06.'}},
+    {t:'“Ít nhất một” với ba biến cố',
+     h:`<p>Ba xạ thủ bắn độc lập, tính xác suất có ít nhất một người trúng: dùng biến cố đối “cả ba đều trượt”.</p><p style="text-align:center">${i('P')} = 1 − (tích ba xác suất trượt)</p><p>Xác suất trúng 0,5; 0,6; 0,8 thì ${i('P')} = 1 − 0,5 · 0,4 · 0,2 = 0,96.</p>`,
+     hoi:{q:'Ba bóng đèn độc lập, xác suất hỏng mỗi bóng là 0,1. Xác suất có ít nhất một bóng sáng là',o:['0,3','0,729','0,999','0,9'],d:2,g:'1 − 0,1³ = 0,999.'}},
+    {t:'Phân biệt độc lập và xung khắc',
+     h:`<ul><li><b>Xung khắc</b>: không thể cùng xảy ra, ${P(`${A}${B}`)} = 0, dùng công thức <b>cộng</b>.</li><li><b>Độc lập</b>: không ảnh hưởng nhau, ${P(`${A}${B}`)} = ${P(A)}${P(B)}, dùng công thức <b>nhân</b>.</li></ul><p>Hai biến cố có xác suất khác 0 thì không thể vừa xung khắc vừa độc lập: xung khắc cho ${P(`${A}${B}`)} = 0, còn độc lập cho ${P(A)}${P(B)} > 0.</p>`,
+     hoi:{q:`${A}, ${B} độc lập, ${P(A)} = 0,5; ${P(B)} = 0,2. ${P(`${A} ∪ ${B}`)} bằng`,o:['0,7','0,1','0,6','0,4'],d:2,g:'0,5 + 0,2 − 0,1 = 0,6.'}},
+  ],
+  nhoNhanh:[['Độc lập',`${P(`${A}${B}`)} = ${P(A)} · ${P(B)}`],['Cả hai trượt',`(1 − ${p})(1 − ${q})`],['Đúng một',`${p}(1 − ${q}) + (1 − ${p})${q}`],['Ít nhất một',`1 − (1 − ${p})(1 − ${q})`],['Xung khắc','Cộng'],['Độc lập','Nhân']],
+  dang:[
+    {t:'Áp dụng công thức với hai biến cố độc lập',ids:['m11-8-indep','m11-8-indep-union','m11-8-indep-excl','ds11-8-indep','ds11-8-theory'],
+     nhan:'Cho hai xác suất và chữ “độc lập”.',
+     cach:['Tính xác suất của biến cố đối trước, ghi ra giấy.','Dịch câu hỏi thành “cả hai”, “đúng một” hay “ít nhất một”.','Nhân trong từng trường hợp, cộng các trường hợp xung khắc.'],
+     vd:{de:`${A}, ${B} độc lập, ${P(A)} = 0,3; ${P(B)} = 0,6. Tính xác suất đúng một biến cố xảy ra.`,giai:[`${P(dA)} = 0,7; ${P(dB)} = 0,4.`,'0,3 · 0,4 + 0,7 · 0,6 = 0,12 + 0,42 = 0,54.']},
+     sai:'Tính “đúng một” mà quên nhân với xác suất biến cố kia không xảy ra.'},
+    {t:'Bắn súng, máy móc, tỉ lệ',ids:['m11-8-shoot','m11n5-30-shot','t11-8-three','t11-8-two','ds11p-30-two'],
+     nhan:'Hai, ba người hoặc máy làm việc độc lập.',
+     cach:[`Đặt ${A}, ${B} là các biến cố trúng (hoạt động tốt).`,'Lập xác suất trượt (hỏng) bằng 1 trừ đi.','Có “ít nhất một” thì đi qua biến cố đối.'],
+     vd:{de:'Hai máy độc lập, xác suất chạy tốt là 0,9 và 0,85. Tính xác suất có ít nhất một máy chạy tốt.',giai:['Cả hai cùng hỏng: 0,1 · 0,15 = 0,015.','1 − 0,015 = 0,985.']},
+     sai:'Cộng 0,9 + 0,85 ra số lớn hơn 1.'},
+    {t:'Lấy vật từ hai hộp, hai túi',ids:['k11p-30-num','t11p-30-bags'],
+     nhan:'Mỗi hộp lấy một vật, hỏi cùng màu, khác màu.',
+     cach:['Tính xác suất từng màu ở mỗi hộp.','Chia trường hợp, mỗi trường hợp nhân hai xác suất.','Khác màu = 1 − cùng màu.'],
+     vd:{de:'Túi I có 3 đỏ, 2 xanh; túi II có 1 đỏ, 3 xanh. Mỗi túi lấy một viên. Tính xác suất hai viên cùng màu.',giai:[`Cùng đỏ: ${f(3,5)} · ${f(1,4)} = ${f(3,20)}. Cùng xanh: ${f(2,5)} · ${f(3,4)} = ${f(6,20)}.`,`Cộng lại: ${f(9,20)}.`]},
+     sai:'Gộp hai túi thành một túi rồi lấy hai viên.'},
+  ],
+  giai:{'m11-8-indep':['*'],'m11-8-indep-union':['*'],'m11-8-indep-excl':['*'],'m11-8-shoot':['*'],'m11n5-30-shot':['*'],'t11-8-three':['*'],'t11-8-two':['*'],'k11p-30-num':['*'],'t11p-30-bags':['*']},
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+};

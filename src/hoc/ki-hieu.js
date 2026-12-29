@@ -4,4 +4,5 @@ const he=(p,q)=>`<span class="cs"><span class="br">{</span><span class="rows"><s
 const heN=(...r)=>`<span class="cs${r.length>3?' c4':r.length>2?' c3':''}"><span class="br">{</span><span class="rows">${r.map(s=>`<span>${s}</span>`).join('')}</span></span>`,v=s=>`<span class="vc">${s}</span>`,va=s=>v(i(s)),vk=v('0');   /* v('AB'), va('u'), vectơ-không */
 module.exports={sub,heN,v,va,vk,he,giua,mu,ba,i,x:i('x'),y:i('y'),a:i('a'),b:i('b'),c:i('c'),m:i('m'),O:i('O'),Ox:i('Ox'),Oy:i('Oy'),P2:i('x')+'<sup>2</sup>',am:'−',
   D:'Δ',D1:'Δ′',x1:i('x')+sub(1),x2:i('x')+sub(2),can:s=>`<span class="rt">√<span class="ov">${s}</span></span>`,
+  lim:(b,t)=>`<span class="lm">lim<small>${i(b)}→${t}</small></span>`,lg:a=>`log${sub(a)}`,un:n=>i('u')+sub(n),   /* lim('x','2'), lg(2), un('n') */
   f:(t,m)=>`<span class="fr"><span>${t}</span><span>${m}</span></span>`};
