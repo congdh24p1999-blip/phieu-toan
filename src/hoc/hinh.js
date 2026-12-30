@@ -113,4 +113,11 @@ function cay(ten,p,n){
   const N={O:[22,110],A:[128,56],b:[128,164],1:[262,26],2:[262,86],3:[262,134],4:[262,194]},ten2=(s,x,y)=>{const g=s[0]==='¬',t=g?s.slice(1):s;return`<circle cx="${x}" cy="${y}" r="15" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="currentColor" font-size="15" font-style="italic" font-weight="700" font-family="Times New Roman,serif">${t}</text>${g?`<path d="M${x-5} ${y-8.5}h11" stroke="currentColor" stroke-width="1.4"/>`:''}`},E=(a,b,t,dam,d)=>{const m=[(N[a][0]+N[b][0])/2,(N[a][1]+N[b][1])/2];return`<path d="M${N[a]}L${N[b]}" stroke="var(--${dam?'accent':'muted'})" stroke-width="${dam?2.6:1.5}"/>`+chu(m[0],m[1]+(d<0?-9:19),t,'style="font-size:13.5px" stroke-width="0"')};
   return bao(300,220,ten,E('O','A',p[0],1,-1)+E('O','b',p[1],1,1)+E('A',1,p[2],1,-1)+E('A',2,p[3],0,1)+E('b',3,p[4],1,-1)+E('b',4,p[5],0,1)+`<circle cx="22" cy="110" r="5" fill="currentColor"/>`+[['A',n[0]],['b',n[1]],[1,n[2]],[2,n[3]],[3,n[2]],[4,n[3]]].map(([k,t])=>ten2(t,...N[k])).join(''),340);
 }
-module.exports={mienGiua,cay,bbt,oxyz,tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};
+/* trục số có các điểm: diem [[giá trị, 'chữ', trên?]], chia: số phần chia mỗi đơn vị */
+function trucDiem(ten,a,b,diem,chia=1){
+  const W=380,X=v=>30+(v-a)*(W-70)/(b-a);let s=`<path d="M8 50H${W-10}" stroke="currentColor" stroke-width="1.6"/><path d="M${W-4} 50l-9 -4v8z" fill="currentColor"/>`;
+  for(let i=0;i<=(b-a)*chia;i++){const v=a+i/chia,n=i%chia===0;s+=`<path d="M${F(X(v))} ${n?44:46}v${n?12:8}" stroke="${n?'currentColor':'var(--muted)'}"/>`+(n?chu(X(v),73,String(v).replace('-','−'),'style="font-size:14px"'):'')}
+  for(const [v,t] of diem)s+=`<circle cx="${F(X(v))}" cy="50" r="5" fill="var(--accent)"/>`+(t?`<text x="${F(X(v))}" y="30" text-anchor="middle" fill="var(--accent)" font-size="15" font-weight="700">${t}</text>`:'');
+  return bao(W,84,ten,s);
+}
+module.exports={trucDiem,mienGiua,cay,bbt,oxyz,tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};

@@ -10,7 +10,7 @@ const may=http.createServer((q,r)=>{
   let f=path.join(GOC,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
   if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
   r.writeHead(200,{'content-type':LOAI[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
-const HOC={8:39,9:32,10:27,11:33,12:19};
+const HOC={7:37,8:39,9:32,10:27,11:33,12:19};
 async function thu(br,U,ten,o){
   const c=await br.newContext(o),p=await c.newPage(),loi=[];p.on('pageerror',e=>/ViewTransition/.test(e.message)||loi.push(e.message));
   await p.route(u=>u.hostname!=='localhost',r=>r.abort());

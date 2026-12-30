@@ -1,0 +1,48 @@
+/* Bài học: Toán 7, Bài 33. Quan hệ giữa ba cạnh của một tam giác. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js'),{phang}=require('./hinh.js');
+module.exports=bai({
+  mon:'toan',lop:7,bai:33,ch:9,sim:'bacanh',
+  moTa:'Bất đẳng thức tam giác: kiểm tra ba độ dài, tìm cạnh thứ ba, chu vi tam giác cân; có mô phỏng và câu tự luyện chấm máy.',
+  mucTieu:['Nhớ bất đẳng thức tam giác.','Kiểm tra được ba độ dài có là ba cạnh của tam giác không.','Tìm được khoảng giá trị của cạnh thứ ba.'],
+  lyThuyet:[
+    {t:'Bất đẳng thức tam giác',
+     h:`${phang('Tam giác ABC',{A:[1,1.6],B:[0,0],C:[3,0]},{noi:['AB','AC'],dam:['BC'],w:200})}
+        <p>Trong một tam giác, độ dài một cạnh <b>nhỏ hơn tổng</b> và <b>lớn hơn hiệu</b> độ dài hai cạnh còn lại:</p><p>$|AB - AC| < BC < AB + AC$.</p>
+        <p>Dễ nhớ: đi thẳng từ $B$ đến $C$ ngắn hơn đi vòng qua $A$.</p>`,
+     saiHay:'Dùng dấu $≤$. Khi $BC = AB + AC$ thì ba điểm <b>thẳng hàng</b>, không có tam giác.',
+     hoi:{q:'Hai cạnh của tam giác dài 4 cm và 9 cm. Cạnh thứ ba $x$ (cm) thỏa mãn',o:['$4 < x < 9$','$5 < x < 13$','$5 ≤ x ≤ 13$','$0 < x < 13$'],d:1,g:'$9 - 4 < x < 9 + 4$.'}},
+    {t:'Kiểm tra ba độ dài',
+     h:`<p>Chỉ cần làm <b>một</b> phép so sánh: <b>cạnh lớn nhất có nhỏ hơn tổng hai cạnh kia không</b>.</p><ul><li>5; 7; 11: $11 < 5 + 7$, là ba cạnh của tam giác.</li><li>3; 4; 8: $8 > 3 + 4$, không phải.</li><li>2; 6; 8: $8 = 2 + 6$, không phải.</li></ul>`,
+     saiHay:'Lấy hai số bất kì cộng lại thấy lớn hơn số thứ ba rồi kết luận: $3 + 8 > 4$ nhưng 3; 4; 8 không phải ba cạnh của tam giác.',
+     hoi:{q:'Bộ ba nào là ba cạnh của một tam giác?',o:['1; 2; 3','2; 5; 9','4; 4; 8','6; 7; 12'],d:3,g:'$12 < 6 + 7 = 13$.'}},
+    {t:'Tam giác cân biết hai cạnh',
+     h:`<p>Tam giác cân có hai cạnh 3 cm và 7 cm. Cạnh thứ ba là 3 hay 7?</p><ul><li>3; 3; 7: $3 + 3 < 7$, loại.</li><li>7; 7; 3: $7 < 7 + 3$, nhận. Chu vi 17 cm.</li></ul>`,
+     saiHay:'Có trường hợp cả hai đều nhận: cạnh 4 và 6 cho hai tam giác 4; 4; 6 và 6; 6; 4.',
+     hoi:{q:'Tam giác cân có hai cạnh 5 cm và 12 cm. Chu vi là',o:['22 cm','17 cm','29 cm','22 cm hoặc 29 cm'],d:2,g:'5; 5; 12 bị loại vì $5 + 5 < 12$. Chu vi $12 + 12 + 5 = 29$.'}},
+  ],
+  nhoNhanh:[['Bất đẳng thức','Hiệu < cạnh thứ ba < tổng'],['Kiểm tra nhanh','Cạnh lớn nhất < tổng hai cạnh kia'],['Bằng nhau','Ba điểm thẳng hàng'],['Tam giác cân','Thử cả hai trường hợp rồi loại']],
+  dang:[
+    {t:'Kiểm tra ba độ dài',ids:['m7-9-ineq','ds7-9-ineq'],
+     nhan:'Cho các bộ ba số, hỏi bộ nào là (không là) ba cạnh của tam giác.',
+     cach:['Chọn số lớn nhất.','So với tổng hai số còn lại.'],
+     vd:{de:'4,5; 3; 7,5 có là ba cạnh của một tam giác không?',giai:['Số lớn nhất 7,5; tổng hai số kia $4,5 + 3 = 7,5$.','Bằng nhau nên không là ba cạnh của tam giác.']},
+     sai:'Nhận cả trường hợp bằng nhau.'},
+    {t:'Tìm cạnh thứ ba',ids:['m7-9-third','m7i-33-range','m7i-33-odd','t7-9-int','t7n4-33-prime','ds7m-33-range'],
+     nhan:'Biết hai cạnh, cạnh thứ ba là số nguyên, số lẻ, số nguyên tố…',
+     cach:['Viết hiệu < $x$ < tổng.','Liệt kê các số thỏa mãn điều kiện thêm.','Đếm số nguyên giữa $a$ và $b$: $b - a - 1$.'],
+     vd:{de:'Tam giác có hai cạnh 3 cm và 8 cm, cạnh thứ ba là số nguyên lẻ. Tìm cạnh thứ ba.',giai:['$8 - 3 < x < 8 + 3$ nên $5 < x < 11$.','Số lẻ: 7; 9.']},
+     sai:'Lấy cả 5 và 11.'},
+    {t:'Chu vi tam giác cân',ids:['m7-9-isoperim','t7-9-iso','t7h-16-perim','t7m-33-iso'],
+     nhan:'Tam giác cân, biết hai cạnh khác nhau, hỏi chu vi.',
+     cach:['Xét cạnh thứ ba bằng từng cạnh đã cho.','Loại trường hợp trái bất đẳng thức tam giác.','Tính chu vi.'],
+     vd:{de:'Tam giác cân có hai cạnh 4 cm và 10 cm. Tính chu vi.',giai:['4; 4; 10: $4 + 4 < 10$, loại.','10; 10; 4 thỏa mãn. Chu vi: 24 cm.']},
+     sai:'Trả lời cả hai kết quả.'},
+    {t:'Bài toán thực tế',ids:['ds7i-33-city'],
+     nhan:'Ba địa điểm không thẳng hàng, biết hai khoảng cách, hỏi khoảng cách thứ ba.',
+     cach:['Coi ba địa điểm là ba đỉnh tam giác.','Viết khoảng giá trị của khoảng cách cần xét.','So với bán kính phủ sóng, tầm hoạt động.'],
+     vd:{de:'$A$, $B$, $C$ không thẳng hàng, $AB = 20$ km, $AC = 90$ km. Loa ở $C$ nghe được trong bán kính 60 km. Ở $B$ có nghe được không?',giai:['$BC > 90 - 20 = 70$ (km).','$BC > 60$ nên không nghe được.']},
+     sai:'Lấy đúng $BC = 70$. Đó chỉ là cận, $BC$ lớn hơn 70.'},
+  ],
+  giai:{'m7-9-ineq':['*'],'m7-9-third':['*'],'m7i-33-range':['*'],'m7i-33-odd':['*'],'t7-9-int':['*'],'t7n4-33-prime':['*'],'m7-9-isoperim':['*'],'t7-9-iso':['*'],'t7h-16-perim':['*'],'t7m-33-iso':['*']},
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+});

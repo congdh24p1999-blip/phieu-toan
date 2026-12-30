@@ -1,0 +1,47 @@
+/* Bài học: Toán 7, Bài 26. Phép cộng và phép trừ đa thức một biến. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js');
+module.exports=bai({
+  mon:'toan',lop:7,bai:26,ch:7,
+  moTa:'Cộng, trừ đa thức một biến theo hàng ngang và đặt tính cột dọc, tìm đa thức chưa biết; ví dụ và câu tự luyện chấm máy.',
+  mucTieu:['Cộng, trừ được hai đa thức một biến.','Không sai dấu khi trừ.','Tìm được đa thức chưa biết, bậc và hệ số của kết quả.'],
+  lyThuyet:[
+    {t:'Cộng hai đa thức',
+     h:`<p><b>Cách 1.</b> Bỏ ngoặc rồi nhóm các hạng tử cùng bậc:</p><p>$(2x^2 + 3x - 1) + (x^2 - 5x + 4) = (2 + 1)x^2 + (3 - 5)x + (-1 + 4) = 3x^2 - 2x + 3$</p>
+        <p><b>Cách 2.</b> Đặt tính cột dọc: sắp xếp theo lũy thừa giảm dần, các hạng tử <b>cùng bậc thẳng cột</b>, khuyết bậc nào thì để trống chỗ đó.</p>`,
+     hoi:{q:'$(x^2 + 2x) + (3x^2 - 2x + 1)$ bằng',o:['$4x^2 + 1$','$4x^2 + 4x + 1$','$3x^4 + 1$','$4x^4 + 1$'],d:0,g:'$x^2 + 3x^2 = 4x^2$ và $2x - 2x = 0$. Số mũ giữ nguyên.'}},
+    {t:'Trừ hai đa thức',
+     h:`<p>Bỏ ngoặc có dấu trừ đằng trước: <b>đổi dấu mọi hạng tử</b> trong ngoặc.</p><p>$(2x^2 + 3x - 1) - (x^2 - 5x + 4) = 2x^2 + 3x - 1 - x^2 + 5x - 4 = x^2 + 8x - 5$</p>`,
+     saiHay:'Chỉ đổi dấu hạng tử đầu tiên: $-(x^2 - 5x + 4) = -x^2 - 5x + 4$ là sai.',
+     hoi:{q:'$-(2x^2 - 7x - 3)$ bằng',o:['$-2x^2 - 7x - 3$','$-2x^2 + 7x - 3$','$2x^2 + 7x + 3$','$-2x^2 + 7x + 3$'],d:3,g:'Đổi dấu cả ba hạng tử.'}},
+    {t:'Tìm đa thức chưa biết, bậc của kết quả',
+     h:`<ul><li>$A + B = C$ thì $B = C - A$.</li><li>$A - B = C$ thì $B = A - C$.</li><li>$B - A = C$ thì $B = C + A$.</li></ul>
+        <p>Bậc của tổng, hiệu có thể <b>nhỏ hơn</b> bậc của các đa thức ban đầu nếu hạng tử bậc cao nhất triệt tiêu: $(x^3 + x) - (x^3 - 2) = x + 2$, bậc 1.</p>`,
+     hoi:{q:'$P(x) - B(x) = x$ với $P(x) = 3x + 2$. $B(x)$ là',o:['$4x + 2$','$2x + 2$','$-2x - 2$','$2x$'],d:1,g:'$B(x) = P(x) - x = 2x + 2$.'}},
+  ],
+  nhoNhanh:[['Cộng','Cộng hệ số cùng bậc, giữ nguyên số mũ'],['Trừ','Đổi dấu mọi hạng tử của đa thức trừ'],['Đặt tính','Cùng bậc thẳng cột'],['Bậc kết quả','Thu gọn xong mới kết luận']],
+  dang:[
+    {t:'Cộng, trừ, thu gọn đa thức',ids:['m7i-26-collect','m7-7-add','m7-7-sub','ds7i-26-three'],
+     nhan:'Cho hai, ba đa thức, yêu cầu tính tổng, hiệu.',
+     cach:['Đặt từng đa thức trong ngoặc.','Bỏ ngoặc, chú ý dấu trừ.','Nhóm hạng tử cùng bậc, viết theo lũy thừa giảm dần.'],
+     vd:{de:'Tính $(4x^3 - x + 2) - (x^3 + 2x^2 - x - 5)$.',giai:['$= 4x^3 - x + 2 - x^3 - 2x^2 + x + 5$','$= 3x^3 - 2x^2 + 7$.']},
+     sai:'Cộng cả số mũ: $x^2 + x^2 = x^4$.'},
+    {t:'Tìm đa thức chưa biết',ids:['m7-7-find','t7n4-26-poly'],
+     nhan:'Cho $A + B = C$ hoặc $A - B = C$, tìm $B$; hoặc tìm hệ số khi biết vài giá trị.',
+     cach:['Coi đa thức như số, tìm số hạng, số trừ, số bị trừ.','Biết $P(0)$, $P(1)$, $P(-1)$: $P(0)$ cho hệ số tự do, cộng và trừ hai giá trị còn lại để tìm hệ số.'],
+     vd:{de:'Tìm $B(x)$ biết $B(x) - (x^2 + 1) = 2x - 3$.',giai:['$B(x) = (2x - 3) + (x^2 + 1)$','$= x^2 + 2x - 2$.']},
+     sai:'Lấy $C - A$ cho mọi trường hợp.'},
+    {t:'Bậc, hệ số, giá trị của tổng, hiệu',ids:['m7-7-degsum','m7i-26-lead','t7x-26-coef','t7i-26-free','t7i-26-val'],
+     nhan:'Chỉ hỏi bậc, một hệ số hoặc giá trị tại một điểm của tổng, hiệu.',
+     cach:['Hỏi một hệ số: chỉ cần tính ở bậc đó.','Hỏi bậc: xem hạng tử bậc cao nhất có triệt tiêu không.','Hỏi giá trị: thu gọn rồi thay, hoặc tính riêng $P(a)$, $Q(a)$.'],
+     vd:{de:'$P(x) = 3x^2 - 4x + 7$, $Q(x) = 3x^2 + x - 2$. Tìm bậc của $P(x) - Q(x)$.',giai:['$3x^2 - 3x^2 = 0$, $-4x - x = -5x$.','$P(x) - Q(x) = -5x + 9$, bậc 1.']},
+     sai:'Trả lời 2 mà không kiểm tra hạng tử triệt tiêu.'},
+    {t:'Bài toán thực tế',ids:['m7i-26-perim'],
+     nhan:'Độ dài cạnh cho bằng đa thức, hỏi chu vi.',
+     cach:['Viết tổng các cạnh, mỗi cạnh để trong ngoặc.','Thu gọn.'],
+     vd:{de:'Hình chữ nhật có hai cạnh $2x + 1$ và $x - 1$ (cm), $x > 1$. Viết đa thức tính chu vi.',giai:['Tổng hai cạnh: $(2x + 1) + (x - 1) = 3x$.','Chu vi: $2*3x = 6x$ (cm).']},
+     sai:'Quên một cạnh.'},
+  ],
+  giai:{'m7i-26-collect':['*'],'m7-7-add':['*'],'m7-7-sub':['*'],'m7-7-find':['*'],'t7n4-26-poly':['Thay x = 0; 1; −1 để có ba đẳng thức.','*'],'m7-7-degsum':['*'],'m7i-26-lead':['*'],'t7x-26-coef':['*'],'t7i-26-free':['*'],'t7i-26-val':['*'],'m7i-26-perim':['*']},
+  bo:['ds7-7-op'],
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+});
