@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 10, Bài 23. Năng lượng. Công cơ học */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(23,{
+  moTa:'Các dạng năng lượng, sự chuyển hoá và bảo toàn năng lượng, công của lực, công dương, công âm.',
+  mucTieu:['Nêu được sự chuyển hoá năng lượng trong các thiết bị quen thuộc.','Tính được công của lực không đổi khi có góc.','Biết khi nào công dương, âm, bằng 0.'],
+  lyThuyet:[
+    {t:'Năng lượng và sự bảo toàn',
+     h:'<p>Mọi hiện tượng đều cần năng lượng. Các dạng thường gặp: động năng, thế năng, nhiệt năng, điện năng, quang năng, hoá năng. Đơn vị: jun (J); 1 cal ≈ 4,184 J.</p><p>Năng lượng không tự sinh ra, không tự mất đi, chỉ <b>chuyển từ dạng này sang dạng khác</b> hoặc truyền từ vật này sang vật khác.</p>',
+     hoi:{q:'Pin Mặt Trời chuyển năng lượng ánh sáng thành',o:['động năng','điện năng','hoá năng','thế năng'],d:1,g:'Pin Mặt Trời tạo ra dòng điện.'}},
+    {t:'Công của lực không đổi',
+     h:'<p>Truyền năng lượng bằng cách tác dụng lực làm vật dịch chuyển gọi là <b>thực hiện công</b>:</p><p style="text-align:center;font-size:1.1em">$A = Fs cosα$</p><p>$α$ là góc giữa hướng của lực và hướng dịch chuyển. Lực cùng hướng chuyển động thì $A = Fs$. 1 J = 1 N·m.</p>',
+     saiHay:'Đơn vị N·m của công trùng chữ với đơn vị moment lực, nhưng công được đo bằng jun, moment thì không.',
+     hoi:{q:'Lực 50 N kéo vật đi 4 m theo hướng hợp với lực góc 60°. Công của lực là',o:['200 J','173 J','25 J','100 J'],d:3,g:'50 · 4 · cos 60° = 100 J.'}},
+    {t:'Dấu của công',
+     h:'<ul><li>$α$ &lt; 90°: công <b>dương</b>, lực giúp vật chuyển động (công phát động).</li><li>$α$ = 90°: công <b>bằng 0</b>. Trọng lực, lực đỡ của sàn không sinh công khi vật đi ngang.</li><li>$α$ &gt; 90°: công <b>âm</b>, lực cản trở chuyển động (công cản). Lực ma sát trượt: $A = -F_{ms}s$.</li></ul>',
+     saiHay:'Xách túi đi ngang trên đường phẳng, tay mỏi nhưng lực nâng của tay không sinh công, vì vuông góc với hướng đi.',
+     hoi:{q:'Vật đi lên cao, trọng lực thực hiện công',o:['dương','bằng 0','âm','tuỳ khối lượng'],d:2,g:'Trọng lực hướng xuống, vật đi lên: góc 180°.'}},
+    {t:'Tính công trong bài toán cụ thể',
+     h:'<ul><li>Nâng đều vật lên cao $h$: $A = mgh$.</li><li>Kéo trượt trên sàn: công ma sát có độ lớn $μmgs$.</li><li>Kéo lên mặt nghiêng dài $l$: tìm lực kéo rồi $A = Fl$.</li></ul>',
+     hoi:{q:'Nâng đều vật 5 kg lên cao 2 m, g = 10 m/s². Công của lực nâng là',o:['100 J','10 J','50 J','25 J'],d:0,g:'5 · 10 · 2 = 100 J.'}},
+  ],
+  nhoNhanh:[['Công','$A = Fs cosα$'],['Cùng hướng','$A = Fs$'],['Vuông góc','$A$ = 0'],['Lực ma sát trượt','$A = -F_{ms}s$'],['Nâng đều','$A = mgh$'],['Đơn vị','1 J = 1 N·m']],
+  dang:[
+    {t:'Chuyển hoá năng lượng, dấu của công',ids:['nl','dau','ct','hgoc','ch1','ch2','da'],
+     nhan:'Hỏi dạng năng lượng, công dương hay âm, góc nào công lớn nhất.',
+     cach:['Thiết bị nhận năng lượng dạng gì, cho ra dạng gì?','So góc giữa lực và hướng dịch chuyển với 90°.'],
+     vd:{de:'Thùng hàng được kéo trên sàn ngang. Nêu dấu của công lực kéo, lực ma sát, trọng lực, lực đỡ của sàn.',giai:['Lực kéo: dương. Ma sát: âm.','Trọng lực và lực đỡ vuông góc với hướng đi: bằng 0.']},
+     sai:'Cho rằng cứ có lực tác dụng là có công.'},
+    {t:'Tính công của lực',ids:['A','goc','P','s'],
+     nhan:'Cho lực, quãng đường, góc; hoặc nâng vật lên cao.',
+     cach:['Xác định góc giữa lực và hướng đi.','Lực nâng đều bằng trọng lượng.','Tìm quãng đường: $s = [A|F]$ khi lực cùng hướng.'],
+     vd:{de:'Kéo xe bằng dây hợp với phương ngang góc 45°, lực 100 N, xe đi 20 m. Tính công của lực kéo.',giai:['$A$ = 100 · 20 · cos 45° ≈ 1 414 J.']},
+     sai:'Lấy góc hợp với phương thẳng đứng mà vẫn nhân cos.'},
+    {t:'Công khi phải tìm lực hoặc quãng đường trước',ids:['ms','a','ng','d1','d2'],
+     nhan:'Có hệ số ma sát, có thời gian, có mặt phẳng nghiêng.',
+     cach:['Tìm lực: $F_{ms} = μN$, hoặc lực kéo từ điều kiện đều.','Tìm quãng đường: $a = [F|m]$ rồi $s = [1|2]at^2$.','Nhân lại, xét dấu.'],
+     vd:{de:'Kéo đều vật 10 kg lên dốc dài 4 m, nghiêng 30°, không ma sát, $g$ = 10 m/s². Tính công của lực kéo và so với nâng thẳng đứng lên cùng độ cao.',giai:['$F = mg sin30°$ = 50 N, $A$ = 50 · 4 = 200 J.','Độ cao 4 · 0,5 = 2 m, nâng thẳng: 100 · 2 = 200 J. Hai công bằng nhau.','Mặt nghiêng cho lợi về lực, không cho lợi về công.']},
+     sai:'Lấy chiều cao dốc thay cho chiều dài khi tính công lực kéo dọc dốc.'},
+  ],
+  giai:{
+    A:'Lực cùng hướng với chuyển động nên A = Fs.',goc:'Lực hợp với hướng đi một góc nên nhân thêm cos của góc đó.',P:'Nâng đều nên lực nâng bằng trọng lượng.',s:'Từ A = Fs suy ra s = A : F.',ms:'Tính lực ma sát trượt rồi nhân quãng đường.',a:'Tìm gia tốc, tìm quãng đường, rồi mới tính công.',ng:'Kéo đều nên lực kéo cân bằng với thành phần trọng lực dọc mặt nghiêng và lực ma sát.',
+  },
+});

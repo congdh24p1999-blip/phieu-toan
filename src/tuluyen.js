@@ -12,6 +12,8 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
   ['mc40','40 câu trắc nghiệm','Toàn bộ là câu nhiều phương án lựa chọn.']];
 /* lớp đã có đủ trang bài học (../hoc/toan-<lớp>/, dựng bằng tools/ghep-hoc.js): chương cuối của học kì I */
 const TU_HOC={6:5,7:5,8:5,9:5,10:5,11:5,12:3};
+/* môn khác đã có trang học từng bài: [tên môn, thư mục] */
+const TU_HOC_MON={10:[['Vật lí 10','hoc/ly-10/']]};
 let TU={};
 function tuLoad(){let o={};try{o=JSON.parse(localStorage.getItem(TU_KEY)||'{}')||{}}catch(e){}
   TU=Object.assign({g:9,what:'bai',les:{},n:10,d:'chuan',mode:'luyen',tl:'tln',k:'gk1',s:'chuan'},o);
@@ -92,13 +94,14 @@ function tuRender(){
       ${g===9||g===12?`<p class="qzsmall">Muốn có thêm phiếu in ra giấy, có lời giải chi tiết? Xem <a href="ban-phieu.html#toan-${g}">phiếu ôn thi ${g===9?'vào lớp 10':'tốt nghiệp THPT'} có lời giải</a>.</p>`:''}`;
   const ngay=`<p class="qznote goiy">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>`;
   const onTN=g===12?`<p class="qznote goiy">Ôn thi tốt nghiệp THPT: <a href="on-thi-tot-nghiep.html"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`:'';
+  const monKhac=(TU_HOC_MON[g]||[]).map(([t,h])=>`<p class="qznote goiy">Học môn khác: <a href="${h}"><b>${t} theo từng bài</b></a>, có mô phỏng và câu tự luyện chấm ngay.</p>`).join('');
   root.innerHTML=`<div class="qzwrap tuwrap">
     ${tuBar()}
     <div class="qzcard">
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp rồi học, luyện ngay trên điện thoại hoặc máy tính. Có lời giải từng câu, không cần tài khoản.</p>
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
-      ${hoc?tuHoc()+onTN+ngay:ngay+phieu}
+      ${hoc?tuHoc()+monKhac+onTN+ngay:ngay+phieu}
     </div>
     ${hoc?`<details class="qzcard tuphu" id="tuPhu"${tuMo()?' open':''}><summary><b>Tự tạo phiếu ôn hoặc làm đề kiểm tra</b><span>Ghép nhiều bài thành một phiếu, đề giữa kì, cuối kì${g===9?', ôn thi vào lớp 10':g===12?', ôn thi tốt nghiệp THPT':''}.</span></summary>${phieu}</details>`:''}
     ${tuHistHTML()}

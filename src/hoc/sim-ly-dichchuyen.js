@@ -1,0 +1,6 @@
+/* Quãng đường và độ dịch chuyển: đi Đông a mét rồi Bắc x mét */
+moPhong({a:50,x:20,dap:[[40,30],[50,0],[60,80]],oa:v=>v+' m',ox:v=>v+' m',
+  ve(a,x){const k=3.4,X=36,Y=318,d=Math.hypot(a,x),g=Math.atan2(x,a)*180/Math.PI;let l='';for(let i=0;i<=8;i++)l+=lT(X+i*10*k,Y,X+i*10*k,Y-80*k)+lT(X,Y-i*10*k,X+80*k,Y-i*10*k);
+    return{svg:l+lC(X+80*k+12,Y+22,'Đông','muted','end')+lC(X-2,Y-80*k-10,'Bắc','muted','start')+(a?lT(X,Y,X+a*k,Y,'t','style="stroke-width:5;opacity:.55"'):'')+(x?lT(X+a*k,Y,X+a*k,Y-x*k,'t','style="stroke-width:5;opacity:.55"'):'')+lM(X,Y,d*k,g,'accent')+`<circle cx="${X}" cy="${Y}" r="5" fill="var(--ink)"/>`+lD(366,`Quãng đường s = ${a} + ${x} = ${a+x} m`)+lD(392,`Độ dịch chuyển d ${xx(d)} ${simSo(d)} m`,'accent',16),
+      chu:!a&&!x?'Chưa đi thì cả hai bằng 0.':!a||!x?'Đi thẳng một chiều: <b>độ dịch chuyển bằng quãng đường</b>.':`d = √(${a}² + ${x}²) ${xx(d)} ${simSo(d)} m, hợp với hướng Đông góc ${xx(g,0)} ${simSo(g,0)}°.<br>Có rẽ nên độ dịch chuyển <b>nhỏ hơn</b> quãng đường.`}},
+  tt:[['Đi để độ dịch chuyển đúng 50 m mà có rẽ.',(a,x)=>gan(Math.hypot(a,x),50)&&a>0&&x>0],['Đi để độ dịch chuyển bằng quãng đường (khác 0).',(a,x)=>a+x>0&&!(a&&x)],['Đi quãng đường 140 m mà chỉ dịch chuyển 100 m.',(a,x)=>a+x===140&&gan(Math.hypot(a,x),100)]]});

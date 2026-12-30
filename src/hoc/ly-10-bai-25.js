@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 10, Bài 25. Động năng, thế năng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(25,{
+  moTa:'Động năng, liên hệ động năng với công của lực, thế năng trọng trường và mốc thế năng.',
+  mucTieu:['Tính được động năng, thế năng.','Biết thế năng phụ thuộc mốc.','Dùng được liên hệ giữa độ biến thiên động năng và công của hợp lực.'],
+  lyThuyet:[
+    {t:'Động năng',
+     h:'<p>Vật có động năng vì nó đang chuyển động:</p><p style="text-align:center;font-size:1.1em">$W_đ = [1|2]mv^2$</p><p>Tốc độ tăng 2 lần thì động năng tăng <b>4 lần</b>. Động năng luôn không âm.</p>',
+     saiHay:'Quên bình phương tốc độ, hoặc để km/h trong công thức.',
+     hoi:{q:'Vật 4 kg chuyển động 3 m/s. Động năng là',o:['12 J','6 J','36 J','18 J'],d:3,g:'0,5 · 4 · 3² = 18 J.'}},
+    {t:'Động năng và công của hợp lực',
+     h:'<p>Công của hợp lực bằng độ biến thiên động năng:</p><p style="text-align:center;font-size:1.1em">$A = [1|2]mv^2 - [1|2]mv_0^2$</p><p>Công dương thì động năng tăng, công âm thì động năng giảm. Vật hãm lại đến khi dừng: $F*s = [1|2]mv_0^2$.</p>',
+     hoi:{q:'Xe có động năng 200 kJ dừng lại sau 50 m. Lực hãm trung bình là',o:['4 kN','10 kN','250 N','40 kN'],d:0,g:'200 000 : 50 = 4 000 N.'}},
+    {t:'Thế năng trọng trường',
+     h:'<p>Vật ở độ cao $h$ so với mốc có thế năng:</p><p style="text-align:center;font-size:1.1em">$W_t = mgh$</p><p>Giá trị phụ thuộc cách chọn <b>mốc thế năng</b>. Vật ở dưới mốc thì $h$ âm, thế năng âm. <b>Hiệu</b> thế năng giữa hai vị trí không phụ thuộc mốc.</p>',
+     saiHay:'Tính độ cao từ mặt đất trong khi đề chọn mốc ở chỗ khác.',
+     hoi:{q:'Vật 2 kg ở đáy hố sâu 3 m, mốc tại mặt đất, g = 10 m/s². Thế năng là',o:['60 J','−60 J','0','−6 J'],d:1,g:'h = −3 m nên thế năng 2 · 10 · (−3) = −60 J.'}},
+    {t:'Thế năng và công của trọng lực',
+     h:'<p>Trọng lực thực hiện công bằng <b>độ giảm thế năng</b>, chỉ phụ thuộc độ cao đầu và cuối, không phụ thuộc đường đi:</p><p style="text-align:center;font-size:1.1em">$A = mg(h_1 - h_2)$</p>',
+     hoi:{q:'Vật 1 kg đi từ độ cao 8 m xuống 3 m theo đường cong, g = 10 m/s². Công của trọng lực là',o:['80 J','30 J','50 J','110 J'],d:2,g:'1 · 10 · (8 − 3) = 50 J, đường đi không ảnh hưởng.'}},
+  ],
+  nhoNhanh:[['Động năng','$W_đ = [1|2]mv^2$'],['Thế năng','$W_t = mgh$'],['Công của hợp lực','$A = W_{đ2} - W_{đ1}$'],['Hãm đến khi dừng','$Fs = [1|2]mv_0^2$'],['Dưới mốc','Thế năng âm']],
+  dang:[
+    {t:'Lí thuyết, so sánh, mốc thế năng',ids:['dn','theng','ct','ctt','ud','ld','moc'],
+     nhan:'Hỏi động năng đổi mấy lần, thế năng âm khi nào, ứng dụng.',
+     cach:['Thay phần tăng, giảm vào $mv^2$.','Thế năng: xác định $h$ so với mốc, kèm dấu.'],
+     vd:{de:'Khối lượng giảm 2 lần, tốc độ tăng 4 lần. Động năng đổi thế nào?',giai:['$mv^2$ đổi theo tỉ số 4² : 2 = 8.','Động năng tăng 8 lần.']},
+     sai:'Cho rằng thế năng không thể âm.'},
+    {t:'Tính động năng, thế năng, tốc độ',ids:['d','xe','t','v','d1'],
+     nhan:'Thay số trực tiếp vào hai công thức.',
+     cach:['Đổi g ra kg, km/h ra m/s.','Tìm tốc độ: $v = √{[2W_đ|m]}$.'],
+     vd:{de:'Quả bóng 400 g ở độ cao 5 m, đang bay với tốc độ 10 m/s. Tính động năng và thế năng (mốc tại mặt đất, $g$ = 10 m/s²).',giai:['$W_đ$ = 0,5 · 0,4 · 10² = 20 J.','$W_t$ = 0,4 · 10 · 5 = 20 J.']},
+     sai:'Để khối lượng là gam.'},
+    {t:'Công làm thay đổi động năng',ids:['A','ham','go','d2'],
+     nhan:'Vật tăng tốc hoặc hãm lại, viên đạn xuyên gỗ, hỏi công hoặc lực.',
+     cach:['Tính động năng đầu và cuối.','Hiệu của chúng bằng công của hợp lực.','Chia công cho quãng đường để ra lực.'],
+     vd:{de:'Đạn 20 g bay 300 m/s xuyên qua tấm ván dày 5 cm, ra khỏi ván còn 100 m/s. Tính lực cản trung bình của ván.',giai:['Động năng giảm: 0,5 · 0,02 · (300² − 100²) = 800 J.','$F$ = 800 : 0,05 = 16 000 N.']},
+     sai:'Tính $[1|2]m(v_2 - v_1)^2$. Phải lấy hiệu hai bình phương, không phải bình phương của hiệu.'},
+  ],
+  giai:{
+    d:'Thay số vào công thức động năng.',xe:'Đổi tốc độ ra m/s rồi thay vào công thức động năng.',t:'Độ cao tính từ mốc thế năng.',v:'Từ công thức động năng suy ra tốc độ.',A:'Công của hợp lực bằng động năng sau trừ động năng trước.',ham:'Công của lực hãm có độ lớn bằng động năng ban đầu.',go:'Động năng của đạn chuyển hết thành công thắng lực cản. Đổi g ra kg, cm ra m.',
+  },
+});

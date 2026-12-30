@@ -1,0 +1,8 @@
+/* Đòn bẩy: bên trái 6 N ở ô 4 (moment 24) */
+moPhong({a:4,x:3,dap:[[4,6],[12,2],[5,5]],oa:v=>v+' N',ox:v=>v+' ô',
+  ve(P,d){const M=P*d,h=Math.max(-14,Math.min(14,(24-M)*1.2)),r=h*Math.PI/180,k=25,X=175,Y=150,p=v=>[X+v*k*Math.cos(r),Y-v*k*Math.sin(r)],[ax,ay]=p(-6.3),[bx,by]=p(6.3),[lx,ly]=p(-4),[rx,ry]=p(d);let g='';for(let i=-6;i<=6;i++){const [x,y]=p(i);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--ink)"/>`+(i?`<text x="${x.toFixed(1)}" y="${(y-12).toFixed(1)}" text-anchor="middle">${Math.abs(i)}</text>`:'')}
+    const qua=(x,y,n,m)=>{const s=20+n*1.6;return lT(x,y,x,y+34,'t')+`<rect x="${(x-s/2).toFixed(1)}" y="${(y+34).toFixed(1)}" width="${s}" height="${s}" rx="3" style="fill:var(--${m})"/>`+lC(x,y+34+s+18,n+' N',m)};
+    return{svg:`<path d="M${X} ${Y+2}l-16 130h32z" style="fill:var(--accent-soft);stroke:var(--muted)"/><path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}" style="stroke:var(--muted);stroke-width:7;stroke-linecap:round"/>`+g+`<circle cx="${X}" cy="${Y}" r="7" fill="var(--pen)"/>`+qua(lx,ly,6,'accent')+qua(rx,ry,P,'ok')+lNen(40,310,282)
+        +lD(326,'Moment bên trái: 6 · 4 = 24','accent',15)+lD(352,`Moment bên phải: ${P} · ${d} = ${M}`,'ok',15)+lD(384,M===24?'CÂN BẰNG':M>24?'Quay theo chiều kim đồng hồ':'Quay ngược chiều kim đồng hồ',M===24?'ok':'pen',16),
+      chu:M===24?`6 · 4 = ${P} · ${d}: hai moment bằng nhau nên thanh nằm ngang.`+(P<6?' Lực nhỏ hơn nhưng cánh tay đòn dài hơn.':''):'So <b>tích</b> lực nhân cánh tay đòn, không so riêng lực.'}},
+  tt:[['Giữ thanh cân bằng bằng vật nhẹ nhất có thể.',(P,d)=>P===4&&d===6],['Treo ở ô số 2 mà thanh vẫn cân bằng.',(P,d)=>P===12&&d===2],['Dùng vật nhẹ hơn 6 N để thắng bên trái.',(P,d)=>P<6&&P*d>24]]});

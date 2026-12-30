@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 6. Thực hành: Đo tốc độ của vật chuyển động */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(6,{
+  moTa:'Dùng cổng quang điện, đồng hồ đo thời gian hiện số để đo tốc độ trung bình, tốc độ tức thời; xử lí số liệu và sai số.',
+  mucTieu:['Kể được dụng cụ và chế độ đo cần chọn.','Tính được tốc độ trung bình, tốc độ tức thời từ số liệu.','Tính được sai số và biết cách làm phép đo chính xác hơn.'],
+  lyThuyet:[
+    {t:'Đo tốc độ là đo quãng đường và thời gian',
+     h:'<p>Vì $v = [s|t]$ nên đo tốc độ là phép đo gián tiếp. Cách thường gặp:</p><ul><li><b>Đồng hồ bấm giây:</b> đơn giản, nhưng có sai số do phản xạ tay (khoảng 0,1 s đến 0,2 s).</li><li><b>Cổng quang điện và đồng hồ hiện số:</b> máy tự đóng, ngắt nên không còn sai số phản xạ.</li><li><b>Súng bắn tốc độ:</b> đo tốc độ tức thời của xe.</li></ul>',
+     hoi:{q:'Dùng cổng quang điện thay cho đồng hồ bấm giây chủ yếu để',o:['đỡ phải đo quãng đường','bỏ sai số do phản xạ của người đo','viên bi chạy nhanh hơn','không cần tính toán'],d:1,g:'Cổng quang tự đóng, ngắt đồng hồ khi vật đi qua.'}},
+    {t:'Bộ dụng cụ trong phòng thực hành',
+     h:'<ul><li>Máng có đoạn nghiêng và đoạn nằm ngang, viên bi thép, nam châm điện giữ và thả bi.</li><li>Hai cổng quang điện A, B; thước đo; đồng hồ đo thời gian hiện số.</li></ul><p>Chế độ của đồng hồ:</p><ul><li><b>MODE A</b> hoặc <b>MODE B</b>: thời gian vật <b>chắn</b> một cổng quang. Dùng để đo tốc độ tức thời.</li><li><b>MODE A ↔ B</b>: thời gian vật đi <b>từ cổng A đến cổng B</b>. Dùng để đo tốc độ trung bình.</li></ul>',
+     saiHay:'Để MODE A ↔ B rồi dùng đường kính viên bi để tính. Chế độ này phải dùng khoảng cách giữa hai cổng.',
+     hoi:{q:'Muốn đo tốc độ tức thời của viên bi tại cổng A, chọn',o:['MODE A ↔ B','MODE T','MODE A','tắt đồng hồ'],d:2,g:'MODE A đo thời gian viên bi chắn cổng A.'}},
+    {t:'Tính tốc độ từ số liệu',
+     h:'<ul><li>Tốc độ trung bình giữa hai cổng: $v = [s|t]$, $s$ là khoảng cách AB.</li><li>Tốc độ tức thời tại một cổng: $v = [d|t]$, $d$ là <b>đường kính viên bi</b> (hoặc bề rộng tấm chắn), $t$ là thời gian chắn cổng.</li></ul><p>Bề rộng càng nhỏ thì thời gian chắn càng ngắn, giá trị tính được càng gần tốc độ tức thời.</p>',
+     hoi:{q:'Viên bi đường kính 1 cm chắn cổng quang 0,005 s. Tốc độ tức thời là',o:['2 m/s','0,2 m/s','200 m/s','0,5 m/s'],d:0,g:'0,01 : 0,005 = 2 m/s.'}},
+    {t:'Xử lí số liệu',
+     h:'<p>Đo thời gian ít nhất 3 lần, lấy trung bình rồi mới tính tốc độ. Sai số tỉ đối: $δv = δs + δt$. Nếu quãng đường đo rất chính xác thì $δv$ gần bằng $δt$.</p><p>Muốn giảm sai số: tăng quãng đường đo, chỉnh cổng quang đúng vị trí, thả bi nhẹ nhàng, đo nhiều lần.</p>',
+     hoi:{q:'Vì sao đo thời gian chạy 100 m bằng bấm giây chính xác hơn đo thời gian chạy 10 m?',o:['Vì chạy 100 m nhanh hơn','Vì đồng hồ chạy đúng hơn','Vì không có sai số phản xạ','Vì sai số phản xạ như nhau mà thời gian đo dài hơn'],d:3,g:'Sai số tuyệt đối gần như nhau, thời gian càng dài thì sai số tỉ đối càng nhỏ.'}},
+  ],
+  nhoNhanh:[['MODE A ↔ B','Thời gian đi từ A đến B'],['MODE A hoặc B','Thời gian chắn một cổng'],['Tốc độ trung bình','$v = [s|t]$, $s$ = AB'],['Tốc độ tức thời','$v = [d|t]$, $d$ là đường kính viên bi'],['Sai số','$δv = δs + δt$']],
+  dang:[
+    {t:'Dụng cụ, chế độ đo, cách đo',ids:['dc','pp','dcu','tthoi','cbi','uu'],
+     nhan:'Đề hỏi cần dụng cụ gì, chọn chế độ nào, cách nào đo chính xác hơn.',
+     cach:['Hỏi tức thời: một cổng quang, bề rộng vật chắn.','Hỏi trung bình: hai cổng quang, khoảng cách giữa hai cổng.','Dụng cụ không đo chiều dài hay thời gian thì không cần.'],
+     vd:{de:'Muốn biết viên bi đi qua cổng B nhanh hay chậm tại đúng lúc đó, cần đo gì và để đồng hồ ở chế độ nào?',giai:['Đó là tốc độ tức thời tại B.','Đo đường kính viên bi bằng thước cặp, để MODE B để đọc thời gian viên bi chắn cổng B.','Tính $v = [d|t]$.']},
+     sai:'Nhầm thời gian chắn cổng với thời gian đi giữa hai cổng.'},
+    {t:'Tính tốc độ từ số liệu thí nghiệm',ids:['tb','tt','ax','buoc','d1'],
+     nhan:'Đề cho khoảng cách (cm), đường kính (cm hoặc mm) và thời gian đo được.',
+     cach:['Đổi cm, mm ra m.','Xác định thời gian đề cho là chắn cổng hay đi giữa hai cổng.','Chia quãng đường tương ứng cho thời gian đó.'],
+     vd:{de:'Hai cổng quang cách nhau 40 cm. Bi đường kính 2 cm đi từ A đến B hết 0,5 s, chắn cổng B trong 0,02 s. Tính tốc độ trung bình trên AB và tốc độ tức thời tại B.',giai:['Trung bình: 0,4 : 0,5 = 0,8 m/s.','Tức thời tại B: 0,02 : 0,02 = 1 m/s.']},
+     sai:'Quên đổi cm ra m.'},
+    {t:'Xử lí bảng số liệu và sai số',ids:['tbba','sst','px','d2'],
+     nhan:'Có bảng ba lần đo thời gian, hoặc hỏi sai số tỉ đối.',
+     cach:['Tính thời gian trung bình trước.','Lấy quãng đường chia thời gian trung bình.','Sai số tỉ đối của tốc độ: cộng $δs$ và $δt$.'],
+     vd:{de:'Ba lần đo thời gian đi 50 cm: 0,249 s; 0,251 s; 0,250 s. Tính tốc độ trung bình và sai số ngẫu nhiên trung bình của thời gian.',giai:['Trung bình: 0,250 s. Tốc độ: 0,5 : 0,25 = 2 m/s.','Độ lệch: 0,001; 0,001; 0. Trung bình ≈ 0,0007 s.']},
+     sai:'Tính ba tốc độ rồi làm tròn từng số trước khi lấy trung bình, sai số cộng dồn.'},
+  ],
+  giai:{
+    tb:'MODE A ↔ B cho thời gian đi giữa hai cổng, nên lấy khoảng cách hai cổng chia thời gian (đổi cm ra m).',tt:'Tốc độ tức thời bằng đường kính viên bi chia cho thời gian chắn cổng.',tbba:'Lấy trung bình ba lần đo rồi mới tính tốc độ.',sst:'Tính trung bình, độ lệch từng lần, rồi trung bình các độ lệch.',px:'Bỏ qua sai số quãng đường nên sai số tỉ đối của tốc độ bằng sai số tỉ đối của thời gian.',ax:'Tính tốc độ tức thời tại từng cổng rồi trừ.',buoc:'Quãng đường bằng số bước nhân độ dài mỗi bước. Cuối cùng nhân 3,6 để đổi ra km/h.',
+  },
+});

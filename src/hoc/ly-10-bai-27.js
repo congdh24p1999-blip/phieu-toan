@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 27. Hiệu suất */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(27,{
+  moTa:'Năng lượng có ích, năng lượng hao phí, hiệu suất của máy, ròng rọc, mặt phẳng nghiêng, động cơ.',
+  mucTieu:['Chỉ ra được phần có ích, phần hao phí.','Tính được hiệu suất theo năng lượng hoặc công suất.','Tính ngược được công toàn phần từ hiệu suất.'],
+  lyThuyet:[
+    {t:'Có ích và hao phí',
+     h:'<p>Máy nhận năng lượng toàn phần $W_{tp}$, chỉ một phần được dùng đúng mục đích là <b>có ích</b> $W_{ci}$, phần còn lại là <b>hao phí</b> $W_{hp}$ (thường là nhiệt do ma sát):</p><p style="text-align:center;font-size:1.1em">$W_{tp} = W_{ci} + W_{hp}$</p>',
+     hoi:{q:'Quạt điện: phần năng lượng có ích là',o:['nhiệt làm nóng động cơ','tiếng ồn','động năng của gió','điện năng tiêu thụ'],d:2,g:'Mục đích của quạt là tạo ra gió.'}},
+    {t:'Hiệu suất',
+     h:'<p style="text-align:center;font-size:1.1em">$H = [W_{ci}|W_{tp}]*100% = [P_{ci}|P_{tp}]*100%$</p><p>Hiệu suất không có đơn vị và luôn <b>nhỏ hơn 100%</b> với máy thật.</p>',
+     saiHay:'Lấy toàn phần chia có ích, ra kết quả lớn hơn 100%.',
+     hoi:{q:'Máy nhận 500 J, sinh công có ích 350 J. Hiệu suất là',o:['30%','70%','143%','35%'],d:1,g:'350 : 500 = 70%.'}},
+    {t:'Tính ngược',
+     h:'<ul><li>Biết $H$ và toàn phần: $W_{ci} = H*W_{tp}$.</li><li>Biết $H$ và có ích: $W_{tp} = [W_{ci}|H]$ (chia, không nhân).</li><li>Hao phí: $W_{hp} = (1 - H)*W_{tp}$.</li></ul>',
+     hoi:{q:'Hiệu suất 80%, công có ích 400 J. Công toàn phần là',o:['320 J','480 J','80 J','500 J'],d:3,g:'400 : 0,8 = 500 J.'}},
+    {t:'Phần có ích trong máy cơ đơn giản',
+     h:'<ul><li>Nâng vật lên cao $h$ (ròng rọc, mặt phẳng nghiêng, cần cẩu): $A_{ci} = mgh$.</li><li>Công toàn phần: lực kéo nhân quãng đường kéo, $A_{tp} = Fl$.</li><li>Máy bơm: $A_{ci} = mgh$ của nước.</li></ul><p>Tăng hiệu suất: bôi trơn, giảm ma sát, chọn thiết bị tốt hơn (đèn LED thay đèn sợi đốt).</p>',
+     hoi:{q:'Kéo vật nặng 300 N lên cao 1 m bằng mặt nghiêng dài 3 m, lực kéo 125 N. Hiệu suất là',o:['80%','42%','125%','60%'],d:0,g:'300 · 1 : (125 · 3) = 300 : 375 = 80%.'}},
+  ],
+  nhoNhanh:[['Hiệu suất','$H = [W_{ci}|W_{tp}]*100%$'],['Theo công suất','$H = [P_{ci}|P_{tp}]*100%$'],['Tìm có ích','Toàn phần nhân $H$'],['Tìm toàn phần','Có ích chia $H$'],['Nâng vật','$A_{ci} = mgh$']],
+  dang:[
+    {t:'Nhận biết có ích, hao phí; so sánh hiệu suất',ids:['hs','ct','den','tang','hhp','ss','dem'],
+     nhan:'Hỏi phần nào có ích, cách tăng hiệu suất, máy nào hiệu suất cao hơn.',
+     cach:['Mục đích của máy là gì? Năng lượng phục vụ mục đích đó là có ích.','So sánh: tính tỉ số có ích trên toàn phần, không so số jun.'],
+     vd:{de:'Máy A nhận 1 000 J, có ích 600 J. Máy B nhận 400 J, có ích 300 J. Máy nào có hiệu suất cao hơn?',giai:['A: 60%. B: 75%.','Máy B có hiệu suất cao hơn dù công có ích ít hơn.']},
+     sai:'Chọn máy có công có ích lớn hơn.'},
+    {t:'Tính hiệu suất, phần có ích, phần hao phí',ids:['H','ci','hp','d1'],
+     nhan:'Cho hai trong ba số: toàn phần, có ích, hiệu suất.',
+     cach:['Viết $H$ dưới dạng số thập phân: 40% = 0,4.','Tìm số còn thiếu theo sơ đồ toàn phần → có ích → hao phí.'],
+     vd:{de:'Động cơ 500 W có hiệu suất 85%. Tính công suất có ích và hao phí.',giai:['Có ích: 0,85 · 500 = 425 W.','Hao phí: 500 − 425 = 75 W.']},
+     sai:'Lấy phần hao phí chia toàn phần rồi gọi là hiệu suất.'},
+    {t:'Hiệu suất của máy nâng, máy bơm, động cơ',ids:['keo','bom','ng','xang','d2'],
+     nhan:'Ròng rọc, mặt phẳng nghiêng, máy bơm, ô tô dùng xăng.',
+     cach:['Tính công có ích ($mgh$ hoặc $F_k s$).','Tính năng lượng toàn phần (công kéo, điện năng, nhiệt do xăng cháy).','Dùng $H$ để nối hai số.'],
+     vd:{de:'Động cơ 2 kW hiệu suất 60% kéo vật 240 kg lên cao 10 m, $g$ = 10 m/s². Mất bao lâu?',giai:['$A_{ci}$ = 240 · 10 · 10 = 24 000 J.','Công suất có ích: 0,6 · 2 000 = 1 200 W.','$t$ = 24 000 : 1 200 = 20 s.']},
+     sai:'Nhân công có ích với $H$ để tìm công toàn phần. Phải chia.'},
+  ],
+  giai:{
+    H:'Lấy phần có ích chia phần toàn phần.',ci:'Phần có ích bằng hiệu suất nhân phần toàn phần.',hp:'Phần hao phí chiếm phần còn lại so với 100%.',keo:'Tính công có ích để nâng vật, rồi chia cho hiệu suất.',bom:'Tính năng lượng có ích trong thời gian đó, rồi suy ra khối lượng và thể tích nước.',ng:'Có ích là công nâng vật thẳng đứng, toàn phần là công kéo dọc mặt nghiêng.',xang:'Tính nhiệt lượng do xăng toả ra, nhân hiệu suất được công của lực kéo, rồi chia quãng đường.',
+  },
+});

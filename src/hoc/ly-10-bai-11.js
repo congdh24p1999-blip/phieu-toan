@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 11. Thực hành: Đo gia tốc rơi tự do */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(11,{
+  moTa:'Đo gia tốc rơi tự do bằng nam châm điện, cổng quang điện; tính g từ số liệu, từ đồ thị s theo t², sai số.',
+  mucTieu:['Nắm được cách bố trí thí nghiệm và chế độ của đồng hồ.','Tính được $g$ từ quãng đường và thời gian rơi.','Tính được sai số và viết đúng kết quả đo.'],
+  lyThuyet:[
+    {t:'Ý tưởng của phép đo',
+     h:'<p>Thả vật rơi không vận tốc đầu, đo quãng đường $s$ và thời gian rơi $t$. Vì $s = [1|2]gt^2$ nên</p><p style="text-align:center;font-size:1.1em">$g = [2s|t^2]$</p><p>Đây là phép đo gián tiếp: đo $s$ bằng thước, đo $t$ bằng đồng hồ hiện số.</p>',
+     hoi:{q:'Vật rơi 0,45 m hết 0,3 s. Gia tốc rơi tự do tính được là',o:['5 m/s²','10 m/s²','1,5 m/s²','3 m/s²'],d:1,g:'g = 2 · 0,45 : 0,3² = 10 m/s².'}},
+    {t:'Dụng cụ và cách làm',
+     h:'<ul><li><b>Nam châm điện</b> giữ trụ thép, nối ổ A. Ngắt điện thì vật rơi và đồng hồ bắt đầu chạy.</li><li><b>Cổng quang điện</b> nối ổ B. Vật đi qua thì đồng hồ dừng.</li><li>Đồng hồ để <b>MODE A ↔ B</b>.</li></ul><p>Thứ tự: chỉnh giá thẳng đứng bằng dây dọi, đặt cổng quang cách vật quãng đường $s$, nhấn RESET, thả vật, đọc thời gian. Làm lại nhiều lần rồi đổi $s$.</p>',
+     saiHay:'Đo $s$ từ mặt đất. Phải đo từ vị trí đầu của vật đến cổng quang.',
+     hoi:{q:'Vì sao dùng trụ thép mà không dùng quả bóng xốp?',o:['Trụ thép rẻ hơn','Trụ thép rơi chậm hơn','Lực cản không khí lên trụ thép không đáng kể','Bóng xốp không có trọng lượng'],d:2,g:'Lực cản nhỏ thì vật mới coi được là rơi tự do. Trụ thép cũng được nam châm giữ.'}},
+    {t:'Dùng đồ thị',
+     h:'<p>$s = [g|2]*t^2$ nên $s$ tỉ lệ với $t^2$ (không phải với $t$). Đồ thị $s$ theo $t^2$ là đường thẳng qua gốc toạ độ, độ dốc bằng $[g|2]$. Vậy</p><p style="text-align:center;font-size:1.1em">$g = 2$ · độ dốc</p>',
+     hoi:{q:'Đồ thị s theo t² đi qua điểm (0,1 s²; 0,49 m). Giá trị g là',o:['4,9 m/s²','0,98 m/s²','49 m/s²','9,8 m/s²'],d:3,g:'Độ dốc 0,49 : 0,1 = 4,9; g = 2 · 4,9 = 9,8 m/s².'}},
+    {t:'Sai số và kết quả',
+     h:'<p>Vì có $t^2$ nên sai số tỉ đối của thời gian được tính hai lần:</p><p style="text-align:center;font-size:1.1em">$δg = δs + 2δt$, $Δg = δg*g$</p><p>Viết kết quả: $g$ = (giá trị trung bình ± $Δg$) m/s².</p>',
+     hoi:{q:'δs = 1%, δt = 1,5%. Sai số tỉ đối của g là',o:['4%','2,5%','3,25%','1,5%'],d:0,g:'1% + 2 · 1,5% = 4%.'}},
+  ],
+  nhoNhanh:[['Công thức','$g = [2s|t^2]$'],['Đồng hồ','MODE A ↔ B'],['Đồ thị $s$ theo $t^2$','Độ dốc bằng $[g|2]$'],['Sai số tỉ đối','$δg = δs + 2δt$'],['Sai số tuyệt đối','$Δg = δg*g$']],
+  dang:[
+    {t:'Dụng cụ, trình tự thí nghiệm',ids:['tn','mode','dc','vat','buoc'],
+     nhan:'Hỏi dụng cụ, chế độ đo, thứ tự các bước.',
+     cach:['Nhớ hai đại lượng cần đo: $s$ và $t$. Dụng cụ không phục vụ hai đại lượng này thì không cần.','A là nam châm (bắt đầu), B là cổng quang (kết thúc).'],
+     vd:{de:'Một nhóm quên nhấn RESET giữa hai lần đo. Kết quả lần sau sẽ thế nào?',giai:['Thời gian lần sau cộng dồn vào lần trước nên $t$ lớn hơn thật.','$g = [2s|t^2]$ sẽ nhỏ hơn thật.']},
+     sai:'Chọn MODE A hoặc MODE B: hai chế độ này chỉ đo thời gian chắn một cổng.'},
+    {t:'Tính gia tốc rơi tự do',ids:['g','tb','ttt','dd','d1'],
+     nhan:'Cho $s$, $t$ một lần đo, bảng nhiều lần đo, hoặc đồ thị.',
+     cach:['Đổi $s$ ra mét, $t$ ra giây.','Có nhiều lần đo: tính $t$ trung bình trước.','Có đồ thị $s$ theo $t^2$: lấy $s$ chia $t^2$ rồi nhân 2.'],
+     vd:{de:'Thả vật rơi 60 cm, ba lần đo: 0,349 s; 0,351 s; 0,350 s. Tính $g$.',giai:['Thời gian trung bình: 0,350 s.','$g$ = 2 · 0,6 : 0,35² = 1,2 : 0,1225 ≈ 9,8 m/s².']},
+     sai:'Quên bình phương thời gian, hoặc quên nhân 2.'},
+    {t:'Sai số của phép đo',ids:['xl','ss','dg','d2'],
+     nhan:'Cho sai số tỉ đối của $s$, $t$ hoặc của $g$.',
+     cach:['$δg = δs + 2δt$.','Đổi phần trăm sang sai số tuyệt đối: nhân với giá trị trung bình.'],
+     vd:{de:'Đo được $g$ = 9,75 m/s² với $δs$ = 0,5%, $δt$ = 1%. Viết kết quả.',giai:['$δg$ = 0,5% + 2 · 1% = 2,5%.','$Δg$ = 2,5% · 9,75 ≈ 0,24 m/s².','$g$ = (9,75 ± 0,24) m/s².']},
+     sai:'Cộng $δs + δt$ mà quên nhân đôi sai số của thời gian.'},
+  ],
+  giai:{
+    g:'Vật rơi không vận tốc đầu nên s = gt²/2, suy ra g = 2s : t².',tb:'Tính thời gian trung bình rồi thay vào g = 2s : t².',ss:'Thời gian có mũ 2 nên sai số tỉ đối của nó được nhân 2.',dd:'Độ dốc của đồ thị s theo t² bằng g/2.',dg:'Sai số tuyệt đối bằng sai số tỉ đối nhân giá trị trung bình.',ttt:'Lấy tổng ba lần đo chia 3 rồi đổi giây ra mili giây (nhân 1 000).',
+  },
+});

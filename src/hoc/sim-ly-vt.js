@@ -1,0 +1,8 @@
+/* Đồ thị vận tốc – thời gian, v0 = 10 m/s; phanh tới khi dừng thì đứng yên */
+moPhong({a:1,x:4,dap:[[-2,5],[0,6],[2,5]],oa:v=>simSo(v)+' m/s²',ox:v=>simSo(v)+' s',
+  ve(a,t){const X=40,Y=290,kx=28,ky=5.8,ts=a<0?-10/a:99,v=T=>T>=ts?0:10+a*T,t1=Math.min(t,ts),d=10*t1+a*t1*t1/2,p=(T,V)=>`${(X+T*kx).toFixed(1)} ${(Y-V*ky).toFixed(1)}`,dx=30+d*1.15;
+    let g='';for(let i=2;i<=10;i+=2)g+=lT(X+i*kx,Y,X+i*kx,Y-40*ky)+`<text x="${X+i*kx}" y="${Y+16}" text-anchor="middle">${i}</text>`;for(let j=10;j<=40;j+=10)g+=lT(X,Y-j*ky,X+10*kx,Y-j*ky)+`<text x="${X-6}" y="${Y-j*ky+4}" text-anchor="end">${j}</text>`;
+    return{svg:g+`<path d="M${p(0,0)}L${p(0,10)}L${p(t1,v(t1))}L${p(t1,0)}Z" style="fill:var(--accent-soft);stroke:none"/>`+lTr(X,Y,10*kx+10,40*ky+8,'t (s)','v (m/s)')+`<path class="c" d="M${p(0,10)}L${ts<10?p(ts,0)+'L'+p(10,0):p(10,v(10))}"/>`+lT(X+t*kx,Y,X+t*kx,Y-v(t)*ky,'t','stroke-dasharray="4 4"')+`<circle cx="${X+t*kx}" cy="${Y-v(t)*ky}" r="6" fill="var(--pen)"/>`+lNen(10,345,352)+lXe(Math.min(320,dx),350)
+        +lD(388,`v = ${gan(v(t),0)&&t>=ts?'0 (đã dừng)':`10 ${a<0?'−':'+'} ${simSo(Math.abs(a))} · ${simSo(t)} = ${simSo(v(t),2)} m/s`}`)+lD(414,`Diện tích phần tô: d = ${simSo(d,2)} m`,'accent',16),
+      chu:a===0?'Gia tốc bằng 0: đồ thị nằm ngang, xe chạy <b>đều</b>, phần tô là hình chữ nhật.':a>0?'Gia tốc dương, cùng dấu vận tốc: xe <b>nhanh dần đều</b>. Phần tô là hình thang.':`Gia tốc trái dấu vận tốc: xe <b>chậm dần đều</b>, dừng sau 10 : ${simSo(-a)} ${xx(ts,2)} ${simSo(ts,2)} s.`}},
+  tt:[['Phanh sao cho xe dừng đúng lúc 5 s.',(a,t)=>a===-2&&t===5],['Cho xe chạy đều, kéo thời gian tới khi đi được 60 m.',(a,t)=>a===0&&t===6],['Tìm gia tốc để trong 5 s đầu xe đi được 75 m.',(a,t)=>a===2&&t===5]]});

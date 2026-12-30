@@ -1,0 +1,50 @@
+/* Ngân hàng câu hỏi dùng khi dựng và kiểm tra trang bài học: ghep-hoc.js và kiem-tra-hoc.js gọi chung file này.
+   kho(mon): {T, RNG, fmtAns, LESSON_TITLES, WS_CH_NAMES, dsBai(lop), tenCh(lop, c), hk1(lop), hinh(mã vẽ)} của môn; mỗi môn chạy trong một ngữ cảnh riêng.
+   chuan(B): viết đủ những chỗ file bài môn khác Toán được viết tắt:
+     - mã dạng ngắn: 'v' ở Vật lí 10, Bài 9 là l10-9-v và câu trả lời ngắn cùng số liệu l10-9-vt; 'dn' là cả ba câu lí thuyết l10-9-dnd, dns, dnds
+     - giai: {v: 'gợi ý'} là gợi ý rồi tới lời giải sẵn có, tách mỗi phép tính một bước; dùng cho cả hai mã
+   lopKho(mon, lop): mã nguồn ngân hàng rút gọn của một lớp (chỉ dạng của lớp đó và các hàm nó cần), để điện thoại không phải tải cả môn. */
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const SRC=path.join(__dirname,'../src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),doc=f=>fs.existsSync(path.join(SRC,f))?rd(f):'';
+const goi=t=>{for(const p of [t,'/opt/npm-tools/node_modules/'+t])try{return require(p)}catch(e){}try{return require(require('child_process').execSync('npm root -g').toString().trim()+'/'+t)}catch(e){return null}};
+/* chương đúng như SGK (ngân hàng chia nhỏ chương để đề phủ đều bài): [số chương, tên, bài đầu, bài cuối]; hk1: số nhóm đầu thuộc học kì I */
+const CHUONG={'ly-10':{hk1:3,ds:[['I','Mở đầu',1,3],['II','Động học',4,12],['III','Động lực học (Bài 13 – 20)',13,20],['III','Động lực học (Bài 21 – 22)',21,22],['IV','Năng lượng, công, công suất',23,27],['V','Động lượng',28,30],['VI','Chuyển động tròn đều',31,32],['VII','Biến dạng của vật rắn. Áp suất chất lỏng',33,34]]}};
+const MON={
+  toan:{ten:'Toán',xuong:'Xưởng đề Toán',core:'core.js',lop:[6,7,8,9,10,11,12],hk1:{6:5,7:5,8:5,9:5,10:5,11:5,12:3}},
+  ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10],trang:'vat-li.html',ma:'l'},
+};
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'],DA={};
+function kho(mon){
+  if(DA[mon])return DA[mon];
+  const M=MON[mon],c={console};vm.createContext(c);
+  vm.runInContext(rd(M.core)+';globalThis.__h={T,RNG,fmtAns,LESSON_TITLES,wsLessons,WS_CH_NAMES};',c);
+  for(const l of M.lop)vm.runInContext(doc(`hoc/cau-${mon}-${l}.js`),c);
+  const {wsLessons,WS_CH_NAMES,...h}=c.__h,CH=l=>CHUONG[`${mon}-${l}`];
+  return DA[mon]={...h,...M,
+    dsBai:l=>wsLessons(l).filter(b=>b.n<100).map(b=>CH(l)?{...b,ch:CH(l).ds.findIndex(x=>b.n>=x[2]&&b.n<=x[3])+1}:b),
+    tenCh:(l,k)=>CH(l)?{so:CH(l).ds[k-1][0],ten:CH(l).ds[k-1][1]}:{so:ROM[k],ten:WS_CH_NAMES[l][k]||''},
+    hk1Lop:l=>CH(l)?CH(l).hk1:M.hk1[l],
+    hinh:ma=>vm.runInContext(ma,c)};
+}
+const LOAI=['nlc','ds','tln'];
+function chuan(B){
+  if(B.mon==='toan'||B.daChuan)return B;
+  const {T,ma}=kho(B.mon),P=`${ma}${B.lop}-${B.bai}-`,co=id=>LOAI.some(k=>T[k][id]);
+  /* câu lí thuyết (đuôi d, s, ds) và câu cơ bản (kèm đuôi t) có thể trùng mã ngắn, như 'dl' ở Bài 16: lấy cả hai; gợi ý giải chỉ gắn vào câu cơ bản */
+  const mo=(s,g)=>{const id=/^[a-z]\d+-/.test(s)?s:P+s,lt=co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[],bt=co(id)||!lt.length?[id,...(T.nlc[id]&&T.tln[id+'t']?[id+'t']:[])]:[];return g&&bt.length?bt:[...lt,...bt]};
+  B.dang.forEach(d=>{d.ids=d.ids.flatMap(s=>mo(s))});
+  const G={};for(const s in B.giai||{}){const g=B.giai[s],v=typeof g==='string'?[g,'**']:g;for(const id of mo(s,1))G[id]=v}
+  B.giai=G;B.tuLuyen=B.tuLuyen||{so:8,nlc:4,ds:1,tln:3};B.daChuan=true;
+  return B;
+}
+const REG=new Set(['NLC','DS','TLN','TL','reg','lreg','LT','HD','NX','BT','DB','DEM','TA']);
+function lopKho(mon,lop){
+  const {ma,lop:L}=MON[mon],acorn=goi('acorn'),esbuild=goi('esbuild');
+  /* lớp khác: bỏ phần đăng kí dạng và các khối riêng của file, chỉ giữ hàm, kí hiệu dùng chung */
+  const bo=js=>{let o='',i=0;for(const n of acorn.parse(js,{ecmaVersion:'latest'}).body)if(n.type==='BlockStatement'||(n.type==='ExpressionStatement'&&n.expression.type==='CallExpression'&&REG.has(n.expression.callee.name))){o+=js.slice(i,n.start);i=n.end}return o+js.slice(i)};
+  const f=g=>fs.readdirSync(path.join(SRC,mon)).filter(x=>new RegExp(`^${mon}${g}[a-z]\\.js$`).test(x)).sort().map(x=>rd(`${mon}/${x}`));
+  const js=[bo(rd('core1.js')),bo(rd('core2.js')),rd('mon-nen.js'),rd(`${mon}/${mon}-nen.js`),...[11,12].filter(g=>g!==lop).flatMap(f).map(bo),...f(lop),rd('figtidy.js'),doc(`hoc/cau-${mon}-${lop}.js`),'Object.assign(globalThis,{T,RNG,fmtAns,strip});'].join('\n');
+  if(!esbuild)return js;
+  return`/*! © 2026 ${MON[mon].xuong} – bảo lưu mọi quyền. */\n`+esbuild.buildSync({stdin:{contents:js,loader:'js'},bundle:true,treeShaking:true,minify:true,write:false,format:'iife',charset:'utf8',target:'es2020',legalComments:'none'}).outputFiles[0].text;
+}
+module.exports={kho,chuan,lopKho,MON,CHUONG};

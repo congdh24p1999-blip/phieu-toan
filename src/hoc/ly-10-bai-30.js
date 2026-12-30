@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 30. Thực hành: Xác định động lượng của vật trước và sau va chạm */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(30,{
+  moTa:'Đo động lượng bằng đệm khí, cổng quang điện; so sánh động lượng của hệ trước và sau va chạm.',
+  mucTieu:['Nắm được dụng cụ và lí do dùng đệm khí.','Tính được tốc độ và động lượng từ tấm chắn sáng.','Đánh giá được kết quả trong phạm vi sai số.'],
+  lyThuyet:[
+    {t:'Bộ dụng cụ',
+     h:'<ul><li><b>Đường ray đệm khí:</b> thổi khí nâng xe lên, ma sát gần như bằng 0 để hệ gần đúng là hệ kín. Ray phải <b>nằm ngang</b>.</li><li>Hai xe trượt có gắn tấm chắn sáng.</li><li>Hai cổng quang điện, đồng hồ đo thời gian hiện số, cân.</li></ul>',
+     hoi:{q:'Đệm khí dùng để',o:['đẩy xe chạy nhanh hơn','đo thời gian','làm ma sát không đáng kể','giữ xe đứng yên'],d:2,g:'Không có ma sát thì động lượng của hệ mới được bảo toàn.'}},
+    {t:'Đo tốc độ và động lượng',
+     h:'<p>Tấm chắn rộng $d$ chắn cổng quang trong thời gian $Δt$:</p><p style="text-align:center;font-size:1.1em">$v = [d|Δt]$, $p = m*[d|Δt]$</p><p>Phải chọn chiều dương: xe chạy ngược chiều thì $p$ âm.</p>',
+     saiHay:'Dùng khoảng cách hai cổng quang thay cho bề rộng tấm chắn.',
+     hoi:{q:'Tấm chắn 10 mm, thời gian chắn 0,04 s. Tốc độ xe là',o:['0,25 m/s','250 m/s','2,5 m/s','0,4 m/s'],d:0,g:'0,01 : 0,04 = 0,25 m/s.'}},
+    {t:'Va chạm mềm và va chạm đàn hồi trên đệm khí',
+     h:'<ul><li>Gắn chốt cắm hoặc dính: hai xe đi liền, va chạm mềm.</li><li>Gắn lò xo hoặc vòng dây: hai xe tách ra, gần đúng va chạm đàn hồi.</li></ul><p>Cả hai trường hợp, tổng động lượng trước và sau xấp xỉ bằng nhau.</p>',
+     hoi:{q:'Hai xe 0,3 kg bằng nhau, xe 1 chạy 0,6 m/s dính vào xe 2 đứng yên. Tốc độ sau là',o:['0,6 m/s','0,2 m/s','1,2 m/s','0,3 m/s'],d:3,g:'0,3 · 0,6 : 0,6 = 0,3 m/s.'}},
+    {t:'Đánh giá kết quả',
+     h:'<p>Tính độ lệch tương đối: $[│p_{sau} - p_{trước}│|p_{trước}]*100%$. Nếu không vượt quá sai số của phép đo thì kết quả phù hợp với định luật bảo toàn động lượng.</p><p>Nguyên nhân sai số: ray chưa ngang, còn ma sát nhỏ, đo bề rộng và thời gian chưa chính xác.</p>',
+     hoi:{q:'Trước 0,25 kg·m/s, sau 0,24 kg·m/s. Độ lệch là',o:['1%','4%','96%','0,01%'],d:1,g:'0,01 : 0,25 = 4%.'}},
+  ],
+  nhoNhanh:[['Tốc độ xe','$v = [d|Δt]$, $d$ là bề rộng tấm chắn'],['Động lượng','$p = m*[d|Δt]$'],['Đệm khí','Để ma sát gần bằng 0'],['Ray phải','Nằm ngang'],['Kết luận','So độ lệch với sai số']],
+  dang:[
+    {t:'Dụng cụ, cách làm, nguyên nhân sai số',ids:['tn1','tn2','dc','can','ss','nx'],
+     nhan:'Hỏi tác dụng của dụng cụ, đại lượng cần đo, nhận xét kết quả.',
+     cach:['Muốn có $p$ phải đo khối lượng, bề rộng tấm chắn, thời gian chắn.','Nhận xét: so độ lệch với sai số.'],
+     vd:{de:'Đường ray hơi dốc về phía xe chạy. Tổng động lượng sau đo được sẽ thế nào so với thật?',giai:['Trọng lực có thành phần kéo xe đi tới nên xe nhanh thêm.','Tổng động lượng đo được sau va chạm lớn hơn so với trên ray nằm ngang.']},
+     sai:'Kết luận định luật sai chỉ vì hai số lệch nhau vài phần trăm.'},
+    {t:'Tính tốc độ, động lượng từ số liệu',ids:['v','p','ds1'],
+     nhan:'Cho bề rộng tấm chắn (mm), thời gian chắn (s), khối lượng (g).',
+     cach:['Đổi mm ra m, g ra kg.','$v = [d|Δt]$ rồi $p = mv$.'],
+     vd:{de:'Xe 250 g, tấm chắn 10 mm, thời gian chắn 0,025 s. Tính động lượng.',giai:['$v$ = 0,01 : 0,025 = 0,4 m/s.','$p$ = 0,25 · 0,4 = 0,1 kg·m/s.']},
+     sai:'Đổi 10 mm thành 0,1 m.'},
+    {t:'So sánh trước và sau va chạm',ids:['mem','tl','ds2'],
+     nhan:'Cho số liệu trước, sau; hỏi tốc độ theo lí thuyết hoặc độ lệch phần trăm.',
+     cach:['Tính tổng động lượng trước.','Va chạm mềm: chia cho tổng khối lượng để ra tốc độ sau.','Độ lệch: chia cho động lượng trước.'],
+     vd:{de:'Xe 1 (200 g) chạy 0,6 m/s dính vào xe 2 (100 g) đứng yên. Đo được tốc độ sau 0,39 m/s. So với lí thuyết lệch bao nhiêu phần trăm?',giai:['Lí thuyết: 0,2 · 0,6 : 0,3 = 0,4 m/s.','Độ lệch: 0,01 : 0,4 = 2,5%.']},
+     sai:'Chỉ lấy khối lượng một xe khi tính động lượng sau va chạm mềm.'},
+  ],
+  giai:{
+    v:'Tốc độ bằng bề rộng tấm chắn chia thời gian chắn. Đổi mm ra m.',p:'Tính tốc độ từ tấm chắn rồi nhân khối lượng (đổi g ra kg).',mem:'Va chạm mềm: động lượng xe 1 bằng động lượng của hai xe dính nhau.',tl:'Lấy phần giảm chia cho động lượng trước va chạm.',
+  },
+});

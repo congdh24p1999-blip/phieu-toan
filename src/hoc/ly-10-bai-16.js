@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 16. Định luật 3 Newton */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(16,{
+  moTa:'Định luật 3 Newton, đặc điểm của lực và phản lực, phân biệt với hai lực cân bằng, bài hai vật tương tác.',
+  mucTieu:['Chỉ ra được cặp lực và phản lực.','Phân biệt được cặp lực – phản lực với hai lực cân bằng.','Tính được gia tốc, khối lượng, vận tốc khi hai vật tương tác.'],
+  lyThuyet:[
+    {t:'Định luật 3 Newton',
+     h:'<p>Lực luôn xuất hiện thành <b>từng cặp</b>. Vật A tác dụng lên vật B một lực thì vật B cũng tác dụng lại vật A một lực. Hai lực này cùng độ lớn, cùng giá, ngược chiều:</p><p style="text-align:center;font-size:1.1em">$~F_{AB} = -~F_{BA}$</p>',
+     hoi:{q:'Búa đóng vào đinh lực 500 N. Đinh tác dụng lại búa lực',o:['nhỏ hơn 500 N','bằng 0','500 N','lớn hơn 500 N'],d:2,g:'Hai lực tương tác luôn bằng nhau về độ lớn.'}},
+    {t:'Đặc điểm của lực và phản lực',
+     h:'<ul><li>Xuất hiện và mất đi <b>đồng thời</b>.</li><li>Đặt vào <b>hai vật khác nhau</b> nên không cân bằng nhau.</li><li>Cùng loại: lực này là lực ma sát thì lực kia cũng là lực ma sát.</li></ul>',
+     saiHay:'Nói phản lực của trọng lực tác dụng lên quyển sách là lực bàn đỡ. Phản lực của trọng lực là lực sách hút Trái Đất.',
+     hoi:{q:'Vì sao lực và phản lực không triệt tiêu nhau?',o:['Vì chúng khác độ lớn','Vì chúng đặt vào hai vật khác nhau','Vì chúng không xuất hiện cùng lúc','Vì chúng cùng chiều'],d:1,g:'Chỉ các lực đặt vào cùng một vật mới cộng với nhau được.'}},
+    {t:'Phân biệt với hai lực cân bằng',
+     h:'<table class="gt"><tr><th></th><th>Lực và phản lực</th><th>Hai lực cân bằng</th></tr><tr><th>Đặt vào</th><td>hai vật</td><td>một vật</td></tr><tr><th>Loại lực</th><td>cùng loại</td><td>có thể khác loại</td></tr><tr><th>Độ lớn, chiều</th><td>bằng nhau, ngược chiều</td><td>bằng nhau, ngược chiều</td></tr></table><p>Sách nằm trên bàn: trọng lực và lực đỡ của bàn (cùng đặt vào sách) là hai lực <b>cân bằng</b>. Lực sách ép bàn và lực bàn đỡ sách là <b>lực và phản lực</b>.</p>',
+     hoi:{q:'Đèn treo dưới dây. Trọng lực của đèn và lực căng dây tác dụng lên đèn là',o:['hai lực cân bằng','lực và phản lực','hai lực cùng chiều','hai lực đặt vào hai vật'],d:0,g:'Cả hai cùng đặt vào đèn.'}},
+    {t:'Vận dụng và tính toán',
+     h:'<p>Đi bộ, chèo thuyền, tên lửa: muốn tiến về trước thì đẩy vật khác về phía sau.</p><p>Hai vật tương tác: lực bằng nhau nên $m_1a_1 = m_2a_2$ (độ lớn). Vật <b>nhẹ hơn</b> thu gia tốc <b>lớn hơn</b>. Vì tương tác trong cùng thời gian nên độ thay đổi vận tốc cũng tuân theo</p><p style="text-align:center;font-size:1.1em">$m_1Δv_1 = m_2Δv_2$ (độ lớn)</p>',
+     hoi:{q:'Hai người 60 kg và 40 kg đứng trên băng đẩy nhau. Người 60 kg thu gia tốc 2 m/s², người kia thu gia tốc',o:['2 m/s²','1,33 m/s²','5 m/s²','3 m/s²'],d:3,g:'60 · 2 : 40 = 3 m/s².'}},
+  ],
+  nhoNhanh:[['Định luật 3','$~F_{AB} = -~F_{BA}$'],['Lực và phản lực','Đặt vào hai vật'],['Hai lực cân bằng','Đặt vào một vật'],['Gia tốc','$m_1a_1 = m_2a_2$'],['Độ đổi vận tốc','$m_1Δv_1 = m_2Δv_2$']],
+  dang:[
+    {t:'Tìm lực và phản lực',ids:['bt','sach','trong','cap','vd','d1'],
+     nhan:'Đề hỏi phản lực của một lực, hoặc hỏi cặp lực nào.',
+     cach:['Viết rõ: vật nào tác dụng lên vật nào.','Phản lực: đảo hai vật, giữ nguyên loại lực, đổi chiều.'],
+     vd:{de:'Người đứng trên sàn. Tìm phản lực của lực mà chân ép lên sàn.',giai:['Lực đã cho: chân tác dụng lên sàn, hướng xuống.','Đảo lại: sàn tác dụng lên chân, hướng lên.']},
+     sai:'Chọn hai lực cùng đặt vào một vật.'},
+    {t:'Giải thích và so sánh độ lớn',ids:['dl','boi','nhay','keoco'],
+     nhan:'Kéo co, chèo thuyền, nhảy cao, đẩy tường.',
+     cach:['Hai lực tương tác luôn bằng nhau, dù vật to hay nhỏ, đứng yên hay chuyển động.','Muốn biết vật chuyển động ra sao thì chỉ xét các lực đặt vào vật đó.'],
+     vd:{de:'Hai đội kéo co, hai lực hai đội kéo nhau qua dây nhẹ bằng nhau. Vì sao vẫn có đội thắng?',giai:['Lực kéo hai đội tác dụng lên nhau bằng nhau.','Mỗi đội còn chịu lực ma sát của mặt đất. Đội nào có lực ma sát từ mặt đất lớn hơn thì thắng.']},
+     sai:'Nói đội thắng kéo dây mạnh hơn đội thua.'},
+    {t:'Hai vật tương tác',ids:['gt','kl','vc','bat','d2'],
+     nhan:'Hai người đẩy nhau, hai xe lò xo, va chạm, bóng đập tường.',
+     cach:['Đẩy nhau: $m_1a_1 = m_2a_2$.','Va chạm: $m_1Δv_1 = m_2Δv_2$, $Δv$ là độ thay đổi vận tốc của từng vật.','Bóng bật ngược lại: độ thay đổi vận tốc là tổng hai tốc độ, rồi $F = m[Δv|Δt]$.'],
+     vd:{de:'Xe A 3 kg chạy 5 m/s va vào xe B 2 kg đứng yên. Sau va chạm xe A chạy tiếp 3 m/s cùng chiều. Tính tốc độ xe B.',giai:['Xe A giảm vận tốc 5 − 3 = 2 m/s.','3 · 2 = 2 · $v_B$ nên $v_B$ = 3 m/s.']},
+     sai:'Cho rằng vật nhẹ chịu lực lớn hơn vì văng xa hơn. Lực bằng nhau, chỉ gia tốc khác nhau.'},
+  ],
+  giai:{
+    dl:['**'],keoco:'Dây nhẹ, đứng yên: lực căng bằng lực kéo ở mỗi đầu, không cộng hai lực lại.',gt:'Lực tương tác bằng nhau nên khối lượng nhân gia tốc của hai người bằng nhau.',kl:'Hai xe tương tác với lực bằng nhau nên m₁a₁ = m₂a₂.',vc:'Lực tương tác bằng nhau, cùng thời gian, nên m₁Δv₁ = m₂Δv₂.',bat:'Bóng bật ngược lại nên độ thay đổi vận tốc bằng tổng hai tốc độ.',
+  },
+});

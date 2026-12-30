@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 14. Định luật 1 Newton */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(14,{
+  moTa:'Định luật 1 Newton, quán tính, giải thích hiện tượng, bài toán hợp lực bằng 0.',
+  mucTieu:['Phát biểu được định luật 1 Newton.','Giải thích được hiện tượng do quán tính.','Tìm được lực chưa biết khi vật đứng yên hoặc chuyển động thẳng đều.'],
+  lyThuyet:[
+    {t:'Lực có cần để duy trì chuyển động không?',
+     h:'<p>Đẩy quyển sách thì sách chạy, thôi đẩy thì sách dừng. Sách dừng không phải vì hết lực đẩy, mà vì có <b>lực ma sát</b>. Nếu không có ma sát, sách sẽ chạy mãi.</p><p>Lực là nguyên nhân làm <b>thay đổi</b> vận tốc, không phải nguyên nhân duy trì chuyển động.</p>',
+     hoi:{q:'Tàu vũ trụ ở rất xa các thiên thể, tắt động cơ thì',o:['dừng lại ngay','chuyển động chậm dần rồi dừng','tiếp tục chuyển động thẳng đều','quay về Trái Đất'],d:2,g:'Không có lực nào tác dụng nên vận tốc không đổi.'}},
+    {t:'Định luật 1 Newton',
+     h:'<p>Nếu một vật không chịu tác dụng của lực nào, hoặc chịu tác dụng của các lực có <b>hợp lực bằng 0</b>, thì vật đang đứng yên sẽ tiếp tục đứng yên, đang chuyển động sẽ tiếp tục chuyển động <b>thẳng đều</b>.</p>',
+     saiHay:'“Vật đang chuyển động thì phải có hợp lực kéo đi.” Vật chuyển động thẳng đều có hợp lực bằng 0.',
+     hoi:{q:'Ô tô chạy thẳng đều trên đường. Hợp lực tác dụng lên ô tô',o:['cùng chiều chuyển động','ngược chiều chuyển động','bằng 0','bằng trọng lực'],d:2,g:'Vận tốc không đổi nên hợp lực bằng 0.'}},
+    {t:'Quán tính',
+     h:'<p>Quán tính là tính chất của mọi vật có xu hướng <b>giữ nguyên vận tốc</b> cả về hướng và độ lớn. <b>Khối lượng</b> càng lớn, quán tính càng lớn: càng khó làm vật chạy nhanh lên hay dừng lại.</p><ul><li>Xe phanh gấp: người ngả về phía trước.</li><li>Xe tăng tốc đột ngột: người ngả về phía sau.</li><li>Xe rẽ phải: người nghiêng sang trái.</li></ul>',
+     hoi:{q:'Xe buýt đột ngột rẽ trái, hành khách nghiêng sang',o:['phải','trái','phía trước','phía sau'],d:0,g:'Người có xu hướng giữ hướng đi cũ nên lệch sang phải so với xe.'}},
+    {t:'Dùng định luật 1 để tính lực',
+     h:'<p>Thấy “đứng yên” hoặc “thẳng đều” là viết được ngay hợp lực bằng 0:</p><ul><li>Vật treo đứng yên: $T = mg$.</li><li>Kéo thẳng đều trên sàn ngang: $F = F_{ms}$.</li></ul>',
+     hoi:{q:'Kéo thùng hàng thẳng đều bằng lực 80 N theo phương ngang. Lực ma sát bằng',o:['0','nhỏ hơn 80 N','lớn hơn 80 N','80 N'],d:3,g:'Thẳng đều nên hai lực ngang cân bằng nhau.'}},
+  ],
+  nhoNhanh:[['Hợp lực bằng 0','Đứng yên hoặc thẳng đều'],['Quán tính','Xu hướng giữ nguyên vận tốc'],['Mức quán tính','Do khối lượng quyết định'],['Phanh gấp','Người ngả về phía trước'],['Kéo thẳng đều','$F = F_{ms}$']],
+  dang:[
+    {t:'Phát biểu về định luật 1 và quán tính',ids:['dl','gali','khoiluong','hl','bong','dem'],
+     nhan:'Hỏi phát biểu đúng, sai; trường hợp nào hợp lực bằng 0 hoặc khác 0.',
+     cach:['Vận tốc có đổi về độ lớn hay hướng không?','Không đổi: hợp lực bằng 0. Có đổi: hợp lực khác 0.'],
+     vd:{de:'Trong các vật: đèn treo đứng yên, xe chạy đều qua khúc cua, thang máy đi lên đều, vật nào có hợp lực khác 0?',giai:['Đèn đứng yên và thang máy đi đều: vận tốc không đổi, hợp lực bằng 0.','Xe qua khúc cua đổi hướng vận tốc: hợp lực khác 0.']},
+     sai:'Thấy tốc độ không đổi là kết luận hợp lực bằng 0, quên xét hướng.'},
+    {t:'Giải thích hiện tượng quán tính',ids:['qt','bua','coc','nga','d1'],
+     nhan:'Câu có “đột ngột”, “phanh gấp”, “giật nhanh”, “gõ cán búa”.',
+     cach:['Trước đó vật và xe (hoặc cán, tờ giấy) có vận tốc thế nào?','Cái gì đổi vận tốc đột ngột?','Phần còn lại giữ vận tốc cũ nên bị lệch so với phần kia.'],
+     vd:{de:'Vì sao rũ mạnh áo mưa thì nước văng ra?',giai:['Áo và nước cùng chuyển động.','Áo dừng đột ngột, nước theo quán tính vẫn chuyển động nên rời khỏi áo.']},
+     sai:'Nói “lực quán tính đẩy người”. Ở đây chỉ cần nói người giữ vận tốc cũ do có quán tính.'},
+    {t:'Tính lực khi hợp lực bằng 0',ids:['keo','treo','bl','qd','dg','xe','d2'],
+     nhan:'Có chữ “thẳng đều”, “đứng yên”, “cân bằng”.',
+     cach:['Kể các lực tác dụng lên vật.','Xét riêng phương ngang, phương thẳng đứng: tổng mỗi phương bằng 0.','Hai lực vuông góc: dùng Pythagore để tìm lực thứ ba.'],
+     vd:{de:'Thùng hàng 30 kg được kéo thẳng đều trên sàn ngang bằng lực 90 N nằm ngang, $g$ = 10 m/s². Tính lực ma sát và lực sàn đỡ thùng.',hinh:"@hinhLuc([[0,58,'F'],[180,58,'Fₘₛ'],[90,50,'N'],[270,50,'P']],{nen:1})",giai:['Phương ngang: $F_{ms} = F$ = 90 N.','Phương thẳng đứng: $N = P$ = 30 · 10 = 300 N.']},
+     sai:'Cho rằng lực kéo phải lớn hơn lực ma sát thì thùng mới chạy đều được.'},
+  ],
+  giai:{
+    keo:['**'],treo:['**'],bl:'Thẳng đều nên tổng các lực bằng 0: lấy lực lớn trừ lực nhỏ.',qd:['**'],dg:'Lực thứ ba có độ lớn bằng hợp lực của hai lực vuông góc.',xe:['**'],
+  },
+});

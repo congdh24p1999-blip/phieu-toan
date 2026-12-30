@@ -1,0 +1,9 @@
+/* Đồ thị độ dịch chuyển – thời gian: xe đỏ đuổi xe xanh */
+moPhong({a:4,x:0,dap:[[6,10],[2,5],[0,5]],oa:v=>simSo(v)+' m/s',ox:v=>v+' s',
+  ve(v,t){const X=44,Y=330,kx=13.6,ky=2.2,d1=v*t,d2=40+2*t,cat=d=>Math.max(-24,Math.min(100,d)),te=v>=0?Math.min(20,100/Math.max(v,.01)):Math.min(20,-16/v),gap=v>2?40/(v-2):0,xe=d=>44+(d+4)*2.6;
+    let g='';for(let i=5;i<=20;i+=5)g+=lT(X+i*kx,Y,X+i*kx,Y-100*ky)+`<text x="${X+i*kx}" y="${Y+16}" text-anchor="middle">${i}</text>`;for(let j=20;j<=100;j+=20)g+=lT(X,Y-j*ky,X+20*kx,Y-j*ky)+`<text x="${X-6}" y="${Y-j*ky+4}" text-anchor="end">${j}</text>`;
+    return{svg:lNen(20,340,64)+(d1<=100&&d1>=-16?lXe(xe(d1),62,'pen'):'')+(d2<=100?lXe(xe(d2),62,'ok'):'')+g+lTr(X,Y,20*kx+10,100*ky+8,'t (s)','vị trí (m)')
+        +`<path class="d" d="M${X} ${Y-40*ky}L${X+20*kx} ${Y-80*ky}"/><path class="p" d="M${X} ${Y}L${(X+te*kx).toFixed(1)} ${(Y-v*te*ky).toFixed(1)}"/>`+lT(X+t*kx,Y,X+t*kx,Y-100*ky,'t','stroke-dasharray="4 4"')
+        +(d1<=100&&d1>=-16?`<circle cx="${X+t*kx}" cy="${Y-d1*ky}" r="6" fill="var(--pen)"/>`:'')+`<circle cx="${X+t*kx}" cy="${Y-d2*ky}" r="6" fill="var(--ok)"/>`+lD(390,`Xe đỏ: ${simSo(v)} · ${t} = ${simSo(d1)} m`,'pen')+lD(414,`Xe xanh: 40 + 2 · ${t} = ${d2} m`,'ok'),
+      chu:v===2?'Hai đồ thị <b>song song</b>: cùng vận tốc nên khoảng cách luôn là 40 m.':v<2?(v===0?'Đồ thị xe đỏ <b>nằm ngang</b>: xe đứng yên.':v<0?'Đồ thị dốc xuống: xe đỏ chạy ngược chiều dương.':'Xe đỏ chậm hơn nên không đuổi kịp.'):gap>20?`Đuổi kịp sau 40 : (${v} − 2) = ${simSo(gap)} s, ngoài khung hình.`:`Hai đồ thị cắt nhau ở t = 40 : (${v} − 2) ${xx(gap)} <b>${simSo(gap)} s</b>: lúc đó xe đỏ đuổi kịp.`}},
+  tt:[['Kéo vận tốc và thời gian tới đúng lúc xe đỏ đuổi kịp xe xanh.',(v,t)=>v>2&&t>0&&gan(v*t,40+2*t)],['Làm cho hai đồ thị song song.',v=>v===2],['Làm cho đồ thị xe đỏ nằm ngang.',v=>v===0]]});
