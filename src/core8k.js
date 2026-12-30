@@ -22,8 +22,8 @@ TLN8('t8-6-cond',6,'NB',r=>{
 /* Bài 25, 27, 28 */
 TLN8('t8-7-lin',7,'TH',r=>{
   for(;;){const a=r.nz(-5,5),b=r.nz(-6,6),c=r.nz(-5,5),x=r.nz(-9,9);if(a===c)continue;const d=a*(x-b)-c*x;
-    return{kind:'tln',stem:`Giải phương trình ${a===1?'':a===-1?MINUS:sg(a)}(${X8} ${b<0?'+':MINUS} ${Math.abs(b)}) = ${c===1?'':c===-1?MINUS:sg(c)}${X8} ${d<0?MINUS:'+'} ${Math.abs(d)}.`,ans:x,unit:'',
-      sol:`${sg(a)}x ${a*b<0?'+':'−'} ${Math.abs(a*b)} = ${sg(c)}x ${d<0?'−':'+'} ${Math.abs(d)} ⟺ ${sg(a-c)}x = ${sg(d+a*b)} ⟺ x = ${sg(x)}.`.replace(/(^|= |⟺ )1x/g,'$1x').replace(/(^|= |⟺ )−1x/g,'$1−x'),chk:()=>a*(x-b)===c*x+d}}
+    return{kind:'tln',stem:`Giải phương trình ${a===1?'':a===-1?MINUS:sg(a)}(${X8} ${b<0?'+':MINUS} ${Math.abs(b)}) = ${c===1?'':c===-1?MINUS:sg(c)}${X8}${d?` ${d<0?MINUS:'+'} ${Math.abs(d)}`:''}.`,ans:x,unit:'',
+      sol:`${sg(a)}x ${a*b<0?'+':'−'} ${Math.abs(a*b)} = ${sg(c)}x${d?` ${d<0?'−':'+'} ${Math.abs(d)}`:''} ⟺ ${sg(a-c)}x = ${sg(d+a*b)} ⟺ x = ${sg(x)}.`.replace(/(^|= |⟺ )1x/g,'$1x').replace(/(^|= |⟺ )−1x/g,'$1−x'),chk:()=>a*(x-b)===c*x+d}}
 });
 TLN8('t8-7-fx',7,'TH',r=>{
   const a=r.nz(-5,5),b=r.nz(-9,9),f=r.int(0,1);
@@ -54,10 +54,11 @@ DS8('ds8-9-ratio',9,'NB',r=>{
 TLN8('t8-10-cost',10,'VD',r=>{
   const f=r.int(0,1);
   if(f===0){const a=r.pick([2,2.4,3,3.2,4]),d=r.pick([2,2.5,3,3.5]),p=r.pick([20,25,30,40,50]),S=2*a*d,cost=S*p;
+    if(d<=a/2)return T.tln['t8-10-cost'].gen(r);   /* trung đoạn phải lớn hơn nửa cạnh đáy */
     if(!Number.isInteger(Math.round(cost*100)/100))return T.tln['t8-10-cost'].gen(r);
     return{kind:'tln',stem:`Mái một chòi nghỉ có dạng mặt xung quanh của hình chóp tứ giác đều, cạnh đáy ${fmt(a)} m, trung đoạn ${fmt(d)} m. Tiền lợp mái là ${p} nghìn đồng mỗi mét vuông. Tính tổng tiền lợp mái (đơn vị: nghìn đồng).`,ans:Math.round(cost*100)/100,unit:'',
       sol:`Diện tích xung quanh: ${I('S')}${sub('xq')} = ${fr(1,2)}·(4·${fmt(a)})·${fmt(d)} = ${fmt(S)} m². Tiền lợp mái: ${fmt(S)}·${p} = ${fmt(Math.round(cost*100)/100)} nghìn đồng.`}}
   const a=r.pick([2,3,4,6]),h=r.pick([1.5,2,2.5,3]),V=a*a*h/3;
   return{kind:'tln',stem:`Một chiếc lều có dạng hình chóp tứ giác đều, cạnh đáy ${a} m, chiều cao ${fmt(h)} m. Tính thể tích khoảng không bên trong lều (đơn vị: m³, làm tròn đến hàng phần mười).`,ans:Math.round(V*10)/10,unit:'',
-    sol:`${I('V')} = ${fr(1,3)}·${I('S')}${sub('đáy')}·${I('h')} = ${fr(1,3)}·${a}${sup(2)}·${fmt(h)} ${Number.isInteger(V)?'=':'≈'} ${fmtAns(Math.round(V*1000)/1000)}${Number.isInteger(V)?'':` ≈ ${fmt(Math.round(V*10)/10)}`} m³.`};
+    sol:`${I('V')} = ${fr(1,3)}·${I('S')}${sub('đáy')}·${I('h')} = ${fr(1,3)}·${a}${sup(2)}·${fmt(h)} ${Number.isInteger(V*10)?'=':'≈'} ${fmt(Math.round(V*10)/10)} m³.`};
 });

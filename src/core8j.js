@@ -40,7 +40,7 @@ TLN('tln-c1-garden',1,'VD',r=>{
   const a=r.int(2,8),d=r.pick([1,2]),x0=r.int(6,15);
   const S1=x0*(x0+a),S2=(x0-d)*(x0+a-d),down=S1-S2;
   return{kind:'tln',stem:`Một mảnh vườn hình chữ nhật có chiều rộng ${I('x')} (m) và chiều dài hơn chiều rộng ${a} m. Người ta giảm mỗi chiều đi ${d} m. Biểu thức biểu thị phần diện tích bị giảm là một đa thức theo ${I('x')}. Tính phần diện tích bị giảm khi ${I('x')} = ${x0} (đơn vị: m²).`,ans:down,unit:'m²',
-    sol:`Phần diện tích giảm: ${I('x')}(${I('x')} + ${a}) − (${I('x')} − ${d})(${I('x')} + ${a-d}) = ${2*d}${I('x')} + ${d*a-d*d}. Với x = ${x0}: ${2*d}·${x0} + ${d*a-d*d} = ${down} m².`,
+    sol:`Phần diện tích giảm: ${I('x')}(${I('x')} + ${a}) − (${I('x')} − ${d})(${I('x')} + ${a-d}) = ${2*d}${I('x')}${d*a-d*d?` + ${d*a-d*d}`:''}. Với x = ${x0}: ${2*d}·${x0}${d*a-d*d?` + ${d*a-d*d}`:''} = ${down} m².`,
     chk:()=>down===2*d*x0+d*a-d*d};
 });
 /* ---------- Chương II: Hằng đẳng thức ---------- */
@@ -140,7 +140,7 @@ TLN('tln-c4-ratio',4,'TH',r=>{
 /* ---------- Chương V: Dữ liệu và biểu đồ ---------- */
 TLN('tln-c5-total',5,'NB',r=>{
   const set=r.pick(CAT_SETS),vals=distinctInts(r,4,5,30),N=vals.reduce((a,b)=>a+b,0);
-  return{kind:'tln',stem:`Kết quả khảo sát ${set.what} của học sinh lớp 8A được cho trong bảng sau.${tableHTML(set.names,[vals])}Lớp 8A có bao nhiêu học sinh tham gia khảo sát?`,ans:N,unit:'',
+  return{kind:'tln',stem:`Kết quả khảo sát ${set.what} của học sinh khối 8 được cho trong bảng sau.${tableHTML(set.names,[vals])}Khối 8 có bao nhiêu học sinh tham gia khảo sát?`,ans:N,unit:'',
     sol:`${vals.join(' + ')} = ${N} học sinh.`};
 });
 TLN('tln-c5-pie',5,'TH',r=>{

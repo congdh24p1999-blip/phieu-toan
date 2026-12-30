@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
 .dau.bai{display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
 .khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
-.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 2px);height:calc(100dvh - var(--dau) - 2px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
 .ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
 .ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .ben ol a{display:block;padding:6px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
@@ -220,7 +220,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-6.html"><span>Bài trước</span>Bài 6. Vectơ trong không gian</a><a href="bai-8.html"><span>Bài tiếp theo</span>Bài 8. Biểu thức toạ độ của các phép toán vectơ</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 12</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":12,"bai":7,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/12.js?v=cbe04d3c"],"hoi":[{"d":2,"g":"Ox vuông góc với cả Oy và Oz."},{"d":0,"g":"Mặt phẳng (Oxz) gồm các điểm có tung độ bằng 0."},{"d":2,"g":"4 − 1; 0 − (−2); 1 − 3."},{"d":3,"g":"Giữ y và z, đổi dấu x."}],"dang":[["k12-7-ijk","k12-7-AB"],["k12-7-proj","k12k-7-axis","k12-7-dist","t12q-7-axis","ds12-7-pt"],["k12-7-sym","t12-7-sym","t12q-7-symP"],["k12-7-box","t12-7-room","t12mx-7-cable","ds12-7-box"]],"tenDang":["Toạ độ của vectơ","Hình chiếu, khoảng cách đến trục và mặt phẳng toạ độ","Điểm đối xứng","Gắn hệ trục vào hình hộp, căn phòng"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k12-7-ijk":["*"],"k12-7-AB":["*"],"k12-7-proj":["*"],"k12k-7-axis":["*"],"k12-7-dist":["*"],"t12q-7-axis":["*"],"k12-7-sym":["*"],"t12-7-sym":["*"],"t12q-7-symP":["*"],"k12-7-box":["*"],"t12-7-room":["*"],"t12mx-7-cable":["*"]}};
+<script>const HOC={"mon":"toan","lop":12,"bai":7,"kho":["../../mon/toan.js?v=4868bd1c","../../lop/12.js?v=cbe04d3c"],"hoi":[{"d":2,"g":"Ox vuông góc với cả Oy và Oz."},{"d":0,"g":"Mặt phẳng (Oxz) gồm các điểm có tung độ bằng 0."},{"d":2,"g":"4 − 1; 0 − (−2); 1 − 3."},{"d":3,"g":"Giữ y và z, đổi dấu x."}],"dang":[["k12-7-ijk","k12-7-AB"],["k12-7-proj","k12k-7-axis","k12-7-dist","t12q-7-axis","ds12-7-pt"],["k12-7-sym","t12-7-sym","t12q-7-symP"],["k12-7-box","t12-7-room","t12mx-7-cable","ds12-7-box"]],"tenDang":["Toạ độ của vectơ","Hình chiếu, khoảng cách đến trục và mặt phẳng toạ độ","Điểm đối xứng","Gắn hệ trục vào hình hộp, căn phòng"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k12-7-ijk":["*"],"k12-7-AB":["*"],"k12-7-proj":["*"],"k12k-7-axis":["*"],"k12-7-dist":["*"],"t12q-7-axis":["*"],"k12-7-sym":["*"],"t12-7-sym":["*"],"t12q-7-symP":["*"],"k12-7-box":["*"],"t12-7-room":["*"],"t12mx-7-cable":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -244,11 +244,12 @@ function prettyMath(h){
 }
 /* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
    Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   '=>' là bước cuối ghi lại phương án đúng, cho dạng mà sol mới nêu công thức hay quy tắc.
    Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
-  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
+  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
 }
 function themCau(){}
 /* Trang bài học: câu hỏi nhanh, mô phỏng, luyện từng dạng, tự luyện chấm ngay.

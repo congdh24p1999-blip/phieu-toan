@@ -45,7 +45,7 @@ DS('ds-cube',2,'TH',r=>{
   const a=r.int(1,5),L1=Pl.pow(lin(1,a),3),L2=Pl.pow(lin(1,-a),3);
   const sumF=Pl.from([{c:1,ex:2},{c:-a,ex:1},{c:a*a,ex:0}]),difF=Pl.from([{c:1,ex:2},{c:a,ex:1},{c:a*a,ex:0}]);
   const c3=Pl.from([{c:1,ex:3},{c:a*a*a,ex:0}]),d3=Pl.from([{c:1,ex:3},{c:-a*a*a,ex:0}]);
-  return mkDS(r,{stem:`Cho ${I('a')} = ${a}. Xét tính đúng sai của các khẳng định sau:`,items:[
+  return mkDS(r,{stem:`Xét tính đúng sai của các khẳng định sau:`,items:[
     {t:`${par(lin(1,a))}${sup(3)} = ${ph(L1)}.`,f:`${par(lin(1,a))}${sup(3)} = ${ph(Pl.add(L1,Pl.m(r.pick([-a,a]),2,0)))}.`,why:`(A + B)³ = A³ + 3A²B + 3AB² + B³ nên (x + ${a})³ = ${ph(L1)}.`},
     {t:`${par(lin(1,-a))}${sup(3)} = ${ph(L2)}.`,f:`${par(lin(1,-a))}${sup(3)} = ${ph(Pl.add(L2,Pl.m(r.pick([-2,2]),1,0)))}.`,why:`(A − B)³ = A³ − 3A²B + 3AB² − B³ nên (x − ${a})³ = ${ph(L2)}.`},
     {t:`${ph(c3)} = ${par(lin(1,a))}${par(sumF)}.`,f:`${ph(c3)} = ${par(lin(1,a))}${par(difF)}.`,why:`A³ + B³ = (A + B)(A² − AB + B²) nên x³ + ${a*a*a} = (x + ${a})(${ph(sumF)}).`},

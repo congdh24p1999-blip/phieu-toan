@@ -7,3 +7,9 @@ module.exports={sub,heN,v,va,vk,he,giua,mu,ba,i,x:i('x'),y:i('y'),a:i('a'),b:i('
   lim:(b,t)=>`<span class="lm">lim<small>${i(b)}→${t}</small></span>`,lg:a=>`log${sub(a)}`,un:n=>i('u')+sub(n),   /* lim('x','2'), lg(2), un('n') */
   f:(t,m)=>`<span class="fr"><span>${t}</span><span>${m}</span></span>`,
   tp:(a,b,s)=>`<span class="ig"><span class="is">∫</span><span class="ib"><small>${b}</small><small>${a}</small></span><span class="ie">${s}</span></span>`,nh:s=>`<span class="ig"><span class="is">∫</span><span class="ie">${s}</span></span>`,dx:` d${i('x')}`,ol:s=>`<span class="ol">${s}</span>`};   /* tp(cận dưới, cận trên, biểu thức), nh(biểu thức) nguyên hàm, ol('A') biến cố đối */
+/* viết công thức nhanh: bt('3x^2y - [a|b]') → chữ nghiêng, số mũ, chỉ số _ (chỉ số nhiều chữ, đứng thẳng: S_{xq}), phân số [tử|mẫu], dấu trừ, dấu * thành ·.
+   bai({…}) đổi mọi đoạn $…$ trong bài bằng bt (moTa là chữ thường, không dùng $) */
+const bt=s=>{let t=s.replace(/[A-Za-zΔ]+′*/g,m=>`\x01${m}\x02`).replace(/-/g,'−').replace(/\*/g,'·').replace(/\^(\d+|\x01[^\x02]*\x02|\([^)]*\))/g,(m,n)=>`<sup>${n.replace(/^\((.*)\)$/,'$1')}</sup>`).replace(/_\{\x01([^\x02}]*)\x02\}/g,'<sub>$1</sub>').replace(/_(\d+|\x01[^\x02]*\x02)/g,'<sub>$1</sub>');
+  for(let k=0;k<4;k++)t=t.replace(/\[([^[\]|]*)\|([^[\]|]*)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');return t.replace(/\x01/g,'<i>').replace(/\x02/g,'</i>')};
+const bai=o=>typeof o==='string'?o.replace(/\$([^$]+)\$/g,(m,s)=>bt(s)):Array.isArray(o)?o.map(bai):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,bai(v)])):o;
+Object.assign(module.exports,{bt,bai});
