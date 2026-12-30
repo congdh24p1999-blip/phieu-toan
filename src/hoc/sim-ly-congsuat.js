@@ -1,0 +1,7 @@
+/* Công suất mạch ngoài: ℰ = 12 V, P = 144R/(R + r)² */
+moPhong({a:3,x:9,dap:[[3,3],[3,9],[2,4]],oa:v=>v+' Ω',ox:v=>simSo(v)+' Ω',
+  ve(r,R){const p=v=>144*v/(v+r)**2,P=p(R),I=12/(R+r),H=R/(R+r),X=50,B=300,kx=22,ky=6.2;let g='';for(let i=2;i<=12;i+=2)g+=lT(X+i*kx,B,X+i*kx,B-36*ky)+`<text x="${X+i*kx}" y="${B+16}" text-anchor="middle">${i}</text>`;for(let i=9;i<=36;i+=9)g+=lT(X,B-i*ky,X+12*kx,B-i*ky)+`<text x="${X-6}" y="${B-i*ky+4}" text-anchor="end">${i}</text>`;
+    return{svg:g+lTr(X,B,12*kx+10,36*ky+10,'biến trở R (Ω)','công suất mạch ngoài P (W)')+lDt(p,0,12,v=>X+v*kx,v=>B-v*ky)+lT(X+r*kx,B,X+r*kx,B-p(r)*ky,'t',lK)+lC(X+r*kx+7,B-10,'R = r','ok','start')+`<circle cx="${X+R*kx}" cy="${(B-P*ky).toFixed(1)}" r="7" fill="var(--pen)"/>`
+        +lD(354,`I = 12 : (${simSo(R)} + ${r}) ${xx(I,2)} ${simSo(I,2)} A`)+lD(380,`P = R · I² ${xx(P,2)} ${simSo(P,2)} W`,'pen',16)+lD(406,`Hiệu suất: R : (R + r) ${xx(H*100)} ${simSo(H*100)}%`,'accent',15),
+      chu:gan(R,r)?'R = r: công suất mạch ngoài <b>lớn nhất</b>, nhưng hiệu suất chỉ 50%.':R===0?'Đoản mạch: mạch ngoài không nhận được công suất nào.':R>r?'R lớn hơn r: hiệu suất cao hơn 50% nhưng công suất giảm dần.':'R nhỏ hơn r: phần lớn năng lượng mất trong nguồn.'}},
+  tt:[['Với r = 3 Ω, tìm R để công suất mạch ngoài lớn nhất.',(r,R)=>r===3&&R===3],['Làm cho hiệu suất đúng 75%.',(r,R)=>gan(R,3*r)],['Với r = 2 Ω, tìm R để công suất mạch ngoài bằng 16 W. Có mấy giá trị?',(r,R)=>r===2&&(R===1||R===4)]]});

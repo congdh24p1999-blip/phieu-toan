@@ -254,7 +254,7 @@ function buocGiai(q,G){
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
   const LT=()=>{const a=q.opts?String(q.opts[q.ans]).replace(/<[^>]+>/g,''):String(+(+q.ans).toFixed(4)).replace('.',',').replace('-','−'),so=x=>+x.replace(/\s|&nbsp;/g,'').replace(/[.](?=\d{3})/g,'').replace(',','.').replace('−','-'),m=a.match(/^−?\d[\d,]*/),n=(String(q.sol).replace(/<[^>]+>/g,'').match(/−?\d[\d,]*/g)||[]).map(so);
     return m&&!/≈/.test(q.sol)&&!n.includes(so(m[0]))&&n.some(x=>x!==so(m[0])&&Math.abs(x-so(m[0]))<=.51*10**-((m[0].split(',')[1]||'').length))?[`Làm tròn: ≈ ${(q.opts?String(q.opts[q.ans]):a).replace(/\.$/,'')}.`]:[]};
-  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'||b==='**'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).flatMap(s=>b==='**'?s.split(/; (?=\S)/).map((x,i,L)=>(i?x.replace(/^[a-zà-ỹđ](?=[a-zà-ỹđ]+[ :])/,c=>c.toUpperCase()):x)+(i<L.length-1?'.':'')):s).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')).concat(b==='**'?LT():[]):b);
+  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'||b==='**'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).flatMap(s=>b==='**'?s.split(/(?<!&[a-z]+); (?=\S)/).map((x,i,L)=>(i?x.replace(/^[a-zà-ỹđ](?=[a-zà-ỹđ]+[ :])/,c=>c.toUpperCase()):x)+(i<L.length-1?'.':'')):s).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')).concat(b==='**'?LT():[]):b);
 }
 function themCau(){}
 /* Trang bài học: câu hỏi nhanh, mô phỏng, luyện từng dạng, tự luyện chấm ngay.
@@ -448,6 +448,9 @@ const lT=(a,b,c,d,l='l',o='')=>`<path class="${l}" ${o} d="M${a.toFixed(1)} ${b.
   lTr=(x0,y0,W,H,tx,ty)=>lT(x0,y0,x0+W,y0,'t')+lT(x0,y0,x0,y0-H,'t')+`<path d="M${x0+W+6} ${y0}l-8 -4v8zM${x0} ${y0-H-6}l-4 8h8z" style="fill:var(--muted)"/>`+`<text x="${x0+W+4}" y="${y0+31}" text-anchor="end">${tx}</text><text x="${x0+8}" y="${y0-H+2}">${ty}</text>`,
   lXe=(x,y,m='accent')=>`<rect x="${(x-19).toFixed(1)}" y="${y-19}" width="38" height="13" rx="4" style="fill:var(--${m})"/><circle cx="${(x-10).toFixed(1)}" cy="${y-4}" r="4.5" fill="var(--ink)"/><circle cx="${(x+10).toFixed(1)}" cy="${y-4}" r="4.5" fill="var(--ink)"/>`,
   lNen=(x1,x2,y)=>{let s=lT(x1,y,x2,y,'t');for(let x=x1+6;x<x2;x+=12)s+=lT(x,y,x-6,y+7,'l');return s},
+  /* đường cong y = f(x) với x từ a tới b; X, Y đổi ra toạ độ trên hình */
+  lDt=(f,a,b,X,Y,l='c',o='',n=120)=>{let d='';for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1)}return`<path class="${l}" ${o} d="${d}"/>`},
+  lK='stroke-dasharray="5 5"',
   gan=(a,b)=>Math.abs(a-b)<1e-6,xx=(v,n=1)=>gan(v,Math.round(v*10**n)/10**n)?'=':'≈';
 /* Áp suất trong chất lỏng: p = 100 kPa + ρgh */
 moPhong({a:5,x:1000,dap:[[10,1000],[12.5,800],[20,1200]],oa:v=>simSo(v)+' m',ox:v=>v+' kg/m³',
