@@ -485,6 +485,17 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .tules label input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--accent)}
 .tucnt{font-weight:600;font-size:.78rem;color:var(--on-fill);background:var(--fill);border-radius:999px;padding:1px 8px;margin-left:4px}
 .tugo{min-width:180px;font-size:1.05rem}
+.tuhoc{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.tuhoc h2{font-size:1.35rem;margin:0 0 4px}.tuhoc h3{font-size:.92rem;margin:18px 0 6px;color:var(--muted)}
+.tutiep{display:block;width:fit-content;max-width:100%;margin:14px 0 0;text-decoration:none;text-align:left;white-space:normal;line-height:1.35}
+.tuhoc details{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px}
+.tuhoc summary,.tuhoc li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 14px;line-height:1.35}
+.tuhoc summary{cursor:pointer;font-weight:700;list-style:none}.tuhoc summary::-webkit-details-marker{display:none}
+.tuhoc small{flex:none;font-size:.82rem;font-weight:400;color:var(--muted)}
+.tuhoc summary small::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.tuhoc [open]>summary small::after{transform:rotate(-135deg);margin-bottom:-1px}
+.tuhoc ul{list-style:none;margin:0;padding:0}.tuhoc li{border-top:1px solid var(--line)}
+.tuhoc li a{color:var(--ink);text-decoration:none}.tuhoc li a:hover{color:var(--accent);background:var(--accent-soft)}.tuhoc li:last-child a{border-radius:0 0 11px 11px}.tuhoc .xong small{color:var(--accent);font-weight:700}
+.tuhoc+.qznote{margin-top:18px}
+.tuphu>summary{cursor:pointer}.tuphu>summary span{display:block;font-size:.88rem;color:var(--muted);margin:2px 0 0 1.05em}
 .tuhist ul{list-style:none;margin:6px 0 8px;padding:0}
 .tuhist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .tuhist li:first-child{border-top:0}
@@ -596,6 +607,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .tcsun,:root[data-theme="dark"] .tcmoon{display:none}
 :root[data-theme="dark"] .tcsun{display:inline}
 @media (max-width:640px){.tcbar{padding-bottom:0}.tcnav{order:3;flex-basis:100%;justify-content:space-between}.tcnav a{font-size:.92rem}}
+@media (max-width:400px){.tcnav{gap:4px 8px}.tcnav a{font-size:.86rem}}
 @media print{.tcbar{display:none}}
 </style>
 <script id="nen">try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
