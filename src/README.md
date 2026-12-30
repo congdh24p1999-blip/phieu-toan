@@ -172,6 +172,10 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 
 `tcmp.js` so sánh với bản trước: tạo `core_prev.js` từ `git show HEAD:index.html` (phần script trước `const LS_KEY=`) rồi chạy `node tcmp.js`.
 
+## Trang ôn thi tốt nghiệp môn Toán (`../on-thi-tot-nghiep.html`)
+
+`on_thi_tn.py` (nội dung, kiểu, mã), `sitegen.py` dựng. Vòng ôn: làm đề thử → `online.js` (`qzTNLuu`) ghi điểm từng chủ đề vào localStorage `xdt-tn` (12 đề gần nhất; làm lại đúng đề cũ thì giữ kết quả lần đầu) → trang cộng 3 đề gần nhất làm từ nửa đề trở lên, gợi ý tối đa 3 chủ đề mất nhiều điểm nhất → bài học, luyện 10 câu chủ đề. Đổi số câu mỗi chủ đề ở `BLUEPRINT['12tn']` thì sửa `CHU_DE` trong `on_thi_tn.py`; `../tools/thu-on-thi.js` so hai bên, lệch là báo lỗi.
+
 ## Trang bài học (`../hoc/`)
 
 `node ../tools/ghep-hoc.js` (bước cuối của `build.sh`) dựng mỗi file `hoc/<môn>-<lớp>-bai-<n>.js` thành `../hoc/<môn>-<lớp>/bai-<n>.html` (lý thuyết, mô phỏng, các dạng có cách giải, tự luyện chấm ngay) và trang mục lục `../hoc/<môn>-<lớp>/index.html` có tiến độ. Lối vào: trang Tự luyện, lớp có tên trong `TU_HOC` (`tuluyen.js`, chỉ ghi lớp đã có đủ bài): mục lục bài kèm tiến độ là phần chính, khung tạo phiếu ôn, đề kiểm tra gập ở dưới; lớp khác hiện thẳng khung tạo phiếu. Thử bằng `node ../tools/thu-tu-luyen.js`.

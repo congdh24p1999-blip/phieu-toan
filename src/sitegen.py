@@ -45,7 +45,7 @@ def ghi(fname, html):
     y, m, d = ngay(fname, html).split('-')
     (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
-FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
+FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('on-thi-tot-nghiep.html', 'Ôn thi tốt nghiệp môn Toán'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
               ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('phieu-khtn-7.html', 'Phiếu học Khoa học tự nhiên 7'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
@@ -73,7 +73,7 @@ _DAU = re.search(r'<!--DAUTRANG-->.*?<!--/DAUTRANG-->', _HEAD, re.S).group(0).re
 def dau_html(fname='', prefix=''):
     """Thanh đầu trang; prefix '/phieu-toan/' cho trang 404 (đường dẫn tuyệt đối)."""
     s = _DAU
-    cur = 'huong-dan.html' if fname.startswith('huong-dan') else '/#on-thi' if fname.startswith(('de-on-', 'de-thi-hoc-ki-')) else None
+    cur = './?tuluyen=1' if fname == 'on-thi-tot-nghiep.html' else 'huong-dan.html' if fname.startswith('huong-dan') else '/#on-thi' if fname.startswith(('de-on-', 'de-thi-hoc-ki-')) else None
     if cur:
         s = s.replace(f'href="{cur}"', f'href="{cur}" aria-current="page"')
     if prefix:
@@ -409,6 +409,7 @@ NOTFOUND = '''
     <p>Hoặc mở các trang hay dùng:</p>
     <ul class="plain">
       <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 1 – 12, có đáp án</li>
+      <li><a href="/phieu-toan/on-thi-tot-nghiep.html">Ôn thi tốt nghiệp THPT môn Toán</a>: làm đề thử, xem chủ đề cần ôn</li>
       <li><a href="/phieu-toan/de-on-tn.html">Đề ôn thi tốt nghiệp THPT 2027</a>, có lời giải</li>
       <li><a href="/phieu-toan/de-on-vao-10.html">Đề ôn thi vào lớp 10 năm 2027</a>, có lời giải</li>
       <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 6 đến Toán 12</li>
@@ -782,7 +783,7 @@ _CT = f"""      <div class="facts f4">
       <p class="note">Sách gồm bìa, cách dùng, mục lục, {_n} đề, đáp án và lời giải chi tiết, bảng đáp án nhanh {_n} đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
 """
 TN = trang_bo(TN_DS, TN_MUC, 'de-on-tn/Toan12_TN_De', TN_BOOK, TN_TRANG_SACH, TN_ZIP, 'tn-12', 'Đọc ngay: đề ôn thi tốt nghiệp THPT số {so}',
-    'Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-12">bộ 6 phiếu Toán 12 theo chủ đề của đề thi, có lời giải từng câu</a>.', _CT)
+    'Học sinh muốn làm đề ngay trên máy, có điểm từng chủ đề và bài cần học lại: <a href="on-thi-tot-nghiep.html">trang ôn thi tốt nghiệp môn Toán</a>. Muốn luyện chắc từng chủ đề? Xem <a href="ban-phieu.html#toan-12">bộ 6 phiếu Toán 12 theo chủ đề của đề thi, có lời giải từng câu</a>.', _CT)
 ghi('de-on-tn.html', page('de-on-tn.html', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán có lời giải',
     f'Tải miễn phí {_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, cấu trúc mới 12 + 4 + 6 câu, từ Cơ bản đến Nâng cao, có lời giải chi tiết, bản PDF và Word.',
     'Đề ôn thi tốt nghiệp THPT', f'{_n} đề ôn thi tốt nghiệp THPT 2027 môn Toán, xếp từ dễ đến khó, câu nào cũng có lời giải chi tiết. Miễn phí: tải cả sách, trọn bộ có bản Word để sửa, hoặc từng đề.',
@@ -1257,6 +1258,10 @@ ghi('tang-phieu.html', page('tang-phieu.html', 'Nhận miễn phí phiếu Toán
     og_img='og-tang-phieu.png', og_alt=f'Ảnh xem trước {QUA["ten"]}', cuoi=GC))
 
 # ---------- bài viết: ma trận và bản đặc tả theo Công văn 7991 (nội dung ở bai_7991.py) ----------
+import on_thi_tn as OT
+ghi(OT.FNAME, page(OT.FNAME, OT.TITLE, OT.DESC, OT.H1, OT.LEAD, OT.body((ROOT / 'src' / 'core9les.js').read_text(encoding='utf8')), css=OT.CSS,
+    og_img='og-de-on-tn.png', og_alt='Trang 1 của đề ôn thi tốt nghiệp THPT 2027 môn Toán', cuoi=GC_ON + OT.JS))
+
 import bai_7991 as B7
 _b7 = page(B7.FNAME, B7.TITLE, B7.DESC, B7.H1, B7.LEAD, B7.body(), toc=B7.TOC, jsonld=B7.jsonld(BASE), css=B7.CSS)
 ghi(B7.FNAME, _b7.replace('@@NGAYISO@@', ngay(B7.FNAME, _b7)))
@@ -1371,7 +1376,7 @@ for q in sorted((ROOT / 'src' / 'hoc').glob('*-bai-*.js')):
 for k in sorted({k for k, _ in HOC}):
     ngay(f'hoc/{k}/', ' '.join(str(n) for kk, n in HOC if kk == k))
 urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
-        ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), ('de-on-vao-10.html', 'de-on-vao-10.html'),
+        ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), (OT.FNAME, OT.FNAME), ('de-on-vao-10.html', 'de-on-vao-10.html'),
         ('phieu-khtn-7.html', 'phieu-khtn-7.html'), ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
         ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')] + [(hk2_trang(g), hk2_trang(g)) for g in HK2_G] + [(f, f) for k in sorted({k for k, _ in HOC}) for f in [f'hoc/{k}/'] + [f'hoc/{k}/bai-{n}.html' for kk, n in sorted(HOC) if kk == k]]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
