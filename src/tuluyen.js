@@ -91,13 +91,14 @@ function tuRender(){
       <p class="qzsmall muted">Mỗi lần bấm Bắt đầu là một bộ câu hỏi mới. Bài làm và lịch sử chỉ lưu trên máy này.</p>
       ${g===9||g===12?`<p class="qzsmall">Muốn có thêm phiếu in ra giấy, có lời giải chi tiết? Xem <a href="ban-phieu.html#toan-${g}">phiếu ôn thi ${g===9?'vào lớp 10':'tốt nghiệp THPT'} có lời giải</a>.</p>`:''}`;
   const ngay=`<p class="qznote goiy">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>`;
+  const onTN=g===12?`<p class="qznote goiy">Ôn thi tốt nghiệp THPT: <a href="on-thi-tot-nghiep.html"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`:'';
   root.innerHTML=`<div class="qzwrap tuwrap">
     ${tuBar()}
     <div class="qzcard">
       <h1>Tự luyện Toán</h1>
       <p class="qzsub">Chọn lớp rồi học, luyện ngay trên điện thoại hoặc máy tính. Có lời giải từng câu, không cần tài khoản.</p>
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
-      ${hoc?tuHoc()+ngay:ngay+phieu}
+      ${hoc?tuHoc()+onTN+ngay:ngay+phieu}
     </div>
     ${hoc?`<details class="qzcard tuphu" id="tuPhu"${tuMo()?' open':''}><summary><b>Tự tạo phiếu ôn hoặc làm đề kiểm tra</b><span>Ghép nhiều bài thành một phiếu, đề giữa kì, cuối kì${g===9?', ôn thi vào lớp 10':g===12?', ôn thi tốt nghiệp THPT':''}.</span></summary>${phieu}</details>`:''}
     ${tuHistHTML()}

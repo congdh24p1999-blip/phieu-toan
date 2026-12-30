@@ -177,7 +177,7 @@ ${rd('hoc/hoc.css')}</style>
 <header class="tren"><div class="dau"><a class="ten" href="${XEM?'#mo':goc}">Xưởng đề Toán</a><a class="ve" href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a></div></header>
 <main class="ml" id="mo"><h1>Học Toán ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. ${het?`Đủ ${co.size} bài của cả năm, chọn chương để xem các bài. Muốn làm cả đề kiểm tra thì sang ${TL}.`:`Đang có ${co.size} bài của ${doan}; các bài khác em vẫn luyện câu hỏi được ở ${TL}.`}</p>
 ${hai?[['I',chs.filter(c=>c<=h1)],['II',chs.filter(c=>c>h1)]].map(([k,cs])=>`<h2>Học kì ${k}</h2>\n${cs.map(cu).join('\n')}`).join('\n'):[...chs].sort((p,q)=>coCh.includes(q)-coCh.includes(p)||p-q).map(cu).join('\n')}
-<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
+${K==='toan-12'&&!XEM?`<p class="dan">Ôn thi tốt nghiệp THPT: <a href="${goc}on-thi-tot-nghiep.html">làm đề thử, xem chủ đề nào cần học lại</a>.</p>\n`:''}<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
 <script>{let M={};try{M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}}catch(e){}
 const N=${JSON.stringify(Object.fromEntries(Object.entries(BAI).filter(([k])=>k.startsWith(K+'-')).map(([k,B])=>[B.bai,[B.lyThuyet.length,B.dang.length]])))};
 document.querySelectorAll('[data-bai]').forEach(a=>{const n=a.dataset.bai,T=M['${K}-'+n];if(!T)return;const dem=o=>Object.keys(o||{}).length,[l,d]=N[n],e=a.querySelector('[data-tt]'),x=[];

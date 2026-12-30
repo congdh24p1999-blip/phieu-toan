@@ -79,7 +79,8 @@ function qzBuild(P){
   const gm=(P.get('gs')||'').match(/^[\w-]{20,120}$/);
   const mdOk=/^\d{4}-\d\d-\d\d$/.test(P.get('md')||'')?P.get('md'):'';
   const tag=`${MON.ev}${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
-  return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI};
+  return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI,
+    onTN:!MON.ls&&g===12&&(P.get('m')==='ws'?wsIsTN((P.get('les')||'').split('.').map(Number)):P.get('k')==='tn'),deTN:!MON.ls&&g===12&&P.get('m')!=='ws'&&P.get('k')==='tn'};
 }
 /* câu khác cùng dạng (chế độ luyện tập): sinh lại từ đúng dạng câu đó với hạt giống mới */
 function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
@@ -145,7 +146,18 @@ function qzHistPut(extra){
     localStorage.setItem('xdt-hist'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
   if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
-function qzHistDone(){const S=qzScore();qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:r2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
+/* đề ôn thi tốt nghiệp Toán: điểm từng chủ đề của các đề gần nhất, trang on-thi-tot-nghiep.html đọc để gợi ý nên ôn gì trước.
+   Làm lại đúng đề cũ thì giữ kết quả lần đầu, vì lần sau em đã biết đáp án. */
+const QZ_ONTN='on-thi-tot-nghiep.html';
+function qzTNLuu(S){
+  const m=QZ.m;if(!m.deTN||QZ.view||!S.nDone)return;
+  try{let L=JSON.parse(localStorage.getItem('xdt-tn')||'[]');if(!Array.isArray(L))L=[];
+    const cu=L.find(x=>x.k===m.key);if(cu&&cu.s!==QZ.s.start)return;
+    const ch={};Object.entries(qzTheoCh(S)).forEach(([c,v])=>{ch[c]=[r2(v.got),r2(v.tot)]});
+    const x={k:m.key,s:QZ.s.start,at:QZ.s.end||Date.now(),q:location.search,c:m.info.code,p:m.practice?1:0,nd:S.nDone,nt:m.items.length,sc:S.sc10,ch};
+    L=cu?L.map(y=>y===cu?x:y):[x,...L];localStorage.setItem('xdt-tn',JSON.stringify(L.slice(0,12)))}catch(e){}
+}
+function qzHistDone(){const S=qzScore();qzTNLuu(S);qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:r2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
 
 /* ---------- Giao diện học sinh ---------- */
 const QZ={};
@@ -259,7 +271,7 @@ function qzStartView(){
   if(tl)what.push(`${tl} câu trả lời ngắn thay cho ${m.tu?'câu tự luận':'phần tự luận của đề in'}`);
   if(tlg)what.push(`${tlg} câu tự luận làm ra giấy${m.sol?', nộp xong tự chấm theo hướng dẫn chấm':''}`);
   const how=m.practice?'Làm câu nào bấm Kiểm tra câu đó để biết đúng sai và xem lời giải ngay; câu nào sai có thể làm thêm câu khác cùng dạng.':'Nộp bài là có điểm'+(m.sol?' và lời giải':'')+' ngay.';
-  qzEl().innerHTML=`<div class="qzwrap">${m.tu?'<a class="qzback" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzstart">
+  qzEl().innerHTML=`<div class="qzwrap">${qzBack('')}<div class="qzcard qzstart">
     <p class="qzbrand">${MON.xuong} · ${m.practice?'Luyện tập online':'Làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <ul class="qzfacts"><li><b>${n}</b> câu</li><li><b>${m.time?m.time+' phút':'Không giới hạn'}</b> thời gian</li><li><b>${pts(tot)}</b> điểm</li></ul>
@@ -367,9 +379,16 @@ function qzKeyTxt(it){
   return fmtAns(it.q.ans)+UNIT_TXT(it.q.unit);
 }
 function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=5?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
+function qzTheoCh(S){const o={};QZ.m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(o[c]=o[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;o[c].tot+=it.pts;o[c].n++});return o}
+/* đề ôn thi tốt nghiệp: điểm cả mười chủ đề, mất nhiều điểm xếp trước, bấm vào là tới các bài cần học */
+function qzCdHTML(byCh){
+  const ten=c=>esc(String(QZ.m.chName[c]||'').replace(/ \(lớp [^)]*\)/g,'')),L=Object.entries(byCh).map(([c,v])=>({c:+c,...v,mat:v.tot-v.got})).sort((a,b)=>b.mat-a.mat||a.c-b.c);
+  return`<h2 class="qzh2">Điểm từng chủ đề</h2><table class="qztbl cd"><thead><tr><th scope="col">Chủ đề</th><th scope="col">Điểm</th></tr></thead><tbody>${L.map(x=>`<tr><td>${QZ.view?ten(x.c):`<a href="${QZ_ONTN}#cd-${x.c}">${ten(x.c)}</a>`}</td><td>${pts(r2(x.got))}/${pts(x.tot)}</td></tr>`).join('')}</tbody></table>
+    ${QZ.view?'':`<p class="qzsmall noprint">Chủ đề mất nhiều điểm xếp trên. Bấm vào tên để mở các bài cần học, hoặc <a href="${QZ_ONTN}"><b>xem nên ôn gì trước</b></a>.</p>`}`;
+}
 function qzScoreBoxHTML(){
   const m=QZ.m,S=qzScore(),parts=qzPartsOf(m.items);
-  const byCh={};m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(byCh[c]=byCh[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;byCh[c].tot+=it.pts;byCh[c].n++});
+  const byCh=qzTheoCh(S);
   const weak=Object.entries(byCh).map(([c,v])=>({c:+c,...v,r:v.got/v.tot})).sort((a,b)=>a.r-b.r).filter(x=>x.r<.7).slice(0,5);
   const n=m.items.length;
   if(m.practice&&!S.nDone)return`<div class="qzscore"><span class="big">–</span><span class="of">chưa có điểm</span></div><p class="qzsmall">Em chưa bấm Kiểm tra câu nào nên chưa có điểm. Bấm “Luyện tiếp” để làm tiếp lượt này.</p>`;
@@ -380,12 +399,13 @@ function qzScoreBoxHTML(){
   const nAutoD=m.items.filter((it,i)=>it.kind!=='tl'&&S.done[i]).length;
   return big+`<p class="qzsmall">${nAutoD?`Đúng hoàn toàn ${nOKa}/${nAutoD} câu chấm tự động · `:''}Đạt ${pts(r2(S.got))}/${pts(S.tot)} điểm${m.practice?' của các câu đã làm':''}${S.self>0||m.items.some(it=>it.kind==='tl')&&m.sol?`, trong đó tự luận tự chấm ${pts(r2(S.self))} điểm`:''}.</p>
     <table class="qztbl"><thead><tr><th scope="col">Phần</th><th scope="col">Số câu</th><th scope="col">Điểm</th></tr></thead><tbody>${parts.map((p,pi)=>{const ix=p.idx.filter(i=>S.done[i]),g=ix.reduce((a,i)=>a+S.res[i].got,0),t=ix.reduce((a,i)=>a+m.items[i].pts,0);return`<tr><td>${QZ_ROM[pi]}. ${qzPartTitle(p)[0]}</td><td>${m.practice?`${ix.length}/${p.idx.length}`:p.idx.length}</td><td>${p.k==='tlg'&&!m.sol?'thầy cô chấm':ix.length?`${pts(r2(g))}/${pts(t)}`:'chưa làm'}</td></tr>`}).join('')}</tbody></table>
-    ${weak.length?`<h2 class="qzh2">Nội dung cần ôn lại</h2><ul class="qzweak">${weak.map(x=>`<li>${esc(qzChLabel(x.c))}: đạt ${Math.round(x.r*100)}% số điểm (${x.n} câu)</li>`).join('')}</ul>`:`<p class="qzgood">Em làm tốt đều các chương trong bài này.</p>`}`;
+    ${m.deTN?qzCdHTML(byCh):weak.length?`<h2 class="qzh2">Nội dung cần ôn lại</h2><ul class="qzweak">${weak.map(x=>`<li>${esc(qzChLabel(x.c))}: đạt ${Math.round(x.r*100)}% số điểm (${x.n} câu)</li>`).join('')}</ul>`:`<p class="qzgood">Em làm tốt đều các chương trong bài này.</p>`}`;
 }
 function qzScoreBoxRender(){const b=document.getElementById('qzScoreBox');if(b)b.innerHTML=qzScoreBoxHTML()}
+const qzBack=k=>!QZ.m.tu?'':QZ.m.onTN?`<a class="qzback${k}" href="${QZ_ONTN}">← Ôn thi tốt nghiệp</a>`:`<a class="qzback${k}" href="?tuluyen=1">← Chọn bài khác</a>`;
 function qzResultView(){
   const m=QZ.m,used=Math.round(((QZ.s.end||Date.now())-QZ.s.start)/60000),hasTLg=m.items.some(it=>it.kind==='tl');
-  let h=`<div class="qzwrap">${m.tu?'<a class="qzback noprint" href="?tuluyen=1">← Chọn bài khác</a>':''}<div class="qzcard qzres">
+  let h=`<div class="qzwrap">${qzBack(' noprint')}<div class="qzcard qzres">
     <p class="qzbrand">${MON.xuong} · ${QZ.view?'Bài làm của học sinh (bản xem lại cho thầy cô)':m.practice?'Tổng kết lượt luyện tập':'Kết quả làm bài online'}</p>
     <h1>${esc(m.info.title)}</h1><p class="qzsub">${esc(m.info.sub)} · Mã ${esc(m.info.code)}</p>
     <p class="qzwho">${QZ.s.name?`Học sinh: <b>${esc(QZ.s.name)}</b>`:'Học sinh: ……………………'}${QZ.s.cls?` · Lớp <b>${esc(QZ.s.cls)}</b>`:''} · ${m.practice?'Kết thúc':'Nộp'} lúc ${new Date(QZ.s.end).toLocaleString('vi-VN')}${QZ.s.auto?' (hết giờ, tự nộp)':''} · Thời gian làm ${used<1?'dưới 1':used} phút</p>
