@@ -1,0 +1,41 @@
+/* Bài học: Toán 7, Bài 29. Làm quen với biến cố. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js'),{bang}=require('./hinh.js');
+module.exports=bai({
+  mon:'toan',lop:7,bai:29,ch:8,
+  moTa:'Biến cố chắc chắn, biến cố không thể, biến cố ngẫu nhiên, cách phân loại và đếm kết quả xảy ra; câu tự luyện chấm máy.',
+  mucTieu:['Phân biệt biến cố chắc chắn, không thể, ngẫu nhiên.','Liệt kê được các kết quả có thể để xét một biến cố.','Tìm điều kiện để một biến cố trở thành chắc chắn.'],
+  lyThuyet:[
+    {t:'Biến cố là gì, có mấy loại',
+     h:`<p>Các hiện tượng, sự kiện trong tự nhiên, cuộc sống được gọi chung là <b>biến cố</b>.</p>${bang(['Loại','Nghĩa','Ví dụ gieo xúc xắc'],[['Chắc chắn','biết trước luôn xảy ra','số chấm bé hơn 7'],['Không thể','biết trước không bao giờ xảy ra','số chấm bằng 8'],['Ngẫu nhiên','không biết trước có xảy ra hay không','số chấm là số lẻ']])}`,
+     saiHay:'Việc rất hiếm vẫn là <b>ngẫu nhiên</b>, không phải không thể. Gieo xúc xắc 5 lần đều được 6 chấm: khó, nhưng có thể.',
+     hoi:{q:'“Ngày mai có mưa ở Hà Nội” là biến cố',o:['chắc chắn','không thể','ngẫu nhiên','không phải biến cố'],d:2,g:'Không biết trước có xảy ra hay không.'}},
+    {t:'Cách phân loại',
+     h:`<ol><li>Viết ra <b>mọi kết quả có thể</b>.</li><li>Đếm xem bao nhiêu kết quả làm biến cố xảy ra.</li><li>Tất cả: chắc chắn. Không có: không thể. Một phần: ngẫu nhiên.</li></ol>
+        <p>Gieo hai con xúc xắc, tổng số chấm nhận các giá trị từ 2 đến 12. “Tổng bằng 1” là biến cố không thể.</p>`,
+     saiHay:'Tổng số chấm nhỏ nhất của hai con xúc xắc là 2, không phải 0 hay 1.',
+     hoi:{q:'Hộp có thẻ ghi 2; 4; 6; 8. Rút một thẻ. “Số trên thẻ là số chẵn” là biến cố',o:['chắc chắn','không thể','ngẫu nhiên','chưa xác định được'],d:0,g:'Cả bốn thẻ đều ghi số chẵn.'}},
+    {t:'Lấy bao nhiêu để chắc chắn',
+     h:`<p>Hộp có 3 bi đỏ, 4 bi xanh. Lấy ít nhất mấy viên để chắc chắn có bi đỏ?</p><p>Xét <b>trường hợp xấu nhất</b>: lấy hết 4 viên xanh trước. Viên thứ 5 phải là bi đỏ. Vậy cần lấy ít nhất 5 viên.</p>`,
+     hoi:{q:'Hộp có 6 bút xanh, 2 bút đen. Lấy ít nhất mấy bút để chắc chắn có bút xanh?',o:['7','3','2','1'],d:1,g:'Xấu nhất là lấy 2 bút đen trước, thêm một bút nữa là có bút xanh.'}},
+  ],
+  nhoNhanh:[['Chắc chắn','Mọi kết quả đều làm biến cố xảy ra'],['Không thể','Không kết quả nào'],['Ngẫu nhiên','Có kết quả xảy ra, có kết quả không'],['Để chắc chắn','Nghĩ tới trường hợp xấu nhất rồi cộng 1']],
+  dang:[
+    {t:'Phân loại biến cố',ids:['m7-8-event','m7x-29-type','m7i-29-imp','m7i-29-dice2','m7r-29-kind','m7i-29-ball','ds7-8-event','ds7x-29-dice','ds7i-29-coin'],
+     nhan:'Cho phép thử và biến cố, hỏi thuộc loại nào.',
+     cach:['Liệt kê các kết quả có thể.','Thử tìm một kết quả làm biến cố xảy ra và một kết quả làm nó không xảy ra.','Tìm được cả hai: ngẫu nhiên.'],
+     vd:{de:'Hộp có 3 bi đỏ, 2 bi xanh. Lấy cùng lúc 3 viên. “Có ít nhất một viên đỏ” là biến cố gì?',giai:['Chỉ có 2 viên xanh nên trong 3 viên lấy ra phải có bi đỏ.','Đây là biến cố chắc chắn.']},
+     sai:'Kết luận “ngẫu nhiên” chỉ vì đề có chữ “lấy ngẫu nhiên”.'},
+    {t:'Đếm biến cố, đếm kết quả',ids:['m7i-29-many','t7x-29-count','t7i-29-count'],
+     nhan:'Hỏi trong các biến cố có mấy cái chắc chắn, hoặc có mấy kết quả làm biến cố xảy ra.',
+     cach:['Ghi loại bên cạnh từng biến cố rồi mới đếm.','Liệt kê các số thỏa mãn, không đoán.'],
+     vd:{de:'Rút một thẻ trong các thẻ ghi 1 đến 25. Có bao nhiêu kết quả làm “Số ghi trên thẻ chia hết cho 4” xảy ra?',giai:['Các số: 4; 8; 12; 16; 20; 24.','Có 6 kết quả.']},
+     sai:'Đếm sót số đầu hoặc số cuối.'},
+    {t:'Tìm số lượng để biến cố chắc chắn xảy ra',ids:['t7i-29-least'],
+     nhan:'Có chữ “ít nhất bao nhiêu … để chắc chắn”.',
+     cach:['Đếm số vật <b>không</b> phải loại cần có.','Cộng thêm 1.'],
+     vd:{de:'Ngăn kéo có 5 đôi tất trắng và 3 đôi tất đen (để rời từng chiếc). Lấy ít nhất mấy chiếc để chắc chắn có một chiếc trắng?',giai:['Có $3*2 = 6$ chiếc đen.','Cần lấy ít nhất $6 + 1 = 7$ chiếc.']},
+     sai:'Trả lời số ít nhất “nếu may mắn”.'},
+  ],
+  giai:{'m7-8-event':['*'],'m7x-29-type':['*'],'m7i-29-imp':['*','=>'],'m7i-29-dice2':[['biến cố ngẫu nhiên',['Biến cố ngẫu nhiên có thể xảy ra hoặc không: tìm được một kết quả làm nó xảy ra và một kết quả làm nó không xảy ra.','*','=>']],['',['*','=>']]],'m7r-29-kind':['*'],'m7i-29-ball':['*','=>'],'m7i-29-many':['*','=>'],'t7i-29-count':['*'],'t7i-29-least':['*']},
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+});

@@ -1,0 +1,47 @@
+/* Bài học: Toán 7, Bài 23. Đại lượng tỉ lệ nghịch. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js'),{bang}=require('./hinh.js');
+module.exports=bai({
+  mon:'toan',lop:7,bai:23,ch:6,sim:'tilenghich',
+  moTa:'Đại lượng tỉ lệ nghịch, hệ số tỉ lệ, phân biệt với tỉ lệ thuận, bài toán năng suất, vận tốc; có mô phỏng và tự luyện.',
+  mucTieu:['Nhận biết hai đại lượng tỉ lệ nghịch, tìm được hệ số tỉ lệ.','Phân biệt tỉ lệ thuận với tỉ lệ nghịch trong thực tế.','Giải được bài toán về số người, vận tốc và thời gian.'],
+  lyThuyet:[
+    {t:'Định nghĩa',
+     h:`<p>Nếu $y = [a|x]$ hay $xy = a$ ($a$ là hằng số khác 0) thì <b>$y$ tỉ lệ nghịch với $x$ theo hệ số tỉ lệ $a$</b>.</p><p>Khi đó $x$ cũng tỉ lệ nghịch với $y$ theo <b>cùng</b> hệ số $a$.</p>`,
+     saiHay:'Tính hệ số bằng phép chia như tỉ lệ thuận. Tỉ lệ nghịch thì lấy <b>tích</b>: $a = xy$.',
+     hoi:{q:'$y$ tỉ lệ nghịch với $x$, khi $x = 3$ thì $y = 12$. Hệ số tỉ lệ là',o:['$4$','$[1|4]$','$36$','$15$'],d:2,g:'$a = xy = 3*12 = 36$.'}},
+    {t:'Tính chất',
+     h:`<p>Hai đại lượng tỉ lệ nghịch thì <b>tích</b> hai giá trị tương ứng không đổi:</p><p>$x_1y_1 = x_2y_2 = … = a$</p><p>và $[x_1|x_2] = [y_2|y_1]$ (đổi chỗ).</p>
+        ${bang(['$x$','2','3','6'],[['$y$','9','6','3']])}<p>$2*9 = 3*6 = 6*3 = 18$ nên $y$ tỉ lệ nghịch với $x$.</p>`,
+     saiHay:'Thấy một tăng một giảm rồi kết luận tỉ lệ nghịch. Phải kiểm tra <b>tích</b> không đổi. Đã đọc $x$ trang thì còn $100 - x$ trang: một tăng một giảm nhưng không tỉ lệ nghịch.',
+     hoi:{q:'$x$ gấp đôi thì $y$ (tỉ lệ nghịch với $x$)',o:['gấp đôi','còn một nửa','giảm đi 2 đơn vị','không đổi'],d:1,g:'Tích $xy$ giữ nguyên nên $y$ giảm đi 2 lần.'}},
+    {t:'Phân biệt thuận và nghịch',
+     h:`${bang(['','Tỉ lệ thuận','Tỉ lệ nghịch'],[['Công thức','$y = kx$','$y = [a|x]$'],['Không đổi','thương $y : x$','tích $xy$'],['Ví dụ','số hàng và số tiền','số người và số ngày xong việc']])}
+        <p>Tự hỏi: <b>tăng gấp đôi</b> cái này thì cái kia gấp đôi hay còn một nửa?</p>`,
+     hoi:{q:'Cặp đại lượng nào tỉ lệ nghịch?',o:['Vận tốc và thời gian đi trên một quãng đường cố định','Quãng đường và thời gian khi vận tốc không đổi','Cạnh và chu vi hình vuông','Số vở và số tiền mua vở'],d:0,g:'Vận tốc nhân thời gian bằng quãng đường, là số không đổi.'}},
+  ],
+  nhoNhanh:[['Công thức','$xy = a$'],['Hệ số','$a = xy$, dùng chung hai chiều'],['Hai giá trị','$x_1y_1 = x_2y_2$'],['Tỉ lệ nghịch với 2, 3, 6','Tỉ lệ thuận với $[1|2]$, $[1|3]$, $[1|6]$']],
+  dang:[
+    {t:'Tìm hệ số, giá trị tương ứng',ids:['m7-6-nghich-def','t7r-23-y','ds7-6-nghich','ds7nc-23-inv'],
+     nhan:'Cho một cặp $x$, $y$, hỏi hệ số hoặc giá trị khác.',
+     cach:['Tính $a = xy$.','Giá trị mới: $y = a : x$.'],
+     vd:{de:'$y$ tỉ lệ nghịch với $x$, khi $x = -4$ thì $y = 15$. Tính $y$ khi $x = 10$.',giai:['$a = -4*15 = -60$.','$y = -60 : 10 = -6$.']},
+     sai:'Lập tỉ lệ thức như tỉ lệ thuận.'},
+    {t:'Nhận biết loại tỉ lệ',ids:['m7-6-kind','m7-6-theory','ds7-6-kind'],
+     nhan:'Cho các cặp đại lượng thực tế hoặc các khẳng định.',
+     cach:['Tìm công thức liên hệ hai đại lượng.','Thương không đổi là thuận, tích không đổi là nghịch.','Không rơi vào hai loại thì không phải tỉ lệ.'],
+     vd:{de:'Diện tích hình chữ nhật là 24 cm². Chiều dài và chiều rộng quan hệ thế nào?',giai:['Dài nhân rộng bằng 24, không đổi.','Hai đại lượng tỉ lệ nghịch, hệ số 24.']},
+     sai:'Cạnh và diện tích hình vuông không tỉ lệ thuận.'},
+    {t:'Bài toán năng suất, vận tốc',ids:['m7-6-nghich-calc','t7-6-nghich','t7r-23-work'],
+     nhan:'Cùng một công việc hoặc một quãng đường, đổi số người, vận tốc.',
+     cach:['Khẳng định hai đại lượng tỉ lệ nghịch.','Viết hai tích bằng nhau.','Đọc kĩ câu hỏi: cần bao nhiêu hay cần <b>thêm</b> bao nhiêu.'],
+     vd:{de:'12 người xây xong bức tường trong 10 ngày. Muốn xong trong 8 ngày cần thêm bao nhiêu người (năng suất như nhau)?',giai:['Số người và số ngày tỉ lệ nghịch: $12*10 = 8*x$, $x = 15$.','Cần thêm $15 - 12 = 3$ (người).']},
+     sai:'Trả lời 15 người.'},
+    {t:'Chia phần tỉ lệ nghịch',ids:['k7nc-23-inv'],
+     nhan:'Có chữ “thành các phần tỉ lệ nghịch với”.',
+     cach:['Viết $ax = by = cz$.','Chia cho bội chung nhỏ nhất của $a$, $b$, $c$ để thành dãy tỉ số.','Dùng tính chất dãy tỉ số bằng nhau.'],
+     vd:{de:'Chia 65 thành hai phần tỉ lệ nghịch với 6 và 7.',giai:['$6x = 7y$ nên $[x|7] = [y|6] = [65|13] = 5$.','$x = 35$, $y = 30$.']},
+     sai:'Chia tỉ lệ thuận với 6 và 7.'},
+  ],
+  giai:{'m7-6-nghich-def':['*'],'t7r-23-y':['*'],'m7-6-kind':['*'],'m7-6-nghich-calc':['*'],'t7-6-nghich':['*'],'t7r-23-work':['*'],'k7nc-23-inv':['Tỉ lệ nghịch: tích của mỗi phần với số tương ứng bằng nhau.','*']},
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+});
