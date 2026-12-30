@@ -1,0 +1,46 @@
+/* Bài học: Toán 6, Bài 25. Phép cộng và phép trừ phân số. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js');
+module.exports=bai({
+  mon:'toan',lop:6,bai:25,ch:6,
+  moTa:'Cộng, trừ phân số cùng mẫu và khác mẫu, số đối, tính hợp lí, phần còn lại của một lượng; có ví dụ và câu tự luyện chấm ngay.',
+  mucTieu:['Cộng, trừ được hai phân số.','Tìm được số đối của phân số.','Tính được phần còn lại trong bài toán thực tế.'],
+  lyThuyet:[
+    {t:'Phép cộng hai phân số',
+     h:`<ul><li><b>Cùng mẫu</b>: cộng tử, giữ mẫu. $[-3|7] + [5|7] = [2|7]$.</li><li><b>Khác mẫu</b>: quy đồng rồi cộng tử. $[1|6] + [-3|4] = [2|12] + [-9|12] = [-7|12]$.</li></ul><p>Phép cộng phân số có tính giao hoán, kết hợp, cộng với 0.</p>`,
+     saiHay:'Cộng tử với tử, mẫu với mẫu: $[1|2] + [1|3] = [2|5]$. Kết quả nhỏ hơn cả $[1|2]$ là vô lí.',
+     hoi:{q:'$[1|4] + [2|3]$ bằng',o:['$[3|7]$','$[3|12]$','$[11|12]$','$[2|12]$'],d:2,g:'$[3|12] + [8|12] = [11|12]$.'}},
+    {t:'Số đối và phép trừ',
+     h:`<p>Hai số <b>đối nhau</b> có tổng bằng 0. Số đối của $[a|b]$ là $-[a|b]$, và $-[a|b] = [-a|b] = [a|-b]$.</p>
+        <p>Trừ phân số: cùng mẫu thì trừ tử; khác mẫu thì quy đồng. Trừ một số là <b>cộng với số đối</b>: $[1|8] - [-5|6] = [1|8] + [5|6]$.</p>`,
+     hoi:{q:'$[2|5] - [-1|10]$ bằng',o:['$[3|10]$','$[1|2]$','$[1|5]$','$[3|5]$'],d:1,g:'$[4|10] + [1|10] = [5|10] = [1|2]$.'}},
+    {t:'Tính hợp lí',
+     h:`<p>Nhóm các phân số cùng mẫu: $[-5|9] + [7|13] + [-4|9] = [-9|9] + [7|13] = -1 + [7|13] = [-6|13]$.</p>
+        <p>Tổng có quy luật: $[1|2*3] = [1|2] - [1|3]$, nhờ đó các số ở giữa triệt tiêu hết.</p>`,
+     hoi:{q:'$[3|7] + [2|5] + [4|7]$ bằng',o:['$[9|19]$','$1[2|5]$','$[2|5]$','$1[4|7]$'],d:1,g:'$[3|7] + [4|7] = 1$, cộng $[2|5]$ được $1[2|5]$.'}},
+  ],
+  nhoNhanh:[['Khác mẫu','Quy đồng trước'],['Trừ','Cộng với số đối'],['Cả lượng','Coi là 1'],['Kết quả','Rút gọn về tối giản']],
+  dang:[
+    {t:'Cộng, trừ phân số, hỗn số',ids:['k6-25-add','k6-25-mix','m6m-25-sub','m6g-25-opp','ds6-25-calc','ds6g-25-sum'],
+     nhan:'Tính tổng, hiệu của hai phân số hoặc hỗn số; hỏi số đối.',
+     cach:['Hỗn số thì đổi ra phân số.','Quy đồng mẫu, cộng hoặc trừ tử.','Rút gọn kết quả.'],
+     vd:{de:'Tính $2[1|3] - [3|4]$.',giai:['$2[1|3] = [7|3]$.','$[7|3] - [3|4] = [28|12] - [9|12] = [19|12]$.']},
+     sai:'Quên quy đồng phần phân số khi trừ hỗn số.'},
+    {t:'Tìm $x$',ids:['t6l-25-x'],
+     nhan:'$x$ cộng hoặc trừ một phân số bằng một phân số.',
+     cach:['Đổi $-(-a)$ thành $+a$.','Chuyển phép tính ngược để tìm $x$.','Đề cần số thập phân thì lấy tử chia mẫu.'],
+     vd:{de:'Tìm $x$, biết $x - [-1|2] = [3|4]$.',giai:['$x + [1|2] = [3|4]$.','$x = [3|4] - [1|2] = [1|4] = 0,25$.']},
+     sai:'Lấy $[3|4] + [1|2]$ vì thấy dấu trừ trước ngoặc.'},
+    {t:'Phần còn lại, bài thực tế',ids:['m6g-25-rest','t6g-25-day'],
+     nhan:'Dùng một phần, hai phần của một lượng, hỏi phần còn lại.',
+     cach:['Coi cả lượng là 1.','Lấy 1 trừ các phần đã dùng.','Hỏi số giờ, số tiền thì nhân phần còn lại với cả lượng.'],
+     vd:{de:'Đội công nhân làm ngày đầu $[2|5]$ con đường, ngày thứ hai $[1|4]$ con đường. Còn lại bao nhiêu phần?',giai:['$1 - [2|5] - [1|4] = [20|20] - [8|20] - [5|20] = [7|20]$ (con đường).']},
+     sai:'Trả lời phần đã làm thay vì phần còn lại.'},
+    {t:'Tổng có quy luật',ids:['t6-25-tele','t6n4-25-tele'],
+     nhan:'Tổng nhiều phân số, mẫu là tích hai số cách đều.',
+     cach:['Hiệu hai thừa số ở mẫu bằng tử thì tách: $[k|a*(a + k)] = [1|a] - [1|a + k]$.','Các số hạng ở giữa triệt tiêu, còn số đầu và số cuối.'],
+     vd:{de:'Tính $[1|1*2] + [1|2*3] + … + [1|9*10]$.',giai:['$= 1 - [1|2] + [1|2] - [1|3] + … + [1|9] - [1|10]$','$= 1 - [1|10] = [9|10]$.']},
+     sai:'Tách khi tử khác hiệu hai thừa số mà không điều chỉnh.'},
+  ],
+  giai:{'k6-25-add':['*'],'k6-25-mix':['Đổi hỗn số ra phân số.','*'],'m6m-25-sub':['*'],'m6g-25-opp':['*'],'t6l-25-x':['*'],'m6g-25-rest':['Coi cả tháng lương là 1.','*'],'t6g-25-day':['Một ngày có 24 giờ, coi cả ngày là 1.','*'],'t6-25-tele':['*'],'t6n4-25-tele':['*']},
+  tuLuyen:{so:8,nlc:4,ds:1,tln:3},
+});

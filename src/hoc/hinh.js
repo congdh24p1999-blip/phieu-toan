@@ -3,7 +3,7 @@ const F=v=>+v.toFixed(1),dg=(g,r=1,c=[0,0])=>[c[0]+r*Math.cos(g*Math.PI/180),c[1
 const bao=(w,h,ten,s,rong=w)=>`<div class="cong" style="max-width:${rong}px"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ten}">${s}</svg></div>`;
 const chu=(x,y,s,o='')=>`<text x="${F(x)}" y="${F(y)}" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="${/^[A-ZΩa-z]′?$/.test(s)?4:0}"${/^[A-ZΩa-z]′?$/.test(s)?' font-style="italic" font-family="Times New Roman,serif" font-weight="700"':''} ${o}>${s}</text>`;
 /* hình phẳng. P: tên điểm → toạ độ (đơn vị tuỳ ý, trục y hướng lên). o: tron [[tâm, bán kính, lớp?]], noi/mo/dam ['AB'] (nét thường, nét đứt, nét đậm màu), mui ['AB'] hoặc [['AB','ok']] mũi tên vectơ,
-   vuong ['BAC'] góc vuông tại chữ giữa, goc [['BAC','70°']], cung [[tâm,r,từ,đến]] tô đỏ, chu [[x,y,'chữ']], lech {A:[dx,dy]}, an ['X'] điểm không ghi tên */
+   vuong ['BAC'] góc vuông tại chữ giữa, goc [['BAC','70°']], cung [[tâm,r,từ,đến]] tô đỏ, chu [[x,y,'chữ']], lech {A:[dx,dy]}, an ['X'] điểm không ghi tên, tia ['x'] ghi tên mà không chấm điểm (đầu tia, đầu đường thẳng) */
 const muiTen=(p,q,l='accent')=>{const d=[q[0]-p[0],q[1]-p[1]],n=Math.hypot(...d),u=[d[0]/n,d[1]/n],g=[q[0]-u[0]*11,q[1]-u[1]*11];return`<path d="M${p.map(F)}L${g.map(F)}" stroke="var(--${l})" stroke-width="2.6"/><path d="M${q.map(F)}L${F(g[0]-u[1]*4.6)} ${F(g[1]+u[0]*4.6)}L${F(g[0]+u[1]*4.6)} ${F(g[1]-u[0]*4.6)}Z" fill="var(--${l})"/>`};
 function phang(ten,P,o={}){
   const xs=[],ys=[];for(const k in P){xs.push(P[k][0]);ys.push(P[k][1])}for(const [t,r] of o.tron||[]){const c=P[t]||t;xs.push(c[0]-r,c[0]+r);ys.push(c[1]-r,c[1]+r)}
@@ -17,7 +17,7 @@ function phang(ten,P,o={}){
   const hg=(v,p)=>{const d=[Q[p][0]-Q[v][0],Q[p][1]-Q[v][1]],l=Math.hypot(...d);return[d[0]/l,d[1]/l]};
   for(const [a,v,b] of o.vuong||[]){const u=hg(v,a),w=hg(v,b),V=Q[v],m=11;s+=`<path d="M${F(V[0]+u[0]*m)} ${F(V[1]+u[1]*m)}l${F(w[0]*m)} ${F(w[1]*m)}l${F(-u[0]*m)} ${F(-u[1]*m)}" fill="none" stroke="var(--pen)" stroke-width="1.6"/>`}
   for(const [t,g,R=20] of o.goc||[]){const V=Q[t[1]],u=hg(t[1],t[0]),w=hg(t[1],t[2]),sw=u[0]*w[1]-u[1]*w[0]>0?1:0,m=[u[0]+w[0],u[1]+w[1]],l=Math.hypot(...m)||1;s+=`<path d="M${F(V[0]+u[0]*R)} ${F(V[1]+u[1]*R)}A${R} ${R} 0 0 ${sw} ${F(V[0]+w[0]*R)} ${F(V[1]+w[1]*R)}" fill="none" stroke="var(--pen)" stroke-width="1.8"/>`+(g?chu(V[0]+m[0]/l*(R+15),V[1]+m[1]/l*(R+15)+5,g,'style="font-size:13px"'):'')}
-  for(const n in P){const p=Q[n],d=[p[0]-tam[0],p[1]-tam[1]],l=Math.hypot(...d);if(!(o.an||[]).includes(n)){const e=(o.lech||{})[n]||(l<6?[-11,-7]:[d[0]/l*15,d[1]/l*15]);s+=`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="3" fill="currentColor"/>`+chu(p[0]+e[0],p[1]+e[1]+5,n)}}
+  for(const n in P){const p=Q[n],d=[p[0]-tam[0],p[1]-tam[1]],l=Math.hypot(...d);if(!(o.an||[]).includes(n)){const e=(o.lech||{})[n]||(l<6?[-11,-7]:[d[0]/l*15,d[1]/l*15]);s+=((o.tia||[]).includes(n)?'':`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="3" fill="currentColor"/>`)+chu(p[0]+e[0],p[1]+e[1]+5,n)}}
   for(const [x,y,t] of o.chu||[]){const p=S([x,y]);s+=chu(p[0],p[1],t)}
   return bao(W,F(H),ten,s);
 }
@@ -33,6 +33,14 @@ function cot(ten,nhan,v,o={}){
   else s+=v.map((u,i)=>{const w=o.lien?bw:bw*.55;return`<rect x="${F(X(i)-w/2)}" y="${F(Y(u))}" width="${F(w)}" height="${F(Y(mn)-Y(u))}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>`}).join('');
   s+=v.map((u,i)=>chu(X(i)+(o.duong&&i&&i===v.length-1&&u<v[i-1]?16:o.duong&&!i?-6:0),Y(u)-(o.duong?11:7),String(u).replace('.',',')+(o.pt?'%':''),'style="font-size:13px;font-weight:700"')).join('')+`<path d="M${l} ${t-8}V${F(Y(mn))}H${W-10}" stroke="currentColor" stroke-width="1.5" fill="none"/>`;
   s+=nhan.map((n,i)=>chu(o.lien?l+bw*(i+.5):X(i),Y(mn)+17,String(n),'style="font-size:13px"')).join('')+(o.truc?chu(W/2+14,H-6,o.truc,'style="font-size:13px"'):'')+(o.dung?`<text x="4" y="11" fill="var(--muted)" font-size="12">${o.dung}</text>`:'');
+  return bao(W,H,ten,s);
+}
+/* biểu đồ cột kép: v [[số liệu 1], [số liệu 2]], ten2 [tên 1, tên 2], o như cot */
+function cotKep(ten,nhan,v,ten2,o={}){
+  const W=380,H=252,l=42,t=22,ph=H-t-52,pw=W-l-10,max=o.max,Y=u=>t+ph-ph*u/max,bw=pw/nhan.length,w=bw*.32,M=[['var(--accent-soft)','var(--accent)'],['var(--ok)','var(--ok)']];let s='';
+  for(let u=0;u<=max;u+=o.buoc)s+=`<path d="M${l} ${F(Y(u))}H${W-10}" stroke="var(--line)"/><text x="${l-7}" y="${F(Y(u)+4)}" text-anchor="end" fill="var(--muted)" font-size="12">${u}</text>`;
+  nhan.forEach((n,i)=>{const x=l+bw*(i+.5);v.forEach((d,j)=>{s+=`<rect x="${F(x+(j-1)*w)}" y="${F(Y(d[i]))}" width="${F(w)}" height="${F(Y(0)-Y(d[i]))}" fill="${M[j][0]}" stroke="${M[j][1]}" stroke-width="1.6"/>`+chu(x+(j-.5)*w,Y(d[i])-6,String(d[i]),'style="font-size:13px;font-weight:700"')});s+=chu(x,Y(0)+17,String(n),'style="font-size:13px"')});
+  s+=`<path d="M${l} ${t-8}V${F(Y(0))}H${W-10}" stroke="currentColor" stroke-width="1.5" fill="none"/>`+(o.dung?`<text x="4" y="11" fill="var(--muted)" font-size="12">${o.dung}</text>`:'')+ten2.map((n,j)=>`<rect x="${90+j*120}" y="${H-20}" width="14" height="14" rx="2" fill="${M[j][0]}" stroke="${M[j][1]}" stroke-width="1.6"/><text x="${110+j*120}" y="${H-8}" fill="currentColor" font-size="14">${n}</text>`).join('');
   return bao(W,H,ten,s);
 }
 /* biểu đồ hình quạt: muc [[tên, %]] */
@@ -120,4 +128,4 @@ function trucDiem(ten,a,b,diem,chia=1){
   for(const [v,t] of diem)s+=`<circle cx="${F(X(v))}" cy="50" r="5" fill="var(--accent)"/>`+(t?`<text x="${F(X(v))}" y="30" text-anchor="middle" fill="var(--accent)" font-size="15" font-weight="700">${t}</text>`:'');
   return bao(W,84,ten,s);
 }
-module.exports={trucDiem,mienGiua,cay,bbt,oxyz,tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};
+module.exports={trucDiem,mienGiua,cay,bbt,oxyz,tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,cotKep,quat,tru,non,cau,hai};

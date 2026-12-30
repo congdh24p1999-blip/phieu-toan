@@ -1,0 +1,41 @@
+/* Bài học: Toán 6, Bài 27. Hai bài toán về phân số. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js');
+module.exports=bai({
+  mon:'toan',lop:6,bai:27,ch:6,
+  moTa:'Tìm giá trị phân số của một số, tìm một số khi biết giá trị phân số của nó, bài toán nhiều bước; có ví dụ và câu tự luyện chấm ngay.',
+  mucTieu:['Tính được $[m|n]$ của một số.','Tìm được một số khi biết $[m|n]$ của nó.','Giải được bài toán có “phần còn lại”.'],
+  lyThuyet:[
+    {t:'Tìm giá trị phân số của một số cho trước',
+     h:`<p>$[m|n]$ <b>của</b> $b$ bằng $b*[m|n]$.</p><p>Lớp có 40 bạn, $[3|4]$ là nữ: số bạn nữ là $40*[3|4] = 30$.</p>`,
+     hoi:{q:'$[2|5]$ của 35 là',o:['14','87,5','7','21'],d:0,g:'$35*[2|5] = 14$.'}},
+    {t:'Tìm một số biết giá trị phân số của số đó',
+     h:`<p>Biết $[m|n]$ của một số bằng $a$ thì số đó là $a : [m|n]$.</p><p>$[4|5]$ của một số bằng 36, số đó là $36 : [4|5] = 36*[5|4] = 45$.</p>`,
+     saiHay:'Lấy $36*[4|5]$. Số cần tìm phải <b>lớn hơn</b> 36 vì 36 mới chỉ là $[4|5]$ của nó.',
+     hoi:{q:'Biết $[2|3]$ số trang sách là 60 trang. Cuốn sách có',o:['40 trang','90 trang','120 trang','100 trang'],d:1,g:'$60 : [2|3] = 90$.'}},
+    {t:'Phân biệt hai bài toán',
+     h:`<ul><li>Biết <b>cả lượng</b>, hỏi một phần: <b>nhân</b>.</li><li>Biết <b>một phần</b>, hỏi cả lượng: <b>chia</b>.</li></ul>
+        <p>Khi đề có “phần <b>còn lại</b>”, phải tính phần còn lại trước. Đã dùng $[1|3]$ thì còn $[2|3]$; dùng tiếp $[1|2]$ phần còn lại là $[1|2]*[2|3] = [1|3]$ cả lượng.</p>`,
+     saiHay:'Coi “$[1|2]$ phần còn lại” là $[1|2]$ cả lượng.',
+     hoi:{q:'Đọc $[1|4]$ cuốn sách, rồi đọc $[2|3]$ phần còn lại. Lần hai đọc mấy phần cuốn sách?',o:['$[2|3]$','$[1|6]$','$[1|2]$','$[5|12]$'],d:2,g:'Còn lại $[3|4]$; $[2|3]*[3|4] = [1|2]$.'}},
+  ],
+  nhoNhanh:[['Biết cả, hỏi phần','Nhân với phân số'],['Biết phần, hỏi cả','Chia cho phân số'],['Phần còn lại','1 trừ phần đã dùng'],['Kiểm tra','Phần luôn nhỏ hơn cả (phân số nhỏ hơn 1)']],
+  dang:[
+    {t:'Hai bài toán cơ bản',ids:['k6-27-part','m6g-27-whole','t6-27-part','t6r-27-tank','t6g-27-salary'],
+     nhan:'“$[m|n]$ của … là bao nhiêu” hoặc “biết $[m|n]$ của một số bằng …”.',
+     cach:['Hỏi: số đã cho là cả lượng hay một phần?','Cả lượng thì nhân, một phần thì chia.','Ước lượng xem kết quả lớn hơn hay nhỏ hơn số đã cho.'],
+     vd:{de:'Bể chứa 180 lít, bằng $[3|5]$ dung tích. Tính dung tích bể.',giai:['180 lít là một phần nên dùng phép chia.','$180 : [3|5] = 180*[5|3] = 300$ (lít).']},
+     sai:'Lấy $180*[3|5] = 108$, nhỏ hơn cả lượng nước đang có.'},
+    {t:'Bài toán nhiều bước, phần còn lại',ids:['k6-27-real','k6nc-27-class','ds6-27-real','ds6g-27-book','t6g-27-bean'],
+     nhan:'Lấy lần một, lần hai theo phần còn lại, hỏi số cuối cùng.',
+     cach:['Tính số lượng lần một rồi trừ để ra phần còn lại.','Lần hai nhân với <b>số còn lại</b>.','Trừ tiếp để ra kết quả.'],
+     vd:{de:'Có 60 quả cam. Buổi sáng bán $[1|3]$, buổi chiều bán $[3|5]$ số còn lại. Còn bao nhiêu quả?',giai:['Sáng bán: $60*[1|3] = 20$, còn 40 quả.','Chiều bán: $40*[3|5] = 24$ quả.','Còn $40 - 24 = 16$ quả.']},
+     sai:'Tính buổi chiều bán $60*[3|5] = 36$ quả.'},
+    {t:'Tìm cả quãng đường',ids:['k6nc-27-road','t6-27-real'],
+     nhan:'Biết độ dài đi ngày cuối, hỏi cả quãng đường.',
+     cach:['Tính phân số ứng với phần còn lại sau mỗi ngày.','Ghép độ dài đã biết với phân số tương ứng.','Cả quãng đường = độ dài : phân số.'],
+     vd:{de:'Ngày một đi $[1|3]$ quãng đường, ngày hai đi $[1|2]$ quãng đường còn lại, ngày ba đi nốt 50 km. Tính quãng đường.',giai:['Sau ngày một còn $[2|3]$; sau ngày hai còn $[1|2]*[2|3] = [1|3]$.','$[1|3]$ quãng đường là 50 km.','Cả quãng đường: $50 : [1|3] = 150$ (km).']},
+     sai:'Lấy $1 - [1|3] - [1|2] = [1|6]$ cho ngày ba.'},
+  ],
+  giai:{'k6-27-part':['*'],'m6g-27-whole':['*'],'t6-27-part':['*'],'t6r-27-tank':['*'],'t6g-27-salary':['*'],'k6-27-real':['*'],'k6nc-27-class':['*'],'t6g-27-bean':['*'],'k6nc-27-road':['*'],'t6-27-real':['*']},
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+});

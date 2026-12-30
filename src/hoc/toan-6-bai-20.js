@@ -1,0 +1,46 @@
+/* Bài học: Toán 6, Bài 20. Chu vi và diện tích của một số tứ giác đã học. Viết lại theo SGK Kết nối tri thức, tập 1 */
+const {bai}=require('./ki-hieu.js'),{phang,hai}=require('./hinh.js');
+const HT=hai(phang('Hình thoi có hai đường chéo m và n',{A:[1.5,2],B:[3,1],C:[1.5,0],D:[0,1]},{noi:['AB','BC','CD','DA'],mo:['AC','BD'],chu:[[1.68,1.45,'m'],[2.3,.86,'n']],w:175}),phang('Hình thang có hai đáy a, b và chiều cao h',{A:[.8,1.7],B:[2.2,1.7],C:[3,0],D:[0,0],H:[.8,0]},{noi:['AB','BC','CD','DA'],mo:['AH'],vuong:['AHC'],an:['H'],chu:[[1.5,1.9,'a'],[1.7,-.22,'b'],[1,.85,'h']],w:175}));
+module.exports=bai({
+  mon:'toan',lop:6,bai:20,ch:4,sim:'binhhanh',
+  moTa:'Công thức chu vi, diện tích hình vuông, chữ nhật, thoi, bình hành, thang; bài toán lát nền, lối đi; có mô phỏng và câu tự luyện chấm ngay.',
+  mucTieu:['Nhớ và dùng đúng công thức chu vi, diện tích.','Tính được cạnh khi biết chu vi hoặc diện tích.','Giải được bài toán lát nền, làm lối đi.'],
+  lyThuyet:[
+    {t:'Hình vuông và hình chữ nhật',
+     h:`<ul><li><b>Hình vuông</b> cạnh $a$: $C = 4*a$; $S = a^2$.</li><li><b>Hình chữ nhật</b> dài $a$, rộng $b$: $C = 2*(a + b)$; $S = a*b$.</li></ul>
+        <p>Hai cạnh kề của hình chữ nhật có tổng bằng <b>nửa chu vi</b>.</p>`,
+     saiHay:'Lấy chu vi trừ chiều dài để ra chiều rộng. Phải lấy <b>nửa chu vi</b> trừ chiều dài.',
+     hoi:{q:'Hình chữ nhật chu vi 30 cm, chiều dài 9 cm. Chiều rộng là',o:['21 cm','6 cm','12 cm','3 cm'],d:1,g:'$30 : 2 - 9 = 6$ (cm).'}},
+    {t:'Hình bình hành',
+     h:`<p>Cạnh $a$ có chiều cao tương ứng $h$, cạnh kề $b$: $C = 2*(a + b)$; $S = a*h$.</p><p>Cắt một tam giác ở đầu này ghép sang đầu kia, hình bình hành thành hình chữ nhật có cạnh $a$ và $h$. Phần mô phỏng cho em xem điều đó.</p>`,
+     saiHay:'Tính diện tích bằng tích hai cạnh kề $a*b$. Phải dùng <b>chiều cao</b>, vuông góc với cạnh $a$.',
+     hoi:{q:'Hình bình hành có cạnh 8 cm, chiều cao tương ứng 5 cm, cạnh kề 6 cm. Diện tích là',o:['48 cm²','28 cm²','40 cm²','30 cm²'],d:2,g:'$8*5 = 40$ (cm²).'}},
+    {t:'Hình thoi và hình thang',
+     h:`${HT}<ul><li><b>Hình thoi</b> cạnh $a$, hai đường chéo $m$, $n$: $C = 4*a$; $S = [m*n|2]$.</li><li><b>Hình thang</b> hai đáy $a$, $b$, chiều cao $h$: $S = [(a + b)*h|2]$. Chu vi là tổng bốn cạnh.</li></ul>`,
+     saiHay:'Quên chia 2 ở công thức hình thoi, hình thang.',
+     hoi:{q:'Hình thang có hai đáy 6 cm và 10 cm, chiều cao 5 cm. Diện tích là',o:['80 cm²','30 cm²','300 cm²','40 cm²'],d:3,g:'$(6 + 10)*5 : 2 = 40$ (cm²).'}},
+    {t:'Đổi đơn vị diện tích',
+     h:`<p>$1$ m = 100 cm nhưng 1 m² = <b>10 000</b> cm². Muốn tính số viên gạch, phải đổi về cùng đơn vị trước khi chia.</p>`,
+     hoi:{q:'3 m² bằng bao nhiêu cm²?',o:['300','3 000','30 000','300 000'],d:2,g:'$3*10 000 = 30 000$.'}},
+  ],
+  nhoNhanh:[['Vuông','$C = 4a$; $S = a^2$'],['Chữ nhật','$C = 2(a + b)$; $S = ab$'],['Bình hành','$S = a*h$'],['Thoi, thang','Nhớ chia 2']],
+  dang:[
+    {t:'Tính chu vi, diện tích theo công thức',ids:['k6-20-area','k6-20-peri','t6-20-rh','ds6-20-area'],
+     nhan:'Cho đủ kích thước, hỏi chu vi hoặc diện tích.',
+     cach:['Nhận ra hình, viết công thức.','Kiểm tra các số đo cùng đơn vị.','Thay số, ghi đơn vị: cm cho chu vi, cm² cho diện tích.'],
+     vd:{de:'Hình thoi có hai đường chéo 14 cm và 9 cm. Tính diện tích.',giai:['$S = [14*9|2]$','$= 126 : 2 = 63$ (cm²).']},
+     sai:'Ghi đơn vị diện tích là cm.'},
+    {t:'Tìm cạnh rồi tính',ids:['t6-20-rect','t6x-18-sq','t6x-19-side'],
+     nhan:'Biết chu vi hoặc diện tích, hỏi cạnh hay đại lượng còn lại.',
+     cach:['Dùng công thức ngược để tìm cạnh.','Hình vuông biết diện tích: tìm số nhân với chính nó bằng diện tích.','Có cạnh rồi mới tính đại lượng đề hỏi.'],
+     vd:{de:'Hình vuông có diện tích 81 cm². Tính chu vi.',giai:['$9*9 = 81$ nên cạnh là 9 cm.','Chu vi: $4*9 = 36$ (cm).']},
+     sai:'Lấy $81 : 4$ làm cạnh.'},
+    {t:'Lát nền, làm lối đi',ids:['t6-20-tile','t6-20-path'],
+     nhan:'Hỏi số viên gạch, diện tích phần lối đi quanh vườn.',
+     cach:['Lát nền: diện tích nền chia diện tích một viên (cùng đơn vị), có dư thì cộng thêm 1.','Lối đi phía trong: mỗi chiều của phần còn lại giảm <b>hai lần</b> bề rộng lối đi.','Diện tích lối đi = diện tích cả vườn − phần bên trong.'],
+     vd:{de:'Vườn dài 20 m, rộng 12 m, làm lối đi rộng 1 m sát mép phía trong. Tính diện tích lối đi.',giai:['Phần còn lại dài $20 - 2 = 18$ (m), rộng $12 - 2 = 10$ (m).','Diện tích lối đi: $20*12 - 18*10 = 240 - 180 = 60$ (m²).']},
+     sai:'Chỉ trừ một lần bề rộng lối đi: $19*11$.'},
+  ],
+  giai:{'k6-20-area':['*'],'k6-20-peri':['*'],'t6-20-rh':['*'],'t6-20-rect':['*'],'t6x-18-sq':['*'],'t6x-19-side':['*'],'t6-20-tile':['*'],'t6-20-path':['Lối đi nằm ở cả hai đầu nên mỗi chiều giảm hai lần bề rộng.','*']},
+  tuLuyen:{so:8,nlc:2,ds:1,tln:5},
+});
