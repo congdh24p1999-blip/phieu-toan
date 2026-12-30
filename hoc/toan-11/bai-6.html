@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -213,7 +215,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-5.html"><span>Bài trước</span>Bài 5. Dãy số</a><a href="bai-7.html"><span>Bài tiếp theo</span>Bài 7. Cấp số nhân</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":6,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Mỗi số sau bằng số trước cộng với −3."},{"d":2,"g":"3 + 9 · 4 = 39."},{"d":1,"g":"100 · (1 + 100) : 2 = 5050."},{"d":1,"g":"(4 + 18) : 2 = 11."}],"dang":[["k2-isCSC","k2-csc-d","k2-csc-un"],["k2-csc-ab","t2-d","m11n5-6-sum"],["k2-csc-sum","ds2-csc"],["t2-trees","t2-drill","t11y-6-tower"]],"tenDang":["Nhận biết, tìm công sai, số hạng tổng quát","Tìm số hạng đầu, công sai từ hai điều kiện","Tính tổng, xét số hạng","Bài toán thực tế"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k2-isCSC":["Lấy số hạng sau trừ số hạng trước trong từng dãy.","*"],"k2-csc-d":["*","Hệ số của \u003ci>n\u003c/i> chính là công sai."],"k2-csc-un":["*"],"k2-csc-ab":["*"],"t2-d":["*"],"m11n5-6-sum":["*"],"k2-csc-sum":["*"],"t2-trees":["*"],"t2-drill":["*"],"t11y-6-tower":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":6,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Mỗi số sau bằng số trước cộng với −3."},{"d":2,"g":"3 + 9 · 4 = 39."},{"d":1,"g":"100 · (1 + 100) : 2 = 5050."},{"d":1,"g":"(4 + 18) : 2 = 11."}],"dang":[["k2-isCSC","k2-csc-d","k2-csc-un"],["k2-csc-ab","t2-d","m11n5-6-sum"],["k2-csc-sum","ds2-csc"],["t2-trees","t2-drill","t11y-6-tower"]],"tenDang":["Nhận biết, tìm công sai, số hạng tổng quát","Tìm số hạng đầu, công sai từ hai điều kiện","Tính tổng, xét số hạng","Bài toán thực tế"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k2-isCSC":["Lấy số hạng sau trừ số hạng trước trong từng dãy.","*"],"k2-csc-d":["*","Hệ số của \u003ci>n\u003c/i> chính là công sai."],"k2-csc-un":["*"],"k2-csc-ab":["*"],"t2-d":["*"],"m11n5-6-sum":["*"],"k2-csc-sum":["*"],"t2-trees":["*"],"t2-drill":["*"],"t11y-6-tower":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

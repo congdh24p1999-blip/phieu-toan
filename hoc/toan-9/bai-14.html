@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -212,7 +214,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-13.html"><span>Bài trước</span>Bài 13. Mở đầu về đường tròn</a><a href="bai-15.html"><span>Bài tiếp theo</span>Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":9,"bai":14,"kho":["../../mon/toan.js?v=271d13fb","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":3,"g":"Mọi dây đều không dài quá đường kính 10 cm."},{"d":2,"g":"Tên gọi đã nói vị trí của đỉnh. Góc có đỉnh trên đường tròn sẽ học ở Bài 27."},{"d":2,"g":"360° − 95° = 265°."},{"d":0,"g":"\u003ci>AH\u003c/i> = 4, \u003ci>OH\u003c/i> = \u003cspan class=\"rt\">√\u003cspan class=\"ov\">25 − 16\u003c/span>\u003c/span> = 3 (cm)."}],"dang":[["k9-14-arc","k9o-14-central","m9l-14-arc","t9-14-arc","t9p-14-oab","h9-14-goc","ds9p-14-arc"],["k9-14-chord","t9-14-chord","h9-14-ssong","ds9-14-chord","ds9o-14-chord"],["k9o-14-diam","k9-14-cmp"]],"tenDang":["Tính số đo cung","Độ dài dây, khoảng cách từ tâm","So sánh dây, đường kính"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k9-14-arc":["*"],"k9o-14-central":["*"],"m9l-14-arc":["*"],"t9-14-arc":["*"],"t9p-14-oab":["*"],"k9-14-chord":["*"],"t9-14-chord":["*"],"k9o-14-diam":["*"],"k9-14-cmp":["*"]},"rieng":true};
+<script>const HOC={"mon":"toan","lop":9,"bai":14,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":3,"g":"Mọi dây đều không dài quá đường kính 10 cm."},{"d":2,"g":"Tên gọi đã nói vị trí của đỉnh. Góc có đỉnh trên đường tròn sẽ học ở Bài 27."},{"d":2,"g":"360° − 95° = 265°."},{"d":0,"g":"\u003ci>AH\u003c/i> = 4, \u003ci>OH\u003c/i> = \u003cspan class=\"rt\">√\u003cspan class=\"ov\">25 − 16\u003c/span>\u003c/span> = 3 (cm)."}],"dang":[["k9-14-arc","k9o-14-central","m9l-14-arc","t9-14-arc","t9p-14-oab","h9-14-goc","ds9p-14-arc"],["k9-14-chord","t9-14-chord","h9-14-ssong","ds9-14-chord","ds9o-14-chord"],["k9o-14-diam","k9-14-cmp"]],"tenDang":["Tính số đo cung","Độ dài dây, khoảng cách từ tâm","So sánh dây, đường kính"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k9-14-arc":["*"],"k9o-14-central":["*"],"m9l-14-arc":["*"],"t9-14-arc":["*"],"t9p-14-oab":["*"],"k9-14-chord":["*"],"t9-14-chord":["*"],"k9o-14-diam":["*"],"k9-14-cmp":["*"]},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

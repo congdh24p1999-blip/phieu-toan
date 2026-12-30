@@ -11,7 +11,7 @@ let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_proce
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
 vm.runInThisContext(rd('core.js')+';globalThis.__h={T,LESSON_TITLES,wsLessons,WS_CH_NAMES,ROM10:typeof ROM10!=="undefined"?ROM10:null};');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
-for(const l of [9,10,11])vm.runInThisContext(cauRieng('toan',l));
+for(const l of [9,10,11,12])vm.runInThisContext(cauRieng('toan',l));
 const {T,LESSON_TITLES,wsLessons,WS_CH_NAMES}=globalThis.__h,ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
@@ -74,7 +74,15 @@ const KEO={
   mulog:['Đổi cơ số <i>a</i>, xem đồ thị hàm số mũ và hàm số lôgarit cùng thay đổi. M chạy trên đồ thị mũ, N chạy trên đồ thị lôgarit.','Đồ thị hàm số mũ và hàm số lôgarit cùng cơ số','Cơ số <i>a</i>','0.25,4,0.25','Hoành độ của M','-3,3,0.5','Làm lại từ đầu'],
   gocmat:['Hình chóp S.ABCD có đáy là hình vuông, SA vuông góc với đáy. Đổi chiều cao và cạnh đáy, xem góc của hai cạnh bên với đáy.','Hình chóp S.ABCD có SA vuông góc với đáy','Chiều cao SA','1,8,0.5','Cạnh đáy AB','3,7,0.5','Làm lại từ đầu'],
   doclap:['Hai người bắn độc lập, A là biến cố người thứ nhất trúng, B là biến cố người thứ hai trúng. Hình vuông cạnh 1 được chia theo hai xác suất, mỗi phần diện tích là một trường hợp.','Hình vuông cạnh 1 chia thành bốn phần theo hai xác suất','Xác suất của A','0.1,1,0.1','Xác suất của B','0.1,1,0.1','Làm lại từ đầu'],
-  tieptuyen:['M cố định trên đồ thị, N cách M một đoạn <i>h</i> theo phương ngang. Giảm <i>h</i> về 0, xem cát tuyến MN tiến tới đường thẳng nào.','Parabol y = x²/2, cát tuyến MN và tiếp tuyến tại M','Hoành độ của M','-2,2,0.5','Khoảng <i>h</i>','0,2,0.1','Làm lại từ đầu']};
+  tieptuyen:['M cố định trên đồ thị, N cách M một đoạn <i>h</i> theo phương ngang. Giảm <i>h</i> về 0, xem cát tuyến MN tiến tới đường thẳng nào.','Parabol y = x²/2, cát tuyến MN và tiếp tuyến tại M','Hoành độ của M','-2,2,0.5','Khoảng <i>h</i>','0,2,0.1','Làm lại từ đầu'],
+  dondieu:['Đồ thị của <i>y</i> = <i>x</i><sup>3</sup>/3 − <i>kx</i>. Cho M chạy từ trái sang phải, xem độ dốc của tiếp tuyến đổi dấu ở đâu.','Đồ thị hàm số bậc ba, tiếp tuyến tại M và trục dấu của đạo hàm','Số <i>k</i>','-1,4,1','Hoành độ của M','-3,3,0.5','Làm lại từ đầu'],
+  tiemcan:['Đồ thị của <i>y</i> = (<i>ax</i> + 3) : (<i>x</i> − 1). Kéo M lại gần <i>x</i> = 1 rồi kéo ra xa, theo dõi khoảng cách tới hai tiệm cận.','Đồ thị hàm số bậc nhất trên bậc nhất cùng hai tiệm cận','Hệ số <i>a</i>','-3,4,1','Hoành độ của M','-6,9,0.2','Làm lại từ đầu'],
+  hopgiay:['Cắt bốn góc của tấm bìa hình vuông rồi gập thành hộp không nắp. Đổi cạnh <i>x</i> của góc bị cắt, xem thể tích thay đổi.','Tấm bìa cắt bốn góc, chiếc hộp gập được và đồ thị thể tích theo x','Cạnh tấm bìa','18,30,6','Cạnh cắt <i>x</i>','0.5,14,0.5','Làm lại từ đầu'],
+  oxyz:['Điểm M có tung độ 3. Đổi hoành độ và cao độ, xem hình chiếu H của M trên mặt phẳng (Oxy) và các khoảng cách.','Điểm M và hình chiếu H của nó trên mặt phẳng Oxy trong hệ trục Oxyz','Hoành độ <i>x</i>','-3,6,1','Cao độ <i>z</i>','-3,6,1','Làm lại từ đầu'],
+  dientich:['Chia hình dưới đồ thị <i>y</i> = <i>x</i>² từ 0 đến <i>b</i> thành nhiều cột chữ nhật. Tăng số cột, xem tổng diện tích tiến tới đâu.','Các cột chữ nhật xấp xỉ diện tích dưới parabol y = x²','Cận trên <i>b</i>','1,4,0.5','Số cột','2,60,1','Làm lại từ đầu'],
+  tronxoay:['Quay đồ thị <i>y</i> = √<i>x</i> từ 0 đến <i>b</i> quanh trục <i>Ox</i>. Kéo mặt cắt màu đỏ, xem diện tích của nó và thể tích cả khối.','Khối tròn xoay sinh bởi đồ thị y = √x quay quanh trục Ox và một mặt cắt hình tròn','Khối kéo tới <i>b</i>','1,6,0.5','Mặt cắt tại <i>x</i>','0.5,6,0.5','Làm lại từ đầu'],
+  matcau:['Kéo mặt phẳng (P) ra xa tâm I của mặt cầu. Khi nào (P) cắt, tiếp xúc, không chạm mặt cầu?','Mặt cầu tâm I và mặt phẳng (P) cách tâm một khoảng d','Bán kính <i>R</i>','5,10,1','Khoảng cách <i>d</i>','0,12,1','Làm lại từ đầu'],
+  bayes:['Một xét nghiệm phát hiện đúng 90% người bệnh. Đổi tỉ lệ mắc bệnh và tỉ lệ báo nhầm, xem một người dương tính có khả năng mắc bệnh bao nhiêu.','Một nghìn ô vuông chia theo bệnh, khoẻ, dương tính, âm tính','Tỉ lệ mắc bệnh','1,50,1','Tỉ lệ báo nhầm','0.5,20,0.5','Làm lại từ đầu']};
 for(const k in KEO){const [d,t,a,ra,x,rx,n]=KEO[k],th=(id,o,l,r)=>{const [p,q,s]=r.split(',');return`<label for="${id}"><span>${l}: <output id="${o}"></output></span><input type="range" id="${id}" min="${p}" max="${q}" step="${s}"></label>`};
   SIM[k]=`<p class="dan">${d}</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="${t}"></svg><div class="dk">
@@ -146,7 +154,7 @@ ${DEM}</body></html>
 const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
 /* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
 const MUC_LUC=XEM?'index.html':'./';
-const HK1={'toan-9':5,'toan-10':5,'toan-11':5};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
+const HK1={'toan-9':5,'toan-10':5,'toan-11':5,'toan-12':3};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
 function mucLuc(mon,lop){
   const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`,het=co.size===L.length,h1=HK1[K],hai=h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;

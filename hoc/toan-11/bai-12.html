@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -208,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-11.html"><span>Bài trước</span>Bài 11. Hai đường thẳng song song</a><a href="bai-13.html"><span>Bài tiếp theo</span>Bài 13. Hai mặt phẳng song song</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":12,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":2,"g":"Có hai điểm thuộc mặt phẳng thì cả đường thẳng nằm trong mặt phẳng."},{"d":2,"g":"SC nằm trong (SBC). OM nằm trong (SAC) nên không song song với (SAC)."},{"d":0,"g":"(ABC) chứa BC, giao tuyến với (α) là MN nên MN ∥ BC."},{"d":1,"g":"MN = 3, MQ = 5, chu vi 2(3 + 5) = 16."}],"dang":[["h4-theory","h4-mid-par","h4-centroid","h4-om","ds4-hbh"],["ds4-tet","ds4-sec"],["t11r-12-sec","t11r-12-par","t11y-4-rhombus"]],"tenDang":["Nhận biết quan hệ song song","Giao tuyến, giao điểm có dùng song song","Thiết diện và độ dài"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"h4-theory":["*"],"h4-mid-par":["*"],"h4-centroid":["*"],"h4-om":["*"],"t11r-12-sec":["*"],"t11r-12-par":["*"],"t11y-4-rhombus":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":12,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":2,"g":"Có hai điểm thuộc mặt phẳng thì cả đường thẳng nằm trong mặt phẳng."},{"d":2,"g":"SC nằm trong (SBC). OM nằm trong (SAC) nên không song song với (SAC)."},{"d":0,"g":"(ABC) chứa BC, giao tuyến với (α) là MN nên MN ∥ BC."},{"d":1,"g":"MN = 3, MQ = 5, chu vi 2(3 + 5) = 16."}],"dang":[["h4-theory","h4-mid-par","h4-centroid","h4-om","ds4-hbh"],["ds4-tet","ds4-sec"],["t11r-12-sec","t11r-12-par","t11y-4-rhombus"]],"tenDang":["Nhận biết quan hệ song song","Giao tuyến, giao điểm có dùng song song","Thiết diện và độ dài"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"h4-theory":["*"],"h4-mid-par":["*"],"h4-centroid":["*"],"h4-om":["*"],"t11r-12-sec":["*"],"t11r-12-par":["*"],"t11y-4-rhombus":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

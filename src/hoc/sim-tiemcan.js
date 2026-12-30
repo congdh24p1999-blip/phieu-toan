@@ -1,0 +1,10 @@
+/* y = (ax + 3)/(x − 1): M chạy trên đồ thị, đo khoảng cách tới hai tiệm cận */
+{
+const ox=150,oy=250,u=20,X=x=>ox+x*u,Y=y=>oy-y*u;
+moPhong({a:2,x:3,dap:[[2,1.2],[2,9],[-3,5]],oa:v=>simSo(v),ox:v=>simSo(v),
+  ve(a,x){const f=t=>(a*t+3)/(t-1),nh=(p,q)=>{let d='';for(let i=0;i<=90;i++){const t=p+(q-p)*i/90;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Math.max(-60,Math.min(520,Y(f(t)))).toFixed(1)}return d},y=f(x),dy=Math.abs(y-a),dx=Math.abs(x-1),thay=Y(y)>22&&Y(y)<404;
+    return{svg:`<defs><clipPath id="kt"><rect x="0" y="20" width="350" height="388"/></clipPath></defs><path class="t" d="M4 ${oy}H346M${ox} 408V22"/><g clip-path="url(#kt)">${a===-3?`<path class="c" d="M0 ${Y(-3)}H350"/>`:`<path class="c" d="${nh(-7.5,.97)}"/><path class="c" d="${nh(1.03,10)}"/>`}<path class="p" d="M${X(1)} 20V408" stroke-dasharray="7 5"/><path class="d" d="M0 ${Y(a)}H350" stroke-dasharray="7 5"/>${thay?`<path class="l" d="M${X(x)} ${Y(y)}H${X(1)}M${X(x)} ${Y(y)}V${Y(a)}" style="stroke:var(--ink);stroke-dasharray:3 3"/>`:''}</g>${thay?simCham(X(x),Y(y),'M','var(--accent)',14,-9):`<text class="n" x="${X(x)+20}" y="${y>0?40:398}" text-anchor="middle">M ${y>0?'↑':'↓'}</text>`}<text x="${X(1)+6}" y="400" style="fill:var(--pen);font-size:14px;font-weight:700">x = 1</text><text x="8" y="${Y(a)-7}" style="fill:var(--ok);font-size:14px;font-weight:700">y = ${simSo(a)}</text>`,
+      chu:a===-3?'Khi <i>a</i> = −3, tử bằng −3(x − 1) nên rút gọn được y = −3 với x ≠ 1. Đồ thị là một đường thẳng bỏ đi một điểm, <b>không còn tiệm cận đứng</b>.':`M(${simSo(x)}; ${simSo(y,2)}).<br>Cách tiệm cận đứng x = 1: <b>${simSo(dx,2)}</b>.<br>Cách tiệm cận ngang y = ${simSo(a)}: <b>${simSo(dy,2)}</b>.<br>${dx<.5?'M sát tiệm cận đứng thì bay vọt ra xa tiệm cận ngang.':dy<1?'M ra xa thì sát dần tiệm cận ngang.':'Kéo M về gần x = 1, rồi kéo ra xa để so sánh.'}`}},
+  chan:(a,x)=>[a,Math.abs(x-1)<.1?1.2:x],
+  tt:[['Đưa M cách tiệm cận đứng không quá 0,2.',(a,x)=>a!==-3&&Math.abs(x-1)<=.21],['Giữ <i>a</i> = 2, đưa M cách tiệm cận ngang dưới 0,7.',(a,x)=>a===2&&Math.abs((a*x+3)/(x-1)-a)<.7],['Tìm giá trị của <i>a</i> làm đồ thị mất tiệm cận đứng.',a=>a===-3]]});
+}

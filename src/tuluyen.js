@@ -11,7 +11,7 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
   ['tlhcm','100% tự luận kiểu TP.HCM','8 bài tự luận, nhiều bài toán thực tế, theo hình thức đề TP.HCM 2026.'],
   ['mc40','40 câu trắc nghiệm','Toàn bộ là câu nhiều phương án lựa chọn.']];
 /* lớp đã có đủ trang bài học (../hoc/toan-<lớp>/, dựng bằng tools/ghep-hoc.js): chương cuối của học kì I */
-const TU_HOC={9:5,10:5,11:5};
+const TU_HOC={9:5,10:5,11:5,12:3};
 let TU={};
 function tuLoad(){let o={};try{o=JSON.parse(localStorage.getItem(TU_KEY)||'{}')||{}}catch(e){}
   TU=Object.assign({g:9,what:'bai',les:{},n:10,d:'chuan',mode:'luyen',tl:'tln',k:'gk1',s:'chuan'},o);
@@ -99,7 +99,7 @@ function tuRender(){
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg('g',[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>[x,String(x)]),g)}</div>
       ${hoc?tuHoc()+ngay:ngay+phieu}
     </div>
-    ${hoc?`<details class="qzcard tuphu" id="tuPhu"${tuMo()?' open':''}><summary><b>Tự tạo phiếu ôn hoặc làm đề kiểm tra</b><span>Ghép nhiều bài thành một phiếu, đề giữa kì, cuối kì${g===9?', ôn thi vào lớp 10':''}.</span></summary>${phieu}</details>`:''}
+    ${hoc?`<details class="qzcard tuphu" id="tuPhu"${tuMo()?' open':''}><summary><b>Tự tạo phiếu ôn hoặc làm đề kiểm tra</b><span>Ghép nhiều bài thành một phiếu, đề giữa kì, cuối kì${g===9?', ôn thi vào lớp 10':g===12?', ôn thi tốt nghiệp THPT':''}.</span></summary>${phieu}</details>`:''}
     ${tuHistHTML()}
   </div>`;
   document.title='Tự luyện Toán – Xưởng đề Toán';

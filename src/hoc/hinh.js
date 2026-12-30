@@ -83,4 +83,34 @@ const tuDien=khong({A:[1.5,3],B:[0,.8],C:[1.3,-.5],D:[3.4,.8]},['AB','AC','AD','
 const HP={A:[1,.9],B:[0,0],C:[2.7,0],D:[3.7,.9],'A′':[1,3.1],'B′':[0,2.2],'C′':[2.7,2.2],'D′':[3.7,3.1]};
 const hop=khong(HP,['BC','CD',['A′','B′'],['B′','C′'],['C′','D′'],['D′','A′'],['B','B′'],['C','C′'],['D','D′']],['AB','AD',['A','A′']]);
 const langTru=khong({A:[0,.6],B:[1.2,-.3],C:[3,.6],'A′':[0,3],'B′':[1.2,2.1],'C′':[3,3]},['AB','BC',['A','A′'],['B','B′'],['C','C′'],['A′','B′'],['B′','C′'],['C′','A′']],['AC']);
-module.exports={tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};
+/* bảng biến thiên. x: các mốc; d: dấu y′ xen kẽ khoảng và mốc ['+','0','−','||','+'] (dài 2n − 3); y: mỗi mốc [chữ, 'tren'|'duoi'|'giua'], mốc không xác định thì [[chữ trái, vị trí],[chữ phải, vị trí]]; o.ten tên hàm */
+function bbt(ten,x,d,y,o={}){
+  const n=x.length,W=o.w||340,l=44,b=(W-l-42)/(n-1),X=i=>l+14+i*b,YY={tren:88,giua:118,duoi:148},nam=(c,t,u,an='middle')=>`<text x="${F(c)}" y="${u}" text-anchor="${an}" fill="currentColor" font-size="14" paint-order="stroke" stroke="var(--bg)" stroke-width="5">${t}</text>`;
+  let s=`<path d="M4 30H${W-4}M4 62H${W-4}M${l-10} 6V164" stroke="var(--muted)" stroke-width="1.3"/><rect x="4" y="6" width="${W-8}" height="158" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.3"/><g font-style="italic">${nam(20,'x',23)}${nam(20,(o.ten||'y')+'′',51)}${nam(20,o.ten||'y',122)}</g>`;
+  x.forEach((t,i)=>{s+=nam(X(i),t,23)});d.forEach((t,i)=>{const c=X((i+1)/2);s+=t==='||'?`<path d="M${F(c-2)} 30V164M${F(c+2)} 30V164" stroke="currentColor" stroke-width="1.2"/>`:nam(c,t,51)});
+  const R=y.map((v,i)=>Array.isArray(v[0])?v.map((z,k)=>[z[0],YY[z[1]],X(i)+(k?22:-22)]):[[v[0],YY[v[1]],X(i)],[v[0],YY[v[1]],X(i)]]);
+  for(let i=0;i<n-1;i++){const p=R[i][1],q=R[i+1][0],dx=q[2]-p[2],dy=q[1]-p[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L],m=Math.min(26,L*.27),A=[p[2]+u[0]*m,p[1]-5+u[1]*m],B=[q[2]-u[0]*m,q[1]-5-u[1]*m];s+=`<path d="M${A.map(F)}L${B.map(F)}" stroke="var(--accent)" stroke-width="1.8"/><path d="M${B.map(F)}L${F(B[0]-u[0]*9-u[1]*4)} ${F(B[1]-u[1]*9+u[0]*4)}L${F(B[0]-u[0]*9+u[1]*4)} ${F(B[1]-u[1]*9-u[0]*4)}Z" fill="var(--accent)"/>`}
+  R.forEach((v,i)=>{s+=nam(v[0][2],v[0][0],v[0][1]);if(v[0]!==v[1]&&v[1][2]!==v[0][2])s+=nam(v[1][2],v[1][0],v[1][1])});
+  return bao(W,170,ten,s,Math.min(440,W*1.2));
+}
+/* hệ trục Oxyz: trục x hướng về người xem, y sang phải, z lên. o: D [từ x, y, z lớn nhất], P {tên: [x,y,z]}, noi/mo/dam [[tên|toạ độ, tên|toạ độ]], mui, chu [[toạ độ,'chữ']], to [[tên…]], lech {tên:[dx,dy]}, an */
+function oxyz(ten,o){
+  const u=o.u||30,V=p=>[-p[0]*u*.55+p[1]*u,p[0]*u*.42-p[2]*u],P=o.P||{},T=p=>V(Array.isArray(p)?p:p==='O'?[0,0,0]:P[p]),[mx,my,mz]=o.D,g=[T([mx,0,0]),T([0,my,0]),T([0,0,mz]),...Object.values(P).map(V)];
+  const x0=Math.min(...g.map(p=>p[0]),0)-26,x1=Math.max(...g.map(p=>p[0]))+26,y0=Math.min(...g.map(p=>p[1]))-22,y1=Math.max(...g.map(p=>p[1]),0)+24,S=p=>{const q=T(p);return[q[0]-x0,q[1]-y0]};
+  const L=(a,b,st)=>`<path d="M${S(a).map(F)}L${S(b).map(F)}" ${st}/>`;let s='';
+  for(const t of o.to||[])s+=`<path d="M${t.map(p=>S(p).map(F)).join('L')}Z" fill="var(--accent-soft)" opacity=".8"/>`;
+  s+=[[mx,0,0],[0,my,0],[0,0,mz]].map((p,i)=>muiTen(S([0,0,0]),S(p),'muted').replace('stroke-width="2.6"','stroke-width="1.5"')+chu(S(p)[0]+[-10,10,12][i],S(p)[1]+[12,14,6][i],'xyz'[i])).join('')+chu(S([0,0,0])[0]-11,S([0,0,0])[1]-2,'O');
+  for(const [a,b] of o.mo||[])s+=L(a,b,'stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"');for(const [a,b] of o.noi||[])s+=L(a,b,'stroke="currentColor" stroke-width="1.8"');for(const [a,b] of o.dam||[])s+=L(a,b,'stroke="var(--accent)" stroke-width="2.6"');
+  for(const [a,b,l] of o.mui||[])s+=muiTen(S(a),S(b),l);
+  for(const n in P){if((o.an||[]).includes(n))continue;const p=S(n),e=(o.lech||{})[n]||[10,-9];s+=`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="3.4" fill="var(--pen)"/>`+chu(p[0]+e[0],p[1]+e[1]+5,n)}
+  for(const [p,t,dx=0,dy=0] of o.chu||[]){const q=S(p);s+=chu(q[0]+dx,q[1]+dy+5,t,'style="font-size:14px"')}
+  return bao(F(x1-x0),F(y1-y0),ten,s,Math.max(230,F((x1-x0)*1.1)));
+}
+/* miền giữa hai đồ thị cho mục mien của doThi: mienGiua(f, g, a, b) */
+const mienGiua=(f,g,a,b,n=50)=>{const t=[...Array(n+1)].map((_,i)=>a+(b-a)*i/n);return[...t.map(x=>[x,f(x)]),...t.reverse().map(x=>[x,g(x)])]};
+/* sơ đồ hình cây hai tầng: cay(tên, [P(A), P(Ā), P(B|A), P(B̄|A), P(B|Ā), P(B̄|Ā)], [nhãn A, Ā, B, B̄]); nhãn '¬X' in X có gạch trên */
+function cay(ten,p,n){
+  const N={O:[22,110],A:[128,56],b:[128,164],1:[262,26],2:[262,86],3:[262,134],4:[262,194]},ten2=(s,x,y)=>{const g=s[0]==='¬',t=g?s.slice(1):s;return`<circle cx="${x}" cy="${y}" r="15" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="currentColor" font-size="15" font-style="italic" font-weight="700" font-family="Times New Roman,serif">${t}</text>${g?`<path d="M${x-5} ${y-8.5}h11" stroke="currentColor" stroke-width="1.4"/>`:''}`},E=(a,b,t,dam,d)=>{const m=[(N[a][0]+N[b][0])/2,(N[a][1]+N[b][1])/2];return`<path d="M${N[a]}L${N[b]}" stroke="var(--${dam?'accent':'muted'})" stroke-width="${dam?2.6:1.5}"/>`+chu(m[0],m[1]+(d<0?-9:19),t,'style="font-size:13.5px" stroke-width="0"')};
+  return bao(300,220,ten,E('O','A',p[0],1,-1)+E('O','b',p[1],1,1)+E('A',1,p[2],1,-1)+E('A',2,p[3],0,1)+E('b',3,p[4],1,-1)+E('b',4,p[5],0,1)+`<circle cx="22" cy="110" r="5" fill="currentColor"/>`+[['A',n[0]],['b',n[1]],[1,n[2]],[2,n[3]],[3,n[2]],[4,n[3]]].map(([k,t])=>ten2(t,...N[k])).join(''),340);
+}
+module.exports={mienGiua,cay,bbt,oxyz,tr,chop,chopVg,chopDeu,tuDien,hop,langTru,doThi,trucSo,muiTen,phang,vong,dg,bang,cot,quat,tru,non,cau,hai};

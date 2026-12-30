@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -213,7 +215,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-16.html"><span>Bài trước</span>Bài 16. Giới hạn của hàm số</a><a href="bai-18.html"><span>Bài tiếp theo</span>Bài 18. Luỹ thừa với số mũ thực</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":17,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Giới hạn khác giá trị hàm số."},{"d":1,"g":"x² + 4 > 0 với mọi x nên tập xác định là ℝ."},{"d":1,"g":"1 + m = 3 nên m = 2."},{"d":1,"g":"f(0) = 1, f(1) = −1 trái dấu."}],"dang":[["k5-contfn","k11z-17-disc","k11z-17-int","k11z-17-sqrt","ds11r-17-thm"],["k5-cont","k11z-17-pt","t11x-17-param","t11z-17-radm","ds5-piece","ds5-par"],["t11z-17-grav"]],"tenDang":["Xét tính liên tục, tìm khoảng liên tục","Tìm m để hàm số liên tục","Bài toán thực tế"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k5-contfn":["*"],"k11z-17-disc":["*"],"k11z-17-int":["*"],"k11z-17-sqrt":["*"],"k5-cont":["*"],"k11z-17-pt":["*"],"t11x-17-param":["*"],"t11z-17-radm":["*"],"t11z-17-grav":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":17,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Giới hạn khác giá trị hàm số."},{"d":1,"g":"x² + 4 > 0 với mọi x nên tập xác định là ℝ."},{"d":1,"g":"1 + m = 3 nên m = 2."},{"d":1,"g":"f(0) = 1, f(1) = −1 trái dấu."}],"dang":[["k5-contfn","k11z-17-disc","k11z-17-int","k11z-17-sqrt","ds11r-17-thm"],["k5-cont","k11z-17-pt","t11x-17-param","t11z-17-radm","ds5-piece","ds5-par"],["t11z-17-grav"]],"tenDang":["Xét tính liên tục, tìm khoảng liên tục","Tìm m để hàm số liên tục","Bài toán thực tế"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k5-contfn":["*"],"k11z-17-disc":["*"],"k11z-17-int":["*"],"k11z-17-sqrt":["*"],"k5-cont":["*"],"k11z-17-pt":["*"],"t11x-17-param":["*"],"t11z-17-radm":["*"],"t11z-17-grav":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

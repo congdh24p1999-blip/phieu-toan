@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -213,7 +215,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-17.html"><span>Bài trước</span>Bài 17. Hàm số liên tục</a><a href="bai-19.html"><span>Bài tiếp theo</span>Bài 19. Lôgarit</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":18,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"2⁶ · 2⁻⁴ = 2² = 4."},{"d":1,"g":"1/2 + 1/3 = 5/6."},{"d":1,"g":"√5 > 2 và cơ số 3 > 1."},{"d":2,"g":"6% : 12 = 0,5%."}],"dang":[["m11-6-pow","k11p-18-root","k11p-18-sci","t11p-18-expr"],["m11-6-simpl","m11-6-root","m11y-6-sym"],["m11-6-compare","ds11q-18-pow"],["t11-6-compound","t11p-18-period","t11p-18-pop","t11-6-decay"]],"tenDang":["Tính giá trị, kí hiệu khoa học","Rút gọn biểu thức có chữ","So sánh, xét tính đúng sai","Lãi kép, tăng trưởng, phân rã"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11-6-pow":["*"],"k11p-18-root":["*"],"k11p-18-sci":["*"],"t11p-18-expr":["*"],"m11-6-simpl":["*"],"m11-6-root":["*"],"m11y-6-sym":["*"],"m11-6-compare":["*"],"t11-6-compound":["*"],"t11p-18-period":["*"],"t11p-18-pop":["*"],"t11-6-decay":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":18,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"2⁶ · 2⁻⁴ = 2² = 4."},{"d":1,"g":"1/2 + 1/3 = 5/6."},{"d":1,"g":"√5 > 2 và cơ số 3 > 1."},{"d":2,"g":"6% : 12 = 0,5%."}],"dang":[["m11-6-pow","k11p-18-root","k11p-18-sci","t11p-18-expr"],["m11-6-simpl","m11-6-root","m11y-6-sym"],["m11-6-compare","ds11q-18-pow"],["t11-6-compound","t11p-18-period","t11p-18-pop","t11-6-decay"]],"tenDang":["Tính giá trị, kí hiệu khoa học","Rút gọn biểu thức có chữ","So sánh, xét tính đúng sai","Lãi kép, tăng trưởng, phân rã"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11-6-pow":["*"],"k11p-18-root":["*"],"k11p-18-sci":["*"],"t11p-18-expr":["*"],"m11-6-simpl":["*"],"m11-6-root":["*"],"m11y-6-sym":["*"],"m11-6-compare":["*"],"t11-6-compound":["*"],"t11p-18-period":["*"],"t11p-18-pop":["*"],"t11-6-decay":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
