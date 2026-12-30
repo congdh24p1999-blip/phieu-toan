@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -208,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-12.html"><span>Bài trước</span>Bài 12. Số gần đúng và sai số</a><a href="bai-14.html"><span>Bài tiếp theo</span>Bài 14. Các số đặc trưng đo độ phân tán</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 10</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":10,"bai":13,"kho":["../../mon/toan.js?v=271d13fb","../../lop/10.js?v=0a20c09a"],"hoi":[{"d":1,"g":"35 : 5 = 7."},{"d":1,"g":"Sắp xếp: 2; 4; 5; 7; 8; 9. Hai số giữa là 5 và 7, trung bình bằng 6."},{"d":1,"g":"n = 8, nửa trái là 1; 3; 4; 6 nên Q₁ = (3 + 4) : 2 = 3,5."},{"d":2,"g":"Cỡ bán được nhiều nhất là mốt."}],"dang":[["k10-13-mean","k10-13-fmean","t10-13-miss","t10j-13-shift"],["k10-13-med","k10-13-mode","k10-13-quart","t10-13-q","t10l-13-mode"],["k10j-13-choose","ds10-13-data","ds10j-13-freq","ds10p-13-set"]],"tenDang":["Số trung bình","Trung vị, tứ phân vị, mốt","Tổng hợp, chọn số đặc trưng"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k10-13-mean":["Cộng tất cả số liệu rồi chia cho số số liệu.","*"],"k10-13-fmean":["Nhân mỗi điểm với số học sinh rồi chia cho tổng số học sinh.","*"],"t10-13-miss":["Tổng các số liệu chia cho n bằng số trung bình.","*"],"t10j-13-shift":["*"],"k10-13-med":["*"],"k10-13-mode":["*"],"k10-13-quart":["*"],"t10-13-q":["*"],"t10l-13-mode":["*"],"k10j-13-choose":["*"]}};
+<script>const HOC={"mon":"toan","lop":10,"bai":13,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/10.js?v=0a20c09a"],"hoi":[{"d":1,"g":"35 : 5 = 7."},{"d":1,"g":"Sắp xếp: 2; 4; 5; 7; 8; 9. Hai số giữa là 5 và 7, trung bình bằng 6."},{"d":1,"g":"n = 8, nửa trái là 1; 3; 4; 6 nên Q₁ = (3 + 4) : 2 = 3,5."},{"d":2,"g":"Cỡ bán được nhiều nhất là mốt."}],"dang":[["k10-13-mean","k10-13-fmean","t10-13-miss","t10j-13-shift"],["k10-13-med","k10-13-mode","k10-13-quart","t10-13-q","t10l-13-mode"],["k10j-13-choose","ds10-13-data","ds10j-13-freq","ds10p-13-set"]],"tenDang":["Số trung bình","Trung vị, tứ phân vị, mốt","Tổng hợp, chọn số đặc trưng"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k10-13-mean":["Cộng tất cả số liệu rồi chia cho số số liệu.","*"],"k10-13-fmean":["Nhân mỗi điểm với số học sinh rồi chia cho tổng số học sinh.","*"],"t10-13-miss":["Tổng các số liệu chia cho n bằng số trung bình.","*"],"t10j-13-shift":["*"],"k10-13-med":["*"],"k10-13-mode":["*"],"k10-13-quart":["*"],"t10-13-q":["*"],"t10l-13-mode":["*"],"k10j-13-choose":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

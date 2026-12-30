@@ -15,7 +15,7 @@ module.exports={
      hoi:{q:'Giá trị đại diện của nhóm [35; 40) là',o:['5','35','37,5','40'],d:2,g:'(35 + 40) : 2 = 37,5.'}},
     {t:'Ghép nhóm một mẫu số liệu',
      h:`<ol><li>Tìm số nhỏ nhất và lớn nhất để biết khoảng cần phủ.</li><li>Chọn các nhóm liền nhau, nên có độ dài bằng nhau (thường 5 đến 20 nhóm với mẫu lớn).</li><li>Đếm số lượng số liệu thuộc từng nhóm.</li><li>Cộng các tần số, so với cỡ mẫu để kiểm tra.</li></ol>`,
-     hinh:cot('Biểu đồ tần số các nhóm thời gian',['0–10','10–20','20–30','30–40'],[4,9,12,5],{lien:true,truc:'Thời gian (phút)',buoc:3}),
+     hinh:cot('Biểu đồ tần số các nhóm thời gian',['0','10','20','30','40'],[4,9,12,5],{lien:true,truc:'Thời gian (phút)',buoc:3}),
      hoi:{q:'Mẫu 12; 15; 19; 20; 24; 25. Tần số của nhóm [15; 20) là',o:['1','2','3','4'],d:1,g:'Chỉ có 15 và 19; số 20 thuộc nhóm sau.'}},
     {t:'Tần số tương đối và nhóm chưa liền nhau',
      h:`<ul><li>Tần số tương đối của nhóm = tần số : cỡ mẫu · 100%.</li><li>Số liệu nguyên có khi được ghi 0–9; 10–19; 20–29. Hai nhóm kề nhau còn hở 1 đơn vị nên phải <b>hiệu chỉnh</b> trước khi tính: bớt 0,5 ở đầu trái, thêm 0,5 ở đầu phải, được [${am}0,5; 9,5), [9,5; 19,5), …</li></ul>`,

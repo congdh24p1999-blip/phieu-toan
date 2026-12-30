@@ -22,7 +22,7 @@ function grp12(r,o={}){
   }
 }
 const gStem=D=>`Bảng sau thống kê ${D.T.ctx}:${D.table()}`;
-const rr2=v=>Math.round(v*100)/100;
+const rr2=v=>Math.round(v*100+1e-7)/100;   /* +1e-7: 9,375 lưu thành 9,37499… vẫn phải ra 9,38 */
 const qSol=(D,w)=>{const pos=w===1?D.n/4:3*D.n/4,{i,before}=D.cum(pos),v=D.qu(pos);
   return `Cỡ mẫu n = ${D.n}; ${fr((w===1?'':'3')+'n',4)} = ${fmt(pos)} nên nhóm chứa Q${sub(w)} là ${D.lab(i)}. Q${sub(w)} = ${fmt(D.lo(i))} + ${fr(`${fmt(pos)} − ${before}`,D.f[i])}·${fmt(D.h)} ≈ ${fmt(rr2(v))}.`};
 const meanSol=D=>`Giá trị đại diện các nhóm: ${D.f.map((_,i)=>fmt(D.mid(i))).join('; ')}. x̄ = ${fr(D.f.map((x,i)=>`${x}·${fmt(D.mid(i))}`).join(' + '),D.n)} ≈ ${fmt(rr2(D.mean))}.`;

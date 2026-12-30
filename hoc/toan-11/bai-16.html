@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -208,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-15.html"><span>Bài trước</span>Bài 15. Giới hạn của dãy số</a><a href="bai-17.html"><span>Bài tiếp theo</span>Bài 17. Hàm số liên tục</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":16,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":0,"g":"Mẫu khác 0 tại x = 1, thay số: 6/2 = 3."},{"d":1,"g":"x² − 5x + 6 = (x − 2)(x − 3), còn x − 3 → −1."},{"d":1,"g":"x \u003c 1 nên x − 1 âm và tiến tới 0; tử dương."},{"d":1,"g":"√(x² + 1) ≈ |x| = −x nên tỉ số tiến tới −1."}],"dang":[["k5-x-poly","k5-x-00","t5-lim00","t11y-5-radlim","ds5-xlim"],["k5-one","k11p-16-oneinf","k11p-16-abs"],["k5-x-inf","t11p-16-inf","m11n5-15-lim","ds5-lim"]],"tenDang":["Thay số trực tiếp; dạng 0/0","Giới hạn một bên","Giới hạn tại vô cực, dạng căn"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k5-x-00":["Thay số được 0/0 nên phân tích tử thành nhân tử.","*"],"t5-lim00":["*"],"t11y-5-radlim":["*"],"k5-one":["*"],"k11p-16-oneinf":["*"],"k11p-16-abs":["*"],"k5-x-inf":["*"],"t11p-16-inf":["*"],"m11n5-15-lim":["*"]},"rieng":true};
+<script>const HOC={"mon":"toan","lop":11,"bai":16,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":0,"g":"Mẫu khác 0 tại x = 1, thay số: 6/2 = 3."},{"d":1,"g":"x² − 5x + 6 = (x − 2)(x − 3), còn x − 3 → −1."},{"d":1,"g":"x \u003c 1 nên x − 1 âm và tiến tới 0; tử dương."},{"d":1,"g":"√(x² + 1) ≈ |x| = −x nên tỉ số tiến tới −1."}],"dang":[["k5-x-poly","k5-x-00","t5-lim00","t11y-5-radlim","ds5-xlim"],["k5-one","k11p-16-oneinf","k11p-16-abs"],["k5-x-inf","t11p-16-inf","m11n5-15-lim","ds5-lim"]],"tenDang":["Thay số trực tiếp; dạng 0/0","Giới hạn một bên","Giới hạn tại vô cực, dạng căn"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k5-x-00":["Thay số được 0/0 nên phân tích tử thành nhân tử.","*"],"t5-lim00":["*"],"t11y-5-radlim":["*"],"k5-one":["*"],"k11p-16-oneinf":["*"],"k11p-16-abs":["*"],"k5-x-inf":["*"],"t11p-16-inf":["*"],"m11n5-15-lim":["*"]},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

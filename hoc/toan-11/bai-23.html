@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -208,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-22.html"><span>Bài trước</span>Bài 22. Hai đường thẳng vuông góc</a><a href="bai-24.html"><span>Bài tiếp theo</span>Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":23,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Vuông góc với (ABC) nên vuông góc với mọi đường trong đó, có BC."},{"d":1,"g":"BC ⊥ (SAB) nên BC ⊥ SB."},{"d":1,"g":"Ví dụ các cột nhà cùng vuông góc với nền thì song song với nhau."},{"d":0,"g":"√(9 + 16) = 5."}],"dang":[["m11l-23-cond","m11l-23-rel","m11l-23-mid"],["m11-7-sa","m11-7-cube-perp","m11l-23-oabc","m11l-23-sqpl","k11p-23-perp","m11-7-perp-lines","m11l-23-three","m11y-7-right","ds11l-23-sq"],["t11p-23-len","t11p-23-sc","t11l-23-oabc"]],"tenDang":["Lí thuyết","Tìm đường, mặt phẳng vuông góc","Tính độ dài"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11l-23-cond":["*"],"m11l-23-rel":["*"],"m11l-23-mid":["*"],"m11-7-sa":["*"],"m11-7-cube-perp":["*"],"m11l-23-oabc":["*"],"m11l-23-sqpl":["*"],"k11p-23-perp":["*"],"m11-7-perp-lines":["*"],"m11l-23-three":["*"],"m11y-7-right":["*"],"t11p-23-len":["*"],"t11p-23-sc":["*"],"t11l-23-oabc":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":23,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Vuông góc với (ABC) nên vuông góc với mọi đường trong đó, có BC."},{"d":1,"g":"BC ⊥ (SAB) nên BC ⊥ SB."},{"d":1,"g":"Ví dụ các cột nhà cùng vuông góc với nền thì song song với nhau."},{"d":0,"g":"√(9 + 16) = 5."}],"dang":[["m11l-23-cond","m11l-23-rel","m11l-23-mid"],["m11-7-sa","m11-7-cube-perp","m11l-23-oabc","m11l-23-sqpl","k11p-23-perp","m11-7-perp-lines","m11l-23-three","m11y-7-right","ds11l-23-sq"],["t11p-23-len","t11p-23-sc","t11l-23-oabc"]],"tenDang":["Lí thuyết","Tìm đường, mặt phẳng vuông góc","Tính độ dài"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11l-23-cond":["*"],"m11l-23-rel":["*"],"m11l-23-mid":["*"],"m11-7-sa":["*"],"m11-7-cube-perp":["*"],"m11l-23-oabc":["*"],"m11l-23-sqpl":["*"],"k11p-23-perp":["*"],"m11-7-perp-lines":["*"],"m11l-23-three":["*"],"m11y-7-right":["*"],"t11p-23-len":["*"],"t11p-23-sc":["*"],"t11l-23-oabc":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

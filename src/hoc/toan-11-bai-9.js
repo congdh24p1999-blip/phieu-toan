@@ -18,7 +18,7 @@ module.exports={
      hoi:{q:'Muốn chọn khoảng 25% bạn chạy nhanh nhất theo thời gian chạy (giây), ta dùng',o:[Q1,Me,Q3,Mo],d:0,g:'Chạy nhanh là thời gian ít: 25% số liệu nhỏ nhất, dưới Q₁.'}},
     {t:'Mốt',
      h:`<p>Nhóm chứa mốt là nhóm có tần số <b>lớn nhất</b> [${i('a')}; ${i('b')}). Gọi ${i('m')} là tần số của nó, ${m(0)} và ${m(1)} là tần số nhóm liền trước, liền sau (không có thì lấy 0):</p>${giua(`${Mo} = ${i('a')} + ${f(`${i('m')} ${am} ${m(0)}`,`(${i('m')} ${am} ${m(0)}) + (${i('m')} ${am} ${m(1)})`)} · (${i('b')} ${am} ${i('a')})`)}<p>Với bảng trên: ${Mo} = 20 + ${f('12 − 9','(12 − 9) + (12 − 5)')} · 10 = 23.</p><p>Công thức dùng cho mẫu có các nhóm dài bằng nhau.</p>`,
-     hinh:cot('Mốt nằm trong nhóm có cột cao nhất và lệch về phía cột cao hơn trong hai cột kề bên',['0–10','10–20','20–30','30–40'],[4,9,12,5],{lien:true,buoc:3,truc:'Thời gian (phút)'}),
+     hinh:cot('Mốt nằm trong nhóm có cột cao nhất và lệch về phía cột cao hơn trong hai cột kề bên',['0','10','20','30','40'],[4,9,12,5],{lien:true,buoc:3,truc:'Thời gian (phút)'}),
      hoi:{q:'Cột trước cao hơn cột sau thì mốt nằm',o:['đúng giữa nhóm','lệch về phía nhóm trước','lệch về phía nhóm sau','ngoài nhóm'],d:1,g:'m₀ lớn hơn m₁ nên m − m₀ nhỏ hơn, mốt gần đầu mút trái.'}},
   ],
   nhoNhanh:[['Số trung bình','Tần số nhân giá trị đại diện, cộng lại, chia n'],['Trung vị',`Mốc ${n}/2`],[`${Q1}, ${Q3}`,`Mốc ${n}/4 và 3${n}/4`],['C trong công thức','Tổng tần số các nhóm đứng trước'],['Nhóm chứa mốt','Tần số lớn nhất'],['Kiểm tra nhanh','Kết quả phải nằm trong nhóm đã chọn']],

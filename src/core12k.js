@@ -102,7 +102,7 @@ TLN12('t12k-4-center',1,'TH',[4],r=>{
   const t=(co,v,first)=>co===0?'':(first?(co<0?MINUS:''):(co<0?` ${MINUS} `:' + '))+(Math.abs(co)===1&&v?'':Math.abs(co))+v;
   const yh=`${t(a,X12+sup(3),true)}${t(b,X12+sup(2))}${t(c,X12)}${t(d,'')}`;
   return{kind:'tln',stem:`Đồ thị hàm số ${I('y')} = ${yh} có tâm đối xứng là điểm ${I('I')}(${I('a')}; ${I('b')}). Tính ${ask?`${I('a')} + ${I('b')}`:I('b')}.`,ans:ask?h+k:k,unit:'',
-    sol:`y′ = ${3*a}x² ${b*2<0?'−':'+'} ${Math.abs(2*b)}x ${c<0?'−':'+'} ${Math.abs(c)}; y″ = ${6*a}x ${2*b<0?'−':'+'} ${Math.abs(2*b)} = 0 ⟺ x = ${sg(h)}; y(${sg(h)}) = ${sg(k)}. Tâm đối xứng I(${sg(h)}; ${sg(k)})${ask?`, a + b = ${sg(h+k)}`:''}.`,
+    sol:`y′ = ${t(3*a,'x²',true)}${t(2*b,'x')}${t(c,'')}; y″ = ${6*a}x ${2*b<0?'−':'+'} ${Math.abs(2*b)} = 0 ⟺ x = ${sg(h)}; y(${sg(h)}) = ${sg(k)}. Tâm đối xứng I(${sg(h)}; ${sg(k)})${ask?`, a + b = ${sg(h+k)}`:''}.`,
     chk:()=>{const f=x=>a*x**3+b*x**2+c*x+d;return near(f(h),k)&&near(f(h+1.3)+f(h-1.3),2*k,1e-9)}};
 });
 TL12('tl12k-4-mix',1,'VD','b',[4],r=>{

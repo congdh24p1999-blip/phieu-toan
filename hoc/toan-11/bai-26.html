@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -208,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-25.html"><span>Bài trước</span>Bài 25. Hai mặt phẳng vuông góc</a><a href="bai-27.html"><span>Bài tiếp theo</span>Bài 27. Thể tích</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":26,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Chân đường vuông góc là A nên khoảng cách là SA."},{"d":0,"g":"6 · 8 : 10 = 4,8."},{"d":1,"g":"AA′ vuông góc với cả hai mặt."},{"d":1,"g":"AB vuông góc với AA′ và với BC, cắt cả hai."}],"dang":[["m11z-7-cubedist","m11z-7-sadist","m11z-7-bsac","m11-7-dist-calc","t11-7-dist","t11z-7-trirect","ds11r-26-sq"],["m11-7-dist","m11l-26-cube","t11l-26-par","ds11r-26-cube"],["m11z-7-common","t11z-7-boxd"]],"tenDang":["Khoảng cách từ điểm đến mặt phẳng","Khoảng cách giữa các đường, mặt song song","Khoảng cách giữa hai đường chéo nhau"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11z-7-cubedist":["*"],"m11z-7-sadist":["*"],"m11z-7-bsac":["*"],"m11-7-dist-calc":["*"],"t11-7-dist":["*"],"t11z-7-trirect":["*"],"m11-7-dist":["*"],"m11l-26-cube":["*"],"t11l-26-par":["*"],"m11z-7-common":["*"],"t11z-7-boxd":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":26,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Chân đường vuông góc là A nên khoảng cách là SA."},{"d":0,"g":"6 · 8 : 10 = 4,8."},{"d":1,"g":"AA′ vuông góc với cả hai mặt."},{"d":1,"g":"AB vuông góc với AA′ và với BC, cắt cả hai."}],"dang":[["m11z-7-cubedist","m11z-7-sadist","m11z-7-bsac","m11-7-dist-calc","t11-7-dist","t11z-7-trirect","ds11r-26-sq"],["m11-7-dist","m11l-26-cube","t11l-26-par","ds11r-26-cube"],["m11z-7-common","t11z-7-boxd"]],"tenDang":["Khoảng cách từ điểm đến mặt phẳng","Khoảng cách giữa các đường, mặt song song","Khoảng cách giữa hai đường chéo nhau"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11z-7-cubedist":["*"],"m11z-7-sadist":["*"],"m11z-7-bsac":["*"],"m11-7-dist-calc":["*"],"t11-7-dist":["*"],"t11z-7-trirect":["*"],"m11-7-dist":["*"],"m11l-26-cube":["*"],"t11l-26-par":["*"],"m11z-7-common":["*"],"t11z-7-boxd":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

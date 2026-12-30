@@ -1,5 +1,5 @@
 /* Thử trang Tự luyện (?tuluyen=1) bằng trình duyệt: node tools/thu-tu-luyen.js   (sau src/build.sh)
-   Lớp có trang bài học (9, 10, 11): học từng bài là phần chính, tiến độ và nút học tiếp đúng, khung tạo phiếu gập sẵn mà vẫn dùng được.
+   Lớp có trang bài học (9–12): học từng bài là phần chính, tiến độ và nút học tiếp đúng, khung tạo phiếu gập sẵn mà vẫn dùng được.
    Lớp khác: chọn bài, tạo phiếu như cũ. Ảnh ở src/out/tu-luyen/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs'),http=require('http');
 let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
@@ -10,7 +10,7 @@ const may=http.createServer((q,r)=>{
   let f=path.join(GOC,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
   if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
   r.writeHead(200,{'content-type':LOAI[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
-const HOC={9:32,10:27,11:33};
+const HOC={9:32,10:27,11:33,12:19};
 async function thu(br,U,ten,o){
   const c=await br.newContext(o),p=await c.newPage(),loi=[];p.on('pageerror',e=>/ViewTransition/.test(e.message)||loi.push(e.message));
   await p.route(u=>u.hostname!=='localhost',r=>r.abort());

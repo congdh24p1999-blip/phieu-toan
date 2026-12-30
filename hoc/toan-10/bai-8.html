@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -213,7 +215,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-7.html"><span>Bài trước</span>Bài 7. Các khái niệm mở đầu</a><a href="bai-9.html"><span>Bài tiếp theo</span>Bài 9. Tích của một vectơ với một số</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 10</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":10,"bai":8,"kho":["../../mon/toan.js?v=271d13fb","../../lop/10.js?v=0a20c09a"],"hoi":[{"d":1,"g":"Đổi chỗ: MN + NP + PQ = MP + PQ = MQ."},{"d":0,"g":"Chung điểm đầu C, đường chéo đi từ C là CA."},{"d":1,"g":"AC − AD = DC: từ D (vectơ trừ) đến C."},{"d":2,"g":"Hình bình hành là hình chữ nhật, đường chéo √(36 + 64) = 10."}],"dang":[["k10-8-rule","k10-8-pgram","k10i-8-simp","k10i-8-mid","ds10-7-nb-vec"],["k10-8-len","ds10i-8-eq","t10i-8-rect","t10r-8-sub"],["t10i-8-force","h10-8-luc"]],"tenDang":["Thu gọn tổng, hiệu; chọn đẳng thức đúng","Độ dài của vectơ tổng, vectơ hiệu","Tổng hợp lực, vận tốc"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k10-8-rule":["*"],"k10-8-pgram":["Hai vectơ chung điểm đầu thì dùng quy tắc hình bình hành.","AB + AD = AC, còn O là trung điểm của AC và BD nên OA và OC đối nhau.","*"],"k10i-8-simp":["*"],"k10i-8-mid":["*"],"k10-8-len":["*"],"t10i-8-rect":["*"],"t10r-8-sub":["*"],"t10i-8-force":["*"]},"rieng":true};
+<script>const HOC={"mon":"toan","lop":10,"bai":8,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/10.js?v=0a20c09a"],"hoi":[{"d":1,"g":"Đổi chỗ: MN + NP + PQ = MP + PQ = MQ."},{"d":0,"g":"Chung điểm đầu C, đường chéo đi từ C là CA."},{"d":1,"g":"AC − AD = DC: từ D (vectơ trừ) đến C."},{"d":2,"g":"Hình bình hành là hình chữ nhật, đường chéo √(36 + 64) = 10."}],"dang":[["k10-8-rule","k10-8-pgram","k10i-8-simp","k10i-8-mid","ds10-7-nb-vec"],["k10-8-len","ds10i-8-eq","t10i-8-rect","t10r-8-sub"],["t10i-8-force","h10-8-luc"]],"tenDang":["Thu gọn tổng, hiệu; chọn đẳng thức đúng","Độ dài của vectơ tổng, vectơ hiệu","Tổng hợp lực, vận tốc"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k10-8-rule":["*"],"k10-8-pgram":["Hai vectơ chung điểm đầu thì dùng quy tắc hình bình hành.","AB + AD = AC, còn O là trung điểm của AC và BD nên OA và OC đối nhau.","*"],"k10i-8-simp":["*"],"k10i-8-mid":["*"],"k10-8-len":["*"],"t10i-8-rect":["*"],"t10r-8-sub":["*"],"t10i-8-force":["*"]},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

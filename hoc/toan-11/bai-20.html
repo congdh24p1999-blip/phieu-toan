@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -213,7 +215,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-19.html"><span>Bài trước</span>Bài 19. Lôgarit</a><a href="bai-21.html"><span>Bài tiếp theo</span>Bài 21. Phương trình, bất phương trình mũ và lôgarit</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":20,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":2,"g":"0 \u003c 0,3 \u003c 1."},{"d":1,"g":"log₃ 3 = 1."},{"d":1,"g":"3 − x > 0 nên x \u003c 3."},{"d":2,"g":"12 : 3 = 4 lần gấp đôi, 2⁴ = 16."}],"dang":[["m11-6-domain1","m11-6-domain2","k11p-20-dom"],["m11-6-mono","m11-6-pass","k11p-20-pt","m11-6-compare","ds11-6-expfn","ds11-6-logfn"],["t11-6-decay","t11p-20-app","t11r-20-bact","t11nc-6-sound"]],"tenDang":["Tập xác định","Tính đồng biến, nghịch biến; đồ thị; so sánh","Mô hình thực tế"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11-6-domain1":["*"],"m11-6-domain2":["*"],"k11p-20-dom":["*"],"m11-6-mono":["*"],"m11-6-pass":["*"],"k11p-20-pt":["*"],"m11-6-compare":["*"],"t11-6-decay":["*"],"t11p-20-app":["*"],"t11r-20-bact":["*"],"t11nc-6-sound":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":20,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":2,"g":"0 \u003c 0,3 \u003c 1."},{"d":1,"g":"log₃ 3 = 1."},{"d":1,"g":"3 − x > 0 nên x \u003c 3."},{"d":2,"g":"12 : 3 = 4 lần gấp đôi, 2⁴ = 16."}],"dang":[["m11-6-domain1","m11-6-domain2","k11p-20-dom"],["m11-6-mono","m11-6-pass","k11p-20-pt","m11-6-compare","ds11-6-expfn","ds11-6-logfn"],["t11-6-decay","t11p-20-app","t11r-20-bact","t11nc-6-sound"]],"tenDang":["Tập xác định","Tính đồng biến, nghịch biến; đồ thị; so sánh","Mô hình thực tế"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11-6-domain1":["*"],"m11-6-domain2":["*"],"k11p-20-dom":["*"],"m11-6-mono":["*"],"m11-6-pass":["*"],"k11p-20-pt":["*"],"m11-6-compare":["*"],"t11-6-decay":["*"],"t11p-20-app":["*"],"t11r-20-bact":["*"],"t11nc-6-sound":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;

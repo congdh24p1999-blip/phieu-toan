@@ -143,6 +143,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
 /* ngoặc của hệ có phân số cao hơn hệ thường */
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -208,7 +210,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-9.html"><span>Bài trước</span>Bài 9. Các số đặc trưng đo xu thế trung tâm</a><a href="bai-11.html"><span>Bài tiếp theo</span>Bài 11. Hai đường thẳng song song</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":10,"kho":["../../mon/toan.js?v=271d13fb","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Ba đầu chân ghế luôn cùng nằm trên một mặt phẳng."},{"d":2,"g":"Ba điểm bất kì có thể thẳng hàng, khi đó có vô số mặt phẳng đi qua."},{"d":1,"g":"E thuộc AB nên thuộc (SAB); E thuộc CD nên thuộc (SCD). S là điểm chung còn lại."},{"d":1,"g":"5 mặt bên và 1 mặt đáy; 5 cạnh bên và 5 cạnh đáy."}],"dang":[["h4-plane","k11p-10-real","m11l-10-planes","t11p-10-planes","h4-side","t11l-10-pyr","t11q-10-pyr","ds11q-10-ax"],["h4-gt-diag","ds11p-10-gt"],["h4-trap-gd","k11p-10-int"]],"tenDang":["Lí thuyết về mặt phẳng, đếm yếu tố của hình","Tìm giao tuyến của hai mặt phẳng","Tìm giao điểm của đường thẳng và mặt phẳng"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"h4-plane":["*"],"k11p-10-real":["*"],"m11l-10-planes":["*"],"t11p-10-planes":["*"],"h4-side":["*"],"t11l-10-pyr":["*"],"t11q-10-pyr":["*"],"h4-gt-diag":["Tìm hai điểm chung của hai mặt phẳng.","*"],"h4-trap-gd":["*"],"k11p-10-int":["*"]}};
+<script>const HOC={"mon":"toan","lop":11,"bai":10,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":1,"g":"Ba đầu chân ghế luôn cùng nằm trên một mặt phẳng."},{"d":2,"g":"Ba điểm bất kì có thể thẳng hàng, khi đó có vô số mặt phẳng đi qua."},{"d":1,"g":"E thuộc AB nên thuộc (SAB); E thuộc CD nên thuộc (SCD). S là điểm chung còn lại."},{"d":1,"g":"5 mặt bên và 1 mặt đáy; 5 cạnh bên và 5 cạnh đáy."}],"dang":[["h4-plane","k11p-10-real","m11l-10-planes","t11p-10-planes","h4-side","t11l-10-pyr","t11q-10-pyr","ds11q-10-ax"],["h4-gt-diag","ds11p-10-gt"],["h4-trap-gd","k11p-10-int"]],"tenDang":["Lí thuyết về mặt phẳng, đếm yếu tố của hình","Tìm giao tuyến của hai mặt phẳng","Tìm giao điểm của đường thẳng và mặt phẳng"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"h4-plane":["*"],"k11p-10-real":["*"],"m11l-10-planes":["*"],"t11p-10-planes":["*"],"h4-side":["*"],"t11l-10-pyr":["*"],"t11q-10-pyr":["*"],"h4-gt-diag":["Tìm hai điểm chung của hai mặt phẳng.","*"],"h4-trap-gd":["*"],"k11p-10-int":["*"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
