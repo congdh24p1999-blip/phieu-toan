@@ -449,7 +449,7 @@ GUIDE = f'''
 
     <section id="hoc-sinh" aria-labelledby="h-hoc-sinh">
       <h2 id="h-hoc-sinh">Học sinh tự luyện</h2>
-      <p>Vào <a href="./?tuluyen=1">Học sinh tự luyện</a>, chọn lớp, chọn luyện theo bài học hoặc theo đề kiểm tra, chọn mức độ rồi bấm <i>Bắt đầu</i>. Mỗi lần bắt đầu là một bộ câu hỏi mới; lịch sử làm bài lưu trên máy của em.</p>
+      <p>Vào <a href="./?tuluyen=1">Học sinh tự luyện</a>, chọn lớp. Lớp 9, 10, 11 có trang học từng bài: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện máy chấm ngay. Muốn tự tạo phiếu ôn hoặc làm đề kiểm tra (mọi lớp) thì chọn bài hoặc kì kiểm tra, chọn mức độ rồi bấm <i>Bắt đầu</i>. Mỗi lần bắt đầu là một bộ câu hỏi mới; lịch sử làm bài lưu trên máy của em.</p>
     </section>
 
     <section id="hoi-dap" aria-labelledby="h-hoi-dap">
