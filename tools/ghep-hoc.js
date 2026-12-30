@@ -11,7 +11,7 @@ let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_proce
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
 vm.runInThisContext(rd('core.js')+';globalThis.__h={T,LESSON_TITLES,wsLessons,WS_CH_NAMES,ROM10:typeof ROM10!=="undefined"?ROM10:null};');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
-for(const l of [7,8,9,10,11,12])vm.runInThisContext(cauRieng('toan',l));
+for(const l of [6,7,8,9,10,11,12])vm.runInThisContext(cauRieng('toan',l));
 const {T,LESSON_TITLES,wsLessons,WS_CH_NAMES}=globalThis.__h,ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
@@ -46,6 +46,15 @@ SIM.giao=`<p class="dan">Parabol <i>y</i> = <i>x</i><sup>2</sup> đứng yên, e
 <div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div>`;
 /* mô phỏng hai thanh kéo dùng khung chung sim-chung.js: [lời dẫn, tên hình, nhãn A, [min,max,step], nhãn X, [min,max,step], chữ nút] */
 const KEO={
+  boichung:['Hai con ếch cùng xuất phát từ số 0 và nhảy đều. Đổi độ dài bước nhảy, xem chúng gặp nhau lần đầu ở số nào.','Các bước nhảy đều trên tia số và chỗ gặp nhau đầu tiên','Bước của ếch ở trên','2,8,1','Bước của ếch ở dưới','2,12,1','Làm lại từ đầu'],
+  congnguyen:['Từ số 0 đi một đoạn theo số thứ nhất, rồi đi tiếp theo số thứ hai. Số dương đi sang phải, số âm đi sang trái.','Phép cộng hai số nguyên trên trục số','Số thứ nhất','-8,8,1','Số thứ hai','-8,8,1','Làm lại từ đầu'],
+  binhhanh:['Hình bình hành có cạnh đáy 8 cm. Kéo nghiêng mà giữ nguyên chiều cao, xem diện tích và chu vi thay đổi thế nào.','Hình bình hành cắt ghép thành hình chữ nhật','Chiều cao','2,8,1','Độ nghiêng','0,8,1','Làm lại từ đầu'],
+  gapgiay:['Đường nét đứt là nếp gấp. Hình viền đỏ là hình sau khi lật qua nếp gấp. Xoay nếp gấp tới khi hai hình trùng khít.','Một hình phẳng và ảnh của nó khi lật qua nếp gấp','Hình','1,7,1','Nếp gấp nghiêng','0,165,15','Làm lại từ đầu'],
+  nuavong:['Hình viền đỏ quay quanh điểm O. Hình nào quay đúng nửa vòng (180°) mà trùng khít với hình cũ thì có tâm đối xứng.','Một hình phẳng quay quanh điểm O','Hình','1,7,1','Quay một góc','0,360,15','Làm lại từ đầu'],
+  phansobang:['Thanh trên chia 6 phần bằng nhau. Chia nhỏ mỗi phần ở thanh dưới, phần tô màu có thay đổi không?','Hai thanh bằng nhau biểu diễn hai phân số bằng nhau','Số phần tô màu','1,5,1','Chia mỗi phần thành','1,6,1','Làm lại từ đầu'],
+  tiaox:['B nằm trên tia Ox. A nằm trên tia Ox hoặc trên tia đối của nó. M là trung điểm của AB. Dời A và B, xem khi nào cộng, khi nào trừ.','Hai điểm A, B và trung điểm M trên đường thẳng đi qua O','Điểm A','-6,12,1','Điểm B','1,12,1','Làm lại từ đầu'],
+  dongho:['Đổi giờ và phút, xem góc giữa hai kim. Để ý kim giờ cũng nhích dần khi kim phút chạy.','Mặt đồng hồ và góc giữa kim giờ, kim phút','Giờ','1,12,1','Phút','0,55,5','Làm lại từ đầu'],
+  gieoxucxac:['Máy gieo xúc xắc và đếm số lần ra từng mặt. Chọn một mặt rồi tăng số lần gieo, xem xác suất thực nghiệm thay đổi ra sao.','Số lần xuất hiện của sáu mặt xúc xắc','Số lần gieo','10,1000,10','Mặt có số chấm','1,6,1','Gieo lại từ đầu'],
   songsong:['Đường thẳng <i>c</i> cắt <i>a</i> tại A và cắt <i>b</i> tại B. Đổi góc tại A, rồi nghiêng <i>b</i> xem hai góc so le trong còn bằng nhau không.','Đường thẳng c cắt hai đường thẳng a và b','Góc tại A','50,130,5','Độ nghiêng của <i>b</i>','-20,20,5','Làm lại từ đầu'],
   tonggoc:['Đổi góc B và góc C. Máy tính góc A và góc ngoài tại C.','Tam giác ABC với góc ngoài tại C','Góc B','20,120,5','Góc C','20,120,5','Làm lại từ đầu'],
   gocxen:['AB = 6 cm giữ nguyên. Vẽ góc B rồi quay cung tròn tâm A, bán kính AC để tìm C trên tia Bx. Ba số liệu ấy có vẽ ra một tam giác duy nhất không?','Vẽ tam giác khi biết AB, góc B và cạnh AC','Góc B','30,60,5','Cạnh AC','3,7,0.5','Làm lại từ đầu'],
@@ -125,7 +134,7 @@ function dung(B){
   if(loi.length)throw new Error(`Bài ${B.lop}-${B.bai}: `+loi.join('; '));
   const ten=LESSON_TITLES[B.lop][B.bai],L=wsLessons(B.lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',K=`${B.mon}-${B.lop}`,TH=THI[K],co_=new Set(CO[K]),tep=n=>`bai-${n}.html`,vi=L.findIndex(l=>l.n===B.bai),bx=[L[vi-1],L[vi+1]].map(l=>l&&co_.has(l.n)?l:null);
   const muc=d=>{const m=[...new Set(d.ids.map(id=>T[loai(id)][id].lv))].sort((a,b)=>THU.indexOf(a)-THU.indexOf(b));return m.map((x,i)=>i?MD[x].toLowerCase():MD[x]).join(', ')};
-  const D={mon:B.mon,lop:B.lop,bai:B.bai,kho:[`mon/${B.mon}.js`,`lop/${B.lop}.js`].map(f=>goc+f+(XEM?'':V(f))),hoi:B.lyThuyet.map(p=>({d:p.hoi.d,g:gocMu(p.hoi.g)})),dang:B.dang.map(d=>d.ids),tenDang:B.dang.map(d=>d.t),tu:B.tuLuyen,giai:B.giai,pi:B.pi,rieng:B.dang.some(d=>d.ids.some(id=>{const t=T[loai(id)][id];return t.hoc||t.themGiai}))||undefined};
+  const D={mon:B.mon,lop:B.lop,bai:B.bai,kho:[`mon/${B.mon}.js`,`lop/${B.lop}.js`].map(f=>goc+f+(XEM?'':V(f))),hoi:B.lyThuyet.map(p=>({d:p.hoi.d,g:gocMu(p.hoi.g)})),dang:B.dang.map(d=>d.ids),tenDang:B.dang.map(d=>d.t),tu:B.tuLuyen,giai:B.giai,pi:B.pi,rieng:B.dang.some(d=>d.ids.some(id=>{const t=T[loai(id)][id];return t.hoc||t.themGiai}))||B.lop===6||undefined};
   const thu=`Bài ${B.bai}. ${ten}`,PHAN=[['ly','Lý thuyết'],...(B.sim?[['mp','Mô phỏng']]:[]),['dg','Dạng bài'],['tu','Tự luyện']];
   const o=(k,i,t)=>`<li><a href="#${k}${i}" aria-label="${boThe(t)}"><b>${i+1}</b><span>${t}</span></a></li>`,tiep=k=>{const n=PHAN[PHAN.findIndex(p=>p[0]===k)+1];return`<div class="tiep"><a class="nut" href="#${n[0]}">Tiếp: ${n[1]}</a></div>`};
   return`<!doctype html>
@@ -173,7 +182,7 @@ ${DEM}</body></html>
 const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
 /* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
 const MUC_LUC=XEM?'index.html':'./';
-const HK1={'toan-7':5,'toan-8':5,'toan-9':5,'toan-10':5,'toan-11':5,'toan-12':3};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
+const HK1={'toan-6':5,'toan-7':5,'toan-8':5,'toan-9':5,'toan-10':5,'toan-11':5,'toan-12':3};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
 function mucLuc(mon,lop){
   const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`,het=co.size===L.length,h1=HK1[K],hai=h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;

@@ -1,0 +1,11 @@
+/* Tâm đối xứng: quay hình quanh O, quay nửa vòng mà trùng khít thì O là tâm đối xứng */
+{
+const Q=Math.sqrt(3),H=[['tam giác đều',[[0,2/Q],[-1,-1/Q],[1,-1/Q]]],['hình vuông',[[-.9,.9],[.9,.9],[.9,-.9],[-.9,-.9]]],['hình chữ nhật',[[-Q/1.45,1/1.45],[Q/1.45,1/1.45],[Q/1.45,-1/1.45],[-Q/1.45,-1/1.45]]],['hình thoi',[[0,1.25],[.8,0],[0,-1.25],[-.8,0]]],['hình bình hành',[[-.55,.6],[1.25,.6],[.55,-.6],[-1.25,-.6]]],['hình thang cân',[[-.6,.6],[.6,.6],[1.2,-.6],[-1.2,-.6]]],['lục giác đều',[0,1,2,3,4,5].map(i=>[1.15*Math.cos(i*Math.PI/3),1.15*Math.sin(i*Math.PI/3)])]];
+const trung=(A,B)=>A.every(p=>B.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-6)),ve_=(P,o)=>`<path d="M${P.map(p=>(175+p[0]*105).toFixed(1)+' '+(215-p[1]*105).toFixed(1)).join('L')}Z" ${o}/>`,hoa=s=>s[0].toUpperCase()+s.slice(1);
+const quay=(P,g)=>{const [c,s]=[Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180)];return P.map(([x,y])=>[x*c+y*s,y*c-x*s])};
+moPhong({a:5,x:60,dap:[[5,180],[1,120],[1,180]],oa:v=>H[v-1][0],ox:v=>v+'°',
+  ve(a,g){const P=H[a-1][1],R=quay(P,g),t=trung(R,P),n=g===180,co=trung(quay(P,180),P),[c,s]=simD(90-g);
+    return{svg:ve_(P,'fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"')+ve_(R,`fill="none" stroke="var(--${t?'ok':'pen'})" stroke-width="2.4" stroke-dasharray="7 5"`)+(g&&g<360?`<path class="t" d="${simCung(175,215,28,90-g,90)}"/><path class="t" d="M175 215V165M175 215L${(175+50*c).toFixed(1)} ${(215+50*s).toFixed(1)}"/>`:'')+simCham(175,215,'O','var(--ink)',-14,18)+`<text class="n" x="175" y="32" text-anchor="middle" style="fill:var(--${t?'ok':'pen'})">${t?'Trùng khít':'Không trùng khít'}</text>`,
+      chu:`${hoa(H[a-1][0])} quay ${g}° quanh O: ${t?'<b>trùng khít</b> với hình cũ.':'<b>không trùng khít</b> với hình cũ.'}<br>${n?(co?'Quay đúng nửa vòng mà trùng khít: O là tâm đối xứng của hình.':'Quay đúng nửa vòng mà không trùng: hình không có tâm đối xứng.'):t&&g&&g<360?'Nhưng chưa phải nửa vòng nên chưa kết luận về tâm đối xứng.':'Kéo tới 180° để kiểm tra tâm đối xứng.'}`}},
+  tt:[['Quay hình bình hành đúng nửa vòng.',(a,g)=>a===5&&g===180],['Quay tam giác đều một góc nhỏ hơn 360° mà vẫn trùng khít.',(a,g)=>a===1&&(g===120||g===240)],['Quay tam giác đều đúng nửa vòng. Nó có tâm đối xứng không?',(a,g)=>a===1&&g===180]]});
+}

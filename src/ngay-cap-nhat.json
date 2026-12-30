@@ -8,7 +8,7 @@
   "d": "2026-12-28"
  },
  "can-cu.html": {
-  "h": "9a6b26debc7c7f09",
+  "h": "36f2ca1aab952a79",
   "d": "2026-12-30"
  },
  "de-on-hk1.html": {
@@ -409,6 +409,182 @@
  },
  "hoc/toan-12/bai-9.html": {
   "h": "1927163e633844bb",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/": {
+  "h": "0b894c5c4f6cca56",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-1.html": {
+  "h": "525161e3393a4d6e",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-10.html": {
+  "h": "4f44eda7dcb26335",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-11.html": {
+  "h": "954960f0eeea38bf",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-12.html": {
+  "h": "a10d109c65a25554",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-13.html": {
+  "h": "55d999567ba0fe99",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-14.html": {
+  "h": "5d77f7d63393bca1",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-15.html": {
+  "h": "62d386a0e141a4e7",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-16.html": {
+  "h": "52ed5a226075adcb",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-17.html": {
+  "h": "69ef2f325301df8a",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-18.html": {
+  "h": "1cac5bd3fea3c689",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-19.html": {
+  "h": "ce2548c14fa1e898",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-2.html": {
+  "h": "5d7ff13bbb2b05ec",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-20.html": {
+  "h": "bb6a233f8c0e1cc6",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-21.html": {
+  "h": "197c7a1c62599d33",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-22.html": {
+  "h": "f05354e8e18c72a0",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-23.html": {
+  "h": "b9a37f8c6744a745",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-24.html": {
+  "h": "0ed2a8f33c2b6495",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-25.html": {
+  "h": "c4062d0d8ac924b2",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-26.html": {
+  "h": "32fb45ec1b0ef694",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-27.html": {
+  "h": "c42c8c2c951c9b3e",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-28.html": {
+  "h": "08f7316efd1c1e86",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-29.html": {
+  "h": "8504c82dcc4763bf",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-3.html": {
+  "h": "5f81ea20e756a20d",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-30.html": {
+  "h": "4082792db9c42e9a",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-31.html": {
+  "h": "6bf515d62755a587",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-32.html": {
+  "h": "a169073ca33e5d5a",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-33.html": {
+  "h": "b782de74e5ea03b8",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-34.html": {
+  "h": "824a3ea39a35fae6",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-35.html": {
+  "h": "dfb25baeed2800e7",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-36.html": {
+  "h": "31db2fe5b5144df4",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-37.html": {
+  "h": "6b69b530cb7e8d6e",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-38.html": {
+  "h": "9c5e274c5124e3cd",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-39.html": {
+  "h": "7135610e8379a53d",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-4.html": {
+  "h": "5246877901d8fcf5",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-40.html": {
+  "h": "1da8e218be8efc02",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-41.html": {
+  "h": "38d17435044355ca",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-42.html": {
+  "h": "fea679d19df7e845",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-43.html": {
+  "h": "2d2d757eedf91825",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-5.html": {
+  "h": "b29422cbadb5de5b",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-6.html": {
+  "h": "1cff2be9b4f551aa",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-7.html": {
+  "h": "a4010228c9655c6d",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-8.html": {
+  "h": "65af21f545848c42",
+  "d": "2026-12-30"
+ },
+ "hoc/toan-6/bai-9.html": {
+  "h": "c9f109c77242b229",
   "d": "2026-12-30"
  },
  "hoc/toan-7/": {
