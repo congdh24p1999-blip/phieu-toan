@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 10, Bài 19. Lực cản và lực nâng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(19,{
+  moTa:'Lực cản và lực nâng của chất lưu, lực đẩy Archimedes, tốc độ giới hạn, bài nhảy dù và khinh khí cầu.',
+  mucTieu:['Nêu được các yếu tố ảnh hưởng tới lực cản.','Giải thích được chuyển động của người nhảy dù, máy bay.','Tính được lực đẩy Archimedes và hợp lực lên vật trong chất lưu.'],
+  lyThuyet:[
+    {t:'Lực cản của chất lưu',
+     h:'<p>Chất lưu là chất lỏng và chất khí. Vật chuyển động trong chất lưu luôn chịu lực cản <b>ngược chiều chuyển động</b>. Lực cản phụ thuộc:</p><ul><li><b>Hình dạng</b> và diện tích cản: dạng thuôn, nhọn thì lực cản nhỏ.</li><li><b>Tốc độ:</b> càng nhanh lực cản càng lớn.</li></ul>',
+     hoi:{q:'Vận động viên đua xe đạp cúi gập người để',o:['giảm trọng lượng','giảm lực cản không khí','tăng ma sát','tăng lực nâng'],d:1,g:'Diện tích cản gió nhỏ đi nên lực cản giảm.'}},
+    {t:'Vật rơi trong chất lưu',
+     h:'<p>Ban đầu lực cản nhỏ, vật rơi nhanh dần. Tốc độ tăng thì lực cản tăng. Khi lực cản cân bằng với trọng lực, vật rơi <b>đều</b> với tốc độ giới hạn.</p><p>Mở dù: lực cản tăng vọt lên, lớn hơn trọng lực nên người rơi <b>chậm dần</b> rồi rơi đều với tốc độ nhỏ.</p>',
+     saiHay:'“Rơi đều thì không có lực nào tác dụng.” Vẫn có trọng lực và lực cản, chúng cân bằng nhau.',
+     hoi:{q:'Người nhảy dù 80 kg đang rơi đều, g = 10 m/s². Lực cản của không khí là',o:['0','nhỏ hơn 800 N','lớn hơn 800 N','800 N'],d:3,g:'Rơi đều nên lực cản cân bằng trọng lực: 800 N.'}},
+    {t:'Lực nâng',
+     h:'<p>Không khí tác dụng lên cánh máy bay một lực nâng hướng lên. Bay ngang đều thì:</p><ul><li>Phương thẳng đứng: lực nâng cân bằng <b>trọng lực</b>.</li><li>Phương ngang: lực đẩy động cơ cân bằng <b>lực cản</b>.</li></ul>',
+     hoi:{q:'Máy bay bay ngang đều. Lực cân bằng với lực nâng là',o:['lực cản','lực đẩy của động cơ','trọng lực','lực ma sát'],d:2,g:'Hai lực thẳng đứng cân bằng nhau.'}},
+    {t:'Lực đẩy Archimedes',
+     h:'<p>Vật ở trong chất lưu bị đẩy lên với lực bằng trọng lượng phần chất lưu bị vật chiếm chỗ:</p><p style="text-align:center;font-size:1.1em">$F_A = ρVg$</p><p>$ρ$ là khối lượng riêng của <b>chất lưu</b>, $V$ là thể tích phần vật <b>chìm</b>. Nếu $F_A > P$ vật đi lên, $F_A < P$ vật chìm xuống, bằng nhau thì lơ lửng hoặc nổi yên.</p>'.replace('F_A > P','F_A > P').replace('$F_A < P$','$F_A$ &lt; $P$').replace('$F_A > P$','$F_A$ &gt; $P$'),
+     saiHay:'Lấy khối lượng riêng của vật thay cho của chất lỏng.',
+     hoi:{q:'Vật thể tích 0,002 m³ chìm hẳn trong nước (1 000 kg/m³), g = 10 m/s². Lực đẩy Archimedes là',o:['20 N','2 N','200 N','0,02 N'],d:0,g:'1 000 · 0,002 · 10 = 20 N.'}},
+  ],
+  nhoNhanh:[['Lực cản','Ngược chiều chuyển động, tăng theo tốc độ'],['Rơi đều','Lực cản cân bằng trọng lực'],['Bay ngang đều','Lực nâng bằng trọng lực'],['Lực đẩy Archimedes','$F_A = ρVg$'],['$ρ$, $V$ là','Của chất lưu; phần chìm']],
+  dang:[
+    {t:'Giải thích lực cản, lực nâng',ids:['can','nang','dang','hdu','gh','cap','ss','luc','dem'],
+     nhan:'Hỏi vì sao vật có dạng thuôn, vì sao mở dù rơi chậm, lực nào cân bằng lực nào.',
+     cach:['Xác định vật nhanh dần, chậm dần hay đều.','Đều thì các lực cân bằng. Nhanh dần thì lực cùng chiều chuyển động lớn hơn.'],
+     vd:{de:'Ngay sau khi mở dù, người vẫn đi xuống. So sánh lực cản với trọng lực lúc đó.',giai:['Người đi xuống chậm dần nên gia tốc hướng lên.','Hợp lực hướng lên: lực cản lớn hơn trọng lực.']},
+     sai:'Cho rằng người đi xuống thì trọng lực luôn lớn hơn lực cản.'},
+    {t:'Vật cân bằng hoặc có gia tốc trong không khí',ids:['mb','du','roi','d1'],
+     nhan:'Máy bay bay đều, người nhảy dù rơi đều hoặc chưa đều.',
+     cach:['Đều: lực cản (hoặc lực nâng) bằng $mg$.','Chưa đều: $a = [P - F_c|m]$.'],
+     vd:{de:'Người và dù nặng 90 kg, lúc vừa mở dù chịu lực cản 1 350 N, $g$ = 10 m/s². Tính gia tốc.',giai:['$P$ = 900 N, nhỏ hơn lực cản nên gia tốc hướng lên.','Độ lớn: (1 350 − 900) : 90 = 5 m/s². Người đang rơi chậm dần.']},
+     sai:'Quên đổi tấn ra kg, hoặc quên đổi N ra kN.'},
+    {t:'Lực đẩy Archimedes và lực kế',ids:['acs','kc','chim','d2'],
+     nhan:'Vật nhúng trong nước, khinh khí cầu, số chỉ của lực kế khi vật chìm.',
+     cach:['Đổi thể tích ra m³: 1 cm³ = $10^(-6)$ m³, 1 dm³ = $10^(-3)$ m³.','Tính $F_A = ρVg$.','Số chỉ lực kế: $P - F_A$. Khinh khí cầu: $F_A - P$ kéo khí cầu lên.'],
+     vd:{de:'Quả cầu 0,8 kg, thể tích 100 cm³ treo vào lực kế, nhúng chìm trong nước, $g$ = 10 m/s². Lực kế chỉ bao nhiêu?',giai:['$P$ = 8 N.','$F_A$ = 1 000 · 0,0001 · 10 = 1 N.','Lực kế chỉ 8 − 1 = 7 N.']},
+     sai:'Đổi 100 cm³ thành 1 m³. Phải chia cho 1 000 000.'},
+  ],
+  giai:{
+    mb:'Bay ngang đều nên các lực cân bằng. Đổi tấn ra kg.',du:['**'],acs:'Đổi thể tích ra m³ rồi nhân với khối lượng riêng của chất lỏng (không phải của vật) và g.',roi:'Hợp lực bằng trọng lực trừ lực cản.',kc:'Lực đẩy Archimedes dùng khối lượng riêng của không khí bên ngoài. Hợp lực là hiệu của lực đẩy và trọng lượng.',chim:'Số chỉ lực kế bằng trọng lượng trừ lực đẩy Archimedes.',
+  },
+});

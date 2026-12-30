@@ -458,7 +458,8 @@ function renderV10(){
 }
 function syncInputs(){
   document.querySelectorAll('input[name=grade]').forEach(i=>i.checked=+i.value===state.grade);
-  if(MON.phamVi)$('#gradeHint').textContent=MON.phamVi[state.grade]||'';   /* môn khác Toán: bài học đã có của lớp đang chọn */
+  if(MON.phamVi){const h=(MON.hoc||{})[state.grade],e=$('#gradeHint');e.textContent=MON.phamVi[state.grade]||'';   /* môn khác Toán: bài học đã có của lớp đang chọn */
+    if(h)e.insertAdjacentHTML('beforeend',`. <a href="${h}">Trang học từng bài</a>`)}
   document.querySelectorAll('input[name=term]').forEach(i=>i.checked=i.value===state.kind);
   document.querySelectorAll('input[name=diff]').forEach(i=>i.checked=i.value===state.diff);
   document.querySelectorAll('input[name=nv]').forEach(i=>i.checked=+i.value===state.nv);

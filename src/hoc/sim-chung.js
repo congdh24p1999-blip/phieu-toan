@@ -12,6 +12,11 @@ const moPhong=c=>{
   $('#simMoi').onclick=()=>{xong.clear();dung=false;a=c.a;x=c.x;if(c.moi)c.moi();ve()};
   if(c.keo){const k=e=>{const r=S.getBoundingClientRect();x=c.keo((e.clientX-r.left)/r.width*350,(e.clientY-r.top)/r.height*430,a);dung=true;ve()};
     S.addEventListener('pointerdown',e=>{S.setPointerCapture(e.pointerId);k(e)});S.addEventListener('pointermove',e=>{if(e.buttons)k(e)})}
+  /* nút Chạy (khai ở KEO): cho một thanh kéo tự chạy từ đầu tới cuối, bấm lần nữa thì dừng */
+  const C=$('#simChay');if(C){const t=$('#'+C.dataset.cho);let h=0;const dung_=()=>{clearInterval(h);h=0;C.textContent='Chạy'};
+    C.onclick=()=>{if(h){dung_();return}const lo=+t.min,hi=+t.max,b=+t.step,n=Math.round((hi-lo)/b);let k=+t.value>=hi?0:Math.round((+t.value-lo)/b);C.textContent='Dừng';
+      h=setInterval(()=>{t.value=lo+b*k;t.oninput({target:t});if(++k>n)dung_()},Math.max(30,3500/n))};
+    $('#simMoi').addEventListener('click',()=>{if(h)dung_()})}
   ve();
 };
 const simSo=(v,n=1)=>String(Math.round(v*10**n)/10**n).replace('.',',').replace('-','−'),simD=g=>[Math.cos(g*Math.PI/180),-Math.sin(g*Math.PI/180)],

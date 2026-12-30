@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 10, Bài 24. Công suất */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(24,{
+  moTa:'Công suất, đơn vị oát, công suất theo lực và tốc độ, máy bơm, ô tô lên dốc, tốc độ lớn nhất.',
+  mucTieu:['Tính được công suất từ công và thời gian.','Dùng được $P = Fv$ cho xe chạy đều.','Đổi đúng W, kW, kWh, mã lực.'],
+  lyThuyet:[
+    {t:'Công suất',
+     h:'<p>Công suất cho biết <b>tốc độ thực hiện công</b>:</p><p style="text-align:center;font-size:1.1em">$P = [A|t]$</p><p>Đơn vị oát: 1 W = 1 J/s. 1 kW = 1 000 W, 1 MW = $10^6$ W. Mã lực: 1 HP ≈ 746 W.</p>',
+     saiHay:'Máy có công suất lớn không có nghĩa là thực hiện nhiều công hơn. Nó làm cùng một công nhanh hơn.',
+     hoi:{q:'Máy thực hiện công 9 000 J trong 1 phút. Công suất là',o:['9 000 W','150 W','540 kW','900 W'],d:1,g:'9 000 : 60 = 150 W.'}},
+    {t:'kWh là đơn vị của năng lượng',
+     h:'<p>1 kWh là năng lượng thiết bị 1 kW dùng trong 1 giờ: 1 kWh = 1 000 · 3 600 = $3,6*10^6$ J. Số điện trên hoá đơn tính theo kWh, <b>không phải</b> đơn vị công suất.</p>',
+     hoi:{q:'Đơn vị nào không phải đơn vị công suất?',o:['W','J/s','HP','kWh'],d:3,g:'kWh là đơn vị năng lượng.'}},
+    {t:'Liên hệ với lực và tốc độ',
+     h:'<p>Lực $F$ cùng hướng với vận tốc: $P = [Fs|t]$, tức là</p><p style="text-align:center;font-size:1.1em">$P = Fv$</p><p>Công suất động cơ có giới hạn, nên muốn <b>lực kéo lớn</b> phải <b>giảm tốc độ</b>. Vì vậy xe về số thấp khi lên dốc.</p>',
+     hoi:{q:'Xe chạy đều 20 m/s, lực kéo 800 N. Công suất của lực kéo là',o:['40 W','1,6 kW','16 kW','160 kW'],d:2,g:'800 · 20 = 16 000 W = 16 kW.'}},
+    {t:'Tốc độ lớn nhất',
+     h:'<p>Chạy đều thì lực kéo bằng lực cản. Khi động cơ đã chạy hết công suất:</p><p style="text-align:center;font-size:1.1em">$v_{max} = [P_{max}|F_c]$</p><p>Bơm nước: công có ích $A = mgh$ với $m = ρV$.</p>',
+     hoi:{q:'Công suất tối đa 60 kW, lực cản 1 500 N. Tốc độ lớn nhất là',o:['40 m/s','90 m/s','25 m/s','0,04 m/s'],d:0,g:'60 000 : 1 500 = 40 m/s.'}},
+  ],
+  nhoNhanh:[['Công suất','$P = [A|t]$'],['Theo lực, tốc độ','$P = Fv$'],['Nâng đều','$P = [mgh|t]$'],['1 kWh','$3,6*10^6$ J, là năng lượng'],['Tốc độ lớn nhất','$v_{max} = [P|F_c]$']],
+  dang:[
+    {t:'Ý nghĩa, đơn vị, so sánh công suất',ids:['cs','fv','ct','dv','yn','ss','kwh'],
+     nhan:'Hỏi đơn vị, số ghi trên nhãn máy, máy nào mạnh hơn, đổi kWh.',
+     cach:['So sánh: tính $[A|t]$ của từng máy.','Đổi kWh ra J: nhân $3,6*10^6$.'],
+     vd:{de:'Nồi cơm 700 W hoạt động 30 phút tiêu thụ bao nhiêu kWh?',giai:['0,7 kW · 0,5 h = 0,35 kWh.','Đổi ra jun: 0,35 · 3,6 · $10^6$ = 1,26 · $10^6$ J.']},
+     sai:'Để thời gian là phút khi tính ra oát.'},
+    {t:'Tính công suất khi nâng, bơm',ids:['P','nang','t','bom'],
+     nhan:'Cần cẩu, ròng rọc, máy bơm nước.',
+     cach:['Đổi phút ra giây, m³ nước ra kg (1 m³ là 1 000 kg).','Công nâng: $A = mgh$.','$P = [A|t]$ hoặc $t = [A|P]$.'],
+     vd:{de:'Máy bơm đưa 9 m³ nước lên cao 12 m trong 15 phút, $g$ = 10 m/s². Tính công suất có ích.',giai:['$m$ = 9 000 kg, $t$ = 900 s.','$A$ = 9 000 · 10 · 12 = 1 080 000 J.','$P$ = 1 080 000 : 900 = 1 200 W.']},
+     sai:'Lấy khối lượng 9 kg vì quên đổi m³ ra kg.'},
+    {t:'Công suất của xe chạy đều',ids:['Fv','len','vmax','d1','d2'],
+     nhan:'Xe chạy đều, lên dốc, hỏi công suất hoặc tốc độ lớn nhất.',
+     cach:['Đổi km/h ra m/s.','Chạy đều: lực kéo bằng tổng lực cản (lên dốc cộng thêm thành phần trọng lực dọc dốc).','$P = Fv$.'],
+     vd:{de:'Xe 1 200 kg lên dốc đều với tốc độ 10 m/s, lực cản 400 N, thành phần trọng lực dọc dốc bằng 0,05 trọng lượng, $g$ = 10 m/s². Tính công suất kéo.',giai:['Thành phần trọng lực: 0,05 · 12 000 = 600 N.','Lực kéo: 400 + 600 = 1 000 N.','$P$ = 1 000 · 10 = 10 000 W = 10 kW.']},
+     sai:'Quên phần trọng lực khi xe lên dốc.'},
+  ],
+  giai:{
+    P:'Công suất bằng công chia thời gian.',nang:'Kéo đều nên lực kéo bằng trọng lượng, công bằng mgh.',Fv:'Đổi tốc độ ra m/s rồi nhân với lực kéo.',t:'Bỏ qua hao phí nên công của động cơ bằng mgh.',bom:'Đổi thể tích nước ra khối lượng, đổi phút ra giây.',len:'Lên dốc đều nên lực kéo bằng lực cản cộng thành phần trọng lực dọc dốc.',vmax:['**'],
+  },
+});

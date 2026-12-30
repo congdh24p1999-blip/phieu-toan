@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 10, Bài 28. Động lượng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(28,{
+  moTa:'Động lượng, xung lượng của lực, liên hệ giữa lực và độ biến thiên động lượng.',
+  mucTieu:['Tính được động lượng, biết đó là vectơ.','Dùng được $F*Δt = Δp$ để tìm lực trung bình.','Tính đúng $Δp$ khi vật bật ngược lại.'],
+  lyThuyet:[
+    {t:'Động lượng',
+     h:'<p>Động lượng đặc trưng cho khả năng <b>truyền chuyển động</b> của vật khi tương tác:</p><p style="text-align:center;font-size:1.1em">$~p = m~v$ (kg·m/s)</p><p>Động lượng là vectơ <b>cùng hướng với vận tốc</b>. Vật nhẹ mà bay nhanh vẫn có thể có động lượng lớn.</p>',
+     saiHay:'Để khối lượng là gam hoặc tốc độ là km/h khi tính $p$.',
+     hoi:{q:'Vật 500 g chuyển động với tốc độ 8 m/s. Động lượng là',o:['4 000 kg·m/s','16 kg·m/s','4 kg·m/s','0,0625 kg·m/s'],d:2,g:'0,5 · 8 = 4 kg·m/s.'}},
+    {t:'Xung lượng của lực',
+     h:'<p>Lực $F$ tác dụng trong thời gian ngắn $Δt$ thì tích $F*Δt$ gọi là <b>xung lượng của lực</b>, đơn vị N·s. 1 N·s = 1 kg·m/s.</p>',
+     hoi:{q:'Lực 200 N tác dụng trong 0,05 s. Xung lượng của lực là',o:['4 000 N·s','10 N·s','1 N·s','40 N·s'],d:1,g:'200 · 0,05 = 10 N·s.'}},
+    {t:'Liên hệ giữa lực và động lượng',
+     h:'<p style="text-align:center;font-size:1.1em">$~F*Δt = Δ~p$ hay $~F = [Δ~p|Δt]$</p><p>Đây là dạng tổng quát của định luật 2 Newton. Cùng $Δp$, thời gian va chạm càng <b>dài</b> thì lực càng <b>nhỏ</b>: vì thế mới có túi khí, mũ bảo hiểm lót xốp, khuỵu gối khi tiếp đất.</p>',
+     hoi:{q:'Khuỵu gối khi nhảy xuống đất nhằm',o:['giảm động lượng trước khi chạm đất','kéo dài thời gian va chạm','tăng lực tác dụng','giảm trọng lượng'],d:1,g:'Thời gian va chạm dài hơn thì lực nhỏ hơn.'}},
+    {t:'Vật bật ngược lại',
+     h:'<p>Chọn chiều dương là chiều bật ra. Vật đến với tốc độ $v_1$, bật ra với tốc độ $v_2$:</p><p style="text-align:center;font-size:1.1em">$Δp = mv_2 - (-mv_1) = m(v_1 + v_2)$</p><p>Liên hệ với động năng: $W_đ = [p^2|2m]$.</p>',
+     saiHay:'Lấy $m(v_1 - v_2)$ cho vật bật ngược. Vận tốc đã đổi chiều nên phải cộng.',
+     hoi:{q:'Bóng 0,2 kg đến tường 10 m/s, bật ra 10 m/s. Độ lớn Δp là',o:['0','2 kg·m/s','20 kg·m/s','4 kg·m/s'],d:3,g:'0,2 · (10 + 10) = 4 kg·m/s, không phải 0.'}},
+  ],
+  nhoNhanh:[['Động lượng','$~p = m~v$'],['Xung lượng','$F*Δt$ (N·s)'],['Định luật 2 dạng tổng quát','$~F = [Δ~p|Δt]$'],['Bật ngược lại','$Δp = m(v_1 + v_2)$'],['Với động năng','$W_đ = [p^2|2m]$']],
+  dang:[
+    {t:'Lí thuyết về động lượng, xung lượng',ids:['dl','ct','l2','nem','ld'],
+     nhan:'Hỏi đơn vị, hướng, vì sao lực giảm khi kéo dài va chạm.',
+     cach:['Động lượng cùng hướng vận tốc.','Đổi mấy lần: thay vào $p = mv$.'],
+     vd:{de:'Xe tải và ô tô con cùng tốc độ. Xe nào khó dừng hơn? Vì sao?',giai:['Xe tải có khối lượng lớn hơn nên động lượng lớn hơn.','Muốn dừng trong cùng thời gian thì cần lực lớn hơn.']},
+     sai:'Nói động lượng là đại lượng vô hướng.'},
+    {t:'Tính động lượng, tốc độ, động năng',ids:['p','xe','v','Wp','d1'],
+     nhan:'Thay số vào $p = mv$ hoặc $W_đ = [p^2|2m]$.',
+     cach:['Đổi g, tấn ra kg, km/h ra m/s.','Từ $p$ và $m$ tìm $v = [p|m]$ rồi mới tính động năng.','Hai động lượng vuông góc: tổng theo Pythagore.'],
+     vd:{de:'Hai vật có động lượng 6 kg·m/s và 8 kg·m/s theo hai hướng vuông góc. Tính độ lớn tổng động lượng của hệ.',giai:['Hai vectơ vuông góc: $p$ = √(6² + 8²) = 10 kg·m/s.']},
+     sai:'Cộng thẳng độ lớn hai động lượng khi chúng khác hướng.'},
+    {t:'Xung lượng, lực trung bình, bật ngược',ids:['xl','F','bat','d2'],
+     nhan:'Có thời gian va chạm rất ngắn: đá bóng, bắt bóng, bóng đập tường.',
+     cach:['Chọn chiều dương, tính $Δp$ kèm dấu.','$F = [Δp|Δt]$.'],
+     vd:{de:'Quả bóng 0,45 kg bay tới 20 m/s, cầu thủ đánh đầu bật ngược lại 24 m/s, thời gian chạm 0,03 s. Tính lực trung bình.',giai:['$Δp$ = 0,45 · (20 + 24) = 19,8 kg·m/s.','$F$ = 19,8 : 0,03 = 660 N.']},
+     sai:'Đổi 0,02 s thành 2 s, hoặc quên cộng khi bóng bật ngược.'},
+  ],
+  giai:{
+    p:'Động lượng bằng khối lượng nhân tốc độ.',v:'Từ p = mv suy ra v = p : m.',xl:'Xung lượng bằng lực nhân thời gian tác dụng.',F:'Lực trung bình bằng độ biến thiên động lượng chia thời gian. Đổi khối lượng ra kg.',bat:'Bóng bật ngược lại nên hai động lượng trái dấu, độ biến thiên là tổng.',
+  },
+});

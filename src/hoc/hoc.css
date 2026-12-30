@@ -122,3 +122,4 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
 /* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
 .lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
+.rt.cao{display:inline-flex;vertical-align:middle;align-items:stretch}.rt.cao>svg{width:.6em;height:auto;overflow:visible}.rt.cao path{fill:none;stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}.rt.cao>.ov{margin:0;padding:2px 2px 0}

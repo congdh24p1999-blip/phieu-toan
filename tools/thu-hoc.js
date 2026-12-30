@@ -1,9 +1,11 @@
 /* Thử trang bài học bằng trình duyệt: node tools/thu-hoc.js [trang.html ...]   (sau tools/ghep-hoc.js; không ghi trang nào thì thử mọi bài trong hoc/ và trang mục lục).
+   PHAN=2/3: chỉ thử phần thứ 2 trong 3 phần, để chia ra nhiều máy (tools/kiem-tra-tat-ca.js).
    Bấm hết câu hỏi nhanh, thử thách mô phỏng, bước giải, luyện từng dạng, nộp bài, đặt lại; ở khổ máy tính và điện thoại.
    Ảnh ở src/out/hoc/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs');
 let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
-const HOC_=path.join(__dirname,'../hoc'),TRANG=process.argv.length>2?process.argv.slice(2).map(f=>path.resolve(f)):fs.readdirSync(HOC_).flatMap(d=>fs.readdirSync(path.join(HOC_,d)).filter(f=>/^bai-/.test(f)).map(f=>path.join(HOC_,d,f))),OUT=path.resolve(__dirname,'../src/out/hoc');
+const [PI,PN]=(process.env.PHAN||'1/1').split('/').map(Number),phan=l=>l.filter((x,i)=>i%PN===PI-1);
+const HOC_=path.join(__dirname,'../hoc'),TRANG=phan(process.argv.length>2?process.argv.slice(2).map(f=>path.resolve(f)):fs.readdirSync(HOC_).flatMap(d=>fs.readdirSync(path.join(HOC_,d)).filter(f=>/^bai-/.test(f)).map(f=>path.join(HOC_,d,f)))),OUT=path.resolve(__dirname,'../src/out/hoc');
 fs.mkdirSync(OUT,{recursive:true});
 const fails=[],fail=m=>{fails.push(m);console.log('  LỖI',m)};
 /* điền một câu trả lời bất kì */
@@ -95,7 +97,7 @@ async function mucLuc(b,f){
 }
 (async()=>{
   const b=await pw.chromium.launch(),viec=TRANG.flatMap(t=>[()=>chay(b,t,'may-tinh',{viewport:{width:1280,height:850}}),()=>chay(b,t,'dien-thoai',{viewport:{width:390,height:844},hasTouch:true,isMobile:true},true)]);
-  if(process.argv.length<=2)for(const d of fs.readdirSync(HOC_))viec.push(()=>mucLuc(b,path.join(HOC_,d,'index.html')));
+  if(process.argv.length<=2)for(const d of phan(fs.readdirSync(HOC_)))viec.push(()=>mucLuc(b,path.join(HOC_,d,'index.html')));
   const tho=async()=>{while(viec.length)await viec.shift()()};await Promise.all([tho(),tho(),tho()]);
   await b.close();console.log(fails.length?`${fails.length} lỗi`:`trang bài học: ${TRANG.length} trang, đạt`);process.exit(fails.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1)});

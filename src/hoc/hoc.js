@@ -14,8 +14,8 @@ function veTD(){
   HOC.hoi.forEach((_,i)=>$(`.trong a[href="#ly${i}"]`).classList.toggle('xong',!!TD.ly[i]));
   HOC.dang.forEach((_,i)=>{$(`.trong a[href="#dg${i}"]`).classList.toggle('xong',!!TD.dang[i]);const e=$(`#dg${i} .mucdo`);e.dataset.g=e.dataset.g||e.textContent;e.textContent=e.dataset.g+(TD.dang[i]?' · đã đạt':'')});
 }
-/* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18 */
-const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
+/* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18; Vật lí: hoc-luyen/ly-10-bai9 */
+const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.mon==='toan'?'':HOC.mon+'-'}${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});

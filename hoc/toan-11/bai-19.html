@@ -145,6 +145,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
 /* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
 .lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
+.rt.cao{display:inline-flex;vertical-align:middle;align-items:stretch}.rt.cao>svg{width:.6em;height:auto;overflow:visible}.rt.cao path{fill:none;stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}.rt.cao>.ov{margin:0;padding:2px 2px 0}
 .rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
@@ -239,12 +240,16 @@ function prettyMath(h){
 }
 /* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
    Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   '**' cũng là lời giải của ngân hàng nhưng tách thêm ở dấu chấm phẩy, cho dạng mà sol viết nhiều phép tính trên một câu (Vật lí).
+   Kết quả của sol chưa làm tròn mà đề yêu cầu làm tròn thì '**' tự thêm bước làm tròn.
    '=>' là bước cuối ghi lại phương án đúng, cho dạng mà sol mới nêu công thức hay quy tắc.
    Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
-  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
+  const LT=()=>{const a=q.opts?String(q.opts[q.ans]).replace(/<[^>]+>/g,''):String(+(+q.ans).toFixed(4)).replace('.',',').replace('-','−'),so=x=>+x.replace(/\s|&nbsp;/g,'').replace(/[.](?=\d{3})/g,'').replace(',','.').replace('−','-'),m=a.match(/^−?\d[\d,]*/),n=(String(q.sol).replace(/<[^>]+>/g,'').match(/−?\d[\d,]*/g)||[]).map(so);
+    return m&&!/≈/.test(q.sol)&&!n.includes(so(m[0]))&&n.some(x=>x!==so(m[0])&&Math.abs(x-so(m[0]))<=.51*10**-((m[0].split(',')[1]||'').length))?[`Làm tròn: ≈ ${(q.opts?String(q.opts[q.ans]):a).replace(/\.$/,'')}.`]:[]};
+  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'||b==='**'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).flatMap(s=>b==='**'?s.split(/; (?=\S)/).map((x,i,L)=>(i?x.replace(/^[a-zà-ỹđ](?=[a-zà-ỹđ]+[ :])/,c=>c.toUpperCase()):x)+(i<L.length-1?'.':'')):s).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')).concat(b==='**'?LT():[]):b);
 }
 function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 11: bù dạng SGK có mà ngân hàng chưa có câu chấm máy, và lời giải có số liệu cho vài dạng của ngân hàng.
    Không đăng kí vào ngân hàng chung (core.js) để đề, phiếu theo mã cũ không đổi. Chạy sau khi tải mon/toan.js, lop/11.js.
@@ -323,8 +328,8 @@ function veTD(){
   HOC.hoi.forEach((_,i)=>$(`.trong a[href="#ly${i}"]`).classList.toggle('xong',!!TD.ly[i]));
   HOC.dang.forEach((_,i)=>{$(`.trong a[href="#dg${i}"]`).classList.toggle('xong',!!TD.dang[i]);const e=$(`#dg${i} .mucdo`);e.dataset.g=e.dataset.g||e.textContent;e.textContent=e.dataset.g+(TD.dang[i]?' · đã đạt':'')});
 }
-/* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18 */
-const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
+/* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18; Vật lí: hoc-luyen/ly-10-bai9 */
+const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.mon==='toan'?'':HOC.mon+'-'}${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});

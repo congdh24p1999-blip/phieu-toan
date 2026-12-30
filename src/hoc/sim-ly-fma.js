@@ -1,0 +1,7 @@
+/* Định luật 2 Newton trên mặt nhẵn */
+moPhong({a:4,x:2,dap:[[8,4],[10,2],[6,4]],oa:v=>v+' N',ox:v=>simSo(v)+' kg',
+  ve(F,m){const a=F/m,X=44,Y=330,kx=27,ky=17,w=34+m*10,cx=110,te=Math.min(10,10*m);let g='';for(let i=2;i<=10;i+=2)g+=lT(X+i*kx,Y,X+i*kx,Y-10*ky)+`<text x="${X+i*kx}" y="${Y+16}" text-anchor="middle">${i}</text>`+lT(X,Y-i*ky,X+10*kx,Y-i*ky)+`<text x="${X-6}" y="${Y-i*ky+4}" text-anchor="end">${i}</text>`;
+    return{svg:lNen(10,340,108)+`<rect x="${cx-w/2}" y="${106-w*.62}" width="${w}" height="${w*.62}" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>`+lC(cx,106-w*.31+5,simSo(m)+' kg','ink')+lM(cx+w/2,106-w*.31,F*11,0,'pen')+(F?lC(cx+w/2+F*5.5,106-w*.31-10,F+' N','pen'):'')+lM(cx-20,34,a*14,0,'ok')+(a?lC(cx-30,40,'a','ok','end'):'')
+        +g+lTr(X,Y,10*kx+10,10*ky+8,'F (N)','a (m/s²)')+`<path class="c" d="M${X} ${Y}L${(X+te*kx).toFixed(1)} ${(Y-te/m*ky).toFixed(1)}"/><circle cx="${X+F*kx}" cy="${(Y-a*ky).toFixed(1)}" r="6" fill="var(--pen)"/>`+lD(384,`a = F : m = ${F} : ${simSo(m)} ${xx(a,2)} ${simSo(a,2)} m/s²`,'ok',17)+lD(410,'Xe càng nặng thì đường đồ thị càng thoải.','muted',13),
+      chu:F?`Giữ khối lượng, lực tăng gấp đôi thì gia tốc gấp đôi. Giữ lực, khối lượng gấp đôi thì gia tốc <b>giảm một nửa</b>.`:'Không có lực kéo thì gia tốc bằng 0, xe giữ nguyên vận tốc.'}},
+  tt:[['Xe 4 kg: kéo để có gia tốc 2 m/s².',(F,m)=>m===4&&F===8],['Dùng lực 10 N, chọn xe để gia tốc là 5 m/s².',(F,m)=>F===10&&m===2],['Dùng lực 6 N, chọn xe để gia tốc là 1,5 m/s².',(F,m)=>F===6&&m===4]]});

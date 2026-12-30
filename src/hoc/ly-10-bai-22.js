@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 10, Bài 22. Thực hành: Tổng hợp lực */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(22,{
+  moTa:'Thí nghiệm tổng hợp hai lực đồng quy và hai lực song song cùng chiều, xử lí kết quả.',
+  mucTieu:['Nắm được các bước của hai thí nghiệm.','Tính được hợp lực của hai lực song song cùng chiều và vị trí của nó.','So sánh được kết quả đo với kết quả tính.'],
+  lyThuyet:[
+    {t:'Tổng hợp hai lực đồng quy',
+     h:'<ol><li>Dùng hai lực kế kéo dây cao su theo hai phương, đánh dấu vị trí đầu dây, phương dây và số chỉ $F_1$, $F_2$.</li><li>Dùng <b>một</b> lực kế kéo dây cao su đến <b>đúng vị trí</b> đã đánh dấu, đọc $F$.</li><li>So sánh $F$ với đường chéo của hình bình hành dựng trên $~F_1$, $~F_2$.</li></ol><p>Các lực kế phải nằm trong mặt phẳng song song với bảng.</p>',
+     hoi:{q:'Khi thay hai lực kế bằng một lực kế, phải kéo dây cao su tới đúng vị trí cũ để',o:['dây không bị đứt','lực kế không hỏng','lực mới có cùng tác dụng với hai lực kia','đọc số dễ hơn'],d:2,g:'Hợp lực là lực có cùng tác dụng với các lực thành phần.'}},
+    {t:'Tổng hợp hai lực song song cùng chiều',
+     h:'<p>Treo quả cân $F_1$, $F_2$ ở hai điểm trên thanh, rồi thay bằng một lực để thanh về đúng vị trí cũ. Kết quả:</p><ul><li>Độ lớn: $F = F_1 + F_2$.</li><li>Vị trí: giá của $~F$ nằm giữa, chia khoảng cách theo tỉ lệ <b>nghịch</b> với độ lớn: $[F_1|F_2] = [d_2|d_1]$.</li></ul><p>Hợp lực nằm gần <b>lực lớn hơn</b>.</p>',
+     hinh:"@hinhDon({L:[[0,'F₁',-1],[1,'F₂',-1],[.6,'F',-1]],kc:[[0,.6,'d₁'],[.6,1,'d₂']]})",
+     saiHay:'Chia khoảng cách tỉ lệ thuận với lực, đặt hợp lực gần lực nhỏ.',
+     hoi:{q:'Hai lực song song cùng chiều 4 N và 6 N. Hợp lực',o:['2 N, gần lực 6 N','10 N, gần lực 4 N','10 N, ở chính giữa','10 N, gần lực 6 N'],d:3,g:'Cộng hai lực, giá của hợp lực gần lực lớn hơn.'}},
+    {t:'Tìm vị trí của hợp lực',
+     h:'<p>Hai giá cách nhau $d$, từ $F_1d_1 = F_2d_2$ và $d_1 + d_2 = d$:</p><p style="text-align:center;font-size:1.1em">$d_1 = [F_2|F_1 + F_2]*d$</p>',
+     hoi:{q:'F₁ = 1 N, F₂ = 4 N, hai giá cách nhau 50 cm. Hợp lực cách giá F₁',o:['40 cm','10 cm','25 cm','12,5 cm'],d:0,g:'4 : 5 · 50 = 40 cm.'}},
+    {t:'Đánh giá kết quả',
+     h:'<p>Đo nhiều lần, lấy trung bình, rồi so với giá trị tính theo lí thuyết:</p><p style="text-align:center;font-size:1.1em">độ lệch = $[│F_{đo} - F_{tính}│|F_{tính}]*100%$</p><p>Nếu chênh lệch không vượt quá sai số của phép đo thì kết quả phù hợp với lí thuyết. Đo bằng dụng cụ thật thì hiếm khi trùng khít.</p>',
+     hoi:{q:'Tính được 10 N, đo được 9,7 N. Độ lệch là',o:['0,3%','97%','3%','30%'],d:2,g:'0,3 : 10 = 3%.'}},
+  ],
+  nhoNhanh:[['Hai lực song song cùng chiều','$F = F_1 + F_2$'],['Vị trí','$F_1d_1 = F_2d_2$'],['Hợp lực ở gần','Lực lớn hơn'],['Hai lực vuông góc','$F = √{F_1^2 + F_2^2}$'],['Khi thay bằng một lực kế','Kéo tới đúng vị trí đã đánh dấu']],
+  dang:[
+    {t:'Dụng cụ, trình tự, nhận xét',ids:['tn1','tn2','dc','hss','ttu','kl'],
+     nhan:'Hỏi bước làm, dụng cụ thừa, nguyên nhân chênh lệch, nhận xét kết quả.',
+     cach:['Trình tự: kéo hai lực, đánh dấu, kéo một lực tới vị trí cũ, so sánh.','Nhận xét: so độ chênh với sai số của dụng cụ.'],
+     vd:{de:'Tính được 6,0 N, đo được 6,1 N, lực kế có sai số 0,1 N. Nhận xét thế nào?',giai:['Độ chênh 0,1 N không vượt quá sai số của lực kế.','Kết quả phù hợp với quy tắc hình bình hành trong phạm vi sai số.']},
+     sai:'Kết luận quy tắc hình bình hành sai vì hai số không trùng nhau.'},
+    {t:'Tính hợp lực và vị trí của hợp lực',ids:['F','vg','d1','ds1','ds2'],
+     nhan:'Cho hai lực vuông góc, hoặc hai lực song song và khoảng cách giữa hai giá.',
+     cach:['Đồng quy, vuông góc: Pythagore.','Song song cùng chiều: cộng độ lớn, chia khoảng cách tỉ lệ nghịch với lực.','Kiểm tra lại: hợp lực phải gần lực lớn hơn.'],
+     vd:{de:'$F_1$ = 6 N, $F_2$ = 2 N song song cùng chiều, giá cách nhau 60 cm. Tìm hợp lực.',giai:['$F$ = 8 N.','$d_1$ = 2 : 8 · 60 = 15 cm.','Hợp lực cách giá $F_1$ 15 cm, cách giá $F_2$ 45 cm.']},
+     sai:'Lấy $d_1$ bằng $[F_1|F_1 + F_2]*d$: ngược mất tỉ lệ.'},
+    {t:'Xử lí số liệu đo',ids:['tb','ss'],
+     nhan:'Bảng vài lần đo, hoặc giá trị đo và giá trị tính.',
+     cach:['Trung bình: cộng rồi chia số lần đo.','Độ lệch phần trăm: chia cho giá trị tính.'],
+     vd:{de:'Ba lần đo hợp lực: 4,8 N; 5,1 N; 5,1 N. Giá trị tính là 5,1 N. Tính độ lệch của giá trị trung bình.',giai:['Trung bình: 15 : 3 = 5,0 N.','Độ lệch: 0,1 : 5,1 ≈ 2%.']},
+     sai:'Chia cho giá trị đo thay vì giá trị tính.'},
+  ],
+  giai:{
+    F:'Hai lực song song cùng chiều nên cộng độ lớn.',vg:'Lực kế duy nhất chỉ hợp lực của hai lực vuông góc.',d1:'Khoảng cách tỉ lệ nghịch với độ lớn lực, tổng hai khoảng cách đã biết.',tb:'Cộng ba kết quả rồi chia 3.',ss:'Lấy độ chênh lệch chia cho giá trị tính.',
+  },
+});

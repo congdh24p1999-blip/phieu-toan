@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 10, Bài 8. Chuyển động biến đổi. Gia tốc */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(8,{
+  moTa:'Chuyển động biến đổi, gia tốc, dấu của gia tốc, nhanh dần và chậm dần.',
+  mucTieu:['Nhận ra chuyển động biến đổi.','Tính được gia tốc trung bình, đổi đúng đơn vị.','Biết vật nhanh dần hay chậm dần qua dấu của $a$ và $v$.'],
+  lyThuyet:[
+    {t:'Chuyển động biến đổi',
+     h:'<p>Chuyển động có <b>vận tốc thay đổi</b> gọi là chuyển động biến đổi. Vận tốc đổi khi đổi độ lớn (nhanh lên, chậm lại) hoặc đổi hướng (vào khúc cua).</p>',
+     hoi:{q:'Chuyển động nào là chuyển động biến đổi?',o:['Thang cuốn chạy đều','Xe máy đang phanh','Tàu chạy thẳng, tốc kế chỉ 60 km/h không đổi','Băng chuyền chạy thẳng đều'],d:1,g:'Phanh thì vận tốc giảm dần.'}},
+    {t:'Gia tốc',
+     h:'<p>Gia tốc cho biết vận tốc thay đổi nhanh hay chậm:</p><p style="text-align:center;font-size:1.1em">$~a = [Δ~v|Δt]$, độ lớn trên đường thẳng $a = [v - v_0|Δt]$</p><p>Đơn vị: m/s². $a$ = 2 m/s² nghĩa là cứ mỗi giây vận tốc tăng thêm 2 m/s.</p>',
+     saiHay:'Để nguyên km/h khi tính gia tốc. Phải đổi ra m/s trước (chia 3,6).',
+     hoi:{q:'Vận tốc tăng từ 5 m/s lên 17 m/s trong 4 s. Gia tốc là',o:['4,25 m/s²','5,5 m/s²','3 m/s²','12 m/s²'],d:2,g:'(17 − 5) : 4 = 3 m/s².'}},
+    {t:'Nhanh dần hay chậm dần?',
+     h:'<ul><li>$a$ và $v$ <b>cùng dấu</b> ($a*v$ &gt; 0): <b>nhanh dần</b>, $~a$ cùng chiều $~v$.</li><li>$a$ và $v$ <b>trái dấu</b> ($a*v$ &lt; 0): <b>chậm dần</b>, $~a$ ngược chiều $~v$.</li></ul><table class="gt"><tr><th></th><th>$a$ &gt; 0</th><th>$a$ &lt; 0</th></tr><tr><th>$v$ &gt; 0</th><td>nhanh dần</td><td>chậm dần</td></tr><tr><th>$v$ &lt; 0</th><td>chậm dần</td><td>nhanh dần</td></tr></table>',
+     saiHay:'Thấy $a$ âm liền nói chậm dần. Phải so dấu của $a$ với dấu của $v$.',
+     hoi:{q:'Vật có v = −6 m/s, a = −2 m/s². Vật chuyển động',o:['nhanh dần','chậm dần','đều','đứng yên'],d:0,g:'a và v cùng dấu âm nên vật nhanh dần, theo chiều âm.'}},
+    {t:'Vật bật ngược lại',
+     h:'<p>Bóng đập vào tường rồi bật ra: vận tốc <b>đổi dấu</b>. Chọn chiều dương là chiều bật ra thì vận tốc đến là số âm, nên</p><p style="text-align:center;font-size:1.1em">$Δv = v_{ra} - (-v_{đến}) = v_{ra} + v_{đến}$</p>',
+     hoi:{q:'Bóng đến tường với tốc độ 12 m/s, bật ngược lại với tốc độ 8 m/s. Độ lớn Δv là',o:['4 m/s','10 m/s','20 m/s','96 m/s'],d:2,g:'Vận tốc đổi chiều nên cộng: 8 + 12 = 20 m/s.'}},
+  ],
+  nhoNhanh:[['Gia tốc','$a = [Δv|Δt]$ (m/s²)'],['Nhanh dần','$a*v$ &gt; 0'],['Chậm dần','$a*v$ &lt; 0'],['Từ km/h ra m/s','Chia 3,6'],['Bật ngược lại','$|Δv| = v_1 + v_2$'.replace('|Δv|','Độ lớn Δv')]],
+  dang:[
+    {t:'Nhận biết chuyển động biến đổi, dấu của gia tốc',ids:['gt','bd','ctg','cham','bien','xh','dau'],
+     nhan:'Câu lí thuyết về gia tốc, nhanh dần, chậm dần.',
+     cach:['Vận tốc có đổi không? Có đổi là chuyển động biến đổi.','Lấy dấu của $a$ và $v$: cùng dấu nhanh dần, trái dấu chậm dần.'],
+     vd:{de:'Chọn chiều dương hướng sang phải. Một xe chạy sang trái và đang phanh. Dấu của $v$ và $a$ là gì?',giai:['Xe chạy sang trái, ngược chiều dương: $v$ &lt; 0.','Đang phanh là chậm dần, $a$ trái dấu với $v$: $a$ &gt; 0.']},
+     sai:'Cho rằng gia tốc luôn cùng hướng chuyển động.'},
+    {t:'Tính gia tốc, vận tốc, thời gian',ids:['a','ph','kmh','t','so','d1','d2'],
+     nhan:'Đề cho vận tốc đầu, vận tốc cuối, thời gian.',
+     cach:['Đổi km/h ra m/s.','$a = [v - v_0|Δt]$. Dừng lại thì $v$ = 0, bắt đầu chạy thì $v_0$ = 0.','Tìm thời gian: $Δt = [Δv|a]$.'],
+     vd:{de:'Ô tô đang chạy 72 km/h thì phanh, sau 8 s còn 36 km/h. Tính gia tốc.',giai:['$v_0$ = 20 m/s, $v$ = 10 m/s.','$a$ = (10 − 20) : 8 = −1,25 m/s².','Dấu trừ cho biết gia tốc ngược chiều chuyển động: xe chậm dần.']},
+     sai:'Đề hỏi độ lớn gia tốc mà ghi đáp số âm.'},
+    {t:'Bật ngược lại, nhiều giai đoạn, thời gian phản xạ',ids:['bong','hai','pw'],
+     nhan:'Vật đổi chiều, xe tăng tốc nhiều chặng, người lái phản xạ rồi mới phanh.',
+     cach:['Đổi chiều: chọn chiều dương, viết vận tốc kèm dấu.','Nhiều chặng: $a_{tb}$ bằng tổng $Δv$ chia tổng thời gian.','Có phản xạ: trong thời gian phản xạ xe vẫn chạy đều.'],
+     vd:{de:'Bóng bay vuông góc vào vợt với tốc độ 15 m/s, bật ngược lại 25 m/s, thời gian chạm vợt 0,02 s. Tính độ lớn gia tốc trung bình.',giai:['Chọn chiều dương là chiều bật ra: $v_0$ = −15 m/s, $v$ = 25 m/s.','$Δv$ = 25 − (−15) = 40 m/s.','$a$ = 40 : 0,02 = 2 000 m/s².']},
+     sai:'Lấy trung bình cộng hai gia tốc của hai chặng.'},
+  ],
+  giai:{
+    a:'Lấy độ thay đổi vận tốc chia cho thời gian.',ph:'Phanh thì vận tốc giảm nên gia tốc tính ra là số âm. Đề hỏi độ lớn nên bỏ dấu trừ.',kmh:'Đổi km/h ra m/s (chia 3,6) rồi mới tính.',t:'Từ a = Δv : Δt suy ra Δt = Δv : a.',bong:'Bóng đổi chiều nên hai vận tốc trái dấu, độ lớn Δv là tổng hai tốc độ.',hai:'Tính vận tốc cuối, rồi chia cho tổng thời gian của cả hai chặng.',pw:'Thời gian cần tìm gồm thời gian phản xạ và thời gian phanh.',
+  },
+});
