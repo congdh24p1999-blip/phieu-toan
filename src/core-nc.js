@@ -362,7 +362,7 @@ NCq('tln','t8nc-6-min',8,1,2,'VD',[6],r=>{
   for(;;){const a=r.nz(-5,5),b=r.nz(-5,5),c=r.int(-10,40),mn=c-a*a-b*b,ask=r.chance(.5);if(Math.abs(mn)>30)continue;
     const ex=`${I('x')}${sup(2)} + ${I('y')}${sup(2)} ${a>0?MINUS:'+'} ${Math.abs(2*a)}${I('x')} ${b>0?'+':MINUS} ${Math.abs(2*b)}${I('y')}${c?` ${c<0?MINUS:'+'} ${Math.abs(c)}`:''}`;
     return{kind:'tln',stem:`Cho biểu thức ${I('A')} = ${ex}. ${ask?`Tìm giá trị nhỏ nhất của ${I('A')}.`:`Biết ${I('A')} đạt giá trị nhỏ nhất tại ${I('x')} = ${I('x')}${sub(0)}, ${I('y')} = ${I('y')}${sub(0)}. Tính ${I('x')}${sub(0)} + ${I('y')}${sub(0)}.`}`,ans:ask?mn:a-b,unit:'',
-      sol:`${I('A')} = (${I('x')} ${a>0?MINUS:'+'} ${Math.abs(a)})${sup(2)} + (${I('y')} ${b>0?'+':MINUS} ${Math.abs(b)})${sup(2)} ${mn<0?MINUS:'+'} ${Math.abs(mn)} ≥ ${sg(mn)}; dấu "=" khi ${I('x')} = ${sg(a)}, ${I('y')} = ${sg(-b)}. ${ask?`Giá trị nhỏ nhất của ${I('A')} là ${sg(mn)}.`:`${I('x')}${sub(0)} + ${I('y')}${sub(0)} = ${sg(a-b)}.`}`,
+      sol:`${I('A')} = (${I('x')} ${a>0?MINUS:'+'} ${Math.abs(a)})${sup(2)} + (${I('y')} ${b>0?'+':MINUS} ${Math.abs(b)})${sup(2)}${mn?` ${mn<0?MINUS:'+'} ${Math.abs(mn)}`:''} ≥ ${sg(mn)}; dấu "=" khi ${I('x')} = ${sg(a)}, ${I('y')} = ${sg(-b)}. ${ask?`Giá trị nhỏ nhất của ${I('A')} là ${sg(mn)}.`:`${I('x')}${sub(0)} + ${I('y')}${sub(0)} = ${sg(a-b)}.`}`,
       chk:()=>{const A=(x,y)=>x*x+y*y-2*a*x+2*b*y+c;return A(a,-b)===mn&&A(a+1,-b)>mn&&A(a,-b+1)>mn}}}
 });
 /* Bài 3, 4: đa thức trong bài toán thực tế (mảnh vườn có lối đi) */
@@ -473,7 +473,7 @@ NCq('nlc','k8nc-27-cut',8,2,7,'VD',[27],r=>{
   for(;;){const a=r.nz(-4,4),b=r.int(-6,6),c=r.nz(-4,4),x=r.nz(-5,5);if(a===c)continue;const d=(a-c)*x+b,y=a*x+b;
     const ln=(k,t)=>`${I('y')} = ${k===1?'':k===-1?MINUS:sg(k)}${I('x')}${t?` ${t<0?MINUS:'+'} ${Math.abs(t)}`:''}`;
     return mkNum(r,{stem:`Giao điểm của hai đường thẳng ${ln(a,b)} và ${ln(c,d)} có tung độ bằng`,correct:y,cands:[x,-y,y+a,y-c,b+d].filter(v=>v!==y),ok:()=>true,
-      sol:`Hoành độ giao điểm: ${sg(a)}${I('x')} + (${sg(b)}) = ${sg(c)}${I('x')} + (${sg(d)}) ⟺ ${sg(a-c)}${I('x')} = ${sg(d-b)} ⟺ ${I('x')} = ${sg(x)}. Tung độ: ${I('y')} = ${sg(a)}·(${sg(x)}) + (${sg(b)}) = ${sg(y)}.`,chk:()=>a*x+b===c*x+d})}
+      sol:`Hoành độ giao điểm: ${ln(a,b).split(' = ')[1]} = ${ln(c,d).split(' = ')[1]} ⟺ ${sg(a-c)}${I('x')} = ${sg(d-b)} ⟺ ${I('x')} = ${sg(x)}. Tung độ: ${I('y')} = ${sg(a)}·(${sg(x)})${b?` ${b<0?MINUS:'+'} ${Math.abs(b)}`:''} = ${sg(y)}.`,chk:()=>a*x+b===c*x+d})}
 });
 
 /* ---- Đúng/sai mức vận dụng, lớp 7, 8 ---- */

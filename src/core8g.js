@@ -114,12 +114,14 @@ N8('m8-6-two',6,'TH',r=>{
 
 /* ---------- Xác suất thực nghiệm (Bài 32) ---------- */
 const EXPCTX=[
-  {act:'Tung một đồng xu',ev:'mặt ngửa',other:'mặt sấp'},
-  {act:'Gieo một con xúc xắc',ev:'mặt 6 chấm',other:'mặt không phải 6 chấm'},
+  {act:'Tung một đồng xu',ev:'mặt ngửa',other:'mặt sấp',can:1},
+  {act:'Tung một chiếc đinh ghim',ev:'đầu nhọn chỉ lên trên',other:'đầu nhọn chạm mặt bàn'},
   {act:'Bạn An ném bóng vào rổ',ev:'ném trúng rổ',other:'ném trượt'},
   {act:'Lấy ngẫu nhiên một viên bi từ hộp, xem màu rồi trả lại hộp',ev:'lấy được bi đỏ',other:'lấy được bi không phải màu đỏ'}];
+/* đồng xu cân đối: đưa số lần về khoảng 38% đến 62% cho hợp thực tế */
+const canK=(c,n,k)=>c.can?Math.round(n*(.38+.24*(k/n-.15)/.65)):k;
 N8('m8-8-exp1',8,'NB',r=>{
-  const c=r.pick(EXPCTX),n=r.pick([20,25,40,50,60,80,100,120,200]),k=r.int(Math.ceil(n*.15),Math.floor(n*.8)),inv=r.chance(.4);
+  const c=r.pick(EXPCTX),n=r.pick([20,25,40,50,60,80,100,120,200]),k=canK(c,n,r.int(Math.ceil(n*.15),Math.floor(n*.8))),inv=r.chance(.4);
   const kk=inv?n-k:k,ask=inv?c.other:c.ev;
   return mkTxt(r,{stem:`${c.act} ${n} lần, thấy có ${k} lần “${c.ev}”. Xác suất thực nghiệm của biến cố “${ask}” là`,correct:qh(Q(kk,n)),wrongs:[qh(Q(inv?k:n-k,n)),qh(Q(kk,n+kk)),qh(Q(n,kk===0?1:n+kk)),qh(Q(1,2))].concat([qh(Q(kk+1,n))]),
     sol:`Xác suất thực nghiệm = ${fr('số lần biến cố xảy ra','số lần thực hiện')}. Biến cố “${ask}” xảy ra ${inv?`${n} ${MINUS} ${k} = `:''}${kk} lần nên xác suất thực nghiệm là ${fr(kk,n)}${Q(kk,n)[1]===n?'':` = ${qh(Q(kk,n))}`}.`,chk:()=>kk>0&&kk<n});
@@ -163,7 +165,7 @@ DS8('ds8-8-exp',8,'TH',r=>{
   return mkDS(r,{stem:`Bạn Phúc gieo một con xúc xắc ${n} lần và ghi lại kết quả:${tbl}Xét tính đúng sai của các khẳng định sau:`,items,chk:()=>cnt.reduce((a,b)=>a+b,0)===n});
 });
 TLN8('t8-8-exp',8,'TH',r=>{
-  const c=r.pick(EXPCTX),n=r.pick([20,25,40,50,100,200]),k=r.int(Math.ceil(n*.15),Math.floor(n*.8)),p=k/n;
+  const c=r.pick(EXPCTX),n=r.pick([20,25,40,50,100,200]),k=canK(c,n,r.int(Math.ceil(n*.15),Math.floor(n*.8))),p=k/n;
   if(!isDec8(p,2))return T.tln['t8-8-exp'].gen(r);
   return{kind:'tln',stem:`${c.act} ${n} lần, thấy có ${k} lần “${c.ev}”. Tính xác suất thực nghiệm của biến cố “${c.ev}” (viết dưới dạng số thập phân).`,ans:p,unit:'',
     sol:`Xác suất thực nghiệm = ${fr(k,n)} = ${fmt(p)}.`,chk:()=>true};
@@ -237,8 +239,8 @@ TLN8('t8-9-pythr',9,'VD',r=>{
 });
 
 /* ---------- Hình chóp: tính từ cạnh bên, khối ghép (Bài 38, 39) ---------- */
-/* (a/2; d; l): nửa cạnh đáy, trung đoạn, cạnh bên */
-const PYRL=[[3,4,5],[4,3,5],[5,12,13],[6,8,10],[8,6,10],[8,15,17],[9,12,15],[12,5,13],[12,16,20]];
+/* (a/2; d; l): nửa cạnh đáy, trung đoạn, cạnh bên. Trung đoạn phải lớn hơn nửa cạnh đáy thì mới có hình chóp */
+const PYRL=[[3,4,5],[7,24,25],[5,12,13],[6,8,10],[10,24,26],[8,15,17],[9,12,15],[15,20,25],[12,16,20]];
 N8('m8-10-lat',10,'TH',r=>{
   const [m,d,l]=r.pick(PYRL),a=2*m,S=2*a*d,ask=r.chance(.5);
   if(ask)return mkNum(r,{stem:`Một hình chóp tứ giác đều có cạnh đáy ${a} cm và cạnh bên ${l} cm. Độ dài trung đoạn của hình chóp là`,correct:d,cands:[l-m,Math.round(Math.sqrt(l*l+m*m)),d+1,d-1,l],f:z=>`${z} cm`,

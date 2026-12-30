@@ -266,7 +266,7 @@ NLC('c1-eval',1,'TH',r=>{
   return mkNum(r,{
     stem:`Giá trị của biểu thức ${I('A')} = ${ph(p)} tại ${I('x')} = ${sg(x)}, ${I('y')} = ${sg(y)} là`,correct:val,
     cands:[val+1,val-1,val+2,val-2,-val,abs,val+ms[0].c],ok:()=>true,
-    sol:`Thay ${I('x')} = ${sg(x)}, ${I('y')} = ${sg(y)} vào ${I('A')} ta được ${I('A')} = ${sg(val)}.`,
+    sol:`Thay ${I('x')} = ${sg(x)}, ${I('y')} = ${sg(y)}: ${I('A')} = ${termsOf(p).map(m=>({m,v:m.c*Math.pow(x,m.ex)*Math.pow(y,m.ey)})).map(({v},i)=>i?`${v<0?MINUS:'+'} ${Math.abs(v)}`:sg(v)).join(' ')} = ${sg(val)}.`,
     chk:()=>Pl.ev(p,x,y)===val
   });
 });

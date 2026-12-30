@@ -25,14 +25,14 @@ function phang(ten,P,o={}){
 const vong=g=>Object.fromEntries([['O',[0,0]],...Object.entries(g).map(([k,v])=>[k,dg(v)])]);
 /* bảng */
 const bang=(dau,hang)=>`<div class="cuon"><table class="gt"><tr>${dau.map((h,i)=>i?`<td>${h}</td>`:`<th scope="row">${h}</th>`).join('')}</tr>${hang.map(r=>`<tr>${r.map((h,i)=>i?`<td>${h}</td>`:`<th scope="row">${h}</th>`).join('')}</tr>`).join('')}</table></div>`;
-/* biểu đồ cột (lien: cột liền nhau, nhãn nằm ở mép cột), kiểu đoạn thẳng khi duong = true */
+/* biểu đồ cột (lien: cột liền nhau, nhãn nằm ở mép cột), kiểu đoạn thẳng khi duong = true; min: gốc trục đứng khác 0 */
 function cot(ten,nhan,v,o={}){
-  const W=380,H=230,l=42,d=o.truc?44:30,t=22,pw=W-l-10,ph=H-t-d,max=o.max||Math.ceil(Math.max(...v)*1.12),b=o.buoc||Math.max(1,Math.round(max/5)),Y=u=>t+ph-ph*u/max,bw=pw/(v.length+(o.lien?1:0)),X=i=>l+bw*(i+.5+(o.lien?.5:0));let s='';
-  for(let u=0;u<=max;u+=b)s+=`<path d="M${l} ${F(Y(u))}H${W-10}" stroke="var(--line)"/><text x="${l-7}" y="${F(Y(u)+4)}" text-anchor="end" fill="var(--muted)" font-size="12">${u}</text>`;
+  const W=380,H=230,l=42,d=o.truc?44:30,t=22,pw=W-l-10,ph=H-t-d,max=o.max||Math.ceil(Math.max(...v)*1.12),b=o.buoc||Math.max(1,Math.round(max/5)),mn=o.min||0,Y=u=>t+ph-ph*(u-mn)/(max-mn),bw=pw/(v.length+(o.lien?1:0)),X=i=>l+bw*(i+.5+(o.lien?.5:0));let s='';
+  for(let u=mn;u<=max;u+=b)s+=`<path d="M${l} ${F(Y(u))}H${W-10}" stroke="var(--line)"/><text x="${l-7}" y="${F(Y(u)+4)}" text-anchor="end" fill="var(--muted)" font-size="12">${u}</text>`;
   if(o.duong)s+=`<path d="M${v.map((u,i)=>F(X(i))+' '+F(Y(u))).join('L')}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>`+v.map((u,i)=>`<circle cx="${F(X(i))}" cy="${F(Y(u))}" r="4.5" fill="var(--accent)"/>`).join('');
-  else s+=v.map((u,i)=>{const w=o.lien?bw:bw*.55;return`<rect x="${F(X(i)-w/2)}" y="${F(Y(u))}" width="${F(w)}" height="${F(ph*u/max)}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>`}).join('');
-  s+=v.map((u,i)=>chu(X(i)+(o.duong&&i&&i===v.length-1&&u<v[i-1]?16:o.duong&&!i?-6:0),Y(u)-(o.duong?11:7),String(u).replace('.',',')+(o.pt?'%':''),'style="font-size:13px;font-weight:700"')).join('')+`<path d="M${l} ${t-8}V${F(Y(0))}H${W-10}" stroke="currentColor" stroke-width="1.5" fill="none"/>`;
-  s+=nhan.map((n,i)=>chu(o.lien?l+bw*(i+.5):X(i),Y(0)+17,String(n),'style="font-size:13px"')).join('')+(o.truc?chu(W/2+14,H-6,o.truc,'style="font-size:13px"'):'')+(o.dung?`<text x="4" y="11" fill="var(--muted)" font-size="12">${o.dung}</text>`:'');
+  else s+=v.map((u,i)=>{const w=o.lien?bw:bw*.55;return`<rect x="${F(X(i)-w/2)}" y="${F(Y(u))}" width="${F(w)}" height="${F(Y(mn)-Y(u))}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>`}).join('');
+  s+=v.map((u,i)=>chu(X(i)+(o.duong&&i&&i===v.length-1&&u<v[i-1]?16:o.duong&&!i?-6:0),Y(u)-(o.duong?11:7),String(u).replace('.',',')+(o.pt?'%':''),'style="font-size:13px;font-weight:700"')).join('')+`<path d="M${l} ${t-8}V${F(Y(mn))}H${W-10}" stroke="currentColor" stroke-width="1.5" fill="none"/>`;
+  s+=nhan.map((n,i)=>chu(o.lien?l+bw*(i+.5):X(i),Y(mn)+17,String(n),'style="font-size:13px"')).join('')+(o.truc?chu(W/2+14,H-6,o.truc,'style="font-size:13px"'):'')+(o.dung?`<text x="4" y="11" fill="var(--muted)" font-size="12">${o.dung}</text>`:'');
   return bao(W,H,ten,s);
 }
 /* biểu đồ hình quạt: muc [[tên, %]] */

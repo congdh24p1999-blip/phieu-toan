@@ -322,7 +322,7 @@ N8x('m8m-10-concept',3,'NB',[10],r=>{
   const FA=['Tổng các góc của một tứ giác bằng 180°.','Một tứ giác có thể có bốn góc nhọn.','Mỗi tứ giác có bốn đường chéo.','Tứ giác có ba góc vuông thì góc còn lại là góc nhọn.','Một tứ giác có thể có bốn góc tù.'];
   const t=r.chance(.6);
   return mkTxt(r,{stem:`Khẳng định nào sau đây ${t?'đúng':'sai'}?`,correct:r.pick(t?TR:FA),wrongs:r.shuffle(t?FA:TR),
-    sol:'Tổng các góc của tứ giác là 360°, nên tứ giác không thể có bốn góc nhọn (tổng nhỏ hơn 360°) hay bốn góc tù (tổng lớn hơn 360°); tứ giác có ba góc vuông thì góc còn lại cũng vuông. Mỗi tứ giác có hai đường chéo.',chk:()=>true});
+    sol:'Tổng các góc của tứ giác là 360°, nên tứ giác không thể có bốn góc nhọn (tổng nhỏ hơn 360°) hay bốn góc tù (tổng lớn hơn 360°); tứ giác có ba góc vuông thì góc còn lại cũng vuông. Mỗi tứ giác có hai đường chéo. Tứ giác lồi nằm về một phía của đường thẳng chứa bất kì cạnh nào.',chk:()=>true});
 });
 DS8x('ds8m-10-angles',3,'TH',[10],r=>{
   for(;;){const A=r.int(14,26)*5,B=r.int(10,26)*5,C=(360-A-B)/2;if(!Number.isInteger(C)||C<50||C>=180||C===90||A+C===180)continue;
@@ -356,7 +356,7 @@ N8x('m8m-11-sign',3,'NB',[11],r=>{
   const FA=['Hình thang có hai cạnh bên bằng nhau là hình thang cân.','Trong hình thang cân, hai đường chéo vuông góc với nhau.','Tứ giác có hai đường chéo bằng nhau là hình thang cân.','Hình thang cân có hai góc đối bằng nhau.'];
   const t=r.chance(.6);
   return mkTxt(r,{stem:`Khẳng định nào sau đây ${t?'đúng':'sai'}?`,correct:r.pick(t?TR:FA),wrongs:r.shuffle(t?FA:TR),
-    sol:'Hình thang cân có hai cạnh bên bằng nhau, hai đường chéo bằng nhau. Dấu hiệu: hình thang có hai góc kề một đáy bằng nhau hoặc hai đường chéo bằng nhau là hình thang cân. Hình thang có hai cạnh bên bằng nhau có thể là hình bình hành.',chk:()=>true});
+    sol:'Hình thang cân có hai cạnh bên bằng nhau, hai đường chéo bằng nhau. Dấu hiệu: hình thang có hai góc kề một đáy bằng nhau hoặc hai đường chéo bằng nhau là hình thang cân. Hình thang có hai cạnh bên bằng nhau có thể là hình bình hành. Hai góc đối của hình thang cân bù nhau. Tứ giác có hai đường chéo bằng nhau chưa chắc là hình thang.',chk:()=>true});
 });
 N8x('m8m-11-side',3,'TH',[11],r=>{
   for(;;){const a=r.int(3,12),b=a+2*r.int(1,6),c=r.int(3,15);if(2*c<=b-a)continue;const P=a+b+2*c;
@@ -467,7 +467,7 @@ DS8x('ds8m-18-table',5,'TH',[18],r=>{
 TLN8x('t8m-18-cont',5,'TH',[18],r=>{
   const xs=r.shuffle([...r.shuffle(D8.dt).slice(0,r.int(1,2)),...r.shuffle(D8.rr).slice(0,r.int(1,3)),...r.shuffle(D8.lt).slice(0,r.int(1,3))]),t=r.chance(.5),K=t?D8.lt:D8.rr,v=xs.filter(x=>K.includes(x)).length;
   return{kind:'tln',stem:`Cho các dữ liệu sau: ${xs.map((x,i)=>`(${i+1}) ${x.charAt(0).toLowerCase()+x.slice(1)}`).join('; ')}. Có bao nhiêu dữ liệu là số liệu ${t?'liên tục':'rời rạc'}?`,ans:v,unit:'',
-    sol:`Số liệu ${t?'liên tục (số đo, có thể nhận giá trị tuỳ ý trong một khoảng)':'rời rạc (không phải số liệu liên tục, thường là số đếm)'}: ${xs.filter(x=>K.includes(x)).map(x=>x.toLowerCase()).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
+    sol:`Số liệu ${t?'liên tục (số đo, có thể nhận giá trị tuỳ ý trong một khoảng)':'rời rạc (không phải số liệu liên tục, thường là số đếm)'}: ${xs.filter(x=>K.includes(x)).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
 });
 TLN8x('t8m-18-badcount',5,'TH',[18],r=>{
   const n=r.int(8,10),k=r.int(1,3),bad=r.shuffle([4,450,0,600,500,3]).slice(0,k),v=r.shuffle([...Array.from({length:n-k},()=>r.int(35,62)),...bad]);

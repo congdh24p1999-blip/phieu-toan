@@ -121,8 +121,8 @@ NCq('tln','t8n2-20-grow',8,1,5,'VD',[20],r=>{
 /* Bài 19: từ biểu đồ hình quạt suy ra tổng và từng phần */
 NCq('tln','t8n2-19-pie',8,1,5,'VD',[19],r=>{
   for(;;){const deg=r.pick([36,45,54,72,90,108,144]),n=r.int(3,20),N=n*360/deg,p2=r.pick([15,20,25,30,35]);if(!isInt(N)||!isInt(N*p2/100))continue;const m=N*p2/100;
-    return{kind:'tln',stem:`Kết quả khảo sát phương tiện đến trường của học sinh một lớp được biểu diễn bằng biểu đồ hình quạt tròn. Hình quạt "Đi bộ" có góc ở tâm ${deg}${DEG} ứng với ${n} học sinh; nhóm "Xe buýt" chiếm ${p2}%. Hỏi nhóm "Xe buýt" có bao nhiêu học sinh?`,ans:m,unit:'',
-      sol:`Số học sinh cả lớp: ${n}·${fr(360,deg)} = ${N}. Nhóm Xe buýt: ${p2}%·${N} = ${m}.`,chk:()=>m===N*p2/100&&N*deg/360===n}}
+    return{kind:'tln',stem:`Kết quả khảo sát phương tiện đến trường của học sinh một khối được biểu diễn bằng biểu đồ hình quạt tròn. Hình quạt "Đi bộ" có góc ở tâm ${deg}${DEG} ứng với ${n} học sinh; nhóm "Xe buýt" chiếm ${p2}%. Hỏi nhóm "Xe buýt" có bao nhiêu học sinh?`,ans:m,unit:'',
+      sol:`Số học sinh cả khối: ${n}·${fr(360,deg)} = ${N}. Nhóm Xe buýt: ${p2}%·${N} = ${m}.`,chk:()=>m===N*p2/100&&N*deg/360===n}}
 });
 /* Vận dụng cao: tổng hai bình phương có hạng tử xy */
 NCq('tln','t8n2-6-zero',8,1,2,'VDC',[6],r=>{

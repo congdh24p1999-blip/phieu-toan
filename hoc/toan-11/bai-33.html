@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
 .dau.bai{display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
 .khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
-.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 2px);height:calc(100dvh - var(--dau) - 2px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
 .ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
 .ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .ben ol a{display:block;padding:6px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
@@ -205,7 +205,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-32.html"><span>Bài trước</span>Bài 32. Các quy tắc tính đạo hàm</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 11</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":11,"bai":33,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":0,"g":"f″(x) = 6x."},{"d":2,"g":"y′ = −3 sin 3x, y″ = −9 cos 3x."},{"d":1,"g":"a(t) = 6t − 6, a(2) = 6."},{"d":2,"g":"−3² · 2 · cos 0 = −18."}],"dang":[["m11-9-d2","k11p-33-form","k11p-33-val","m11r-33-trig","t11-9-d2","t11p-33-ab","ds11-9-poly","ds11y-9-rat"],["m11-9-mean","m11-9-accel","t11-9-vel0","t11p-33-osc","ds11-9-motion"]],"tenDang":["Tính đạo hàm cấp hai","Vận tốc và gia tốc"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11-9-d2":["*"],"k11p-33-form":["*"],"k11p-33-val":["*"],"m11r-33-trig":["*"],"t11-9-d2":["*"],"t11p-33-ab":["*"],"m11-9-mean":["*"],"m11-9-accel":["*"],"t11-9-vel0":["*"],"t11p-33-osc":["*"]},"pi":["t11p-33-osc"]};
+<script>const HOC={"mon":"toan","lop":11,"bai":33,"kho":["../../mon/toan.js?v=4868bd1c","../../lop/11.js?v=d5ed0b31"],"hoi":[{"d":0,"g":"f″(x) = 6x."},{"d":2,"g":"y′ = −3 sin 3x, y″ = −9 cos 3x."},{"d":1,"g":"a(t) = 6t − 6, a(2) = 6."},{"d":2,"g":"−3² · 2 · cos 0 = −18."}],"dang":[["m11-9-d2","k11p-33-form","k11p-33-val","m11r-33-trig","t11-9-d2","t11p-33-ab","ds11-9-poly","ds11y-9-rat"],["m11-9-mean","m11-9-accel","t11-9-vel0","t11p-33-osc","ds11-9-motion"]],"tenDang":["Tính đạo hàm cấp hai","Vận tốc và gia tốc"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"m11-9-d2":["*"],"k11p-33-form":["*"],"k11p-33-val":["*"],"m11r-33-trig":["*"],"t11-9-d2":["*"],"t11p-33-ab":["*"],"m11-9-mean":["*"],"m11-9-accel":["*"],"t11-9-vel0":["*"],"t11p-33-osc":["*"]},"pi":["t11p-33-osc"]};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -229,11 +229,12 @@ function prettyMath(h){
 }
 /* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
    Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   '=>' là bước cuối ghi lại phương án đúng, cho dạng mà sol mới nêu công thức hay quy tắc.
    Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
-  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
+  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
 }
 function themCau(){}
 /* Trang bài học: câu hỏi nhanh, mô phỏng, luyện từng dạng, tự luyện chấm ngay.

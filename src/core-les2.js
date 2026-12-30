@@ -505,8 +505,8 @@ LX('ds',8,27,'ds8p-27-fn','TH',r=>{const a=r.nz(-4,4),b=r.int(-6,6),x1=r.nz(-3,3
     {t:`Điểm (${sg(x2)}; ${sg(f(x2))}) thuộc đồ thị của hàm số.`,f:`Điểm (${sg(x2)}; ${sg(f(x2)+m)}) thuộc đồ thị của hàm số.`,why:`${I('f')}(${sg(x2)}) = ${sg(f(x2))}.`},
     {t:`Khi ${I('x')} = ${sg(m)} thì ${I('y')} = ${sg(f(m))}.`,f:`Khi ${I('x')} = ${sg(m)} thì ${I('y')} = ${sg(a*m-b===f(m)?f(m)+2:a*m-b)}.`,why:`${I('y')} = ${sg(a)}·(${sg(m)}) ${b<0?MINUS:'+'} ${Math.abs(b)} = ${sg(f(m))}.`}],chk:()=>f(0)===b})});
 LX('tln',8,27,'t8p-27-param','TH',r=>{const a=r.nz(-5,5),c=r.int(-6,6),x0=r.nz(-4,4),y0=a*x0+c;
-  return{kind:'tln',stem:`Cho hàm số ${I('y')} = ${I('f')}(${I('x')}) = ${I('a')}${I('x')} ${c<0?MINUS:'+'} ${Math.abs(c)}. Biết ${I('f')}(${sg(x0)}) = ${sg(y0)}. Tìm ${I('a')}.`,ans:a,unit:'',
-    sol:`${I('a')}·(${sg(x0)}) ${c<0?MINUS:'+'} ${Math.abs(c)} = ${sg(y0)} nên ${I('a')}·(${sg(x0)}) = ${sg(y0-c)}, ${I('a')} = ${sg(a)}.`,chk:()=>a*x0+c===y0}});
+  return{kind:'tln',stem:`Cho hàm số ${I('y')} = ${I('f')}(${I('x')}) = ${I('a')}${I('x')}${c?` ${c<0?MINUS:'+'} ${Math.abs(c)}`:''}. Biết ${I('f')}(${sg(x0)}) = ${sg(y0)}. Tìm ${I('a')}.`,ans:a,unit:'',
+    sol:`${c?`${I('a')}·(${sg(x0)}) ${c<0?MINUS:'+'} ${Math.abs(c)} = ${sg(y0)} nên `:''}${I('a')}·(${sg(x0)}) = ${sg(y0-c)}, ${I('a')} = ${sg(a)}.`,chk:()=>a*x0+c===y0}});
 LX('tl',8,27,'tl8p-27-table','TH',r=>{const a=r.nz(-3,3),b=r.int(-4,4),f=x=>a*x+b,xs=[-2,-1,0,1,2],m=r.nz(-4,4),n=r.chance(.5)?f(m):f(m)+r.pick([-1,1]),on=n===f(m);
   return lxTL('Hàm số và đồ thị',[`Cho hàm số ${I('y')} = ${polyH([a,b])}. Lập bảng giá trị của hàm số với ${I('x')} ∈ {${xs.map(sg).join('; ')}}.`,`Điểm ${I('M')}(${sg(m)}; ${sg(n)}) có thuộc đồ thị của hàm số không? Vì sao?`],
     [[`Thay lần lượt các giá trị của ${I('x')}:`,xs.map(x=>`${I('x')} = ${sg(x)} thì ${I('y')} = ${sg(f(x))}`).join('; ')+'.'],[`Với ${I('x')} = ${sg(m)} thì ${I('y')} = ${sg(f(m))}.`,on?`Vậy ${I('M')} thuộc đồ thị.`:`${sg(f(m))} ≠ ${sg(n)} nên ${I('M')} không thuộc đồ thị.`]],()=>true)});

@@ -125,7 +125,7 @@ DS8x('ds8x-18-class',5,'NB',[18],r=>mkDS(r,{stem:'Xét tính đúng sai của c�
 TLN8x('t8x-18-count',5,'TH',[18],r=>{
   const xs=r.shuffle([...r.shuffle(D8.dt).slice(0,r.int(1,3)),...r.shuffle(D8.rr).slice(0,r.int(1,2)),...r.shuffle(D8.lt).slice(0,r.int(1,2))]),t=r.chance(.5),v=xs.filter(x=>t?D8.dt.includes(x):!D8.dt.includes(x)).length;
   return{kind:'tln',stem:`Cho các dữ liệu sau: ${xs.map((x,i)=>`(${i+1}) ${x.charAt(0).toLowerCase()+x.slice(1)}`).join('; ')}. Có bao nhiêu dữ liệu là dữ liệu ${t?'định tính':'định lượng'}?`,ans:v,unit:'',
-    sol:`Dữ liệu ${t?'định tính (không phải số)':'định lượng (là số)'}: ${xs.filter(x=>t?D8.dt.includes(x):!D8.dt.includes(x)).map(x=>x.toLowerCase()).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
+    sol:`Dữ liệu ${t?'định tính (không phải số)':'định lượng (là số)'}: ${xs.filter(x=>t?D8.dt.includes(x):!D8.dt.includes(x)).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')} – có ${v} dữ liệu.`,chk:()=>v>0};
 });
 N8x('m8x-18-valid',5,'TH',[18],r=>{
   for(;;){const n=r.int(30,45),xs=[r.int(8,18),r.int(8,18),r.int(5,14)],S=xs.reduce((a,b)=>a+b,0);if(S<=n||S>n+12)continue;

@@ -1,0 +1,43 @@
+/* Bài học: Toán 8, Bài 26. Giải bài toán bằng cách lập phương trình. Viết lại theo SGK Kết nối tri thức, tập 2 */
+const {bai}=require('./ki-hieu.js');
+module.exports=bai({
+  mon:'toan',lop:8,bai:26,ch:7,
+  moTa:'Các bước giải bài toán bằng cách lập phương trình: bài về tuổi, số, mua bán, phần trăm, chuyển động, năng suất; có câu tự luyện.',
+  mucTieu:['Chọn ẩn, đặt điều kiện cho ẩn.','Biểu diễn các đại lượng theo ẩn và lập phương trình.','Giải, đối chiếu điều kiện và trả lời đúng câu hỏi.'],
+  lyThuyet:[
+    {t:'Ba bước giải',
+     h:`<ol><li><b>Lập phương trình:</b> chọn ẩn và đặt điều kiện; viết các đại lượng khác theo ẩn; tìm câu “bằng”, “hơn”, “kém”, “tổng” để viết phương trình.</li><li><b>Giải phương trình.</b></li><li><b>Trả lời:</b> đối chiếu điều kiện, rồi trả lời đúng điều đề hỏi, kèm đơn vị.</li></ol>`,
+     saiHay:'Tìm được $x$ là dừng. Có khi đề hỏi đại lượng khác, ví dụ $x$ là vận tốc xe thứ nhất nhưng đề hỏi vận tốc xe thứ hai.',
+     hoi:{q:'Gọi $x$ là số học sinh nam. Điều kiện hợp lí là',o:['$x > 0$','$x$ là số nguyên dương','$x ≠ 0$','$x$ là số bất kì'],d:1,g:'Số học sinh phải là số nguyên dương.'}},
+    {t:'Biểu diễn đại lượng theo ẩn',
+     h:`<ul><li>Hơn $a$ đơn vị: $x + a$. Kém $a$: $x - a$. Gấp $k$ lần: $kx$.</li><li><b>Tuổi:</b> sau $n$ năm ai cũng thêm $n$ tuổi.</li><li><b>Phần trăm:</b> giảm 10% còn $0,9x$; tăng 10% thành $1,1x$.</li><li><b>Chuyển động:</b> quãng đường = vận tốc · thời gian.</li><li><b>Năng suất:</b> tổng sản phẩm = số sản phẩm mỗi ngày · số ngày.</li></ul>`,
+     saiHay:'“Sau 5 năm nữa” mà chỉ cộng 5 cho một người.',
+     hoi:{q:'Chiếc áo giá $x$ nghìn đồng được giảm 20%. Giá sau khi giảm là',o:['$x - 20$','$0,2x$','$1,2x$','$0,8x$'],d:3,g:'$x - 0,2x = 0,8x$.'}},
+    {t:'Hai xe đi ngược chiều và cùng chiều',
+     h:`<ul><li><b>Ngược chiều</b>, khởi hành cùng lúc: khi gặp nhau, tổng hai quãng đường bằng khoảng cách ban đầu: $(v_1 + v_2)*t = S$.</li><li><b>Cùng chiều</b>, đuổi kịp: hiệu hai quãng đường bằng khoảng cách ban đầu.</li><li><b>Đi rồi về</b> cùng một đường: quãng đường bằng nhau, tổng thời gian là $[S|v_1] + [S|v_2]$.</li></ul>`,
+     hoi:{q:'Hai xe cách nhau 180 km, đi ngược chiều với vận tốc 40 km/h và 50 km/h. Chúng gặp nhau sau',o:['2 giờ','18 giờ','3,6 giờ','1 giờ'],d:0,g:'180 : (40 + 50) = 2 (giờ).'}},
+  ],
+  nhoNhanh:[['Bước 1','Chọn ẩn, điều kiện, lập phương trình'],['Bước 2','Giải'],['Bước 3','Đối chiếu, trả lời đúng câu hỏi'],['Quãng đường','Vận tốc · thời gian'],['Giảm $p$%','Còn $(100 - p)$%']],
+  dang:[
+    {t:'Bài về tuổi, về số, mua bán',ids:['m8-7-wp','m8-7-wpans','t8-7-wp','m8n-26-model','t8n-26-age','t8n-26-num','m8n-26-percent','ds8-7-word'],
+     nhan:'Có “gấp mấy lần”, “hơn, kém”, “tổng”, “sau mấy năm nữa”, “giảm giá”.',
+     cach:['Gọi đại lượng cần tìm là $x$ (hoặc đại lượng nhỏ hơn cho gọn).','Viết đại lượng kia theo $x$.','Lập phương trình từ câu có quan hệ bằng nhau.'],
+     vd:{de:'Mẹ hơn con 28 tuổi. Sau 4 năm nữa tuổi mẹ gấp 3 lần tuổi con. Tính tuổi con hiện nay.',giai:['Gọi tuổi con hiện nay là $x$ ($x$ nguyên dương), tuổi mẹ là $x + 28$.','Sau 4 năm: $x + 32 = 3(x + 4)$.','$x + 32 = 3x + 12$, $2x = 20$, $x = 10$ (thoả mãn).','Con 10 tuổi.']},
+     sai:'Lập phương trình $x + 28 = 3x$, quên cộng 4 năm.'},
+    {t:'Bài về chuyển động',ids:['m8n-26-motion','ds8n-26-trip'],
+     nhan:'Có vận tốc, quãng đường, thời gian.',
+     cach:['Lập bảng ba cột: vận tốc, thời gian, quãng đường.','Gọi ẩn, điền theo ẩn.','Viết phương trình theo tổng quãng đường hoặc tổng, hiệu thời gian.'],
+     vd:{de:'Một người đi từ A đến B với vận tốc 40 km/h, về với vận tốc 30 km/h. Thời gian về nhiều hơn thời gian đi 1 giờ. Tính quãng đường AB.',giai:['Gọi quãng đường AB là $x$ km ($x > 0$).','Thời gian đi $[x|40]$ giờ, về $[x|30]$ giờ.','$[x|30] - [x|40] = 1$. Nhân với 120: $4x - 3x = 120$.','$x = 120$ (thoả mãn). AB dài 120 km.']},
+     sai:'Đảo dấu: lấy thời gian đi trừ thời gian về.'},
+    {t:'Bài về năng suất',ids:['t8n-26-work'],
+     nhan:'Có kế hoạch và thực tế, làm sớm mấy ngày, thêm bao nhiêu sản phẩm.',
+     cach:['Gọi số sản phẩm theo kế hoạch là $x$.','Số ngày = tổng sản phẩm : sản phẩm mỗi ngày.','Phương trình: ngày dự định − ngày thực tế = số ngày sớm.'],
+     vd:{de:'Theo kế hoạch mỗi ngày làm 40 sản phẩm. Thực tế mỗi ngày làm 50 sản phẩm nên xong sớm 2 ngày. Tính số sản phẩm theo kế hoạch.',giai:['Gọi số sản phẩm là $x$ ($x$ nguyên dương).','$[x|40] - [x|50] = 2$.','Nhân với 200: $5x - 4x = 400$, $x = 400$ (thoả mãn).','Kế hoạch là 400 sản phẩm.']},
+     sai:'Quên số sản phẩm làm thêm khi tính thời gian thực tế.'},
+  ],
+  giai:{
+    'm8-7-wp':['*'],'m8-7-wpans':['*'],'t8-7-wp':['*'],'m8n-26-model':['*'],'t8n-26-age':['*'],'t8n-26-num':['*'],'m8n-26-percent':['*'],'m8n-26-motion':['Hai xe đi ngược chiều: khi gặp nhau, tổng hai quãng đường bằng khoảng cách AB.','*'],
+    't8n-26-work':['*'],
+  },
+  tuLuyen:{so:8,nlc:3,ds:1,tln:4},
+});

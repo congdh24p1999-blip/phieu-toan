@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
 .dau.bai{display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
 .khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
-.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 2px);height:calc(100dvh - var(--dau) - 2px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
 .ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
 .ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .ben ol a{display:block;padding:6px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
@@ -220,7 +220,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-16.html"><span>Bài trước</span>Bài 16. Công thức tính góc trong không gian</a><a href="bai-18.html"><span>Bài tiếp theo</span>Bài 18. Xác suất có điều kiện</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 12</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":12,"bai":17,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/12.js?v=cbe04d3c"],"hoi":[{"d":3,"g":"Đổi dấu các số trong ngoặc, lấy căn vế phải."},{"d":0,"g":"Tâm (2; −1; 0), R² = 4 + 1 + 4 = 9."},{"d":2,"g":"Khoảng cách đúng bằng bán kính."},{"d":1,"g":"Cao độ chỉ phụ thuộc vĩ độ: sin 21°."}],"dang":[["k12-17-center","k12-17-gen","k12-17-which","t12-17-R"],["k12-17-write","k12k-17-tan","t12-17-tan","ds12k-17-ab"],["k12-17-pos","k12k-17-in","ds12-17-sph","ds12n5-17-ab"],["t12k-17-near","h12-17-dat"]],"tenDang":["Tìm tâm và bán kính","Viết phương trình mặt cầu","Điểm, mặt phẳng và mặt cầu","Vùng phủ sóng, khoảng cách trên Trái Đất"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k12-17-center":["*"],"k12-17-gen":["*"],"k12-17-which":["*"],"t12-17-R":["*"],"k12-17-write":["*"],"k12k-17-tan":["*"],"t12-17-tan":["*"],"k12-17-pos":["*"],"k12k-17-in":["*"],"t12k-17-near":["*"]},"rieng":true};
+<script>const HOC={"mon":"toan","lop":12,"bai":17,"kho":["../../mon/toan.js?v=4868bd1c","../../lop/12.js?v=cbe04d3c"],"hoi":[{"d":3,"g":"Đổi dấu các số trong ngoặc, lấy căn vế phải."},{"d":0,"g":"Tâm (2; −1; 0), R² = 4 + 1 + 4 = 9."},{"d":2,"g":"Khoảng cách đúng bằng bán kính."},{"d":1,"g":"Cao độ chỉ phụ thuộc vĩ độ: sin 21°."}],"dang":[["k12-17-center","k12-17-gen","k12-17-which","t12-17-R"],["k12-17-write","k12k-17-tan","t12-17-tan","ds12k-17-ab"],["k12-17-pos","k12k-17-in","ds12-17-sph","ds12n5-17-ab"],["t12k-17-near","h12-17-dat"]],"tenDang":["Tìm tâm và bán kính","Viết phương trình mặt cầu","Điểm, mặt phẳng và mặt cầu","Vùng phủ sóng, khoảng cách trên Trái Đất"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k12-17-center":["*"],"k12-17-gen":["*"],"k12-17-which":["*"],"t12-17-R":["*"],"k12-17-write":["*"],"k12k-17-tan":["*"],"t12-17-tan":["*"],"k12-17-pos":["*"],"k12k-17-in":["*"],"t12k-17-near":["*"]},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -244,11 +244,12 @@ function prettyMath(h){
 }
 /* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
    Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   '=>' là bước cuối ghi lại phương án đúng, cho dạng mà sol mới nêu công thức hay quy tắc.
    Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
-  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
+  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
 }
 function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 12: bù dạng SGK có mà ngân hàng chưa có câu chấm máy, và lời giải có số liệu cho vài dạng của ngân hàng.
    Không đăng kí vào ngân hàng chung (core.js) để đề, phiếu theo mã cũ không đổi. Chạy sau khi tải mon/toan.js, lop/12.js.

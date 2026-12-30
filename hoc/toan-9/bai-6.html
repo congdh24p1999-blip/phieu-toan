@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
 .dau.bai{display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
 .khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
-.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 1px);height:calc(100dvh - var(--dau) - 1px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 2px);height:calc(100dvh - var(--dau) - 2px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
 .ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
 .ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .ben ol a{display:block;padding:6px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
@@ -219,7 +219,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-5.html"><span>Bài trước</span>Bài 5. Bất đẳng thức và tính chất</a><a href="bai-7.html"><span>Bài tiếp theo</span>Bài 7. Căn bậc hai và căn thức bậc hai</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 9</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":9,"bai":6,"kho":["../../mon/toan.js?v=39e73ac7","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":2,"g":"4 − 3\u003ci>x\u003c/i> = −3\u003ci>x\u003c/i> + 4, hệ số \u003ci>a\u003c/i> = −3 khác 0."},{"d":1,"g":"−5\u003ci>x\u003c/i> \u003c 10, chia cho −5 thì đổi chiều: \u003ci>x\u003c/i> > −2."},{"d":1,"g":"−1 nhân 4 được −4, \u003cspan class=\"fr\">\u003cspan>\u003ci>x\u003c/i>\u003c/span>\u003cspan>2\u003c/span>\u003c/span> nhân 4 được 2\u003ci>x\u003c/i>. Số 4 dương nên giữ chiều."},{"d":2,"g":"45\u003ci>x\u003c/i> ≥ 200 nên \u003ci>x\u003c/i> ≥ 4,44… Số xe là số tự nhiên nên cần ít nhất 5 xe."}],"dang":[["k9-6-which","k9o-6-issol"],["k9-6-solve","k9o-6-solset","t9o-6-bound","ds9-6-ineq"],["k9-6-int","t9o-6-maxint","t9-6-int","t9-5-cmp","n9-v-intineq","h9-6-dua"],["k9-6-real","t9-6-real","t9-v-debt","ds9-v-plan"]],"tenDang":["Nhận ra bất phương trình, kiểm tra nghiệm","Giải bất phương trình","Tìm nghiệm nguyên","Bài toán thực tế"],"tu":{"so":8,"nlc":3,"ds":1,"tln":4},"giai":{"k9-6-which":["*"],"k9o-6-issol":["*"],"k9-6-solve":["*"],"k9o-6-solset":["*"],"t9o-6-bound":["*"],"k9-6-int":["*"],"t9o-6-maxint":["*"],"t9-6-int":["*"],"t9-5-cmp":["*"],"n9-v-intineq":["*"],"k9-6-real":["*"],"t9-6-real":["*"],"t9-v-debt":["*"]},"rieng":true};
+<script>const HOC={"mon":"toan","lop":9,"bai":6,"kho":["../../mon/toan.js?v=4868bd1c","../../lop/9.js?v=c2eeba39"],"hoi":[{"d":2,"g":"4 − 3\u003ci>x\u003c/i> = −3\u003ci>x\u003c/i> + 4, hệ số \u003ci>a\u003c/i> = −3 khác 0."},{"d":1,"g":"−5\u003ci>x\u003c/i> \u003c 10, chia cho −5 thì đổi chiều: \u003ci>x\u003c/i> > −2."},{"d":1,"g":"−1 nhân 4 được −4, \u003cspan class=\"fr\">\u003cspan>\u003ci>x\u003c/i>\u003c/span>\u003cspan>2\u003c/span>\u003c/span> nhân 4 được 2\u003ci>x\u003c/i>. Số 4 dương nên giữ chiều."},{"d":2,"g":"45\u003ci>x\u003c/i> ≥ 200 nên \u003ci>x\u003c/i> ≥ 4,44… Số xe là số tự nhiên nên cần ít nhất 5 xe."}],"dang":[["k9-6-which","k9o-6-issol"],["k9-6-solve","k9o-6-solset","t9o-6-bound","ds9-6-ineq"],["k9-6-int","t9o-6-maxint","t9-6-int","t9-5-cmp","n9-v-intineq","h9-6-dua"],["k9-6-real","t9-6-real","t9-v-debt","ds9-v-plan"]],"tenDang":["Nhận ra bất phương trình, kiểm tra nghiệm","Giải bất phương trình","Tìm nghiệm nguyên","Bài toán thực tế"],"tu":{"so":8,"nlc":3,"ds":1,"tln":4},"giai":{"k9-6-which":["*"],"k9o-6-issol":["*"],"k9-6-solve":["*"],"k9o-6-solset":["*"],"t9o-6-bound":["*"],"k9-6-int":["*"],"t9o-6-maxint":["*"],"t9-6-int":["*"],"t9-5-cmp":["*"],"n9-v-intineq":["*"],"k9-6-real":["*"],"t9-6-real":["*"],"t9-v-debt":["*"]},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -243,11 +243,12 @@ function prettyMath(h){
 }
 /* Lời giải từng bước cho dạng chưa có `giai` trong ngân hàng: bài học khai trong mục giai {mã dạng: các bước}.
    Một bước là câu chữ nói cách làm; '*' là chỗ chèn lời giải của ngân hàng (sol), tách mỗi câu một bước.
+   '=>' là bước cuối ghi lại phương án đúng, cho dạng mà sol mới nêu công thức hay quy tắc.
    Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
-  return G.flatMap(b=>b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
+  return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts[q.ans]}.`.replace(/\.\.$/,'.'):b==='*'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')):b);
 }
 function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 9: bù những dạng SGK và đề vào 10 có mà ngân hàng chưa có câu chấm máy.
    Không đăng kí vào ngân hàng chung (core.js) để đề, phiếu theo mã cũ không đổi. Chạy sau khi tải mon/toan.js, lop/9.js.

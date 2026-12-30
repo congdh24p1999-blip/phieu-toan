@@ -11,7 +11,7 @@ let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_proce
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
 vm.runInThisContext(rd('core.js')+';globalThis.__h={T,LESSON_TITLES,wsLessons,WS_CH_NAMES,ROM10:typeof ROM10!=="undefined"?ROM10:null};');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
-for(const l of [9,10,11,12])vm.runInThisContext(cauRieng('toan',l));
+for(const l of [8,9,10,11,12])vm.runInThisContext(cauRieng('toan',l));
 const {T,LESSON_TITLES,wsLessons,WS_CH_NAMES}=globalThis.__h,ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
@@ -46,6 +46,15 @@ SIM.giao=`<p class="dan">Parabol <i>y</i> = <i>x</i><sup>2</sup> đứng yên, e
 <div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">Làm lại từ đầu</button></div></div></div>`;
 /* mô phỏng hai thanh kéo dùng khung chung sim-chung.js: [lời dẫn, tên hình, nhãn A, [min,max,step], nhãn X, [min,max,step], chữ nút] */
 const KEO={
+  pythagore:['Đổi hai cạnh góc vuông. Số trong mỗi hình vuông là diện tích của nó, so tổng hai hình nhỏ với hình lớn.','Ba hình vuông dựng trên ba cạnh của tam giác vuông','Cạnh góc vuông thứ nhất','2,8,1','Cạnh góc vuông thứ hai','2,8,1','Làm lại từ đầu'],
+  phoicanh:['Kéo tỉ số để phóng to hoặc thu nhỏ ngôi nhà từ tâm O. Dời tâm O xem hình mới nằm ở đâu.','Ngôi nhà và hình đồng dạng phối cảnh với tâm O','Tỉ số','0.25,2.5,0.25','Vị trí tâm O','0,10,1','Làm lại từ đầu'],
+  khaichop:['Kéo “Gập lại” để gấp hình khai triển thành hình chóp tứ giác đều. Trung đoạn giữ nguyên 10 cm.','Hình khai triển và hình chóp tứ giác đều','Cạnh đáy','4,16,2','Gập lại','0,100,5','Làm lại từ đầu'],
+  hesogoc:['Đổi hệ số góc <i>a</i> và số <i>b</i> của đường thẳng <i>y</i> = <i>ax</i> + <i>b</i>. So với đường thẳng d: <i>y</i> = 2<i>x</i> + 1 vẽ nét đứt.','Đường thẳng y = ax + b và đường thẳng d: y = 2x + 1','Hệ số góc <i>a</i>','-3,3,0.5','Số <i>b</i>','-3,3,1','Làm lại từ đầu'],
+  thucnghiem:['Hộp có 10 viên bi. Mỗi lần lấy một viên, ghi màu rồi trả lại. Tăng số lần lấy, xem xác suất thực nghiệm thay đổi ra sao.','Xác suất thực nghiệm lấy được bi đỏ theo số lần lấy','Số lần lấy','10,1000,10','Số bi đỏ','1,9,1','Lấy lại từ đầu'],
+  thales:['M chạy trên cạnh AB, đường thẳng qua M song song với BC cắt AC tại N. Đổi độ dài AM rồi dời đỉnh A.','Tam giác ABC với MN song song BC','Đoạn AM','1,9,1','Vị trí đỉnh A','0,9,1','Làm lại từ đầu'],
+  phangiac:['AD là đường phân giác của tam giác ABC, BC = 10 cm. Đổi AB và AC, so tỉ số DB : DC với AB : AC.','Tam giác ABC có đường phân giác AD','Cạnh AB','4,12,1','Cạnh AC','4,16,1','Làm lại từ đầu'],
+  tugiacdb:['Hình bình hành ABCD có AB = 6 cm. Đổi góc A và cạnh AD, xem lúc nào nó thành hình chữ nhật, hình thoi, hình vuông.','Hình bình hành ABCD với hai đường chéo','Góc A','40,140,10','Cạnh AD','3,9,1','Làm lại từ đầu'],
+  binhphuong:['Hình vuông lớn có cạnh <i>a</i> + <i>b</i>. Đổi <i>a</i> và <i>b</i>, xem diện tích chia thành những phần nào.','Hình vuông cạnh a + b chia thành bốn phần','Số <i>a</i>','1,9,1','Số <i>b</i>','1,9,1','Làm lại từ đầu'],
   hethang:['Mỗi phương trình bậc nhất hai ẩn là một đường thẳng. d₁ đứng yên, em đổi hai hệ số của d₂: <i>y</i> = <i>ax</i> + <i>b</i> rồi xem hệ có mấy nghiệm.','Hai đường thẳng d₁ và d₂ trên mặt phẳng toạ độ','Hệ số <i>a</i>','-3,3,0.5','Hệ số <i>b</i>','-4,5,0.5','Làm lại từ đầu'],
   tiso:['Tam giác ABC vuông tại A. Đổi góc B, đổi cạnh huyền rồi xem tỉ số nào thay đổi, tỉ số nào giữ nguyên.','Tam giác ABC vuông tại A với góc B thay đổi','Góc B','10,75,5','Cạnh huyền BC','4,10,1','Làm lại từ đầu'],
   quat:['Đổi số đo cung và bán kính, xem độ dài cung và diện tích hình quạt thay đổi thế nào.','Hình quạt tròn tâm O','Số đo cung','10,360,10','Bán kính R','2,10,1','Làm lại từ đầu'],
@@ -154,7 +163,7 @@ ${DEM}</body></html>
 const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>\n`;
 /* trang mục lục: bài nào có trang thì có link và tiến độ, bài chưa soạn ghi rõ, vẫn luyện được ở Tự luyện */
 const MUC_LUC=XEM?'index.html':'./';
-const HK1={'toan-9':5,'toan-10':5,'toan-11':5,'toan-12':3};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
+const HK1={'toan-8':5,'toan-9':5,'toan-10':5,'toan-11':5,'toan-12':3};   /* chương cuối của học kì I: mục lục có đủ hai kì thì chia hai nhóm, chương gập lại cho gọn */
 function mucLuc(mon,lop){
   const K=`${mon}-${lop}`,co=new Set(CO[K]),L=wsLessons(lop).filter(l=>l.n<100),chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${ROM[coCh[0]]} đến ${ROM[coCh[coCh.length-1]]}`:`chương ${ROM[coCh[0]]}`,het=co.size===L.length,h1=HK1[K],hai=h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;
