@@ -171,8 +171,9 @@ ul.plain li{max-width:66ch}
 .dexem i{font-style:italic}
 .dexem sup{font-size:.7em;line-height:0}
 .dexem sub{font-size:.7em;line-height:0}
-.dexem .rt{white-space:nowrap}
-.dexem .rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.dexem .rt{white-space:nowrap;-webkit-text-fill-color:transparent}
+.dexem .rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
+.dexem .rt>.ov::before{content:"";position:absolute;box-sizing:border-box;width:0;left:-.6em;top:calc(-1*max(1px,.065em));bottom:.04em;border-left:.8em solid currentColor;clip-path:polygon(0 65%,19% 53%,40% 82%,70% 0,100% 0,100% .06em,77% .06em,43% 100%,35% 100%,13% 61%,2.5% 68%)}
 .dexem .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .dexem .lm>small{font-size:.68em;margin-top:1px}
 .dexem .cs{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
@@ -218,7 +219,7 @@ ul.plain li{max-width:66ch}
 .dexem .hw.hn{--hr:9deg}
 .dexem .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.95em}
 .dexem .fr.ng{margin-left:.25em}
-.dexem .ol{text-decoration:overline}
+.dexem .ol{display:inline-block;line-height:1;border-top:max(1px,.065em) solid currentColor}
 .dexem .ig{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin:0 1px}
 .dexem .ig>.is{font-size:2.1em;line-height:.9;font-style:normal;font-weight:300;display:inline-block;margin-right:1px}
 .dexem .ig>.ib{display:inline-flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-height:3em;font-size:.7em;line-height:1;margin:0 3px 0 1px;padding:0 0 1px}
@@ -377,7 +378,7 @@ button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
         <div class="q" id="cau-15"><div class="qs"><b>Câu 15.</b> Tỉ lệ người mắc một bệnh trong cộng đồng là 5%. Một xét nghiệm cho kết quả dương tính với xác suất 0,98 nếu người đó mắc bệnh, và cho kết quả âm tính với xác suất 0,95 nếu người đó không mắc bệnh. Chọn ngẫu nhiên một người để xét nghiệm. Gọi <i>A</i>: “Người đó mắc bệnh”, <i>B</i>: “Xét nghiệm dương tính”. Xét tính đúng sai của các khẳng định sau:</div><ol class="ys"><li><b>a)</b> <i>P</i>(<span class="ol"><i>A</i></span>) = 0,05.</li><li><b>b)</b> <i>P</i>(<i>B</i> | <span class="ol"><i>A</i></span>) = 0,95.</li><li><b>c)</b> <i>P</i>(<i>B</i>) = 0,049.</li><li><b>d)</b> Xác suất người đó mắc bệnh khi xét nghiệm dương tính xấp xỉ 0,51.</li></ol>
           <details class="giai"><summary>Đáp án, lời giải câu 15</summary><div><div class="why small"><b>a) Sai.</b> P(<span class="ol"><i>A</i></span>) = 1 − 0,05.</div><div class="why small"><b>b) Sai.</b> Không mắc bệnh thì âm tính với xác suất 0,95 nên dương tính với xác suất 0,05.</div><div class="why small"><b>c) Sai.</b> P(B) = 0,05·0,98 + 0,95·0,05 = 0,0965.</div><div class="why small"><b>d) Đúng.</b> P(A | B) = <span class="fr"><span>0,05·0,98</span><span>0,0965</span></span> ≈ 0,51.</div></div></details></div>
         <div class="q" id="cau-16"><div class="qs"><b>Câu 16.</b> Trong không gian <i>Oxyz</i>, một đơn vị dài trên mỗi trục ứng với 10 mét trên thực tế. Một mục tiêu cần bảo vệ đặt tại gốc toạ độ <i>O</i>; vành đai bảo vệ là đường tròn tâm <i>O</i>, bán kính 4 đơn vị, nằm trong mặt phẳng (<i>Oxy</i>). Một máy bay không người lái (coi như một điểm) bay theo đường thẳng từ <i>M</i>(−14; −2; 8) đến <i>N</i>(2; −14; 8). Khoảng cách từ máy bay đến vành đai là độ dài ngắn nhất của các đoạn thẳng nối máy bay với một điểm trên vành đai. Xét tính đúng sai của các khẳng định sau:</div><ol class="ys"><li><b>a)</b> <span class="vc"><i>MN</i></span> = (−16; 12; 0).</li><li><b>b)</b> Đường thẳng <i>MN</i> có phương trình tham số <i>x</i> = −14 + 4<i>t</i>, <i>y</i> = −2 − 3<i>t</i>, <i>z</i> = 8 (<i>t</i> ∈ ℝ).</li><li><b>c)</b> Trong quá trình bay từ <i>M</i> đến <i>N</i>, khoảng cách ngắn nhất từ máy bay đến vành đai là 100 mét.</li><li><b>d)</b> Khoảng cách đó ngắn nhất khi máy bay ở vị trí (−6; −8; 8).</li></ol>
-          <details class="giai"><summary>Đáp án, lời giải câu 16</summary><div><div class="why small"><b>a) Sai.</b> <span class="vc"><i>MN</i></span> = (x<sub>N</sub> − x<sub>M</sub>; y<sub>N</sub> − y<sub>M</sub>; z<sub>N</sub> − z<sub>M</sub>).</div><div class="why small"><b>b) Đúng.</b> MN có vectơ chỉ phương (4; −3; 0) cùng phương <span class="vc"><i>MN</i></span>, mọi điểm có cao độ z = 8.</div><div class="why small"><b>c) Đúng.</b> Hình chiếu của máy bay xuống (Oxy) chạy trên đường thẳng cách O nhỏ nhất 10 (tại (−6; −8; 0)); khoảng cách tới đường tròn nhỏ nhất là 10 − 4 = 6, nên khoảng cách nhỏ nhất là √(6² + 8²) = 10 đơn vị = 100 m.</div><div class="why small"><b>d) Đúng.</b> Điểm trên MN có hình chiếu gần O nhất là (−6; −8; 8).</div></div></details></div>
+          <details class="giai"><summary>Đáp án, lời giải câu 16</summary><div><div class="why small"><b>a) Sai.</b> <span class="vc"><i>MN</i></span> = (x<sub>N</sub> − x<sub>M</sub>; y<sub>N</sub> − y<sub>M</sub>; z<sub>N</sub> − z<sub>M</sub>).</div><div class="why small"><b>b) Đúng.</b> MN có vectơ chỉ phương (4; −3; 0) cùng phương <span class="vc"><i>MN</i></span>, mọi điểm có cao độ z = 8.</div><div class="why small"><b>c) Đúng.</b> Hình chiếu của máy bay xuống (Oxy) chạy trên đường thẳng cách O nhỏ nhất 10 (tại (−6; −8; 0)); khoảng cách tới đường tròn nhỏ nhất là 10 − 4 = 6, nên khoảng cách nhỏ nhất là <span class="rt">√<span class="ov">6² + 8²</span></span> = 10 đơn vị = 100 m.</div><div class="why small"><b>d) Đúng.</b> Điểm trên MN có hình chiếu gần O nhất là (−6; −8; 8).</div></div></details></div>
         <h3 class="part">PHẦN III. Câu trắc nghiệm trả lời ngắn. (3 điểm)<small>Thí sinh trả lời từ câu 17 đến câu 22. Chỉ ghi kết quả, không cần trình bày lời giải.</small></h3>
         <div class="q" id="cau-17"><div class="qs"><b>Câu 17.</b> Đồ thị hàm số <i>y</i> = 2<i>x</i><sup>3</sup> − 12<i>x</i><sup>2</sup> + 20<i>x</i> − 7 có tâm đối xứng là điểm <i>I</i>(<i>a</i>; <i>b</i>). Tính <i>a</i> + <i>b</i>.</div>
           <details class="giai"><summary>Đáp án, lời giải câu 17</summary><div><p class="da"><b>Đáp án: 3</b></p><div class="why small">y′ = 6x² − 24x + 20; y″ = 12x − 24 = 0 ⟺ x = 2; y(2) = 1. Tâm đối xứng I(2; 1), a + b = 3.</div></div></details></div>
@@ -444,7 +445,7 @@ button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
       <p class="note">Sách gồm bìa, cách dùng, mục lục, 15 đề, đáp án và lời giải chi tiết, bảng đáp án nhanh 15 đề và bảng theo dõi điểm. File nén có đề và đáp án của từng đề, bản PDF và Word (thầy cô sửa, trộn, in cho lớp).</p>
     </details>
 
-    <p class="stamp">Cập nhật: 30/12/2026</p>
+    <p class="stamp">Cập nhật: 31/12/2026</p>
   </main>
 <!--SITEFOOT-->
 <footer class="sitefoot">

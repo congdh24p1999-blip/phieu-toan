@@ -5,7 +5,7 @@ module.exports=bai(24,{
   mucTieu:['Giải thích được tính khử mạnh và xu hướng biến đổi trong nhóm IA.','Nhận biết được ion bằng màu ngọn lửa.','Nêu được tính chất, ứng dụng, sản xuất các hợp chất của sodium.','Giải được bài toán kim loại kiềm với nước, muối carbonate.'],
   lyThuyet:[
     {t:'Đơn chất nhóm IA',
-     h:'<p>Li, Na, K, Rb, Cs: cấu hình ngoài cùng $ns^{1}$, số oxi hoá +1. Mềm, nhẹ, nhiệt độ nóng chảy <b>thấp</b> và giảm dần từ Li đến Cs.</p><p>Tính khử mạnh, tăng từ Li đến Cs: 2Na + 2H2O -> 2NaOH + H2. Bảo quản: ngâm trong <b>dầu hoả</b>.</p>',
+     h:'<p>Li, Na, K, Rb, Cs: cấu hình ngoài cùng ns^{1}, số oxi hoá +1. Mềm, nhẹ, nhiệt độ nóng chảy <b>thấp</b> và giảm dần từ Li đến Cs.</p><p>Tính khử mạnh, tăng từ Li đến Cs: 2Na + 2H2O -> 2NaOH + H2. Bảo quản: ngâm trong <b>dầu hoả</b>.</p>',
      hoi:{q:'Từ Li đến K, mức độ phản ứng với nước',o:['giảm dần','tăng dần','không đổi','lúc tăng lúc giảm'],d:1,g:'Bán kính tăng nên dễ nhường electron hơn.'}},
     {t:'Màu ngọn lửa',
      h:'<table class="nho"><tr><th scope="row">Li^+</th><td>đỏ tía</td></tr><tr><th scope="row">Na^+</th><td>vàng</td></tr><tr><th scope="row">K^+</th><td>tím nhạt</td></tr></table>',

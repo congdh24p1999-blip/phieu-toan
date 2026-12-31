@@ -464,7 +464,7 @@ TLN11n('t11p-18-expr',6,'TH',[18],r=>{
   const a=r.pick([2,3,4,5]),k=r.pick([2,3]),b=r.pick([8,27,64,125]),cb=Math.round(Math.cbrt(b)),m=r.pick([2,4]),c=r.pick([16,81,625]),qr=Math.round(c**.25),e=r.pick([1,3]),s=r.pick([1,-1]);
   const ans=a**k+s*cb**2-qr**e;
   return{kind:'tln',stem:`Tính giá trị của biểu thức ${I('A')} = (${fr(1,a)})${sup(MINUS+k)} ${s>0?'+':MINUS} ${b}${sup(fr(2,3))} ${MINUS} ${c}${sup(fr(e,4))}.`,ans,unit:'',
-    sol:`(${fr(1,a)})${sup('−'+k)} = ${a}${sup(k)} = ${a**k}; ${b}${sup('2/3')} = (${rt(b).replace('√','∛')})² = ${cb}² = ${cb*cb}; ${c}${sup(e+'/4')} = ${qr}${sup(e)} = ${qr**e}. Vậy A = ${a**k} ${s>0?'+':'−'} ${cb*cb} − ${qr**e} = ${sg(ans)}.`,
+    sol:`(${fr(1,a)})${sup('−'+k)} = ${a}${sup(k)} = ${a**k}; ${b}${sup('2/3')} = (<span class="cb">${sup(3)}${rt(b)}</span>)² = ${cb}² = ${cb*cb}; ${c}${sup(e+'/4')} = ${qr}${sup(e)} = ${qr**e}. Vậy A = ${a**k} ${s>0?'+':'−'} ${cb*cb} − ${qr**e} = ${sg(ans)}.`,
     chk:()=>near(Math.pow(1/a,-k)+s*Math.pow(b,2/3)-Math.pow(c,e/4),ans,1e-9)};
 });
 N11n('k11p-18-sci',6,'NB',[18],r=>{
@@ -477,7 +477,7 @@ N11n('k11p-18-sci',6,'NB',[18],r=>{
 });
 N11n('k11p-18-root',6,'NB',[18],r=>{
   const C=r.pick([[3,-64,-4],[3,-27,-3],[3,-125,-5],[5,-32,-2],[3,-8,-2],[4,16,2],[4,81,3],[5,243,3],[3,216,6]]);
-  const [n,a,v]=C,rad=`<span class="rt">${n===3?'∛':n===4?'∜':sup(n)+'√'}<span class="ov">${sg(a)}</span></span>`;
+  const [n,a,v]=C,rad=`<span class="cb">${sup(n)}${rt(sg(a))}</span>`;
   return mkNum(r,{stem:`Giá trị của ${rad} bằng`,correct:v,ok:()=>true,cands:[-v,a/n,v*v,v+1,v-1],sol:`(${sg(v)})${sup(n)} = ${sg(a)} nên ${rad} = ${sg(v)}.`,chk:()=>v**n===a});
 });
 TLN11n('t11p-18-period',6,'VD',[18],r=>{

@@ -230,7 +230,12 @@ body[data-view=quiz] .qzfoot{display:block}
 .sheet i{font-style:italic}
 .sheet sup{font-size:.7em;line-height:0}
 .sheet sub{font-size:.7em;line-height:0}
-.rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+/* dấu căn: vẽ một nét liền, móc và gạch ngang dính nhau, tự cao theo biểu thức (phân số, luỹ thừa). Chữ √ vẫn nằm trong trang (chép, đọc máy, xuất Word) nhưng để trong suốt.
+   Vẽ bằng viền chứ không bằng nền, vì trình duyệt bỏ nền khi in. */
+.rt{white-space:nowrap;-webkit-text-fill-color:transparent}
+.rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
+.rt>.ov::before{content:"";position:absolute;box-sizing:border-box;width:0;left:-.6em;top:calc(-1*max(1px,.065em));bottom:.04em;border-left:.8em solid currentColor;clip-path:polygon(0 65%,19% 53%,40% 82%,70% 0,100% 0,100% .06em,77% .06em,43% 100%,35% 100%,13% 61%,2.5% 68%)}
+.cb{margin-left:.08em}.cb>sup{position:relative;z-index:1;font-size:.55em;line-height:0;vertical-align:.62em;margin-right:-.5em}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
 .cs{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
@@ -294,7 +299,7 @@ body[data-view=quiz] .qzfoot{display:block}
 .hw.hn{--hr:9deg}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.95em}
 .fr.ng{margin-left:.25em}
-.ol{text-decoration:overline}
+.ol{display:inline-block;line-height:1;border-top:max(1px,.065em) solid currentColor}
 .ig{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin:0 1px}
 .ig>.is{font-size:2.1em;line-height:.9;font-style:normal;font-weight:300;display:inline-block;margin-right:1px}
 .ig>.ib{display:inline-flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-height:3em;font-size:.7em;line-height:1;margin:0 3px 0 1px;padding:0 0 1px}
@@ -843,8 +848,8 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
   <div id="qz" class="qz" hidden></div>
   <footer class="qzfoot noprint"><span class="chi-toan"><a href="./?tuluyen=1">Tự luyện</a> · </span><a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
 <script>
-const MON_V={chung:"64e5bafa",toan:"4868bd1c",ly:"1aab43ae",hoa:"0ddee2e4",sinh:"8e38112b",khtn:"f686990a"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"5d9757b7",7:"474f24cd",8:"6bddf4f3",9:"c2eeba39",10:"0a20c09a",11:"d5ed0b31",12:"cbe04d3c",tn:"a4686645"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((r,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?r():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},r=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),r(t)||(t=+n("xdt-tuluyen").g),r(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,r(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,r(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
+const MON_V={chung:"3f99cb88",toan:"4868bd1c",ly:"1aab43ae",hoa:"1662ec3d",sinh:"25ebbdb3",khtn:"9857d6c0"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"5d9757b7",7:"474f24cd",8:"6bddf4f3",9:"c2eeba39",10:"72b02b0f",11:"1d352646",12:"cbe04d3c",tn:"bda613dc"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((c,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?c():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},c=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),c(t)||(t=+n("xdt-tuluyen").g),c(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,c(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,c(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
 </script>
-<script src="mon/chung.js?v=64e5bafa"></script>
+<script src="mon/chung.js?v=3f99cb88"></script>
 </body>
 </html>

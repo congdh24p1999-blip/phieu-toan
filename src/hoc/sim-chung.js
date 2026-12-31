@@ -4,7 +4,9 @@ const moPhong=c=>{
   const $=s=>document.querySelector(s),S=$('#sim'),tl=v=>v;let a=c.a,x=c.x,dung=false;const xong=new Set();
   S.dataset.dap=JSON.stringify(c.dap);
   S.innerHTML='<style>#sim .l{stroke:var(--line);stroke-width:1.2;fill:none}#sim .t{stroke:var(--muted);stroke-width:1.8;fill:none}#sim .c{stroke:var(--accent);stroke-width:3;fill:none}#sim .d{stroke:var(--ok);stroke-width:3;fill:none}#sim .p{stroke:var(--pen);stroke-width:3;fill:none}#sim text{fill:var(--muted);font-size:13px}#sim .n{fill:var(--ink);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--surface);stroke-width:5px}</style><g id="simV"></g>';
-  const ve=()=>{if(c.chan)[a,x]=c.chan(a,x);const k=c.ve(a,x);$('#simV').innerHTML=k.svg;$('#simT').innerHTML=prettyMath(k.chu);$('#simA').value=a;$('#simX').value=x;$('#oA').textContent=(c.oa||tl)(a);$('#oX').textContent=(c.ox||tl)(x);
+  /* chữ ló ra ngoài mép hình (điểm, mũi tên chạy tới sát mép) thì dời vào cho đọc được; chữ nằm hẳn ngoài khung là cố ý, để yên */
+  const kep=()=>{const v=S.viewBox.baseVal,ep=(a,d,L)=>a<1&&a>-26&&a+d>-12?1-a:a+d>L-1&&a+d<L+26&&a<L+12?L-1-a-d:0;S.querySelectorAll('#simV text:not([transform])').forEach(t=>{const b=t.getBBox();if(!b.width)return;const x=ep(b.x,b.width,v.width),y=ep(b.y,b.height,v.height);if(x||y)t.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)})};
+  const ve=()=>{if(c.chan)[a,x]=c.chan(a,x);const k=c.ve(a,x);$('#simV').innerHTML=k.svg;kep();$('#simT').innerHTML=prettyMath(k.chu);$('#simA').value=a;$('#simX').value=x;$('#oA').textContent=(c.oa||tl)(a);$('#oX').textContent=(c.ox||tl)(x);
     if(dung)c.tt.forEach((t,i)=>{if(t[1](a,x))xong.add(i)});
     $('#simTT').innerHTML=prettyMath(c.tt.map((t,i)=>`<li class="${xong.has(i)?'ok':''}">${t[0]}${xong.has(i)?' Đã làm được.':''}</li>`).join(''));
     if(xong.size===c.tt.length)dispatchEvent(new CustomEvent('sim-dat'))};

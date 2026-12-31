@@ -205,9 +205,30 @@ function keyHTML(base,vs,bp){
 }
 
 /* Kí hiệu toán học theo sách giáo khoa: góc viết có dấu mũ (Â, ABC với mũ rộng), song song ∥. */
+/* Căn viết liền trong chữ (√(a² + b²), √12, √x, ∛V…) đổi sang dấu căn có gạch ngang phủ hết biểu thức; bỏ qua hình SVG và thuộc tính của thẻ.
+   Chỉ đổi lúc hiện ra trang nên ngân hàng câu hỏi và các bài kiểm tra vẫn đọc chữ như cũ. */
+function veCan(h){
+  if(!/[√∛∜]/.test(h))return h;
+  const the=(s,i)=>s.indexOf('>',i)+1;
+  /* vị trí ngay sau dấu đóng ngoặc (hoặc thẻ đóng) khớp với chỗ mở tại i; −1 nếu không khớp hay thẻ bên trong chưa đóng */
+  const dong=(s,i,mo)=>{let n=0,t=0;for(;i<s.length;){
+    if(s[i]==='<'){const j=the(s,i);if(!j)return -1;if(s[i+1]==='/')t--;else if(!/^<(?:br|img)/.test(s.slice(i,i+4)))t++;i=j;if(t<0)return -1;if(!mo&&!t)return i;continue}
+    if(mo){if(s[i]==='(')n++;else if(s[i]===')'&&!--n)return t?-1:i+1}i++}return -1};
+  const can=(k,x)=>k==='√'?`<span class="rt">√<span class="ov">${x}</span></span>`:`<span class="cb"><sup>${k==='∛'?3:4}</sup><span class="rt">√<span class="ov">${x}</span></span></span>`;
+  const doi=s=>{let o='',i=0;while(i<s.length){
+    if(s[i]==='<'){const j=/^<svg/.test(s.slice(i,i+4))?s.indexOf('</svg>',i)+6:the(s,i);if(j<=i)return o+s.slice(i);o+=s.slice(i,j);i=j;continue}
+    if(!'√∛∜'.includes(s[i])||s.startsWith('<span class="ov"',i+1)){o+=s[i++];continue}
+    const k=s[i],r=s.slice(i+1);let j=-1,x='';
+    if(r[0]==='('){j=dong(r,0,true);x=r.slice(1,j-1)}
+    else if(/^<span class="(?:fr|ol|vc)/.test(r)){j=dong(r,0);x=r.slice(0,j)}
+    else{const m=r.match(/^(?:\d+(?:[.,]\d+)*(?:(?:&nbsp;|\u00a0| )\d{3}(?!\d))*|(?:<i>[^<]{1,3}<\/i>|[A-ZΔ]{1,3}|(?![fgh]\()[a-zα-ω](?![a-zà-ỹ]))(?:<sub>[^<]*<\/sub>|[₀-₉′])*(?:[²³]|<sup>\d<\/sup>)?)/);if(m){j=m[0].length;x=m[0]}}
+    if(j<0){o+=s[i++];continue}
+    o+=can(k,doi(x));i+=1+j}return o};
+  return doi(h);
+}
 function prettyMath(h){
   const hat=x=>{const t=x.replace(/<[^>]+>/g,'');return `<span class="hw ${t.length>1?'hn':'h1'}"><i>${t}</i></span>`;};
-  return h
+  return veCan(h)
     .replace(/∠\s*(<i>[^<]*<\/i>|[A-Za-z]{1,3})/g,(m,x)=>hat(x))
     .replace(/(\s)\/\/(\s)/g,'$1∥$2')
     /* dấu trừ đứng ngay trước phân số: tách ra một chút cho dễ nhìn */

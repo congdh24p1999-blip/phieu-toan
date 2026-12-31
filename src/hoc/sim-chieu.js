@@ -2,9 +2,9 @@
 {
 moPhong({a:60,x:0,dap:[[60,45],[0,0],[90,30]],oa:v=>v+'°',ox:v=>(v<0?'−'+-v:v)+'°',
   ve(n,h){/* hình vuông cạnh 2, cạnh AB nằm ngang; mặt phẳng nghiêng góc n quanh AB; tia chiếu lệch góc h so với phương thẳng đứng, theo phương AB */
-    const N=n*Math.PI/180,k=Math.tan(h*Math.PI/180),z0=2.3,A=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[u,(v+1)*Math.cos(N)-1,z0+(v+1)*Math.sin(N)]),B=A.map(([x,y,z])=>[x+z*k*.6,y,0]);
+    const N=n*Math.PI/180,k=Math.tan(h*Math.PI/180),z0=2.3,A=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[u,(v+1)*Math.cos(N)-1,z0+(v+1)*Math.sin(N)]),B=A.map(([x,y,z])=>[x+z*k*.5,y,0]);
     const P=([x,y,z])=>[150+x*48+y*20,340-y*26-z*62],d=L=>'M'+L.map(p=>P(p).map(t=>t.toFixed(1)).join(' ')).join('L')+'Z',te=['A','B','C','D'],m=L=>[0,1,2].map(i=>(L[0][i]+L[2][i])/2),mA=m(A),mB=m(B),thang=n===90&&h===0;
-    const q=(p,s,mau,dx,dy)=>{const [x,y]=P(p);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${mau}"/><text class="n" style="font-size:14px" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle">${s}</text>`};
+    const q=(p,s,mau,dx,dy)=>{const [x,y]=P(p);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${mau}"/><text class="n" style="font-size:14px" x="${Math.max(9,Math.min(340,x+dx)).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="middle">${s}</text>`};
     return{svg:`<path d="M10 420L70 292H342L290 420Z" fill="var(--accent-soft)" stroke="var(--line)"/><text x="30" y="414" font-style="italic">(P)</text>${A.map((p,i)=>`<path class="l" d="M${P(p).join(' ')}L${P(B[i]).join(' ')}" stroke-dasharray="5 4"/>`).join('')}<path class="l" d="M${P(mA).join(' ')}L${P(mB).join(' ')}" stroke-dasharray="2 4"/>
 <path d="${d(A)}" fill="var(--accent-soft)" class="c" style="fill:var(--accent-soft)"/><path class="l" d="M${P(A[0]).join(' ')}L${P(A[2]).join(' ')}M${P(A[1]).join(' ')}L${P(A[3]).join(' ')}"/><path class="d" d="${d(B)}"/><path class="l" d="M${P(B[0]).join(' ')}L${P(B[2]).join(' ')}M${P(B[1]).join(' ')}L${P(B[3]).join(' ')}"/>
 ${A.map((p,i)=>q(p,te[i],'var(--accent)',i%3?11:-11,i<2?16:-6)).join('')}${B.map((p,i)=>q(p,te[i]+'′','var(--ok)',i%3?14:-14,i<2?17:-5)).join('')}${q(mA,'O','var(--pen)',0,-9)}${q(mB,'O′','var(--pen)',0,-9)}`,

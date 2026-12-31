@@ -14,11 +14,13 @@ const {kho,chuan,lopKho}=require('./hoc-kho.js');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
-const DUNG=[ham('online.js','qzNum'),ham('ui.js','optClass'),ham('ui.js','prettyMath')].join('\n');
+const DUNG=[ham('online.js','qzNum'),ham('ui.js','optClass'),ham('ui.js','veCan'),ham('ui.js','prettyMath')].join('\n');
+/* căn viết liền (√12, √(a² + b²)) trong phần chữ của trang: đổi sang dấu căn có gạch ngang, bỏ qua <head>, <style>, <script> */
+const VE=vm.runInThisContext('('+ham('ui.js','veCan')+')'),canTrang=s=>s.split(/(<head>[\s\S]*?<\/head>|<script[\s\S]*?<\/script>)/).map((p,i)=>i%2?p:VE(p)).join('');
 /* góc viết như trong đề: ∠ABC thành ABC có dấu mũ */
-const gocMu=(()=>{const f=vm.runInThisContext('('+ham('ui.js','prettyMath')+')');return h=>h.replace(/∠\s*(<i>[^<]*<\/i>|[A-Z]{1,3})/g,m=>f(m))})();
+const gocMu=(()=>{const f=vm.runInThisContext('(()=>{'+ham('ui.js','veCan')+ham('ui.js','prettyMath')+'return prettyMath})()');return h=>VE(h).replace(/∠\s*(<i>[^<]*<\/i>|[A-Z]{1,3})/g,m=>f(m))})();
 const HEAD=rd('head.html'),MAU=HEAD.match(/:root \{[\s\S]*?\n\}\n:root\[data-theme="dark"\] \{[\s\S]*?\n\}/)[0],
-  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|hz|cs|ss|lm|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
+  KH=HEAD.split('\n').filter(l=>/^\.(hw|fr|ol|ig|vc|rt|cb|hz|cs|ss|lm|figure)\b/.test(l)).join('\n').replace('border-bottom:1px solid #000','border-bottom:1px solid currentColor');
 const PHONG=HEAD.match(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/)[0];
 const BASE=rd('sitegen.py').match(/^BASE = '([^']+)'/m)[1];
 const V=f=>'?v='+crypto.createHash('sha1').update(fs.readFileSync(path.join(GOC,f))).digest('hex').slice(0,8);
@@ -226,6 +228,6 @@ for(const f of F){const B=chuan(require(path.join(SRC,'hoc',f))),K=`${B.mon}-${B
 const ghi=(K,ten,h)=>{const ra=XEM?path.join(XEM,ten):path.join(GOC,'hoc',K,ten);fs.mkdirSync(path.dirname(ra),{recursive:true});fs.writeFileSync(ra,h);console.log('bài học',path.relative(GOC,ra),Math.round(h.length/1024)+' KB')};
 /* môn khác Toán: ngân hàng rút gọn của lớp nằm cạnh các bài (hoc/<môn>-<lớp>/kho.js), ghi trước để lấy số phiên bản */
 for(const K in CO){const [m,l]=K.split('-');if(m!=='toan')ghi(K,'kho.js',lopKho(m,+l))}
-for(const B of Object.values(BAI)){ghi(`${B.mon}-${B.lop}`,`bai-${B.bai}.html`,lienTrang(dung(B)));
+for(const B of Object.values(BAI)){ghi(`${B.mon}-${B.lop}`,`bai-${B.bai}.html`,lienTrang(canTrang(dung(B))));
   if(XEM&&B.mon==='toan')for(const k of [`mon/${B.mon}.js`,`lop/${B.lop}.js`]){fs.mkdirSync(path.join(XEM,path.dirname(k)),{recursive:true});fs.copyFileSync(path.join(GOC,k),path.join(XEM,k))}}
 for(const K in CO){const [m,l]=K.split('-');ghi(K,'index.html',mucLuc(m,+l))}

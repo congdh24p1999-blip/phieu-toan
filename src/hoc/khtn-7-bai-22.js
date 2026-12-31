@@ -5,7 +5,7 @@ module.exports=bai(22,{
   mucTieu:['Viết được phương trình tổng quát của quang hợp dạng chữ.','Nêu được đặc điểm của lá phù hợp với quang hợp.','Giải thích được vai trò của quang hợp.'],
   lyThuyet:[
     {t:'Quang hợp là gì?',
-     h:'<p>Cây dùng năng lượng ánh sáng, được <b>diệp lục</b> trong lục lạp hấp thụ, để tổng hợp chất hữu cơ từ nước và carbon dioxide, đồng thời thải oxygen.</p>'+giua('Nước + Carbon dioxide ->{ánh sáng, diệp lục} Glucose + Oxygen')+'<p>Nhiều phân tử glucose liên kết thành <b>tinh bột</b>, chất dự trữ của cây.</p>',
+     h:'<p>Cây dùng năng lượng ánh sáng, được <b>diệp lục</b> trong lục lạp hấp thụ, để tổng hợp chất hữu cơ từ nước và carbon dioxide, đồng thời thải oxygen.</p>'+giua('Nước + Carbon dioxide -> Glucose + Oxygen')+'<p style="text-align:center;margin-top:0">(điều kiện: ánh sáng, diệp lục)</p>'+'<p>Nhiều phân tử glucose liên kết thành <b>tinh bột</b>, chất dự trữ của cây.</p>',
      hoi:{q:'Sản phẩm của quang hợp là',o:['nước và carbon dioxide','glucose và carbon dioxide','glucose và oxygen','oxygen và nước'],d:2,g:'Chất hữu cơ và khí oxygen.'}},
     {t:'Lá phù hợp với quang hợp',
      h:y([['Phiến lá mỏng, rộng','thu nhận nhiều ánh sáng'],['Lục lạp chứa diệp lục','hấp thụ năng lượng ánh sáng'],['Khí khổng ở biểu bì','cho carbon dioxide vào, oxygen và hơi nước ra'],['Gân lá','đưa nước đến lá, đưa chất hữu cơ đi nơi khác']])+'<p>Xương rồng có lá biến thành gai nên thân màu xanh quang hợp thay lá.</p>',

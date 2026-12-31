@@ -360,8 +360,8 @@ TLN10i('t10j-25-surd','VD',[25],r=>{
 DS10i('ds10j-25-cmp','TH',[25],r=>{
   const a=r.int(1,3),b=r.int(1,4),n=r.pick([4,5]),co=binTerm(a,b,n),i=r.int(1,n-2),j=i+1,mx=co.indexOf(Math.max(...co));if(co.filter(v=>v===co[mx]).length>1)return null;
   return mkDS(r,{stem:`Cho khai triển (${a===1?'':a}${I('x')} + ${b})${sup(n)} = ${I('a')}${sub(0)} + ${I('a')}${sub(1)}${I('x')} + … + ${I('a')}${sub(n)}${I('x')}${sup(n)}. Xét tính đúng sai của các khẳng định sau:`,items:[
-    {t:`${I('a')}${sub(n)} = ${co[n]}.`,f:`${I('a')}${sub(n)} = ${co[n]+1}.`,why:`a_${n} = ${a}${sup(n)} = ${co[n]}.`},
-    {t:`${I('a')}${sub(i)} = ${co[i]}.`,f:`${I('a')}${sub(i)} = ${nC10(n,i)}.`.replace(String(nC10(n,i))+'.',String(nC10(n,i)===co[i]?co[i]+2:nC10(n,i))+'.'),why:`a_${i} = ${CH(n,i)}·${a}${sup(i)}·${b}${sup(n-i)} = ${co[i]}.`},
+    {t:`${I('a')}${sub(n)} = ${co[n]}.`,f:`${I('a')}${sub(n)} = ${co[n]+1}.`,why:`a${sub(n)} = ${a}${sup(n)} = ${co[n]}.`},
+    {t:`${I('a')}${sub(i)} = ${co[i]}.`,f:`${I('a')}${sub(i)} = ${nC10(n,i)}.`.replace(String(nC10(n,i))+'.',String(nC10(n,i)===co[i]?co[i]+2:nC10(n,i))+'.'),why:`a${sub(i)} = ${CH(n,i)}·${a}${sup(i)}·${b}${sup(n-i)} = ${co[i]}.`},
     {t:`${I('a')}${sub(0)} + ${I('a')}${sub(1)} + … + ${I('a')}${sub(n)} = ${(a+b)**n}.`,f:`${I('a')}${sub(0)} + ${I('a')}${sub(1)} + … + ${I('a')}${sub(n)} = ${(a+b)**n+1}.`,why:`Thay x = 1: (${a} + ${b})${sup(n)} = ${(a+b)**n}.`},
     {t:`Hệ số lớn nhất trong khai triển là ${I('a')}${sub(mx)}.`,f:`Hệ số lớn nhất trong khai triển là ${I('a')}${sub(mx===n?0:n)}.`,why:`Các hệ số: ${co.join('; ')}.`}],chk:()=>co.filter(v=>v===co[mx]).length===1&&co[i]!==co[j]+0.5});
 });

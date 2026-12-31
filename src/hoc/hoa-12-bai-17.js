@@ -12,7 +12,7 @@ module.exports=bai(17,{
      h:'<p>Viết các cặp theo {Eo} tăng dần. Kim loại ở cặp trước khử được ion ở cặp sau.</p>'+giua('E°(pin) = {Eo}(cathode) − {Eo}(anode) > 0')+'<p>Khi điện phân, ở cathode ion có {Eo} lớn bị khử trước.</p>',
      hoi:{q:'Dung dịch có Zn^2+, Cu^2+, Ag^+. Ion bị khử đầu tiên ở cathode là',o:['Zn^2+','Cu^2+','cả ba cùng lúc','Ag^+'],d:3,g:'Ag^+ có tính oxi hoá mạnh nhất.'}},
     {t:'Công thức Faraday',
-     h:giua('m = [MIt|nF], F = 96 500 C/mol')+'<p>Bảo toàn electron: số mol electron ở cathode bằng ở anode.</p>',
+     h:giua('$m = [MIt|nF]$, $F$ = 96 500 C/mol')+'<p>Bảo toàn electron: số mol electron ở cathode bằng ở anode.</p>',
      hoi:{q:'Cùng một điện lượng, khối lượng Ag thu được so với Cu gấp',o:['1 lần','2 lần','3,375 lần','0,5 lần'],d:2,g:'108 : 1 so với 64 : 2.'}},
   ],
   nhoNhanh:[['Anode','Sự oxi hoá'],['Cathode','Sự khử'],['Pin: cực âm','Anode'],['Điện phân: cực âm','Cathode'],['n(e)','It : 96 500'],['1 mol O2','4 mol electron']],

@@ -67,7 +67,7 @@
     {
      "n": 12,
      "de": "<div class=\"qs\"><b>Câu 12.</b> Quay tam giác <i>ABC</i> vuông tại <i>A</i> có <i>AB</i> = 12 cm, <i>AC</i> = 9 cm một vòng quanh cạnh <i>AB</i> cố định, ta được một hình nón. Bán kính đáy, chiều cao và độ dài đường sinh của hình nón đó lần lượt là</div><div class=\"opts c2\"><div><b>A.</b> 15 cm; 12 cm; 9 cm</div><div><b>B.</b> 9 cm; 12 cm; 15 cm</div><div><b>C.</b> 12 cm; 9 cm; 15 cm</div><div><b>D.</b> 9 cm; 15 cm; 12 cm</div></div>",
-     "giai": "<p class=\"da\"><b>Đáp án B:</b> 9 cm; 12 cm; 15 cm</p><div class=\"why small\">Cạnh AB nằm trên trục nên h = AB = 12 cm; AC quét thành đáy nên r = AC = 9 cm; đường sinh l = BC = √(12² + 9²) = 15 cm.</div>"
+     "giai": "<p class=\"da\"><b>Đáp án B:</b> 9 cm; 12 cm; 15 cm</p><div class=\"why small\">Cạnh AB nằm trên trục nên h = AB = 12 cm; AC quét thành đáy nên r = AC = 9 cm; đường sinh l = BC = <span class=\"rt\">√<span class=\"ov\">12² + 9²</span></span> = 15 cm.</div>"
     }
    ]
   },

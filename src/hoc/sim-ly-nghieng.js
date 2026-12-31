@@ -1,6 +1,6 @@
 /* Vật 1 kg trên mặt phẳng nghiêng */
 moPhong({a:20,x:.3,dap:[[30,0],[30,.6],[10,.2]],oa:v=>v+'°',ox:v=>simSo(v),
-  ve(g,mu){const r=g*Math.PI/180,s=10*Math.sin(r),c=10*Math.cos(r),tr=s>mu*c+1e-9,f=tr?mu*c:s,a=s-f,X=34,Y=242,W=g>45?125:270-(g>30?70:0),H=W*Math.tan(r),k=8.6,[cx0,sy0]=simD(g),D=W/Math.cos(r)*.55,px=X+D*cx0,py=Y+D*sy0,u=(t,n)=>[px+t*cx0+n*sy0,py+t*sy0-n*cx0],q=[u(-20,0),u(20,0),u(20,26),u(-20,26)].map(p=>p.map(z=>z.toFixed(1)).join(' ')).join('L'),[tx,ty]=u(0,13);
+  ve(g,mu){const r=g*Math.PI/180,s=10*Math.sin(r),c=10*Math.cos(r),tr=s>mu*c+1e-9,f=tr?mu*c:s,a=s-f,X=34,Y=242,W=g>45?125:270-(g>30?70:0),H=W*Math.tan(r),k=7.8,[cx0,sy0]=simD(g),D=W/Math.cos(r)*.55,px=X+D*cx0,py=Y+D*sy0,u=(t,n)=>[px+t*cx0+n*sy0,py+t*sy0-n*cx0],q=[u(-20,0),u(20,0),u(20,26),u(-20,26)].map(p=>p.map(z=>z.toFixed(1)).join(' ')).join('L'),[tx,ty]=u(0,13);
     return{svg:`<path class="t" d="M${X} ${Y}H${X+W}V${(Y-H).toFixed(1)}Z"/><path d="M${q}Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>`+(g?`<path class="t" d="${simCung(X,Y,34,0,g)}"/><text x="${X+42}" y="${Y-6}">${g}°</text>`:'')
         +lM(tx,ty,10*k,-90,'muted','P',12)+lM(tx,ty,c*k,90+g,'ok','N',12)+lM(tx,ty,s*k,180+g,'accent')+lM(tx,ty+0,f*k,g,'pen')+`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="4" fill="var(--ink)"/>`
         +lD(340,`Kéo xuống dốc: 10 · sin${g}° ${xx(s)} ${simSo(s)} N`,'accent',14)+lD(364,`Ma sát tối đa: ${simSo(mu)} · 10 · cos${g}° ${xx(mu*c)} ${simSo(mu*c)} N`,'pen',14)+lD(394,tr?`TRƯỢT với a ${xx(a)} ${simSo(a)} m/s²`:'ĐỨNG YÊN',tr?'accent':'ok',17),

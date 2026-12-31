@@ -171,8 +171,9 @@ ul.plain li{max-width:66ch}
 .dexem i{font-style:italic}
 .dexem sup{font-size:.7em;line-height:0}
 .dexem sub{font-size:.7em;line-height:0}
-.dexem .rt{white-space:nowrap}
-.dexem .rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+.dexem .rt{white-space:nowrap;-webkit-text-fill-color:transparent}
+.dexem .rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
+.dexem .rt>.ov::before{content:"";position:absolute;box-sizing:border-box;width:0;left:-.6em;top:calc(-1*max(1px,.065em));bottom:.04em;border-left:.8em solid currentColor;clip-path:polygon(0 65%,19% 53%,40% 82%,70% 0,100% 0,100% .06em,77% .06em,43% 100%,35% 100%,13% 61%,2.5% 68%)}
 .dexem .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .dexem .lm>small{font-size:.68em;margin-top:1px}
 .dexem .cs{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
@@ -218,7 +219,7 @@ ul.plain li{max-width:66ch}
 .dexem .hw.hn{--hr:9deg}
 .dexem .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.95em}
 .dexem .fr.ng{margin-left:.25em}
-.dexem .ol{text-decoration:overline}
+.dexem .ol{display:inline-block;line-height:1;border-top:max(1px,.065em) solid currentColor}
 .dexem .ig{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin:0 1px}
 .dexem .ig>.is{font-size:2.1em;line-height:.9;font-style:normal;font-weight:300;display:inline-block;margin-right:1px}
 .dexem .ig>.ib{display:inline-flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-height:3em;font-size:.7em;line-height:1;margin:0 3px 0 1px;padding:0 0 1px}
@@ -329,7 +330,7 @@ button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
         <div class="q" id="cau-11"><div class="qs"><b>Câu 11.</b> Cắt một hình cầu bán kính 9 cm bởi một mặt phẳng đi qua tâm. Diện tích của mặt cắt là</div><div class="opts c4"><div><b>A.</b> 324π cm²</div><div><b>B.</b> 81π cm²</div><div><b>C.</b> 162π cm²</div><div><b>D.</b> 18π cm²</div></div>
           <details class="giai"><summary>Đáp án, lời giải câu 11</summary><div><p class="da"><b>Đáp án B:</b> 81π cm²</p><div class="why small">Mặt cắt đi qua tâm là hình tròn có bán kính bằng bán kính hình cầu, R = 9 cm. Diện tích: πR² = 81π (cm²).</div></div></details></div>
         <div class="q" id="cau-12"><div class="qs"><b>Câu 12.</b> Quay tam giác <i>ABC</i> vuông tại <i>A</i> có <i>AB</i> = 12 cm, <i>AC</i> = 9 cm một vòng quanh cạnh <i>AB</i> cố định, ta được một hình nón. Bán kính đáy, chiều cao và độ dài đường sinh của hình nón đó lần lượt là</div><div class="opts c2"><div><b>A.</b> 15 cm; 12 cm; 9 cm</div><div><b>B.</b> 9 cm; 12 cm; 15 cm</div><div><b>C.</b> 12 cm; 9 cm; 15 cm</div><div><b>D.</b> 9 cm; 15 cm; 12 cm</div></div>
-          <details class="giai"><summary>Đáp án, lời giải câu 12</summary><div><p class="da"><b>Đáp án B:</b> 9 cm; 12 cm; 15 cm</p><div class="why small">Cạnh AB nằm trên trục nên h = AB = 12 cm; AC quét thành đáy nên r = AC = 9 cm; đường sinh l = BC = √(12² + 9²) = 15 cm.</div></div></details></div>
+          <details class="giai"><summary>Đáp án, lời giải câu 12</summary><div><p class="da"><b>Đáp án B:</b> 9 cm; 12 cm; 15 cm</p><div class="why small">Cạnh AB nằm trên trục nên h = AB = 12 cm; AC quét thành đáy nên r = AC = 9 cm; đường sinh l = BC = <span class="rt">√<span class="ov">12² + 9²</span></span> = 15 cm.</div></div></details></div>
         <h3 class="part">PHẦN II. Câu trắc nghiệm đúng sai. (2 điểm)<small>Thí sinh trả lời từ câu 13 đến câu 14. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</small></h3>
         <div class="q" id="cau-13"><div class="qs"><b>Câu 13.</b> Cho hàm số <i>y</i> = 2<i>x</i><sup>2</sup>. Xét tính đúng sai của các khẳng định sau:</div><ol class="ys"><li><b>a)</b> Đồ thị hàm số đi qua điểm (−1; 2).</li><li><b>b)</b> Đồ thị hàm số nhận trục <i>Ox</i> làm trục đối xứng.</li><li><b>c)</b> Đồ thị hàm số nằm phía trên trục hoành.</li><li><b>d)</b> Giá trị của hàm số tại <i>x</i> = 2 và tại <i>x</i> = −2 bằng nhau.</li></ol>
           <details class="giai"><summary>Đáp án, lời giải câu 13</summary><div><div class="why small"><b>a) Đúng.</b> Với x = −1 thì y = 2.</div><div class="why small"><b>b) Sai.</b> Đồ thị hàm số y = ax² là parabol nhận Oy làm trục đối xứng.</div><div class="why small"><b>c) Đúng.</b> a = 2 &gt; 0.</div><div class="why small"><b>d) Đúng.</b> a·2² = a·(−2)² = 8.</div></div></details></div>
@@ -397,7 +398,7 @@ button.btnlink{font:600 1rem var(--font-body);cursor:pointer}
       <nav class="toc" aria-label="Đề học kì II lớp khác"><a href="de-thi-hoc-ki-2-toan-1.html">Lớp 1</a><a href="de-thi-hoc-ki-2-toan-2.html">Lớp 2</a><a href="de-thi-hoc-ki-2-toan-3.html">Lớp 3</a><a href="de-thi-hoc-ki-2-toan-4.html">Lớp 4</a><a href="de-thi-hoc-ki-2-toan-5.html">Lớp 5</a><a href="de-thi-hoc-ki-2-toan-6.html">Lớp 6</a><a href="de-thi-hoc-ki-2-toan-7.html">Lớp 7</a><a href="de-thi-hoc-ki-2-toan-8.html">Lớp 8</a><a href="de-thi-hoc-ki-2-toan-10.html">Lớp 10</a><a href="de-thi-hoc-ki-2-toan-11.html">Lớp 11</a><a href="de-thi-hoc-ki-2-toan-12.html">Lớp 12</a></nav>
     </section>
 
-    <p class="stamp">Cập nhật: 27/12/2026</p>
+    <p class="stamp">Cập nhật: 31/12/2026</p>
   </main>
 <!--SITEFOOT-->
 <footer class="sitefoot">
