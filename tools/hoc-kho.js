@@ -55,7 +55,8 @@ function chuan(B){
     /* Hoá học, Sinh học: các dạng cùng gốc (câu lí thuyết d, s, ds; phân loại k, t; bài toán t) đi chung một mã ngắn; gợi ý giải chỉ gắn vào câu không phải lí thuyết */
   if(B.mon!=='ly')moHoa=(s0,g)=>{const s=s0.replace('!',''),id=/^[a-z]\d+-/.test(s)?s:P+s,L=LOAI.flatMap(k=>Object.keys(T[k]).filter(x=>T[k][x].grp===id)),lt=new Set(co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[]);return L.length?[...new Set(g||s!==s0?L.filter(x=>!lt.has(x)):L)]:[id]};
   B.dang.forEach(d=>{d.ids=d.ids.flatMap(s=>mo(s))});
-  const G={};for(const s in B.giai||{}){const g=B.giai[s],v=typeof g==='string'?[g,'**']:g;for(const id of mo(s,1))G[id]=v}
+  const G={};for(const s in B.giai||{}){const g=B.giai[s],v=typeof g!=='string'?g:g.endsWith(' =>')?[g.slice(0,-3),'**','=>']:[g,'**'];   /* chuỗi kết thúc bằng ' =>': thêm bước ghi đáp án (câu đếm, câu đổi ra nghìn) */
+    for(const id of mo(s,1))G[id]=v}
   B.giai=G;B.tuLuyen=B.tuLuyen||{so:8,nlc:4,ds:1,tln:3};B.daChuan=true;
   return B;
 }

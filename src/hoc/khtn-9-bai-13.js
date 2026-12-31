@@ -36,5 +36,5 @@ module.exports=bai(13,{
      vd:{de:'Điều hoà 800 W dùng 6 giờ mỗi ngày, 30 ngày, giá 2 000 đồng/kWh. Tính tiền.',giai:['0,8 · 6 · 30 = 144 kWh.','144 · 2 000 = 288 000 đồng.']},
      sai:'Nhân thẳng số oát với số giờ rồi gọi là kWh, thiếu bước chia 1 000.'},
   ],
-  giai:{P:'Công suất bằng hiệu điện thế nhân cường độ dòng điện.',I:'Đúng định mức nên chia công suất cho hiệu điện thế.',Rd:'Hoạt động bình thường nên dùng số ghi trên thiết bị.',Wj:'Đổi phút ra giây rồi thay vào $W = U*I*t$.',kwh:'Đổi công suất ra kW, thời gian ra giờ.',tien:'Tính số kWh trước.',doi:'Nhân với 3,6 · 10⁶ J.',Pdm:'Điện trở không đổi nên công suất tỉ lệ với $U^2$.'},
+  giai:{P:'Công suất bằng hiệu điện thế nhân cường độ dòng điện.',I:'Đúng định mức nên chia công suất cho hiệu điện thế.',Rd:'Hoạt động bình thường nên dùng số ghi trên thiết bị.',Wj:'Đổi phút ra giây rồi thay vào $W = U*I*t$.',kwh:'Đổi công suất ra kW, thời gian ra giờ.',tien:'Tính số kWh trước. =>',doi:'Nhân với 3,6 · 10⁶ J.',Pdm:'Điện trở không đổi nên công suất tỉ lệ với $U^2$.'},
 },9);

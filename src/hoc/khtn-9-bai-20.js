@@ -28,5 +28,5 @@ module.exports=bai(20,{
      vd:{de:'Từ 20 tấn quặng chứa 80% Fe2O3, hiệu suất 90%. Tính khối lượng sắt.',giai:['Fe2O3: 20 · 0,8 = 16 tấn.','160 tấn Fe2O3 cho 112 tấn Fe nên 16 tấn cho 11,2 tấn.','Thực tế: 11,2 · 0,9 = 10,08 tấn.']},
      sai:'Chia cho hiệu suất khi tính <b>sản phẩm</b>. Chỉ chia khi tính lượng nguyên liệu cần dùng.'},
   ],
-  giai:{dpnc:'Chọn kim loại đứng từ Al trở về trước.',lahk:'Hợp kim phải có kim loại cơ bản.',fe:'1 mol Fe2O3 cho 2 mol Fe.',co:'Đọc hệ số của CO trong phương trình.',nhom:'Dùng tỉ lệ 102 phần Al2O3 cho 54 phần Al rồi nhân hiệu suất.',gang:'Tính lượng Fe2O3 trong quặng trước.',zn:'Bảo toàn nguyên tố kẽm: 1 mol ZnS cho 1 mol Zn.',c:'Lấy khối lượng carbon chia khối lượng mẫu.'},
+  giai:{dpnc:'Chọn kim loại đứng từ Al trở về trước. =>',lahk:'Hợp kim phải có kim loại cơ bản. =>',fe:'1 mol Fe2O3 cho 2 mol Fe.',co:'Đọc hệ số của CO trong phương trình.',nhom:'Dùng tỉ lệ 102 phần Al2O3 cho 54 phần Al rồi nhân hiệu suất.',gang:'Tính lượng Fe2O3 trong quặng trước.',zn:'Bảo toàn nguyên tố kẽm: 1 mol ZnS cho 1 mol Zn.',c:'Lấy khối lượng carbon chia khối lượng mẫu.'},
 },9);

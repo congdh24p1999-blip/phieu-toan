@@ -17,7 +17,7 @@ module.exports=bai(17,{
   ],
   nhoNhanh:[['Tái tạo','Mặt trời, gió, sóng, dòng sông, sinh khối'],['Thuỷ điện','Thế năng, động năng, điện năng'],['Biogas','Ủ chất thải trong hầm kín'],['Công suất pin','Diện tích · năng lượng mỗi m² · hiệu suất']],
   dang:[
-    {t:'Nhận biết, đánh giá các nguồn năng lượng',ids:['tt','uunh','tk','tb','nao','vung','thuy','mat','sinh','viec','d1','d2','d3','dem'],
+    {t:'Nhận biết, đánh giá các nguồn năng lượng',ids:['tt','uunh','tk','tb','nao','vung','thuy','mat','sinh','viec','d1','d2','dem'],
      nhan:'Hỏi nguồn nào tái tạo, ưu nhược điểm, thiết bị dùng để khai thác.',
      cach:['Tái tạo: được bổ sung liên tục. Hoá thạch, urani: không tái tạo.','Nhược điểm thường là phụ thuộc thời tiết, chi phí đầu tư, tác động tới hệ sinh thái.'],
      vd:{de:'Nơi nắng nhiều, gió mạnh, xa sông nên chọn nguồn nào?',giai:['Không có dòng sông nên không làm thuỷ điện.','Chọn điện mặt trời và điện gió.']},
@@ -28,5 +28,5 @@ module.exports=bai(17,{
      vd:{de:'Tấm pin 10 m², mỗi m² nhận 1 000 J mỗi giây, hiệu suất 20%. Tính công suất.',giai:['Mỗi giây nhận 10 000 J.','Công suất = 10 000 · 0,2 = 2 000 W = 2 kW.']},
      sai:'Quên nhân hiệu suất.'},
   ],
-  giai:{P:'Tính năng lượng nhận trong 1 giây rồi nhân phần trăm.',W:'Nhân công suất (kW) với số giờ và số ngày.',gio:'Chỉ một phần động năng của gió thành điện năng.',nam:'Tính số tiền tiết kiệm mỗi tháng trước.'},
+  giai:{P:'Tính năng lượng nhận trong 1 giây rồi nhân phần trăm.',W:'Nhân công suất (kW) với số giờ và số ngày.',gio:'Chỉ một phần động năng của gió thành điện năng.',nam:'Tính số tiền tiết kiệm mỗi tháng trước. =>'},
 },9);

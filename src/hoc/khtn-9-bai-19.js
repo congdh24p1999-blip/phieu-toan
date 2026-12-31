@@ -29,5 +29,5 @@ module.exports=bai(19,{
      vd:{de:'Ngâm 3,2 g Cu trong AgNO3 dư. Tính khối lượng Ag.',giai:['n(Cu) = 3,2 : 64 = 0,05 mol.','n(Ag) = 2 · 0,05 = 0,1 mol.','m(Ag) = 10,8 g.']},
      sai:'Lấy số mol Ag bằng số mol Cu.'},
   ],
-  giai:{acid:'Chọn kim loại đứng trước H.',cuso:'Từ Mg tới trước Cu; loại K, Na, Ca.',demp:'Xét từng cặp: kim loại phải đứng trước kim loại trong muối.',ag:'1 mol Cu đẩy ra 2 mol Ag.',tag:'Tính độ tăng ứng với 1 mol Cu phản ứng.',ran:'Đồng đứng sau H nên không tan.'},
+  giai:{dem:'Xét từng cặp theo vị trí trong dãy hoạt động hoá học. =>',acid:'Chọn kim loại đứng trước H. =>',cuso:'Từ Mg tới trước Cu; loại K, Na, Ca. =>',demp:'Xét từng cặp: kim loại phải đứng trước kim loại trong muối. =>',ag:'1 mol Cu đẩy ra 2 mol Ag.',tag:'Tính độ tăng ứng với 1 mol Cu phản ứng.',ran:'Đồng đứng sau H nên không tan.'},
 },9);

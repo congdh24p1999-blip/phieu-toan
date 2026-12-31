@@ -33,5 +33,5 @@ module.exports=bai(30,{
      vd:{de:'Phân tử tinh bột 324 000 amu có bao nhiêu mắt xích?',giai:['324 000 : 162 = 2 000.']},
      sai:'Quên đổi kết quả sang “nghìn” khi đề yêu cầu.'},
   ],
-  giai:{vruou:'Tính khối lượng ethylic alcohol rồi chia khối lượng riêng.',thp:'Mỗi mắt xích 162 tạo một phân tử glucose 180.',mx:'Mỗi mắt xích C6H10O5 có khối lượng 162 amu.',ruou:'Mỗi mắt xích tinh bột tạo hai phân tử ethylic alcohol.',qh:'Mỗi mắt xích cần 6 phân tử CO2.',nl:'Tính khối lượng tinh bột trước.'},
+  giai:{vruou:'Tính khối lượng ethylic alcohol rồi chia khối lượng riêng.',thp:'Mỗi mắt xích 162 tạo một phân tử glucose 180.',mx:'Mỗi mắt xích C6H10O5 có khối lượng 162 amu. =>',ruou:'Mỗi mắt xích tinh bột tạo hai phân tử ethylic alcohol.',qh:'Mỗi mắt xích cần 6 phân tử CO2.',nl:'Tính khối lượng tinh bột trước.'},
 },9);

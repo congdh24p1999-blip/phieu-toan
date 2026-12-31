@@ -28,5 +28,5 @@ module.exports=bai(25,{
      vd:{de:'Đun nước cần 1 000 kJ, 40% nhiệt có ích, 1 g gas toả 50 kJ. Cần bao nhiêu gas?',giai:['Nhiệt cần toả ra: 1 000 : 0,4 = 2 500 kJ.','2 500 : 50 = 50 g.']},
      sai:'Nhân với 40% thay vì chia khi tính lượng nhiên liệu.'},
   ],
-  giai:{than:'Chỉ carbon cháy, đổi ra mol trước.',v:'1 mol methane cho 1 mol CO2 nên thể tích hai khí bằng nhau.',qtn:'Tính thể tích methane rồi đổi ra mol.',nc:'Tính nhiệt lượng nước nhận, rồi suy ra nhiệt gas phải toả.',ph:'Loại các nhiên liệu từ sinh khối và hydrogen.'},
+  giai:{than:'Chỉ carbon cháy, đổi ra mol trước.',v:'1 mol methane cho 1 mol CO2 nên thể tích hai khí bằng nhau.',qtn:'Tính thể tích methane rồi đổi ra mol.',nc:'Tính nhiệt lượng nước nhận, rồi suy ra nhiệt gas phải toả.',ph:'Loại các nhiên liệu từ sinh khối và hydrogen. =>'},
 },9);

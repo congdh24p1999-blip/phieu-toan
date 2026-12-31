@@ -29,5 +29,5 @@ module.exports=bai(32,{
      vd:{de:'Cần 9 tấn PE, hiệu suất 90%. Tính khối lượng ethylene.',giai:['9 : 0,9 = 10 tấn.']},
      sai:'Nhân hiệu suất khi tính nguyên liệu.'},
   ],
-  giai:{mxp:'Tính khối lượng một mắt xích trước.',pt:'Nhân số monomer với khối lượng một monomer.',tr:'Khối lượng polymer bằng khối lượng monomer đã phản ứng.',trv:'Tính nguyên liệu nên chia cho hiệu suất.',chai:'Đổi gam ra kilôgam.'},
+  giai:{mxp:'Tính khối lượng một mắt xích trước. =>',pt:'Nhân số monomer với khối lượng một monomer.',tr:'Khối lượng polymer bằng khối lượng monomer đã phản ứng.',trv:'Tính nguyên liệu nên chia cho hiệu suất.',chai:'Đổi gam ra kilôgam.'},
 },9);

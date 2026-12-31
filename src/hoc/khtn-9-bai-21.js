@@ -28,5 +28,5 @@ module.exports=bai(21,{
      vd:{de:'Đốt 3,2 g lưu huỳnh trong oxygen dư. Tính thể tích SO2 (đkc).',giai:['n(S) = 3,2 : 32 = 0,1 mol.','n(SO2) = 0,1 mol, V = 2,479 L.']},
      sai:'Lấy 4P cho 4 mol P2O5. Đúng ra 4 mol P cho 2 mol P2O5.'},
   ],
-  giai:{oa:'Chọn các phi kim như C, S, P.',phi:'Loại các kim loại ra khỏi danh sách.',so2:'1 mol phi kim cho 1 mol oxide.',p:'4 mol P cho 2 mol P2O5.',cl:'Có thể cộng khối lượng kim loại với khối lượng chlorine.',phan:'Loại các kim loại.',hp:'Chỉ phần carbon nguyên chất cháy.'},
+  giai:{oa:'Chọn các phi kim như C, S, P. =>',phi:'Loại các kim loại ra khỏi danh sách. =>',so2:'1 mol phi kim cho 1 mol oxide.',p:'4 mol P cho 2 mol P2O5.',cl:'Có thể cộng khối lượng kim loại với khối lượng chlorine.',phan:'Loại các kim loại. =>',hp:'Chỉ phần carbon nguyên chất cháy.'},
 },9);

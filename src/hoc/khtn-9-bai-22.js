@@ -28,5 +28,5 @@ module.exports=bai(22,{
      vd:{de:'Đốt 0,1 mol hydrocarbon X được 0,3 mol CO2 và 0,4 mol H2O. Tìm X.',giai:['C: 0,3 : 0,1 = 3.','H: 2 · 0,4 : 0,1 = 8.','X là C3H8.']},
      sai:'Lấy n(H) bằng n(H2O), quên mỗi phân tử nước có 2 nguyên tử H.'},
   ],
-  giai:{ngt:'Tìm số mol của X, rồi số mol C và H từ CO2 và H2O.',dem2:'Loại hợp chất không chứa C, loại CO, CO2 và muối carbonate.',pt:'Tính khối lượng mol của X trước.',lk:'Đếm liên kết đơn, nhớ mỗi C có bốn liên kết.',tim:'Lấy phần khối lượng của C chia cho 12.',dot:'Số mol CO2 bằng số mol nguyên tử C.'},
+  giai:{ngt:'Tìm số mol của X, rồi số mol C và H từ CO2 và H2O.',dem2:'Loại hợp chất không chứa C, loại CO, CO2 và muối carbonate. =>',pt:'Tính khối lượng mol của X trước.',lk:'Đếm liên kết đơn, nhớ mỗi C có bốn liên kết.',tim:'Lấy phần khối lượng của C chia cho 12.',dot:'Số mol CO2 bằng số mol nguyên tử C.'},
 },9);

@@ -33,5 +33,5 @@ module.exports=bai(18,{
      vd:{de:'Đinh sắt ngâm trong CuSO4 tăng 0,8 g. Tính khối lượng sắt đã phản ứng.',giai:['n(Fe) = 0,8 : 8 = 0,1 mol.','m = 0,1 · 56 = 5,6 g.']},
      sai:'Lấy độ tăng khối lượng làm khối lượng đồng bám vào.'},
   ],
-  giai:{nuoc:'Nhớ nhóm K, Na, Ca, Ba.',hcl:'Loại Cu, Ag, Au.',h2:'Tính số mol kim loại, chú ý tỉ lệ mol với H2.',ox:'Có thể tính khối lượng oxygen rồi cộng với khối lượng kim loại.',va:'Tính số mol HCl theo phương trình rồi chia cho nồng độ.',na:'Kim loại tác dụng với nước sinh ra H2.',cu:'Số mol đồng bằng số mol CuSO4.',dinh:'So khối lượng mol của đồng bám vào với sắt tan ra.',hop:'Chỉ một kim loại tác dụng với HCl.',tim:'Số mol kim loại hoá trị II bằng số mol H2.'},
+  giai:{nuoc:'Nhớ nhóm K, Na, Ca, Ba. =>',hcl:'Loại Cu, Ag, Au. =>',h2:'Tính số mol kim loại, chú ý tỉ lệ mol với H2.',ox:'Có thể tính khối lượng oxygen rồi cộng với khối lượng kim loại.',va:'Tính số mol HCl theo phương trình rồi chia cho nồng độ.',na:'Kim loại tác dụng với nước sinh ra H2.',cu:'Số mol đồng bằng số mol CuSO4.',dinh:'So khối lượng mol của đồng bám vào với sắt tan ra.',hop:'Chỉ một kim loại tác dụng với HCl.',tim:'Số mol kim loại hoá trị II bằng số mol H2.'},
 },9);
