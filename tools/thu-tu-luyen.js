@@ -1,5 +1,5 @@
 /* Thử trang Tự luyện (?tuluyen=1) bằng trình duyệt: node tools/thu-tu-luyen.js   (sau src/build.sh)
-   Lớp có trang bài học (6–12): học từng bài là phần chính, tiến độ và nút học tiếp đúng, khung tạo phiếu gập sẵn mà vẫn dùng được.
+   Lớp có trang bài học: học từng bài là phần chính, tiến độ và nút học tiếp đúng, khung tạo phiếu gập sẵn mà vẫn dùng được.
    Lớp khác: chọn bài, tạo phiếu như cũ. Ảnh ở src/out/tu-luyen/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs'),http=require('http');
 let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
@@ -10,7 +10,7 @@ const may=http.createServer((q,r)=>{
   let f=path.join(GOC,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
   if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
   r.writeHead(200,{'content-type':LOAI[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
-const HOC={6:43,7:37,8:39,9:32,10:27,11:33,12:19};
+const HOC=Object.fromEntries(Object.entries({1:41,2:75,3:81,4:73,5:75,6:43,7:37,8:39,9:32,10:27,11:33,12:19}).filter(([g])=>fs.existsSync(path.join(__dirname,'../hoc/toan-'+g))));   /* số bài của lớp đã dựng trang học */
 async function thu(br,U,ten,o){
   const c=await br.newContext(o),p=await c.newPage(),loi=[];p.on('pageerror',e=>/ViewTransition/.test(e.message)||loi.push(e.message));
   await p.route(u=>u.hostname!=='localhost',r=>r.abort());

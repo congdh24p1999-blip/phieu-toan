@@ -11,7 +11,7 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
   ['tlhcm','100% tự luận kiểu TP.HCM','8 bài tự luận, nhiều bài toán thực tế, theo hình thức đề TP.HCM 2026.'],
   ['mc40','40 câu trắc nghiệm','Toàn bộ là câu nhiều phương án lựa chọn.']];
 /* lớp đã có đủ trang bài học (../hoc/toan-<lớp>/, dựng bằng tools/ghep-hoc.js): chương cuối của học kì I */
-const TU_HOC={6:5,7:5,8:5,9:5,10:5,11:5,12:3};
+const TU_HOC={5:6,6:5,7:5,8:5,9:5,10:5,11:5,12:3};
 /* môn khác đã có trang học từng bài: [tên môn, thư mục] */
 const TU_HOC_MON={6:[['Khoa học tự nhiên 6','hoc/khtn-6/']],7:[['Khoa học tự nhiên 7','hoc/khtn-7/']],8:[['Khoa học tự nhiên 8','hoc/khtn-8/']],9:[['Khoa học tự nhiên 9','hoc/khtn-9/']],10:[['Vật lí 10','hoc/ly-10/'],['Hoá học 10','hoc/hoa-10/'],['Sinh học 10','hoc/sinh-10/']],11:[['Vật lí 11','hoc/ly-11/'],['Hoá học 11','hoc/hoa-11/'],['Sinh học 11','hoc/sinh-11/']],12:[['Vật lí 12','hoc/ly-12/'],['Hoá học 12','hoc/hoa-12/'],['Sinh học 12','hoc/sinh-12/']]};
 let TU={};
@@ -53,7 +53,7 @@ function tuHoc(){
   let t=da.length?L[da[da.length-1]]:null;if(t&&xong(t.n))t=L.slice(L.indexOf(t)+1).find(l=>!xong(l.n))||null;   /* bài mở gần nhất; đã nắm chắc thì sang bài kế */
   const thang=new Date().getMonth()+1,ch=t?t.ch:chs.find(c=>thang<8?c>TU_HOC[g]:c<=TU_HOC[g]),link=n=>`hoc/toan-${g}/bai-${n}.html`;
   const tt=n=>{const T=td(n);return!T?'':T.best!=null?`Điểm cao nhất ${String(T.best).replace('.',',')}`:'Đang học'};
-  const chuong=c=>{const ls=L.filter(l=>l.ch===c),k=ls.filter(l=>xong(l.n)).length;return`<details${c===ch?' open':''}><summary><span>Chương ${ROM10[c]}. ${esc(names[c]||'')}</span><small>${k?`${k}/`:''}${ls.length} bài</small></summary><ul>${ls.map(l=>`<li><a href="${link(l.n)}"${xong(l.n)?' class="xong"':''}><span>${lesLb(l.n)}. ${esc(l.title)}</span><small>${tt(l.n)}</small></a></li>`).join('')}</ul></details>`};
+  const chuong=c=>{const ls=L.filter(l=>l.ch===c),k=ls.filter(l=>xong(l.n)).length;return`<details${c===ch?' open':''}><summary><span>${g<=5?'Chủ đề '+c:'Chương '+ROM10[c]}. ${esc(names[c]||'')}</span><small>${k?`${k}/`:''}${ls.length} bài</small></summary><ul>${ls.map(l=>`<li><a href="${link(l.n)}"${xong(l.n)?' class="xong"':''}><span>${lesLb(l.n)}. ${esc(l.title)}</span><small>${tt(l.n)}</small></a></li>`).join('')}</ul></details>`};
   return`<section class="tuhoc" aria-labelledby="tuHocH"><h2 id="tuHocH">Học Toán ${g} theo từng bài</h2>
     <p class="qzsub">Mỗi bài có lý thuyết trọng tâm, các dạng bài và cách giải, rồi câu tự luyện máy chấm ngay.</p>
     ${t?`<a class="btn tutiep" href="${link(t.n)}">${td(t.n)?'Học tiếp':'Học bài kế'}: ${lesLb(t.n)}. ${esc(t.title)}</a>`:''}

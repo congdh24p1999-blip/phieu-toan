@@ -450,7 +450,7 @@ GUIDE = f'''
 
     <section id="hoc-sinh" aria-labelledby="h-hoc-sinh">
       <h2 id="h-hoc-sinh">Học sinh tự luyện</h2>
-      <p>Vào <a href="./?tuluyen=1">Học sinh tự luyện</a>, chọn lớp. Toán lớp 6 đến 12 có trang học từng bài: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện máy chấm ngay. <a href="hoc/khtn-6/">Khoa học tự nhiên 6</a>, <a href="hoc/khtn-7/">7</a>, <a href="hoc/khtn-8/">8</a> và <a href="hoc/khtn-9/">9</a>, <a href="hoc/ly-10/">Vật lí 10</a>, <a href="hoc/ly-11/">11</a> và <a href="hoc/ly-12/">12</a>, <a href="hoc/hoa-10/">Hoá học 10</a>, <a href="hoc/hoa-11/">11</a> và <a href="hoc/hoa-12/">12</a>, <a href="hoc/sinh-10/">Sinh học 10</a>, <a href="hoc/sinh-11/">11</a> và <a href="hoc/sinh-12/">12</a> cũng có trang học từng bài. Lớp 12 có trang ôn thi tốt nghiệp <a href="on-thi-tot-nghiep.html">môn Toán</a>, <a href="on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>, <a href="on-thi-tot-nghiep-sinh-hoc.html">môn Sinh học</a>. Muốn tự tạo phiếu ôn hoặc làm đề kiểm tra (mọi lớp) thì chọn bài hoặc kì kiểm tra, chọn mức độ rồi bấm <i>Bắt đầu</i>. Mỗi lần bắt đầu là một bộ câu hỏi mới; lịch sử làm bài lưu trên máy của em.</p>
+      <p>Vào <a href="./?tuluyen=1">Học sinh tự luyện</a>, chọn lớp. Toán lớp 5 đến 12 có trang học từng bài: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện máy chấm ngay. <a href="hoc/khtn-6/">Khoa học tự nhiên 6</a>, <a href="hoc/khtn-7/">7</a>, <a href="hoc/khtn-8/">8</a> và <a href="hoc/khtn-9/">9</a>, <a href="hoc/ly-10/">Vật lí 10</a>, <a href="hoc/ly-11/">11</a> và <a href="hoc/ly-12/">12</a>, <a href="hoc/hoa-10/">Hoá học 10</a>, <a href="hoc/hoa-11/">11</a> và <a href="hoc/hoa-12/">12</a>, <a href="hoc/sinh-10/">Sinh học 10</a>, <a href="hoc/sinh-11/">11</a> và <a href="hoc/sinh-12/">12</a> cũng có trang học từng bài. Lớp 12 có trang ôn thi tốt nghiệp <a href="on-thi-tot-nghiep.html">môn Toán</a>, <a href="on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>, <a href="on-thi-tot-nghiep-sinh-hoc.html">môn Sinh học</a>. Muốn tự tạo phiếu ôn hoặc làm đề kiểm tra (mọi lớp) thì chọn bài hoặc kì kiểm tra, chọn mức độ rồi bấm <i>Bắt đầu</i>. Mỗi lần bắt đầu là một bộ câu hỏi mới; lịch sử làm bài lưu trên máy của em.</p>
     </section>
 
     <section id="hoi-dap" aria-labelledby="h-hoi-dap">
@@ -1379,6 +1379,11 @@ for q in sorted((ROOT / 'src' / 'hoc').glob('*-bai-*.js')):
     k, n = q.stem.rsplit('-bai-', 1)
     ngay(f'hoc/{k}/bai-{n}.html', q.read_text(encoding='utf8'))
     HOC.append((k, int(n)))
+for q in sorted((ROOT / 'src' / 'hoc').glob('th-*-*.js')):   # tiểu học: một file nhiều bài
+    k = 'toan-' + q.stem.split('-')[1]
+    for n, t in re.findall(r'(?ms)^\{n:(\d+),(.*?)(?=^\{n:|^\]\);)', q.read_text(encoding='utf8')):
+        ngay(f'hoc/{k}/bai-{n}.html', t)
+        HOC.append((k, int(n)))
 for k in sorted({k for k, _ in HOC}):
     ngay(f'hoc/{k}/', ' '.join(str(n) for kk, n in HOC if kk == k))
 urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),

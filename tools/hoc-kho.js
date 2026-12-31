@@ -25,7 +25,7 @@ const CHUONG={'ly-10':{hk1:3,ds:[['I','Mở đầu',1,3],['II','Động học',4
   'khtn-9':{nhom:[['Mở đầu và phần Vật lí',6],['Phần Hoá học',11],['Phần Sinh học',15]],ds:[['mở đầu','Nhận biết dụng cụ, hoá chất. Thuyết trình một vấn đề khoa học',1,1],['I','Năng lượng cơ học',2,4],['II','Ánh sáng',5,10],['III','Điện',11,13],['IV','Điện từ',14,15],['V','Năng lượng với cuộc sống',16,17],['VI','Kim loại. Sự khác nhau cơ bản giữa phi kim và kim loại',18,21],['VII','Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu',22,25],['VIII','Ethylic alcohol và acetic acid',26,27],['IX','Lipid. Carbohydrate. Protein. Polymer',28,32],['X','Khai thác tài nguyên từ vỏ Trái Đất',33,35],['XI','Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền',36,41],['XII','Di truyền nhiễm sắc thể',42,46],['XIII','Di truyền học với con người và đời sống',47,48],['XIV','Tiến hoá',49,51]]},
   'sinh-12':{hk1:4,ds:[['1','Di truyền phân tử',1,6],['2','Di truyền nhiễm sắc thể',7,14],['3','Mở rộng học thuyết di truyền nhiễm sắc thể',15,17],['4','Di truyền quần thể',18,18],['5','Bằng chứng và các học thuyết tiến hoá',19,22],['6','Môi trường và sinh thái học quần thể',23,25],['7','Sinh thái học quần xã',26,32],['8','Sinh thái học phục hồi, bảo tồn và phát triển bền vững',33,35]]}};
 const MON={
-  toan:{ten:'Toán',xuong:'Xưởng đề Toán',core:'core.js',lop:[6,7,8,9,10,11,12],hk1:{6:5,7:5,8:5,9:5,10:5,11:5,12:3}},
+  toan:{ten:'Toán',xuong:'Xưởng đề Toán',core:'core.js',lop:[1,2,3,4,5,6,7,8,9,10,11,12],hk1:{1:5,2:7,3:7,4:7,5:6,6:5,7:5,8:5,9:5,10:5,11:5,12:3}},
   ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10,11,12],trang:'vat-li.html',ma:'l'},
   hoa:{ten:'Hoá học',xuong:'Xưởng đề Hoá học',core:'core-hoa.js',lop:[10,11,12],trang:'hoa-hoc.html',ma:'h'},
   sinh:{ten:'Sinh học',xuong:'Xưởng đề Sinh học',core:'core-sinh.js',lop:[10,11,12],trang:'sinh-hoc.html',ma:'s',nen:['sinh-bai.js','sinh-nen.js','sinh-hinh.js']},
@@ -41,13 +41,33 @@ function kho(mon){
   const {wsLessons,WS_CH_NAMES,...h}=c.__h,CH=l=>CHUONG[`${mon}-${l}`];
   return DA[mon]={...h,...M,
     dsBai:l=>wsLessons(l).filter(b=>b.n<100).map(b=>CH(l)?{...b,ch:CH(l).ds.findIndex(x=>b.n>=x[2]&&b.n<=x[3])+1}:b),
-    tenCh:(l,k)=>CH(l)?{so:CH(l).ds[k-1][0],ten:CH(l).ds[k-1][1]}:{so:ROM[k],ten:WS_CH_NAMES[l][k]||''},
+    tenCh:(l,k)=>CH(l)?{so:CH(l).ds[k-1][0],ten:CH(l).ds[k-1][1]}:{so:l<=5&&mon==='toan'?k:ROM[k],ten:WS_CH_NAMES[l][k]||''},
     hk1Lop:l=>CH(l)?CH(l).hk1:M.hk1[l],
     nhomLop:l=>CH(l)&&CH(l).nhom,
     hinh:ma=>vm.runInContext(ma,c)};
 }
 const LOAI=['nlc','ds','tln'];
+/* bài học lớp 1 – 5 (ki-hieu-th.js): mã dạng viết tắt, lời giải mặc định là lời giải của ngân hàng tách từng bước, câu nào chưa ghi đáp số thì thêm */
+function chuanTH(B){
+  const {T}=kho('toan'),co=id=>LOAI.some(k=>T[k][id]),P=`th${B.lop}-`;
+  const mo=s=>{const id=[P+B.bai+'-'+s,P+B.bai+s,P+s].find(x=>co(x)||co(x+'t'));if(!id)throw new Error(`Toán ${B.lop} Bài ${B.bai}: không có dạng ${s}`);return [id,id+'t'].filter(co)};
+  B.dang.forEach(d=>{d.ids=[...new Set(d.ids.flatMap(mo))]});B.bo=B.bo.flatMap(mo);
+  const G={};for(const id of B.dang.flatMap(d=>d.ids))if(!T.ds[id])G[id]=['#','=>?'];
+  for(const s in B.goiY)for(const id of mo(s))G[id]=[B.goiY[s],...G[id]];B.giai=G;
+  const n=k=>B.dang.flatMap(d=>d.ids).filter(id=>T[k][id]).length,ds=n('ds')?1:0,tln=n('tln')?3:0;
+  B.tuLuyen=B.tuLuyen||{so:8,nlc:8-ds-tln,ds,tln};
+  const ten=B.dang.map(d=>d.t.replace(/<[^>]+>/g,'')).map(t=>/^[A-ZĐ]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1));B.moTa=B.moTa||`${ten.join(', ')}; câu tự luyện chấm ngay.`;
+  B.daChuan=true;return B;
+}
+/* mọi bài học đang có: file một bài <môn>-<lớp>-bai-<n>.js và file nhiều bài th-<lớp>-<k>.js; loc: đầu tên, vd 'toan-7', 'toan-5' */
+function dsHoc(loc=''){
+  const D=path.join(SRC,'hoc'),L=[];
+  for(const f of fs.readdirSync(D)){if(/-bai-\d+\.js$/.test(f)){if(f.startsWith(loc))L.push([f,()=>require(path.join(D,f))])}
+    else if(/^th-\d-\d+\.js$/.test(f)&&'toan'.startsWith(loc.slice(0,4)))for(const B of require(path.join(D,f)))L.push([`toan-${B.lop}-bai-${B.bai}.js`,()=>B])}
+  return L.filter(([f])=>f.startsWith(loc)).map(([f,g])=>[f,chuan(g())]);
+}
 function chuan(B){
+  if(B.th&&!B.daChuan)return chuanTH(B);
   if(B.mon==='toan'||B.daChuan)return B;
   const {T}=kho(B.mon),ma=DAU[B.pm||B.mon],P=`${ma}${B.lop}-${B.bai}-`,co=id=>LOAI.some(k=>T[k][id]);
   /* câu lí thuyết (đuôi d, s, ds) và câu cơ bản (kèm đuôi t) có thể trùng mã ngắn, như 'dl' ở Bài 16: lấy cả hai; gợi ý giải chỉ gắn vào câu cơ bản */
@@ -86,4 +106,4 @@ function khoKhtn(lop){
     return esbuild.buildSync({stdin:{contents:js,loader:'js'},bundle:true,treeShaking:true,minify:true,write:false,format:'iife',charset:'utf8',target:'es2020',legalComments:'none'}).outputFiles[0].text});
   return`/*! © 2026 ${MON.khtn.xuong} – bảo lưu mọi quyền. */\n`+ra.join('')+doc(`hoc/cau-khtn-${lop}.js`);
 }
-module.exports={kho,chuan,lopKho,MON,CHUONG};
+module.exports={kho,chuan,dsHoc,lopKho,MON,CHUONG};

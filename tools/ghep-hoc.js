@@ -10,7 +10,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
 let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_process').execSync('npm root -g').toString().trim()+'/acorn')}
 const GOC=path.join(__dirname,'..'),SRC=path.join(GOC,'src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),XEM=process.argv[2]==='--xem'?path.resolve(process.argv[3]):'';
-const {kho,chuan,lopKho}=require('./hoc-kho.js');
+const {kho,dsHoc,lopKho}=require('./hoc-kho.js');
 const cauRieng=(m,l)=>{const f=`hoc/cau-${m}-${l}.js`;return fs.existsSync(path.join(SRC,f))?rd(f):''};
 /* lấy nguyên hàm từ mã nguồn trang chính để hai nơi chấm và hiển thị giống nhau */
 const ham=(f,ten)=>{const s=rd(f),n=acorn.parse(s,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===ten);if(!n)throw new Error(`ghep-hoc: ${f} không còn hàm ${ten}`);return s.slice(n.start,n.end)};
@@ -113,7 +113,7 @@ const KEO={
   tronxoay:['Quay đồ thị <i>y</i> = √<i>x</i> từ 0 đến <i>b</i> quanh trục <i>Ox</i>. Kéo mặt cắt màu đỏ, xem diện tích của nó và thể tích cả khối.','Khối tròn xoay sinh bởi đồ thị y = √x quay quanh trục Ox và một mặt cắt hình tròn','Khối kéo tới <i>b</i>','1,6,0.5','Mặt cắt tại <i>x</i>','0.5,6,0.5','Làm lại từ đầu'],
   matcau:['Kéo mặt phẳng (P) ra xa tâm I của mặt cầu. Khi nào (P) cắt, tiếp xúc, không chạm mặt cầu?','Mặt cầu tâm I và mặt phẳng (P) cách tâm một khoảng d','Bán kính <i>R</i>','5,10,1','Khoảng cách <i>d</i>','0,12,1','Làm lại từ đầu'],
   bayes:['Một xét nghiệm phát hiện đúng 90% người bệnh. Đổi tỉ lệ mắc bệnh và tỉ lệ báo nhầm, xem một người dương tính có khả năng mắc bệnh bao nhiêu.','Một nghìn ô vuông chia theo bệnh, khoẻ, dương tính, âm tính','Tỉ lệ mắc bệnh','1,50,1','Tỉ lệ báo nhầm','0.5,20,0.5','Làm lại từ đầu']};
-Object.assign(KEO,require('../src/hoc/sim-ly-khai.js'),require('../src/hoc/sim-hoa-khai.js'),require('../src/hoc/sim-sinh-khai.js'),require('../src/hoc/sim-kh-khai.js'));
+Object.assign(KEO,require('../src/hoc/sim-th-khai.js'),require('../src/hoc/sim-ly-khai.js'),require('../src/hoc/sim-hoa-khai.js'),require('../src/hoc/sim-sinh-khai.js'),require('../src/hoc/sim-kh-khai.js'));
 for(const k in KEO){const [d,t,a,ra,x,rx,n,chay]=KEO[k],th=(id,o,l,r)=>{const [p,q,s]=r.split(',');return`<label for="${id}"><span>${l}: <output id="${o}"></output></span><input type="range" id="${id}" min="${p}" max="${q}" step="${s}"></label>`};
   SIM[k]=`<p class="dan">${d}</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="${t}"></svg><div class="dk">
@@ -124,7 +124,7 @@ ${th('simX','oX',x,rx)}${chay?`<button type="button" class="nut phu" id="simChay
 /* hình của ngân hàng (nền trắng, nét đen) đổi sang màu của trang; hinh:'@hinhNem(…)' */
 const mauSinh=(mon,h)=>mon==='sinh'?h.replace(/#(222|444)/g,'currentColor').replace(/#bbb/g,'var(--accent-soft)'):h;   /* hình môn Sinh học vẽ bằng nét #222 */
 const hinhNH=(mon,ma)=>`<div class="cong">${mauSinh(mon,kho(mon).hinh(ma)).replace(/#000/g,'currentColor').replace(/#fff/g,'var(--surface)').replace(/#(ddd|ccc|999|eee)/g,'var(--line)').replace('<svg','<svg fill="currentColor"')}</div>`;
-const simJS=k=>(KEO[k]?rd('hoc/sim-chung.js'):'')+(/^(ly|hoa|sinh|kh)-/.test(k)?rd('hoc/sim-ly-chung.js'):'')+rd(`hoc/sim-${k}.js`),hinhTinh=(h,mon)=>!h?'':h[0]==='<'?h:h[0]==='@'?hinhNH(mon,h.slice(1)):HINH[h]();
+const simJS=k=>(KEO[k]?rd('hoc/sim-chung.js'):'')+(/^(ly|hoa|sinh|kh)-/.test(k)?rd('hoc/sim-ly-chung.js'):/^th-/.test(k)?rd('hoc/sim-th-chung.js'):'')+(k.includes('@')?`const BIEN='${k.split('@')[1]}';`:'')+rd(`hoc/sim-${k.split('@')[0]}.js`),hinhTinh=(h,mon)=>!h?'':h[0]==='<'?h:h[0]==='@'?hinhNH(mon,h.slice(1)):HINH[h]();
 /* số đề vào 10 đã đếm: đọc bản chép lại trên huongnghiep.hocmai.vn (12/2026), mỗi đề đếm một lần cho một dạng */
 /* 29/12/2026: tạm không hiện vì mới đếm trên bản chép lại; so với đề gốc của Sở xong thì đổi HIEN_THI thành true */
 const HIEN_THI=false;
@@ -135,14 +135,14 @@ function dung(B){
   const {T,LESSON_TITLES,dsBai,tenCh,ten:MONT,xuong,trang}=kho(B.mon),loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
   const loi=[],co=new Set(B.dang.flatMap(d=>d.ids));
   for(const id of co){const k=loai(id);if(!k)loi.push(`không có dạng chấm máy ${id}`);else if(!(T[k][id].les||[]).includes(B.bai)||(T[k][id].g||8)!==B.lop)loi.push(`${id} không thuộc bài ${B.bai}`)}
-  for(const k of ['nlc','ds','tln'])for(const id in T[k]){const t=T[k][id];if((t.g||8)===B.lop&&!t.ext&&(t.les||[]).length&&Math.max(...t.les)===B.bai&&!(B.bo||[]).includes(id)&&!Object.values(BAI).some(b=>b.mon===B.mon&&b.dang.some(d=>d.ids.includes(id))))loi.push(`dạng ${id} chưa xếp vào nhóm nào`)}
+  for(const k of ['nlc','ds','tln'])for(const id in T[k]){const t=T[k][id];if((t.g||8)===B.lop&&!t.ext&&(t.les||[]).length&&(B.th?new RegExp(`^th${B.lop}-${B.bai}(?!\\d)`).test(id):Math.max(...t.les)===B.bai)&&!(B.bo||[]).includes(id)&&!Object.values(BAI).some(b=>b.mon===B.mon&&b.dang.some(d=>d.ids.includes(id))))loi.push(`dạng ${id} chưa xếp vào nhóm nào`)}
   for(const id in B.giai||{})if(!co.has(id))loi.push(`giai: ${id} không có trong bài`);
   B.lyThuyet.forEach(p=>{if(!(p.hoi.d<p.hoi.o.length))loi.push('câu hỏi nhanh thiếu đáp án: '+boThe(p.t))});
   if(loi.length)throw new Error(`Bài ${B.lop}-${B.bai}: `+loi.join('; '));
   const ten=LESSON_TITLES[B.lop][B.bai],L=dsBai(B.lop),ch=L.find(l=>l.n===B.bai).ch,CH=tenCh(B.lop,ch),goc=XEM?'':'../../',K=`${B.mon}-${B.lop}`,TH=THI[K],co_=new Set(CO[K]),tep=n=>`bai-${n}.html`,vi=L.findIndex(l=>l.n===B.bai),bx=[L[vi-1],L[vi+1]].map(l=>l&&co_.has(l.n)?l:null);
   const muc=d=>{const m=[...new Set(d.ids.map(id=>T[loai(id)][id].lv))].sort((a,b)=>THU.indexOf(a)-THU.indexOf(b));return m.map((x,i)=>i?MD[x].toLowerCase():MD[x]).join(', ')};
   const D={mon:B.mon,lop:B.lop,bai:B.bai,kho:trang?['kho.js'+(XEM?'':V(`hoc/${K}/kho.js`))]:[`mon/${B.mon}.js`,`lop/${B.lop}.js`].map(f=>goc+f+(XEM?'':V(f))),hoi:B.lyThuyet.map(p=>({d:p.hoi.d,g:gocMu(p.hoi.g)})),dang:B.dang.map(d=>d.ids),tenDang:B.dang.map(d=>d.t),tu:B.tuLuyen,giai:B.giai,pi:B.pi,rieng:B.mon!=='toan'?undefined:B.dang.some(d=>d.ids.some(id=>{const t=T[loai(id)][id];return t.hoc||t.themGiai}))||B.lop===6||undefined};
-  const thu=`Bài ${B.bai}. ${ten}`,PHAN=[['ly','Lý thuyết'],...(B.sim?[['mp','Mô phỏng']]:[]),['dg','Dạng bài'],['tu','Tự luyện']];
+  const CD=B.lop<=5?'Chủ đề':'Chương',thu=`Bài ${B.bai}. ${ten}`,PHAN=[['ly','Lý thuyết'],...(B.sim?[['mp','Mô phỏng']]:[]),['dg','Dạng bài'],['tu','Tự luyện']];
   const o=(k,i,t)=>`<li><a href="#${k}${i}" aria-label="${boThe(t)}"><b>${i+1}</b><span>${t}</span></a></li>`,tiep=k=>{const n=PHAN[PHAN.findIndex(p=>p[0]===k)+1];return`<div class="tiep"><a class="nut" href="#${n[0]}">Tiếp: ${n[1]}</a></div>`};
   return`<!doctype html>
 <html lang="vi">
@@ -159,14 +159,14 @@ ${rd('hoc/hoc.css')}${KH}
 </style>
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
-<body>
+<body${B.lop<=2?' class="nho-tuoi"':''}>
 <header class="tren"><div class="dau bai"><a class="ten" href="${XEM?MUC_LUC:goc+(trang||'')}">${xuong}</a><button type="button" class="mucnut" aria-expanded="false"><span>${thu}</span></button>
 <nav class="buoc" aria-label="Các phần của bài">${PHAN.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('')}</nav></div></header>
 <div class="khung">
-<div class="ben"><nav class="muc" aria-label="Các bài trong chương"><h2>${MONT} ${B.lop} · Chương ${CH.so}</h2><ol>${L.filter(l=>l.ch===ch).map(l=>`<li>${co_.has(l.n)?`<a href="${tep(l.n)}"${l.n===B.bai?' aria-current="page"':''}>Bài ${l.n}. ${l.title}</a>`:`<div class="chua">Bài ${l.n}. ${l.title}</div>`}</li>`).join('')}</ol><a class="het" href="${MUC_LUC}">Tất cả các chương</a></nav>
+<div class="ben"><nav class="muc" aria-label="Các bài trong ${CD.toLowerCase()}"><h2>${MONT} ${B.lop} · ${CD} ${CH.so}</h2><ol>${L.filter(l=>l.ch===ch).map(l=>`<li>${co_.has(l.n)?`<a href="${tep(l.n)}"${l.n===B.bai?' aria-current="page"':''}>Bài ${l.n}. ${l.title}</a>`:`<div class="chua">Bài ${l.n}. ${l.title}</div>`}</li>`).join('')}</ol><a class="het" href="${MUC_LUC}">Tất cả các ${B.lop<=5?'chủ đề':'chương'}</a></nav>
 <nav class="trong" aria-label="Trong phần đang xem"><h2></h2><ol data-cho="ly">${[...B.lyThuyet.map(p=>p.t),'Nhớ nhanh trước khi kiểm tra'].map((t,i)=>o('ly',i,t)).join('')}</ol><ol data-cho="dg">${B.dang.map((d,i)=>o('dg',i,d.t)).join('')}</ol><ol data-cho="tu"></ol><p id="tuDem"></p></nav></div>
 <main>
-<section class="phan" id="ly"><div class="mo"><p class="cap">${MONT} ${B.lop} · Chương ${CH.so} · Bài ${B.bai}</p><h1>${ten}</h1><ul>${B.mucTieu.map(m=>`<li>${m}</li>`).join('')}</ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
+<section class="phan" id="ly"><div class="mo"><p class="cap">${MONT} ${B.lop} · ${CD} ${CH.so} · Bài ${B.bai}</p><h1>${ten}</h1><ul>${B.mucTieu.map(m=>`<li>${m}</li>`).join('')}</ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
 ${B.lyThuyet.map((p,i)=>`<div class="lt" id="ly${i}"><h3>${i+1}. ${p.t}</h3>${p.h}${hinhTinh(p.hinh,B.pm||B.mon)}${p.saiHay?`<div class="sai"><b>Hay sai:</b> ${p.saiHay}</div>`:''}<div class="hoi"><p><b>Hỏi nhanh.</b> ${p.hoi.q}</p><div class="da">${p.hoi.o.map(o=>`<button type="button">${o}</button>`).join('')}</div><p class="kq" role="status"></p></div></div>`).join('\n')}
 <div class="lt" id="ly${B.lyThuyet.length}"><h3>${B.lyThuyet.length+1}. Nhớ nhanh trước khi kiểm tra</h3><table class="nho">${B.nhoNhanh.map(([p,q])=>`<tr><th scope="row">${p}</th><td>${q}</td></tr>`).join('')}</table></div>${tiep('ly')}</section>
 ${B.sim?`<section class="phan" id="mp"><h2>Mô phỏng</h2>${SIM[B.sim]}${tiep('mp')}</section>`:''}
@@ -191,9 +191,9 @@ const DEM=XEM?'':`<script>window.goatcounter={path:function(p){return p.split('?
 const MUC_LUC=XEM?'index.html':'./';
 /* mục lục có đủ hai kì thì chia hai nhóm theo hk1Lop (hoc-kho.js), chương gập lại cho gọn */
 function mucLuc(mon,lop){
-  const K=`${mon}-${lop}`,{dsBai,tenCh,hk1Lop,nhomLop,ten:MONT,xuong,trang}=kho(mon),co=new Set(CO[K]),L=dsBai(lop),so=c=>tenCh(lop,c).so,chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các chương ${so(coCh[0])} đến ${so(coCh[coCh.length-1])}`:`chương ${so(coCh[0])}`,het=co.size===L.length,h1=hk1Lop(lop),nh=nhomLop(lop),hai=!!nh||h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=trang?`<a href="${XEM?'#mo':goc+trang+'?lop='+lop}">trang tạo đề ${MONT}</a>`:`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
+  const cd=lop<=5?'chủ đề':'chương',K=`${mon}-${lop}`,{dsBai,tenCh,hk1Lop,nhomLop,ten:MONT,xuong,trang}=kho(mon),co=new Set(CO[K]),L=dsBai(lop),so=c=>tenCh(lop,c).so,chs=[...new Set(L.map(l=>l.ch))],goc=XEM?'':'../../',coCh=chs.filter(c=>L.some(l=>l.ch===c&&co.has(l.n))),doan=coCh.length>1?`các ${cd} ${so(coCh[0])} đến ${so(coCh[coCh.length-1])}`:`${cd} ${so(coCh[0])}`,het=co.size===L.length,h1=hk1Lop(lop),nh=nhomLop(lop),hai=!!nh||h1&&coCh[0]<=h1&&coCh[coCh.length-1]>h1,TL=trang?`<a href="${XEM?'#mo':goc+trang+'?lop='+lop}">trang tạo đề ${MONT}</a>`:`<a href="${XEM?'#mo':goc+'?tuluyen=1'}">Tự luyện</a>`;
   const the=l=>co.has(l.n)?`<li><a class="bai" href="bai-${l.n}.html" data-bai="${l.n}"><b>Bài ${l.n}. ${l.title}</b><span class="tt" data-tt>Chưa học</span></a></li>`:`<li class="chua">Bài ${l.n}. ${l.title}</li>`;
-  const cu=c=>{const ls=L.filter(l=>l.ch===c),n=ls.filter(l=>co.has(l.n)).length;return`<details${n&&!hai?' open':''}><summary>Chương ${so(c)}. ${tenCh(lop,c).ten}<span>${n?`${n} bài`:'chưa có trang học'}</span></summary><ol>${ls.map(the).join('')}</ol></details>`};
+  const cu=c=>{const ls=L.filter(l=>l.ch===c),n=ls.filter(l=>co.has(l.n)).length;return`<details${n&&!hai?' open':''}><summary>${lop<=5?'Chủ đề':'Chương'} ${so(c)}. ${tenCh(lop,c).ten}<span>${n?`${n} bài`:'chưa có trang học'}</span></summary><ol>${ls.map(the).join('')}</ol></details>`};
   return`<!doctype html>
 <html lang="vi" class="hub">
 <head>
@@ -210,7 +210,7 @@ ${rd('hoc/hoc.css')}</style>
 </head>
 <body>
 <header class="tren"><div class="dau"><a class="ten" href="${XEM?'#mo':goc+(trang||'')}">${xuong}</a><a class="ve" href="${XEM?'#mo':goc+(trang?trang+'?lop='+lop:'?tuluyen=1')}">${trang?'Tạo đề':'Tự luyện'}</a></div></header>
-<main class="ml" id="mo"><h1>Học ${MONT} ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. ${het?`Đủ ${co.size} bài của cả năm, chọn chương để xem các bài. Muốn làm cả đề kiểm tra thì sang ${TL}.`:`Đang có ${co.size} bài của ${doan}; các bài khác em vẫn luyện câu hỏi được ở ${TL}.`}</p>
+<main class="ml" id="mo"><h1>Học ${MONT} ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. ${het?`Đủ ${co.size} bài của cả năm, chọn ${cd} để xem các bài. Muốn làm cả đề kiểm tra thì sang ${TL}.`:`Đang có ${co.size} bài của ${doan}; các bài khác em vẫn luyện câu hỏi được ở ${TL}.`}</p>
 ${hai?(nh?nh.map(([t,c],i)=>[t,chs.filter(k=>k<=c&&(!i||k>nh[i-1][1]))]):[['Học kì I',chs.filter(c=>c<=h1)],['Học kì II',chs.filter(c=>c>h1)]]).map(([t,cs])=>`<h2>${t}</h2>\n${cs.map(cu).join('\n')}`).join('\n'):[...chs].sort((p,q)=>coCh.includes(q)-coCh.includes(p)||p-q).map(cu).join('\n')}
 ${{'toan-12':1,'ly-12':1,'hoa-12':1,'sinh-12':1}[K]&&!XEM?`<p class="dan">Ôn thi tốt nghiệp THPT: <a href="${goc}on-thi-tot-nghiep${{ly:'-vat-li',hoa:'-hoa-hoc',sinh:'-sinh-hoc'}[mon]||''}.html">làm đề thử, xem chủ đề nào cần học lại</a>.</p>\n`:''}<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
 <script>{let M={};try{M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}}catch(e){}
@@ -223,11 +223,12 @@ ${DEM}</body></html>
 /* giữ dấu trừ với phân số, số có dấu cách hàng nghìn và "x = 2" trên cùng một dòng (chỉ phần chữ, không đụng mã) */
 const lien=h=>gocMu(h).replace(/−(<span class="fr"><span>(?:(?!<span).)*?<\/span><span>(?:(?!<span).)*?<\/span><\/span>)/g,'<span class="lien">−$1</span>').replace(/(\d) (?=\d{3}(?!\d))/g,'$1&nbsp;').replace(/(<\/i>|<\/sub>|<\/sup>|′) ([=≠>]) (?=−?\d)/g,'$1&nbsp;$2&nbsp;');
 const lienTrang=h=>{const i=h.indexOf('<main>'),j=h.indexOf('</main>');return h.slice(0,i)+h.slice(i,j).split(/(<svg[\s\S]*?<\/svg>)/).map((s,k)=>k%2?s:lien(s)).join('')+h.slice(j)};
-const F=fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.test(f)),BAI={},CO={};
-for(const f of F){const B=chuan(require(path.join(SRC,'hoc',f))),K=`${B.mon}-${B.lop}`;BAI[`${K}-${B.bai}`]=B;(CO[K]=CO[K]||[]).push(B.bai)}
+const LOC=(process.argv.find(a=>a.startsWith('--loc='))||'').slice(6);   /* --loc=toan-5: chỉ dựng các bài có tên bắt đầu như vậy, để thử nhanh */
+const BAI={},CO={};
+for(const [,B] of dsHoc()){const K=`${B.mon}-${B.lop}`;BAI[`${K}-${B.bai}`]=B;(CO[K]=CO[K]||[]).push(B.bai)}
 const ghi=(K,ten,h)=>{const ra=XEM?path.join(XEM,ten):path.join(GOC,'hoc',K,ten);fs.mkdirSync(path.dirname(ra),{recursive:true});fs.writeFileSync(ra,h);console.log('bài học',path.relative(GOC,ra),Math.round(h.length/1024)+' KB')};
 /* môn khác Toán: ngân hàng rút gọn của lớp nằm cạnh các bài (hoc/<môn>-<lớp>/kho.js), ghi trước để lấy số phiên bản */
-for(const K in CO){const [m,l]=K.split('-');if(m!=='toan')ghi(K,'kho.js',lopKho(m,+l))}
-for(const B of Object.values(BAI)){ghi(`${B.mon}-${B.lop}`,`bai-${B.bai}.html`,lienTrang(canTrang(dung(B))));
+for(const K in CO){const [m,l]=K.split('-');if(m!=='toan'&&K.startsWith(LOC))ghi(K,'kho.js',lopKho(m,+l))}
+for(const B of Object.values(BAI).filter(B=>`${B.mon}-${B.lop}-bai-${B.bai}`.startsWith(LOC))){ghi(`${B.mon}-${B.lop}`,`bai-${B.bai}.html`,lienTrang(canTrang(dung(B))));
   if(XEM&&B.mon==='toan')for(const k of [`mon/${B.mon}.js`,`lop/${B.lop}.js`]){fs.mkdirSync(path.join(XEM,path.dirname(k)),{recursive:true});fs.copyFileSync(path.join(GOC,k),path.join(XEM,k))}}
-for(const K in CO){const [m,l]=K.split('-');ghi(K,'index.html',mucLuc(m,+l))}
+for(const K in CO){const [m,l]=K.split('-');if(LOC&&!LOC.startsWith(K))continue;ghi(K,'index.html',mucLuc(m,+l))}
