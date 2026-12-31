@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 12, Bài 20. Kim loại trong tự nhiên và phương pháp tách kim loại */
+const {bai,giua}=require('./ki-hieu-hoa.js');
+module.exports=bai(20,{
+  moTa:'Quặng, nguyên tắc và ba phương pháp tách kim loại, tái chế kim loại.',
+  mucTieu:['Nêu được tên, thành phần một số quặng.','Chọn được phương pháp tách phù hợp với độ hoạt động của kim loại.','Giải được bài toán nhiệt luyện, sản xuất từ quặng.','Nêu được ý nghĩa của tái chế kim loại.'],
+  lyThuyet:[
+    {t:'Kim loại trong tự nhiên',
+     h:'<p>Hầu hết ở dạng <b>hợp chất</b> trong quặng. Một số ít như vàng, bạc, platinum gặp ở dạng đơn chất.</p><table class="nho"><tr><th scope="row">Hematite, magnetite</th><td>Fe2O3, Fe3O4</td></tr><tr><th scope="row">Pyrite</th><td>FeS2</td></tr><tr><th scope="row">Bauxite</th><td>Al2O3·2H2O</td></tr><tr><th scope="row">Zinc blende</th><td>ZnS</td></tr><tr><th scope="row">Dolomite</th><td>CaCO3·MgCO3</td></tr><tr><th scope="row">Halite</th><td>NaCl</td></tr></table>',
+     hoi:{q:'Quặng dùng để sản xuất nhôm là',o:['hematite','pyrite','bauxite','dolomite'],d:2,g:'Thành phần chính là Al2O3·2H2O.'}},
+    {t:'Ba phương pháp tách kim loại',
+     h:'<p>Nguyên tắc: <b>khử ion kim loại</b> M^{n+} + $n$e -> M.</p><table class="nho"><tr><th scope="row">Điện phân nóng chảy</th><td>kim loại hoạt động mạnh: Na, K, Mg, Ca, <b>Al</b></td></tr><tr><th scope="row">Nhiệt luyện</th><td>kim loại trung bình, yếu: Zn, Fe, Cu; chất khử C, CO, H2</td></tr><tr><th scope="row">Thuỷ luyện, điện phân dung dịch</th><td>kim loại trung bình, yếu: Cu, Ag, Au</td></tr></table>',
+     saiHay:'Dùng CO khử Al2O3 hoặc MgO. CO chỉ khử được oxide của kim loại đứng sau Al.',
+     hoi:{q:'CO dư khử được oxide nào?',o:['Al2O3','MgO','CaO','Fe2O3'],d:3,g:'Fe đứng sau Al.'}},
+    {t:'Sản xuất một số kim loại và tái chế',
+     h:giua('2ZnS + 3O2 ->{t°} 2ZnO + 2SO2')+giua('ZnO + C ->{t°} Zn + CO')+'<p>Nhôm: điện phân Al2O3 nóng chảy, thêm <b>cryolite</b> Na3AlF6 để hạ nhiệt độ nóng chảy và tăng độ dẫn điện.</p><p>Tái chế: thu gom, phân loại, xử lí sơ bộ, nung chảy, tinh luyện, đúc. Tái chế nhôm tiết kiệm phần lớn năng lượng so với sản xuất từ quặng.</p>',
+     hoi:{q:'Vai trò của cryolite khi sản xuất nhôm là',o:['chất khử','hạ nhiệt độ nóng chảy của hỗn hợp','tạo màu','chất oxi hoá'],d:1,g:'Nhờ đó tiết kiệm năng lượng.'}},
+  ],
+  nhoNhanh:[['Từ Al trở về trước','Điện phân nóng chảy'],['Zn, Fe, Cu','Nhiệt luyện'],['CO khử oxide','Sau Al'],['n(O bị lấy)','n(CO2)'],['Bauxite','Al2O3·2H2O'],['Cryolite','Na3AlF6']],
+  dang:[
+    {t:'Quặng, phương pháp tách, tái chế',ids:['ta','nc','khu','qu','pp','hon','nb','tai','ds','d2','dem'],
+     nhan:'Hỏi tên quặng, phương pháp, chất rắn còn lại.',
+     cach:['Xác định vị trí kim loại so với Al.','Dẫn CO qua hỗn hợp oxide: chỉ oxide sau Al bị khử.'],
+     vd:{de:'Cho H2 dư qua CuO, MgO nung nóng thu được chất rắn gì?',giai:['CuO bị khử thành Cu, MgO không bị khử.','Cu và MgO.']},
+     sai:'Cho rằng MgO cũng bị khử.'},
+    {t:'Nhiệt luyện, bảo toàn oxygen',ids:['co','ox','mg'],
+     nhan:'Khử oxide bằng CO, H2; cho kết tủa CaCO3.',
+     cach:['n(O trong oxide) = n(CO) = n(CO2) = n(CaCO3).','m(chất rắn) = m(oxide) − 16n(O).'],
+     vd:{de:'16 g Fe2O3 cần bao nhiêu mol CO để khử hết?',giai:['n(O) = 3 · 0,1.','0,3 mol.']},
+     sai:'Trừ 44 cho mỗi mol CO2 thay vì trừ 16.'},
+    {t:'Sản xuất từ quặng',ids:['gang','zn'],
+     nhan:'Cho khối lượng quặng, phần trăm, hiệu suất.',
+     cach:['Tính khối lượng chất tinh khiết.','Lập tỉ lệ khối lượng rồi nhân hiệu suất.'],
+     vd:{de:'100 tấn quặng chứa 80% Fe2O3, hiệu suất 90%. Tính khối lượng Fe.',giai:['80 · 112 : 160 = 56 tấn.','50,4 tấn.']},
+     sai:'Quên 1 Fe2O3 có 2 Fe.'},
+  ],
+  giai:{co:'Tính số mol oxide rồi suy ra số mol kim loại.',ox:'Khối lượng giảm chính là khối lượng O trong oxide bị khử.',gang:'160 g Fe2O3 chứa 112 g Fe.',zn:'97 g ZnS chứa 65 g Zn.',mg:'1 mol Cl2 ứng với 2 mol Na.'},
+},12);

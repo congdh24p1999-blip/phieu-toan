@@ -22,7 +22,7 @@ for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.te
       if(k==='ds')continue;
       q.giai=buocGiai(q,(B.giai||{})[id]);if(!q.giai){if(LY&&k==='nlc'&&!T.tln[id+'t'])break;if(LY&&/<br>1\. /.test(q.stem))break;if(HOA&&/ nào sau đây |^Cho các .* Có bao nhiêu /.test(chu(q.stem)))break;   /* Hoá học: câu phân loại, đếm chất */bao(`${id}: thiếu giai`);break}   /* môn khác Toán: câu lí thuyết dùng sol sẵn có */
       const g=q.giai.map(chu),all=chu(q.stem)+' '+g.join(' ');
-      if(/undefined|NaN|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(KHONG.has(id)?'':all.replace(/> 0|= 0|− 0(?= =)/g,'').replace(LY?/− 0(?=\))/g:/$^/,'').replace(HOA?/(?<=[A-Za-z\d])[+−] (?=\+ )/g:/$^/,' ')))   /* Hoá học: điện tích ion đứng trước dấu cộng, vd RCOO− + Ca2+ */
+      if(/undefined|NaN|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(KHONG.has(id)?'':all.replace(/> 0|= 0|− 0(?= =)/g,'').replace(LY?/− 0(?=\))/g:/$^/,'').replace(HOA?/(?<=[A-Za-z\d₀-₉])[+−] (?=\+ )/g:/$^/,' ')))   /* Hoá học: điện tích ion đứng trước dấu cộng, vd RCOO− + Ca2+ */
         bao(`${id} #${i}: chữ lạ: ${all.slice(0,400)}`);
       if(HOA&&k==='nlc'&&!T.tln[id+'t'])continue;   /* đáp án là chữ, công thức: xem bằng mắt */
       const a=k==='tln'?fmtAns(q.ans):HOA?chu(q.opts[q.ans]).match(/^[+−]?[\d,\s]*/)[0]:chu(q.opts[q.ans]).replace(/ (nghìn đồng|km|cm[²³]?|m|N)$/,'');

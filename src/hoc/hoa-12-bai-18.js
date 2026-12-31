@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 12, Bài 18. Cấu tạo và liên kết trong tinh thể kim loại */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(18,{
+  moTa:'Đặc điểm cấu tạo nguyên tử, tinh thể kim loại và liên kết kim loại.',
+  mucTieu:['Viết được cấu hình electron của nguyên tử, ion kim loại.','So sánh được bán kính, độ âm điện của kim loại với phi kim cùng chu kì.','Trình bày được bản chất của liên kết kim loại.'],
+  lyThuyet:[
+    {t:'Nguyên tử kim loại',
+     h:'<p>Hầu hết kim loại có <b>1, 2 hoặc 3 electron ở lớp ngoài cùng</b>. So với phi kim cùng chu kì: bán kính lớn hơn, độ âm điện nhỏ hơn, dễ nhường electron.</p><p>Kim loại chiếm phần lớn bảng tuần hoàn: nhóm IA (trừ H), IIA, IIIA (trừ B), một phần IVA, VA, VIA và các nhóm B.</p>',
+     hoi:{q:'Cấu hình electron của nguyên tử kim loại là',o:['1s^{2}2s^{2}2p^{5}','1s^{2}2s^{2}2p^{6}3s^{1}','1s^{2}2s^{2}2p^{6}','1s^{2}2s^{2}2p^{4}'],d:1,g:'Lớp ngoài cùng có 1 electron: sodium.'}},
+    {t:'Tinh thể kim loại',
+     h:'<p>Ở nhiệt độ phòng, kim loại ở thể rắn (trừ thuỷ ngân) và có cấu tạo tinh thể: các <b>ion dương kim loại</b> ở nút mạng, các <b>electron hoá trị</b> chuyển động tự do trong toàn mạng.</p>',
+     hoi:{q:'Ở nút mạng tinh thể kim loại là',o:['ion âm','phân tử','ion dương kim loại','electron tự do'],d:2,g:'Electron hoá trị đã tách ra thành electron tự do.'}},
+    {t:'Liên kết kim loại',
+     h:'<p>Hình thành do lực <b>hút tĩnh điện</b> giữa các electron hoá trị tự do và các ion dương kim loại.</p><table class="nho"><tr><th scope="row">Khác liên kết cộng hoá trị</th><td>electron là của chung toàn mạng, không phải của riêng hai nguyên tử</td></tr><tr><th scope="row">Khác liên kết ion</th><td>hút giữa ion dương và electron, không phải giữa ion dương và ion âm</td></tr></table>',
+     saiHay:'Nói liên kết kim loại là lực hút giữa ion dương và ion âm.',
+     hoi:{q:'Liên kết kim loại là lực hút giữa',o:['electron tự do và ion dương','ion dương và ion âm','hai nguyên tử dùng chung electron','các phân tử'],d:0,g:'Electron tự do giữ các ion dương lại với nhau.'}},
+  ],
+  nhoNhanh:[['Lớp ngoài cùng','1 đến 3 electron'],['Bán kính','Lớn hơn phi kim cùng chu kì'],['Độ âm điện','Nhỏ hơn phi kim cùng chu kì'],['Nút mạng','Ion dương'],['Electron hoá trị','Chuyển động tự do'],['Thể lỏng','Thuỷ ngân']],
+  dang:[
+    {t:'Cấu hình electron, vị trí',ids:['nt','ch','kl','ion','so','hat'],
+     nhan:'Hỏi cấu hình, số electron ngoài cùng, số hiệu nguyên tử.',
+     cach:['Viết cấu hình theo $Z$, nhìn lớp ngoài cùng.','Tổng hạt: 2$Z$ + $N$ và 2$Z$ − $N$.'],
+     vd:{de:'Viết cấu hình ion Al^3+ ($Z$ = 13).',giai:['Al: 1s^{2}2s^{2}2p^{6}3s^{2}3p^{1}, nhường 3 electron lớp ngoài cùng.','1s^{2}2s^{2}2p^{6}.']},
+     sai:'Bỏ electron ở phân lớp 2p.'},
+    {t:'Tinh thể, liên kết, so sánh',ids:['lk','bk','nb','th','ds','dem'],
+     nhan:'Hỏi bản chất liên kết, thứ tự bán kính.',
+     cach:['Chu kì: bán kính giảm từ trái sang phải.','Nhóm: bán kính tăng từ trên xuống.'],
+     vd:{de:'Xếp bán kính Na, K, Mg tăng dần.',giai:['Mg và Na cùng chu kì 3: Mg nhỏ hơn. K ở chu kì 4: lớn nhất.','Mg < Na < K.']},
+     sai:'Cho rằng $Z$ lớn thì bán kính luôn lớn.'},
+    {t:'Bán kính nguyên tử từ khối lượng riêng',ids:['bk2'],
+     nhan:'Cho khối lượng riêng, phần trăm thể tích các nguyên tử chiếm chỗ.',
+     cach:['Thể tích 1 mol tinh thể: M : D.','Nhân phần trăm chiếm chỗ, chia $N_{A}$ ra thể tích một nguyên tử.','r = ∛(3V : 4π).'],
+     vd:{de:'Vì sao phải nhân với 74%?',giai:['Trong tinh thể có khe rỗng giữa các hình cầu.','Chỉ 74% thể tích là của nguyên tử.']},
+     sai:'Quên đổi cm ra Å.'},
+  ],
+  giai:{hat:'Lập hệ phương trình theo Z và N.',so:'Tìm lớp có số thứ tự lớn nhất.',bk2:'Tính thể tích của một nguyên tử rồi suy ra bán kính.'},
+},12);
