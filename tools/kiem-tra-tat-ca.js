@@ -28,7 +28,7 @@ const NHOM={
   /* mở trang bằng trình duyệt thật: để riêng một nhóm, mỗi lúc hai trình duyệt, vì các bài thử chờ theo thời gian nên máy bận quá dễ báo lỗi nhầm */
   'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-tu-luyen.js','node tools/thu-on-thi.js','node tools/thu-khtn.js'],
 };
-/* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều năm máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
+/* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều sáu máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
 chia(6,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
 const CUNG_LUC={'giao-dien':2};
 
