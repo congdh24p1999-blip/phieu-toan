@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 12, Bài 10. Protein và enzyme */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(10,{
+  moTa:'Cấu tạo, tính chất của protein, phản ứng màu, sự đông tụ và vai trò của enzyme.',
+  mucTieu:['Nêu được cấu tạo của protein.','Trình bày được phản ứng thuỷ phân, phản ứng màu, sự đông tụ.','Nêu được đặc điểm xúc tác của enzyme.','Giải được bài toán số mắt xích, hàm lượng.'],
+  lyThuyet:[
+    {t:'Cấu tạo protein',
+     h:'<p>Protein là hợp chất cao phân tử, tạo bởi một hay nhiều chuỗi <b>polypeptide</b>. Protein đơn giản chỉ gồm các α-amino acid; protein phức tạp có thêm phần "phi protein" (nucleic acid, lipid, carbohydrate).</p><table class="nho"><tr><th scope="row">Dạng sợi, không tan trong nước</th><td>keratin (tóc, móng), collagen (da, sụn), fibroin (tơ tằm)</td></tr><tr><th scope="row">Dạng cầu, tan tạo dung dịch keo</th><td>albumin (lòng trắng trứng), hemoglobin (máu)</td></tr></table>',
+     hoi:{q:'Protein tan trong nước tạo dung dịch keo là',o:['keratin','collagen','albumin','fibroin'],d:2,g:'Albumin là protein dạng cầu.'}},
+    {t:'Tính chất hoá học',
+     h:'<table class="nho"><tr><th scope="row">Thuỷ phân</th><td>tạo peptide rồi α-amino acid</td></tr><tr><th scope="row">Biuret: Cu(OH)2 trong kiềm</th><td>dung dịch màu <b>tím</b></td></tr><tr><th scope="row">HNO3 đặc</th><td>chất rắn màu <b>vàng</b></td></tr><tr><th scope="row">Đông tụ</th><td>do nhiệt, acid, base, muối kim loại nặng</td></tr></table><p>Ví dụ đông tụ: luộc trứng, gạch cua nổi khi nấu canh, làm đậu phụ.</p>',
+     saiHay:'Nhầm hai phản ứng màu: biuret tím, nitric acid vàng.',
+     hoi:{q:'Cho HNO3 đặc vào lòng trắng trứng xuất hiện chất rắn màu',o:['tím','vàng','xanh lam','đỏ gạch'],d:1,g:'Do phản ứng nitro hoá vòng benzene của một số gốc amino acid.'}},
+    {t:'Enzyme',
+     h:'<p>Hầu hết enzyme là <b>protein</b> xúc tác cho phản ứng sinh hoá. Đặc điểm: <b>tính chọn lọc cao</b> và tốc độ phản ứng rất lớn, hoạt động ở điều kiện êm dịu.</p><table class="nho"><tr><th scope="row">Amylase</th><td>thuỷ phân tinh bột</td></tr><tr><th scope="row">Protease</th><td>thuỷ phân protein</td></tr><tr><th scope="row">Lipase</th><td>thuỷ phân chất béo</td></tr></table>',
+     hoi:{q:'Nấu chín rồi để nguội, enzyme thường mất hoạt tính vì',o:['bị biến tính bởi nhiệt','bị hoà tan','bị lên men','biến thành tinh bột'],d:0,g:'Nhiệt phá vỡ cấu trúc không gian của protein.'}},
+  ],
+  nhoNhanh:[['Biuret','Màu tím'],['HNO3 đặc','Màu vàng'],['Đông tụ','Nhiệt, acid, base, muối kim loại nặng'],['Keratin','Tóc, móng, sừng'],['Amylase','Tinh bột'],['Enzyme','Chọn lọc cao']],
+  dang:[
+    {t:'Cấu tạo, tính chất protein',ids:['pr','dt','loai','co','nb','tn1','ds','dem'],
+     nhan:'Hỏi loại protein, hiện tượng, tác nhân đông tụ.',
+     cach:['Màu tím: biuret. Màu vàng: nitric acid.','Đun nóng, vắt chanh, thêm muối chì: đông tụ.'],
+     vd:{de:'Phân biệt dung dịch lòng trắng trứng và glycerol.',giai:['Dùng Cu(OH)2 trong kiềm.','Lòng trắng trứng: tím; glycerol: xanh lam.']},
+     sai:'Cho rằng mọi protein đều tan trong nước.'},
+    {t:'Enzyme và vận dụng',ids:['vt','gt','d2'],
+     nhan:'Hỏi vai trò enzyme, giải thích hiện tượng đời sống.',
+     cach:['Tên enzyme gợi ra chất phản ứng.','Nhiệt độ quá cao làm enzyme mất hoạt tính.'],
+     vd:{de:'Vì sao nhai cơm lâu thấy ngọt?',giai:['Amylase trong nước bọt thuỷ phân tinh bột.','Sản phẩm maltose, glucose có vị ngọt.']},
+     sai:'Cho rằng nhiệt độ càng cao enzyme càng hoạt động mạnh.'},
+    {t:'Tính toán',ids:['mx','fe','nn','kg'],
+     nhan:'Số mắt xích, phân tử khối theo phần trăm Fe, hàm lượng protein.',
+     cach:['Số mắt xích = n(amino acid) : n(protein).','M = 56 · số Fe : %Fe.'],
+     vd:{de:'Protein chứa 0,16% Fe, mỗi phân tử có 1 nguyên tử Fe. Tính M.',giai:['56 : 0,0016.','35 000.']},
+     sai:'Quên đổi phần trăm ra số thập phân.'},
+  ],
+  giai:{mx:'Số mắt xích bằng số mol alanine chia cho số mol protein.',fe:'Khối lượng iron trong 1 mol protein là 56 g.',nn:'Nhân hàm lượng nitrogen với 6,25.',kg:'Nhân khối lượng cơ thể với nhu cầu mỗi kg.'},
+},12);
