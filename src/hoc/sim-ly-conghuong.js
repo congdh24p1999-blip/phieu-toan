@@ -1,0 +1,8 @@
+/* Cộng hưởng, f0 = 4 Hz; đường cong minh hoạ có đỉnh đúng tại f0 */
+moPhong({a:2,x:2,dap:[[4,2],[4,1],[4,5]],oa:v=>simSo(v)+' Hz',ox:v=>v+'',
+  ve(f,c){const h=(f,c)=>{const b=.5+.35*(c-1);return 75/Math.sqrt((f-4)**2+b*b)},X=44,Y=318,k=34,A=h(f,c),C=175,Yv=50;let g='';for(let i=1;i<=8;i++)g+=lT(X+i*k,Y,X+i*k,Y+5,'t')+`<text x="${X+i*k}" y="${Y+16}" text-anchor="middle">${i}</text>`;
+    return{svg:lT(C-160,Yv,C+160,Yv,'l')+`<circle cx="${(C-A).toFixed(1)}" cy="${Yv}" r="11" fill="var(--accent)" opacity=".3"/><circle cx="${(C+A).toFixed(1)}" cy="${Yv}" r="11" fill="var(--accent)" opacity=".3"/><circle cx="${C}" cy="${Yv}" r="11" fill="var(--accent)"/>`+lM(C+14,Yv+24,A-14,0,'pen')+lM(C-14,Yv+24,A-14,180,'pen')+lC(C,Yv-22,'vật dao động trong khoảng này')
+        +g+lTr(X,Y,8*k+10,176,'tần số của lực (Hz)','biên độ')+lT(X+4*k,Y,X+4*k,Y-168,'l',lK)+lDt(v=>h(v,c),.2,8,v=>X+v*k,v=>Y-v)+`<circle cx="${X+f*k}" cy="${(Y-A).toFixed(1)}" r="7" fill="var(--pen)"/>`+lT(X+f*k,Y,X+f*k,Y-A,'p')
+        +lD(376,`Tần số lực ${simSo(f)} Hz, tần số riêng 4 Hz`)+lD(402,f===4?'Hai tần số bằng nhau: cộng hưởng':`Lệch nhau ${simSo(Math.abs(f-4))} Hz: chưa cộng hưởng`,f===4?'pen':'muted',16),
+      chu:f===4?(c>=4?'Vẫn cộng hưởng nhưng lực cản lớn nên đỉnh <b>thấp và tù</b>.':'Biên độ đạt <b>cực đại</b>. Lực cản càng nhỏ, đỉnh càng cao và nhọn.'):`Vật dao động với tần số của <b>lực</b>, ${simSo(f)} Hz. Càng gần 4 Hz biên độ càng lớn.`}},
+  tt:[['Chỉnh tần số của lực để có cộng hưởng.',f=>f===4],['Cộng hưởng với biên độ lớn nhất có thể.',(f,c)=>f===4&&c===1],['Cộng hưởng nhưng biên độ nhỏ nhất, như toà nhà có bộ giảm rung.',(f,c)=>f===4&&c===5]]});

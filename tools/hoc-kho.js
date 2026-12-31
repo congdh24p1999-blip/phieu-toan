@@ -8,10 +8,11 @@ const fs=require('fs'),path=require('path'),vm=require('vm');
 const SRC=path.join(__dirname,'../src'),rd=f=>fs.readFileSync(path.join(SRC,f),'utf8'),doc=f=>fs.existsSync(path.join(SRC,f))?rd(f):'';
 const goi=t=>{for(const p of [t,'/opt/npm-tools/node_modules/'+t])try{return require(p)}catch(e){}try{return require(require('child_process').execSync('npm root -g').toString().trim()+'/'+t)}catch(e){return null}};
 /* chương đúng như SGK (ngân hàng chia nhỏ chương để đề phủ đều bài): [số chương, tên, bài đầu, bài cuối]; hk1: số nhóm đầu thuộc học kì I */
-const CHUONG={'ly-10':{hk1:3,ds:[['I','Mở đầu',1,3],['II','Động học',4,12],['III','Động lực học (Bài 13 – 20)',13,20],['III','Động lực học (Bài 21 – 22)',21,22],['IV','Năng lượng, công, công suất',23,27],['V','Động lượng',28,30],['VI','Chuyển động tròn đều',31,32],['VII','Biến dạng của vật rắn. Áp suất chất lỏng',33,34]]}};
+const CHUONG={'ly-10':{hk1:3,ds:[['I','Mở đầu',1,3],['II','Động học',4,12],['III','Động lực học (Bài 13 – 20)',13,20],['III','Động lực học (Bài 21 – 22)',21,22],['IV','Năng lượng, công, công suất',23,27],['V','Động lượng',28,30],['VI','Chuyển động tròn đều',31,32],['VII','Biến dạng của vật rắn. Áp suất chất lỏng',33,34]]},
+  'ly-11':{hk1:2,ds:[['I','Dao động',1,7],['II','Sóng',8,15],['III','Điện trường',16,21],['IV','Dòng điện. Mạch điện',22,26]]}};
 const MON={
   toan:{ten:'Toán',xuong:'Xưởng đề Toán',core:'core.js',lop:[6,7,8,9,10,11,12],hk1:{6:5,7:5,8:5,9:5,10:5,11:5,12:3}},
-  ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10],trang:'vat-li.html',ma:'l'},
+  ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10,11],trang:'vat-li.html',ma:'l'},
 };
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'],DA={};
 function kho(mon){
@@ -43,7 +44,7 @@ function lopKho(mon,lop){
   /* lớp khác: bỏ phần đăng kí dạng và các khối riêng của file, chỉ giữ hàm, kí hiệu dùng chung */
   const bo=js=>{let o='',i=0;for(const n of acorn.parse(js,{ecmaVersion:'latest'}).body)if(n.type==='BlockStatement'||(n.type==='ExpressionStatement'&&n.expression.type==='CallExpression'&&REG.has(n.expression.callee.name))){o+=js.slice(i,n.start);i=n.end}return o+js.slice(i)};
   const f=g=>fs.readdirSync(path.join(SRC,mon)).filter(x=>new RegExp(`^${mon}${g}[a-z]\\.js$`).test(x)).sort().map(x=>rd(`${mon}/${x}`));
-  const js=[bo(rd('core1.js')),bo(rd('core2.js')),rd('mon-nen.js'),rd(`${mon}/${mon}-nen.js`),...[11,12].filter(g=>g!==lop).flatMap(f).map(bo),...f(lop),rd('figtidy.js'),doc(`hoc/cau-${mon}-${lop}.js`),'Object.assign(globalThis,{T,RNG,fmtAns,strip});'].join('\n');
+  const js=[bo(rd('core1.js')),bo(rd('core2.js')),rd('mon-nen.js'),rd(`${mon}/${mon}-nen.js`),...({11:[],12:[11]}[lop]||[11,12]).flatMap(f).map(bo),...f(lop),rd('figtidy.js'),doc(`hoc/cau-${mon}-${lop}.js`),'Object.assign(globalThis,{T,RNG,fmtAns,strip});'].join('\n');
   if(!esbuild)return js;
   return`/*! © 2026 ${MON[mon].xuong} – bảo lưu mọi quyền. */\n`+esbuild.buildSync({stdin:{contents:js,loader:'js'},bundle:true,treeShaking:true,minify:true,write:false,format:'iife',charset:'utf8',target:'es2020',legalComments:'none'}).outputFiles[0].text;
 }

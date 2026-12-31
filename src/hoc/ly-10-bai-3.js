@@ -47,6 +47,6 @@ module.exports=bai(3,{
      sai:'Lấy $Δs$ chia cho $Δt$ để ra $Δv$.'},
   ],
   giai:{
-    nn:'Tính giá trị trung bình, rồi độ lệch của từng lần đo, rồi trung bình các độ lệch.',tuyet:'Sai số tuyệt đối bằng sai số ngẫu nhiên trung bình cộng sai số dụng cụ.',tidoi:'Sai số tỉ đối bằng sai số tuyệt đối chia cho giá trị trung bình.',nguoc:'Tính ngược: sai số tuyệt đối bằng sai số tỉ đối nhân với giá trị trung bình.',tong:'Tổng hay hiệu đều cộng các sai số tuyệt đối.',vel:'Tốc độ là một thương nên cộng hai sai số tỉ đối.',dv:'Tính tốc độ, tính sai số tỉ đối, rồi nhân lại để có sai số tuyệt đối.',thuoc:'Một đầu vật trùng vạch 0 nên chỉ cần đọc vạch ở đầu kia.',tbt:'Cộng ba kết quả rồi chia cho 3.',
+    nn:['Tính giá trị trung bình, rồi độ lệch của từng lần đo, rồi trung bình các độ lệch.','*'],tuyet:'Sai số tuyệt đối bằng sai số ngẫu nhiên trung bình cộng sai số dụng cụ.',tidoi:'Sai số tỉ đối bằng sai số tuyệt đối chia cho giá trị trung bình.',nguoc:'Tính ngược: sai số tuyệt đối bằng sai số tỉ đối nhân với giá trị trung bình.',tong:'Tổng hay hiệu đều cộng các sai số tuyệt đối.',vel:'Tốc độ là một thương nên cộng hai sai số tỉ đối.',dv:'Tính tốc độ, tính sai số tỉ đối, rồi nhân lại để có sai số tuyệt đối.',thuoc:'Một đầu vật trùng vạch 0 nên chỉ cần đọc vạch ở đầu kia.',tbt:'Cộng ba kết quả rồi chia cho 3.',
   },
 });

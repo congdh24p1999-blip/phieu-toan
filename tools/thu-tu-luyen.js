@@ -25,7 +25,7 @@ async function thu(br,U,ten,o){
     await lop(g);await tran('lớp '+g);const co=!!HOC[g];
     if(!!await p.$('.tuhoc')!==co)fail(`${ten} lớp ${g}: phần học từng bài ${co?'thiếu':'thừa'}`);
     if(await p.isVisible('#tuGo')===co)fail(`${ten} lớp ${g}: khung tạo phiếu ${co?'phải gập sẵn':'phải hiện sẵn'}`);
-    if(!!await p.$('a[href="hoc/ly-10/"]')!==(g===10))fail(`${ten} lớp ${g}: lối vào trang học Vật lí 10 ${g===10?'thiếu':'thừa'}`);
+    for(const l of [10,11])if(!!await p.$(`a[href="hoc/ly-${l}/"]`)!==(g===l))fail(`${ten} lớp ${g}: lối vào trang học Vật lí ${l} ${g===l?'thiếu':'thừa'}`);
     if(co){
       const L=await p.$$eval('.tuhoc li a',l=>l.map(a=>a.getAttribute('href')));
       if(L.length!==HOC[g])fail(`${ten} lớp ${g}: ${L.length} bài, cần ${HOC[g]}`);

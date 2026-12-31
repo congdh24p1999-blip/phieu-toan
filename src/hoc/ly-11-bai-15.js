@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 11, Bài 15. Thực hành: Đo tốc độ truyền âm */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(15,{
+  moTa:'Đo tốc độ truyền âm bằng ống cộng hưởng: nguyên tắc sóng dừng, các bước đo, xử lí số liệu, sai số.',
+  mucTieu:['Giải thích được vì sao có lúc âm nghe to nhất.','Biết các bước đo tốc độ truyền âm trong không khí.','Tính được bước sóng, tốc độ truyền âm từ số liệu.','Tính được sai số của phép đo.'],
+  lyThuyet:[
+    {t:'Nguyên tắc của thí nghiệm',
+     h:'<p>Loa phát âm tần số $f$ vào ống trụ có pít-tông. Sóng âm phản xạ ở mặt pít-tông, gặp sóng tới. Ở những vị trí thích hợp, trong cột không khí có <b>sóng dừng</b>:</p><ul><li>mặt pít-tông là <b>nút</b>;</li><li>gần miệng ống là <b>bụng</b>: âm nghe <b>to nhất</b>.</li></ul>',
+     hoi:{q:'Khi âm nghe to nhất, tại mặt pít-tông có',o:['bụng sóng','cả nút và bụng','không có sóng','nút sóng'],d:3,g:'Lớp không khí sát mặt pít-tông không dao động được theo phương vuông góc với mặt đó.'}},
+    {t:'Công thức tính',
+     h:'<p>Hai vị trí liên tiếp của pít-tông cho âm to nhất cách nhau nửa bước sóng:</p><p style="text-align:center;font-size:1.1em">$l_2 - l_1 = [λ|2]$ nên $v = λf = 2(l_2 - l_1)f$</p><p>Dùng hiệu hai vị trí thay vì một vị trí, vì bụng sóng không nằm đúng miệng ống mà hơi nhô ra ngoài.</p>',
+     saiHay:'Coi khoảng cách hai vị trí liên tiếp là một bước sóng, nên kết quả chỉ được một nửa.',
+     hoi:{q:'f = 850 Hz, hai vị trí liên tiếp cách nhau 20 cm. Tốc độ truyền âm là',o:['170 m/s','340 m/s','680 m/s','42,5 m/s'],d:1,g:'λ = 0,4 m; v = 0,4 · 850 = 340 m/s.'}},
+    {t:'Các bước đo',
+     h:'<ol><li>Đặt loa gần miệng ống, chọn tần số trên máy phát tần số.</li><li>Dịch pít-tông <b>từ từ</b> ra xa miệng ống, tới khi nghe âm to nhất lần đầu, ghi $l_1$.</li><li>Dịch tiếp tới lần to nhất thứ hai, ghi $l_2$.</li><li>Đo lại nhiều lần, tính $v$ từng lần rồi lấy trung bình.</li></ol>',
+     hoi:{q:'Cách nào làm kết quả đo kém chính xác?',o:['Dịch pít-tông thật nhanh','Đo nhiều lần','Giữ phòng yên lặng','Dò kĩ quanh chỗ âm to nhất'],d:0,g:'Dịch nhanh thì khó xác định đúng chỗ âm to nhất.'}},
+    {t:'Xử lí số liệu',
+     h:'<ul><li>Giá trị trung bình của các lần đo.</li><li>Sai số tuyệt đối trung bình: trung bình các độ lệch (không dấu) so với giá trị trung bình.</li><li>Kết quả viết dạng trung bình ± sai số.</li></ul>',
+     hoi:{q:'Ba lần đo được 338, 341, 344 m/s. Sai số tuyệt đối trung bình là',o:['6 m/s','3 m/s','2 m/s','1 m/s'],d:2,g:'Trung bình 341; độ lệch 3, 0, 3; trung bình là 2 m/s.'}},
+  ],
+  nhoNhanh:[['Hai vị trí to nhất liền nhau','Cách nhau $[λ|2]$'],['Tốc độ truyền âm','$v = 2(l_2 - l_1)f$'],['Mặt pít-tông','Nút sóng'],['Gần miệng ống','Bụng sóng'],['Vị trí thứ 1 đến thứ $n$','$(n - 1)[λ|2]$'],['Kết quả','Trung bình ± sai số']],
+  dang:[
+    {t:'Cách làm và giải thích thí nghiệm',ids:['tn','ct','dc','gt','sai'],
+     nhan:'Hỏi dụng cụ, vì sao âm to nhất, cách giảm sai số.',
+     cach:['Âm to nhất: có sóng dừng, bụng ở gần miệng ống.','Giảm sai số: đo hiệu hai vị trí, đo nhiều lần, dịch chậm.'],
+     vd:{de:'Vì sao phải đo hai vị trí liên tiếp chứ không chỉ đo $l_1$ rồi lấy $λ = 4l_1$?',giai:['Bụng sóng hơi nhô ra ngoài miệng ống nên $4l_1$ nhỏ hơn $λ$.','Lấy hiệu $l_2 - l_1$ thì phần lệch này triệt tiêu.']},
+     sai:'Cho rằng âm to nhất khi miệng ống là nút sóng.'},
+    {t:'Tính bước sóng, tốc độ truyền âm',ids:['v','lam','l3','fnho','d1'],
+     nhan:'Cho chiều dài cột không khí ở các vị trí âm to nhất và tần số.',
+     cach:['Lấy hiệu hai vị trí liên tiếp được $[λ|2]$.','Nhân 2 ra $λ$, đổi ra mét, nhân $f$.','Từ vị trí 1 đến vị trí 3 là hai lần $[λ|2]$, tức đúng một $λ$.'],
+     vd:{de:'$f$ = 500 Hz, hai vị trí liên tiếp là 16 cm và 50 cm. Tính tốc độ truyền âm và vị trí thứ ba.',giai:['$λ$/2 = 34 cm, $λ$ = 0,68 m.','$v$ = 0,68 · 500 = 340 m/s.','Vị trí thứ ba: 50 + 34 = 84 cm.']},
+     sai:'Quên đổi xentimét ra mét.'},
+    {t:'Trung bình và sai số',ids:['ss','tbt','d2'],
+     nhan:'Cho kết quả nhiều lần đo.',
+     cach:['Tính trung bình, rồi tính độ lệch từng lần, rồi trung bình các độ lệch.'],
+     vd:{de:'Khoảng cách $d$ đo ba lần: 24,8 cm; 25 cm; 25,2 cm, $f$ = 680 Hz. Tính $v$ trung bình.',giai:['$d$ trung bình: 25 cm nên $λ$ = 50 cm = 0,5 m.','$v$ = 0,5 · 680 = 340 m/s.']},
+     sai:'Tính trung bình các độ lệch mà giữ cả dấu âm, dương nên ra 0.'},
+  ],
+  giai:{
+    v:'Hiệu hai vị trí liên tiếp bằng nửa bước sóng.',lam:'Hai vị trí liên tiếp cách nhau nửa bước sóng.',ss:['Tính giá trị trung bình trước, rồi tính độ lệch từng lần.','*'],l3:'Các vị trí liên tiếp cách đều nhau.',fnho:'Đếm số lần nửa bước sóng giữa hai vị trí.',tbt:'Cộng các kết quả rồi chia cho số lần đo.',
+  },
+},11);

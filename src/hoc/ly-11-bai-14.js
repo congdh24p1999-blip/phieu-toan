@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 11, Bài 14. Bài tập về sóng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(14,{
+  moTa:'Ôn tập chương Sóng: lệch pha, khoảng cách gần nhất, vận tốc phần tử, giao thoa ánh sáng, sóng dừng.',
+  mucTieu:['Chọn được công thức đúng cho từng loại bài về sóng.','Tính được độ lệch pha, khoảng cách ngắn nhất giữa hai điểm.','Phân biệt được tốc độ truyền sóng và tốc độ dao động của phần tử.','Giải được bài kết hợp khoảng vân, sóng dừng.'],
+  lyThuyet:[
+    {t:'Bài sóng truyền: luôn tìm λ trước',
+     h:'<p>$λ = [v|f] = vT$. Có $λ$ rồi thì so khoảng cách $d$ giữa hai điểm với $λ$:</p><table class="nho"><tr><th scope="row">$d = λ$</th><td>cùng pha (gần nhất)</td></tr><tr><th scope="row">$d = [λ|2]$</th><td>ngược pha (gần nhất)</td></tr><tr><th scope="row">$d = [λ|4]$</th><td>vuông pha (gần nhất)</td></tr></table><p>Độ lệch pha tính bằng độ: $Δφ = 360°*[d|λ]$.</p>',
+     hoi:{q:'f = 10 Hz, v = 2 m/s. Hai điểm gần nhau nhất dao động ngược pha cách nhau',o:['20 cm','5 cm','10 cm','40 cm'],d:2,g:'λ = 20 cm, nửa bước sóng là 10 cm.'}},
+    {t:'Hai loại tốc độ',
+     h:'<ul><li>Tốc độ <b>truyền sóng</b>: $v = λf$, như nhau ở mọi điểm.</li><li>Tốc độ <b>dao động</b> của phần tử: thay đổi theo thời gian, lớn nhất là $ωA = 2πfA$.</li></ul>',
+     saiHay:'Hỏi tốc độ dao động cực đại mà tính $λf$.',
+     hoi:{q:'Sóng có A = 2 cm, f = 5 Hz, λ = 30 cm. Tốc độ dao động cực đại của phần tử là',o:['20π cm/s','150 cm/s','10 cm/s','60π cm/s'],d:0,g:'2π · 5 · 2 = 20π cm/s.'}},
+    {t:'Bài giao thoa ánh sáng',
+     h:'<ol><li>Từ khoảng cách các vân suy ra khoảng vân $i$.</li><li>Dùng $i = [λD|a]$ để tìm đại lượng còn thiếu.</li></ol><p>Dịch màn: $i$ tỉ lệ với $D$. Màn ra xa thì vân thưa ra, lại gần thì vân sít lại. Xét điểm M cách vân trung tâm $x$: $[x|i]$ nguyên là vân sáng, bán nguyên là vân tối.</p>',
+     hoi:{q:'i = 0,8 mm. Điểm cách vân trung tâm 2 mm là',o:['vân sáng bậc 2','vân tối','vân sáng bậc 3','không phải vân sáng, cũng không phải vân tối'],d:1,g:'2 : 0,8 = 2,5, số bán nguyên.'}},
+    {t:'Bài sóng dừng',
+     h:'<ul><li>Hai đầu cố định: $L = n[λ|2]$, $n$ là số bụng.</li><li>Sợi dây <b>duỗi thẳng</b> hai lần trong mỗi chu kì, nên hai lần liên tiếp cách nhau $[T|2]$.</li></ul>',
+     hoi:{q:'Hai lần liên tiếp dây duỗi thẳng cách nhau 0,01 s. Tần số dao động là',o:['100 Hz','25 Hz','200 Hz','50 Hz'],d:3,g:'T = 0,02 s nên f = 50 Hz.'}},
+  ],
+  nhoNhanh:[['Lệch pha','$Δφ = 360°*[d|λ]$'],['Vuông pha gần nhất','$[λ|4]$'],['Tốc độ dao động cực đại','$2πfA$'],['Tốc độ truyền sóng','$λf$'],['Dịch màn','$i$ tỉ lệ với $D$'],['Dây duỗi thẳng','Cứ $[T|2]$ một lần']],
+  dang:[
+    {t:'Lệch pha và khoảng cách trên phương truyền sóng',ids:['lp','gan2','lk','vms','uMt','d1','tdmt'],
+     nhan:'Có hai điểm trên phương truyền sóng, có đồ thị $u$ – $x$, hoặc hỏi li độ, tốc độ của một phần tử.',
+     cach:['Tìm $λ$.','Tính $[d|λ]$ rồi suy ra độ lệch pha.','Tìm li độ tại M: thay $d$, $t$ vào phương trình, M trễ pha hơn nguồn.'],
+     vd:{de:'Nguồn dao động $u$ = 6cos(2π$t$) (cm), $λ$ = 24 cm. Tìm li độ của M cách nguồn 4 cm lúc $t$ = 3 s.',giai:['M trễ pha 2π · 4/24 = π/3.','$u_M$ = 6cos(2π · 3 − π/3) = 6cos(π/3) = 3 cm.']},
+     sai:'Cộng độ lệch pha thay vì trừ.'},
+    {t:'Giao thoa ánh sáng',ids:['yk','dich','d2'],
+     nhan:'Có $a$, $D$, vị trí vân sáng bậc $k$, dịch màn.',
+     cach:['Tìm $i$ từ số liệu trên màn.','Tính $λ = [ia|D]$.','Dịch màn: lập tỉ số $[i_2|i_1] = [D_2|D_1]$.'],
+     vd:{de:'Khoảng vân 0,6 mm khi $D$ = 1,5 m. Dịch màn lại gần 0,5 m thì khoảng vân là bao nhiêu?',giai:['$D$ mới: 1 m.','$i$ = 0,6 · 1 : 1,5 = 0,4 mm.']},
+     sai:'Dịch ra xa thêm 50 cm mà lấy luôn $D$ = 0,5 m.'},
+    {t:'Sóng dừng',ids:['day','nnt'],
+     nhan:'Cho số bụng, tần số, tốc độ hoặc thời gian giữa hai lần dây duỗi thẳng.',
+     cach:['Tìm $λ$ từ $v$ và $f$, hoặc từ $L$ và số bụng.','Đổi thời gian dây duỗi thẳng ra chu kì: nhân 2.'],
+     vd:{de:'Dây dài 90 cm, hai đầu cố định, có 3 bụng, hai lần liên tiếp dây duỗi thẳng cách nhau 0,05 s. Tính tốc độ truyền sóng.',giai:['$T$ = 0,1 s; $λ$ = 2 · 90 : 3 = 60 cm.','$v$ = 60 : 0,1 = 600 cm/s = 6 m/s.']},
+     sai:'Lấy khoảng thời gian giữa hai lần duỗi thẳng làm chu kì.'},
+  ],
+  giai:{
+    lp:'Tính bước sóng trước.',gan2:'Tính bước sóng trước, rồi xem khoảng cách ứng với độ lệch pha đề hỏi.',yk:'Tính khoảng vân từ vị trí vân sáng.',dich:'Các đại lượng khác giữ nguyên nên khoảng vân tỉ lệ với khoảng cách tới màn.',day:'Tính bước sóng trước.',lk:'Đọc bước sóng trên hình.',vms:'Phân biệt tốc độ dao động của phần tử với tốc độ truyền sóng.',uMt:'Viết phương trình dao động tại M, trễ pha hơn O.',nnt:'Trong một chu kì dây duỗi thẳng hai lần.',tdmt:['Tần số không đổi, xét tốc độ truyền âm ở hai môi trường.','**','=>'],
+  },
+},11);

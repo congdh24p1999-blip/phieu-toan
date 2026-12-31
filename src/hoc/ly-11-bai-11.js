@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 11, Bài 11. Sóng điện từ */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(11,{
+  moTa:'Sóng điện từ, thang sóng điện từ, tính chất và ứng dụng của từng loại, tính bước sóng và tần số.',
+  mucTieu:['Nêu được sóng điện từ là gì, truyền trong chân không với tốc độ nào.','Sắp xếp được các loại sóng điện từ theo bước sóng, tần số.','Nối được mỗi loại với ứng dụng thường gặp.','Tính được bước sóng, tần số, khoảng cách bằng sóng vô tuyến.'],
+  lyThuyet:[
+    {t:'Sóng điện từ là gì?',
+     h:'<p><b>Sóng điện từ</b> là điện từ trường biến thiên lan truyền trong không gian.</p><ul><li>Là <b>sóng ngang</b>, có mang năng lượng.</li><li>Truyền được trong <b>chân không</b>, với tốc độ $c = 3*10^8$ m/s cho mọi loại.</li></ul><p>Trong chân không: $λ = [c|f]$. Ánh sáng nhìn thấy cũng là sóng điện từ.</p>',
+     saiHay:'Coi sóng vô tuyến giống sóng âm vì đài phát ra tiếng. Sóng vô tuyến là sóng điện từ, loa mới tạo ra sóng âm.',
+     hoi:{q:'Điều nào đúng với sóng điện từ mà không đúng với sóng âm?',o:['Mang năng lượng','Có tần số','Truyền được trong chân không','Bị phản xạ'],d:2,g:'Sóng âm là sóng cơ nên cần môi trường.'}},
+    {t:'Thang sóng điện từ',
+     h:'<p>Xếp theo bước sóng <b>tăng dần</b> (tần số giảm dần):</p><table class="nho"><tr><th scope="row">Tia gamma (γ)</th><td>ngắn nhất</td></tr><tr><th scope="row">Tia X</th><td>cỡ 30 pm đến 3 nm</td></tr><tr><th scope="row">Tia tử ngoại</th><td>cỡ 1 nm đến 380 nm</td></tr><tr><th scope="row">Ánh sáng nhìn thấy</th><td>0,38 μm (tím) đến 0,76 μm (đỏ)</td></tr><tr><th scope="row">Tia hồng ngoại</th><td>0,76 μm đến 1 mm</td></tr><tr><th scope="row">Sóng vô tuyến (gồm vi ba)</th><td>1 mm đến 100 km</td></tr></table><p>Ranh giới giữa các vùng không thật rõ ràng, có chỗ chồng lên nhau.</p>',
+     saiHay:'Nhớ ngược: tưởng tia tử ngoại có bước sóng dài hơn ánh sáng tím.',
+     hoi:{q:'Loại nào có tần số lớn nhất?',o:['Tia X','Tia hồng ngoại','Sóng vô tuyến','Ánh sáng đỏ'],d:0,g:'Bước sóng ngắn nhất trong bốn loại nên tần số lớn nhất.'}},
+    {t:'Ứng dụng của từng loại',
+     h:'<ul><li><b>Sóng vô tuyến:</b> phát thanh, truyền hình, điện thoại, vệ tinh; vi ba dùng trong lò vi sóng, ra đa.</li><li><b>Hồng ngoại:</b> có tác dụng nhiệt mạnh; điều khiển từ xa, sưởi, sấy.</li><li><b>Ánh sáng nhìn thấy:</b> giúp mắt nhìn thấy vật.</li><li><b>Tử ngoại:</b> diệt khuẩn, làm phát quang; chiếu nhiều hại da, mắt.</li><li><b>Tia X:</b> đâm xuyên tốt; chụp xương, soi hành lí.</li><li><b>Tia gamma:</b> đâm xuyên rất mạnh; điều trị ung thư.</li></ul>',
+     hoi:{q:'Điều khiển từ xa của ti vi thường dùng',o:['tia tử ngoại','tia X','tia gamma','tia hồng ngoại'],d:3,g:'Đi-ốt ở đầu điều khiển phát tia hồng ngoại, mắt không nhìn thấy.'}},
+    {t:'Tính toán với sóng điện từ',
+     h:'<ul><li>$λ = [c|f]$, $f = [c|λ]$. Đổi 1 MHz = $10^6$ Hz, 1 μm = $10^(-6)$ m.</li><li>Ra đa: sóng đi rồi phản xạ về, $d = [ct|2]$.</li><li>Trạm phát lên vệ tinh rồi nhận lại: sóng đi hai lần khoảng cách, $t = [2h|c]$.</li></ul>',
+     hoi:{q:'Sóng vô tuyến 100 MHz có bước sóng trong chân không là',o:['0,33 m','3 m','30 m','300 m'],d:1,g:'3·10⁸ : 10⁸ = 3 m.'}},
+  ],
+  nhoNhanh:[['Tốc độ trong chân không','$c = 3*10^8$ m/s'],['Bước sóng','$λ = [c|f]$'],['Bước sóng tăng dần','γ, X, tử ngoại, nhìn thấy, hồng ngoại, vô tuyến'],['Ánh sáng nhìn thấy','0,38 μm đến 0,76 μm'],['Ra đa','$d = [ct|2]$'],['1 MHz','$10^6$ Hz']],
+  dang:[
+    {t:'Lí thuyết và ứng dụng',ids:['lt','ud','dn','kn'],
+     nhan:'Hỏi bản chất, so với sóng âm, chọn ứng dụng của từng loại tia.',
+     cach:['Sóng điện từ: sóng ngang, đi được trong chân không.','Nối tia với ứng dụng: nhiệt là hồng ngoại, diệt khuẩn là tử ngoại, chụp xương là tia X.'],
+     vd:{de:'Vì sao người hàn điện phải đeo mặt nạ?',giai:['Hồ quang phát ra nhiều tia tử ngoại.','Tia tử ngoại làm hại mắt và da nên phải che.']},
+     sai:'Cho rằng lò vi sóng dùng tia hồng ngoại hoặc tia tử ngoại.'},
+    {t:'Thang sóng điện từ',ids:['sx','vung','ts'],
+     nhan:'Xếp thứ tự, nhận ra loại sóng từ bước sóng, so tần số.',
+     cach:['Đổi bước sóng ra μm hoặc m rồi so với mốc 0,38 μm, 0,76 μm, 1 mm.','Bước sóng càng ngắn thì tần số càng lớn.'],
+     vd:{de:'Sóng điện từ có bước sóng 10 μm thuộc loại nào?',giai:['10 μm lớn hơn 0,76 μm và nhỏ hơn 1 mm.','Đó là tia hồng ngoại.']},
+     sai:'Xếp theo tần số nhưng lại chép thứ tự của bước sóng.'},
+    {t:'Tính bước sóng, tần số, khoảng cách',ids:['f10','lf','fl','ra','vt','d1','d2'],
+     nhan:'Có $c = 3*10^8$ m/s và tần số, bước sóng hoặc thời gian.',
+     cach:['Đổi hết ra Hz, m, s.','Phản xạ (ra đa) hoặc lên vệ tinh rồi về: quãng đường gấp đôi khoảng cách.'],
+     vd:{de:'Trạm ra đa nhận tín hiệu phản xạ sau 0,2 ms. Tính khoảng cách tới máy bay.',giai:['$t$ = 0,2 ms = 2·10⁻⁴ s.','$d$ = 3·10⁸ · 2·10⁻⁴ : 2 = 30 000 m = 30 km.']},
+     sai:'Quên chia 2, hoặc quên đổi ms ra s.'},
+  ],
+  giai:{
+    sx:['Nhớ thứ tự các loại trong thang sóng điện từ.','**','=>'],vung:'So bước sóng với bảng thang sóng điện từ, nhớ các mốc 0,38 μm; 0,76 μm; 1 mm.',ts:['So bước sóng hai loại trước, rồi suy ra tần số.','**','=>'],f10:'Đổi bước sóng ra mét.',lf:'Đổi MHz ra Hz.',fl:'Tần số bằng tốc độ ánh sáng chia bước sóng.',ra:'Đổi ms ra s; sóng đi rồi phản xạ trở về.',vt:'Sóng đi từ mặt đất lên vệ tinh rồi trở về.',
+  },
+},11);

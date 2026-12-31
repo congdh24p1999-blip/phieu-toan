@@ -8,4 +8,7 @@ const lT=(a,b,c,d,l='l',o='')=>`<path class="${l}" ${o} d="M${a.toFixed(1)} ${b.
   lTr=(x0,y0,W,H,tx,ty)=>lT(x0,y0,x0+W,y0,'t')+lT(x0,y0,x0,y0-H,'t')+`<path d="M${x0+W+6} ${y0}l-8 -4v8zM${x0} ${y0-H-6}l-4 8h8z" style="fill:var(--muted)"/>`+`<text x="${x0+W+4}" y="${y0+31}" text-anchor="end">${tx}</text><text x="${x0+8}" y="${y0-H+2}">${ty}</text>`,
   lXe=(x,y,m='accent')=>`<rect x="${(x-19).toFixed(1)}" y="${y-19}" width="38" height="13" rx="4" style="fill:var(--${m})"/><circle cx="${(x-10).toFixed(1)}" cy="${y-4}" r="4.5" fill="var(--ink)"/><circle cx="${(x+10).toFixed(1)}" cy="${y-4}" r="4.5" fill="var(--ink)"/>`,
   lNen=(x1,x2,y)=>{let s=lT(x1,y,x2,y,'t');for(let x=x1+6;x<x2;x+=12)s+=lT(x,y,x-6,y+7,'l');return s},
+  /* đường cong y = f(x) với x từ a tới b; X, Y đổi ra toạ độ trên hình */
+  lDt=(f,a,b,X,Y,l='c',o='',n=120)=>{let d='';for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1)}return`<path class="${l}" ${o} d="${d}"/>`},
+  lK='stroke-dasharray="5 5"',
   gan=(a,b)=>Math.abs(a-b)<1e-6,xx=(v,n=1)=>gan(v,Math.round(v*10**n)/10**n)?'=':'≈';

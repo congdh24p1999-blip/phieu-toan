@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 11, Bài 20. Điện thế */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(20,{
+  moTa:'Điện thế, hiệu điện thế, liên hệ với công của lực điện và cường độ điện trường, electron được tăng tốc.',
+  mucTieu:['Hiểu điện thế tại một điểm, hiệu điện thế giữa hai điểm.','Dùng được $A_{MN} = qU_{MN}$ và $U = Ed$.','So sánh được điện thế hai điểm từ chiều đường sức.','Tính được động năng, tốc độ electron khi tăng tốc.'],
+  lyThuyet:[
+    {t:'Điện thế',
+     h:'<p>Điện thế tại M là thế năng tính cho một đơn vị điện tích dương đặt tại đó:</p><p style="text-align:center;font-size:1.1em">$V_M = [W_M|q]$ (V, 1 V = 1 J/C)</p><p>Điện thế có thể dương, âm hoặc bằng 0, tuỳ mốc đã chọn. Thường lấy điện thế mặt đất hoặc bản âm bằng 0.</p>',
+     hoi:{q:'Điện tích 2 μC tại M có thế năng 60 μJ. Điện thế tại M là',o:['120 V','0,03 V','30 V','62 V'],d:2,g:'60 : 2 = 30 V.'}},
+    {t:'Hiệu điện thế',
+     h:'<p style="text-align:center;font-size:1.1em">$U_{MN} = V_M - V_N = [A_{MN}|q]$</p><p>Suy ra công của lực điện: $A_{MN} = qU_{MN}$. Hiệu điện thế không phụ thuộc mốc điện thế.</p><p>Để ý thứ tự: $U_{MN} = -U_{NM}$.</p>',
+     saiHay:'Trừ ngược, hoặc trừ số âm sai: 45 − (−10) = 55.',
+     hoi:{q:'Điện thế tại M là 20 V, tại N là −5 V. Hiệu điện thế giữa M và N là',o:['25 V','15 V','−25 V','−15 V'],d:0,g:'20 − (−5) = 25 V.'}},
+    {t:'Liên hệ với cường độ điện trường',
+     h:'<p>Trong điện trường đều: $U = Ed$. Điểm cách bản âm $d$ có điện thế $V = Ed$ (chọn bản âm bằng 0).</p><p>Đi <b>theo chiều đường sức</b> thì điện thế <b>giảm</b>. Điểm gần bản dương hơn có điện thế cao hơn.</p>',
+     hinh:'@hinhBan({tren:1,diem:[[.3,.22,"M"],[.7,.78,"N"]]})',
+     hoi:{q:'Trên hình (bản trên dương), điện thế tại M so với tại N',o:['bằng nhau','thấp hơn','chưa đủ dữ kiện','cao hơn'],d:3,g:'M gần bản dương hơn.'}},
+    {t:'Electron được tăng tốc',
+     h:'<p>Electron rời catôt với tốc độ không đáng kể, qua hiệu điện thế $U$ thì động năng là</p><p style="text-align:center;font-size:1.1em">$W_đ = eU$, suy ra $v = √{[2eU|m]}$</p><p>Chim đậu trên một dây điện không bị giật vì hai chân ở hai điểm rất gần nhau, hiệu điện thế giữa hai chân gần bằng 0.</p>',
+     hoi:{q:'Tăng hiệu điện thế lên 4 lần thì tốc độ electron đạt được tăng',o:['4 lần','2 lần','16 lần','không đổi'],d:1,g:'v tỉ lệ với căn bậc hai của U.'}},
+  ],
+  nhoNhanh:[['Điện thế','$V_M = [W_M|q]$'],['Hiệu điện thế','$U_{MN} = V_M - V_N$'],['Công của lực điện','$A_{MN} = qU_{MN}$'],['Điện trường đều','$U = Ed$'],['Theo chiều đường sức','Điện thế giảm'],['Electron tăng tốc','$[1|2]mv^2 = eU$']],
+  dang:[
+    {t:'Lí thuyết, so sánh điện thế',ids:['dt','lh','ct','uu','dv','chim','ss'],
+     nhan:'Hỏi định nghĩa, đơn vị, điểm nào điện thế cao hơn.',
+     cach:['Điện thế cao ở gần bản dương, thấp ở gần bản âm.','Hai điểm cách bản âm như nhau thì điện thế bằng nhau.'],
+     vd:{de:'Electron đi từ nơi điện thế thấp sang nơi điện thế cao. Lực điện sinh công gì?',giai:['$U_{MN}$ < 0, $q$ < 0 nên $A = qU_{MN}$ > 0.','Lực điện sinh công dương.']},
+     sai:'Nghĩ chỗ nào điện trường mạnh thì điện thế cao.'},
+    {t:'Tính điện thế, hiệu điện thế, công',ids:['V','Uh','A','VM','dat','tich','d1'],
+     nhan:'Cho thế năng, điện thế hai điểm, công hoặc cường độ điện trường.',
+     cach:['μJ chia μC ra thẳng V.','$U_{MN} = [A|q]$: giữ dấu của $q$. Kết quả âm là $V_M$ thấp hơn $V_N$.','Điện trường đều: $V = Ed$ với $d$ tính từ chỗ có điện thế bằng 0.'],
+     vd:{de:'$q$ = −5 μC đi từ M đến N, lực điện sinh công 100 μJ. So sánh $V_M$ và $V_N$.',giai:['$U_{MN}$ = 100 : (−5) = −20 V.','$V_M$ thấp hơn $V_N$ 20 V.']},
+     sai:'Bỏ dấu âm của $q$.'},
+    {t:'Electron tăng tốc',ids:['ev','vel','d2'],
+     nhan:'Electron từ trạng thái nghỉ qua hiệu điện thế $U$, hỏi động năng hoặc tốc độ.',
+     cach:['Động năng: $1,6*10^(-19)$ nhân $U$, ra jun.','Tốc độ: $v = √{[2eU|m]}$, bấm máy có ngoặc đầy đủ.'],
+     vd:{de:'Electron được tăng tốc bằng hiệu điện thế 100 V. Tính tốc độ ($m$ = 9,1·10⁻³¹ kg).',giai:['$v$ = √(2 · 1,6·10⁻¹⁹ · 100 : 9,1·10⁻³¹)','≈ 5,9·10⁶ m/s.']},
+     sai:'Quên số 2 hoặc quên lấy căn.'},
+  ],
+  giai:{
+    V:'Điện thế bằng thế năng chia cho điện tích.',Uh:'Trừ theo đúng thứ tự, chú ý dấu âm.',A:'Công của lực điện bằng điện tích nhân hiệu điện thế.',VM:'Khoảng cách tính từ bản có điện thế bằng 0.',dat:'Mặt đất có điện thế bằng 0.',ev:'Công của lực điện chuyển hết thành động năng.',vel:'Công của lực điện chuyển hết thành động năng.',ss:['Xem điểm nào gần bản dương hơn.','**','=>'],tich:'Tính hiệu điện thế, giữ dấu của điện tích.',
+  },
+},11);

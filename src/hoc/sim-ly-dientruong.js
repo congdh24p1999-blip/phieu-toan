@@ -1,0 +1,9 @@
+/* Điện trường tổng hợp trên đoạn AB = 30 cm, q1 = +4 nC; E = 90q/r² (kV/m, q nC, r cm) */
+moPhong({a:4,x:10,dap:[[4,15],[1,20],[-4,15]],oa:v=>(v>0?'+':'')+simSo(v)+' nC',ox:v=>v+' cm',
+  ve(q,m){const X=38,k=9.1,Y=62,E1=90*4/m**2,E2=90*q/(30-m)**2,E=E1-E2,M=X+m*k,s=8,dt=(x,d,n)=>d?`<circle cx="${x}" cy="${Y}" r="13" style="fill:var(--${d>0?'pen':'accent'})"/><path d="M${x-6} ${Y}h12${d>0?`M${x} ${Y-6}v12`:''}" style="stroke:#fff;stroke-width:2.4"/>`+lC(x,Y-22,n,'ink'):`<circle cx="${x}" cy="${Y}" r="4" fill="var(--muted)"/>`+lC(x,Y-22,n,'ink'),
+      hang=(y,e,t,c)=>lT(X-24,y,340,y)+lC(14,y-12,t,c,'start')+`<circle cx="${M}" cy="${y}" r="3.5" fill="var(--ink)"/>`+lM(M,y,Math.abs(e)*s,e>0?0:180,c),v=e=>`${simSo(Math.abs(e),2)} kV/m`;
+    return{svg:lT(X,Y,X+30*k,Y,'t')+dt(X,4,'A')+dt(X+30*k,q,'B')+lT(M,Y,M,262,'l',lK)+`<circle cx="${M}" cy="${Y}" r="6" fill="var(--ink)"/>`+lC(M,Y-14,'M','ink')
+        +hang(126,E1,'E₁ do q₁','ok')+hang(190,-E2,'E₂ do q₂','accent')+hang(254,E,'E tổng hợp','pen')
+        +lD(304,`E₁ = 0,036 : 0,${String(m).padStart(2,'0')}² ≈ ${v(E1)}`.replace('≈',xx(E1,2)),'ok',14)+lD(328,`E₂ ${xx(E2,2)} ${v(E2)} (cách B ${30-m} cm)`,'accent',14)+lD(356,`E ${xx(E,2)} ${v(E)}`+(gan(E,0)?'':E>0?', hướng sang phải':', hướng sang trái'),'pen',16),
+      chu:gan(E,0)?'Hai điện trường <b>triệt tiêu nhau</b>. Đặt điện tích ở đây thì lực điện bằng 0.':q===0?'Chỉ còn điện trường của q₁: càng xa A càng yếu.':q<0?'q₂ âm nên E₂ hướng về phía B, <b>cùng chiều</b> E₁: hai độ lớn cộng lại.':'q₂ dương nên E₂ hướng ra xa B, <b>ngược chiều</b> E₁: hai độ lớn trừ nhau.'}},
+  tt:[['Với q₂ = +4 nC, tìm chỗ điện trường bằng 0.',(q,m)=>q===4&&m===15],['Với q₂ = +1 nC, tìm chỗ điện trường bằng 0. Gần điện tích nào hơn?',(q,m)=>q===1&&m===20],['Đặt M ở chính giữa, chọn q₂ để điện trường mạnh nhất.',(q,m)=>q===-4&&m===15]]});
