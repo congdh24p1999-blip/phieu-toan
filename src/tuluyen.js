@@ -11,7 +11,7 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
   ['tlhcm','100% tự luận kiểu TP.HCM','8 bài tự luận, nhiều bài toán thực tế, theo hình thức đề TP.HCM 2026.'],
   ['mc40','40 câu trắc nghiệm','Toàn bộ là câu nhiều phương án lựa chọn.']];
 /* lớp đã có đủ trang bài học (../hoc/toan-<lớp>/, dựng bằng tools/ghep-hoc.js): chương cuối của học kì I */
-const TU_HOC={5:6,6:5,7:5,8:5,9:5,10:5,11:5,12:3};
+const TU_HOC={4:7,5:6,6:5,7:5,8:5,9:5,10:5,11:5,12:3};
 /* môn khác đã có trang học từng bài: [tên môn, thư mục] */
 const TU_HOC_MON={6:[['Khoa học tự nhiên 6','hoc/khtn-6/']],7:[['Khoa học tự nhiên 7','hoc/khtn-7/']],8:[['Khoa học tự nhiên 8','hoc/khtn-8/']],9:[['Khoa học tự nhiên 9','hoc/khtn-9/']],10:[['Vật lí 10','hoc/ly-10/'],['Hoá học 10','hoc/hoa-10/'],['Sinh học 10','hoc/sinh-10/']],11:[['Vật lí 11','hoc/ly-11/'],['Hoá học 11','hoc/hoa-11/'],['Sinh học 11','hoc/sinh-11/']],12:[['Vật lí 12','hoc/ly-12/'],['Hoá học 12','hoc/hoa-12/'],['Sinh học 12','hoc/sinh-12/']]};
 let TU={};
