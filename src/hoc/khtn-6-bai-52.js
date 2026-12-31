@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 52. Chuyển động nhìn thấy của Mặt Trời. Thiên thể */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(52,{
+  sim:'kh-ngaydem',
+  moTa:'Vì sao Mặt Trời mọc ở hướng đông và lặn ở hướng tây, phân biệt sao, hành tinh, vệ tinh, sao chổi.',
+  mucTieu:['Giải thích được ngày đêm và chuyển động nhìn thấy của Mặt Trời.','Phân biệt được sao, hành tinh, vệ tinh.','Tính được góc quay của Trái Đất theo thời gian.'],
+  lyThuyet:[
+    {t:'Chuyển động nhìn thấy và chuyển động thực',
+     h:'<p>Ngồi trên xe đang chạy, ta thấy hàng cây lùi lại. Đó là <b>chuyển động nhìn thấy</b>, còn chuyển động thực là xe chạy.</p><p>Tương tự, ta thấy Mặt Trời mọc ở <b>đông</b>, lặn ở <b>tây</b> vì <b>Trái Đất tự quay từ tây sang đông</b>.</p>',
+     saiHay:'Cho rằng Mặt Trời quay quanh Trái Đất mỗi ngày một vòng.',
+     hoi:{q:'Có ngày và đêm luân phiên là do',o:['Mặt Trời tắt vào ban đêm','Mặt Trăng che Mặt Trời','Trái Đất tự quay quanh trục','Mây che Mặt Trời'],d:2,g:'Nửa quay về phía Mặt Trời là ngày, nửa kia là đêm.'}},
+    {t:'Trái Đất tự quay',
+     h:'<p>Một vòng 360° hết <b>24 giờ</b>, tức mỗi giờ quay <b>15°</b>.</p>'+y([['Góc quay','số giờ · 15°'],['Thời gian','góc : 15']])+'<p>Buổi sáng Mặt Trời ở phía đông nên bóng cây ngả về phía <b>tây</b>; buổi chiều thì ngược lại.</p>',
+     hoi:{q:'Trong 6 giờ Trái Đất quay được',o:['90°','60°','360°','15°'],d:0,g:'6 · 15 = 90.'}},
+    {t:'Các loại thiên thể',
+     h:bang(['Loại','Đặc điểm','Ví dụ'],[['Sao','<b>tự phát sáng</b>','Mặt Trời, sao Bắc Cực'],['Hành tinh','không tự phát sáng, quay quanh sao','Trái Đất, Kim tinh'],['Vệ tinh','quay quanh hành tinh','Mặt Trăng'],['Sao chổi','khí đóng băng và bụi, có đuôi','sao chổi Halley'],['Chòm sao','nhóm sao nối thành hình tưởng tượng','Gấu Lớn']])+'<p>Vệ tinh nhân tạo do con người làm ra nên <b>không phải thiên thể</b>.</p>',
+     hoi:{q:'Thiên thể nào tự phát sáng?',o:['Mặt Trăng','Trái Đất','Kim tinh','Mặt Trời'],d:3,g:'Mặt Trăng và các hành tinh chỉ phản chiếu ánh sáng.'}},
+  ],
+  nhoNhanh:[['Trái Đất tự quay','Từ tây sang đông, 24 giờ'],['Mỗi giờ quay','15°'],['Mặt Trời mọc','Hướng đông'],['Sao','Tự phát sáng'],['Hành tinh','Quay quanh sao'],['Vệ tinh','Quay quanh hành tinh']],
+  dang:[
+    {t:'Ngày đêm, chuyển động nhìn thấy',ids:['td','vs','xe','hd','bo','dem1','d1'],
+     nhan:'Hỏi nguyên nhân mọc, lặn; điểm nào đang là ngày, đêm; bóng cây ngả về đâu.',
+     cach:['Nửa Trái Đất hướng về Mặt Trời là ngày.','Bóng luôn ngả về phía ngược với Mặt Trời.'],
+     vd:{de:'7 giờ sáng, bóng cột cờ ngả về hướng nào?',giai:['Mặt Trời ở phía đông.','Bóng ngả về phía tây.']},
+     sai:'Cho bóng ngả về phía có Mặt Trời.'},
+    {t:'Phân loại thiên thể',ids:['th','tt','vtn','cs','dem','sc','lo','sa','dem2','d2'],
+     nhan:'Cho tên thiên thể, hỏi loại hoặc đếm số thiên thể tự phát sáng.',
+     cach:['Tự phát sáng: chỉ có sao (gồm cả Mặt Trời).','Tên có chữ “tinh” như Kim tinh, Mộc tinh là hành tinh.'],
+     vd:{de:'Trong: Mặt Trời, Hoả tinh, sao chổi, sao Thiên Lang, có mấy thiên thể tự phát sáng?',giai:['Hoả tinh là hành tinh, sao chổi phản chiếu ánh sáng.','Có 2.']},
+     sai:'Cho sao chổi là sao vì tên có chữ “sao”.'},
+    {t:'Tính góc quay, thời gian',ids:['goc','gio','vong','moc','tndh'],
+     nhan:'Cho số giờ hoặc góc quay của Trái Đất, đồng hồ mặt trời.',
+     cach:['Mỗi giờ 15°.','Góc = giờ · 15; giờ = góc : 15; số vòng = giờ : 24.'],
+     vd:{de:'Trái Đất quay được 45° hết bao lâu?',giai:['45 : 15','= 3 giờ.']},
+     sai:'Chia 360 cho 12 giờ.'},
+  ],
+  giai:{dem:'Chỉ có các sao tự phát sáng. =>',goc:'Tính góc quay trong 1 giờ trước. =>',gio:'Tính góc quay trong 1 giờ trước.',vong:'Mỗi vòng hết 24 giờ.',moc:'Lấy giờ lặn trừ giờ mọc.',tndh:'Mỗi giờ bóng kim quay 15°.'},
+},6);

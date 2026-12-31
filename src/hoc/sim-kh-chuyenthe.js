@@ -1,0 +1,11 @@
+/* Đun nước đá từ -20 độ C: đồ thị nhiệt độ và các hạt; thời gian chỉ minh hoạ */
+moPhong({a:1,x:5,dap:[[1,5],[3,5.5],[1,12]],oa:v=>['','nhỏ','vừa','to'][v],ox:v=>simSo(v)+' phút',
+  ve(k,t){const m=[2/k,8/k,16/k],T=u=>u<m[0]?-20+20*u/m[0]:u<=m[1]?0:u<m[2]?100*(u-m[1])/(m[2]-m[1]):100,z=T(t),p=t<m[0]?0:t<=m[1]?(t-m[0])/(m[1]-m[0]):1,b=t<m[2]?0:Math.min(1,(t-m[2]+.01)/12*k),X=u=>52+u*13.6,Y=v=>286-(v+20)*1.0;let h='',g='';
+    const N=30,rd=i=>{const q=Math.sin(i*127.1+3)*43758.5;return q-Math.floor(q)};
+    for(let i=0;i<N;i++){const r=i%6,c=(i/6)|0;let x=128+r*19,y=114-c*15;if(i>=N*(1-p)||p===1){const l=Math.min(1,p*1.2);x=60+rd(i)*230;y=116-rd(i+50)*(28+8*l)}if(p===1&&i<N*b){x=60+rd(i+9)*230;y=16+rd(i+77)*50}h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="var(--${i>=N*(1-p)&&p<1||p===1?(p===1&&i<N*b?'pen':'accent'):'muted'})"/>`}
+    for(const v of [0,50,100])g+=lT(52,Y(v),324,Y(v),'l')+`<text x="44" y="${Y(v)+4}" text-anchor="end">${v}</text>`;for(let u=5;u<=20;u+=5)g+=lT(X(u),286,X(u),291,'t')+`<text x="${X(u)}" y="304" text-anchor="middle">${u}</text>`;
+    const ten=t<m[0]?['Thể rắn','nước đá nóng dần lên']:t<=m[1]?['Đang nóng chảy','có cả rắn và lỏng']:t<m[2]?['Thể lỏng','nước nóng dần lên']:['Đang sôi','lỏng chuyển thành hơi'];
+    return{svg:`<rect x="46" y="8" width="258" height="122" rx="6" style="fill:var(--accent-soft);stroke:var(--line)"/>`+h+g+lTr(52,286,272,122,'','°C')+lC(324,320,'phút','muted','end')+lDt(T,0,20,X,Y,'l',lK+' style="stroke:var(--muted);stroke-width:2"',200)+(t?lDt(T,0,t,X,Y,'c','',160):'')+`<circle cx="${X(t)}" cy="${Y(z)}" r="6" fill="var(--pen)"/>`
+      +lD(346,`${ten[0]}: ${ten[1]}`,'accent',17)+lD(372,`Sau ${simSo(t)} phút: ${xx(z,0)==='='?'':'khoảng '}${simSo(Math.round(z))} °C`,'ink',15)+lD(398,'Thời gian là số minh hoạ.','muted',13),
+      chu:p>0&&p<1||t===m[1]?'Đang nóng chảy: vẫn đun mà nhiệt độ đứng yên ở <b>0 °C</b>.':t>=m[2]?'Đang sôi: nhiệt độ đứng yên ở <b>100 °C</b>, lửa to chỉ làm nước cạn nhanh hơn.':'Đoạn dốc: nhiệt độ tăng. Đoạn nằm ngang: <b>đang chuyển thể</b>.'}},
+  tt:[['Tìm lúc có cả nước đá và nước lỏng.',(k,t)=>t>2/k&&t<8/k],['Để lửa to, tìm lúc nước bắt đầu sôi.',(k,t)=>k===3&&t>=5.3&&t<=6],['Dừng lại khi nước lỏng nóng 50 °C.',(k,t)=>gan(t,12/k)]]});

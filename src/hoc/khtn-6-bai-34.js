@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 34. Thực vật */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(34,{
+  moTa:'Bốn nhóm thực vật: rêu, dương xỉ, hạt trần, hạt kín; vai trò của thực vật với môi trường và con người.',
+  mucTieu:['Phân biệt bốn nhóm thực vật.','Xếp được cây quen thuộc vào nhóm.','Nêu được vai trò của thực vật.'],
+  lyThuyet:[
+    {t:'Bốn nhóm thực vật',
+     h:bang(['Nhóm','Mạch dẫn','Hạt','Hoa, quả','Ví dụ'],[['Rêu','không','không','không','rêu tường'],['Dương xỉ','có','không, có bào tử','không','dương xỉ, bèo ong'],['Hạt trần','có','có, nằm lộ trên nón','không','thông, vạn tuế'],['Hạt kín','có','có, nằm trong quả','<b>có</b>','lúa, cam, bưởi']]),
+     hoi:{q:'Cây có hạt nhưng không có hoa, quả là cây',o:['rêu','dương xỉ','hạt trần','hạt kín'],d:2,g:'Hạt nằm lộ trên lá noãn của nón.'}},
+    {t:'Cách nhận nhanh',
+     h:'<p>Hỏi lần lượt: <b>Có mạch dẫn không?</b> Không: Rêu. Có thì hỏi tiếp <b>có hạt không?</b> Không: Dương xỉ. Có thì hỏi <b>có hoa, quả không?</b> Không: Hạt trần. Có: Hạt kín.</p>',
+     saiHay:'Coi nón thông là quả. Nón không bọc kín hạt nên thông là cây hạt trần.',
+     hoi:{q:'Cây dương xỉ sinh sản bằng',o:['bào tử','hạt','quả','nón'],d:0,g:'Bào tử nằm trong các túi ở mặt dưới lá già.'}},
+    {t:'Vai trò của thực vật',
+     h:y([['Với môi trường','tạo oxygen, hút carbon dioxide, giữ đất, chống xói mòn, giữ nước ngầm'],['Với động vật','thức ăn, nơi ở'],['Với con người','lương thực, gỗ, thuốc, làm cảnh']]),
+     hoi:{q:'Trồng rừng trên đồi trọc giúp',o:['tăng khí carbon dioxide','làm đất nghèo đi','giảm mưa','chống xói mòn, sạt lở'],d:3,g:'Rễ cây giữ đất, tán lá cản nước mưa.'}},
+  ],
+  nhoNhanh:[['Rêu','Không mạch dẫn'],['Dương xỉ','Có mạch dẫn, sinh sản bằng bào tử'],['Hạt trần','Hạt trên nón: thông, vạn tuế'],['Hạt kín','Có hoa, quả'],['Vai trò','Tạo oxygen, giữ đất'],['Nơi rêu sống','Chỗ ẩm ướt']],
+  dang:[
+    {t:'Xếp cây vào nhóm',ids:['tv','nh','hk','dt'],
+     nhan:'Cho tên hoặc đặc điểm của cây, hỏi thuộc nhóm nào.',
+     cach:['Hỏi theo thứ tự: mạch dẫn, hạt, hoa quả.','Cây ăn quả, cây lương thực, cây hoa: hạt kín.'],
+     vd:{de:'Cây lúa thuộc nhóm nào?',giai:['Lúa có hoa, hạt nằm trong vỏ quả.','Hạt kín.']},
+     sai:'Cho lúa là hạt trần vì thấy bông lúa đầy hạt.'},
+    {t:'Vai trò của thực vật',ids:['dd','rung'],
+     nhan:'Hỏi lợi ích của rừng, của cây xanh.',
+     cach:['Nghĩ tới không khí, đất, nước, thức ăn, nơi ở.'],
+     vd:{de:'Vì sao phá rừng đầu nguồn dễ gây lũ?',giai:['Rừng giữ nước và làm chậm dòng chảy.','Mất rừng, nước dồn nhanh xuống hạ lưu.']},
+     sai:'Cho rằng cây chỉ có ích khi cho quả.'},
+    {t:'Tính tỉ lệ số loài',ids:['pt'],
+     nhan:'Cho số loài từng nhóm, hỏi phần trăm một nhóm.',
+     cach:['Cộng tổng số loài.','Lấy số loài của nhóm chia cho tổng, nhân 100.'],
+     vd:{de:'Khu rừng có 200 loài cây, 30 loài dương xỉ. Dương xỉ chiếm bao nhiêu phần trăm?',giai:['30 : 200 = 0,15.','15%.']},
+     sai:'Chia cho số loài hạt kín thay vì tổng số loài.'},
+  ],
+  giai:{hk:'Tìm cây có hoa và quả. =>',pt:'Tính tổng số loài rồi lấy số loài của nhóm chia cho tổng.'},
+},6);

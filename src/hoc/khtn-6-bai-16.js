@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 16. Hỗn hợp các chất */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(16,{
+  sim:'kh-nongdo',
+  moTa:'Chất tinh khiết và hỗn hợp, dung dịch, huyền phù, nhũ tương, dung môi, chất tan và độ tan.',
+  mucTieu:['Phân biệt chất tinh khiết và hỗn hợp.','Phân biệt dung dịch, huyền phù, nhũ tương.','Tính được lượng chất tan và phần không tan.'],
+  lyThuyet:[
+    {t:'Chất tinh khiết và hỗn hợp',
+     h:y([['Chất tinh khiết','chỉ gồm <b>một chất</b>, tính chất xác định: nước cất, oxygen nguyên chất'],['Hỗn hợp','gồm <b>nhiều chất</b> trộn lẫn: nước biển, không khí, sữa']])+'<p>Nước khoáng nhìn trong suốt nhưng vẫn là hỗn hợp vì có chất khoáng hoà tan.</p>',
+     hoi:{q:'Chất nào là chất tinh khiết?',o:['Nước cam','Nước khoáng','Nước cất','Không khí'],d:2,g:'Nước cất chỉ gồm nước.'}},
+    {t:'Dung dịch, huyền phù, nhũ tương',
+     h:bang(['Loại','Đặc điểm','Ví dụ'],[['Dung dịch','đồng nhất, chất tan trong dung môi','nước đường, giấm ăn'],['Huyền phù','hạt <b>rắn</b> lơ lửng trong chất lỏng, để lâu thì lắng','nước phù sa, nước bột sắn'],['Nhũ tương','giọt <b>lỏng</b> lơ lửng trong chất lỏng khác','sữa, dầu ăn lắc với nước']])+'<p>Trong nước đường: đường là chất tan, nước là dung môi.</p>',
+     saiHay:'Nhầm nhũ tương với huyền phù. Lơ lửng hạt rắn là huyền phù, giọt lỏng là nhũ tương.',
+     hoi:{q:'Khuấy bột mì vào nước lạnh được',o:['huyền phù','dung dịch','nhũ tương','chất tinh khiết'],d:0,g:'Hạt bột rắn lơ lửng rồi lắng xuống.'}},
+    {t:'Sự hoà tan',
+     h:'<p>Mỗi lượng nước chỉ hoà tan được một lượng chất tối đa. Muốn chất rắn tan nhanh: <b>khuấy, đun nóng, nghiền nhỏ</b>.</p>'+y([['Chất rắn','thường tan nhiều hơn khi nước nóng'],['Chất khí','tan <b>ít hơn</b> khi nước nóng, nên trời nóng cá hay ngoi lên']]),
+     hoi:{q:'Pha nước chanh đá, nên cho đường vào lúc nào?',o:['Sau khi cho đá','Cùng lúc với đá','Lúc nào cũng như nhau','Trước khi cho đá'],d:3,g:'Nước chưa lạnh thì đường tan nhanh hơn.'}},
+  ],
+  nhoNhanh:[['Tinh khiết','Chỉ một chất'],['Dung dịch','Đồng nhất'],['Huyền phù','Hạt rắn lơ lửng'],['Nhũ tương','Giọt lỏng lơ lửng'],['Tan nhanh hơn','Khuấy, đun nóng, nghiền nhỏ'],['Khí trong nước nóng','Tan ít hơn']],
+  dang:[
+    {t:'Nhận biết loại hỗn hợp',ids:['hh','tk','ddg','hp','loai','dem','hai'],
+     nhan:'Cho tên hỗn hợp, hỏi tinh khiết, dung dịch, huyền phù hay nhũ tương.',
+     cach:['Hỏi: có một chất hay nhiều chất?','Nhiều chất: trong suốt, đồng nhất là dung dịch.','Có hạt rắn lơ lửng là huyền phù, giọt lỏng là nhũ tương.'],
+     vd:{de:'Dầu giấm trộn salad lắc đều là gì?',giai:['Giọt dầu lơ lửng trong giấm.','Là nhũ tương.']},
+     sai:'Thấy trong suốt là kết luận tinh khiết.'},
+    {t:'Sự hoà tan',ids:['tan','dm','tnh','ung','demt','hoa'],
+     nhan:'Hỏi chất tan, dung môi, cách làm tan nhanh, chất khí tan.',
+     cach:['Dung môi thường là nước, chất tan là chất cho vào.','Chất rắn và chất khí chịu ảnh hưởng của nhiệt độ ngược nhau.'],
+     vd:{de:'Vì sao đường phèn tan chậm hơn đường cát?',giai:['Cục đường phèn to, ít chỗ tiếp xúc với nước.','Đập nhỏ ra thì tan nhanh hơn.']},
+     sai:'Cho rằng nước nóng thì khí oxygen tan nhiều hơn.'},
+    {t:'Tính lượng chất tan',ids:['tyle','dg','duk','ptr','lanh','dgi'],
+     nhan:'Cho lượng chất tan tối đa trong 100 mL nước.',
+     cach:['Khối lượng dung dịch = chất tan + nước.','Lượng tan tối đa tỉ lệ với lượng nước.','Không tan hết: lấy lượng cho vào trừ lượng tan tối đa.'],
+     vd:{de:'100 mL nước hoà tan tối đa 36 g muối. Cho 25 g muối vào 50 mL nước. Còn bao nhiêu gam không tan?',giai:['50 mL hoà tan tối đa 18 g.','25 − 18 = 7 g.']},
+     sai:'Tính phần trăm mà chia cho khối lượng nước. Phải chia cho cả dung dịch.'},
+  ],
+  giai:{tk:'Loại những thứ có nhiều chất trộn lẫn. =>',ddg:'Tìm hỗn hợp đồng nhất, trong suốt, không lắng cặn. =>',hp:'Tìm hỗn hợp có hạt rắn lơ lửng, để lâu thì lắng. =>',tyle:'Cộng khối lượng chất tan với khối lượng nước.',dg:'Lượng tan tối đa tỉ lệ với lượng nước.',duk:'Tính lượng muối tan tối đa trong lượng nước đã cho.',ptr:'Chia khối lượng muối cho khối lượng cả dung dịch.',lanh:'Tính lượng đường tan ở nhiệt độ cao và nhiệt độ thấp rồi trừ.'},
+},6);

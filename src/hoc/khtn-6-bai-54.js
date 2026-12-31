@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 54. Hệ Mặt Trời */
+const {bai,y,bang,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(54,{
+  sim:'kh-hmt',
+  moTa:'Tám hành tinh của hệ Mặt Trời theo thứ tự, đơn vị thiên văn và chu kì quay quanh Mặt Trời.',
+  mucTieu:['Kể được tám hành tinh theo thứ tự từ Mặt Trời ra.','Dùng được đơn vị AU.','So sánh khoảng cách, chu kì của các hành tinh.'],
+  lyThuyet:[
+    {t:'Hệ Mặt Trời gồm gì?',
+     h:'<p>Mặt Trời ở trung tâm, <b>8 hành tinh</b> và các thiên thể nhỏ quay quanh nhờ <b>lực hấp dẫn</b> của Mặt Trời.</p>'+giua('Thuỷ – Kim – Trái Đất – Hoả – Mộc – Thổ – Thiên Vương – Hải Vương')+y([['Vòng trong','Thuỷ tinh, Kim tinh, Trái Đất, Hoả tinh'],['Vòng ngoài','Mộc tinh, Thổ tinh, Thiên Vương tinh, Hải Vương tinh']]),
+     hoi:{q:'Hành tinh nằm giữa Kim tinh và Hoả tinh là',o:['Thuỷ tinh','Trái Đất','Mộc tinh','Thổ tinh'],d:1,g:'Đọc theo thứ tự: Thuỷ, Kim, Trái Đất, Hoả.'}},
+    {t:'Khoảng cách và chu kì',
+     h:'<p>1 AU là khoảng cách từ Trái Đất đến Mặt Trời, khoảng <b>150 triệu km</b>.</p>'+bang(['Hành tinh','Khoảng cách (AU)','Một vòng quanh Mặt Trời'],[['Thuỷ tinh','0,39','88 ngày'],['Trái Đất','1','365 ngày'],['Hoả tinh','1,52','687 ngày'],['Mộc tinh','5,2','khoảng 12 năm'],['Hải Vương tinh','30','khoảng 165 năm']])+'<p>Càng xa Mặt Trời thì đi một vòng càng lâu.</p>',
+     hoi:{q:'Thiên thể cách Mặt Trời 3 AU tức là cách',o:['50 triệu km','153 triệu km','450 triệu km','3 triệu km'],d:2,g:'3 · 150 = 450.'}},
+    {t:'Gọi tên cho đúng',
+     h:'<p>“Sao Kim”, “sao Hoả” chỉ là cách gọi quen. Chúng là <b>hành tinh</b>, không tự phát sáng. Hệ Mặt Trời chỉ có <b>một ngôi sao</b> là Mặt Trời.</p>',
+     saiHay:'Nhìn trực tiếp lên Mặt Trời, kể cả bằng ống nhòm. Ánh sáng mạnh làm hỏng mắt.',
+     hoi:{q:'Trong hệ Mặt Trời, thiên thể duy nhất tự phát sáng là',o:['Mặt Trời','Mộc tinh','Mặt Trăng','sao Kim'],d:0,g:'Các hành tinh, vệ tinh chỉ phản chiếu ánh sáng.'}},
+  ],
+  nhoNhanh:[['Thứ tự','Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương'],['1 AU','150 triệu km'],['Gần nhất','Thuỷ tinh'],['Xa nhất','Hải Vương tinh'],['Giữ hành tinh','Lực hấp dẫn của Mặt Trời'],['Xa hơn','Đi một vòng lâu hơn']],
+  dang:[
+    {t:'Cấu tạo và thứ tự hành tinh',ids:['hm','sv','tm','sh','au','sk','hv','mt','hd','tt','ke','vg','dem','dem1','d1','d2'],
+     nhan:'Hỏi vị trí, tên hành tinh trên hình, nhóm trong hay ngoài.',
+     cach:['Đọc thầm thứ tự 8 hành tinh rồi đếm.','Có chữ “tinh” là hành tinh; Mặt Trăng, sao Bắc Cực thì không.'],
+     vd:{de:'Hành tinh số 5 tính từ Mặt Trời là gì?',giai:['Thuỷ, Kim, Trái Đất, Hoả, Mộc.','Mộc tinh.']},
+     sai:'Quên đếm Trái Đất.'},
+    {t:'So sánh từ bảng số liệu',ids:['xa','ck','ng'],
+     nhan:'Cho bảng khoảng cách, chu kì; hỏi lớn nhất, nhỏ nhất.',
+     cach:['Đổi về cùng đơn vị rồi so.'],
+     vd:{de:'88 ngày, 225 ngày, 687 ngày: hành tinh nào gần Mặt Trời nhất?',giai:['Chu kì ngắn nhất thì gần nhất.','Hành tinh có chu kì 88 ngày.']},
+     sai:'So sánh ngày với năm mà không đổi.'},
+    {t:'Tính với AU, chu kì, tỉ lệ',ids:['km','doau','hieu','as','bk','tnso'],
+     nhan:'Đổi AU và km, tính thời gian ánh sáng, vẽ sơ đồ theo tỉ lệ.',
+     cach:['AU ra triệu km: nhân 150. Ngược lại: chia 150.','Xa gấp mấy lần thì ánh sáng đi lâu gấp bấy nhiêu lần.'],
+     vd:{de:'Mộc tinh cách Mặt Trời 5,2 AU. Bằng bao nhiêu triệu km?',giai:['5,2 · 150','= 780 triệu km.']},
+     sai:'Quên chữ “triệu” trong đơn vị.'},
+  ],
+  giai:{km:'Đổi AU ra triệu km thì nhân 150.',doau:'Đổi triệu km ra AU thì chia 150.',hieu:'Lấy khoảng cách lớn trừ khoảng cách nhỏ.',as:'Xa gấp mấy lần thì thời gian gấp bấy nhiêu lần.',bk:'Nhân thời gian một vòng với số vòng.',tnso:'Nhân khoảng cách (AU) với số cm ứng với 1 AU.',dem:'Bỏ các sao, chòm sao, sao chổi và Mặt Trăng. =>'},
+},6);

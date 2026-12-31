@@ -1,0 +1,7 @@
+/* Kính hiển vi: thị kính x vật kính, vảy hành trong vùng nhìn tròn */
+moPhong({a:10,x:1,dap:[[10,2],[15,1],[15,2]],oa:v=>v+'×',ox:v=>[4,10,40][v]+'×',
+  ve(t,i){const k=[4,10,40][i],M=t*k,w=M*.25,h=w*.36,s=.2*M;
+    return{svg:`<defs><pattern id="hvT" width="${w}" height="${2*h}" patternUnits="userSpaceOnUse" x="${175-w/2}" y="${150-h/2}"><rect width="${w}" height="${2*h}" fill="var(--accent-soft)"/><path d="M0 0H${w}M0 ${h}H${w}M0 0V${h}M${w/2} ${h}V${2*h}" style="stroke:var(--accent);stroke-width:${Math.max(.6,w/45).toFixed(1)};fill:none"/><circle cx="${w*.5}" cy="${h*.5}" r="${h*.17}" fill="var(--pen)"/><circle cx="${w*.02+h*.2}" cy="${h*1.5}" r="${h*.17}" fill="var(--pen)"/></pattern></defs><circle cx="175" cy="150" r="128" fill="url(#hvT)" style="stroke:var(--ink);stroke-width:5"/>`
+      +lD(312,`Độ phóng đại: ${t} · ${k} = ${simSo(M)} lần`,'accent',18)+lD(338,'Tế bào vảy hành thật dài khoảng 0,2 mm','ink',15)+lD(362,`Ảnh dài 0,2 · ${simSo(M)} = ${simSo(s)} mm`,'pen',15)+lD(390,'Tiêu bản được vẽ minh hoạ.','muted',13),
+      chu:M<=50?'Độ phóng đại nhỏ: thấy <b>nhiều tế bào</b> nhưng tế bào nào cũng bé, chưa rõ nhân.':M>=400?'Độ phóng đại lớn: thấy rõ thành tế bào và nhân, nhưng vùng nhìn <b>chỉ còn vài tế bào</b>.':'Nhân đôi số ghi trên thị kính thì ảnh dài gấp đôi.'}},
+  tt:[['Chọn thị kính và vật kính để phóng to 400 lần.',(t,i)=>t*[4,10,40][i]===400],['Làm cho ảnh tế bào dài đúng 30 mm.',(t,i)=>t*[4,10,40][i]===150],['Tìm cách ghép phóng to nhiều nhất.',(t,i)=>t===15&&i===2]]});

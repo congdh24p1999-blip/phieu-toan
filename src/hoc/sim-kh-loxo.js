@@ -1,0 +1,8 @@
+/* Lò xo treo vật (lớp 6): độ dãn tỉ lệ với khối lượng vật treo, dài tự nhiên 10 cm */
+moPhong({a:100,x:2,dap:[[150,2],[150,1],[200,1]],oa:v=>v+' g',ox:v=>simSo(v)+' cm',
+  ve(m,k){const dl=m/50*k,l=10+dl,s=10,X=190,Y=26,e=l*s,n=10,b=(e-16)/n;let d=`M${X} ${Y}v8`,g='';for(let i=0;i<n;i++)d+=`L${X+15} ${(Y+8+b*(i+.25)).toFixed(1)}L${X-15} ${(Y+8+b*(i+.75)).toFixed(1)}`;d+=`L${X} ${(Y+e-8).toFixed(1)}v8`;
+    for(let i=0;i<=27;i++)g+=lT(76,Y+i*s,76-(i%5?6:12),Y+i*s,i%5?'l':'t')+(i%5?'':`<text x="58" y="${Y+i*s+4}" text-anchor="end">${i}</text>`);const w=m?20+m/14:0;
+    return{svg:`<rect x="28" y="${Y}" width="48" height="${27*s}" style="fill:var(--accent-soft);opacity:.6"/><text x="30" y="${Y-8}">cm</text>`+g+`<path d="M120 ${Y}H260" style="stroke:var(--ink);stroke-width:4"/><path class="t" d="${d}" style="stroke-width:2.4"/>`+lT(80,Y+100,344,Y+100,'l',lK)+lC(344,Y+94,'chưa treo: 10 cm','muted','end')+(m?`<rect x="${X-w/2}" y="${(Y+e).toFixed(1)}" width="${w}" height="${w}" rx="4" fill="var(--accent)"/>`+lT(80,Y+e,X-w/2,Y+e,'l','stroke-dasharray="3 4"')+lM(258,Y+100,dl*s,-90,'pen')+lC(268,Y+100+dl*s/2+5,`dãn ${simSo(dl)} cm`,'pen','start'):'')
+      +lD(352,`Chiều dài khi treo: ${simSo(l)} cm`,'ink',15)+lD(376,`Độ dãn: ${simSo(l)} − 10 = ${simSo(dl)} cm`,'pen',16)+lD(400,`Vật treo: ${m} g = ${m/50} · 50 g`,'accent',15),
+      chu:m?'Khối lượng vật treo gấp đôi thì <b>độ dãn gấp đôi</b>. Chiều dài lò xo thì không gấp đôi.':'Chưa treo vật: lò xo dài đúng <b>chiều dài tự nhiên</b>, 10 cm.'}},
+  tt:[['Làm cho lò xo dãn đúng 6 cm.',(m,k)=>gan(m/50*k,6)],['Lò xo cứ 50 g dãn 1 cm: treo vật để dài 13 cm.',(m,k)=>k===1&&m===150],['Treo 200 g, chọn lò xo cứng nhất.',(m,k)=>m===200&&k===1]]});

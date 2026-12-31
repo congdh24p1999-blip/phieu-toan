@@ -1,0 +1,36 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 4. Sử dụng kính hiển vi quang học */
+const {bai,bang,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(4,{
+  sim:'kh-hienvi',
+  moTa:'Các bộ phận của kính hiển vi quang học, các bước quan sát và cách tính độ phóng đại.',
+  mucTieu:['Chỉ được các bộ phận chính và tác dụng của chúng.','Nêu được các bước quan sát mẫu vật.','Tính được độ phóng đại của kính.'],
+  lyThuyet:[
+    {t:'Các bộ phận chính',
+     h:bang(['Bộ phận','Tác dụng'],[['Thị kính','nơi đặt mắt để nhìn'],['Vật kính','ở gần vật mẫu nhất, phóng to vật mẫu'],['Đĩa quay','đổi vật kính'],['Đèn chiếu sáng, gương','chiếu sáng mẫu'],['Ốc to, ốc nhỏ','chỉnh cho ảnh rõ nét'],['Bàn kính','đặt và kẹp tiêu bản']]),
+     saiHay:'Nhầm thị kính với vật kính. “Thị” là nhìn: chỗ đặt mắt.',
+     hoi:{q:'Muốn đổi từ vật kính 10× sang 40× thì xoay',o:['ốc to','thị kính','đĩa quay','bàn kính'],d:2,g:'Các vật kính gắn trên đĩa quay.'}},
+    {t:'Các bước quan sát',
+     h:'<p>1. Chọn vật kính phù hợp. 2. Chỉnh ánh sáng. 3. Đặt tiêu bản lên bàn kính, kẹp chặt. 4. Mắt nhìn thị kính, vặn <b>ốc to</b> đến khi thấy vật. 5. Vặn <b>ốc nhỏ</b> cho rõ nét.</p>',
+     hoi:{q:'Đã nhìn thấy tế bào nhưng còn mờ, ta vặn',o:['ốc nhỏ','ốc to','đĩa quay','đèn'],d:0,g:'Ốc nhỏ dùng để chỉnh tinh.'}},
+    {t:'Độ phóng đại',
+     h:giua('Độ phóng đại = số ghi trên thị kính × số ghi trên vật kính')+'<p>Thị kính 10× và vật kính 40× cho ảnh lớn gấp 400 lần. Kính hiển vi quang học phóng to khoảng 40 đến 3 000 lần.</p>',
+     hoi:{q:'Thị kính 15×, vật kính 4×. Độ phóng đại là',o:['19 lần','60 lần','11 lần','154 lần'],d:1,g:'Nhân hai số, không cộng.'}},
+    {t:'Bảo quản',
+     h:'<p>Khi di chuyển, một tay cầm thân kính, một tay đỡ chân kính. Lau kính bằng giấy chuyên dụng. Để nơi khô ráo, tránh ẩm mốc.</p>',
+     hoi:{q:'Cách bê kính hiển vi đúng là',o:['cầm vào thị kính','cầm bàn kính','xách bằng một tay','một tay cầm thân, một tay đỡ chân kính'],d:3,g:'Các bộ phận khác có thể rời ra.'}},
+  ],
+  nhoNhanh:[['Thị kính','Chỗ đặt mắt'],['Vật kính','Gần vật mẫu, phóng to vật mẫu'],['Ốc to','Tìm thấy vật'],['Ốc nhỏ','Chỉnh cho rõ nét'],['Độ phóng đại','Thị kính × vật kính'],['Dùng khi','Vật quá nhỏ, kính lúp không đủ']],
+  dang:[
+    {t:'Bộ phận, cách dùng và bảo quản',ids:['hv','bq','tk','vki','oc','dq','ch','cam','b1','bp','qs','dem','dem1','d1','d2'],
+     nhan:'Hỏi tên bộ phận, bước làm, đối tượng nào cần kính hiển vi.',
+     cach:['Gắn tên với tác dụng: thị kính để nhìn, vật kính gần vật.','Đối tượng mắt thường không thấy (tế bào, vi khuẩn): dùng kính hiển vi.'],
+     vd:{de:'Quan sát trùng giày trong nước ao cần dụng cụ gì?',giai:['Trùng giày dài chưa tới 0,3 mm.','Dùng kính hiển vi quang học.']},
+     sai:'Chọn kính hiển vi để nhìn ngôi sao. Vật ở xa phải dùng kính thiên văn.'},
+    {t:'Tính độ phóng đại',ids:['pd','vk','anh','gap'],
+     nhan:'Cho số ghi trên thị kính, vật kính hoặc kích thước vật, ảnh.',
+     cach:['Độ phóng đại = thị kính × vật kính.','Tìm một trong hai số: lấy độ phóng đại chia số kia.','Ảnh = vật × độ phóng đại.'],
+     vd:{de:'Thị kính 10×, muốn phóng to 1 000 lần cần vật kính nào?',giai:['1 000 : 10 = 100.','Cần vật kính 100×.']},
+     sai:'Cộng hai số ghi trên kính.'},
+  ],
+  giai:{pd:'Nhân số ghi trên thị kính với số ghi trên vật kính.',vk:'Lấy độ phóng đại cần có chia cho số ghi trên thị kính.',anh:'Lấy kích thước vật nhân độ phóng đại.',gap:'Tính độ phóng đại trước và sau khi đổi vật kính.',dem:'Chọn đối tượng quá nhỏ, mắt thường không nhìn thấy. =>'},
+},6);

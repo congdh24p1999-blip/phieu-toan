@@ -24,4 +24,16 @@ module.exports={
   'kh-guong':['Vật cao 40 cm đặt trước gương phẳng thẳng đứng. Dời vật, dời mắt và xem ảnh.','Vật, gương phẳng, ảnh và hai tia sáng đến mắt','Vật cách gương','10,60,5','Mắt cao','10,90,10',L,'simA'],
   'kh-ncdien':['Ống dây quấn quanh lõi sắt non. Đổi số pin, đổi cực pin, đổi số vòng dây.','Nam châm điện hút ghim giấy','Pin','-3,3,1','Số vòng dây','10,50,10',L],
   'kh-rong':['Chiếu đèn vào rong đuôi chó trong cốc nước rồi đếm bọt khí. Đổi khoảng cách đèn và nhiệt độ nước.','Rong đuôi chó trong cốc nước, đèn chiếu và đồ thị số bọt khí','Đèn cách cốc','10,60,5','Nhiệt độ nước','5,50,5',L,'simX'],
+  /* Khoa học tự nhiên 6 */
+  'kh-hienvi':['Ghép thị kính với vật kính rồi nhìn tiêu bản vảy hành. Xem số tế bào trong vùng nhìn thay đổi thế nào.','Vùng nhìn tròn của kính hiển vi với các tế bào vảy hành','Thị kính','5,15,5','Vật kính','0,2,1',L],
+  'kh-bcd':['Bình chia độ chứa sẵn 40 mL nước. Thả các viên bi giống nhau, đọc mực nước rồi tính thể tích.','Bình chia độ có nước và các viên bi chìm','Số viên bi','0,10,1','Thể tích mỗi viên','1,6,1',L,'simA'],
+  'kh-nhietke':['Đổi nhiệt độ, đọc trên thang °C và thang °F. Đổi loại nhiệt kế để xem loại nào đo được.','Nhiệt kế với thang độ C và thang độ F','Nhiệt độ','-20,110,10','Nhiệt kế','0,2,1',L],
+  'kh-chuyenthe':['Đun nước đá lấy từ ngăn đông. Kéo thời gian, xem nhiệt độ và các hạt nước.','Các hạt nước và đồ thị nhiệt độ theo thời gian khi đun','Lửa','1,3,1','Thời gian','0,20,0.5',L,'simX'],
+  'kh-phanchia':['Mỗi tế bào phân chia thành hai. Đổi số tế bào ban đầu và số lần phân chia.','Các tế bào con sau nhiều lần phân chia','Ban đầu','1,4,1','Phân chia','0,6,1',L,'simX'],
+  'kh-bdluc':['Đổi độ lớn và hướng của lực. Đọc phương, chiều, độ lớn từ mũi tên.','Vật và mũi tên biểu diễn lực trên lưới ô vuông 1 cm','Độ lớn','5,40,5','Hướng','0,315,45',L],
+  'kh-loxo':['Lò xo dài tự nhiên 10 cm. Đổi khối lượng vật treo, rồi đổi sang lò xo cứng hơn hoặc mềm hơn.','Lò xo treo vật cạnh thước đo','Khối lượng vật','0,250,50','Cứ 50 g dãn','1,3,0.5',L,'simA'],
+  'kh-masat':['Kéo thùng 10 kg trên ba mặt sàn. Tăng dần lực kéo để xem lúc nào thùng trượt.','Thùng hàng bị kéo, lực ma sát và hai cột so sánh','Lực kéo','0,55,5','Mặt sàn','0,2,1',L,'simA'],
+  'kh-ngaydem':['Trái Đất tự quay từ tây sang đông. Đổi giờ ở nơi A, rồi đặt thêm nơi B ở phía đông hoặc phía tây của A. Coi ngày và đêm dài bằng nhau.','Trái Đất nửa sáng nửa tối và vị trí Mặt Trời trên bầu trời','Giờ ở nơi A','0,24,1','Nơi B','-12,12,1',L,'simA'],
+  'kh-trang':['Đổi ngày âm lịch để xem Mặt Trăng ở đâu quanh Trái Đất và ta thấy hình gì. Đổi giờ để xem Trăng trên bầu trời. Giờ mọc, lặn là gần đúng.','Vị trí Mặt Trăng quanh Trái Đất và hình dạng nhìn thấy','Âm lịch','1,30,1','Lúc','18,30,1',L,'simA'],
+  'kh-hmt':['Chọn một hành tinh rồi cho thời gian trôi. So xem hành tinh nào đi nhanh, hành tinh nào đi chậm.','Tám hành tinh trên quỹ đạo quanh Mặt Trời','Hành tinh','1,8,1','Thời gian','0,12,0.25',L,'simX'],
 };

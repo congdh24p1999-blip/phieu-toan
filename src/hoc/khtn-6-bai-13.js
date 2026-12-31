@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 13. Một số nguyên liệu */
+const {bai,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(13,{
+  moTa:'Nguyên liệu là gì, đá vôi, quặng và ứng dụng; khai thác nguyên liệu bền vững và bài tính khối lượng.',
+  mucTieu:['Phân biệt được nguyên liệu với vật liệu, sản phẩm.','Nêu được ứng dụng của đá vôi, quặng, đất sét, cát, dầu mỏ.','Tính được khối lượng theo phần trăm.'],
+  lyThuyet:[
+    {t:'Nguyên liệu',
+     h:'<p>Nguyên liệu là chất hoặc hỗn hợp chất <b>chưa qua xử lí</b>, dùng để tạo ra sản phẩm.</p>'+bang(['Nguyên liệu','Sản phẩm'],[['Đá vôi','vôi sống, xi măng, bột nhẹ, đá dăm'],['Quặng sắt','gang, thép'],['Quặng bauxite','nhôm'],['Đất sét','gạch, ngói, gốm'],['Cát','thuỷ tinh'],['Dầu mỏ','xăng, dầu, nhựa']]),
+     hoi:{q:'Nguyên liệu chính để sản xuất nhôm là',o:['quặng bauxite','đá vôi','cát','quặng sắt'],d:0,g:'Ở nước ta, bauxite có nhiều ở Tây Nguyên.'}},
+    {t:'Đá vôi và quặng',
+     h:'<p>Đá vôi có thành phần chính là <b>calcium carbonate</b>, gặp acid thì <b>sủi bọt khí</b>. Các đảo ở vịnh Hạ Long chủ yếu là đá vôi.</p><p><b>Quặng</b> là loại đất đá chứa khoáng chất có giá trị với hàm lượng lớn, đủ để khai thác.</p>',
+     saiHay:'Gọi mọi loại đất đá là quặng.',
+     hoi:{q:'Nhận ra đá vôi bằng cách nhỏ acid vì đá vôi',o:['đổi màu xanh','tan không có hiện tượng gì','sủi bọt khí','bốc cháy'],d:2,g:'Phản ứng tạo ra khí carbon dioxide.'}},
+    {t:'Khai thác và sử dụng hợp lí',
+     h:'<p>Đa số nguyên liệu <b>không tái tạo</b>, khai thác mãi sẽ hết. Khai thác bừa bãi phá cảnh quan, gây sạt lở, bụi. Cần khai thác có kế hoạch, dùng tiết kiệm, <b>tái chế</b> kim loại, giấy, nhựa.</p>',
+     hoi:{q:'Cách nào giúp tiết kiệm quặng sắt?',o:['Đào thêm mỏ','Tái chế sắt thép cũ','Vứt đồ sắt hỏng','Bán hết quặng thô'],d:1,g:'Nấu lại sắt vụn thì đỡ phải khai thác quặng.'}},
+  ],
+  nhoNhanh:[['Nguyên liệu','Chất chưa xử lí, để tạo sản phẩm'],['Đá vôi','Vôi sống, xi măng'],['Quặng sắt','Gang, thép'],['Bauxite','Nhôm'],['Đá vôi gặp acid','Sủi bọt khí'],['Dùng hợp lí','Tiết kiệm, tái chế']],
+  dang:[
+    {t:'Nguyên liệu và sản phẩm',ids:['ngl','sp','nlnt','spn','dv','vn','dem','quang','thu'],
+     nhan:'Hỏi nguyên liệu nào làm ra sản phẩm nào, có ở đâu.',
+     cach:['Nhớ bảng nguyên liệu và sản phẩm.','Nguyên liệu lấy từ tự nhiên, chưa chế biến.'],
+     vd:{de:'Thép có phải nguyên liệu lấy trực tiếp từ tự nhiên không?',giai:['Thép được luyện từ quặng sắt.','Không phải.']},
+     sai:'Cho xăng là sản phẩm của đá vôi. Xăng làm từ dầu mỏ.'},
+    {t:'Khai thác và bảo vệ môi trường',ids:['kt','mtk'],
+     nhan:'Hỏi hậu quả của khai thác bừa bãi, cách dùng tiết kiệm.',
+     cach:['Nghĩ tới đất, nước, không khí và cảnh quan nơi khai thác.'],
+     vd:{de:'Vì sao tượng đá vôi ngoài trời bị mòn dần?',giai:['Mưa có lẫn acid.','Acid làm đá vôi tan dần.']},
+     sai:'Cho rằng quặng tự sinh ra lại nhanh.'},
+    {t:'Tính khối lượng theo phần trăm',ids:['sat','voi','gang','tap'],
+     nhan:'Cho phần trăm chất trong quặng, đá vôi; hỏi khối lượng thu được.',
+     cach:['Khối lượng chất = khối lượng quặng · phần trăm : 100.','Tìm khối lượng quặng: lấy khối lượng chất chia cho phần trăm.','Dùng tỉ lệ: 100 kg đá vôi cho 56 kg vôi sống.'],
+     vd:{de:'Quặng chứa 60% sắt. Cần bao nhiêu tấn quặng để có 30 tấn sắt?',giai:['30 : 60%','= 50 tấn quặng.']},
+     sai:'Tìm quặng mà lại nhân phần trăm: 30 · 60% = 18 tấn, nhỏ hơn cả lượng sắt.'},
+  ],
+  giai:{sp:'Bỏ các sản phẩm làm từ cây cối, dầu mỏ. =>',nlnt:'Bỏ những chất đã qua chế biến. =>',sat:'Nhân khối lượng quặng với phần trăm sắt.',voi:'Cứ 100 phần đá vôi cho 56 phần vôi sống.',gang:'Tính khối lượng sắt trong gang rồi suy ra khối lượng quặng.',tap:'Tính khối lượng calcium carbonate trước.'},
+},6);

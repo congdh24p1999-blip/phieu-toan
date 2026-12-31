@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 5. Đo chiều dài */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(5,{
+  sim:'kh-bcd',
+  moTa:'Đơn vị đo chiều dài, giới hạn đo và độ chia nhỏ nhất của thước, cách đo đúng, đo thể tích vật rắn bằng bình chia độ.',
+  mucTieu:['Đổi được các đơn vị đo chiều dài.','Chọn thước phù hợp và đọc đúng kết quả đo.','Đo được thể tích vật không thấm nước.'],
+  lyThuyet:[
+    {t:'Đơn vị và dụng cụ',
+     h:'<p>Đơn vị đo chiều dài hợp pháp của nước ta là <b>mét (m)</b>.</p>'+y([['1 km','1 000 m'],['1 m','10 dm = 100 cm = 1 000 mm'],['1 inch','2,54 cm, dùng cho màn hình']])+y([['GHĐ (giới hạn đo)','chiều dài lớn nhất ghi trên thước'],['ĐCNN (độ chia nhỏ nhất)','chiều dài giữa hai vạch liên tiếp']]),
+     hoi:{q:'Thước kẻ học sinh dài 20 cm, giữa hai số 1 và 2 có 10 khoảng. ĐCNN của thước là',o:['1 cm','20 cm','10 mm','1 mm'],d:3,g:'1 cm chia thành 10 khoảng, mỗi khoảng 1 mm.'}},
+    {t:'Cách đo chiều dài',
+     h:'<p>1. <b>Ước lượng</b> để chọn thước. 2. Đặt thước dọc theo vật, vạch số 0 ngang một đầu vật. 3. Mắt nhìn <b>vuông góc</b> với cạnh thước ở đầu kia. 4. Ghi kết quả theo ĐCNN của thước.</p>',
+     saiHay:'Đặt mắt nhìn xiên. Số đọc được sẽ lệch so với chiều dài thật.',
+     hoi:{q:'Để đo chu vi miệng cốc nên dùng',o:['thước kẻ thẳng','thước dây','thước cuộn 30 m','cân'],d:1,g:'Thước dây mềm nên quấn được quanh miệng cốc.'}},
+    {t:'Đo thể tích vật rắn không thấm nước',
+     h:'<p>Đổ nước vào bình chia độ, đọc $V_1$. Thả vật chìm hẳn, đọc $V_2$.</p>'+giua('$V_{vật} = V_2 − V_1$')+'<p>Nhớ: 1 mL = 1 cm³. Vật to hơn bình chia độ thì dùng bình tràn: thể tích vật bằng thể tích nước tràn ra.</p>',
+     hoi:{q:'Mực nước từ 50 mL dâng lên 62 mL khi thả viên sỏi. Thể tích viên sỏi là',o:['12 cm³','62 cm³','112 cm³','50 cm³'],d:0,g:'62 − 50 = 12.'}},
+  ],
+  nhoNhanh:[['Đơn vị','mét (m)'],['GHĐ','Số lớn nhất ghi trên thước'],['ĐCNN','Khoảng cách hai vạch liên tiếp'],['Đọc số','Mắt nhìn vuông góc với thước'],['Thể tích vật','V sau − V trước'],['1 mL','1 cm³']],
+  dang:[
+    {t:'Đơn vị, dụng cụ và cách đo',ids:['dv','cd','dvi','ghd','vai','san','sai','mh','ch','ul','dk','dem1','d2'],
+     nhan:'Hỏi tên đơn vị, chọn thước, thao tác đúng hoặc nguyên nhân sai số.',
+     cach:['Ước lượng độ dài cần đo rồi chọn thước có GHĐ lớn hơn một chút.','Cần chính xác thì chọn ĐCNN nhỏ.','Kết quả ghi được phải là bội của ĐCNN.'],
+     vd:{de:'Đo chiều dài phòng học khoảng 8 m nên chọn thước 10 m hay thước 50 cm?',giai:['Thước 50 cm phải đo nhiều lần, sai số lớn.','Chọn thước cuộn 10 m.']},
+     sai:'Chọn thước có ĐCNN nhỏ nhất mà GHĐ không đủ dài.'},
+    {t:'Đổi đơn vị và đọc số đo',ids:['doi','dn','tnd','inch','buoc','day','tn1'],
+     nhan:'Cho số đo ở đơn vị này, hỏi đơn vị khác; hoặc đọc thước trên hình.',
+     cach:['Đổi ra đơn vị nhỏ hơn thì nhân, ra đơn vị lớn hơn thì chia.','Đọc hình: xem đầu kia của vật ngang vạch nào.','Vật quá mỏng: đo cả chồng rồi chia cho số tờ.'],
+     vd:{de:'Chồng 100 tờ giấy dày 1 cm. Một tờ dày bao nhiêu mm?',giai:['1 cm = 10 mm.','10 : 100 = 0,1 mm.']},
+     sai:'Lấy số trang thay cho số tờ. Mỗi tờ có 2 trang.'},
+    {t:'Đo thể tích bằng bình chia độ, bình tràn',ids:['bt','tnv','tnt'],
+     nhan:'Cho mực nước trước và sau khi thả vật.',
+     cach:['Lấy mực nước sau trừ mực nước trước.','Thả nhiều vật giống nhau thì chia cho số vật.'],
+     vd:{de:'Thả 5 viên bi, nước dâng từ 40 mL lên 55 mL. Mỗi viên bao nhiêu cm³?',giai:['5 viên: 55 − 40 = 15 cm³.','Một viên: 15 : 5 = 3 cm³.']},
+     sai:'Lấy luôn mực nước lúc sau làm thể tích vật.'},
+  ],
+  giai:{doi:'Đổi ra đơn vị nhỏ hơn thì nhân.',dn:'Đổi ra đơn vị lớn hơn thì chia.',tnd:'Nhìn hình, xem hai đầu của vật ngang với vạch nào.',tnv:'Thể tích vật bằng phần thể tích nước dâng lên.',tnt:'Tính thể tích cả nhóm bi rồi chia cho số viên.',day:'Đổi bề dày ra mm rồi chia cho số tờ.',inch:'Nhân số inch với 2,54.',buoc:'Nhân độ dài một bước với số bước rồi đổi ra mét.'},
+},6);

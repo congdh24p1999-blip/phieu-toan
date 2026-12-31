@@ -1,0 +1,9 @@
+/* Ma sát nghỉ và ma sát trượt trên ba mặt sàn, thùng 10 kg; số liệu minh hoạ */
+moPhong({a:20,x:1,dap:[[30,1],[40,2],[15,0]],oa:v=>v+' N',ox:v=>['băng','gỗ nhẵn','giấy nhám'][v],
+  ve(F,i){const [max,tr,am]=[[10,5,0],[25,20,2],[45,40,5]][i],di=F>max,ms=di?tr:F,X=di?190:150,Y=190,k=2.1;let r='';
+    if(am)for(let x=14;x<336;x+=10)r+=`L${x+5} ${Y-am}L${x+10} ${Y}`;
+    const bar=(y,v,m,t)=>`<text x="14" y="${y+4}">${t}</text><rect x="110" y="${y-8}" width="180" height="14" rx="7" fill="var(--line)"/><rect x="110" y="${y-8}" width="${(v*3).toFixed(1)}" height="14" rx="7" fill="var(--${m})"/><text x="298" y="${y+4}">${v} N</text>`;
+    return{svg:`<path d="M14 ${Y}${r||'H336'}V${Y+16}H14Z" fill="var(--${i?'line':'accent-soft'})"/><path d="M14 ${Y}${r||'H336'}" style="stroke:var(--ink);stroke-width:2;fill:none"/><rect x="${X-42}" y="${Y-68}" width="84" height="66" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>`+lC(X,Y-32,'10 kg','ink')+(di?[0,1,2].map(j=>lT(X-56-j*3,Y-66+j*13,X-86+j*4,Y-66+j*13,'t')).join(''):'')+(F?lM(X+42,Y-34,F*k*.95,0,'pen')+lC(Math.min(X+42+F*k*.95/2+4,316),Y-46,'kéo','pen')+lM(X-40,Y-8,ms*k,180,'ok')+lC(X-46-ms*k/2,Y-17,'ma sát','ok'):'')
+      +bar(234,F,'pen','Lực kéo')+bar(262,ms,'ok','Lực ma sát')+lD(306,!F?'Chưa kéo: chưa có lực ma sát':di?'Thùng trượt: ma sát trượt':'Thùng đứng yên: ma sát nghỉ',!F?'ink':di?'pen':'ok',18)+lD(334,`Bắt đầu trượt khi kéo quá ${max} N`,'ink',15)+lD(360,'Số liệu minh hoạ.','muted',13),
+      chu:!F?'Kéo tăng dần lực, xem <b>lúc nào thùng bắt đầu trượt</b>.':di?`Đã trượt thì ma sát giữ nguyên <b>${tr} N</b>, dù kéo mạnh hơn.`:`Thùng chưa trượt: ma sát nghỉ vừa bằng lực kéo, <b>${F} N</b>.`}},
+  tt:[['Trên sàn gỗ nhẵn, làm thùng trượt với lực kéo nhỏ nhất.',(F,i)=>i===1&&F===30],['Kéo 40 N mà thùng vẫn đứng yên.',(F,i)=>F===40&&i===2],['Tìm mặt sàn mà kéo 15 N thùng đã trượt.',(F,i)=>F===15&&i===0]]});

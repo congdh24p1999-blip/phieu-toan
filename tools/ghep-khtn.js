@@ -41,6 +41,7 @@ module.exports=require('./ghep-mon.js')({
   MON:`const MON_HOC={ten:'Khoa học tự nhiên',hoa:'KHOA HỌC TỰ NHIÊN',file:'KHTN',xuong:'Xưởng đề Khoa học tự nhiên',trang:'khoa-hoc-tu-nhien.html',ls:'-khtn',ev:'khtn-',lop:[6,7,8,9],phut:90,chDu:true,day:true,
   /* dòng phạm vi dưới ô chọn lớp, hiện theo lớp đang chọn */
   phamVi:{6:'KHTN 6: Bài 1 – 55, cả Lí, Hoá, Sinh',7:'KHTN 7: Bài 1 – 42, cả Lí, Hoá, Sinh',8:'KHTN 8: Bài 1 – 47, cả Lí, Hoá, Sinh',9:'KHTN 9: Bài 1 – 51, cả Lí, Hoá, Sinh'},
+  hoc:{6:'hoc/khtn-6/',7:'hoc/khtn-7/',8:'hoc/khtn-8/',9:'hoc/khtn-9/'}, /* lớp đã có trang học từng bài (ghep-hoc.js) */
   /* thành phần năng lực khoa học tự nhiên; câu về dụng cụ, thí nghiệm, bài thực hành là “tìm hiểu tự nhiên” */
   nl:(q,l)=>/^l6-[1-8]-|^l7-(1|9|20)-|^l8-(1|14|25|27)-|^l9-(1|9)-|^[lh][6-9]-\\d+-tn/.test(q.id||'')||(/^s/.test(q.id||'')&&/^Thực hành/.test(LESSON_TITLES[+q.id[1]][q.les[0]]||''))?'TH':l<2?'NT':'VD',
   nlTxt:'NT – nhận thức khoa học tự nhiên; TH – tìm hiểu tự nhiên; VD – vận dụng kiến thức, kĩ năng đã học',
