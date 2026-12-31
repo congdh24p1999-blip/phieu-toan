@@ -19,7 +19,7 @@ const NHOM={
     ...MUC.map(m=>`node src/test.js 300 ${m}`),'node src/test.js 200 chuan 9ck1 pbnt','node src/test.js 200 chuan 12ck1 ql1'],
   'vat-li':mon('core-ly.js',['node tools/kiem-tra-pham-vi.js 1',...chia(3,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hop-ly.js 40','node tools/kiem-tra-hoc.js 400 ly',
     'node tools/kiem-tra-tot-nghiep-mon.js 150',...de([6,7,8,9,10,11,12].map(bonKi))]),
-  'hoa-hoc':mon('core-hoa.js',['node tools/kiem-tra-pham-vi.js 1',...chia(3,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hoa.js 40','node tools/kiem-tra-hop-ly.js 40',
+  'hoa-hoc':mon('core-hoa.js',['node tools/kiem-tra-pham-vi.js 1',...chia(3,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hoa.js 40','node tools/kiem-tra-hop-ly.js 40',...[10,11,12].map(g=>`node tools/kiem-tra-hoc.js 400 hoa-${g}`),
     'node tools/kiem-tra-tot-nghiep-mon.js 150',...de([[6,7].map(kiMot).join(','),...[8,9,10,11,12].map(bonKi)])]),
   'sinh-hoc':mon('core-sinh.js',['node tools/kiem-tra-pham-vi.js 1',...chia(2,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hop-ly.js 40',
     'node tools/kiem-tra-tot-nghiep-mon.js 150',...de([6,7,8,9,10,11,12].map(bonKi))]),
@@ -28,8 +28,8 @@ const NHOM={
   /* mở trang bằng trình duyệt thật: để riêng một nhóm, mỗi lúc hai trình duyệt, vì các bài thử chờ theo thời gian nên máy bận quá dễ báo lỗi nhầm */
   'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-tu-luyen.js','node tools/thu-on-thi.js','node tools/thu-khtn.js'],
 };
-/* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều ba máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
-chia(4,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
+/* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều năm máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
+chia(5,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
 const CUNG_LUC={'giao-dien':2};
 
 const ten=process.argv[2],lenh=NHOM[ten];
