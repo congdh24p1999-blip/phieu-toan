@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 7, Bài 4. Sơ lược về bảng tuần hoàn các nguyên tố hoá học */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(4,{
+  moTa:'Cách sắp xếp bảng tuần hoàn, ô nguyên tố, chu kì, nhóm, và vị trí của kim loại, phi kim, khí hiếm.',
+  mucTieu:['Đọc được thông tin trong một ô nguyên tố.','Suy ra chu kì, nhóm từ số electron và ngược lại.','Nhận ra kim loại, phi kim, khí hiếm.'],
+  lyThuyet:[
+    {t:'Nguyên tắc sắp xếp và ô nguyên tố',
+     h:'<ul><li>Các nguyên tố xếp theo chiều <b>tăng dần điện tích hạt nhân</b>.</li><li>Cùng số lớp electron thì xếp cùng <b>hàng</b> (chu kì).</li><li>Tính chất hoá học tương tự nhau thì xếp cùng <b>cột</b> (nhóm).</li></ul><p>Mỗi ô cho biết số hiệu nguyên tử, kí hiệu, tên và khối lượng nguyên tử.</p>',
+     hoi:{q:'Số 12 ghi ở ô của magnesium (Mg) là số hiệu nguyên tử. Vậy Mg có',o:['12 neutron','12 lớp electron','12 proton','khối lượng 12 amu'],d:2,g:'Số hiệu nguyên tử bằng số proton.'}},
+    {t:'Chu kì và nhóm',
+     h:y([['Số thứ tự chu kì','= số lớp electron'],['Số thứ tự nhóm A','= số electron lớp ngoài cùng (trừ He)']])+'<p>Bảng có 7 chu kì. Chu kì 1 có 2 nguyên tố, chu kì 2 và 3 mỗi chu kì có 8 nguyên tố.</p><p>Ví dụ chlorine có 17 electron: 2, 8, 7. Có 3 lớp nên ở chu kì 3; lớp ngoài cùng có 7 electron nên ở nhóm VIIA.</p>',
+     saiHay:'Đổi vai: lấy số lớp làm số nhóm. Lớp ứng với hàng ngang, electron ngoài cùng ứng với cột.',
+     hoi:{q:'Nguyên tố có các lớp electron 2, 8, 2 thuộc',o:['chu kì 2, nhóm IIIA','chu kì 2, nhóm VIIIA','chu kì 8, nhóm IIA','chu kì 3, nhóm IIA'],d:3,g:'3 lớp nên chu kì 3, lớp ngoài cùng có 2 electron nên nhóm IIA.'}},
+    {t:'Kim loại, phi kim, khí hiếm',
+     h:y([['Kim loại','hơn 80% số nguyên tố; nằm bên trái và phía dưới; Na, Mg, Al, K, Ca, Fe, Cu…'],['Phi kim','phía trên bên phải; C, N, O, F, P, S, Cl…; riêng H ở nhóm IA'],['Khí hiếm','nhóm VIIIA: He, Ne, Ar…; rất khó tham gia phản ứng']])+'<p>Nhóm IA (trừ H) là kim loại kiềm, nhóm IIA là kim loại kiềm thổ, nhóm VIIA là halogen.</p>',
+     hoi:{q:'Nguyên tố nào là khí hiếm?',o:['Oxygen','Neon','Nitrogen','Chlorine'],d:1,g:'Neon ở nhóm VIIIA.'}},
+  ],
+  nhoNhanh:[['Sắp xếp','Tăng dần điện tích hạt nhân'],['Chu kì','Bằng số lớp electron'],['Nhóm A','Bằng số electron lớp ngoài cùng'],['Chu kì 2, 3','Mỗi chu kì 8 nguyên tố'],['Khí hiếm','Nhóm VIIIA'],['Cùng nhóm, chu kì 2 và 3','Số proton hơn kém nhau 8']],
+  dang:[
+    {t:'Cấu tạo bảng tuần hoàn',ids:['th','o','nb','dem','bangd'],
+     nhan:'Hỏi nguyên tắc sắp xếp, thông tin trong ô, số nguyên tố mỗi chu kì.',
+     cach:['Hàng ngang là chu kì, cột là nhóm.','Số lớn hơn trong ô thường là khối lượng, số nguyên là số hiệu nguyên tử.'],
+     vd:{de:'Ô nguyên tố ghi: 13, Al, 27. Nhôm có mấy proton?',giai:['13 là số hiệu nguyên tử.','Có 13 proton.']},
+     sai:'Đọc nhầm khối lượng nguyên tử thành số proton.'},
+    {t:'Từ electron suy ra vị trí và ngược lại',ids:['vt','bang','nhom','tuvt','ck','ncung','hai','lientiep','hatb','vtn'],
+     nhan:'Cho số electron hoặc số proton, hỏi chu kì, nhóm; hoặc cho vị trí, hỏi số proton.',
+     cach:['Xếp electron: 2, 8, 8.','Đếm số lớp ra chu kì, nhìn lớp ngoài cùng ra nhóm.','Đi ngược: viết đủ các lớp rồi cộng lại.'],
+     vd:{de:'X thuộc chu kì 3, nhóm VA. X có bao nhiêu proton?',giai:['3 lớp, lớp ngoài có 5: 2, 8, 5.','2 + 8 + 5 = 15 proton.']},
+     sai:'Quên cộng electron ở các lớp bên trong.'},
+    {t:'Kim loại, phi kim, khí hiếm',ids:['kl','pk','kh','cungn','loai','ud','nhomc'],
+     nhan:'Hỏi nguyên tố thuộc loại nào, nguyên tố nào có tính chất gần giống nhau, ứng dụng.',
+     cach:['Cùng nhóm thì tính chất gần giống nhau.','Nhóm VIIIA là khí hiếm.','Ứng dụng đi theo tính chất: dẫn điện, nhẹ, trơ…'],
+     vd:{de:'Nguyên tố nào có tính chất gần giống sodium: Mg, K hay Al?',giai:['Na thuộc nhóm IA.','K cùng nhóm IA nên giống nhất.']},
+     sai:'Cho rằng hai nguyên tố đứng cạnh nhau trong một hàng thì giống nhau.'},
+  ],
+  giai:{kl:'Nhớ các kim loại quen thuộc. =>',pk:'Nhớ các phi kim quen thuộc. =>',kh:'Khí hiếm đều ở nhóm VIIIA. =>',nhom:'Xếp electron vào các lớp.',tuvt:'Viết số electron của từng lớp rồi cộng lại.',ncung:'Sang phải một ô thì thêm 1 proton, xuống dưới một ô thì thêm một lớp electron.',hai:'Hai nguyên tố cùng nhóm ở chu kì 2 và 3 hơn kém nhau 8 proton.',ck:'Đếm số lớp electron.',lientiep:'Hai nguyên tố cạnh nhau hơn kém 1 proton.',hatb:'Tìm số proton trước rồi xếp electron vào các lớp.'},
+},7);

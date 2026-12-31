@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 7, Bài 8. Tốc độ chuyển động */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(8,{
+  moTa:'Ý nghĩa của tốc độ, công thức tính tốc độ, đổi đơn vị m/s và km/h, bài toán hai xe.',
+  mucTieu:['Hiểu tốc độ cho biết chuyển động nhanh hay chậm.','Dùng thành thạo ba công thức tính tốc độ, quãng đường, thời gian.','Đổi được giữa m/s và km/h.'],
+  lyThuyet:[
+    {t:'So sánh nhanh, chậm',
+     h:'<ul><li>Cùng quãng đường: ai đi <b>ít thời gian hơn</b> thì nhanh hơn.</li><li>Cùng thời gian: ai đi được <b>quãng đường dài hơn</b> thì nhanh hơn.</li><li>Khác cả hai: so quãng đường đi được trong <b>một đơn vị thời gian</b>, đó là tốc độ.</li></ul>',
+     hoi:{q:'Cùng chạy 60 m, An hết 10 s, Bình hết 12 s. Ai nhanh hơn?',o:['Bình','An','Bằng nhau','Không so được'],d:1,g:'Cùng quãng đường, An tốn ít thời gian hơn.'}},
+    {t:'Công thức tính tốc độ',
+     h:giua('$v = [s|t]$')+y([['Quãng đường','$s = v*t$'],['Thời gian','$t = [s|v]$']])+'<p>Đơn vị tốc độ ghép từ đơn vị quãng đường và thời gian: m/s, km/h.</p>',
+     saiHay:'Lấy km chia phút rồi ghi km/h. Phải đổi phút ra giờ trước.',
+     hoi:{q:'Đi 30 km hết 2 giờ. Tốc độ là',o:['60 km/h','32 km/h','15 km/h','28 km/h'],d:2,g:'30 : 2 = 15.'}},
+    {t:'Đổi đơn vị và tốc độ trung bình',
+     h:giua('1 m/s = 3,6 km/h')+'<ul><li>m/s sang km/h: <b>nhân 3,6</b>.</li><li>km/h sang m/s: <b>chia 3,6</b>.</li></ul><p>Đi nhiều đoạn: tốc độ trung bình = <b>tổng quãng đường : tổng thời gian</b>, không phải trung bình cộng các tốc độ.</p>',
+     hoi:{q:'72 km/h bằng',o:['7,2 m/s','36 m/s','259,2 m/s','20 m/s'],d:3,g:'72 : 3,6 = 20.'}},
+  ],
+  nhoNhanh:[['Tốc độ','$v = [s|t]$'],['Quãng đường','$s = v*t$'],['Thời gian','$t = [s|v]$'],['1 m/s','3,6 km/h'],['Đi ngược chiều','Mỗi giờ lại gần nhau bằng tổng hai tốc độ'],['Đuổi nhau','Mỗi giờ lại gần nhau bằng hiệu hai tốc độ']],
+  dang:[
+    {t:'Ý nghĩa tốc độ, so sánh nhanh chậm',ids:['kn','yn','ct','dvi','dl','ss','bc','nh','dv','ch','dem','d1'],
+     nhan:'Hỏi công thức, đơn vị, ai nhanh ai chậm.',
+     cach:['Đưa mọi tốc độ về cùng đơn vị rồi so.','Cùng quãng đường thì so thời gian.'],
+     vd:{de:'Xe A 54 km/h, xe B 16 m/s. Xe nào nhanh hơn?',giai:['54 : 3,6 = 15 m/s.','16 lớn hơn 15 nên xe B nhanh hơn.']},
+     sai:'So 54 với 16 mà không đổi đơn vị.'},
+    {t:'Tính tốc độ, quãng đường, thời gian',ids:['v','vk','s','t','ph','dk','dm','gd','d2'],
+     nhan:'Cho hai trong ba đại lượng, hỏi đại lượng còn lại, hoặc đổi đơn vị.',
+     cach:['Ghi rõ s, t, v và đơn vị.','Đổi phút ra giờ: chia 60.','Thay số vào công thức.'],
+     vd:{de:'Đi xe đạp 12 km/h trong 20 phút được bao nhiêu km?',giai:['20 phút = 1/3 giờ.','s = 12 · 1/3 = 4 km.']},
+     sai:'Lấy 12 nhân 20 thành 240 km.'},
+    {t:'Tốc độ trung bình, hai vật gặp nhau, đuổi nhau',ids:['tb','ga','du','d3'],
+     nhan:'Có nhiều chặng, hoặc có hai xe cùng chuyển động.',
+     cach:['Nhiều chặng: cộng quãng đường, cộng thời gian rồi chia.','Ngược chiều: t = khoảng cách : (v<sub>1</sub> + v<sub>2</sub>).','Cùng chiều: t = khoảng cách : (v<sub>1</sub> − v<sub>2</sub>).'],
+     vd:{de:'Hai xe cách nhau 100 km đi ngược chiều, tốc độ 40 và 60 km/h. Bao lâu thì gặp nhau?',giai:['Mỗi giờ lại gần nhau 40 + 60 = 100 km.','t = 100 : 100 = 1 giờ.']},
+     sai:'Lấy trung bình cộng hai tốc độ khi thời gian hai chặng khác nhau.'},
+  ],
+  giai:{v:'Lấy quãng đường chia thời gian.',vk:'Lấy quãng đường chia thời gian.',s:'Lấy tốc độ nhân thời gian.',t:'Lấy quãng đường chia tốc độ.',ph:'Đổi phút ra giờ trước.',dk:'Từ km/h sang m/s thì chia 3,6.',dm:'Từ m/s sang km/h thì nhân 3,6.',gd:'Tính thời gian đi rồi đổi ra giờ.',tb:'Tính tổng quãng đường và tổng thời gian.',ga:'Đi ngược chiều thì cộng hai tốc độ.',du:'Đi cùng chiều thì lấy hiệu hai tốc độ.'},
+},7);

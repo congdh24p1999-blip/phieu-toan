@@ -14,4 +14,14 @@ module.exports={
   'kh-ph':['Chọn một chất lỏng quen thuộc rồi thử bằng chất chỉ thị. So màu với thang pH. Độ pH là giá trị thường gặp.','Cốc chất lỏng, chất chỉ thị và thang pH','Chất lỏng','0,7,1','Thử bằng','0,2,1',L],
   'kh-noichim':['Thả vật đặc có thể tích 500 cm³ vào chất lỏng. Đổi khối lượng riêng của vật và đổi chất lỏng, so lực đẩy với trọng lượng.','Vật trong chất lỏng cùng trọng lực và lực đẩy Archimedes','Khối lượng riêng của vật','200,1500,100','Chất lỏng','0,3,1',L],
   'kh-nonhiet':['Mỗi chất đều có 1 000 cm³ lúc đầu. Đun nóng rồi so phần thể tích tăng thêm. Coi độ tăng thể tích tỉ lệ với độ tăng nhiệt độ.','Cột so sánh độ nở vì nhiệt của sáu chất','Chất','0,5,1','Nhiệt độ tăng thêm','0,50,5',L,'simX'],
+  /* Khoa học tự nhiên 7 */
+  'kh-bohr':['Đổi số proton để dựng 20 nguyên tố đầu tiên. Xem electron xếp vào các lớp rồi suy ra chu kì, nhóm.','Mô hình nguyên tử theo Bo với các lớp electron','Số proton','1,20,1','Số neutron','0,22,1',L,'simA'],
+  'kh-dothi':['Xe chạy 2 giờ, nghỉ 1 giờ rồi chạy tiếp với tốc độ 30 km/h. Kéo thời gian, nhìn xe và đồ thị cùng lúc.','Xe trên đường và đồ thị quãng đường theo thời gian','Tốc độ 2 giờ đầu','20,60,10','Thời gian','0,5,0.25',L,'simX'],
+  'kh-am':['Đổi biên độ và tần số của âm, so với âm mẫu vẽ nét đứt (biên độ 3 ô, tần số 300 Hz).','Màn hình dao động kí với hai đường biểu diễn âm','Biên độ','1,5,1','Tần số','100,500,50',L],
+  'kh-vang':['Đứng trước vách núi và hét to. Tốc độ âm trong không khí là 340 m/s. Theo dõi âm đi rồi dội về.','Người đứng trước vách núi và sóng âm đi, dội lại','Cách vách','5,170,5','Thời gian','0,1,0.05',L,'simX'],
+  'kh-bongtoi':['Vật cản cao 6 cm, màn cách nguồn sáng 60 cm. Đổi bề rộng nguồn sáng, dời vật cản và xem bóng trên màn.','Nguồn sáng, vật cản và bóng trên màn chắn','Bề rộng nguồn sáng','0,8,2','Vật cản cách nguồn','20,50,5',L,'simX'],
+  'kh-phanxa':['Đổi hướng tia tới, rồi giữ nguyên tia tới và quay gương. So góc tới với góc phản xạ.','Tia tới, tia phản xạ và pháp tuyến trên gương phẳng','Góc tới lúc chưa quay gương','0,60,5','Quay gương','0,15,5',L,'simA'],
+  'kh-guong':['Vật cao 40 cm đặt trước gương phẳng thẳng đứng. Dời vật, dời mắt và xem ảnh.','Vật, gương phẳng, ảnh và hai tia sáng đến mắt','Vật cách gương','10,60,5','Mắt cao','10,90,10',L,'simA'],
+  'kh-ncdien':['Ống dây quấn quanh lõi sắt non. Đổi số pin, đổi cực pin, đổi số vòng dây.','Nam châm điện hút ghim giấy','Pin','-3,3,1','Số vòng dây','10,50,10',L],
+  'kh-rong':['Chiếu đèn vào rong đuôi chó trong cốc nước rồi đếm bọt khí. Đổi khoảng cách đèn và nhiệt độ nước.','Rong đuôi chó trong cốc nước, đèn chiếu và đồ thị số bọt khí','Đèn cách cốc','10,60,5','Nhiệt độ nước','5,50,5',L,'simX'],
 };
