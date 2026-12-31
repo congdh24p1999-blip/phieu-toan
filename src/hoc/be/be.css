@@ -1,0 +1,10 @@
+/* lớp 1, 2: hình minh hoạ và nút đọc to */
+.be{margin:12px auto}.lt .be,.vd .be,.hoi .be{margin:14px auto}.be+.be{margin-top:6px}.chub{text-align:center;font-weight:700;margin:2px 0 12px}.giai .be,.kq .be{margin:10px 0}.giai .chub,.kq .chub{text-align:left}
+.bt{vertical-align:middle;margin-right:8px;flex:none}.xemh{margin:10px 0 2px}
+.doc{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px 0 -10px 6px;padding:0;border:0;border-radius:50%;background:none;color:var(--accent);vertical-align:middle;cursor:pointer}.co-giong .doc{display:inline-flex}.doc:hover{background:var(--accent-soft)}.doc.dang{background:var(--accent);color:var(--surface)}
+.dang-doc{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}.co-g,.khong-g{display:none}.co-giong .co-g,.khong-giong .khong-g{display:block}
+.so .doc{margin-left:4px;margin-right:auto}.giai .doc{float:right;margin:-8px -6px 0 6px}
+
+.ke3{flex:1 1 110px}
+/* thẻ câu hỏi nền trắng cả ở chế độ tối nên hình trong thẻ dùng màu của chế độ sáng */
+.cau .be,.cau .chub,.cau .xemh,.cau .doc{--surface:#fffdf8;--line:#e2d9c8;--accent:#95530b;--pen:#c2382b;--ok:#1b7350}
