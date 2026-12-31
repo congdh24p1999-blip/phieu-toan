@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 18. Tính chất chung của kim loại */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(18,{
+  moTa:'Tính chất vật lí, tính chất hoá học chung của kim loại và các bài tính theo phương trình hoá học.',
+  mucTieu:['Nêu được tính chất vật lí của kim loại và ứng dụng.','Viết được phương trình kim loại tác dụng với phi kim, nước, acid, muối.','Tính được khối lượng, thể tích khí theo phương trình.'],
+  lyThuyet:[
+    {t:'Tính chất vật lí',
+     h:y([['Tính dẻo','dễ dát mỏng, kéo sợi; vàng dẻo nhất'],['Dẫn điện','tốt nhất là bạc, rồi đến đồng, vàng, nhôm'],['Dẫn nhiệt','dùng làm nồi, chảo'],['Ánh kim','dùng làm đồ trang sức']])+'<p>Thuỷ ngân là kim loại ở thể lỏng trong điều kiện thường. Tungsten có nhiệt độ nóng chảy cao nhất.</p>',
+     hoi:{q:'Kim loại dẫn điện tốt nhất là',o:['đồng','bạc','nhôm','sắt'],d:1,g:'Thứ tự: Ag, Cu, Au, Al, Fe.'}},
+    {t:'Tác dụng với phi kim và với nước',
+     h:'<ul><li>Với oxygen tạo <b>oxide</b>: 4Al + 3O2 ->{t°} 2Al2O3; 3Fe + 2O2 ->{t°} Fe3O4.</li><li>Với phi kim khác tạo <b>muối</b>: 2Fe + 3Cl2 ->{t°} 2FeCl3; Zn + S ->{t°} ZnS.</li><li>K, Na, Ca, Ba tác dụng với nước ở nhiệt độ thường: 2Na + 2H2O -> 2NaOH + H2.</li><li>Zn, Fe tác dụng với <b>hơi nước</b> ở nhiệt độ cao tạo oxide và H2.</li></ul><p>Vàng, bạc, đồng không phản ứng với nước.</p>',
+     saiHay:'Viết Fe + Cl2 tạo FeCl2. Với chlorine, sắt tạo FeCl3; với dung dịch HCl mới tạo FeCl2.',
+     hoi:{q:'Kim loại nào tan trong nước ở nhiệt độ thường?',o:['Fe','Cu','Ag','Na'],d:3,g:'Natri là kim loại hoạt động mạnh.'}},
+    {t:'Tác dụng với dung dịch acid, dung dịch muối',
+     h:'<ul><li>Nhiều kim loại (Mg, Al, Zn, Fe…) tác dụng với dung dịch HCl, H2SO4 loãng: Fe + 2HCl -> FeCl2 + H2.</li><li>Cu, Ag, Au không tác dụng với HCl.</li><li>Kim loại mạnh hơn đẩy kim loại yếu hơn ra khỏi dung dịch muối: Fe + CuSO4 -> FeSO4 + Cu.</li></ul>',
+     hoi:{q:'Kim loại nào không tác dụng với dung dịch HCl?',o:['Mg','Zn','Cu','Fe'],d:2,g:'Đồng hoạt động hoá học yếu.'}},
+  ],
+  nhoNhanh:[['Vật lí','Dẻo, dẫn điện, dẫn nhiệt, ánh kim'],['Fe với Cl2','FeCl3'],['Fe với HCl','FeCl2'],['Tan trong nước','K, Na, Ca, Ba'],['Không tan trong HCl','Cu, Ag, Au'],['Khí ở đkc','24,79 L mỗi mol']],
+  dang:[
+    {t:'Tính chất, ứng dụng, viết phương trình',ids:['kl','nuoc','hcl','sp','ud','hs','vl','hh','tn1','gt','dem','so3','tnfe'],
+     nhan:'Hỏi kim loại nào phản ứng, sản phẩm, hiện tượng, ứng dụng dựa trên tính chất nào.',
+     cach:['Với nước ở nhiệt độ thường: chọn K, Na, Ca, Ba.','Với HCl: loại Cu, Ag, Au.','Sản phẩm: oxygen cho oxide, phi kim khác cho muối.'],
+     vd:{de:'Viết phương trình khi cho nhôm vào dung dịch H2SO4 loãng.',giai:['Al hoá trị III, gốc SO4 hoá trị II: Al2(SO4)3.','2Al + 3H2SO4 -> Al2(SO4)3 + 3H2.']},
+     sai:'Quên cân bằng phương trình rồi lấy sai tỉ lệ mol.'},
+    {t:'Tính theo phương trình hoá học',ids:['h2','ox','va','na','cu','zn'],
+     nhan:'Cho khối lượng kim loại, hỏi thể tích khí, khối lượng oxide hay thể tích dung dịch acid.',
+     cach:['Tính số mol kim loại: $n = m : M$.','Viết phương trình, lấy tỉ lệ mol.','Đổi ra đại lượng cần tìm: $m = n*M$, $V = 24,79*n$, $V_{dd} = n : C_M$.'],
+     vd:{de:'Cho 4,8 g Mg vào dung dịch HCl dư. Tính thể tích H2 (đkc).',giai:['n(Mg) = 4,8 : 24 = 0,2 mol.','Mg + 2HCl -> MgCl2 + H2 nên n(H2) = 0,2 mol.','V = 0,2 · 24,79 ≈ 4,96 L.']},
+     sai:'Với nhôm lấy số mol H2 bằng số mol Al. Đúng ra 2 mol Al sinh 3 mol H2.'},
+    {t:'Đinh sắt tăng khối lượng, hỗn hợp, tìm kim loại',ids:['dinh','hop','tim'],
+     nhan:'Cho độ tăng khối lượng thanh kim loại, hỗn hợp có kim loại không phản ứng, hoặc kim loại M chưa biết.',
+     cach:['Đinh sắt trong CuSO4: 1 mol Fe tan, 1 mol Cu bám vào, tăng 64 − 56 = 8 g.','Hỗn hợp với HCl: chỉ kim loại đứng trước H phản ứng.','Tìm M: tính số mol từ khí rồi lấy $m : n$.'],
+     vd:{de:'Đinh sắt ngâm trong CuSO4 tăng 0,8 g. Tính khối lượng sắt đã phản ứng.',giai:['n(Fe) = 0,8 : 8 = 0,1 mol.','m = 0,1 · 56 = 5,6 g.']},
+     sai:'Lấy độ tăng khối lượng làm khối lượng đồng bám vào.'},
+  ],
+  giai:{nuoc:'Nhớ nhóm K, Na, Ca, Ba.',hcl:'Loại Cu, Ag, Au.',h2:'Tính số mol kim loại, chú ý tỉ lệ mol với H2.',ox:'Có thể tính khối lượng oxygen rồi cộng với khối lượng kim loại.',va:'Tính số mol HCl theo phương trình rồi chia cho nồng độ.',na:'Kim loại tác dụng với nước sinh ra H2.',cu:'Số mol đồng bằng số mol CuSO4.',dinh:'So khối lượng mol của đồng bám vào với sắt tan ra.',hop:'Chỉ một kim loại tác dụng với HCl.',tim:'Số mol kim loại hoá trị II bằng số mol H2.'},
+},9);

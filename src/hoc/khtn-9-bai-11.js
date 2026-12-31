@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 11. Điện trở. Định luật Ohm */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(11,{
+  sim:'ly-ohm',
+  moTa:'Điện trở, định luật Ohm, đồ thị I theo U và sự phụ thuộc của điện trở vào chiều dài, tiết diện, vật liệu.',
+  mucTieu:['Phát biểu và dùng được định luật Ohm.','Đọc được đồ thị cường độ dòng điện theo hiệu điện thế.','Tính được điện trở theo $l$, $S$, ρ.'],
+  lyThuyet:[
+    {t:'Điện trở',
+     h:'<p>Điện trở cho biết mức độ <b>cản trở dòng điện</b> của vật dẫn, đơn vị ôm (Ω). Cùng hiệu điện thế, dây có điện trở lớn hơn thì dòng điện qua nó nhỏ hơn. Đo điện trở bằng vôn kế mắc song song, ampe kế mắc nối tiếp rồi tính $R = U : I$.</p>',
+     hoi:{q:'Cùng hiệu điện thế, dây A có dòng 0,2 A, dây B có dòng 0,5 A. Dây có điện trở lớn hơn là',o:['A','B','bằng nhau','chưa đủ số liệu'],d:0,g:'Dòng nhỏ hơn thì điện trở lớn hơn.'}},
+    {t:'Định luật Ohm',
+     h:'<p>Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế và tỉ lệ nghịch với điện trở:</p>'+giua('$I = [U|R]$')+'<p>Đồ thị $I$ theo $U$ là đường thẳng qua gốc toạ độ; đường càng <b>dốc</b> thì điện trở càng <b>nhỏ</b>.</p>',
+     saiHay:'Nói “tăng $U$ thì $R$ tăng” vì $R = U : I$. Điện trở là đặc điểm của dây; $U$ tăng thì $I$ tăng theo, tỉ số giữ nguyên.',
+     hoi:{q:'Dây có $R$ = 20 Ω mắc vào 12 V thì dòng điện là',o:['240 A','1,67 A','0,6 A','32 A'],d:2,g:'12 : 20 = 0,6 A.'}},
+    {t:'Điện trở phụ thuộc vào gì?',
+     h:giua('$R = ρ*[l|S]$')+'<p>$l$ là chiều dài (m), $S$ là tiết diện (m²), ρ là điện trở suất (Ω·m), phụ thuộc vật liệu. 1 mm² = 10⁻⁶ m².</p><p>Đồng có ρ nhỏ nên làm dây dẫn. Nicrom có ρ lớn, chịu nhiệt nên làm dây nung. <b>Biến trở</b> đổi điện trở bằng cách đổi chiều dài phần dây có dòng điện chạy qua.</p>',
+     hoi:{q:'Dây dài gấp đôi, cùng vật liệu, cùng tiết diện thì điện trở',o:['giảm một nửa','không đổi','gấp bốn','gấp đôi'],d:3,g:'$R$ tỉ lệ thuận với chiều dài.'}},
+  ],
+  nhoNhanh:[['Định luật Ohm','$I = U : R$'],['Tìm $R$, $U$','$R = U : I$, $U = I*R$'],['Điện trở của dây','$R = ρ*l : S$'],['1 mm²','10⁻⁶ m²'],['Đồ thị $I$ – $U$ dốc hơn','Điện trở nhỏ hơn']],
+  dang:[
+    {t:'Khái niệm, đồ thị, vật liệu',ids:['dt','rs','ohm','ctR','day','bep','do','bt','haidt','vl','d1'],
+     nhan:'Hỏi công thức, cách mắc vôn kế, ampe kế, so sánh hai đường đồ thị.',
+     cach:['Đồ thị: chọn cùng một $U$, đường nào có $I$ lớn hơn thì $R$ nhỏ hơn.','Điện trở suất nhỏ: dẫn điện tốt.'],
+     vd:{de:'Tại $U$ = 6 V, đường 1 cho $I$ = 0,3 A, đường 2 cho 0,2 A. So sánh hai điện trở.',giai:['$R_1$ = 6 : 0,3 = 20 Ω; $R_2$ = 6 : 0,2 = 30 Ω.','$R_1 < R_2$.']},
+     sai:'Cho rằng đường dốc hơn có điện trở lớn hơn.'},
+    {t:'Bài toán định luật Ohm',ids:['I','R','U','tl','them','doth'],
+     nhan:'Cho hai trong ba đại lượng $U$, $I$, $R$ hoặc cho $U$ thay đổi.',
+     cach:['Viết $I = U : R$, rút đại lượng cần tìm.','$U$ thay đổi: tính $R$ từ lần đầu, dùng lại cho lần sau.'],
+     vd:{de:'Đặt 9 V thì $I$ = 0,3 A. Đặt 15 V thì $I$ bằng bao nhiêu?',giai:['$R$ = 9 : 0,3 = 30 Ω.','$I$ = 15 : 30 = 0,5 A.']},
+     sai:'Hỏi “độ tăng” của $I$ mà trả lời giá trị mới của $I$.'},
+    {t:'Tính điện trở theo kích thước dây',ids:['rho','dai','tile','bdoi','d2'],
+     nhan:'Có chiều dài, tiết diện, điện trở suất, hoặc so sánh hai dây cùng vật liệu.',
+     cach:['Đổi mm² ra m²: nhân 10⁻⁶.','Thay vào $R = ρ*l : S$.','So sánh: dài gấp $a$ thì $R$ nhân $a$, tiết diện gấp $b$ thì $R$ chia $b$.'],
+     vd:{de:'Dây nikelin (ρ = 0,4 · 10⁻⁶ Ω·m) dài 5 m, tiết diện 0,5 mm². Tính điện trở.',giai:['$S$ = 0,5 · 10⁻⁶ m².','$R$ = 0,4 · 10⁻⁶ · 5 : (0,5 · 10⁻⁶) = 4 Ω.']},
+     sai:'Để tiết diện bằng mm² rồi thay thẳng.'},
+  ],
+  giai:{I:'Lấy hiệu điện thế chia điện trở.',R:'Lấy hiệu điện thế chia cường độ dòng điện.',U:'Từ định luật Ohm, $U = I*R$.',tl:'Điện trở không đổi nên $I$ tỉ lệ thuận với $U$.',them:'Tính điện trở trước; phần dòng điện tăng thêm bằng phần hiệu điện thế tăng thêm chia $R$.',doth:'Chọn một điểm nằm đúng trên giao của ô lưới.',rho:'Đổi tiết diện ra m² rồi thay vào công thức.',dai:'Từ $R = ρ*l : S$ rút ra $l$.',tile:'Dài gấp bao nhiêu thì nhân, tiết diện gấp bao nhiêu thì chia.'},
+},9);

@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 6. Phản xạ toàn phần */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(6,{
+  sim:'kh-ptx',
+  moTa:'Hiện tượng phản xạ toàn phần, góc tới hạn, điều kiện xảy ra và ứng dụng của sợi quang.',
+  mucTieu:['Nêu được điều kiện xảy ra phản xạ toàn phần.','Tính được góc tới hạn.','Giải thích được ứng dụng: cáp quang, ống nội soi, kim cương lấp lánh.'],
+  lyThuyet:[
+    {t:'Ánh sáng đi từ thuỷ tinh ra không khí',
+     h:'<p>Môi trường tới có chiết suất lớn hơn thì góc khúc xạ lớn hơn góc tới. Tăng dần góc tới, tia khúc xạ ngả sát mặt phân cách và <b>mờ dần</b>, tia phản xạ sáng dần lên. Góc tới khi tia khúc xạ đi là là mặt phân cách ($r$ = 90°) gọi là <b>góc tới hạn</b>. Vượt quá góc này thì không còn tia khúc xạ.</p>',
+     hoi:{q:'Góc tới lớn hơn góc tới hạn thì',o:['chỉ có tia khúc xạ','chỉ có tia phản xạ','có cả hai tia','không có tia nào'],d:1,g:'Toàn bộ ánh sáng bị phản xạ trở lại.'}},
+    {t:'Điều kiện xảy ra phản xạ toàn phần',
+     h:'<ul><li>Ánh sáng truyền từ môi trường chiết suất <b>lớn</b> tới môi trường chiết suất <b>nhỏ</b>: $n_1 > n_2$.</li><li>Góc tới $i ≥ i_{th}$, với</li></ul>'+giua('$sin i_{th} = [n_2|n_1]$')+'<p>Ra không khí thì $sin i_{th} = 1 : n_1$.</p>',
+     saiHay:'Tính góc tới hạn cho ánh sáng đi từ không khí vào nước. Chiều này không thể có phản xạ toàn phần.',
+     hoi:{q:'Trường hợp nào có thể xảy ra phản xạ toàn phần?',o:['Không khí vào nước','Không khí vào thuỷ tinh','Nước vào kim cương','Thuỷ tinh ra không khí'],d:3,g:'Phải đi từ chiết suất lớn sang chiết suất nhỏ.'}},
+    {t:'Ứng dụng và hiện tượng',
+     h:'<ul><li><b>Cáp quang</b>: lõi có chiết suất lớn hơn vỏ, ánh sáng phản xạ toàn phần liên tiếp nên truyền đi xa. Ống nội soi trong y học dùng bó sợi quang.</li><li><b>Kim cương</b> có chiết suất 2,42, góc tới hạn chỉ khoảng 24° nên ánh sáng bị phản xạ toàn phần nhiều lần, trông lấp lánh.</li><li>Trời nắng, lớp khí sát mặt đường nóng, chiết suất nhỏ hơn; ta thấy mặt đường như có nước.</li></ul>',
+     hoi:{q:'Trong sợi quang, chiết suất của lõi so với vỏ phải',o:['lớn hơn','nhỏ hơn','bằng nhau','tuỳ ý'],d:0,g:'Có thế ánh sáng trong lõi tới vỏ mới phản xạ toàn phần.'}},
+  ],
+  nhoNhanh:[['Điều kiện 1','$n_1 > n_2$'],['Điều kiện 2','$i ≥ i_{th}$'],['Góc tới hạn','$sin i_{th} = n_2 : n_1$'],['Khi đã phản xạ toàn phần','Góc phản xạ bằng góc tới'],['Ứng dụng','Cáp quang, ống nội soi']],
+  dang:[
+    {t:'Điều kiện, ứng dụng',ids:['ht','ud','ct','dk','cap','kc','yte','khong','tn41','co','hinh','xep','d2'],
+     nhan:'Hỏi có xảy ra phản xạ toàn phần không, thiết bị nào dùng hiện tượng này.',
+     cach:['Kiểm tra chiều truyền: lớn sang nhỏ.','So góc tới với góc tới hạn.','Chiết suất càng lớn thì góc tới hạn (ra không khí) càng nhỏ.'],
+     vd:{de:'Góc tới hạn từ nước ra không khí là 49°. Tia sáng trong nước tới mặt nước với góc 40° thì sao?',giai:['40° < 49° nên chưa đủ điều kiện.','Vẫn có tia khúc xạ ra không khí, kèm tia phản xạ yếu.']},
+     sai:'Chỉ xét góc tới mà quên xét chiều truyền.'},
+    {t:'Tính góc tới hạn, chiết suất',ids:['th','th2','n','den'],
+     nhan:'Cho hai chiết suất hoặc cho góc tới hạn.',
+     cach:['$sin i_{th}$ bằng chiết suất nhỏ chia chiết suất lớn.','Tìm chiết suất: $n = 1 : sin i_{th}$ (ra không khí).','Bài bóng đèn dưới nước: bán kính $R = h*tan i_{th}$.'],
+     vd:{de:'Tính góc tới hạn từ thuỷ tinh (1,5) ra không khí.',giai:['sin $i_{th}$ = 1 : 1,5 ≈ 0,667.','$i_{th}$ ≈ 42°.']},
+     sai:'Lấy chiết suất lớn chia nhỏ, máy báo lỗi vì sin lớn hơn 1.'},
+    {t:'Khúc xạ hay phản xạ toàn phần?',ids:['r','px','d1'],
+     nhan:'Cho chiết suất và góc tới, hỏi góc của tia tiếp theo.',
+     cach:['Tính $n_1*sin i : n_2$.','Kết quả nhỏ hơn 1: có tia khúc xạ, tìm $r$.','Lớn hơn 1: phản xạ toàn phần, góc phản xạ bằng góc tới.'],
+     vd:{de:'Tia sáng trong nước (1,33) tới mặt nước với góc 60°. Tia đi tiếp thế nào?',giai:['1,33 · sin 60° ≈ 1,15 > 1.','Phản xạ toàn phần, góc phản xạ 60°.']},
+     sai:'Kết luận “bài sai” khi thấy sin lớn hơn 1. Đó là dấu hiệu phản xạ toàn phần.'},
+  ],
+  giai:{th:'Ra không khí nên $sin i_{th} = 1 : n$.',th2:'Lấy chiết suất nhỏ chia chiết suất lớn.',n:'Từ $sin i_{th} = 1 : n$ suy ra $n$.',r:'Kiểm tra $n*sin i$ có nhỏ hơn 1 không.',px:'So góc tới với góc tới hạn.',den:'Tia ngoài cùng tới mép tấm bìa đúng bằng góc tới hạn.'},
+},9);

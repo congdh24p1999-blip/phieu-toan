@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 26. Ethylic alcohol */
+const {bai}=require('./ki-hieu-khtn.js');
+module.exports=bai(26,{
+  sim:'hoa-docon',
+  moTa:'Cấu tạo, tính chất, điều chế, ứng dụng của ethylic alcohol; độ cồn và tác hại của lạm dụng rượu bia.',
+  mucTieu:['Viết được công thức cấu tạo và phương trình của ethylic alcohol.','Hiểu và tính được độ cồn.','Nêu được tác hại của việc lạm dụng rượu bia.'],
+  lyThuyet:[
+    {t:'Cấu tạo và tính chất vật lí',
+     h:'<p>Công thức phân tử C2H6O, cấu tạo <b>CH3–CH2–OH</b> (viết gọn C2H5OH). Nhóm <b>–OH</b> gây ra tính chất đặc trưng.</p><p>Là chất lỏng không màu, sôi ở 78,3 °C, tan vô hạn trong nước.</p><p><b>Độ cồn</b> là số mL ethylic alcohol nguyên chất có trong 100 mL dung dịch (ở 20 °C).</p>',
+     hoi:{q:'Cồn 70° nghĩa là trong 100 mL cồn có',o:['70 g ethylic alcohol','70 mL nước','70 mL ethylic alcohol','30 g ethylic alcohol'],d:2,g:'Độ cồn tính theo thể tích, không theo khối lượng.'}},
+    {t:'Tính chất hoá học',
+     h:'<ul><li><b>Cháy</b> với ngọn lửa xanh nhạt: C2H5OH + 3O2 ->{t°} 2CO2 + 3H2O.</li><li><b>Tác dụng với natri</b>: 2C2H5OH + 2Na -> 2C2H5ONa + H2. Chỉ nguyên tử H của nhóm –OH bị thay thế.</li></ul>',
+     saiHay:'Cho 1 mol C2H5OH tạo 1 mol H2. Đúng ra chỉ được 0,5 mol H2.',
+     hoi:{q:'Ethylic alcohol tác dụng với natri tạo ra khí',o:['H2','O2','CO2','CH4'],d:0,g:'Natri thay nguyên tử H của nhóm –OH.'}},
+    {t:'Điều chế, ứng dụng, tác hại',
+     h:'<p>Từ tinh bột: thuỷ phân thành glucose rồi lên men C6H12O6 ->{men} 2C2H5OH + 2CO2. Từ ethylene: C2H4 + H2O ->{acid} C2H5OH.</p><p>Ứng dụng: dung môi, nhiên liệu (xăng E5), sát khuẩn, sản xuất acetic acid.</p><p>Lạm dụng rượu bia gây hại gan, thần kinh, dễ gây tai nạn. Người dưới 18 tuổi không được uống rượu bia; đã uống thì không lái xe.</p>',
+     hoi:{q:'Trong công nghiệp, ethylic alcohol được điều chế từ ethylene và',o:['oxygen','bromine','natri','nước'],d:3,g:'Phản ứng cộng nước, có acid xúc tác.'}},
+  ],
+  nhoNhanh:[['Công thức','CH3–CH2–OH'],['Độ cồn','mL cồn nguyên chất trong 100 mL dung dịch'],['Với Na','2 mol cồn cho 1 mol H2'],['Lên men','1 mol glucose cho 2 mol cồn'],['Khối lượng riêng','0,8 g/mL']],
+  dang:[
+    {t:'Cấu tạo, tính chất, ứng dụng',ids:['et','na','ct','do','ud','nb','tn1','gt','dem'],
+     nhan:'Hỏi công thức, chất tác dụng với natri, ý nghĩa độ cồn, an toàn khi dùng cồn.',
+     cach:['Tìm nhóm –OH: alcohol và nước đều tác dụng với natri.','Độ cồn luôn tính theo thể tích.'],
+     vd:{de:'Chất nào tác dụng với Na: CH4, C2H4, C2H5OH?',giai:['Chỉ C2H5OH có nhóm –OH.']},
+     sai:'Cho rằng CH3–O–CH3 cũng tác dụng với natri vì cùng công thức phân tử.'},
+    {t:'Bài toán độ cồn',ids:['tron','v','dc','pha','con'],
+     nhan:'Pha loãng, trộn cồn, tính thể tích cồn nguyên chất.',
+     cach:['V(cồn nguyên chất) = V(dung dịch) · độ cồn : 100.','Pha thêm nước: thể tích cồn nguyên chất không đổi.','Độ cồn mới = V(cồn nguyên chất) : V(dung dịch mới) · 100.'],
+     vd:{de:'Pha 100 mL cồn 90° thành cồn 45°. Thể tích thu được là bao nhiêu?',giai:['V(cồn nguyên chất) = 90 mL.','V = 90 · 100 : 45 = 200 mL.']},
+     sai:'Lấy trung bình cộng hai độ cồn khi trộn hai thể tích khác nhau.'},
+    {t:'Tính theo phương trình hoá học',ids:['khi','chay','q','men'],
+     nhan:'Cho khối lượng cồn hoặc glucose, hỏi khí, nhiệt lượng, sản phẩm.',
+     cach:['Đổi ra mol (M = 46 g/mol).','Nếu cho thể tích: m = V · 0,8.','Áp tỉ lệ trong phương trình, nhân hiệu suất nếu có.'],
+     vd:{de:'Cho 9,2 g C2H5OH tác dụng hết với Na. Tính thể tích H2 (đkc).',giai:['n = 9,2 : 46 = 0,2 mol; n(H2) = 0,1 mol.','V = 2,479 L.']},
+     sai:'Quên nhân độ cồn trước khi tính khối lượng.'},
+  ],
+  giai:{tron:'Tính tổng thể tích cồn nguyên chất rồi chia tổng thể tích.',v:'Độ cồn là số mL cồn nguyên chất trong 100 mL dung dịch.',dc:'Lấy thể tích cồn nguyên chất chia thể tích dung dịch.',pha:'Khi thêm nước, lượng cồn nguyên chất giữ nguyên.',khi:'2 mol ethylic alcohol cho 1 mol H2.',chay:'1 mol ethylic alcohol cho 2 mol CO2 và 3 mol H2O.',q:'Tính thể tích cồn nguyên chất, khối lượng, rồi số mol.',men:'180 phần khối lượng glucose tạo 92 phần ethylic alcohol.'},
+},9);

@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 10. Kính lúp. Bài tập thấu kính */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(10,{
+  sim:'kh-kinhlup',
+  moTa:'Cấu tạo, cách dùng kính lúp, số bội giác và các bài toán vẽ, tính ảnh qua thấu kính.',
+  mucTieu:['Nêu được kính lúp là thấu kính hội tụ tiêu cự ngắn và cách dùng.','Tính được số bội giác.','Dùng tam giác đồng dạng tính vị trí, chiều cao ảnh.'],
+  lyThuyet:[
+    {t:'Kính lúp',
+     h:'<p>Kính lúp là thấu kính <b>hội tụ có tiêu cự ngắn</b> (không quá 25 cm), dùng quan sát vật nhỏ. Vật đặt <b>trong khoảng tiêu cự</b>, mắt thấy ảnh ảo, cùng chiều, lớn hơn vật.</p><p>Số bội giác ghi trên vành kính (2x, 5x…):</p>'+giua('$G = [25|f]$ ($f$ tính bằng cm)'),
+     hoi:{q:'Kính lúp ghi 5x có tiêu cự',o:['125 cm','5 cm','20 cm','0,2 cm'],d:1,g:'$f$ = 25 : 5 = 5 cm.'}},
+    {t:'Cách quan sát bằng kính lúp',
+     h:'<p>Đặt kính sát vật rồi từ từ đưa kính ra xa vật, vẫn giữ vật trong khoảng tiêu cự, tới khi thấy ảnh rõ nét. Muốn mắt đỡ mỏi thì đặt vật đúng <b>tiêu điểm</b> của kính.</p>',
+     hoi:{q:'Khi dùng kính lúp, vật phải đặt',o:['ngoài khoảng $2*f$','giữa $f$ và $2*f$','trong khoảng tiêu cự','sát mắt'],d:2,g:'Có thế mới cho ảnh ảo lớn hơn vật.'}},
+    {t:'Tính ảnh bằng tam giác đồng dạng',
+     h:'<p>Vật AB vuông góc với trục chính. Cặp tam giác thứ nhất chung đỉnh O, cặp thứ hai chung đỉnh là tiêu điểm:</p>'+y([['Hội tụ, ảnh thật','$[A′B′|AB] = [d′|d] = [d′ - f|f]$'],['Hội tụ, ảnh ảo','$[A′B′|AB] = [d′|d] = [d′ + f|f]$'],['Phân kì','$[A′B′|AB] = [d′|d] = [f - d′|f]$']]),
+     saiHay:'Dùng công thức ảnh thật cho vật đặt trong khoảng tiêu cự. So $d$ với $f$ trước khi viết tỉ số.',
+     hoi:{q:'Thấu kính hội tụ $f$ = 20 cm, vật cách 10 cm. Phải dùng hệ thức của',o:['ảnh ảo','ảnh thật','thấu kính phân kì','gương phẳng'],d:0,g:'$d < f$ nên ảnh ảo.'}},
+  ],
+  nhoNhanh:[['Kính lúp','Thấu kính hội tụ, $f$ ≤ 25 cm'],['Số bội giác','$G = 25 : f$'],['Đặt vật','Trong khoảng tiêu cự'],['$G$ càng lớn','Tiêu cự càng ngắn, ảnh càng to'],['Tỉ số ảnh : vật','$d′ : d$']],
+  dang:[
+    {t:'Kính lúp, số bội giác',ids:['kl','ct','viec','chon','vt','su','ssg','G','f','d1'],
+     nhan:'Hỏi cách dùng kính lúp, số ghi trên vành kính, tiêu cự.',
+     cach:['Kính lúp: thấu kính hội tụ, tiêu cự ngắn.','$G = 25 : f$ và $f = 25 : G$, $f$ tính bằng cm.'],
+     vd:{de:'Hai kính lúp có tiêu cự 5 cm và 10 cm. Kính nào cho ảnh lớn hơn?',giai:['$G_1$ = 25 : 5 = 5; $G_2$ = 25 : 10 = 2,5.','Kính tiêu cự 5 cm.']},
+     sai:'Chọn thấu kính phân kì làm kính lúp vì thấy ảnh ảo.'},
+    {t:'Tính vị trí, chiều cao ảnh',ids:['dth','dao','dpk','hth','hao','hpk','d2'],
+     nhan:'Cho $f$, $d$ và chiều cao vật.',
+     cach:['Xác định ảnh thật hay ảo, chọn hệ thức đúng.','Giải tìm $d′$ từ hai tỉ số bằng nhau.','Chiều cao ảnh = chiều cao vật · $d′ : d$.'],
+     vd:{de:'Thấu kính hội tụ $f$ = 10 cm, vật cao 2 cm, cách 15 cm. Tính vị trí, chiều cao ảnh.',giai:['$d > f$: ảnh thật, $[d′|15] = [d′ - 10|10]$.','$10*d′ = 15*d′ - 150$ nên $d′$ = 30 cm.','Chiều cao: 2 · 30 : 15 = 4 cm.']},
+     sai:'Nhầm $d′ - f$ với $d′ + f$.'},
+    {t:'Tìm tiêu cự',ids:['ftim','L','d3'],
+     nhan:'Cho vị trí vật, vị trí ảnh hoặc tỉ số chiều cao, hỏi tiêu cự.',
+     cach:['Tính $d′$ nếu mới biết tỉ số.','Ảnh thật: $f = d*d′ : (d + d′)$.'],
+     vd:{de:'Vật cách thấu kính hội tụ 12 cm, ảnh thật cách 24 cm. Tính $f$.',giai:['$f$ = 12 · 24 : (12 + 24).','= 288 : 36 = 8 cm.']},
+     sai:'Lấy trung bình cộng của $d$ và $d′$.'},
+  ],
+  giai:{G:'Thay tiêu cự (cm) vào $G = 25 : f$.',f:'Từ $G = 25 : f$ suy ra $f$.',dth:'Vật ngoài tiêu cự nên ảnh thật.',dao:'Vật trong khoảng tiêu cự nên ảnh ảo.',dpk:'Thấu kính phân kì luôn cho ảnh ảo gần thấu kính hơn vật.',hth:'Tìm $d′$ trước rồi tính chiều cao theo tỉ số $d′ : d$.',hao:'Tìm $d′$ của ảnh ảo trước.',hpk:'Tìm $d′$ của thấu kính phân kì trước.',ftim:'Ảnh hứng được trên màn là ảnh thật.',L:'Từ tỉ số chiều cao suy ra $d′$.'},
+},9);

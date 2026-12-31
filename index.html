@@ -635,8 +635,30 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
     <p class="tagline" id="tagline">Tạo đề kiểm tra Toán lớp 1 – 12 có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.</p>
   </header>
 <script>
-/*! © 2026 Xưởng đề Toán – bảo lưu mọi quyền. Không sao chép, phát hành lại khi chưa được đồng ý. */
-const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],td:"Xưởng đề Toán – tạo đề kiểm tra Toán lớp 1 – 12"},ly:{ten:"Vật lí",trang:"vat-li.html",ls:"-ly",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Vật lí – tạo đề kiểm tra, phiếu bài tập Vật lí 6 – 12"},hoa:{ten:"Hoá học",trang:"hoa-hoc.html",ls:"-hoa",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Hoá học – tạo đề kiểm tra, phiếu bài tập Hoá học 6 – 12"},sinh:{ten:"Sinh học",trang:"sinh-hoc.html",ls:"-sinh",lop:[6,7,8,9,10,11,12],td:"Xưởng đề Sinh học – tạo đề kiểm tra, phiếu bài tập Sinh học 6 – 12"},khtn:{ten:"Khoa học tự nhiên",trang:"khoa-hoc-tu-nhien.html",ls:"-khtn",lop:[6,7,8,9],td:"Xưởng đề Khoa học tự nhiên – tạo đề kiểm tra, phiếu bài tập Khoa học tự nhiên 6 – 9"}},MON_MD=(()=>{const t=new URLSearchParams(location.search),n=t.get("mon"),e=o=>Object.prototype.hasOwnProperty.call(MON_DS,o);if(t.get("tuluyen")==="1"||t.has("moingay"))return"toan";if(n&&e(n))return n;const a=document.documentElement.dataset.mon;if(a)return a;if(t.has("lop")||t.has("lam"))return"toan";try{const o=localStorage.getItem("xdt-mon");if(o&&e(o))return o}catch{}return"toan"})();(()=>{const t=MON_DS[MON_MD],n=new URLSearchParams(location.search);if(document.body.dataset.mon=MON_MD,document.querySelector(".brand .tenmon").textContent=t.ten,MON_MD!==(document.documentElement.dataset.mon||"toan")){document.title=t.td;const e=document.querySelector("link[rel=canonical]");e&&(e.href=new URL(t.trang||"./",e.href).href),document.getElementById("tagline").textContent=`Tạo đề kiểm tra ${t.ten} có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.`}if(document.querySelector(`#monBar [data-mon=${MON_MD}]`).setAttribute("aria-current","page"),n.get("lam")!=="1"&&n.get("tuluyen")!=="1"&&!n.has("moingay"))try{localStorage.setItem("xdt-mon",MON_MD)}catch{}})();
+/* Chọn môn: cả năm môn dùng chung một trang; ngân hàng câu hỏi của môn nằm ở mon/<mã>.js, chỉ tải môn đang chọn.
+   Thứ tự ưu tiên: ?mon= trong đường dẫn → trang riêng của môn (vat-li.html… có <html data-mon>) → link Toán cũ (?lop=, ?lam=1…) → môn dùng lần trước → Toán.
+   Đoạn này chạy ngay sau phần đầu trang để tên môn, nút môn hiện đúng từ đầu. MON_DS do tools/ghep-trang.js điền. */
+const MON_DS={"toan":{"ten":"Toán","trang":"","ls":"","lop":[1,2,3,4,5,6,7,8,9,10,11,12],"td":"Xưởng đề Toán – tạo đề kiểm tra Toán lớp 1 – 12"},"ly":{"ten":"Vật lí","trang":"vat-li.html","ls":"-ly","lop":[6,7,8,9,10,11,12],"td":"Xưởng đề Vật lí – tạo đề kiểm tra, phiếu bài tập Vật lí 6 – 12"},"hoa":{"ten":"Hoá học","trang":"hoa-hoc.html","ls":"-hoa","lop":[6,7,8,9,10,11,12],"td":"Xưởng đề Hoá học – tạo đề kiểm tra, phiếu bài tập Hoá học 6 – 12"},"sinh":{"ten":"Sinh học","trang":"sinh-hoc.html","ls":"-sinh","lop":[6,7,8,9,10,11,12],"td":"Xưởng đề Sinh học – tạo đề kiểm tra, phiếu bài tập Sinh học 6 – 12"},"khtn":{"ten":"Khoa học tự nhiên","trang":"khoa-hoc-tu-nhien.html","ls":"-khtn","lop":[6,7,8,9],"td":"Xưởng đề Khoa học tự nhiên – tạo đề kiểm tra, phiếu bài tập Khoa học tự nhiên 6 – 9"}};
+const MON_MD=(()=>{
+  const P=new URLSearchParams(location.search),m=P.get('mon'),co=k=>Object.prototype.hasOwnProperty.call(MON_DS,k);
+  if(P.get('tuluyen')==='1'||P.has('moingay'))return'toan';   /* tự luyện, 5 câu mỗi ngày: chỉ có Toán */
+  if(m&&co(m))return m;
+  const t=document.documentElement.dataset.mon;if(t)return t;
+  if(P.has('lop')||P.has('lam'))return'toan';
+  try{const s=localStorage.getItem('xdt-mon');if(s&&co(s))return s}catch(e){}
+  return'toan';
+})();
+(()=>{
+  const M=MON_DS[MON_MD],P=new URLSearchParams(location.search);
+  document.body.dataset.mon=MON_MD;
+  document.querySelector('.brand .tenmon').textContent=M.ten;
+  if(MON_MD!==(document.documentElement.dataset.mon||'toan')){
+    document.title=M.td;const c=document.querySelector('link[rel=canonical]');if(c)c.href=new URL(M.trang||'./',c.href).href;
+    document.getElementById('tagline').textContent=`Tạo đề kiểm tra ${M.ten} có đáp án và hướng dẫn chấm. Mỗi lần bấm là một đề khác, in thẳng ra khổ A4.`}
+  document.querySelector(`#monBar [data-mon=${MON_MD}]`).setAttribute('aria-current','page');
+  if(P.get('lam')!=='1'&&P.get('tuluyen')!=='1'&&!P.has('moingay'))try{localStorage.setItem('xdt-mon',MON_MD)}catch(e){}   /* học sinh mở bài làm thì không ghi nhớ */
+})();
+
 </script>
   <div class="layout">
     <aside class="panel" aria-label="Thiết lập đề">
@@ -843,7 +865,25 @@ const MON_DS={toan:{ten:"Toán",trang:"",ls:"",lop:[1,2,3,4,5,6,7,8,9,10,11,12],
   <div id="qz" class="qz" hidden></div>
   <footer class="qzfoot noprint"><span class="chi-toan"><a href="./?tuluyen=1">Tự luyện</a> · </span><a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
 <script>
-const MON_V={chung:"fb58efdb",toan:"4868bd1c",ly:"893b66c0",hoa:"e4a8348b",sinh:"6741fd00",khtn:"1f9a528d"};function monLoi(){const e=document.createElement("p");e.className="nojs",e.textContent="Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.",document.body.prepend(e)}document.write('<script src="mon/'+MON_MD+".js?v="+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');const LOP_V={1:"e976cd1c",2:"375c73ef",3:"dfe3de5e",4:"fb98d200",5:"21adb138",6:"5d9757b7",7:"474f24cd",8:"6bddf4f3",9:"c2eeba39",10:"0a20c09a",11:"d5ed0b31",12:"cbe04d3c",tn:"a4686645"},lopNeed=e=>+e==12?["12","10","11","tn"]:[String(e)];function lopHas(e){return MON_MD!=="toan"||lopNeed(e).every(n=>LOP_HAS[n])}const LOP_WAIT={};function lopLoad(e){return Promise.all(lopNeed(e).map(n=>LOP_HAS[n]?null:LOP_WAIT[n]||(LOP_WAIT[n]=new Promise((r,t)=>{const o=document.createElement("script");o.src="lop/"+n+".js?v="+LOP_V[n],o.onload=()=>LOP_HAS[n]?r():t(new Error("lop "+n)),o.onerror=()=>{delete LOP_WAIT[n],t(new Error("Không tải được dữ liệu lớp "+n))},document.head.appendChild(o)}))))}(function(){if(MON_MD!=="toan")return;const e=new URLSearchParams(location.search),n=o=>{try{return JSON.parse(localStorage.getItem(o)||"{}")||{}}catch{return{}}},r=o=>o>=1&&o<=12;let t;e.has("moingay")?(t=+e.get("moingay"),r(t)||(t=+n("xdt-tuluyen").g),r(t)||(t=9)):e.get("lam")==="1"?t=+e.get("g")||8:e.get("tuluyen")==="1"?(t=+n("xdt-tuluyen").g,r(t)||(t=9)):t=+e.get("lop")||+n("xuong-de-thi-v1").grade,r(t)||(t=8);for(const o of lopNeed(t))document.write('<script src="lop/'+o+".js?v="+LOP_V[o]+'"><\/script>')})();
+/* tải ngân hàng câu hỏi của môn đang chọn */
+const MON_V={"chung":"fb58efdb","toan":"4868bd1c","ly":"893b66c0","hoa":"e4a8348b","sinh":"6741fd00","khtn":"0f0a7328"};
+function monLoi(){const p=document.createElement('p');p.className='nojs';p.textContent='Không tải được dữ liệu của môn này. Kiểm tra mạng rồi tải lại trang.';document.body.prepend(p)}
+document.write('<script src="mon/'+MON_MD+'.js?v='+MON_V[MON_MD]+'" onerror="monLoi()"><\/script>');
+/* Tải dạng câu theo lớp (tools/tach-lop.js sinh ra) */
+const LOP_V={"1":"e976cd1c","2":"375c73ef","3":"dfe3de5e","4":"fb98d200","5":"21adb138","6":"5d9757b7","7":"474f24cd","8":"6bddf4f3","9":"c2eeba39","10":"0a20c09a","11":"d5ed0b31","12":"cbe04d3c","tn":"a4686645"};
+const lopNeed=g=>+g===12?['12','10','11','tn']:[String(g)];
+function lopHas(g){return MON_MD!=='toan'||lopNeed(g).every(k=>LOP_HAS[k])}
+const LOP_WAIT={};
+function lopLoad(g){return Promise.all(lopNeed(g).map(k=>LOP_HAS[k]?null:LOP_WAIT[k]||(LOP_WAIT[k]=new Promise((ok,no)=>{
+  const s=document.createElement('script');s.src='lop/'+k+'.js?v='+LOP_V[k];s.onload=()=>LOP_HAS[k]?ok():no(new Error('lop '+k));s.onerror=()=>{delete LOP_WAIT[k];no(new Error('Không tải được dữ liệu lớp '+k))};document.head.appendChild(s)}))))}
+/* Lúc mở trang: tải sẵn (chặn) lớp mà trang sẽ dùng ngay, để mọi phần khởi động chạy như bản một file */
+(function(){if(MON_MD!=='toan')return;const P=new URLSearchParams(location.search),st=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}},ok=g=>g>=1&&g<=12;let g;
+  if(P.has('moingay')){g=+P.get('moingay');if(!ok(g))g=+st('xdt-tuluyen').g;if(!ok(g))g=9}
+  else if(P.get('lam')==='1'){g=+P.get('g')||8}
+  else if(P.get('tuluyen')==='1'){g=+st('xdt-tuluyen').g;if(!ok(g))g=9}
+  else g=+P.get('lop')||+st('xuong-de-thi-v1').grade;
+  if(!ok(g))g=8;
+  for(const k of lopNeed(g))document.write('<script src="lop/'+k+'.js?v='+LOP_V[k]+'"><\/script>')})();
 </script>
 <script src="mon/chung.js?v=fb58efdb"></script>
 </body>

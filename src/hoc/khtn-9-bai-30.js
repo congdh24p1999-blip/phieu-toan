@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 30. Tinh bột và cellulose */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(30,{
+  moTa:'Tinh bột, cellulose: trạng thái tự nhiên, phản ứng thuỷ phân, phản ứng với iodine, vai trò trong đời sống.',
+  mucTieu:['Nêu được sự khác nhau của tinh bột và cellulose.','Nhận biết được tinh bột bằng iodine.','Tính được lượng glucose, ethylic alcohol từ tinh bột.'],
+  lyThuyet:[
+    {t:'Trạng thái tự nhiên, công thức',
+     h:'<p>Cả hai có công thức <b>(C6H10O5)<sub>n</sub></b>, nhưng n của cellulose lớn hơn nhiều.</p>'+y([['Tinh bột','có ở hạt, củ (gạo, ngô, khoai, sắn); chất rắn màu trắng, tạo hồ khi đun với nước; dự trữ năng lượng'],['Cellulose','có ở thân, vỏ cây, sợi bông; không tan trong nước; tạo bộ khung cho cây']]),
+     hoi:{q:'Sợi bông có thành phần chính là',o:['tinh bột','protein','chất béo','cellulose'],d:3,g:'Bông chứa trên 90% cellulose.'}},
+    {t:'Tính chất hoá học',
+     h:'<ul><li><b>Thuỷ phân</b> khi đun với acid hoặc nhờ enzyme, sản phẩm cuối là glucose: cứ một mắt xích C6H10O5 cộng một phân tử H2O tạo một phân tử C6H12O6.</li><li><b>Hồ tinh bột gặp iodine tạo màu xanh tím</b>, dùng để nhận ra tinh bột.</li></ul>',
+     saiHay:'Cho rằng cellulose cũng làm iodine hoá xanh tím.',
+     hoi:{q:'Thuốc thử của hồ tinh bột là',o:['dung dịch iodine','quỳ tím','dung dịch NaOH','nước vôi trong'],d:0,g:'Hiện màu xanh tím.'}},
+    {t:'Vai trò, ứng dụng',
+     h:'<p>Cây tổng hợp tinh bột, cellulose nhờ quang hợp. Tinh bột là lương thực, nguyên liệu sản xuất ethylic alcohol, bánh kẹo. Cellulose dùng làm giấy, vải, vật liệu xây dựng.</p><p>Người không có enzyme thuỷ phân cellulose nên không tiêu hoá được rơm, cỏ; nhưng rau xanh giàu chất xơ giúp ruột hoạt động tốt.</p>',
+     hoi:{q:'Trâu bò tiêu hoá được cỏ nhờ',o:['nhai kĩ','dạ dày có nhiều acid','vi sinh vật trong dạ dày tạo enzyme','uống nhiều nước'],d:2,g:'Enzyme của vi sinh vật thuỷ phân cellulose thành glucose.'}},
+  ],
+  nhoNhanh:[['Mắt xích','C6H10O5, 162 amu'],['Iodine','Hồ tinh bột hoá xanh tím'],['Thuỷ phân','162 g cho 180 g glucose'],['Làm rượu','162 g cho tối đa 92 g cồn'],['Tổng hợp','Quang hợp']],
+  dang:[
+    {t:'So sánh, nhận biết, vai trò',ids:['tb','gtb','tp','so2','nb3','nb','tn1','gt','dem','tn'],
+     nhan:'Hỏi đặc điểm riêng của mỗi chất, cách nhận biết, chất nào bị thuỷ phân.',
+     cach:['Bị thuỷ phân: saccharose, tinh bột, cellulose, chất béo, protein.','Không bị thuỷ phân: glucose, fructose.','Nhận biết: tinh bột dùng iodine, glucose dùng AgNO3 trong NH3, acid dùng quỳ tím.'],
+     vd:{de:'Vì sao nhai cơm lâu thấy ngọt?',giai:['Enzyme trong nước bọt thuỷ phân một phần tinh bột thành đường.']},
+     sai:'Coi tinh bột và cellulose là cùng một chất vì công thức giống nhau.'},
+    {t:'Tính từ tinh bột ra glucose, ethylic alcohol',ids:['vruou','thp','ruou'],
+     nhan:'Cho khối lượng gạo, phần trăm tinh bột, hiệu suất.',
+     cach:['m(tinh bột) = m(gạo) · phần trăm.','162 phần tinh bột cho 180 phần glucose, cho 92 phần cồn.','Nhân hiệu suất. Hỏi thể tích thì chia cho 0,8.'],
+     vd:{de:'Thuỷ phân 81 g tinh bột, hiệu suất 60%. Tính khối lượng glucose.',giai:['Lí thuyết: 81 · 180 : 162 = 90 g.','Thực tế: 90 · 0,6 = 54 g.']},
+     sai:'Dùng 180 cho tinh bột. Mỗi mắt xích chỉ nặng 162.'},
+    {t:'Số mắt xích, quang hợp, năng lượng',ids:['mx','qh','nl'],
+     nhan:'Cho khối lượng phân tử, khối lượng tinh bột cây tạo ra hoặc năng lượng 1 g.',
+     cach:['Số mắt xích = khối lượng phân tử : 162.','Tạo 162 g tinh bột cần 264 g CO2.'],
+     vd:{de:'Phân tử tinh bột 324 000 amu có bao nhiêu mắt xích?',giai:['324 000 : 162 = 2 000.']},
+     sai:'Quên đổi kết quả sang “nghìn” khi đề yêu cầu.'},
+  ],
+  giai:{vruou:'Tính khối lượng ethylic alcohol rồi chia khối lượng riêng.',thp:'Mỗi mắt xích 162 tạo một phân tử glucose 180.',mx:'Mỗi mắt xích C6H10O5 có khối lượng 162 amu.',ruou:'Mỗi mắt xích tinh bột tạo hai phân tử ethylic alcohol.',qh:'Mỗi mắt xích cần 6 phân tử CO2.',nl:'Tính khối lượng tinh bột trước.'},
+},9);

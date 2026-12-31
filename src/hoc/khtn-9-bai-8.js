@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 8. Thấu kính */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(8,{
+  sim:'kh-thaukinh',
+  moTa:'Thấu kính hội tụ, thấu kính phân kì, ba tia đặc biệt và tính chất ảnh của vật.',
+  mucTieu:['Phân biệt được thấu kính hội tụ và phân kì.','Vẽ được đường truyền của ba tia đặc biệt.','Nêu được tính chất ảnh theo vị trí đặt vật.'],
+  lyThuyet:[
+    {t:'Hai loại thấu kính',
+     h:bang(['','Hội tụ','Phân kì'],[['Hình dạng (trong không khí)','rìa mỏng hơn giữa','rìa dày hơn giữa'],['Chùm song song với trục chính','chùm ló hội tụ tại tiêu điểm','chùm ló loe rộng ra'],['Nhìn chữ khi kính đặt gần','chữ to hơn','chữ nhỏ hơn']])+'<p>Quang tâm O, trục chính, tiêu điểm F và F′ nằm hai phía, cách đều O. Khoảng cách OF = OF′ = $f$ là <b>tiêu cự</b>.</p>',
+     hoi:{q:'Kính nhìn qua thấy dòng chữ nhỏ hơn chữ thật là',o:['thấu kính hội tụ','thấu kính phân kì','gương phẳng','lăng kính'],d:1,g:'Thấu kính phân kì luôn cho ảnh ảo nhỏ hơn vật.'}},
+    {t:'Ba tia đặc biệt',
+     h:y([['Tia qua quang tâm O','truyền thẳng'],['Tia song song với trục chính','hội tụ: tia ló qua tiêu điểm F′; phân kì: tia ló có <b>đường kéo dài</b> qua tiêu điểm'],['Tia qua tiêu điểm (hội tụ)','tia ló song song với trục chính']]),
+     hoi:{q:'Tia tới đi qua quang tâm thì tia ló',o:['qua tiêu điểm','song song trục chính','quay ngược lại','truyền thẳng'],d:3,g:'Tia qua quang tâm không đổi hướng.'}},
+    {t:'Ảnh của vật',
+     h:bang(['Vị trí vật','Ảnh qua thấu kính hội tụ'],[['$d > 2*f$','thật, ngược chiều, nhỏ hơn vật'],['$d = 2*f$','thật, ngược chiều, bằng vật'],['$f < d < 2*f$','thật, ngược chiều, lớn hơn vật'],['$d < f$','ảo, cùng chiều, lớn hơn vật']])+'<p>Thấu kính <b>phân kì</b> luôn cho ảnh ảo, cùng chiều, nhỏ hơn vật. Ảnh thật hứng được trên màn, ảnh ảo thì không.</p>',
+     saiHay:'Cho rằng ảnh ảo luôn nhỏ hơn vật. Ảnh ảo của thấu kính hội tụ lớn hơn vật.',
+     hoi:{q:'Vật cách thấu kính hội tụ 30 cm, tiêu cự 20 cm. Ảnh là',o:['thật, lớn hơn vật','thật, nhỏ hơn vật','ảo, lớn hơn vật','ảo, nhỏ hơn vật'],d:0,g:'20 < 30 < 40 nên ảnh thật, ngược chiều, lớn hơn vật.'}},
+  ],
+  nhoNhanh:[['Hội tụ','Rìa mỏng'],['Phân kì','Rìa dày, ảnh luôn ảo, nhỏ'],['Qua quang tâm','Truyền thẳng'],['$d = 2*f$','Ảnh thật bằng vật'],['$d < f$ (hội tụ)','Ảnh ảo lớn hơn vật']],
+  dang:[
+    {t:'Nhận biết thấu kính, tia đặc biệt',ids:['tk','ria','ssht','sspk','ttam','nb','hq','tia','qt','f2','d1'],
+     nhan:'Hỏi loại thấu kính, tia ló nào vẽ đúng, khái niệm quang tâm, tiêu cự.',
+     cach:['Nhìn rìa: mỏng là hội tụ, dày là phân kì.','Tia song song: đi qua tiêu điểm (hội tụ) hoặc kéo dài qua tiêu điểm (phân kì).','Hai tiêu điểm cách nhau $2*f$.'],
+     vd:{de:'Hai tiêu điểm của một thấu kính cách nhau 24 cm. Tính tiêu cự.',giai:['Quang tâm ở chính giữa.','$f$ = 24 : 2 = 12 cm.']},
+     sai:'Vẽ tia ló của thấu kính phân kì đi qua tiêu điểm phía sau kính.'},
+    {t:'Tính chất ảnh',ids:['anh','anh2f','loai','hinh','ss','bang','dem','d2'],
+     nhan:'Cho loại thấu kính, tiêu cự và khoảng cách đặt vật.',
+     cach:['Phân kì: luôn ảo, cùng chiều, nhỏ hơn.','Hội tụ: so $d$ với $f$ và $2*f$ rồi tra bảng.','Ảnh thật luôn ngược chiều, ảnh ảo luôn cùng chiều.'],
+     vd:{de:'Thấu kính hội tụ $f$ = 10 cm, vật cách 25 cm. Nêu tính chất ảnh.',giai:['$2*f$ = 20 cm, $d$ = 25 > 20.','Ảnh thật, ngược chiều, nhỏ hơn vật.']},
+     sai:'Quên so với $2*f$, chỉ so với $f$.'},
+    {t:'Tính chiều cao ảnh',ids:['h'],
+     nhan:'Cho chiều cao vật, khoảng cách từ vật và từ ảnh đến thấu kính.',
+     cach:['Hai tam giác có đỉnh O đồng dạng.','Chiều cao ảnh : chiều cao vật = $d′ : d$.'],
+     vd:{de:'Vật cao 3 cm, $d$ = 20 cm, $d′$ = 40 cm. Tính chiều cao ảnh.',giai:['Tỉ số 40 : 20 = 2.','Ảnh cao 3 · 2 = 6 cm.']},
+     sai:'Lấy ngược tỉ số $d : d′$.'},
+  ],
+  giai:{f2:'Quang tâm nằm chính giữa hai tiêu điểm.',bang:'Ảnh thật bằng vật chỉ khi vật cách thấu kính $2*f$.',h:'Dùng hai tam giác đồng dạng chung đỉnh O.'},
+},9);
