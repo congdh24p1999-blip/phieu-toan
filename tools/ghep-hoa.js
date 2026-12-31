@@ -7,7 +7,7 @@ module.exports=require('./ghep-mon.js')({
   moTa:'Tạo đề kiểm tra giữa kì, cuối kì, đề ôn thi tốt nghiệp THPT và phiếu bài tập Hoá học 6 – 12 (Kết nối tri thức), có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.',
   MON:`const MON_HOC={ten:'Hoá học',hoa:'HOÁ HỌC',file:'HoaHoc',xuong:'Xưởng đề Hoá học',trang:'hoa-hoc.html',ls:'-hoa',ev:'hoa-',lop:[6,7,8,9,10,11,12],phut:45,chDu:true,
   /* dòng phạm vi dưới ô chọn lớp, hiện theo lớp đang chọn */
-  phamVi:{6:'KHTN 6, phần Hoá: Bài 9 – 17 (chỉ học kì I)',7:'KHTN 7, phần Hoá: Bài 2 – 7 (chỉ học kì I)',8:'KHTN 8, phần Hoá: Bài 1 – 12',9:'KHTN 9, phần Hoá: Bài 18 – 35',10:'SGK Hoá học 10: Bài 1 – 23',11:'SGK Hoá học 11: Bài 1 – 25',12:'SGK Hoá học 12: Bài 1 – 30'},
+  phamVi:{6:'KHTN 6, Hoá: Bài 9 – 17 (học kì I)',7:'KHTN 7, Hoá: Bài 2 – 7 (học kì I)',8:'KHTN 8, Hoá: Bài 1 – 12',9:'KHTN 9, Hoá: Bài 18 – 35',10:'SGK Hoá học 10: Bài 1 – 23',11:'SGK Hoá học 11: Bài 1 – 25',12:'SGK Hoá học 12: Bài 1 – 30'},
   hoc:{6:'hoc/khtn-6/',7:'hoc/khtn-7/',8:'hoc/khtn-8/',9:'hoc/khtn-9/',10:'hoc/hoa-10/',11:'hoc/hoa-11/',12:'hoc/hoa-12/'}, /* lớp đã có trang học từng bài (ghep-hoc.js) */
   /* thành phần năng lực hoá học theo Chương trình môn Hoá học 2018; hậu tố bắt đầu bằng tn là câu về thí nghiệm, thực hành */
   nl:(q,l)=>/^h([6-9]|1[0-2])-\\d+-tn/.test(q.id||'')?'TH':l<2?'NT':'VD',nlTxt:'NT – nhận thức hoá học; TH – tìm hiểu thế giới tự nhiên dưới góc độ hoá học; VD – vận dụng kiến thức, kĩ năng đã học',

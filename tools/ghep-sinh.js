@@ -7,7 +7,7 @@ module.exports=require('./ghep-mon.js')({
   moTa:'Tạo đề kiểm tra giữa kì, cuối kì, đề ôn thi tốt nghiệp THPT và phiếu bài tập Sinh học 6 – 12 (Kết nối tri thức), có đáp án, hướng dẫn chấm, ma trận, xuất Word, in khổ A4. Miễn phí.',
   MON:`const MON_HOC={ten:'Sinh học',hoa:'SINH HỌC',file:'SinhHoc',xuong:'Xưởng đề Sinh học',trang:'sinh-hoc.html',ls:'-sinh',ev:'sinh-',lop:[6,7,8,9,10,11,12],phut:45,chDu:true,
   /* dòng phạm vi dưới ô chọn lớp, hiện theo lớp đang chọn */
-  phamVi:{6:'KHTN 6, phần Sinh: Bài 18 – 39',7:'KHTN 7, phần Sinh: Bài 21 – 42',8:'KHTN 8, phần Sinh: Bài 30 – 47',9:'KHTN 9, phần Sinh: Bài 36 – 51',10:'SGK Sinh học 10: Bài 1 – 26',11:'SGK Sinh học 11: Bài 1 – 29',12:'SGK Sinh học 12: Bài 1 – 35'},
+  phamVi:{6:'KHTN 6, Sinh: Bài 18 – 39',7:'KHTN 7, Sinh: Bài 21 – 42',8:'KHTN 8, Sinh: Bài 30 – 47',9:'KHTN 9, Sinh: Bài 36 – 51',10:'SGK Sinh học 10: Bài 1 – 26',11:'SGK Sinh học 11: Bài 1 – 29',12:'SGK Sinh học 12: Bài 1 – 35'},
   hoc:{6:'hoc/khtn-6/',7:'hoc/khtn-7/',8:'hoc/khtn-8/',9:'hoc/khtn-9/',10:'hoc/sinh-10/',11:'hoc/sinh-11/',12:'hoc/sinh-12/'}, /* lớp đã có trang học từng bài (ghep-hoc.js) */
   /* thành phần năng lực sinh học theo Chương trình môn Sinh học 2018; câu của bài thực hành là “tìm hiểu thế giới sống” */
   nl:(q,l)=>/^(Thực hành|Dự án)/.test(LESSON_TITLES[+((/^s(\\d+)-/.exec(q.id||'')||[])[1]||0)]?.[q.les[0]]||'')?'TH':l<2?'NT':'VD',nlTxt:'NT – nhận thức sinh học; TH – tìm hiểu thế giới sống; VD – vận dụng kiến thức, kĩ năng đã học',
