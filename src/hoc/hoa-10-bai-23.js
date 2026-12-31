@@ -1,0 +1,36 @@
+/* Bài học: Hoá học 10, Bài 23. Ôn tập chương 7 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(23,{
+  moTa:'Ôn lại nhóm halogen: xu hướng tính chất, phản ứng đẩy, nhận biết ion halide, bài toán với chlorine và hydrochloric acid.',
+  mucTieu:['Nhớ được các dãy xu hướng của nhóm halogen.','Viết được phản ứng và nhận biết được ion halide.','Giải được bài toán tổng hợp.'],
+  lyThuyet:[
+    {t:'Bốn dãy cần nhớ',
+     h:'<table class="nho"><tr><th scope="row">Tính oxi hoá của đơn chất</th><td>F2 > Cl2 > Br2 > I2</td></tr><tr><th scope="row">Tính khử của ion</th><td>F^- < Cl^- < Br^- < I^-</td></tr><tr><th scope="row">Tính acid</th><td>HF < HCl < HBr < HI</td></tr><tr><th scope="row">Nhiệt độ sôi</th><td>HCl < HBr < HI < HF</td></tr></table>',
+     hoi:{q:'Dãy nào tăng dần từ F đến I?',o:['Tính oxi hoá của X2','Tính khử của X^-','Độ âm điện','Độ bền của phân tử HX'],d:1,g:'Ion càng lớn càng dễ nhường electron.'}},
+    {t:'Số oxi hoá của chlorine',
+     h:'<p>HCl −1; Cl2 0; HClO, NaClO +1; KClO3 +5; HClO4 +7. Trong phản ứng với nước hoặc kiềm, Cl2 vừa là chất oxi hoá vừa là chất khử.</p>',
+     hoi:{q:'Số oxi hoá của Cl trong NaClO là',o:['−1','0','+5','+1'],d:3,g:'1 + $x$ − 2 = 0.'}},
+    {t:'Nhận biết và làm sạch',
+     h:'<ul><li>Ion halide: AgNO3.</li><li>I2: hồ tinh bột.</li><li>Khử khí chlorine rò rỉ: dung dịch kiềm loãng hoặc phun NH3.</li></ul>',
+     hoi:{q:'Để giữ khí Cl2 dư không thoát ra ngoài, dùng bông tẩm',o:['dung dịch NaOH','nước cất','dung dịch NaCl','H2SO4 đặc'],d:0,g:'Cl2 phản ứng với NaOH.'}},
+  ],
+  nhoNhanh:[['Mạnh đẩy yếu','Cl2 đẩy Br2 và I2'],['Fe','+ Cl2 tạo FeCl3, + HCl tạo FeCl2'],['Kết tủa','AgCl trắng, AgBr vàng nhạt, AgI vàng'],['Tẩy màu','HClO, NaClO'],['Khối lượng muối','Kim loại + halogen']],
+  dang:[
+    {t:'Đơn chất halogen',ids:['h10-21-tc','h10-21-ud','h10-21-tnh','h10-21-pu','h10-21-sx','h10-21-ds','h10-21-tnc'],
+     nhan:'Hỏi về F2, Cl2, Br2, I2.',
+     cach:['Nhớ dãy tính oxi hoá.','Gắn hiện tượng với chất sinh ra.'],
+     vd:{de:'Dẫn khí Cl2 qua dung dịch KI có hồ tinh bột. Nêu hiện tượng.',giai:['Cl2 + 2KI -> 2KCl + I2.','Dung dịch chuyển xanh tím.']},
+     sai:'Cho I2 đẩy được Br2.'},
+    {t:'Hydrogen halide, ion halide',ids:['h10-22-td','h10-22-kt','h10-22-nb','h10-22-tnk','h10-22-ds'],
+     nhan:'Hỏi về HX, muối halide.',
+     cach:['Dùng dãy tính acid, tính khử.','Nhận biết bằng AgNO3.'],
+     vd:{de:'Dung dịch nào không đựng trong lọ thuỷ tinh: HF hay HCl?',giai:['HF phản ứng với SiO2 trong thuỷ tinh.','Phải đựng HF trong lọ nhựa.']},
+     sai:'Chọn HCl vì cho rằng HCl mạnh hơn nên ăn mòn thuỷ tinh.'},
+    {t:'Bài toán tổng hợp',ids:['h10-21-day','h10-21-xk','h10-21-mm','h10-22-h2','h10-22-ag','h10-22-hh','h10-22-gi','h10-22-d2'],
+     nhan:'Có khối lượng, thể tích, nồng độ.',
+     cach:['Viết phương trình, đổi ra mol.','Hỗn hợp: lập hệ.'],
+     vd:{de:'Cho 11,2 g Fe tác dụng hết với Cl2. Tính khối lượng muối.',giai:['$n_{Fe}$ = 0,2 mol, tạo 0,2 mol FeCl3.','$m$ = 0,2 · 162,5 = 32,5 g.']},
+     sai:'Tính theo FeCl2.'},
+  ],
+  giai:{'h10-21-mm':'Đổi khối lượng kim loại ra mol, dùng tỉ lệ phương trình.','h10-21-day':'2 mol NaBr tạo ra 1 mol Br2.','h10-21-xk':'Khối lượng halogen bằng khối lượng muối trừ khối lượng kim loại.','h10-22-h2':'Đổi khối lượng kim loại ra mol.','h10-22-ag':'1 mol ion halide tạo 1 mol kết tủa.','h10-22-hh':'Đặt số mol kim loại thứ nhất là x, của Al là y.','h10-22-gi':['1 mol Fe2O3 cần 6 mol HCl.','**','=>']},
+},10);

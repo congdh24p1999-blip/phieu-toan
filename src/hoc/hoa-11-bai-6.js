@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 11, Bài 6. Một số hợp chất của nitrogen với oxygen */
+const {bai,giua}=require('./ki-hieu-hoa.js');
+module.exports=bai(6,{
+  moTa:'Các oxide của nitrogen, mưa acid, tính acid và tính oxi hoá mạnh của nitric acid, hiện tượng phú dưỡng.',
+  mucTieu:['Nêu được nguồn phát thải và tác hại của các oxide của nitrogen.','Giải thích được nguyên nhân mưa acid và hiện tượng phú dưỡng.','Trình bày được tính acid, tính oxi hoá mạnh của nitric acid.','Giải được bài toán kim loại tác dụng với nitric acid.'],
+  lyThuyet:[
+    {t:'Oxide của nitrogen và mưa acid',
+     h:'<table class="nho"><tr><th scope="row">NO</th><td>khí không màu, hoá nâu trong không khí: 2NO + O2 -> 2NO2</td></tr><tr><th scope="row">NO2</th><td>khí màu nâu đỏ, độc</td></tr><tr><th scope="row">N2O</th><td>khí không màu, "khí cười"</td></tr></table><p>NO và NO2 gọi chung là NOx, thải ra chủ yếu từ động cơ, nhà máy nhiệt điện. NOx và SO2 gây <b>mưa acid</b> (nước mưa có pH nhỏ hơn 5,6), phá huỷ công trình bằng đá vôi, làm chua đất.</p>',
+     hoi:{q:'Khí không màu, ra ngoài không khí thì hoá nâu là',o:['N2','NO2','NH3','NO'],d:3,g:'NO gặp O2 tạo NO2 màu nâu đỏ.'}},
+    {t:'Nitric acid',
+     h:'<p>HNO3 tinh khiết là chất lỏng không màu, bốc khói; để lâu có màu vàng do bị phân huỷ tạo NO2 (vì thế đựng trong lọ tối màu).</p><p>HNO3 là <b>acid mạnh</b> và có <b>tính oxi hoá mạnh</b> do N ở số oxi hoá cao nhất +5:</p>'+giua('Cu + 4HNO3 (đặc) -> Cu(NO3)2 + 2NO2 + 2H2O')+giua('3Cu + 8HNO3 (loãng) -> 3Cu(NO3)2 + 2NO + 4H2O')+'<p>Al, Fe bị thụ động hoá trong HNO3 đặc, nguội.</p>',
+     saiHay:'Viết kim loại tác dụng với HNO3 tạo H2. Với HNO3, khí thoát ra là NO, NO2…',
+     hoi:{q:'Cho Cu vào HNO3 đặc, khí thoát ra có màu',o:['nâu đỏ','không màu','vàng lục','tím'],d:0,g:'Khí đó là NO2.'}},
+    {t:'Hiện tượng phú dưỡng',
+     h:'<p>Nguồn nước dư thừa <b>nitrate, phosphate</b> (từ phân bón, nước thải) làm tảo, rong rêu phát triển mạnh, che ánh sáng và làm nước <b>thiếu oxygen</b>, tôm cá chết. Cách hạn chế: xử lí nước thải trước khi xả, bón phân đúng lượng, khơi thông dòng chảy.</p>',
+     hoi:{q:'Nguyên nhân của phú dưỡng là nước',o:['dư thừa oxygen','dư thừa dinh dưỡng chứa N, P','có nhiều muối ăn','quá lạnh'],d:1,g:'Các ion nitrate, phosphate là thức ăn của tảo.'}},
+  ],
+  nhoNhanh:[['NO','Không màu, hoá nâu trong không khí'],['NO2','Nâu đỏ'],['Mưa acid','pH < 5,6, do SO2 và NOx'],['HNO3','Acid mạnh, oxi hoá mạnh'],['HNO3 đặc nguội','Thụ động hoá Al, Fe'],['Phú dưỡng','Dư nitrate, phosphate']],
+  dang:[
+    {t:'Nhận biết khí, mưa acid, phú dưỡng',ids:['no','ph','nb','mu','ds','dem'],
+     nhan:'Câu lí thuyết về màu khí, nguồn thải, biện pháp.',
+     cach:['Nâu đỏ là NO2; không màu hoá nâu là NO.','Mưa acid: SO2, NOx. Phú dưỡng: nitrate, phosphate.'],
+     vd:{de:'Vì sao tượng đá vôi ngoài trời bị mòn dần ở vùng công nghiệp?',giai:['Nước mưa chứa HNO3, H2SO4.','CaCO3 + 2HNO3 -> Ca(NO3)2 + CO2 + H2O nên đá bị hoà tan.']},
+     sai:'Cho rằng CO2 là nguyên nhân chính gây mưa acid.'},
+    {t:'Tính chất của nitric acid',ids:['td','tn5','hs'],
+     nhan:'Hỏi chất bị oxi hoá, hiện tượng, hệ số phương trình.',
+     cach:['Chất có nguyên tố chưa ở số oxi hoá cao nhất thì bị HNO3 oxi hoá.','Cân bằng bằng thăng bằng electron, nhớ phần HNO3 tạo muối.'],
+     vd:{de:'Cân bằng: Ag + HNO3 -> AgNO3 + NO + H2O.',giai:['Ag nhường 1, N nhận 3: hệ số Ag là 3, NO là 1.','3Ag + 4HNO3 -> 3AgNO3 + NO + 2H2O.']},
+     sai:'Quên HNO3 tạo muối nên hệ số HNO3 bị thiếu.'},
+    {t:'Tính toán với nitric acid',ids:['cu','sx','ma','d2'],
+     nhan:'Cho khối lượng Cu, khối lượng NH3 hoặc pH nước mưa.',
+     cach:['Cu với HNO3 loãng: 3 mol Cu cho 2 mol NO, dùng hết 8 mol HNO3.','Sản xuất: 1 mol NH3 cho 1 mol HNO3, nhân hiệu suất.','Nước mưa: đổi pH ra nồng độ H^+.'],
+     vd:{de:'19,2 g Cu tan hết trong HNO3 loãng tạo NO. Tính số mol NO.',giai:['n(Cu) = 0,3 mol.','n(NO) = 0,3 · 2 : 3 = 0,2 mol.']},
+     sai:'Lấy số mol NO bằng số mol Cu.'},
+  ],
+  giai:{hs:'Cân bằng bằng phương pháp thăng bằng electron.',cu:'Viết phương trình đã cân bằng rồi tính số mol Cu.',sx:'Bảo toàn nguyên tử N từ đầu đến cuối quá trình.',ma:'Đổi pH ra nồng độ H^+.'},
+},11);

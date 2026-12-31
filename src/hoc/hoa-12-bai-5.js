@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 12, Bài 5. Saccharose và maltose */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(5,{
+  moTa:'Cấu tạo, tính chất, phản ứng thuỷ phân và ứng dụng của saccharose, maltose.',
+  mucTieu:['Nêu được cấu tạo và loại liên kết của saccharose, maltose.','Giải thích được vì sao saccharose không tráng bạc.','Viết được phản ứng thuỷ phân.','Giải được bài toán thuỷ phân rồi tráng bạc.'],
+  lyThuyet:[
+    {t:'Cấu tạo',
+     h:'<table class="nho"><tr><th scope="row">Saccharose</th><td>1 α-glucose + 1 β-fructose, liên kết <b>α-1,2-glycoside</b>; không còn –OH hemiacetal</td></tr><tr><th scope="row">Maltose</th><td>2 đơn vị glucose, liên kết <b>α-1,4-glycoside</b>; còn –OH hemiacetal nên mở vòng được</td></tr></table><p>Cả hai có công thức C12H22O11.</p>',
+     hoi:{q:'Saccharose gồm',o:['hai đơn vị glucose','một đơn vị glucose và một đơn vị fructose','hai đơn vị fructose','nhiều đơn vị glucose'],d:1,g:'Hai đơn vị nối nhau qua liên kết α-1,2-glycoside.'}},
+    {t:'Tính chất hoá học',
+     h:'<table class="nho"><tr><th scope="row">Cu(OH)2 ở nhiệt độ thường</th><td>cả hai tạo dung dịch xanh lam</td></tr><tr><th scope="row">Thuốc thử Tollens</th><td>maltose phản ứng, saccharose <b>không</b></td></tr><tr><th scope="row">Thuỷ phân (acid hoặc enzyme)</th><td>saccharose cho glucose và fructose; maltose cho 2 glucose</td></tr></table>',
+     saiHay:'Cho saccharose đã thuỷ phân vào thuốc thử Tollens mà không trung hoà acid. Phải thêm NaHCO3 đến khi hết sủi bọt.',
+     hoi:{q:'Để phân biệt dung dịch saccharose và maltose dùng',o:['Cu(OH)2 ở nhiệt độ thường','quỳ tím','thuốc thử Tollens','nước'],d:2,g:'Chỉ maltose tạo Ag.'}},
+    {t:'Trạng thái tự nhiên, ứng dụng',
+     h:'<p>Saccharose có nhiều trong mía, củ cải đường, hoa thốt nốt; là đường ăn, nguyên liệu làm bánh kẹo, pha chế thuốc. Maltose (đường mạch nha) có khi tinh bột bị thuỷ phân, dùng sản xuất bia, bánh kẹo.</p>',
+     hoi:{q:'Đường kính trắng có thành phần chính là',o:['glucose','fructose','maltose','saccharose'],d:3,g:'Sản xuất từ mía hoặc củ cải đường.'}},
+  ],
+  nhoNhanh:[['Saccharose','Glucose + fructose, α-1,2'],['Maltose','2 glucose, α-1,4'],['Tráng bạc','Maltose có, saccharose không'],['Cu(OH)2','Cả hai tạo dung dịch xanh lam'],['Thuỷ phân 1 mol rồi tráng bạc','4 mol Ag'],['M','342']],
+  dang:[
+    {t:'Cấu tạo, trạng thái, ứng dụng',ids:['sm','lk','nb','dem'],
+     nhan:'Hỏi loại liên kết, đơn vị cấu tạo.',
+     cach:['Saccharose: glucose và fructose. Maltose: hai glucose.','1,2 là của saccharose; 1,4 là của maltose.'],
+     vd:{de:'Vì sao saccharose và maltose là đồng phân?',giai:['Cùng công thức C12H22O11.','Khác đơn vị cấu tạo và loại liên kết.']},
+     sai:'Nhầm loại liên kết của hai chất.'},
+    {t:'Tính chất, nhận biết',ids:['tol','cu','tp','tn1','gt','ds'],
+     nhan:'Hỏi chất phản ứng, sản phẩm thuỷ phân.',
+     cach:['Tráng bạc: glucose, fructose, maltose.','Cu(OH)2: cả bốn đường tan.'],
+     vd:{de:'Phân biệt glucose, saccharose, ethanol.',giai:['Tollens: glucose tạo Ag.','Cu(OH)2: saccharose tạo dung dịch xanh lam; còn lại ethanol.']},
+     sai:'Cho rằng saccharose tráng bạc được vì chứa glucose.'},
+    {t:'Tính toán',ids:['tp1','ag','mia','hh','d2'],
+     nhan:'Thuỷ phân có hiệu suất rồi tráng bạc, sản xuất đường.',
+     cach:['1 mol disaccharide cho 2 mol monosaccharide, cho 4 mol Ag.','Thuỷ phân chưa hết: maltose dư vẫn tráng bạc (2Ag), saccharose dư thì không.'],
+     vd:{de:'Thuỷ phân 34,2 g saccharose hiệu suất 75% rồi tráng bạc. Tính khối lượng Ag.',giai:['Phản ứng 0,075 mol, cho 0,15 mol monosaccharide.','n(Ag) = 0,3 mol, m = 32,4 g.']},
+     sai:'Quên maltose dư cũng tạo Ag.'},
+  ],
+  giai:{tp1:'1 mol saccharose tạo 1 mol glucose và 1 mol fructose.',ag:'1 mol disaccharide thuỷ phân cho 2 mol monosaccharide, mỗi mol tạo 2 mol Ag.',mia:'Khối lượng đường bằng khối lượng mía nhân hàm lượng, nhân hiệu suất.',hh:'Maltose dư cũng phản ứng với thuốc thử Tollens.'},
+},12);

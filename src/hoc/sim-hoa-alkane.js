@@ -1,0 +1,10 @@
+{const T='methane ethane propane butane pentane hexane heptane octane nonane decane'.split(' '),S=[-161.5,-88.6,-42.1,-.5,36.1,68.7,98.4,125.7,150.8,174.1],R=[-182.5,-182.8,-187.7,-138.3,-129.7,-95.3,-90.6,-56.8,-53.5,-29.7],am=v=>simSo(v,1).replace('-','−'),tt=(n,t)=>t<R[n-1]?'rắn':t<S[n-1]?'lỏng':'khí',sub=n=>[...String(n)].map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('');
+moPhong({a:4,x:20,dap:[[4,-20],[5,40],[5,20]],ox:v=>am(v)+' °C',
+  ve(n,t){const o=27,x0=175-(n-1)*o/2,P=i=>[x0+i*o,48+(i%2?-10:10)];let s='';
+    for(let i=1;i<n;i++)s+=lT(...P(i-1),...P(i),'t','ink');for(let i=0;i<n;i++)s+=`<circle cx="${P(i)[0]}" cy="${P(i)[1]}" r="8" fill="var(--accent)"/>`;
+    const X=i=>52+i*30,Y=v=>200-v*.45;s+=lT(36,Y(200),36,Y(-200),'t')+[-200,-100,0,100,200].map(v=>lT(32,Y(v),332,Y(v),'l')+`<text x="30" y="${Y(v)+4}" text-anchor="end" style="font-size:11px">${am(v)}</text>`).join('');
+    S.forEach((v,i)=>{s+=`<path d="M${X(i)} ${Y(R[i]).toFixed(1)}V${Y(v).toFixed(1)}" style="stroke:var(--${i===n-1?'accent':'line'});stroke-width:12"/><text x="${X(i)}" y="308" text-anchor="middle" style="fill:var(--${i===n-1?'accent':'muted'})">C${sub(i+1)}</text>`});
+    const q=tt(n,t);s+=`<path d="M36 ${Y(t).toFixed(1)}H332" style="stroke:var(--pen);stroke-width:2;stroke-dasharray:6 4"/>`+lC(300,Y(t)-6,am(t)+' °C','pen');
+    return{svg:s+lD(340,`${T[n-1]}: C${n>1?sub(n):''}H${sub(2*n+2)}`,'ink',17)+lD(366,`Sôi ở ${am(S[n-1])} °C`,'accent',16)+lD(392,`Ở ${am(t)} °C: thể ${q}`,q==='khí'?'pen':'ok',17),
+      chu:`Cột màu là khoảng nhiệt độ chất ở thể lỏng. ${q==='khí'?'Nhiệt độ môi trường cao hơn nhiệt độ sôi nên là chất <b>khí</b>.':q==='lỏng'?'Nhiệt độ môi trường nằm giữa nhiệt độ nóng chảy và nhiệt độ sôi nên là chất <b>lỏng</b>.':'Thấp hơn nhiệt độ nóng chảy nên là chất <b>rắn</b>.'} Mạch càng dài, lực hút giữa các phân tử càng mạnh.`}},
+  tt:[['Làm lạnh để butane (4 C) hoá lỏng.',(n,t)=>n===4&&tt(n,t)==='lỏng'],['Làm nóng để pentane (5 C) hoá hơi, nhưng không quá 40 °C.',(n,t)=>n===5&&t===40],['Ở 20 °C, tìm alkane ít C nhất ở thể lỏng.',(n,t)=>t===20&&n===5]]});}

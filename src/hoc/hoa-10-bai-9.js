@@ -1,0 +1,36 @@
+/* Bài học: Hoá học 10, Bài 9. Ôn tập chương 2 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(9,{
+  moTa:'Ôn lại bảng tuần hoàn: từ cấu hình ra vị trí, quy luật biến đổi, công thức và tính chất của oxide, hydroxide.',
+  mucTieu:['Nối được vị trí, cấu tạo và tính chất.','Dùng đúng quy luật trong chu kì và trong nhóm.','Giải được bài tìm nguyên tố.'],
+  lyThuyet:[
+    {t:'Ba điều luôn đi cùng nhau',
+     h:'<p>Cấu hình electron, vị trí và tính chất suy ra được lẫn nhau. Ví dụ Al: 1s^{2}2s^{2}2p^{6}3s^{2}3p^{1}, chu kì 3, nhóm IIIA, kim loại hoá trị III, Al2O3 lưỡng tính.</p>',
+     hoi:{q:'Nguyên tố có lớp ngoài cùng 4s^{2}4p^{5} ở',o:['chu kì 5, nhóm IVA','chu kì 4, nhóm VIIA','chu kì 4, nhóm VA','chu kì 7, nhóm IVA'],d:1,g:'$n$ = 4 và 2 + 5 = 7 electron.'}},
+    {t:'Một bảng cho mọi quy luật',
+     h:'<table class="nho"><tr><th scope="row">Trái sang phải</th><td>bán kính giảm; độ âm điện tăng; kim loại giảm, phi kim tăng; base giảm, acid tăng</td></tr><tr><th scope="row">Trên xuống dưới</th><td>bán kính tăng; độ âm điện giảm; kim loại tăng, phi kim giảm</td></tr></table>',
+     hoi:{q:'Đại lượng nào giảm khi đi từ trái sang phải trong một chu kì?',o:['Độ âm điện','Tính phi kim','Tính acid của hydroxide','Bán kính nguyên tử'],d:3,g:'Lực hút của hạt nhân mạnh dần nên nguyên tử nhỏ lại.'}},
+    {t:'Bài toán tìm nguyên tố',
+     h:'<ul><li>Kế tiếp trong chu kì: $Z$ hơn kém 1.</li><li>Cùng nhóm A, chu kì 2 và 3: hơn kém 8.</li><li>Từ oxide: lập tỉ số khối lượng.</li><li>Từ thể tích H2: tính số mol kim loại rồi tìm $M$.</li></ul>',
+     hoi:{q:'Hai nguyên tố kế tiếp trong chu kì có tổng số proton 25. Đó là',o:['$Z$ = 12 và 13','$Z$ = 11 và 14','$Z$ = 10 và 15','$Z$ = 8 và 17'],d:0,g:'$Z + Z + 1$ = 25 nên $Z$ = 12.'}},
+  ],
+  nhoNhanh:[['Vị trí','Số lớp: chu kì; electron ngoài cùng: nhóm A'],['Gần F','Phi kim mạnh, độ âm điện lớn'],['Góc dưới bên trái','Kim loại mạnh, bán kính lớn'],['Oxide cao nhất','R2O, RO, R2O3, RO2, R2O5, RO3, R2O7'],['Thể tích khí','$V = 24,79 · n$ (L)']],
+  dang:[
+    {t:'Vị trí và cấu hình electron',ids:['h10-5-vt','h10-5-nguoc','h10-5-khoi','h10-5-ds','h10-5-hai','h10-5-nh'],
+     nhan:'Cho cấu hình, $Z$ hoặc vị trí.',
+     cach:['Viết cấu hình electron trước tiên.','Đọc số lớp và số electron lớp ngoài cùng.'],
+     vd:{de:'Nguyên tố X có tổng số electron p là 10. Tìm vị trí.',giai:['2p^{6}3p^{4}: cấu hình 1s^{2}2s^{2}2p^{6}3s^{2}3p^{4}.','Chu kì 3, nhóm VIA.']},
+     sai:'Quên cộng electron s của lớp ngoài cùng khi tìm nhóm.'},
+    {t:'Quy luật biến đổi tính chất',ids:['h10-6-sx','h10-6-max','h10-6-ne','h10-6-ds','h10-7-sx','h10-8-tcz','h10-8-lc'],
+     nhan:'Sắp xếp nguyên tố hoặc hydroxide.',
+     cach:['Đưa các nguyên tố về vị trí trong bảng.','Cùng hàng, cùng cột: dùng quy luật. Khác thì bắc cầu.'],
+     vd:{de:'Xếp Si, P, N theo chiều độ âm điện tăng dần.',giai:['Si < P (cùng chu kì 3).','P < N (cùng nhóm VA, N ở trên).','Si < P < N.']},
+     sai:'Đọc nhầm chiều tăng, giảm.'},
+    {t:'Tìm nguyên tố, hợp chất',ids:['h10-7-ct','h10-7-mt','h10-7-rh','h10-8-klo','h10-8-haikl','h10-8-dd','h10-8-ds'],
+     nhan:'Có số liệu khối lượng, thể tích khí hoặc phần trăm.',
+     cach:['Viết công thức tổng quát theo nhóm.','Lập phương trình theo số mol hoặc theo tỉ số khối lượng.'],
+     vd:{de:'Cho 4,6 g kim loại nhóm IA tác dụng hết với nước, thu 2,479 L H2 (điều kiện chuẩn). Tìm kim loại.',giai:['$n_{H2}$ = 0,1 mol nên $n_M$ = 0,2 mol.','$M$ = 4,6 : 0,2 = 23: sodium.']},
+     sai:'Lấy số mol kim loại bằng số mol H2 với nhóm IA.'},
+  ],
+  giai:{'h10-5-hai':'Hai nguyên tố kế tiếp trong một chu kì hơn kém nhau 1 proton.','h10-5-nh':'Gọi Z là số hiệu của nguyên tố ở chu kì 2.','h10-7-rh':'Lập tỉ số khối lượng của R trong oxide.','h10-8-klo':'Kim loại nhóm IIA có hoá trị II nên số mol kim loại bằng số mol H₂.','h10-8-haikl':'Coi hai kim loại là một kim loại M có khối lượng mol trung bình.'},
+},10);

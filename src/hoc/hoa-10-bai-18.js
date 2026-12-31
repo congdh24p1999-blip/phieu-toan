@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 10, Bài 18. Ôn tập chương 5 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(18,{
+  moTa:'Ôn lại biến thiên enthalpy: dấu, hai cách tính, nhiệt lượng khi đốt nhiên liệu.',
+  mucTieu:['Chọn đúng cách tính theo dữ kiện đề cho.','Tính nhanh nhiệt lượng theo số mol.','Đọc được phương trình nhiệt hoá học.'],
+  lyThuyet:[
+    {t:'Chọn công thức nào',
+     h:'<table class="nho"><tr><th scope="row">Đề cho {dHf}</th><td>sản phẩm − chất đầu</td></tr><tr><th scope="row">Đề cho {Eb}</th><td>chất đầu − sản phẩm (đều ở thể khí)</td></tr><tr><th scope="row">Đề cho nhiệt độ dung dịch</th><td>$Q = mcΔt$ rồi chia cho số mol</td></tr></table>',
+     hoi:{q:'Đề cho năng lượng liên kết thì {dH} bằng tổng {Eb}',o:['sản phẩm trừ chất đầu','chất đầu cộng sản phẩm','chất đầu trừ sản phẩm','của sản phẩm'],d:2,g:'Phá vỡ liên kết ở chất đầu cần năng lượng, mang dấu dương.'}},
+    {t:'Phương trình nhiệt hoá học',
+     h:'<p>N2(g) + 3H2(g) -> 2NH3(g), {dH} = −91,8 kJ. Đọc là: khi 1 mol N2 phản ứng hết với 3 mol H2 tạo 2 mol NH3 thì toả 91,8 kJ. Tạo 1 mol NH3 chỉ toả 45,9 kJ.</p>',
+     saiHay:'Coi {dH} luôn ứng với 1 mol sản phẩm.',
+     hoi:{q:'Với phản ứng trên, tạo 1 mol NH3 toả ra',o:['45,9 kJ','91,8 kJ','183,6 kJ','30,6 kJ'],d:0,g:'91,8 : 2 = 45,9 kJ.'}},
+    {t:'So sánh độ bền',
+     h:'<p>Hợp chất có {dHf} càng âm thì thường càng bền so với các đơn chất tạo nên nó. Phản ứng toả nhiệt thường xảy ra thuận lợi hơn phản ứng thu nhiệt, nhưng vẫn có thể cần khơi mào.</p>',
+     hoi:{q:'{dHf} của H2O(l) là −285,8; của H2O2(l) là −187,8 (kJ/mol). Chất bền hơn là',o:['H2O2','bằng nhau','không so sánh được','H2O'],d:3,g:'Giá trị âm hơn thì bền hơn.'}},
+  ],
+  nhoNhanh:[['Dấu âm','Toả nhiệt'],['Nhiệt tạo thành','Sau − trước'],['Năng lượng liên kết','Trước − sau'],['Nhân hệ số','{dH} nhân theo'],['Đảo chiều','{dH} đổi dấu']],
+  dang:[
+    {t:'Dấu của biến thiên enthalpy, sơ đồ',ids:['h10-17-dau','h10-17-sd','h10-17-tn1','h10-17-tn2','h10-17-kn'],
+     nhan:'Câu nhận biết toả nhiệt, thu nhiệt.',
+     cach:['Âm là toả, dương là thu.','Trên sơ đồ: sản phẩm thấp hơn là toả nhiệt.'],
+     vd:{de:'Khi trộn hai dung dịch, nhiệt kế tăng từ 25 °C lên 31 °C. Dấu của {dH}?',giai:['Dung dịch nóng lên: phản ứng toả nhiệt.','{dH} < 0.']},
+     sai:'Nhầm dấu của nhiệt độ thay đổi với dấu của {dH}.'},
+    {t:'Tính biến thiên enthalpy',ids:['h10-17-nt','h10-17-lk','h10-17-ds','h10-17-nl'],
+     nhan:'Cho bảng nhiệt tạo thành hoặc năng lượng liên kết.',
+     cach:['Nhìn dữ kiện để chọn công thức.','Nhân hệ số, chú ý dấu.'],
+     vd:{de:'2CO(g) + O2(g) -> 2CO2(g). {dHf} (kJ/mol): CO −110,5; CO2 −393,5. Tính {dH}.',giai:['2 · (−393,5) − 2 · (−110,5) = −787 + 221.','{dH} = −566 kJ.']},
+     sai:'Quên nhân hệ số 2.'},
+    {t:'Nhiệt lượng thực tế',ids:['h10-17-q','h10-17-vkhi','h10-17-dun','h10-17-tnn'],
+     nhan:'Đốt nhiên liệu, đun nước, nhiệt lượng kế.',
+     cach:['Đổi ra mol.','Hiệu suất: nhiệt có ích = nhiệt toả ra · hiệu suất.'],
+     vd:{de:'Đun 1 kg nước từ 20 °C lên 100 °C (nhiệt dung riêng 4,18 J/(g·K)). Tính nhiệt nước nhận.',giai:['$Q$ = 1 000 · 4,18 · 80 = 334 400 J.','Tức 334,4 kJ.']},
+     sai:'Để lẫn J và kJ.'},
+  ],
+  giai:{'h10-17-nt':'Lấy tổng nhiệt tạo thành của sản phẩm trừ của chất đầu.','h10-17-lk':'Lấy tổng năng lượng liên kết của chất đầu trừ của sản phẩm.','h10-17-q':'Đổi khối lượng ra số mol.','h10-17-vkhi':'Đổi thể tích ra số mol.','h10-17-dun':'Tính nhiệt lượng nước cần nhận trước.','h10-17-tnn':'Nhiệt toả ra làm nóng dung dịch.'},
+},10);

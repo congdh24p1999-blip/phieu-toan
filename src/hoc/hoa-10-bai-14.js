@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 10, Bài 14. Ôn tập chương 3 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(14,{
+  moTa:'Ôn lại quy tắc octet, liên kết ion, liên kết cộng hoá trị, liên kết hydrogen và tương tác van der Waals.',
+  mucTieu:['Phân biệt được các loại liên kết.','Viết được công thức Lewis, đếm liên kết σ, π.','Giải thích được tính chất vật lí từ loại liên kết.'],
+  lyThuyet:[
+    {t:'Nhận ra loại liên kết',
+     h:'<table class="nho"><tr><th scope="row">Ion</th><td>kim loại điển hình với phi kim điển hình, hoặc có NH4^+</td></tr><tr><th scope="row">Cộng hoá trị phân cực</th><td>hai phi kim khác nhau</td></tr><tr><th scope="row">Cộng hoá trị không phân cực</th><td>hai nguyên tử giống nhau, hoặc Δχ < 0,4</td></tr></table>',
+     hoi:{q:'Dãy chỉ gồm chất có liên kết cộng hoá trị là',o:['HCl, H2O, NH3','NaCl, H2O, O2','KF, HF, F2','MgO, CO2, N2'],d:0,g:'NaCl, KF, MgO là hợp chất ion.'}},
+    {t:'Lực trong phân tử và lực giữa các phân tử',
+     h:'<p>Liên kết cộng hoá trị giữ các nguyên tử <b>trong</b> phân tử. Liên kết hydrogen, tương tác van der Waals là lực <b>giữa</b> các phân tử, quyết định nhiệt độ sôi, nhiệt độ nóng chảy.</p>',
+     saiHay:'Cho rằng khi nước sôi, phân tử nước tách thành H và O.',
+     hoi:{q:'Khi chlorine lỏng sôi, lực bị thắng là',o:['liên kết Cl–Cl','liên kết ion','tương tác van der Waals','liên kết hydrogen'],d:2,g:'Phân tử Cl2 vẫn nguyên vẹn.'}},
+    {t:'Đếm nhanh trong công thức Lewis',
+     h:'<p>Số cặp riêng = (tổng electron hoá trị − 2 · số cặp chung) : 2. Với NH3: (8 − 6) : 2 = 1. Với CO2: (16 − 8) : 2 = 4.</p>',
+     hoi:{q:'HCl có 8 electron hoá trị, 1 cặp dùng chung. Số cặp riêng là',o:['1','4','2','3'],d:3,g:'(8 − 2) : 2 = 3.'}},
+  ],
+  nhoNhanh:[['Octet','8 electron lớp ngoài cùng (H: 2)'],['Ion','Tổng điện tích trong công thức bằng 0'],['σ, π','Đơn 1σ; đôi 1σ 1π; ba 1σ 2π'],['Liên kết hydrogen','Cần H gắn với F, O, N'],['Nhiệt độ sôi','Liên kết hydrogen trước, khối lượng phân tử sau']],
+  dang:[
+    {t:'Octet và liên kết ion',ids:['h10-10-xh','h10-10-ion','h10-10-ds','h10-11-ct','h10-11-hat','h10-11-xy','h10-11-ds'],
+     nhan:'Có nhường, nhận electron, có ion.',
+     cach:['Viết cấu hình electron, tìm số electron nhường hoặc nhận.','Lập công thức theo điện tích.'],
+     vd:{de:'X ($Z$ = 20) và Y ($Z$ = 9) tạo hợp chất gì?',giai:['X nhường 2 electron: X^2+. Y nhận 1 electron: Y^-.','CaF2, liên kết ion.']},
+     sai:'Viết công thức theo tỉ lệ 1 : 1 mà không cân bằng điện tích.'},
+    {t:'Liên kết cộng hoá trị, công thức Lewis',ids:['h10-12-loai','h10-12-sig','h10-12-cap','h10-12-ln','h10-12-nl','h10-12-ben','h10-12-ds','h10-12-lw'],
+     nhan:'Có cặp electron chung, σ, π, năng lượng liên kết.',
+     cach:['Viết công thức cấu tạo, bổ sung cặp riêng.','Đếm theo từng cặp nguyên tử.'],
+     vd:{de:'C2H2 có mấy liên kết σ, π?',giai:['H–C≡C–H: 2 liên kết C–H và 1 liên kết ba.','σ: 3; π: 2.']},
+     sai:'Đếm thiếu liên kết C–H.'},
+    {t:'Liên kết hydrogen, van der Waals',ids:['h10-13-co','h10-13-sx','h10-13-ss','h10-13-lk','h10-13-pt','h10-13-ds'],
+     nhan:'So sánh nhiệt độ sôi, độ tan.',
+     cach:['Kiểm tra có H gắn với F, O, N không.','Không có thì so khối lượng phân tử.'],
+     vd:{de:'Chất nào sôi cao hơn: C2H5OH hay C3H8 (khối lượng phân tử gần bằng nhau)?',giai:['C2H5OH có liên kết hydrogen, C3H8 không có.','C2H5OH sôi cao hơn.']},
+     sai:'Chỉ so khối lượng phân tử.'},
+  ],
+  giai:{'h10-11-hat':'Proton và neutron không đổi, chỉ số electron thay đổi.','h10-11-xy':'Lập phương trình tổng số proton theo công thức.','h10-12-sig':'Viết công thức cấu tạo rồi đếm từng liên kết.','h10-12-cap':'Viết công thức Lewis đầy đủ.','h10-12-nl':'Đếm số liên kết mỗi loại trong phân tử.','h10-12-ben':'Quy về 1 mol phân tử trước.','h10-13-lk':'Mỗi liên kết hydrogen thuộc về hai phân tử nên phải chia 2.','h10-13-pt':'Đổi khối lượng nước ra số mol.'},
+},10);
