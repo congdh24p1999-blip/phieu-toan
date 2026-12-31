@@ -29,7 +29,7 @@ async function chay(b,tr,may,o,toi){
   await p.evaluate(()=>scrollTo(0,500));const y0=await p.evaluate(()=>scrollY);await phan('dg');await phan('ly');if(await p.evaluate(()=>scrollY)!==y0)fail('quay lại phần cũ không về đúng chỗ');
   if(may==='dien-thoai'){await p.click('.mucnut');if(!await p.isVisible('.muc [aria-current]'))fail('không mở được danh sách bài');await p.screenshot({path:`${OUT}/${ten}-muc.png`});await p.click('.mucnut')}
   await p.click('.trong a[href="#ly2"]');if(await p.getAttribute('.trong a[href="#ly2"]','aria-current')!=='true')fail('mục đang xem không được đánh dấu');
-  const che=await p.evaluate(()=>{const t=document.querySelector('#ly2 h3').getBoundingClientRect(),h=innerWidth>900?document.querySelector('.tren'):document.querySelector('.trong');return t.top-h.getBoundingClientRect().bottom});if(che<0||che>140)fail('tiêu đề ý 3 nằm sai chỗ: '+che);
+  const che=await p.evaluate(()=>{const t=document.querySelector('#ly2 h3').getBoundingClientRect(),h=innerWidth>900?document.querySelector('.tren'):document.querySelector('.trong');return t.top-h.getBoundingClientRect().bottom});if(che<0||che>140&&await p.evaluate(()=>scrollY+innerHeight<document.documentElement.scrollHeight-2))fail('tiêu đề ý 3 nằm sai chỗ: '+che);
   await p.screenshot({path:`${OUT}/${ten}-ly.png`});
   /* câu hỏi nhanh: bấm sai rồi bấm đúng */
   for(const [i,h] of (await p.$$('.hoi')).entries()){

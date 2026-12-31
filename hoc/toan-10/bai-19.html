@@ -147,6 +147,12 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 .lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
 
 .fr>span:first-child:has(sub){padding-bottom:2px}
+
+/* lớp 1 – 5: đặt tính, hình xếp cạnh nhau; lớp 1 – 2 chữ to hơn */
+.tinhdoc,.chiadoc pre{font:600 1.15rem/1.45 ui-monospace,Consolas,Menlo,monospace;margin:0}.tinhdoc{width:fit-content;margin:12px auto;text-align:left}.tinhdoc u,.chiadoc u{text-decoration:none;display:inline-block;border-bottom:1.6px solid currentColor}
+.chiadoc{display:flex;width:fit-content;margin:12px auto}.chiadoc pre+pre{border-left:1.6px solid currentColor;padding-left:10px;margin-left:10px}
+.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong{flex:1 1 130px}
+.nho-tuoi main{font-size:1.15rem}.nho-tuoi .cau{font-size:1.18rem}
 .rt{white-space:nowrap;-webkit-text-fill-color:transparent}
 .rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
 .rt>.ov::before{content:"";position:absolute;box-sizing:border-box;width:0;left:-.6em;top:calc(-1*max(1px,.065em));bottom:.04em;border-left:.8em solid currentColor;clip-path:polygon(0 65%,19% 53%,40% 82%,70% 0,100% 0,100% .06em,77% .06em,43% 100%,35% 100%,13% 61%,2.5% 68%)}
@@ -215,7 +221,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-18.html"><span>Bài trước</span>Bài 18. Phương trình quy về phương trình bậc hai</a><a href="bai-20.html"><span>Bài tiếp theo</span>Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 10</a></nav></section>
 </main></div>
-<script>const HOC={"mon":"toan","lop":10,"bai":19,"kho":["../../mon/toan.js?v=4868bd1c","../../lop/10.js?v=72b02b0f"],"hoi":[{"d":1,"g":"Hệ số của x là 3, của y là −1."},{"d":0,"g":"Cho t = 0 được điểm (2; 0). Hệ số của t là −1 và 3."},{"d":2,"g":"Đổi chỗ, đổi dấu một số: (5; −2). Thử: 2 · 5 + 5 · (−2) = 0."},{"d":1,"g":"Trung trực vuông góc với AB nên vectơ AB là vectơ pháp tuyến."}],"dang":[["k10-19-vec","k10-19-on","k10j-19-axis","ds10-19-nb-line","ds10j-19-param"],["k10-19-par","k10-19-two","k10-19-perp","k10j-19-conv","t10-19-line","t10p-19-area"],["t10j-19-alt","t10p-19-bis","h10-19-cao"]],"tenDang":["Đọc vectơ, đọc điểm từ phương trình","Viết phương trình đường thẳng","Đường cao, trung tuyến, trung trực"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k10-19-vec":["*"],"k10-19-on":["Lần lượt thay toạ độ từng điểm vào vế trái, chọn điểm cho kết quả 0.","*"],"k10j-19-axis":["*"],"k10-19-par":["*"],"k10-19-two":["*"],"k10-19-perp":["*"],"k10j-19-conv":["*"],"t10-19-line":["Tìm vectơ AB, đổi sang vectơ pháp tuyến rồi viết phương trình.","*"],"t10p-19-area":["Tìm giao điểm với hai trục, được tam giác vuông tại O.","*"],"t10j-19-alt":["*"],"t10p-19-bis":["Trung trực đi qua trung điểm và vuông góc với AB.","*"]},"rieng":true};
+<script>const HOC={"mon":"toan","lop":10,"bai":19,"kho":["../../mon/toan.js?v=0bfd78f0","../../lop/10.js?v=72b02b0f"],"hoi":[{"d":1,"g":"Hệ số của x là 3, của y là −1."},{"d":0,"g":"Cho t = 0 được điểm (2; 0). Hệ số của t là −1 và 3."},{"d":2,"g":"Đổi chỗ, đổi dấu một số: (5; −2). Thử: 2 · 5 + 5 · (−2) = 0."},{"d":1,"g":"Trung trực vuông góc với AB nên vectơ AB là vectơ pháp tuyến."}],"dang":[["k10-19-vec","k10-19-on","k10j-19-axis","ds10-19-nb-line","ds10j-19-param"],["k10-19-par","k10-19-two","k10-19-perp","k10j-19-conv","t10-19-line","t10p-19-area"],["t10j-19-alt","t10p-19-bis","h10-19-cao"]],"tenDang":["Đọc vectơ, đọc điểm từ phương trình","Viết phương trình đường thẳng","Đường cao, trung tuyến, trung trực"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"k10-19-vec":["*"],"k10-19-on":["Lần lượt thay toạ độ từng điểm vào vế trái, chọn điểm cho kết quả 0.","*"],"k10j-19-axis":["*"],"k10-19-par":["*"],"k10-19-two":["*"],"k10-19-perp":["*"],"k10j-19-conv":["*"],"t10-19-line":["Tìm vectơ AB, đổi sang vectơ pháp tuyến rồi viết phương trình.","*"],"t10p-19-area":["Tìm giao điểm với hai trục, được tam giác vuông tại O.","*"],"t10j-19-alt":["*"],"t10p-19-bis":["Trung trực đi qua trung điểm và vuông góc với AB.","*"]},"rieng":true};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
   if(!t)return NaN;
@@ -261,12 +267,16 @@ function prettyMath(h){
    '**' cũng là lời giải của ngân hàng nhưng tách thêm ở dấu chấm phẩy, cho dạng mà sol viết nhiều phép tính trên một câu (Vật lí).
    Kết quả của sol chưa làm tròn mà đề yêu cầu làm tròn thì '**' tự thêm bước làm tròn.
    '=>' là bước cuối ghi lại phương án đúng, cho dạng mà sol mới nêu công thức hay quy tắc.
+   '#' (lớp 1 – 5): lời giải của ngân hàng, mỗi câu một bước, hai phép tính nối bằng dấu chấm phẩy cũng tách; '=>?' chỉ thêm đáp án khi các bước trước chưa ghi.
    Dạng có nhiều kiểu hỏi: [[mẫu tìm trong đề hoặc sol, các bước], …], lấy mẫu đầu tiên khớp. Dùng chung cho hoc.js và tools/kiem-tra-hoc.js */
 function buocGiai(q,G){
   if(q.giai||!G)return q.giai;
   if(Array.isArray(G[0])){const s=(q.stem+' '+q.sol).replace(/<[^>]+>/g,'');G=(G.find(g=>new RegExp(g[0]).test(s))||G[G.length-1])[1]}
   const LT=()=>{const a=q.opts?String(q.opts[q.ans]).replace(/<[^>]+>/g,''):String(+(+q.ans).toFixed(4)).replace('.',',').replace('-','−'),so=x=>+x.replace(/\s|&nbsp;/g,'').replace(/[.](?=\d{3})/g,'').replace(',','.').replace('−','-'),m=a.match(/^−?\d[\d,]*/),n=(String(q.sol).replace(/<[^>]+>/g,'').match(/−?\d[\d,]*/g)||[]).map(so);
     return m&&!/≈/.test(q.sol)&&!n.includes(so(m[0]))&&n.some(x=>x!==so(m[0])&&Math.abs(x-so(m[0]))<=.51*10**-((m[0].split(',')[1]||'').length))?[`Làm tròn: ≈ ${(q.opts?String(q.opts[q.ans]):a).replace(/\.$/,'')}.`]:[]};
+  if(G.includes('#')){const tran=s=>String(s).replace(/<[^>]+>/g,' ').replace(/&nbsp;|[\s\u00a0.]/g,'').toLowerCase(),R=G.filter(b=>b!=='=>?').flatMap(b=>b!=='#'?b:String(q.sol).split(/(?<=\.) (?=[\p{Lu}<√•\d])/u).flatMap(s=>{const P=s.split(/; (?=\S)/);return P.length>1&&P.every(x=>/ = /.test(x))?P.map((x,i)=>x+(i<P.length-1?'.':'')):s}).filter(s=>!/^Đáp số:/.test(s))),a=q.opts?q.opts[q.ans]:String(q.ans).replace('.',',')+(q.unit?' '+q.unit:'');
+    const so=(tran(a).match(/^[\d,]+(?=[a-zà-ỹ²³%\/]*$)/)||[])[0],cuoi=tran(R[R.length-1]||'');if(so&&cuoi.includes('='+so+'('))return R;   /* bước cuối đã ra '… = 47 (cây)' */
+    return G.includes('=>?')&&!/<svg/.test(a)&&!tran(R.join(' ')).includes(tran(q.opts?a:String(q.ans).replace('.',',')))?[...R,`Đáp án: ${a}.`.replace(/\.\.$/,'.')]:R}
   return G.flatMap(b=>b==='=>'?`Đáp án: ${q.opts?q.opts[q.ans]:String(q.ans).replace('.',',')}.`.replace(/\.\.$/,'.'):b==='*'||b==='**'?String(q.sol).split(/(?<=\.) (?=[\p{Lu}∠<√•])/u).flatMap(s=>b==='**'?s.split(/(?<!&[a-z]+); (?=\S)/).map((x,i,L)=>(i?x.replace(/^[a-zà-ỹđ](?=[a-zà-ỹđ]+[ :])/,c=>c.toUpperCase()):x)+(i<L.length-1?'.':'')):s).map(s=>s.replace(/^• /,'').replace(/·([−-]\d+(?:,\d+)?)/g,'·($1)').replace(/ = ([−-]?\d+(?:,\d+)?) = \1(?=[.;]|, |$)/g,' = $1').replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1\u00a0')).concat(b==='**'?LT():[]):b);
 }
 function themCau(){/* Dạng câu chỉ dùng ở trang bài học Toán 10: bù những dạng SGK có mà ngân hàng chưa có câu chấm máy, và lời giải có số liệu cho vài dạng của ngân hàng.
