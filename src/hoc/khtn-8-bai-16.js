@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 16. Áp suất chất lỏng. Áp suất khí quyển */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(16,{
+  sim:'ly-apsuat',
+  moTa:'Áp suất trong lòng chất lỏng, máy nén thuỷ lực, áp suất khí quyển và ứng dụng.',
+  mucTieu:['Nêu được chất lỏng gây áp suất theo mọi hướng, càng sâu càng lớn.','Giải thích được máy nén thuỷ lực.','Nêu được ứng dụng, ảnh hưởng của áp suất khí quyển.'],
+  lyThuyet:[
+    {t:'Áp suất chất lỏng',
+     h:'<p>Chất lỏng gây áp suất <b>theo mọi phương</b> lên đáy bình, thành bình và các vật trong lòng nó. Càng sâu áp suất càng lớn. Hai điểm cùng độ sâu trong một chất lỏng đứng yên thì áp suất <b>bằng nhau</b>.</p>'+giua('$p = d*h$')+'<p>$d$ là trọng lượng riêng (N/m³), $h$ là độ sâu tính <b>từ mặt thoáng</b> (m).</p>',
+     saiHay:'Tính $h$ từ đáy bình lên. Phải đo từ mặt thoáng xuống.',
+     hoi:{q:'Áp suất do nước ($d$ = 10 000 N/m³) gây ra ở độ sâu 3 m là',o:['3 333 Pa','30 000 Pa','10 003 Pa','300 Pa'],d:1,g:'10 000 · 3.'}},
+    {t:'Chất lỏng truyền áp suất',
+     h:'<p>Áp suất tác dụng vào chất lỏng được truyền đi <b>nguyên vẹn theo mọi hướng</b>. Máy nén thuỷ lực dựa vào điều này:</p>'+giua('$[F_1|S_1] = [F_2|S_2]$')+'<p>Pit-tông lớn có diện tích gấp bao nhiêu lần thì lực gấp bấy nhiêu lần.</p>',
+     hoi:{q:'Pit-tông lớn có diện tích gấp 20 lần pit-tông nhỏ. Ấn 50 N lên pit-tông nhỏ, pit-tông lớn nâng được',o:['1 000 N','50 N','2,5 N','70 N'],d:0,g:'50 · 20.'}},
+    {t:'Áp suất khí quyển',
+     h:'<p>Không khí có trọng lượng nên gây áp suất lên mọi vật, <b>theo mọi phương</b>. Ứng dụng: ống hút, giác mút, bình xịt, tàu đệm khí. Lỗ nhỏ trên nắp bình nước để không khí vào, nước chảy ra dễ.</p><p>Thay đổi áp suất đột ngột (máy bay cất, hạ cánh) làm ù tai; nuốt nước bọt giúp cân bằng áp suất hai bên màng nhĩ.</p>',
+     hoi:{q:'Hút bớt không khí trong hộp sữa giấy thì vỏ hộp bẹp lại vì',o:['vỏ hộp bị nóng','sữa hút vỏ hộp','áp suất khí quyển bên ngoài lớn hơn bên trong','trọng lượng của vỏ hộp'],d:2,g:'Không khí bên ngoài ép vỏ hộp vào.'}},
+  ],
+  nhoNhanh:[['Áp suất chất lỏng','$p = d*h$'],['Độ sâu $h$','Tính từ mặt thoáng'],['Cùng độ sâu','Áp suất bằng nhau'],['Máy nén thuỷ lực','$[F_1|S_1] = [F_2|S_2]$'],['Áp suất khí quyển','Theo mọi phương'],['Lên cao','Áp suất khí quyển giảm']],
+  dang:[
+    {t:'Áp suất chất lỏng: hiểu và so sánh',ids:['cl','lan','day','hv','chon','hai','d1'],
+     nhan:'Hỏi so sánh áp suất ở các điểm, vì sao càng sâu càng tức ngực.',
+     cach:['Cùng chất lỏng: so độ sâu.','Cùng độ sâu: so trọng lượng riêng.'],
+     vd:{de:'Ở cùng độ sâu, áp suất trong nước hay trong dầu lớn hơn?',giai:['Nước có trọng lượng riêng lớn hơn.','Áp suất trong nước lớn hơn.']},
+     sai:'Cho rằng bình to hơn thì áp suất ở đáy lớn hơn.'},
+    {t:'Tính áp suất chất lỏng, máy nén thuỷ lực',ids:['p','h','thung','tl','tl2','qn','d2'],
+     nhan:'Cho độ sâu, trọng lượng riêng, hoặc diện tích hai pit-tông.',
+     cach:['Tính độ sâu từ mặt thoáng.','Thay vào $p = d*h$.','Máy nén: lực tỉ lệ với diện tích.'],
+     vd:{de:'Thùng cao 1,5 m đầy nước. Tính áp suất do nước tại điểm cách đáy 0,5 m.',giai:['$h$ = 1,5 − 0,5 = 1 m.','$p$ = 10 000 · 1 = 10 000 Pa.']},
+     sai:'Lấy khoảng cách tới đáy làm độ sâu.'},
+    {t:'Áp suất khí quyển và ứng dụng',ids:['kq','binh','ong','tai','xit','gm','dem1','dem2','d3'],
+     nhan:'Hỏi giải thích hiện tượng, dụng cụ dùng áp suất không khí.',
+     cach:['So áp suất không khí ở hai phía của vật.','Vật bị đẩy từ phía áp suất lớn sang phía áp suất nhỏ.'],
+     vd:{de:'Vì sao giác mút dính vào tường?',giai:['Ấn giác mút đẩy bớt không khí bên trong ra.','Áp suất khí quyển bên ngoài lớn hơn ép giác mút vào tường.']},
+     sai:'Cho rằng chân không “hút” vật. Thật ra không khí bên ngoài đẩy.'},
+  ],
+  giai:{p:'Thay vào $p = d*h$, đổi Pa ra kPa.',h:'Suy ra $h = [p|d]$.',thung:'Độ sâu tính từ mặt thoáng, không phải từ đáy.',tl:'Áp suất ở hai pit-tông bằng nhau.',tl2:'Diện tích lớn gấp bao nhiêu lần thì lực lớn gấp bấy nhiêu lần.',qn:'Áp suất tăng thêm ở hai bên phải bằng nhau.'},
+},8);

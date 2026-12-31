@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 2. Phản ứng hoá học */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(2,{
+  moTa:'Biến đổi vật lí, biến đổi hoá học, diễn biến phản ứng, dấu hiệu nhận biết, phản ứng toả nhiệt và thu nhiệt.',
+  mucTieu:['Phân biệt được biến đổi vật lí và biến đổi hoá học.','Viết được phản ứng dạng chữ, chỉ ra chất phản ứng, sản phẩm.','Phân biệt được phản ứng toả nhiệt, thu nhiệt.'],
+  lyThuyet:[
+    {t:'Biến đổi vật lí và biến đổi hoá học',
+     h:y([['Biến đổi vật lí','đổi thể, hình dạng, kích thước; <b>không có chất mới</b>. Vd: nước đá tan, hoà tan muối'],['Biến đổi hoá học','<b>có chất mới</b> tạo thành. Vd: than cháy, sắt gỉ, thức ăn ôi thiu']]),
+     saiHay:'Coi hoà tan đường vào nước là biến đổi hoá học. Cô cạn lại được đường nên đây là biến đổi vật lí.',
+     hoi:{q:'Quá trình nào là biến đổi hoá học?',o:['Nước sôi','Cồn bay hơi','Bẻ đôi viên phấn','Đốt cháy tờ giấy'],d:3,g:'Giấy cháy tạo thành tro, khí carbon dioxide và hơi nước.'}},
+    {t:'Phản ứng hoá học diễn ra thế nào?',
+     h:'<p>Phản ứng hoá học là quá trình biến đổi chất này thành chất khác.</p>'+giua('chất phản ứng → sản phẩm')+'<p>Trong phản ứng, <b>liên kết giữa các nguyên tử thay đổi</b>, còn số nguyên tử của mỗi nguyên tố giữ nguyên. Lượng chất phản ứng giảm dần, lượng sản phẩm tăng dần.</p>',
+     hoi:{q:'Trong phản ứng hoá học, thứ thay đổi là',o:['số nguyên tử mỗi nguyên tố','liên kết giữa các nguyên tử','khối lượng nguyên tử','loại nguyên tố'],d:1,g:'Nguyên tử được sắp xếp lại, không mất đi, không biến thành nguyên tử khác.'}},
+    {t:'Dấu hiệu và năng lượng của phản ứng',
+     h:'<p>Dấu hiệu có chất mới: đổi màu, có mùi, có khí thoát ra, có chất không tan, toả nhiệt hoặc phát sáng.</p>'+y([['Phản ứng toả nhiệt','nhường nhiệt cho xung quanh: than, gas, cồn cháy; phản ứng của chất dinh dưỡng trong cơ thể'],['Phản ứng thu nhiệt','nhận nhiệt: nung đá vôi, phân huỷ copper(II) hydroxide']]),
+     hoi:{q:'Phản ứng nào thu nhiệt?',o:['Nung đá vôi thành vôi sống','Đốt cháy cồn','Đốt cháy than','Đốt cháy khí gas'],d:0,g:'Phải cấp nhiệt liên tục thì đá vôi mới phân huỷ.'}},
+  ],
+  nhoNhanh:[['Biến đổi vật lí','Không có chất mới'],['Biến đổi hoá học','Có chất mới'],['Trong phản ứng','Liên kết thay đổi, số nguyên tử giữ nguyên'],['Toả nhiệt','Nhiệt truyền ra môi trường'],['Thu nhiệt','Ngừng đun thì phản ứng dừng']],
+  dang:[
+    {t:'Nhận ra phản ứng hoá học',ids:['pu','hh','kn','tn1','tt','dem','hat','tnfes'],
+     nhan:'Cho hiện tượng, hỏi có phản ứng hoá học không, dấu hiệu nào.',
+     cach:['Tự hỏi: có chất mới không?','Tìm dấu hiệu: màu, mùi, khí, chất không tan, nhiệt.','Chỉ đổi thể hoặc đổi hình dạng thì không phải.'],
+     vd:{de:'Nhỏ giấm vào vỏ trứng thấy sủi bọt. Có phản ứng hoá học không?',giai:['Bọt khí là chất mới (carbon dioxide).','Có phản ứng hoá học.']},
+     sai:'Thấy bọt khí khi nước sôi mà kết luận có phản ứng. Đó chỉ là hơi nước.'},
+    {t:'Phản ứng dạng chữ, chất phản ứng và sản phẩm',ids:['chu','sp','bc','fes','nuoc','du','hatdu'],
+     nhan:'Hỏi cách viết dạng chữ, chất nào tăng, hoặc cho tỉ lệ khối lượng, số phân tử.',
+     cach:['Viết chất phản ứng bên trái, sản phẩm bên phải.','Dùng đúng tỉ lệ đề cho.','Có lượng của cả hai chất thì xét chất nào hết trước.'],
+     vd:{de:'2 phân tử hydrogen phản ứng với 1 phân tử oxygen. Có 6 phân tử hydrogen và 5 phân tử oxygen. Còn dư gì?',giai:['6 phân tử hydrogen cần 3 phân tử oxygen.','Dư 5 − 3 = 2 phân tử oxygen.']},
+     sai:'Đổi ngược tỉ lệ khối lượng khi nhân.'},
+    {t:'Năng lượng của phản ứng',ids:['toa','ngdoc','than','nau','co','nen','nl'],
+     nhan:'Hỏi phản ứng toả hay thu nhiệt, hoặc tính nhiệt lượng khi đốt.',
+     cach:['Phản ứng cháy luôn toả nhiệt.','Nhiệt toả ra = số gam · nhiệt toả ra của 1 g.','Có hao phí thì nhân thêm phần trăm có ích.'],
+     vd:{de:'1 g cồn cháy toả 27 kJ. Đốt 10 g cồn toả bao nhiêu?',giai:['10 · 27 = 270 kJ.']},
+     sai:'Đốt than trong phòng kín để sưởi. Khí CO sinh ra rất độc.'},
+  ],
+  giai:{hh:'Đếm các quá trình có chất mới tạo thành. =>',toa:'Phản ứng cháy và phản ứng trong cơ thể đều toả nhiệt. =>',fes:'Sắt chiếm 7 phần, lưu huỳnh chiếm 4 phần.',nuoc:'Số phân tử oxygen bằng nửa số phân tử hydrogen.',du:'Tính lượng oxygen cần dùng rồi so với lượng đang có.',than:'Nhân số gam với nhiệt toả ra của 1 g.',nau:'Tính nhiệt gas toả ra rồi nhân phần nồi nước nhận được.',co:'Tính thể tích phòng, đổi ra lít rồi nhân phần trăm.',nen:'Tính phần nến đã cháy trước.',hatdu:'Đếm số phân tử mỗi chất trong hình.'},
+},8);

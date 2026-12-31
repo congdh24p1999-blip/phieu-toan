@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 44. Lực ma sát */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(44,{
+  sim:'kh-masat',
+  moTa:'Lực ma sát trượt, ma sát nghỉ; ma sát có lợi, có hại; cách tăng, giảm ma sát.',
+  mucTieu:['Phân biệt ma sát trượt và ma sát nghỉ.','Nêu được ma sát có lợi, có hại.','Chọn được cách tăng hoặc giảm ma sát.'],
+  lyThuyet:[
+    {t:'Lực ma sát',
+     h:'<p>Lực ma sát xuất hiện ở <b>chỗ hai vật tiếp xúc</b>, cản trở chuyển động.</p>'+y([['Ma sát trượt','vật <b>đang trượt</b> trên mặt vật khác'],['Ma sát nghỉ','vật bị đẩy, kéo nhưng <b>vẫn đứng yên</b>']])+'<p>Nguyên nhân: bề mặt gồ ghề, dù nhỏ, móc vào nhau. Mặt càng <b>nhám</b> thì ma sát càng lớn.</p>',
+     hoi:{q:'Đẩy tủ mà tủ không nhúc nhích. Lực giữ tủ lại là',o:['ma sát nghỉ','ma sát trượt','lực hút nam châm','lực cản không khí'],d:0,g:'Tủ vẫn đứng yên.'}},
+    {t:'Có lợi hay có hại?',
+     h:bang(['Có lợi','Có hại'],[['Đi lại không bị trượt','Mòn đế giày, lốp xe, xích xe'],['Phanh xe dừng được','Máy nóng lên, tốn năng lượng'],['Cầm nắm đồ vật, viết bảng','Kéo vật nặng tốn sức']]),
+     hoi:{q:'Trường hợp nào ma sát có hại?',o:['Phấn viết lên bảng','Đi trên sàn khô','Trục quạt bị mòn','Tay cầm cốc'],d:2,g:'Các trường hợp kia cần có ma sát.'}},
+    {t:'Tăng và giảm ma sát',
+     h:bang(['Tăng ma sát','Giảm ma sát'],[['Khía rãnh trên lốp xe, đế giày','Tra dầu mỡ'],['Rắc cát lên đường trơn','Dùng ổ bi, bánh xe'],['Xoa phấn vào tay, quấn vải nhám','Làm nhẵn bề mặt']]),
+     saiHay:'Cho rằng ma sát lúc nào cũng xấu nên phải giảm. Giảm ma sát ở má phanh thì xe không dừng được.',
+     hoi:{q:'Việc nào làm giảm ma sát?',o:['Rắc cát lên đường','Đi giày đế có gai','Xoa phấn vào tay','Tra dầu vào xích xe'],d:3,g:'Lớp dầu làm hai bề mặt trượt dễ hơn.'}},
+  ],
+  nhoNhanh:[['Ma sát trượt','Vật đang trượt'],['Ma sát nghỉ','Vật bị đẩy mà đứng yên'],['Bề mặt nhám','Ma sát lớn hơn'],['Tăng ma sát','Khía rãnh, rắc cát'],['Giảm ma sát','Tra dầu, ổ bi, bánh xe'],['Kéo đều','Số chỉ lực kế = lực ma sát']],
+  dang:[
+    {t:'Loại ma sát, lợi và hại',ids:['ms','tr','ng','loi','hai','lo','dem1','d1'],
+     nhan:'Cho tình huống, hỏi loại ma sát hoặc có lợi hay có hại.',
+     cach:['Hỏi: vật có trượt không?','Hỏi: nếu không có ma sát thì tốt hơn hay xấu đi?'],
+     vd:{de:'Quyển sách nằm yên trên mặt bàn hơi nghiêng nhờ lực nào?',giai:['Sách không trượt.','Nhờ ma sát nghỉ.']},
+     sai:'Cho rằng vật đứng yên thì không có ma sát.'},
+    {t:'Cách làm tăng, giảm ma sát',ids:['tg','gi','gay','bi','dem','dem2','d2'],
+     nhan:'Hỏi mục đích của việc làm hoặc đếm số cách làm tăng ma sát.',
+     cach:['Làm nhám, làm gồ ghề: tăng.','Làm nhẵn, bôi trơn, cho lăn: giảm.'],
+     vd:{de:'Vì sao lốp xe có rãnh?',giai:['Rãnh làm lốp bám đường.','Tăng ma sát, xe không trượt.']},
+     sai:'Xếp lắp bánh xe vào nhóm tăng ma sát.'},
+    {t:'Tính với số chỉ lực kế',ids:['tnk','tntb','lan'],
+     nhan:'Cho số chỉ lực kế trên các mặt khác nhau.',
+     cach:['Kéo đều thì số chỉ lực kế bằng lực ma sát trượt.','Hơn kém: trừ. Gấp mấy lần: chia. Trung bình: cộng rồi chia số lần.'],
+     vd:{de:'Kéo đều trên mặt bàn lực kế chỉ 2 N, trên giấy nhám 3,5 N. Ma sát hơn bao nhiêu?',giai:['3,5 − 2','= 1,5 N.']},
+     sai:'Đọc số chỉ lúc vật vừa giật, chưa chuyển động đều.'},
+  ],
+  giai:{tnk:'Kéo đều thì số chỉ lực kế bằng lực ma sát trượt.',tntb:'Cộng ba số đo rồi chia 3.',lan:'Lấy lực kéo lê chia cho lực khi dùng xe.',dem:'Chọn việc làm bề mặt nhám hơn, bám hơn. =>'},
+},6);

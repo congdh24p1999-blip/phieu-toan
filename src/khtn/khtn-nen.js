@@ -21,4 +21,6 @@ const KH_NHOM={
   [38,'Chương XI. Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền'],[41,'Chương XI. Di truyền học Mendel. Cơ sở phân tử của hiện tượng di truyền'],[44,'Chương XII. Di truyền nhiễm sắc thể'],[46,'Chương XII. Di truyền nhiễm sắc thể'],[48,'Chương XIII. Di truyền học với con người và đời sống'],[51,'Chương XIV. Tiến hoá']]};
 const khNhom=(g,l)=>KH_NHOM[g].findIndex(x=>l<=x[0])+1;
 /* Đăng kí dạng của ba phân môn: nhóm bài tính lại theo bài chính, bỏ học kì của trang riêng (mỗi trường dạy một thứ tự) */
-function khReg(kind,id,ch,lv,gen,o){const {hk,...x}=o;reg(kind,id,khNhom(o.g,o.les[0]),lv,gen,x)}
+/* bộ làm sạch chữ ở core1.js giữ số 1 của phần Hoá (1p, 1e) nếu MA_MON là 'h': ghi lại phân môn của câu đang ra */
+let MA_MON='';
+function khReg(kind,id,ch,lv,gen,o){const {hk,...x}=o;reg(kind,id,khNhom(o.g,o.les[0]),lv,(...a)=>{MA_MON=id[0];return gen(...a)},x)}

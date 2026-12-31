@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 10. Oxide */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(10,{
+  moTa:'Khái niệm, phân loại oxide, tính chất hoá học của oxide acid, oxide base và bài tập.',
+  mucTieu:['Phân loại được oxide acid, oxide base, oxide lưỡng tính, oxide trung tính.','Viết được phản ứng của oxide với acid, với base.','Làm được bài tính theo phương trình có oxide.'],
+  lyThuyet:[
+    {t:'Oxide và phân loại',
+     h:'<p>Oxide là hợp chất của <b>hai nguyên tố, trong đó có oxygen</b>.</p>'+y([['Oxide base','thường là oxide kim loại: CaO, CuO, Fe2O3'],['Oxide acid','thường là oxide phi kim: CO2, SO2, SO3, P2O5'],['Oxide lưỡng tính','Al2O3, ZnO'],['Oxide trung tính','CO, NO']]),
+     hoi:{q:'Oxide nào là oxide acid?',o:['CaO','CO','CuO','SO2'],d:3,g:'SO2 là oxide phi kim, tác dụng được với base.'}},
+    {t:'Tính chất hoá học',
+     h:'<p><b>Oxide base + acid</b> tạo muối và nước:</p>'+giua('CuO + 2HCl → CuCl2 + H2O')+'<p><b>Oxide acid + base</b> tạo muối và nước:</p>'+giua('CO2 + Ca(OH)2 → CaCO3 + H2O')+'<p>Vì thế thổi hơi thở vào nước vôi trong thấy <b>vẩn đục</b>. Oxide lưỡng tính tác dụng với cả acid và base; oxide trung tính không tác dụng với acid, base.</p>',
+     hoi:{q:'Chất làm nước vôi trong vẩn đục là',o:['O2','CO2','H2','N2'],d:1,g:'CO2 tạo CaCO3 không tan, màu trắng.'}},
+    {t:'Oxide trong đời sống',
+     h:'<ul><li>CaO là vôi sống, dùng khử chua đất, làm vật liệu.</li><li>CO rất độc, sinh ra khi đốt than thiếu không khí.</li><li>SO2 gây mưa acid, làm hư công trình bằng đá vôi. Khí thải cần xử lí bằng sữa vôi.</li></ul>',
+     saiHay:'Coi CO là oxide acid vì là oxide phi kim. CO là oxide trung tính.',
+     hoi:{q:'Khử khí SO2 trong khí thải bằng',o:['sữa vôi','nước muối','dung dịch HCl','khí CO'],d:0,g:'SO2 là oxide acid nên tác dụng với base.'}},
+  ],
+  nhoNhanh:[['Oxide','Hai nguyên tố, một là oxygen'],['Oxide base + acid','Muối + nước'],['Oxide acid + base','Muối + nước'],['Lưỡng tính','Al2O3, ZnO'],['Trung tính','CO, NO'],['Nhận biết CO2','Nước vôi trong vẩn đục']],
+  dang:[
+    {t:'Phân loại, tên gọi, ứng dụng',ids:['pl','ob','oa','ten','loai','cxl','nb','tnox','tt','mua','ptO','dem','phl','mt'],
+     nhan:'Hỏi chất nào là oxide, thuộc loại nào, tên gọi, phần trăm oxygen.',
+     cach:['Đếm số nguyên tố: đúng hai, có oxygen.','Kim loại thường cho oxide base, phi kim thường cho oxide acid.','Nhớ riêng Al2O3, ZnO, CO, NO.'],
+     vd:{de:'CaCO3 có phải oxide không?',giai:['Có ba nguyên tố Ca, C, O.','Không phải oxide, đó là muối.']},
+     sai:'Coi mọi hợp chất chứa oxygen là oxide.'},
+    {t:'Oxide base tác dụng với acid',ids:['ox','sp','fe','tim','hh','tncuo','tinh'],
+     nhan:'Cho khối lượng oxide kim loại và dung dịch acid.',
+     cach:['Viết phương trình: hoá trị của kim loại giữ nguyên trong muối.','Số mol HCl gấp 2 lần số mol nguyên tử O trong oxide.','Tính theo số mol.'],
+     vd:{de:'Hoà tan 8 g CuO cần bao nhiêu mol HCl?',giai:['n(CuO) = 8 : 80 = 0,1 mol.','CuO + 2HCl nên cần 0,2 mol HCl.']},
+     sai:'Viết sản phẩm có khí H2. Oxide với acid tạo nước, không tạo hydrogen.'},
+    {t:'Oxide acid tác dụng với base',ids:['co2','mu','mm','muas'],
+     nhan:'Dẫn CO2, SO2 vào dung dịch kiềm hoặc nước vôi trong.',
+     cach:['Kiềm dư: n(CaCO3) = n(CO2).','CO2 dư thì hoà tan bớt kết tủa: tính phần tạo ra rồi trừ phần bị tan.'],
+     vd:{de:'Dẫn 0,1 mol CO2 vào nước vôi trong dư. Tính khối lượng kết tủa.',giai:['n(CaCO3) = 0,1 mol.','m = 0,1 · 100 = 10 g.']},
+     sai:'Luôn cho n(CaCO3) = n(CO2) kể cả khi CO2 dư.'},
+  ],
+  giai:{ox:'Đổi khối lượng oxide ra mol.',pl:'Chọn hợp chất chỉ có hai nguyên tố, trong đó có oxygen. =>',ob:'Chọn oxide của kim loại. =>',oa:'Chọn oxide của phi kim, bỏ CO và NO. =>',ptO:'Lấy khối lượng oxygen trong 1 mol chia khối lượng mol.',co2:'Ca(OH)2 dư nên số mol kết tủa bằng số mol CO2.',fe:'1 mol Fe2O3 cần 6 mol HCl.',tim:'Công thức oxide là RO.',mu:'1 mol CO2 cần 2 mol NaOH để tạo Na2CO3.',hh:'Lập hai phương trình: theo khối lượng và theo số mol HCl.',mm:'Tính lượng kết tủa tạo ra rồi trừ phần bị hoà tan.',muas:'Lập tỉ lệ khối lượng hai chất theo phương trình.'},
+},8);

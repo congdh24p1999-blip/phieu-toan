@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 7, Bài 6. Giới thiệu về liên kết hoá học */
+const {bai,y,bang,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(6,{
+  sim:'hoa-ion',
+  moTa:'Vì sao các nguyên tử liên kết với nhau: liên kết ion do nhường, nhận electron và liên kết cộng hoá trị do dùng chung electron.',
+  mucTieu:['Giải thích được sự tạo thành ion.','Phân biệt liên kết ion và liên kết cộng hoá trị.','So sánh tính chất của chất ion và chất cộng hoá trị.'],
+  lyThuyet:[
+    {t:'Khí hiếm và quy tắc bền',
+     h:'<p>Nguyên tử khí hiếm có lớp electron ngoài cùng bền vững: He có 2, các khí hiếm khác có <b>8 electron</b>. Nguyên tử khác liên kết với nhau để có lớp ngoài cùng giống khí hiếm.</p>'+y([['Kim loại (1, 2, 3 electron ngoài cùng)','dễ <b>nhường</b> electron'],['Phi kim (5, 6, 7 electron ngoài cùng)','dễ <b>nhận</b> hoặc góp chung electron']]),
+     hoi:{q:'Nguyên tử có 7 electron lớp ngoài cùng thường',o:['nhường 7 electron','nhường 1 electron','không tham gia liên kết','nhận thêm 1 electron'],d:3,g:'Nhận 1 thì vừa đủ 8.'}},
+    {t:'Liên kết ion',
+     h:'<p>Nguyên tử nhường electron thành <b>ion dương</b>, nhận electron thành <b>ion âm</b>. Hai ion trái dấu hút nhau tạo liên kết ion.</p>'+giua('Na (2, 8, 1) nhường 1 e thành Na^+ ; Cl (2, 8, 7) nhận 1 e thành Cl^−')+'<p>Thường gặp giữa <b>kim loại và phi kim</b>: NaCl, MgO, CaCl2.</p>',
+     saiHay:'Nguyên tử mất electron thì thành ion âm. Electron mang điện âm, mất đi thì phần còn lại dương.',
+     hoi:{q:'Mg có 12 electron, nhường 2 electron. Ion tạo thành là',o:['Mg^2+','Mg^2−','Mg^+','Mg^12+'],d:0,g:'Mất 2 điện tích âm nên mang điện 2+.'}},
+    {t:'Liên kết cộng hoá trị và tính chất',
+     h:'<p>Các nguyên tử <b>phi kim</b> góp electron tạo thành cặp electron <b>dùng chung</b>.</p>'+y([['H2, Cl2, F2','1 cặp dùng chung'],['O2','2 cặp'],['N2','3 cặp'],['H2O','2 cặp (mỗi H góp chung 1 cặp với O)'],['CO2','4 cặp']])+bang(['','Chất ion','Chất cộng hoá trị'],[['Trạng thái','rắn','rắn, lỏng hoặc khí'],['Nhiệt độ nóng chảy, sôi','cao','thường thấp'],['Tan trong nước','dung dịch dẫn điện','thường không dẫn điện']]),
+     hoi:{q:'Chất nào có liên kết cộng hoá trị?',o:['NaCl','MgO','H2O','CaCl2'],d:2,g:'H và O đều là phi kim.'}},
+  ],
+  nhoNhanh:[['Bền như khí hiếm','8 electron ngoài cùng (He: 2)'],['Nhường electron','Ion dương'],['Nhận electron','Ion âm'],['Kim loại + phi kim','Liên kết ion'],['Phi kim + phi kim','Liên kết cộng hoá trị'],['Dung dịch dẫn điện','Chất ion tan trong nước']],
+  dang:[
+    {t:'Loại liên kết và tính chất của chất',ids:['lk','ion','cht','nb','tt','dem','ssanh'],
+     nhan:'Cho công thức chất, hỏi loại liên kết, trạng thái, tính dẫn điện.',
+     cach:['Có kim loại điển hình đi với phi kim: chất ion.','Toàn phi kim: chất cộng hoá trị.','Dung dịch chất ion dẫn điện.'],
+     vd:{de:'K2O và SO2, chất nào là chất ion?',giai:['K là kim loại, O là phi kim nên K2O là chất ion.','S và O đều là phi kim nên SO2 là chất cộng hoá trị.']},
+     sai:'Thấy hai nguyên tố khác nhau là cho rằng liên kết ion.'},
+    {t:'Sự tạo thành ion',ids:['tao','kyion','giong','hinhk','eion','nhuong','htion','tyle','nacl'],
+     nhan:'Cho số hiệu nguyên tử, hỏi số electron nhường, nhận, ion tạo thành, số hạt trong ion.',
+     cach:['Xếp electron vào các lớp.','Kim loại nhường hết lớp ngoài, phi kim nhận cho đủ 8.','Số electron của ion = Z trừ số nhường hoặc cộng số nhận.'],
+     vd:{de:'Ion S^2− có bao nhiêu electron? Biết S có Z = 16.',giai:['S nhận 2 electron.','16 + 2 = 18 electron.']},
+     sai:'Thay đổi số proton khi tạo ion. Chỉ số electron thay đổi.'},
+    {t:'Cặp electron dùng chung',ids:['chung','cap','nuoc'],
+     nhan:'Hỏi số cặp electron dùng chung trong một phân tử.',
+     cach:['Phi kim cần thêm bao nhiêu electron để đủ 8 thì góp bấy nhiêu.','H cần thêm 1 electron.','Mỗi cặp gồm hai electron.'],
+     vd:{de:'Trong phân tử CH4 có mấy cặp electron dùng chung?',giai:['C cần thêm 4 electron, mỗi H cần 1.','C góp chung với 4 nguyên tử H: 4 cặp.']},
+     sai:'Đếm số electron dùng chung thay vì số cặp.'},
+  ],
+  giai:{ion:'Tìm chất gồm kim loại điển hình và phi kim. =>',cht:'Tìm chất chỉ gồm các phi kim. =>',eion:'Ion âm thì cộng số electron nhận, ion dương thì trừ số electron nhường.',cap:'Xem mỗi nguyên tử còn thiếu bao nhiêu electron.',nhuong:'Tính số electron một nguyên tử kim loại nhường rồi nhân với số nguyên tử kim loại.',htion:'Số proton, neutron giữ nguyên, chỉ đổi số electron.',tyle:'Tổng số electron nhường phải bằng tổng số electron nhận.'},
+},7);

@@ -1,0 +1,8 @@
+moPhong({a:2,x:3,dap:[[5,3],[5,5],[5,9],[10,2]],oa:v=>v+'x',ox:v=>simSo(v)+' cm',
+  ve(G,d){const f=25/G,ao=d<f-1e-9,vc=gan(d,f),m=vc?99:f/(f-d),X=175,Y=118,z=Math.min(5.2,Math.max(1,Math.abs(m)));
+    let s=`<g style="opacity:.8">${lC(40,Y+8,'a','ink','middle',';font-size:22px')}${lC(310,Y+8,'a','ink','middle',';font-size:22px')}</g><circle cx="${X}" cy="${Y}" r="88" style="fill:var(--surface);stroke:var(--accent);stroke-width:7"/>`;
+    s+=`<g transform="translate(${X} ${Y+(ao||vc?8*z*.9:-8*z*.9)}) ${ao||vc?'':'rotate(180)'}" style="opacity:${ao?1:vc?.75:.28}"><text class="n" text-anchor="middle" style="font-size:${(22*z).toFixed(0)}px;stroke-width:0">a</text></g>`;
+    const k=16,x0=60;s+=lT(30,268,330,268,'t')+lM(x0,268,26,90,'pen')+lC(x0,290,'vật','pen')+lT(x0+d*k,226,x0+d*k,310,'c')+lC(x0+d*k,222,'kính','accent');if(x0+f*k<336)s+=lT(x0+f*k,256,x0+f*k,280,'l','style="stroke:var(--ok);stroke-width:3"')+lC(x0+f*k,302,'f','ok');
+    return{svg:s+lD(344,`Tiêu cự: 25 : ${G} ${xx(f)} ${simSo(f)} cm`,'ok',16)+lD(370,`Vật cách kính ${simSo(d)} cm`,'ink',16)+lD(396,ao?`Ảnh ảo lớn gấp ${xx(m)==='='?'':'khoảng '}${simSo(m)} lần vật`:vc?'Vật ở tiêu điểm: mắt nhìn đỡ mỏi nhất':'Vật ở ngoài khoảng tiêu cự','accent',16),
+      chu:ao?'Vật nằm trong khoảng tiêu cự: thấy ảnh <b>cùng chiều, lớn hơn vật</b>. Kính càng xa vật, ảnh càng to.':vc?'Ảnh ở rất xa, mắt nhìn không phải điều tiết. Số bội giác đúng bằng số ghi trên kính.':'Kính đã ra quá xa: không còn ảnh ảo cùng chiều, hình nhìn qua kính <b>ngược và nhoè</b>.'}},
+  tt:[['Dùng kính 5x, giữ vật trong khoảng tiêu cự.',(G,d)=>G===5&&d<5],['Với kính 5x, đặt vật đúng tiêu điểm.',(G,d)=>G===5&&d===5],['Đưa kính 5x ra quá xa vật.',(G,d)=>G===5&&d>5],['Dùng kính có tiêu cự ngắn nhất.',G=>G===10]]});

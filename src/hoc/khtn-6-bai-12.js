@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 12. Một số vật liệu */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(12,{
+  moTa:'Tính chất, công dụng của kim loại, nhựa, gỗ, cao su, thuỷ tinh, gốm; vật liệu tái chế và nguyên tắc 3R.',
+  mucTieu:['Nêu được tính chất và ứng dụng của vài vật liệu.','Chọn được vật liệu phù hợp với công dụng.','Biết phân loại rác và áp dụng 3R.'],
+  lyThuyet:[
+    {t:'Vật liệu và tính chất',
+     h:'<p>Vật liệu là chất hoặc hỗn hợp chất dùng để làm ra đồ dùng.</p>'+bang(['Vật liệu','Tính chất chính','Dùng làm'],[['Kim loại','dẫn điện, dẫn nhiệt tốt, bền','dây điện, nồi'],['Nhựa','nhẹ, cách điện, dễ tạo hình','vỏ dây điện, xô, chậu'],['Cao su','đàn hồi, không thấm nước','lốp xe'],['Gỗ','bền, dẫn nhiệt kém','bàn ghế, cán dao'],['Thuỷ tinh','trong suốt, dễ vỡ','cốc, cửa kính'],['Gốm, sứ','cứng, giòn, cách điện','bát đĩa']]),
+     hoi:{q:'Quai nồi thường làm bằng nhựa hoặc gỗ vì chúng',o:['dẫn điện tốt','trong suốt','đàn hồi','dẫn nhiệt kém'],d:3,g:'Dẫn nhiệt kém nên cầm không bị bỏng.'}},
+    {t:'Vật liệu tự nhiên và nhân tạo',
+     h:y([['Có sẵn trong tự nhiên','đá, đất, cát, gỗ'],['Do con người chế tạo','nhựa, thuỷ tinh, gốm, thép, xi măng']])+'<p>Để thử một vật có dẫn điện không: kẹp vật vào mạch gồm pin, bóng đèn, dây dẫn. Đèn sáng thì vật dẫn điện.</p>',
+     hoi:{q:'Vật liệu nào do con người chế tạo?',o:['Đá','Thuỷ tinh','Gỗ','Cát'],d:1,g:'Thuỷ tinh được nấu từ cát và một số chất khác.'}},
+    {t:'3R: giảm thiểu, tái sử dụng, tái chế',
+     h:y([['Giảm thiểu (Reduce)','mang túi vải thay túi nylon'],['Tái sử dụng (Reuse)','dùng lại chai lọ để trồng cây'],['Tái chế (Recycle)','nấu lại vỏ lon thành nhôm mới']])+'<p>Pin hỏng chứa chất độc nên phải <b>thu gom riêng</b>. Rác nhựa hàng trăm năm mới phân huỷ hết.</p>',
+     saiHay:'Nhầm tái sử dụng với tái chế. Dùng lại nguyên đồ vật là tái sử dụng; làm thành sản phẩm mới là tái chế.',
+     hoi:{q:'Thu gom giấy vụn để làm giấy mới là',o:['tái chế','giảm thiểu','tái sử dụng','đốt rác'],d:0,g:'Giấy vụn trở thành sản phẩm mới.'}},
+  ],
+  nhoNhanh:[['Kim loại','Dẫn điện, dẫn nhiệt tốt'],['Nhựa','Nhẹ, cách điện'],['Cao su','Đàn hồi'],['Thuỷ tinh','Trong suốt, dễ vỡ'],['3R','Giảm thiểu, tái sử dụng, tái chế'],['Pin hỏng','Thu gom riêng']],
+  dang:[
+    {t:'Tính chất và lựa chọn vật liệu',ids:['vl','dan','nh','nhan','chon','tnd','dem','noi'],
+     nhan:'Cho đồ vật, hỏi vật liệu, tính chất dẫn điện, dẫn nhiệt.',
+     cach:['Xác định đồ vật làm bằng vật liệu gì.','Kim loại dẫn điện, dẫn nhiệt tốt; các vật liệu còn lại thì kém.'],
+     vd:{de:'Lõi dây điện và vỏ dây điện làm bằng gì?',giai:['Lõi cần dẫn điện: đồng hoặc nhôm.','Vỏ cần cách điện: nhựa.']},
+     sai:'Cho rằng thuỷ tinh dẫn điện vì nó cứng như kim loại.'},
+    {t:'Bảo quản, thu gom, tái chế',ids:['rac','bvm','demr','rac3'],
+     nhan:'Hỏi cách chống gỉ, phân loại rác, nguyên tắc 3R.',
+     cach:['Chống gỉ: giữ khô, sơn, bôi dầu mỡ.','Đối chiếu việc làm với ba chữ R.'],
+     vd:{de:'Dùng hộp bánh cũ đựng kim chỉ là chữ R nào?',giai:['Hộp được dùng lại nguyên vẹn.','Đó là tái sử dụng.']},
+     sai:'Vứt pin chung với rác nhà bếp.'},
+    {t:'Bài tính về rác thải và tái chế',ids:['giay','lon','tui'],
+     nhan:'Cho lượng một đơn vị và số đơn vị, hỏi tổng.',
+     cach:['Nhân lần lượt các số.','Đổi gam ra kilôgam, tấn ở bước cuối.'],
+     vd:{de:'500 vỏ lon, mỗi vỏ 14 g, thu lại 90%. Được bao nhiêu kg nhôm?',giai:['500 · 14 = 7 000 g = 7 kg.','7 · 90 : 100 = 6,3 kg.']},
+     sai:'Đổi 300 000 g thành 3 000 kg. Đúng là 300 kg = 0,3 tấn.'},
+  ],
+  giai:{dan:'Tìm đồ vật làm bằng kim loại. =>',nh:'Kim loại dẫn nhiệt tốt. =>',nhan:'Bỏ các vật liệu có sẵn trong tự nhiên. =>',giay:'Nhân số cây ứng với 1 tấn giấy với số tấn.',lon:'Tính tổng khối lượng vỏ lon, đổi ra kg rồi lấy phần trăm.',tui:'Nhân số hộ, số túi, khối lượng một túi và số ngày rồi đổi ra tấn.'},
+},6);

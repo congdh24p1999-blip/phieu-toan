@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 2. Động năng. Thế năng */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(2,{
+  moTa:'Động năng, thế năng trọng trường, công thức tính và cách so sánh động năng, thế năng của hai vật.',
+  mucTieu:['Viết và dùng được công thức động năng, thế năng trọng trường.','Biết động năng, thế năng phụ thuộc vào những đại lượng nào.','Đổi đúng đơn vị khối lượng, tốc độ trước khi tính.'],
+  lyThuyet:[
+    {t:'Động năng',
+     h:'<p>Động năng là năng lượng vật có do <b>chuyển động</b>:</p>'+giua('$W_đ = [1|2]*m*v^2$')+'<p>$m$ đo bằng kg, $v$ đo bằng m/s, $W_đ$ đo bằng jun (J).</p><p>Động năng tỉ lệ với <b>bình phương</b> tốc độ: tốc độ tăng 2 lần thì động năng tăng 4 lần.</p>',
+     saiHay:'Thay tốc độ tính bằng km/h vào công thức. Phải đổi: 36 km/h = 10 m/s.',
+     hoi:{q:'Tốc độ của xe tăng 3 lần thì động năng tăng',o:['3 lần','6 lần','1,5 lần','9 lần'],d:3,g:'Động năng tỉ lệ với $v^2$: $3^2 = 9$.'}},
+    {t:'Thế năng trọng trường',
+     h:'<p>Vật ở độ cao $h$ so với gốc thế năng có thế năng trọng trường:</p>'+giua('$W_t = P*h$, với $P = 10*m$')+'<p>$P$ là trọng lượng (N), $h$ là độ cao (m). Độ cao tính từ <b>gốc thế năng</b>, thường chọn ở mặt đất. Vật càng nặng, càng ở cao thì thế năng càng lớn.</p>',
+     saiHay:'Lấy khối lượng nhân độ cao. Phải đổi khối lượng ra trọng lượng $P = 10*m$ trước.',
+     hoi:{q:'Vật nặng 20 N ở độ cao 3 m so với mặt đất có thế năng',o:['60 J','600 J','6,7 J','23 J'],d:0,g:'$W_t$ = 20 · 3 = 60 J.'}},
+    {t:'Một số trường hợp thường gặp',
+     h:'<ul><li>Máy bay đang bay có cả động năng và thế năng.</li><li>Dây cung kéo căng, lò xo bị nén có <b>thế năng đàn hồi</b> vì bị biến dạng.</li><li>Nước trong hồ thuỷ điện có thế năng; hồ càng cao so với máy phát điện thì thế năng càng lớn.</li></ul>',
+     hoi:{q:'Vật nào chỉ có thế năng, không có động năng so với mặt đất?',o:['Ô tô đang chạy','Quả bóng đang bay','Lọ hoa đặt yên trên bàn','Con chim đang bay'],d:2,g:'Lọ hoa đứng yên và ở trên cao so với mặt đất.'}},
+  ],
+  nhoNhanh:[['Động năng','$W_đ = [1|2]*m*v^2$'],['Thế năng','$W_t = P*h$'],['Trọng lượng','$P = 10*m$'],['Đổi tốc độ','km/h chia 3,6 ra m/s'],['Tốc độ gấp $n$ lần','Động năng gấp $n^2$ lần']],
+  dang:[
+    {t:'Nhận biết, so sánh động năng, thế năng',ids:['dn','theng','ct','ctt','dv','dan','thuydien','bua','cahai','ld','ss','thess'],
+     nhan:'Hỏi công thức, đơn vị, hoặc cho hai vật rồi hỏi vật nào có năng lượng lớn hơn, gấp mấy lần.',
+     cach:['Vật chuyển động: có động năng. Vật ở trên cao: có thế năng trọng trường. Vật bị biến dạng: có thế năng đàn hồi.','Khối lượng gấp $n$ lần: cả hai gấp $n$ lần.','Tốc độ gấp $n$ lần: động năng gấp $n^2$ lần.'],
+     vd:{de:'Ô tô giảm tốc độ từ 60 km/h xuống 30 km/h. Động năng thay đổi thế nào?',giai:['Tốc độ giảm 2 lần.','Động năng giảm $2^2$ = 4 lần.']},
+     sai:'Tốc độ tăng 2 lần thì nói động năng tăng 2 lần.'},
+    {t:'Bài toán động năng',ids:['d','bong','xe','v','m','d1'],
+     nhan:'Cho hai trong ba đại lượng $m$, $v$, $W_đ$, hỏi đại lượng còn lại.',
+     cach:['Đổi gam ra kg, km/h ra m/s.','Tính $W_đ = [1|2]*m*v^2$.','Tìm khối lượng: $m = 2*W_đ : v^2$. Tìm tốc độ: $v^2 = 2*W_đ : m$ rồi khai căn.'],
+     vd:{de:'Xe máy 120 kg chạy 36 km/h. Tính động năng.',giai:['36 km/h = 10 m/s.','$W_đ$ = 0,5 · 120 · 10² = 6 000 J = 6 kJ.']},
+     sai:'Quên bình phương tốc độ hoặc quên nhân 1/2.'},
+    {t:'Bài toán thế năng',ids:['t','tm','h','tang','bang','d2'],
+     nhan:'Có độ cao và khối lượng hoặc trọng lượng của vật.',
+     cach:['Xác định gốc thế năng, tính độ cao kể từ gốc đó.','Khối lượng thì đổi ra $P = 10*m$.','Tính $W_t = P*h$ hoặc suy ra $h = W_t : P$.'],
+     vd:{de:'Sân thượng cao 12 m. Người trên sân thượng nâng vật 3 kg lên cao 1 m so với sân. Tính thế năng của vật so với mặt đất.',giai:['Độ cao so với mặt đất: 12 + 1 = 13 m.','$P$ = 10 · 3 = 30 N.','$W_t$ = 30 · 13 = 390 J.']},
+     sai:'Chỉ lấy độ cao so với sàn trong khi gốc thế năng ở mặt đất.'},
+  ],
+  giai:{d:'Thay thẳng vào công thức $W_đ = [1|2]*m*v^2$.',bong:'Đổi gam ra kilôgam trước.',xe:'Đổi km/h ra m/s: chia cho 3,6.',v:'Từ công thức động năng rút ra $v^2$.',m:'Từ công thức động năng rút ra $m$.',t:'Đã có trọng lượng nên nhân thẳng với độ cao.',tm:'Đổi khối lượng ra trọng lượng.',h:'Tính trọng lượng rồi lấy thế năng chia trọng lượng.',tang:'Gốc ở mặt đất nên cộng cả chiều cao của sân thượng.',bang:'Cho động năng bằng thế năng, khối lượng rút gọn được.'},
+},9);

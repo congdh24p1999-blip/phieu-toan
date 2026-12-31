@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 7, Bài 2. Nguyên tử */
+const {bai,y,bang,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(2,{
+  sim:'kh-bohr',
+  moTa:'Cấu tạo nguyên tử theo mô hình Bo, khối lượng nguyên tử theo đơn vị amu và cách tính số hạt.',
+  mucTieu:['Nêu được các hạt proton, neutron, electron và vị trí của chúng.','Xếp được electron vào các lớp với 18 nguyên tố đầu.','Tính được khối lượng nguyên tử và số hạt.'],
+  lyThuyet:[
+    {t:'Nguyên tử gồm những gì?',
+     h:'<p>Nguyên tử là hạt vô cùng nhỏ, <b>không mang điện</b>, gồm hạt nhân ở giữa và vỏ electron bao quanh.</p>'+bang(['Hạt','Ở đâu','Điện tích','Khối lượng'],[['proton (p)','hạt nhân','+1','1 amu'],['neutron (n)','hạt nhân','0','1 amu'],['electron (e)','vỏ','−1','rất nhỏ, bỏ qua']])+'<p>Vì trung hoà về điện nên <b>số proton = số electron</b>.</p>',
+     hoi:{q:'Hạt nhân có 11 proton và 12 neutron. Vỏ nguyên tử có bao nhiêu electron?',o:['12','23','11','1'],d:2,g:'Số electron luôn bằng số proton.'}},
+    {t:'Các lớp electron',
+     h:'<p>Electron xếp thành từng lớp từ trong ra ngoài. Lớp trong đầy rồi mới đến lớp ngoài:</p>'+y([['Lớp 1','tối đa 2 electron'],['Lớp 2','tối đa 8 electron'],['Lớp 3','8 electron (với 18 nguyên tố đầu)']])+'<p>Ví dụ sodium có 11 electron: 2, 8, 1. Lớp ngoài cùng có 1 electron.</p>',
+     saiHay:'Xếp 11 electron thành 8, 3. Lớp thứ nhất chỉ chứa được 2.',
+     hoi:{q:'Nguyên tử có 7 electron. Các lớp lần lượt có',o:['2, 5','7','5, 2','2, 4, 1'],d:0,g:'Lớp 1 nhận 2, còn 5 vào lớp 2.'}},
+    {t:'Khối lượng nguyên tử',
+     h:giua('Khối lượng nguyên tử (amu) ≈ số proton + số neutron')+'<p>Khối lượng tập trung gần hết ở hạt nhân. Hạt nhân lại rất nhỏ so với cả nguyên tử, nên phần lớn nguyên tử là khoảng trống.</p>',
+     hoi:{q:'Nguyên tử nhôm có 13 proton, 14 neutron. Khối lượng khoảng',o:['13 amu','14 amu','40 amu','27 amu'],d:3,g:'13 + 14 = 27.'}},
+  ],
+  nhoNhanh:[['Hạt nhân','Proton và neutron'],['Vỏ','Electron, chuyển động quanh hạt nhân'],['Trung hoà','Số p = số e'],['Các lớp','2, 8, 8'],['Khối lượng','Số p + số n (amu)'],['Tổng số hạt','2p + n']],
+  dang:[
+    {t:'Cấu tạo nguyên tử',ids:['nt','hat','mh','kl','bang','dem','mhn','alcu'],
+     nhan:'Hỏi loại hạt, vị trí, điện tích, khối lượng, nội dung mô hình nguyên tử.',
+     cach:['Nhớ bảng ba loại hạt.','Số p = số e; số n thì không bắt buộc bằng số p.'],
+     vd:{de:'Hạt nhân có 6 proton. Điện tích của vỏ electron là bao nhiêu?',giai:['Số electron bằng 6.','Mỗi electron mang −1 nên vỏ mang điện −6.']},
+     sai:'Cho rằng số neutron luôn bằng số proton.'},
+    {t:'Lớp electron',ids:['hinh','xep','soe','ngc','solop','c6'],
+     nhan:'Hỏi số lớp, số electron ở từng lớp hoặc cho hình vẽ mô hình nguyên tử.',
+     cach:['Lớp 1 nhận 2 electron.','Lớp 2 nhận đến 8 electron.','Phần còn lại vào lớp 3.'],
+     vd:{de:'Nguyên tử có 16 electron. Lớp ngoài cùng có mấy electron?',giai:['Xếp: 2, 8, 6.','Lớp ngoài cùng có 6 electron.']},
+     sai:'Đếm cả hạt nhân là một lớp.'},
+    {t:'Tính khối lượng và số hạt',ids:['klnt','sonx','tongh','tongp','nhan','sslan'],
+     nhan:'Cho số p, số n, khối lượng hoặc tổng số hạt, hỏi đại lượng còn lại.',
+     cach:['Khối lượng (amu) = p + n.','Tổng số hạt = 2p + n vì e = p.','Hạt mang điện là p và e: 2p.','Lập hai phương trình rồi giải.'],
+     vd:{de:'Nguyên tử có tổng 40 hạt, số hạt mang điện hơn số hạt không mang điện 12. Tìm số proton.',giai:['2p + n = 40 và 2p − n = 12.','Cộng lại: 4p = 52, p = 13.']},
+     sai:'Tính tổng số hạt mà chỉ cộng p và n, quên electron.'},
+  ],
+  giai:{klnt:'Cộng số proton với số neutron.',soe:'Nguyên tử trung hoà về điện.',ngc:'Xếp electron theo thứ tự 2, 8, 8.',solop:'Xếp electron theo thứ tự 2, 8, 8 rồi đếm số lớp.',sonx:'Khối lượng (amu) bằng tổng số proton và neutron.',tongh:'Số electron bằng số proton.',tongp:'Hạt mang điện gồm proton và electron, bằng 2p.',nhan:'Lấy tổng số hạt trừ số hạt trong hạt nhân thì còn số electron.',sslan:'Lấy khối lượng nguyên tử nặng chia khối lượng nguyên tử nhẹ.'},
+},7);

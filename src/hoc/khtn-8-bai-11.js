@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 11. Muối */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(11,{
+  moTa:'Khái niệm, tên gọi, tính tan, tính chất hoá học, điều chế muối và bài tập.',
+  mucTieu:['Gọi được tên muối, tra được muối tan hay không tan.','Viết được bốn loại phản ứng của muối.','Xét được phản ứng trao đổi có xảy ra không.'],
+  lyThuyet:[
+    {t:'Muối, tên gọi và tính tan',
+     h:'<p>Muối là hợp chất được tạo thành khi thay ion H+ của acid bằng <b>ion kim loại hoặc ion ammonium (NH4+)</b>. Tên muối: tên kim loại (hoá trị) + tên gốc acid. Vd FeCl3 là iron(III) chloride.</p>'+y([['Luôn tan','muối của Na, K, NH4; muối nitrate'],['Sulfate','tan, trừ BaSO4, PbSO4'],['Chloride','tan, trừ AgCl'],['Carbonate','không tan, trừ của Na, K, NH4']]),
+     hoi:{q:'Muối nào không tan trong nước?',o:['NaNO3','BaSO4','KCl','CuSO4'],d:1,g:'BaSO4 là chất rắn trắng không tan.'}},
+    {t:'Tính chất hoá học',
+     h:y([['Muối + kim loại','Fe + CuSO4 → FeSO4 + Cu (kim loại mạnh đẩy kim loại yếu)'],['Muối + acid','CaCO3 + 2HCl → CaCl2 + CO2 + H2O'],['Muối + base','CuSO4 + 2NaOH → Cu(OH)2 + Na2SO4'],['Muối + muối','BaCl2 + Na2SO4 → BaSO4 + 2NaCl']])+'<p>Ba loại sau là phản ứng trao đổi, chỉ xảy ra khi có <b>chất không tan hoặc chất khí</b> tạo thành.</p>',
+     saiHay:'Viết NaCl + KNO3 có phản ứng. Mọi sản phẩm đều tan nên không xảy ra.',
+     hoi:{q:'Cặp chất nào phản ứng trong dung dịch?',o:['NaCl và KNO3','Na2SO4 và KCl','AgNO3 và NaCl','NaNO3 và KCl'],d:2,g:'Tạo AgCl không tan, màu trắng.'}},
+    {t:'Điều chế muối',
+     h:'<ul><li>Acid + base, oxide base, kim loại hoặc muối.</li><li>Oxide acid + dung dịch base.</li><li>Muối + muối.</li></ul>'+giua('CuO + H2SO4 → CuSO4 + H2O')+'<p>Muối ăn được làm bằng cách cho nước biển bay hơi.</p>',
+     hoi:{q:'Có thể điều chế CuSO4 bằng cách cho H2SO4 loãng tác dụng với',o:['CuO','Cu','CuCl2','Ag'],d:0,g:'Cu không tác dụng với acid loãng, nhưng CuO thì có.'}},
+  ],
+  nhoNhanh:[['Luôn tan','Muối Na, K, NH4, nitrate'],['Kết tủa trắng hay gặp','AgCl, BaSO4, CaCO3'],['Phản ứng trao đổi','Phải có chất không tan hoặc khí'],['Kim loại + muối','Mạnh đẩy yếu'],['Carbonate + acid','Có khí CO2'],['Nhận biết sulfate','Dùng BaCl2']],
+  dang:[
+    {t:'Nhận biết muối, tên gọi, tính tan',ids:['mu','pl','tan','ten','gocm','ptn','bien','dem','hc'],
+     nhan:'Hỏi chất nào là muối, tan hay không, đọc tên.',
+     cach:['Muối gồm ion kim loại (hoặc NH4+) và gốc acid.','Tra tính tan theo gốc acid.'],
+     vd:{de:'Gọi tên Al2(SO4)3.',giai:['Aluminium và gốc sulfate: aluminium sulfate.']},
+     sai:'Quên ghi hoá trị của sắt, đồng: FeCl2 và FeCl3 là hai muối khác nhau.'},
+    {t:'Phản ứng của muối',ids:['sp','loai','kxr','chuoi','nb','tnmu','dc','na2co3','qh'],
+     nhan:'Hỏi có phản ứng không, sản phẩm, cách nhận biết, chuỗi biến hoá.',
+     cach:['Đổi chỗ hai gốc để có sản phẩm.','Có chất không tan hoặc khí thì phản ứng xảy ra.','Với kim loại: so độ hoạt động.'],
+     vd:{de:'Phân biệt dung dịch Na2SO4 và NaCl.',giai:['Nhỏ BaCl2 vào từng dung dịch.','Có kết tủa trắng là Na2SO4.']},
+     sai:'Kết luận có phản ứng chỉ vì viết được sản phẩm.'},
+    {t:'Tính theo phản ứng của muối',ids:['kt','khi','cu','tang','vdd','hhm','du','dinh'],
+     nhan:'Cho lượng muối, hỏi kết tủa, khí, khối lượng kim loại bám vào.',
+     cach:['Viết phương trình, đổi ra mol.','Thanh kim loại tăng khối lượng = khối lượng kim loại bám vào − khối lượng tan ra.','Có hai chất thì xét chất hết.'],
+     vd:{de:'Cho 5,6 g Fe tác dụng hết với CuSO4. Tính khối lượng Cu.',giai:['n(Fe) = 0,1 mol = n(Cu).','m = 0,1 · 64 = 6,4 g.']},
+     sai:'Lấy độ tăng khối lượng làm khối lượng đồng bám vào.'},
+  ],
+  giai:{pl:'Tìm chất có ion kim loại hoặc ammonium liên kết với gốc acid. =>',tan:'Bỏ các muối không tan như AgCl, BaSO4, CaCO3. =>',kt:'Đổi thể tích ra lít, tính số mol muối rồi suy ra số mol chất không tan.',khi:'1 mol muối carbonate cho 1 mol CO2.',cu:'1 mol Fe đẩy ra 1 mol Cu.',tang:'Xét 1 mol kim loại tan ra thì khối lượng thanh tăng bao nhiêu.',ptn:'Lấy khối lượng nguyên tố trong 1 mol chia khối lượng mol.',vdd:'Đọc hệ số để biết tỉ lệ số mol hai chất.',hhm:'Chỉ có CaCO3 tạo khí.',du:'So số mol hai chất để biết chất nào hết. =>'},
+},8);

@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 53. Mặt Trăng */
+const {bai,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(53,{
+  sim:'kh-trang',
+  moTa:'Mặt Trăng phản chiếu ánh sáng mặt trời, vì sao hình dạng nhìn thấy thay đổi và thứ tự các pha.',
+  mucTieu:['Giải thích được vì sao ta thấy Mặt Trăng có nhiều hình dạng.','Nhận ra và xếp thứ tự các pha.','Tính được khoảng thời gian giữa các pha.'],
+  lyThuyet:[
+    {t:'Mặt Trăng',
+     h:'<p>Mặt Trăng là <b>vệ tinh tự nhiên</b> của Trái Đất, <b>không tự phát sáng</b>, chỉ phản chiếu ánh sáng mặt trời. Nó quay quanh Trái Đất hết khoảng một tháng và luôn quay một mặt về phía ta.</p>',
+     hoi:{q:'Ánh trăng thực ra là',o:['ánh sáng Mặt Trăng tự phát ra','ánh sáng Trái Đất','lửa trên Mặt Trăng','ánh sáng mặt trời được phản chiếu'],d:3,g:'Mặt Trăng không tự phát sáng.'}},
+    {t:'Vì sao hình dạng thay đổi?',
+     h:'<p>Mặt Trời luôn chiếu sáng <b>một nửa</b> Mặt Trăng. Khi Mặt Trăng đi quanh Trái Đất, từ mặt đất ta nhìn thấy <b>phần sáng nhiều hay ít</b> tuỳ vị trí.</p>',
+     saiHay:'Cho rằng Trăng khuyết là do bóng Trái Đất che. Bóng Trái Đất che Mặt Trăng là nguyệt thực, hiếm khi xảy ra.',
+     hoi:{q:'Vào ngày không Trăng, phần sáng của Mặt Trăng',o:['quay hết về phía Trái Đất','không quay về phía Trái Đất','bị mây che','bị tắt'],d:1,g:'Nửa sáng quay về phía Mặt Trời, ta chỉ đối diện nửa tối.'}},
+    {t:'Thứ tự các pha',
+     h:bang(['Khoảng ngày âm lịch','Hình dạng'],[['1','không Trăng'],['4','lưỡi liềm'],['7, 8','bán nguyệt đầu tháng'],['11','trăng khuyết'],['15, 16','<b>Trăng tròn</b>'],['22, 23','bán nguyệt cuối tháng'],['26','lưỡi liềm']])+'<p>Cả chu kì khoảng <b>29,5 ngày</b>, từ pha này đến pha chính kế tiếp khoảng một tuần.</p>',
+     hoi:{q:'Một tuần sau Trăng tròn ta thấy',o:['bán nguyệt cuối tháng','không Trăng','Trăng tròn','bán nguyệt đầu tháng'],d:0,g:'Phần sáng giảm dần còn một nửa.'}},
+  ],
+  nhoNhanh:[['Mặt Trăng','Vệ tinh của Trái Đất'],['Ánh trăng','Ánh sáng mặt trời phản chiếu'],['Trăng tròn','Khoảng ngày 15, 16 âm lịch'],['Không Trăng','Khoảng ngày 1'],['Bán nguyệt','Thấy một nửa hình tròn'],['Chu kì','Khoảng 29,5 ngày']],
+  dang:[
+    {t:'Mặt Trăng và nguyên nhân các pha',ids:['tr','ph','vt','as','ng','kt','mp','dem1','d1'],
+     nhan:'Hỏi Mặt Trăng là gì, vì sao thay đổi hình dạng.',
+     cach:['Nhớ ba vật: Mặt Trời chiếu sáng, Mặt Trăng phản chiếu, người ở Trái Đất nhìn.'],
+     vd:{de:'Người đứng trên Mặt Trời có thấy Trăng khuyết không?',giai:['Từ phía Mặt Trời luôn thấy trọn nửa sáng.','Không.']},
+     sai:'Giải thích các pha bằng bóng của Trái Đất.'},
+    {t:'Nhận hình và thứ tự các pha',ids:['rd','ht','te','st','thu','d2'],
+     nhan:'Cho hình vẽ hoặc một ngày, hỏi tên pha hay pha kế tiếp.',
+     cach:['Phần để trắng là phần sáng nhìn thấy.','Đầu tháng phần sáng lớn dần, sau rằm nhỏ dần.'],
+     vd:{de:'Hôm nay không Trăng, hai tuần sau thấy gì?',giai:['Nửa chu kì là khoảng 15 ngày.','Trăng tròn.']},
+     sai:'Nhầm phần tô đen là phần sáng.'},
+    {t:'Tính thời gian',ids:['tuan','nua','sau','nam','nhay'],
+     nhan:'Cho chu kì, hỏi khoảng thời gian giữa các pha hoặc nhiều chu kì.',
+     cach:['Từ lần thứ 1 đến lần thứ n có n − 1 khoảng.','Từ không Trăng đến bán nguyệt là một phần tư chu kì.'],
+     vd:{de:'Từ lần Trăng tròn thứ 1 đến lần thứ 4 bao nhiêu ngày?',giai:['Có 3 khoảng.','3 · 29,5 = 88,5 ngày.']},
+     sai:'Nhân với 4 thay vì 3.'},
+  ],
+  giai:{tuan:'Đếm số khoảng giữa các lần Trăng tròn.',nua:'Từ không Trăng đến Trăng tròn là nửa chu kì, đến bán nguyệt là một phần tư chu kì.',sau:'Lấy số ngày của pha sau trừ số ngày của pha trước.',nam:'Nhân thời gian một vòng với số vòng.',nhay:'Nhân độ cao trên Trái Đất với 6.'},
+},6);

@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 17. Tách chất khỏi hỗn hợp */
+const {bai,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(17,{
+  moTa:'Các cách tách chất: lọc, cô cạn, chiết, lắng, dùng nam châm và bài tính khối lượng chất thu được.',
+  mucTieu:['Nêu được nguyên tắc của từng cách tách.','Chọn cách tách phù hợp với hỗn hợp.','Tính được khối lượng, phần trăm chất trong hỗn hợp.'],
+  lyThuyet:[
+    {t:'Nguyên tắc tách chất',
+     h:'<p>Dựa vào <b>sự khác nhau về tính chất vật lí</b>: kích thước hạt, tính tan, nhiệt độ sôi, khối lượng riêng, bị nam châm hút.</p>',
+     hoi:{q:'Dùng nam châm tách bột sắt khỏi cát dựa vào',o:['màu sắc','tính tan','kích thước hạt','khả năng bị nam châm hút'],d:3,g:'Sắt bị hút, cát thì không.'}},
+    {t:'Các cách thường dùng',
+     h:bang(['Cách','Dùng khi','Ví dụ'],[['Lắng, lọc','chất rắn <b>không tan</b> trong chất lỏng','nước lẫn cát'],['Cô cạn','chất rắn <b>tan</b>, không bay hơi','nước muối'],['Chiết','hai chất lỏng <b>không tan</b> vào nhau','dầu ăn và nước'],['Nam châm','có sắt','bột sắt và mùn cưa']]),
+     saiHay:'Lọc nước muối để lấy muối. Muối đã tan nên chui qua giấy lọc.',
+     hoi:{q:'Tách muối khỏi nước muối bằng cách',o:['lọc','cô cạn','chiết','dùng nam châm'],d:1,g:'Đun cho nước bay hơi hết, muối ở lại.'}},
+    {t:'Hỗn hợp nhiều chất',
+     h:'<p>Hỗn hợp bột sắt, muối, cát tách theo thứ tự:</p><p>1. Nam châm hút <b>sắt</b>. 2. Hoà phần còn lại vào nước. 3. Lọc được <b>cát</b>. 4. Cô cạn nước lọc được <b>muối</b>.</p>',
+     hoi:{q:'Muốn tách muối và cát, bước đầu tiên là',o:['hoà vào nước','dùng nam châm','cô cạn','chiết'],d:0,g:'Muối tan, cát không tan, sau đó mới lọc.'}},
+  ],
+  nhoNhanh:[['Lọc','Chất rắn không tan'],['Cô cạn','Chất rắn tan trong nước'],['Chiết','Hai chất lỏng không tan vào nhau'],['Nam châm','Tách sắt'],['Ruộng muối','Cho nước biển bay hơi'],['Nước lọc trong','Chưa chắc tinh khiết']],
+  dang:[
+    {t:'Chọn cách tách',ids:['tc','ppt','coso','loc','dem','mc'],
+     nhan:'Cho hỗn hợp, hỏi cách tách và tính chất làm cơ sở.',
+     cach:['Hỏi: chất có tan trong nước không?','Không tan: lọc. Tan: cô cạn. Hai chất lỏng tách lớp: chiết. Có sắt: nam châm.'],
+     vd:{de:'Tách bột đá vôi khỏi nước bằng cách nào?',giai:['Đá vôi không tan.','Lọc bằng giấy lọc.']},
+     sai:'Chiết cồn khỏi nước. Cồn tan trong nước nên không tách lớp.'},
+    {t:'Thao tác và ứng dụng',ids:['ud','dcu','tnl','qtr','chiet','locn'],
+     nhan:'Hỏi dụng cụ, thứ tự các bước, ứng dụng trong đời sống.',
+     cach:['Gắn mỗi cách với dụng cụ: lọc cần phễu và giấy lọc; chiết cần phễu chiết.','Xếp thứ tự: hút sắt, hoà tan, lọc, cô cạn.'],
+     vd:{de:'Máy lọc không khí tách bụi theo cách nào?',giai:['Màng lọc giữ hạt bụi, cho khí đi qua.','Giống cách lọc.']},
+     sai:'Cho rằng nước lọc trong là nước tinh khiết.'},
+    {t:'Tính khối lượng chất tách được',ids:['muoib','cat','ptc','ruong','hh3'],
+     nhan:'Cho khối lượng hỗn hợp và một chất, hỏi chất còn lại hoặc phần trăm.',
+     cach:['Chất còn lại = tổng − các chất đã biết.','Phần trăm = khối lượng chất : khối lượng hỗn hợp · 100.'],
+     vd:{de:'80 g hỗn hợp muối và cát, lọc được 20 g cát. Phần trăm muối?',giai:['Muối: 80 − 20 = 60 g.','60 : 80 = 75%.']},
+     sai:'Lấy phần trăm của cát trả lời cho muối.'},
+  ],
+  giai:{loc:'Lọc chỉ giữ lại chất rắn không tan. =>',muoib:'Nhân lượng muối trong 1 lít với số lít.',cat:'Phần rắn trên giấy lọc là cát, phần còn lại là muối.',ptc:'Lấy khối lượng muối chia khối lượng hỗn hợp.',ruong:'Đổi bề dày ra mét, tính thể tích rồi tính lượng muối.',hh3:'Trừ dần khối lượng các chất đã biết.'},
+},6);

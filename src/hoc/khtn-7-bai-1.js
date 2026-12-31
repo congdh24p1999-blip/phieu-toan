@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 7, Bài 1. Phương pháp và kĩ năng học tập môn Khoa học tự nhiên */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(1,{
+  moTa:'Các bước tìm hiểu tự nhiên, kĩ năng quan sát, phân loại, đo, dự báo, và cách dùng cổng quang điện.',
+  mucTieu:['Nêu đúng thứ tự năm bước tìm hiểu tự nhiên.','Nhận ra kĩ năng đang được dùng trong một tình huống.','Tính giá trị trung bình của các lần đo.'],
+  lyThuyet:[
+    {t:'Năm bước tìm hiểu tự nhiên',
+     h:y([['Bước 1','Đề xuất vấn đề cần tìm hiểu'],['Bước 2','Đưa ra dự đoán khoa học để giải quyết vấn đề'],['Bước 3','Lập kế hoạch kiểm tra dự đoán'],['Bước 4','Thực hiện kế hoạch kiểm tra dự đoán'],['Bước 5','Viết báo cáo, thảo luận và trình bày báo cáo']])+'<p>Nếu kết quả không khớp với dự đoán thì quay lại <b>bước 2</b>.</p>',
+     saiHay:'Sửa số liệu cho khớp với dự đoán. Dự đoán sai là chuyện bình thường, số liệu thì phải giữ nguyên.',
+     hoi:{q:'Bạn An nghĩ rằng nước nóng làm đường tan nhanh hơn, dù chưa làm thí nghiệm. An đang ở bước nào?',o:['Đề xuất vấn đề','Đưa ra dự đoán','Thực hiện kế hoạch','Viết báo cáo'],d:1,g:'Đây là câu trả lời tạm thời, cần được kiểm tra.'}},
+    {t:'Các kĩ năng học tập',
+     h:y([['Quan sát','dùng giác quan hoặc dụng cụ để ghi nhận hình dạng, màu sắc, hiện tượng'],['Phân loại','xếp các đối tượng có điểm chung vào cùng nhóm'],['Liên kết','dùng kiến thức đã biết để giải thích, nối các thông tin'],['Đo','dùng dụng cụ để có số liệu kèm đơn vị'],['Dự báo','dựa vào quan sát, hiểu biết để nói điều sẽ xảy ra']]),
+     hoi:{q:'Xếp các chất vào nhóm rắn, lỏng, khí là dùng kĩ năng',o:['đo','dự báo','quan sát','phân loại'],d:3,g:'Có chia nhóm theo đặc điểm chung là phân loại.'}},
+    {t:'Đo nhiều lần rồi lấy trung bình',
+     h:giua('Giá trị trung bình = tổng các lần đo : số lần đo')+'<p>Đo thời gian ngắn thì dùng <b>cổng quang điện</b> nối với <b>đồng hồ đo thời gian hiện số</b>:</p><ul><li>Núm <b>THANG ĐO</b>: chọn độ chính xác 0,001 s hoặc 0,01 s.</li><li>Núm <b>MODE</b>: chọn chế độ, ví dụ A ↔ B để đo thời gian đi từ cổng A đến cổng B.</li><li>Nút <b>RESET</b>: đưa số về 0 trước mỗi lần đo.</li></ul>',
+     hoi:{q:'Ba lần đo được 10 g; 12 g; 11 g. Giá trị trung bình là',o:['11 g','10 g','12 g','33 g'],d:0,g:'(10 + 12 + 11) : 3 = 11.'}},
+  ],
+  nhoNhanh:[['Bước đầu tiên','Đề xuất vấn đề'],['Dự đoán sai','Quay lại bước đưa ra dự đoán'],['Báo cáo','Bước cuối cùng'],['MODE','Chọn chế độ đo'],['RESET','Đưa số về 0'],['Trung bình','Tổng các lần đo chia số lần']],
+  dang:[
+    {t:'Các bước tìm hiểu tự nhiên, báo cáo',ids:['b1','lai','ms','bc','bk'],
+     nhan:'Hỏi tên một bước, bước đứng trước, đứng sau hoặc nội dung của báo cáo.',
+     cach:['Viết nhanh năm bước theo thứ tự ra nháp.','Xem việc trong đề đang ở bước nào.'],
+     vd:{de:'Ngay sau bước đưa ra dự đoán là bước nào?',giai:['Dự đoán là bước 2.','Bước 3: lập kế hoạch kiểm tra dự đoán.']},
+     sai:'Nhầm dự đoán với kết luận. Dự đoán có trước khi làm thí nghiệm.'},
+    {t:'Nhận ra kĩ năng học tập',ids:['kn','may','xep','ti','dem1'],
+     nhan:'Cho một tình huống, hỏi đó là kĩ năng nào.',
+     cach:['Có chia nhóm: phân loại.','Có số và đơn vị: đo.','Nói về điều chưa xảy ra: dự báo.','Giải thích bằng kiến thức đã biết: liên kết.'],
+     vd:{de:'Dùng cân đọc được quả cam nặng 210 g là kĩ năng gì?',giai:['Có dụng cụ, có số và đơn vị.','Kĩ năng đo.']},
+     sai:'Coi dự báo là đoán bừa. Dự báo phải có căn cứ.'},
+    {t:'Dụng cụ đo và xử lí số liệu',ids:['dh','do','mode','tbm','tbt','lech','ds','dem2','d1','d2'],
+     nhan:'Hỏi cách dùng cổng quang điện, đồng hồ hiện số, hoặc cho vài lần đo để tính trung bình.',
+     cach:['Cộng tất cả các lần đo.','Chia cho số lần đo.','Ghi kèm đơn vị.'],
+     vd:{de:'Ba lần đo thời gian: 2,1 s; 2,3 s; 2,2 s. Tính thời gian trung bình.',giai:['2,1 + 2,3 + 2,2 = 6,6 s.','6,6 : 3 = 2,2 s.']},
+     sai:'Quên bấm RESET nên số của lần sau cộng dồn với lần trước.'},
+  ],
+  giai:{tbm:'Cộng ba lần đo rồi chia 3.',tbt:'Cộng ba lần đo rồi chia 3.',lech:'So lần đo lớn nhất và nhỏ nhất với giá trị trung bình.',ds:'Đồng hồ chạy từ 0 nên số chỉ chính là thời gian đi từ A đến B.'},
+},7);

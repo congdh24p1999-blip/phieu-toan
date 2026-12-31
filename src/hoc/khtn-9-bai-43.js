@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 43. Nguyên phân và giảm phân */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(43,{
+  sim:'sinh-nguyenphan',
+  moTa:'Diễn biến chính, kết quả, ý nghĩa của nguyên phân, giảm phân, thụ tinh và bài tính số tế bào.',
+  mucTieu:['So sánh được nguyên phân và giảm phân.','Nêu được ý nghĩa của nguyên phân, giảm phân, thụ tinh.','Tính được số tế bào con, số nhiễm sắc thể, số giao tử.'],
+  lyThuyet:[
+    {t:'Nguyên phân',
+     h:'<p>Từ một tế bào mẹ 2n tạo <b>hai tế bào con 2n</b> giống nhau và giống mẹ. Trước khi phân bào, nhiễm sắc thể nhân đôi một lần.</p>'+y([['Kì đầu','nhiễm sắc thể kép bắt đầu co xoắn'],['Kì giữa','xếp <b>một hàng</b> ở mặt phẳng xích đạo'],['Kì sau','tách thành nhiễm sắc thể đơn, đi về hai cực'],['Kì cuối','dãn xoắn, tạo hai nhân']])+'<p>Ý nghĩa: giúp cơ thể lớn lên, thay tế bào già, là cơ sở của sinh sản vô tính.</p>',
+     hoi:{q:'Một tế bào nguyên phân một lần tạo ra',o:['4 tế bào n','2 tế bào 2n','2 tế bào n','4 tế bào 2n'],d:1,g:'Bộ nhiễm sắc thể giữ nguyên.'}},
+    {t:'Giảm phân',
+     h:'<p>Xảy ra ở tế bào sinh dục giai đoạn chín, gồm <b>hai lần phân bào</b> nhưng nhiễm sắc thể chỉ nhân đôi một lần. Từ một tế bào 2n tạo <b>bốn tế bào n</b>. Kì giữa I xếp <b>hai hàng</b>; kì đầu I có thể trao đổi chéo.</p><ul><li>Một tế bào sinh tinh tạo 4 tinh trùng.</li><li>Một tế bào sinh trứng tạo 1 trứng và 3 thể cực.</li></ul>',
+     saiHay:'Cho mỗi tế bào sinh trứng tạo 4 trứng.',
+     hoi:{q:'Một tế bào sinh trứng giảm phân tạo ra',o:['4 trứng','2 trứng','3 trứng','1 trứng'],d:3,g:'Ba tế bào còn lại là thể cực.'}},
+    {t:'Kết hợp nguyên phân, giảm phân, thụ tinh',
+     h:'<p>Giảm phân tạo giao tử n, thụ tinh kết hợp thành hợp tử 2n, nguyên phân giúp hợp tử phát triển thành cơ thể. Nhờ vậy bộ nhiễm sắc thể của loài <b>ổn định</b> qua các thế hệ và tạo nhiều biến dị tổ hợp.</p>',
+     hoi:{q:'Quá trình khôi phục bộ 2n là',o:['thụ tinh','giảm phân','phiên mã','tái bản'],d:0,g:'n của tinh trùng kết hợp với n của trứng.'}},
+  ],
+  nhoNhanh:[['Nguyên phân','2 tế bào con 2n'],['Giảm phân','4 tế bào con n'],['k lần nguyên phân','2ᵏ tế bào con'],['Nhiễm sắc thể môi trường cấp','2n · (2ᵏ − 1)'],['Tế bào sinh tinh','4 tinh trùng'],['Tế bào sinh trứng','1 trứng, 3 thể cực']],
+  dang:[
+    {t:'So sánh, ý nghĩa',ids:['np','ss','ud','gp'],
+     nhan:'Cho đặc điểm, hỏi của nguyên phân, giảm phân hay thụ tinh.',
+     cach:['Giữ nguyên 2n: nguyên phân. Giảm còn n: giảm phân. Từ n lên 2n: thụ tinh.','Cây con giống hệt cây mẹ: ứng dụng nguyên phân.'],
+     vd:{de:'Giâm cành cho cây con giống cây mẹ nhờ quá trình nào?',giai:['Cây con lớn lên từ tế bào của cành mẹ qua nguyên phân.']},
+     sai:'Cho rằng giảm phân có hai lần nhân đôi nhiễm sắc thể.'},
+    {t:'Tính số tế bào, số nhiễm sắc thể',ids:['tb','ns','mt'],
+     nhan:'Có “nguyên phân liên tiếp k lần”.',
+     cach:['Số tế bào con = số tế bào ban đầu · 2ᵏ.','Tổng nhiễm sắc thể = số tế bào con · 2n.','Môi trường cung cấp cho một tế bào: 2n · (2ᵏ − 1).'],
+     vd:{de:'Tế bào ruồi giấm (2n = 8) nguyên phân 4 lần. Môi trường cấp bao nhiêu nhiễm sắc thể?',giai:['8 · (2⁴ − 1) = 120.']},
+     sai:'Lấy 2 · k thay vì 2ᵏ.'},
+    {t:'Tính số giao tử',ids:['tt','tr'],
+     nhan:'Cho số tế bào sinh tinh, sinh trứng giảm phân.',
+     cach:['Tinh trùng = số tế bào sinh tinh · 4.','Trứng = số tế bào sinh trứng.'],
+     vd:{de:'20 tế bào sinh tinh tạo bao nhiêu tinh trùng?',giai:['20 · 4 = 80.']},
+     sai:'Áp dụng số 4 cho cả trứng.'},
+  ],
+  giai:{tb:'Mỗi tế bào nguyên phân k lần tạo 2ᵏ tế bào con.',ns:'Tính số tế bào con trước.',mt:'Trừ đi bộ nhiễm sắc thể của tế bào ban đầu.',tt:'Cả bốn tế bào con đều thành tinh trùng.',tr:'Chỉ một tế bào con thành trứng.'},
+},9);

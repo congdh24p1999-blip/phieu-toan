@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 15. Tác dụng của dòng điện xoay chiều */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(15,{
+  moTa:'Tác dụng nhiệt, phát sáng, từ, sinh lí của dòng điện xoay chiều và quy tắc an toàn điện.',
+  mucTieu:['Nêu được bốn tác dụng của dòng điện xoay chiều kèm ví dụ.','Nêu được quy tắc an toàn và cách xử lí khi có người bị điện giật.','Tính được nhiệt lượng toả ra đơn giản.'],
+  lyThuyet:[
+    {t:'Bốn tác dụng của dòng điện xoay chiều',
+     h:y([['Tác dụng nhiệt','bếp điện, bàn là, ấm điện'],['Tác dụng phát sáng','đèn LED, đèn huỳnh quang'],['Tác dụng từ','nam châm điện, quạt điện, chuông điện, tàu đệm từ'],['Tác dụng sinh lí','máy kích thích cơ, máy khử rung tim; gây điện giật']])+'<p>Mỗi thiết bị thường có nhiều tác dụng cùng lúc, ta gọi tên theo tác dụng <b>chủ yếu</b>.</p>',
+     hoi:{q:'Bàn là hoạt động chủ yếu nhờ tác dụng',o:['từ','sinh lí','phát sáng','nhiệt'],d:3,g:'Dòng điện làm nóng dây điện trở trong bàn là.'}},
+    {t:'Tác dụng từ có gì đặc biệt?',
+     h:'<p>Dòng điện xoay chiều qua ống dây có lõi sắt thì hai cực của nam châm điện <b>luân phiên đổi chỗ</b>. Nam châm vĩnh cửu đặt gần sẽ lần lượt bị hút, bị đẩy.</p>',
+     hoi:{q:'Nam châm vĩnh cửu đặt gần ống dây có dòng điện xoay chiều sẽ',o:['luôn bị hút','lần lượt bị hút, bị đẩy','luôn bị đẩy','không chịu tác dụng'],d:1,g:'Từ cực của ống dây đổi liên tục theo chiều dòng điện.'}},
+    {t:'An toàn điện',
+     h:'<ul><li>Ngắt điện trước khi thay bóng đèn, sửa thiết bị.</li><li>Không chạm vào dây trần, không dùng tay ướt cắm điện.</li><li>Vỏ kim loại của thiết bị nên nối đất.</li><li>Có người bị điện giật: <b>ngắt nguồn điện trước</b>, hoặc dùng vật cách điện khô tách nạn nhân ra, rồi mới sơ cứu và gọi 115.</li></ul>',
+     saiHay:'Kéo nạn nhân bằng tay không. Người cứu cũng sẽ bị điện giật.',
+     hoi:{q:'Thấy bạn bị điện giật, việc đầu tiên là',o:['ngắt nguồn điện','dùng tay kéo bạn ra','đổ nước','hô hấp nhân tạo ngay'],d:0,g:'Phải tách nguồn điện trước để không ai bị giật thêm.'}},
+  ],
+  nhoNhanh:[['Bốn tác dụng','Nhiệt, phát sáng, từ, sinh lí'],['Kí hiệu xoay chiều','AC hoặc ~'],['Đèn LED','Ít hao phí nhiệt, tiết kiệm điện'],['Điện giật','Ngắt nguồn điện trước tiên'],['Nhiệt toả ra trên dây','$Q = I^2*R*t$']],
+  dang:[
+    {t:'Tác dụng của dòng điện trong thiết bị',ids:['td','loai','chon','tnnc','mri','tim','den','ampe','d1'],
+     nhan:'Cho tên thiết bị, hỏi hoạt động dựa vào tác dụng nào.',
+     cach:['Thiết bị làm nóng: nhiệt. Đèn: phát sáng.','Thiết bị quay, hút, đẩy: từ.','Tác động lên cơ thể: sinh lí.'],
+     vd:{de:'Quạt điện dựa chủ yếu trên tác dụng nào?',giai:['Quạt có động cơ, quay nhờ lực từ.','Tác dụng từ.']},
+     sai:'Chọn “nhiệt” cho mọi thiết bị vì thấy chúng nóng lên.'},
+    {t:'An toàn điện',ids:['at','giat','dem'],
+     nhan:'Hỏi việc nên làm, không nên làm khi dùng điện.',
+     cach:['Ưu tiên ngắt nguồn điện.','Mọi vật chạm vào nạn nhân, dây trần phải cách điện và khô.'],
+     vd:{de:'Vì sao nên nối đất vỏ kim loại của máy giặt?',giai:['Nếu điện rò ra vỏ, dòng điện truyền xuống đất.','Người chạm vào giảm nguy cơ bị giật.']},
+     sai:'Cho rằng điện 220 V trong nhà không đủ gây nguy hiểm.'},
+    {t:'Tính nhiệt lượng toả ra',ids:['Q','RI','d2'],
+     nhan:'Cho công suất, hoặc cho dòng điện và điện trở, cùng thời gian.',
+     cach:['Đổi phút ra giây.','$Q$ = công suất · $t$, hoặc $Q = I^2*R*t$.','Đổi J ra kJ.'],
+     vd:{de:'Bếp 1 000 W dùng 5 phút, toả nhiệt bao nhiêu?',giai:['$t$ = 300 s.','$Q$ = 1 000 · 300 = 300 000 J = 300 kJ.']},
+     sai:'Nhân công suất với số phút.'},
+  ],
+  giai:{Q:'Đổi thời gian ra giây rồi nhân với công suất.',RI:'Tính hiệu điện thế hai đầu dây rồi dùng $Q = U*I*t$.'},
+},9);

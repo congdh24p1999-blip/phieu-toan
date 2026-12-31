@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 14. Một số nhiên liệu */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(14,{
+  moTa:'Các loại nhiên liệu, nhiên liệu hoá thạch và tái tạo, cách dùng an toàn, tiết kiệm.',
+  mucTieu:['Phân loại nhiên liệu rắn, lỏng, khí.','Phân biệt nguồn năng lượng tái tạo và không tái tạo.','Nêu được cách dùng nhiên liệu an toàn, tiết kiệm.'],
+  lyThuyet:[
+    {t:'Nhiên liệu',
+     h:'<p>Nhiên liệu là chất cháy được, khi cháy <b>toả nhiệt và phát sáng</b>.</p>'+bang(['Thể','Ví dụ'],[['Rắn','than đá, than củi, củi'],['Lỏng','xăng, dầu hoả, cồn'],['Khí','khí thiên nhiên, khí gas, biogas']]),
+     hoi:{q:'Nhiên liệu nào ở thể lỏng?',o:['Than đá','Biogas','Củi','Dầu hoả'],d:3,g:'Dầu hoả chảy được.'}},
+    {t:'Nhiên liệu hoá thạch và nguồn tái tạo',
+     h:y([['Nhiên liệu hoá thạch: than, dầu mỏ, khí thiên nhiên','hình thành hàng triệu năm, <b>sẽ cạn kiệt</b>, đốt gây ô nhiễm'],['Nguồn tái tạo: mặt trời, gió, nước, địa nhiệt','không cạn kiệt, ít ô nhiễm']]),
+     hoi:{q:'Nguồn năng lượng nào tái tạo được?',o:['Than đá','Gió','Dầu mỏ','Khí thiên nhiên'],d:1,g:'Gió luôn được bổ sung.'}},
+    {t:'Dùng an toàn, tiết kiệm',
+     h:'<p><b>An toàn:</b> ngửi thấy mùi gas thì khoá van, mở cửa, không bật tắt điện, không châm lửa. Cháy xăng dầu thì dùng <b>cát hoặc chăn ướt</b>.</p><p><b>Tiết kiệm:</b> cấp đủ không khí, để lửa vừa phải, chẻ nhỏ củi để tăng chỗ tiếp xúc với không khí.</p>',
+     saiHay:'Dội nước vào đám cháy xăng. Xăng nhẹ hơn nước, nổi lên và cháy lan rộng hơn.',
+     hoi:{q:'Vào bếp ngửi thấy mùi gas, việc không được làm là',o:['bật công tắc quạt','khoá van gas','mở cửa','báo người lớn'],d:0,g:'Tia lửa điện ở công tắc có thể gây nổ.'}},
+  ],
+  nhoNhanh:[['Nhiên liệu','Cháy toả nhiệt, phát sáng'],['Hoá thạch','Than, dầu mỏ, khí thiên nhiên'],['Tái tạo','Mặt trời, gió, nước, địa nhiệt'],['Cháy xăng dầu','Dùng cát, chăn ướt'],['Rò gas','Khoá van, mở cửa, không bật điện'],['Tiết kiệm','Đủ không khí, lửa vừa phải']],
+  dang:[
+    {t:'Phân loại nhiên liệu, nguồn năng lượng',ids:['nhl','ran','tt','nb','dem','hth'],
+     nhan:'Cho dãy nhiên liệu, hỏi thể, loại tái tạo hay không.',
+     cach:['Xem thể ở điều kiện thường.','Hỏi: dùng hết có được bổ sung nhanh không?'],
+     vd:{de:'Than củi có phải nhiên liệu hoá thạch không?',giai:['Than củi làm từ gỗ, không phải chôn vùi hàng triệu năm.','Không phải.']},
+     sai:'Xếp khí biogas vào nhiên liệu hoá thạch. Biogas làm từ chất thải, có thể tạo ra liên tục.'},
+    {t:'An toàn và tiết kiệm',ids:['at','thg','vda','gasd'],
+     nhan:'Hỏi cách dập lửa, xử lí rò gas, lí do cần năng lượng thay thế.',
+     cach:['Dập lửa: ngăn chất cháy tiếp xúc với oxygen.','Rò gas: không tạo tia lửa.'],
+     vd:{de:'Vì sao chẻ nhỏ củi thì cháy tốt hơn?',giai:['Củi nhỏ tiếp xúc với không khí nhiều hơn.','Đủ oxygen nên cháy hết.']},
+     sai:'Dùng quạt điện để đuổi khí gas.'},
+    {t:'Tính lượng nhiên liệu',ids:['gas','xangk','tk','nhiet'],
+     nhan:'Cho mức tiêu thụ theo ngày, theo 100 km, theo tháng.',
+     cach:['Tính cho một đơn vị (1 ngày, 100 km) rồi nhân hoặc chia.','Làm tròn theo yêu cầu của đề.'],
+     vd:{de:'Xe tốn 6 L xăng cho 100 km. Đi 250 km tốn bao nhiêu?',giai:['250 : 100 = 2,5.','2,5 · 6 = 15 L.']},
+     sai:'Làm tròn lên số ngày dùng bình gas. Ngày cuối không đủ gas nên phải làm tròn xuống.'},
+  ],
+  giai:{ran:'Nhớ lại thể của từng nhiên liệu ở nhiệt độ thường. =>',tt:'Chọn nguồn luôn được thiên nhiên bổ sung. =>',gas:'Lấy lượng gas chia cho lượng dùng mỗi ngày. =>',xangk:'Tính xem quãng đường gấp mấy lần 100 km.',tk:'Tính lượng gas tiết kiệm mỗi tháng rồi nhân 12.',nhiet:'So lượng nhiệt có ích của hai loại nhiên liệu.'},
+},6);

@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 1. Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(1,{
+  moTa:'Nhãn hoá chất, quy tắc an toàn, dụng cụ thí nghiệm, máy đo và thiết bị điện trong phòng thực hành.',
+  mucTieu:['Đọc được nhãn hoá chất và làm đúng quy tắc an toàn.','Chọn đúng dụng cụ để đo, lấy, đun hoá chất.','Dùng đúng biến áp nguồn, vôn kế, ampe kế, joulemeter.'],
+  lyThuyet:[
+    {t:'Hoá chất: đọc nhãn, lấy đúng cách',
+     h:'<p>Nhãn hoá chất ghi tên, công thức, khối lượng hoặc thể tích, độ tinh khiết, điều kiện bảo quản và kí hiệu cảnh báo. <b>Không dùng hoá chất mất nhãn.</b></p>'+y([['Chất rắn dạng hạt nhỏ, bột','thìa'],['Chất rắn dạng miếng, dây','panh'],['Chất lỏng, lượng nhỏ','ống hút nhỏ giọt'],['Chất lỏng, cần đo thể tích','ống đong']])+'<p>Hoá chất dùng còn thừa <b>không đổ lại bình chứa</b>, cũng không đổ xuống cống.</p>',
+     saiHay:'Đổ hoá chất thừa vào lọ cũ cho tiết kiệm. Chỉ một chút lẫn vào là hỏng cả lọ.',
+     hoi:{q:'Gặp lọ hoá chất bị mất nhãn, em nên',o:['nếm thử để nhận biết','dùng nếu trông giống muối ăn','không dùng và báo giáo viên','đổ ngay xuống cống'],d:2,g:'Không biết là chất gì thì không được dùng.'}},
+    {t:'Đun hoá chất trong ống nghiệm',
+     h:'<ul><li>Kẹp ở khoảng <b>1/3 ống tính từ miệng ống</b>, để ống nghiêng, miệng ống hướng về phía không có người.</li><li>Hơ nóng đều đáy ống trước rồi mới đun tập trung ở chỗ có hoá chất.</li><li>Đặt đáy ống ở khoảng <b>2/3 ngọn lửa tính từ dưới lên</b>, đó là chỗ nóng nhất.</li><li>Tắt đèn cồn bằng cách đậy nắp, không thổi.</li></ul>',
+     hoi:{q:'Phải hơ nóng đều đáy ống nghiệm trước khi đun tập trung để',o:['ống không bị nứt do nóng không đều','hoá chất bay hơi hết','lửa cháy to hơn','ống đổi màu'],d:0,g:'Thuỷ tinh nóng không đều dễ nứt, vỡ.'}},
+    {t:'Thiết bị đo và thiết bị điện',
+     h:y([['Máy đo pH, bút đo pH','đo độ pH'],['Nhiệt kế','đo nhiệt độ'],['Biến áp nguồn','đổi điện 220 V thành điện áp nhỏ; đầu một chiều ghi DC, đầu xoay chiều ghi AC'],['Joulemeter','đo dòng điện, điện áp, công suất, năng lượng điện'],['Ampe kế, vôn kế','đo cường độ dòng điện, đo hiệu điện thế']])+'<p>Chọn thang đo <b>nhỏ nhất nhưng vẫn lớn hơn</b> giá trị cần đo. Ngắt nguồn trước khi lắp hoặc sửa mạch.</p>',
+     hoi:{q:'Cần đo hiệu điện thế khoảng 5 V. Nên chọn thang đo',o:['3 V','6 V','15 V','30 V'],d:1,g:'6 V vừa lớn hơn 5 V nên đọc chính xác nhất.'}},
+  ],
+  nhoNhanh:[['Mất nhãn','Không dùng, báo giáo viên'],['Kẹp ống nghiệm','1/3 ống tính từ miệng'],['Chỗ lửa nóng nhất','2/3 ngọn lửa tính từ dưới lên'],['Thang đo','Nhỏ nhất mà vẫn lớn hơn giá trị cần đo'],['DC, AC','Một chiều, xoay chiều'],['Có sự cố điện','Ngắt nguồn trước tiên']],
+  dang:[
+    {t:'Hoá chất và dụng cụ thí nghiệm',ids:['h8-1-qt','h8-1-dc','h8-1-lay','h8-1-nhan','h8-1-cb','h8-1-chon','h8-1-ph','h8-1-tn1','h8-1-gt','l8-1-on','l8-1-od','h8-1-dem','h8-1-demdc','h8-1-tndun','h8-1-tnhut'],
+     nhan:'Hỏi quy tắc an toàn, cách lấy, cách đun, dụng cụ nào dùng vào việc gì.',
+     cach:['Gọi tên việc cần làm: lấy, đo, đun hay lọc.','Chọn dụng cụ theo trạng thái và lượng hoá chất.','Loại phương án gây nguy hiểm hoặc làm bẩn hoá chất.'],
+     vd:{de:'Cần lấy vài giọt dung dịch NaOH. Dùng dụng cụ nào?',giai:['Chất lỏng, lượng rất nhỏ.','Dùng ống hút nhỏ giọt.']},
+     sai:'Dùng ống hút nhỏ giọt đang dính chất này để lấy chất khác.'},
+    {t:'Thiết bị đo và thiết bị điện',ids:['l8-1-tb','l8-1-at','l8-1-dc','l8-1-led','l8-1-thang','l8-1-reset','l8-1-chay','l8-1-do','l8-1-sua','l8-1-dung','l8-1-cd','l8-1-td','l8-1-dem1','l8-1-dem2','l8-1-d1','l8-1-d2'],
+     nhan:'Hỏi tên, công dụng thiết bị, cách chọn thang đo, cách dùng điện an toàn.',
+     cach:['Ghép mỗi thiết bị với đại lượng nó đo.','Chọn thang đo nhỏ nhất lớn hơn giá trị cần đo.','Mọi thao tác với mạch đều phải ngắt nguồn trước.'],
+     vd:{de:'Dòng điện khoảng 2 A. Ampe kế có thang 0,6 A; 3 A; 10 A. Chọn thang nào?',giai:['Loại 0,6 A vì nhỏ hơn 2 A.','Còn 3 A và 10 A, chọn 3 A.']},
+     sai:'Chọn thang lớn nhất cho chắc. Khi đó kim lệch rất ít, đọc kém chính xác.'},
+    {t:'Tính toán khi chuẩn bị thí nghiệm',ids:['l8-1-pin','l8-1-spin','h8-1-od','h8-1-tk','h8-1-tap','h8-1-kep','h8-1-lua','h8-1-giot','h8-1-lo'],
+     nhan:'Cho số pin, độ tinh khiết, số giọt, số nhóm hoặc hình ống đong.',
+     cach:['Pin mắc nối tiếp: hiệu điện thế cộng lại.','Lượng nguyên chất = khối lượng · độ tinh khiết.','Đọc ống đong: tính giá trị một vạch nhỏ trước.'],
+     vd:{de:'Lọ 500 g muối ăn, độ tinh khiết 99%. Có bao nhiêu gam tạp chất?',giai:['Tạp chất chiếm 100% − 99% = 1%.','500 · 1% = 5 g.']},
+     sai:'Đọc nhầm khoảng cách từ chỗ kẹp tới đáy ống thay vì tới miệng ống.'},
+  ],
+  giai:{'l8-1-pin':'Pin nối tiếp thì hiệu điện thế cộng lại.','l8-1-spin':'Chia hiệu điện thế cần có cho hiệu điện thế một pin.','h8-1-lay':'Bỏ các dụng cụ chỉ dùng để đo. =>','h8-1-nhan':'Nhãn chỉ ghi thông tin về chính hoá chất trong lọ. =>','h8-1-od':'Tính giá trị của một vạch nhỏ trước.','h8-1-tk':'Nhân khối lượng với độ tinh khiết.','h8-1-tap':'Phần còn lại sau khi trừ độ tinh khiết là tạp chất.','h8-1-kep':'Lấy chiều dài ống chia 3.','h8-1-lua':'Lấy chiều cao ngọn lửa nhân 2/3.','h8-1-giot':'Tính số giọt cho một ống nghiệm rồi nhân số ống.','h8-1-lo':'Tính lượng cả lớp dùng rồi lấy lượng ban đầu trừ đi.'},
+},8);

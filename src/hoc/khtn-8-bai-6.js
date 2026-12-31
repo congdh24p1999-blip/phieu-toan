@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 6. Tính theo phương trình hoá học */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(6,{
+  moTa:'Tính khối lượng, thể tích khí theo phương trình hoá học và tính hiệu suất phản ứng.',
+  mucTieu:['Làm được bài tính theo phương trình qua bốn bước.','Tính được hiệu suất và lượng thực tế.','Xác định được chất hết, chất dư ở bài đơn giản.'],
+  lyThuyet:[
+    {t:'Bốn bước tính theo phương trình',
+     h:'<ol><li>Viết phương trình hoá học.</li><li>Đổi dữ kiện ra <b>số mol</b>.</li><li>Dựa vào hệ số, tính số mol chất cần tìm.</li><li>Đổi số mol ra khối lượng hoặc thể tích.</li></ol><p>Vd: Zn + 2HCl → ZnCl2 + H2. Có 0,1 mol Zn thì cần 0,2 mol HCl và thu được 0,1 mol H2.</p>',
+     hoi:{q:'Theo 2Mg + O2 → 2MgO, đốt 0,4 mol Mg cần số mol O2 là',o:['0,4 mol','0,8 mol','0,2 mol','0,1 mol'],d:2,g:'Số mol O2 bằng nửa số mol Mg.'}},
+    {t:'Hiệu suất phản ứng',
+     h:'<p>Thực tế thường thu được ít hơn tính toán vì phản ứng không hoàn toàn hoặc bị hao hụt.</p>'+giua('H = m<sub>thực tế</sub> : m<sub>lí thuyết</sub> · 100%')+'<ul><li>Tính <b>sản phẩm</b> thu được: nhân với H.</li><li>Tính <b>nguyên liệu</b> cần dùng: chia cho H.</li></ul>',
+     saiHay:'Nhân với H khi tính nguyên liệu. Có hao hụt thì phải dùng nhiều nguyên liệu hơn, nên phải chia.',
+     hoi:{q:'Lí thuyết thu 20 g, thực tế thu 16 g. Hiệu suất là',o:['80%','125%','16%','4%'],d:0,g:'16 : 20 · 100% = 80%.'}},
+    {t:'Bài có lượng của hai chất phản ứng',
+     h:'<p>Lấy số mol mỗi chất chia cho hệ số của nó. Chất nào cho <b>thương nhỏ hơn thì hết trước</b>; tính sản phẩm theo chất hết.</p><p>Vd: 0,2 mol Fe và 0,3 mol HCl trong Fe + 2HCl → FeCl2 + H2. So 0,2 : 1 với 0,3 : 2 = 0,15: HCl hết, được 0,15 mol H2.</p>',
+     hoi:{q:'Cho 0,1 mol Zn vào 0,3 mol HCl (Zn + 2HCl → ZnCl2 + H2). Chất dư là',o:['Zn','không chất nào','ZnCl2','HCl'],d:3,g:'0,1 mol Zn chỉ cần 0,2 mol HCl.'}},
+  ],
+  nhoNhanh:[['Trung tâm của bài tính','Số mol'],['Tính sản phẩm','Nhân H'],['Tính nguyên liệu','Chia H'],['Chất hết','Có số mol : hệ số nhỏ hơn'],['Hiệu suất','Không bao giờ vượt 100%']],
+  dang:[
+    {t:'Hiểu cách tính, đọc tỉ lệ mol',ids:['tinh','ct','tl','hsx','dem','zn','fe','voi','mg'],
+     nhan:'Hỏi các bước, số mol theo hệ số, nhận xét về hiệu suất.',
+     cach:['Đọc hệ số của hai chất.','Lập tỉ lệ: số mol chất cần tìm = số mol đã biết · hệ số cần tìm : hệ số đã biết.'],
+     vd:{de:'2H2 + O2 → 2H2O. Có 0,3 mol O2 phản ứng, tạo bao nhiêu mol H2O?',giai:['0,3 · 2 = 0,6 mol.']},
+     sai:'Dùng hệ số làm tỉ lệ khối lượng.'},
+    {t:'Tính khối lượng, thể tích theo phương trình',ids:['mk','mm','oxi','ng','du','hh'],
+     nhan:'Cho khối lượng hoặc thể tích của một chất, hỏi chất khác.',
+     cach:['Đổi ra mol.','Nhân tỉ lệ hệ số.','Đổi mol ra đại lượng đề hỏi.','Có hai chất phản ứng thì xét chất hết trước.'],
+     vd:{de:'Hoà tan 6,5 g Zn trong HCl dư. Tính thể tích H2 (đkc).',giai:['n(Zn) = 6,5 : 65 = 0,1 mol = n(H2).','V = 0,1 · 24,79 ≈ 2,48 L.']},
+     sai:'Tính sản phẩm theo chất dư.'},
+    {t:'Hiệu suất phản ứng',ids:['h','tt','cd','kclo'],
+     nhan:'Có từ “hiệu suất”, “thực tế thu được”.',
+     cach:['Tính lượng lí thuyết theo phương trình.','Xét đang cần tìm H, sản phẩm hay nguyên liệu để nhân hoặc chia.'],
+     vd:{de:'Nung 200 g CaCO3, hiệu suất 80%. Tính khối lượng CaO.',giai:['Lí thuyết: 200 g CaCO3 cho 112 g CaO.','Thực tế: 112 · 80% = 89,6 g.']},
+     sai:'Lấy lí thuyết chia thực tế nên ra hiệu suất lớn hơn 100%.'},
+  ],
+  giai:{mk:'Đổi ra số mol rồi dùng tỉ lệ hệ số.',mm:'Đổi ra số mol rồi dùng tỉ lệ hệ số.',oxi:'Đọc hệ số của kim loại và của O2 trong phương trình.',ng:'Đi ngược: từ số mol khí tính ra số mol chất ban đầu. =>',h:'Tính lượng sản phẩm theo lí thuyết trước.',tt:'Tính theo lí thuyết rồi nhân hiệu suất.',cd:'Tính nguyên liệu nên chia cho hiệu suất.',kclo:'Tính số mol O2 theo lí thuyết rồi nhân hiệu suất.',du:'Xem chất nào hết trước.',hh:'Tổng số mol hai kim loại bằng số mol H2.'},
+},8);

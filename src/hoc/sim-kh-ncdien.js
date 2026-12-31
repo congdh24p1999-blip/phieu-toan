@@ -1,0 +1,11 @@
+/* Nam châm điện: số pin (âm là đổi cực) và số vòng dây; số ghim chỉ có tính minh hoạ */
+moPhong({a:1,x:20,dap:[[3,40],[-1,20],[0,20]],oa:v=>v?Math.abs(v)+' pin'+(v<0?', đổi cực':''):'ngắt điện',ox:v=>v+' vòng',
+  ve(p,n){const m=Math.abs(p)*n,g=Math.round(m/10),X0=95,X1=285,Y=96;let s=`<rect x="${X0-52}" y="${Y-15}" width="${X1-X0+78}" height="30" rx="5" style="fill:${p?'#9fb2c4':'var(--line)'};stroke:var(--muted);stroke-width:1.5"/>`;
+    const v=n/5,b=(X1-X0)/v;for(let i=0;i<v;i++){const x=X0+b*(i+.5);s+=`<path d="M${(x-b*.28).toFixed(1)} ${Y+19}Q${x.toFixed(1)} ${Y-52} ${(x+b*.28).toFixed(1)} ${Y+19}" style="stroke:#b8651b;stroke-width:4;fill:none"/>`}
+    const xt=X0+b*.22,xp=X1-b*.22;s+=lT(xt,Y+19,xt,224,'t','style="stroke:#b8651b;stroke-width:3"')+lT(xp,Y+19,xp,224,'t','style="stroke:#b8651b;stroke-width:3"')+lT(xt,224,142,224,'t','style="stroke:#b8651b;stroke-width:3"')+lT(xp,224,238,224,'t','style="stroke:#b8651b;stroke-width:3"');
+    s+=p?`<rect x="142" y="208" width="96" height="32" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>`+lC(156,230,p>0?'+':'−','pen')+lC(224,230,p>0?'−':'+','pen')+lC(190,230,Math.abs(p)+' pin','accent'):lT(142,224,170,206,'p')+lC(200,248,'công tắc mở','muted');
+    if(p){const t=p>0?['N','S']:['S','N'],mau=c=>c==='N'?'pen':'accent';s+=lC(X0-26,Y-24,t[0],mau(t[0]))+lC(X1+13,Y-24,t[1],mau(t[1]))}
+    for(let i=0;i<g;i++){const c=i%3,h=Math.floor(i/3),x=X0-49+c*16,y=Y+18+h*24;s+=`<path d="M${x} ${y+4}v11q0 5 5 5t5 -5v-13q0 -4 -4 -4t-4 4v12" style="stroke:var(--ink);stroke-width:1.7;fill:none"/>`}
+    s+=lD(290,`Hút được ${g} chiếc ghim`,'accent',19)+lD(316,p?`${Math.abs(p)} pin, ${n} vòng dây`:'Không có dòng điện, lõi sắt non mất từ tính','ink',15)+lD(342,p?`Đầu trái là cực ${p>0?'Bắc (N)':'Nam (S)'}`:'Không còn cực từ','pen',16)+`<text x="14" y="372">Số ghim chỉ có tính minh hoạ.</text>`;
+    return{svg:s,chu:!p?'Ngắt điện thì ghim <b>rơi hết</b>. Vì thế cần cẩu dùng nam châm điện thả được sắt đúng chỗ.':p<0?'Đổi cực pin: hai cực từ <b>đổi chỗ</b>, nhưng nam châm vẫn hút ghim như cũ.':'Thêm pin hoặc thêm vòng dây thì nam châm điện <b>hút mạnh hơn</b>.'}},
+  tt:[['Làm nam châm hút được từ 10 chiếc ghim trở lên.',(p,n)=>Math.abs(p)*n>=100],['Đổi hai cực từ mà vẫn hút được ghim.',p=>p<0],['Làm rơi hết ghim.',p=>p===0]]});

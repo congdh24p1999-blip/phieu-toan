@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 11. Oxygen. Không khí */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(11,{
+  moTa:'Oxygen có ở đâu, vai trò với sự sống và sự cháy; thành phần không khí, ô nhiễm không khí và bài tính thể tích.',
+  mucTieu:['Nêu được tính chất, vai trò của oxygen.','Nêu được thành phần không khí theo thể tích.','Kể được nguyên nhân và cách giảm ô nhiễm không khí.'],
+  lyThuyet:[
+    {t:'Oxygen',
+     h:'<p>Ở điều kiện thường, oxygen là khí <b>không màu, không mùi, ít tan trong nước</b>. Oxygen cần cho:</p>'+y([['Sự hô hấp','người, động vật, thực vật đều cần; cá lấy oxygen tan trong nước'],['Sự cháy','không có oxygen thì lửa tắt']]),
+     hoi:{q:'Trùm chăn ướt lên đám cháy nhỏ thì lửa tắt vì',o:['chăn hút lửa','nước làm tăng oxygen','ngăn oxygen tiếp xúc với chất cháy','chăn nặng'],d:2,g:'Thiếu oxygen thì sự cháy dừng lại.'}},
+    {t:'Thành phần không khí',
+     h:bang(['Khí','Phần trăm thể tích'],[['Nitrogen','78%'],['Oxygen','21%, khoảng 1/5'],['Khí khác (carbon dioxide, hơi nước, argon…)','1%']]),
+     saiHay:'Nghĩ rằng không khí chủ yếu là oxygen. Khí nhiều nhất là nitrogen.',
+     hoi:{q:'Phòng chứa 50 m³ không khí có khoảng bao nhiêu m³ oxygen?',o:['10,5','39','21','50'],d:0,g:'50 · 21 : 100 = 10,5.'}},
+    {t:'Ô nhiễm không khí',
+     h:bang(['Nguyên nhân','Cách giảm'],[['Khói xe, khói nhà máy','Đi xe đạp, xe công cộng; xử lí khí thải'],['Đốt rác, đốt rừng, đun than tổ ong','Phân loại rác, trồng cây xanh'],['Bụi công trường','Che chắn, tưới nước']])+'<p>Không khí ô nhiễm gây bệnh hô hấp, làm Trái Đất nóng lên, gây mưa acid.</p>',
+     hoi:{q:'Việc nào giúp không khí sạch hơn?',o:['Đốt rơm rạ','Đun bếp than tổ ong','Chặt cây lấy đất','Đi xe buýt thay cho xe máy'],d:3,g:'Ít xe chạy thì ít khói hơn.'}},
+  ],
+  nhoNhanh:[['Oxygen','Không màu, không mùi, ít tan'],['Vai trò','Hô hấp và sự cháy'],['Nitrogen','78% thể tích không khí'],['Oxygen trong không khí','21%, khoảng 1/5'],['Dập lửa','Ngăn oxygen'],['Giảm ô nhiễm','Trồng cây, bớt khói xe, không đốt rác']],
+  dang:[
+    {t:'Oxygen, sự hô hấp và sự cháy',ids:['ox','tph','gthk','dem','tnk','nen','chay'],
+     nhan:'Hỏi tính chất oxygen, thí nghiệm nến cháy trong cốc, cách dập lửa.',
+     cach:['Cháy cần oxygen: hết oxygen thì tắt.','Trong thí nghiệm úp cốc, nước dâng lên thay chỗ phần oxygen đã mất, khoảng 1/5 cốc.'],
+     vd:{de:'Vì sao phải sục khí vào bể cá?',giai:['Oxygen ít tan trong nước.','Sục khí để bù oxygen cho cá thở.']},
+     sai:'Cho rằng nước dâng đầy cốc khi nến tắt.'},
+    {t:'Không khí và ô nhiễm không khí',ids:['kk','bv','on','demk','onhiem'],
+     nhan:'Cho các hoạt động, hỏi việc nào gây ô nhiễm, việc nào bảo vệ không khí.',
+     cach:['Việc sinh khói, bụi, khí độc: gây ô nhiễm.','Việc giảm đốt nhiên liệu, tăng cây xanh: bảo vệ.'],
+     vd:{de:'Đốt rác thải nhựa ở góc vườn là việc nên hay không nên?',giai:['Khói nhựa cháy có khí độc.','Không nên làm.']},
+     sai:'Coi đốt rác là cách làm sạch môi trường.'},
+    {t:'Tính thể tích khí',ids:['pho','tho','cot','xang','ngu'],
+     nhan:'Cho thể tích không khí, hỏi oxygen; hoặc cho oxygen, hỏi không khí.',
+     cach:['Oxygen = không khí · 21 : 100 (hoặc chia 5).','Ngược lại: không khí = oxygen · 5.','Đổi đơn vị: 1 m³ = 1 000 L.'],
+     vd:{de:'Mỗi phút thở 16 lần, mỗi lần 0,5 L. Lượng oxygen hít vào trong 1 phút?',giai:['Không khí: 16 · 0,5 = 8 L.','Oxygen: 8 · 21 : 100 = 1,68 L.']},
+     sai:'Quên đổi lít ra mét khối trước khi so sánh.'},
+  ],
+  giai:{bv:'Chọn việc làm giảm khói, bụi hoặc tăng cây xanh. =>',on:'Chọn việc sinh ra khói, bụi, khí độc. =>',pho:'Tính thể tích phòng rồi lấy phần trăm oxygen.',tho:'Tính lượng không khí hít vào trước.',cot:'Nước dâng lên bằng phần chiều cao mà oxygen chiếm.',xang:'Lần lượt tính lượng xăng, lượng oxygen, lượng không khí.',ngu:'Tính oxygen có trong không khí hít vào mỗi giờ.'},
+},6);

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi" class="hub">
+<head>
+<meta charset="utf-8">
+<title>Học Khoa học tự nhiên 7 theo từng bài – Xưởng đề Khoa học tự nhiên</title>
+<meta name="description" content="Học Khoa học tự nhiên 7 theo từng bài sách Kết nối tri thức: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện chấm ngay có lời giải.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/phieu-toan/hoc/khtn-7/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg:#f7f2e8; --surface:#fffdf8; --ink:#18161c; --muted:#5f5b63; --line:#e2d9c8;
+  --accent:#95530b; --fill:#eaa543; --on-fill:#1a1206; --ok:#1b7350; --accent-soft:#f8e8cd; --on-accent:#fff; --pen:#c2382b;
+  --warn-bg:#fbe5da; --warn-ink:#86330f;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:10px;
+}
+:root[data-theme="dark"] {
+  --bg:#0a0e1a; --surface:#131826; --ink:#eeebe3; --muted:#a0a6b8; --line:#2a3042;
+  --accent:#f3b65b; --fill:#f3b65b; --on-fill:#1a1206; --ok:#5fd3a0; --accent-soft:#35291a; --on-accent:#1a1206; --pen:#ff7a70;
+  --warn-bg:#3a1f16; --warn-ink:#f6b89d; color-scheme:dark;
+}
+/* Trang bài học: dùng màu, chữ của head.html (đoạn :root lấy từ đó) */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+/* phần đứng yên: thanh trên (--dau) và cột trái; chỉ nội dung bài cuộn. Chừa sẵn chỗ cho thanh cuộn để đổi phần dài, ngắn không xê dịch */
+:root{--dau:60px}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}.lt,.cau{scroll-margin-top:calc(var(--dau) + 16px)}.phan,.dg{scroll-margin-top:400px}   /* mở link có #ly, #dg… thì trình duyệt vẫn ở đầu trang */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-body);overflow-x:clip}
+a{color:var(--accent)}h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance}
+i{font-family:"Times New Roman",Times,serif;font-size:1.08em}sup{line-height:0;font-size:.72em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tren{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.dau{display:flex;align-items:center;gap:14px;max-width:1180px;height:var(--dau);margin:0 auto;padding:0 20px}
+.dau a.ten,.dau a.ve{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink)}
+.dau a.ve{color:var(--muted);font-weight:500;margin-left:auto}
+.dau.bai{display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
+.khung{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:48px}
+.ben{position:sticky;top:calc(var(--dau) + 1px);align-self:start;height:calc(100vh - var(--dau) - 2px);height:calc(100dvh - var(--dau) - 2px);overflow-y:auto;scrollbar-width:none;margin:0 -12px;padding:16px 12px 8px;font-size:.88rem;line-height:1.35}
+.ben h2{font:600 .85rem/1.4 var(--font-body);color:var(--muted);margin:0 0 6px}
+.ben ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ben ol a{display:block;padding:6px 10px;border-radius:9px;color:var(--ink);text-decoration:none}.ben ol a:hover{background:var(--surface)}
+.ben .chua{padding:6px 10px;color:var(--muted)}
+.ben [aria-current]{background:var(--accent-soft)!important;color:var(--accent)!important;font-weight:600}
+.muc .het{display:inline-block;padding:6px 10px;font-weight:500}
+.trong{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.trong li a{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:9px;align-items:start}
+.trong b{display:grid;place-items:center;width:22px;height:22px;margin-top:-1px;border-radius:50%;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;line-height:1}
+.trong [aria-current] b{border-color:var(--accent)}
+.trong .xong b{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.trong .lam b{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.trong .lech b{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.trong ol[data-cho=tu]{grid-template-columns:repeat(4,1fr);gap:6px}.trong ol[data-cho=tu] a{grid-template-columns:minmax(0,1fr);justify-items:center;padding:7px 0}.trong ol[data-cho=tu] b{width:32px;height:32px;margin:0;font-size:.92rem}.trong ol[data-cho=tu] span{display:none}
+#tuDem{color:var(--muted);margin-top:10px}
+.mucnut{display:none}
+main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9rem)}
+.mo .cap{color:var(--muted);margin-bottom:6px}
+.mo ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:7px}
+.mo li{padding-left:24px;position:relative}.mo li::before{content:"";position:absolute;left:3px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--fill)}
+.buoc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:800px;height:100%}
+.buoc a{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);text-decoration:none;font-weight:600;text-align:center;line-height:1.2}
+.buoc a:hover{color:var(--ink)}.buoc a[aria-current]{color:var(--accent)}
+.buoc a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+.buoc a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.buoc a.xong::before{background:var(--ok);border-color:var(--ok)}
+.phan>h2,.dg>h2{font-size:1.75rem;margin-bottom:6px}.phan>.dan{color:var(--muted);margin-bottom:18px}.mo+h2{margin-top:36px;font-size:1.45rem}
+.tiep{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.tiep a{display:inline-flex;align-items:center;text-decoration:none}.tiep a:only-child{margin-left:auto}
+.lt{padding:22px 0;border-top:1px solid var(--line)}.lt:first-of-type{border-top:0;padding-top:4px}
+.lt h3{font-size:1.2rem;line-height:1.35;margin-bottom:8px}.lt p+p,.lt ul,.lt ul+p,.lt .cuon,.lt .cuon+p{margin-top:10px}.lt ul{padding-left:20px}
+.cuon{overflow-x:auto}.gt{border-collapse:collapse;text-align:center;background:var(--surface)}.gt tr>:first-child{white-space:nowrap}.gt td,.gt th{border:1px solid var(--line);padding:7px 17px}
+.sai{margin-top:14px;padding:11px 14px;border-radius:var(--radius);background:var(--warn-bg);color:var(--warn-ink)}
+.hoi{margin-top:16px;padding:14px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.hoi .da{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hoi .da button{min-height:44px;padding:8px 15px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);text-align:left}
+.hoi .da button:hover{border-color:var(--accent)}
+.hoi .da .dung{border-color:var(--ok);color:var(--ok);font-weight:700}.hoi .da .lech{border-color:var(--pen);color:var(--pen)}
+.hoi .kq{margin-top:10px}
+.haip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;text-align:center;font-size:.92rem}
+.haip svg,.cong svg{width:100%;height:auto;display:block}.cong{max-width:440px;margin:12px auto}
+.nho{margin-top:14px;border-collapse:collapse;width:100%;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.nho th,.nho td{padding:11px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}.nho tr:first-child>*{border-top:0}.nho th{width:32%;white-space:nowrap}
+.mp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mp svg{align-self:start;width:100%;max-width:max(250px,calc((100vh - var(--dau) - 150px)*.814));margin:0 auto;height:auto;display:block;touch-action:pan-y}.mp .dk{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.mp label{display:grid;gap:2px;font-weight:600}.mp label output{color:var(--accent)}.mp input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
+.mp .tinh{font-size:1.02rem;min-height:6.6em}.mp .tt{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.mp .tt ol{padding-left:20px;margin:6px 0 10px}.mp .tt li{padding:3px 0}.mp .tt li.ok{color:var(--ok);font-weight:600}
+.mucdo{color:var(--muted);margin-bottom:20px}
+.dg .ruot{display:grid;gap:20px}.dg h3{margin:0 0 4px;font-size:1.1rem;line-height:1.35}.dg ol{padding-left:22px}.dg ol li+li{margin-top:5px}
+.vd{padding:16px 18px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.vd .bg{margin:10px 0 0;list-style:none;padding:0;display:grid;gap:8px}
+.vd .bg li{margin:0;padding:9px 13px;background:var(--bg);border-radius:9px}
+.nut{min-height:46px;padding:9px 20px;border-radius:var(--radius);border:0;background:var(--fill);color:var(--on-fill);font-weight:700}
+.nut.phu{background:none;border:1.5px solid var(--accent);color:var(--accent)}.nut:hover{filter:brightness(1.05)}.hang{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+/* tờ câu hỏi: nền trắng, chữ đen như phiếu in, để hình vẽ hiện đúng ở cả hai nền */
+.cau{background:#fff;color:#111;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;font-size:1.03rem}
+.cau.d{border-color:#1b7350}.cau.s{border-color:#c2382b}
+.cau .so{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:4px}.cau .so span{font-weight:600}.cau.d .so span{color:#1b7350}.cau.s .so span{color:#b3261e}
+.cau svg{max-width:100%;height:auto}.cau .figure{text-align:center;margin:8px 0}
+/* bảng số liệu trong câu: có kẻ ô; rộng hơn khung thì vuốt ngang ngay trong khung; trên điện thoại bảng từ 5 cột xoay dọc để thấy đủ số liệu */
+.cau table{display:block;width:fit-content;max-width:100%;overflow-x:auto;margin:10px auto;border-collapse:separate;border-spacing:0;text-align:center;line-height:1.35}
+.cau table :is(td,th){padding:7px 11px;border:solid #b9c0ca;border-width:0 1px 1px 0;background:#fff}.cau table tr>:first-child{border-left-width:1px}.cau table>:first-child>tr:first-child>*{border-top-width:1px}
+.cau .dt th{font-weight:600;white-space:nowrap}.cau .dt:has(th) tr>:first-child{position:sticky;left:0;font-weight:600;text-align:left}
+.cau .pa{display:grid;gap:8px;margin-top:10px}.pa.c4{grid-template-columns:repeat(4,1fr)}.pa.c2{grid-template-columns:repeat(2,1fr)}
+.pa button{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:1.5px solid #c9ced6;border-radius:10px;background:#fff;color:#111;text-align:left}
+.pa button.on{border-color:#95530b;background:#fdf1dc}.pa button.key{border-color:#1b7350;background:#dff1ec}.pa button.wr{border-color:#b3261e;background:#fbe9e7}.pa button:disabled{cursor:default}
+.cau .y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid #e6e8ec}
+.cau .y .ly{grid-column:1/-1;color:#444;font-size:.95rem}
+.dsn{display:flex;gap:6px}.dsn button{min-width:64px;min-height:44px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111;font-weight:600}
+.dsn button.on{background:#95530b;border-color:#95530b;color:#fff}.dsn button.key{border-color:#1b7350;box-shadow:0 0 0 2px #1b7350}.dsn button:disabled{cursor:default}
+.tln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:600}
+.tln input{width:140px;min-height:46px;padding:8px 12px;border:1.5px solid #b9c0ca;border-radius:9px;background:#fff;color:#111;font-size:1.05rem}
+.tln button{min-width:46px;min-height:46px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111}
+.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
+.giai{margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
+.cau .nut.phu{border-color:#95530b;color:#95530b}
+.diem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;padding:20px 22px;border-radius:14px;background:var(--accent-soft);margin-top:14px}
+.diem .to{font:600 3.1rem/1 var(--font-display);color:var(--accent)}.diem .to small{font-size:1.2rem}
+.diem ul{list-style:none;padding:0;display:grid;gap:3px}.diem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;line-height:1.4;padding:4px 0}
+.nho-chu{font-size:.9rem;color:var(--muted);margin-top:12px}
+sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}.lt>ol li+li{margin-top:5px}.lt>ol+p{margin-top:10px}.rt,.lien{white-space:nowrap}
+.ke{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
+.ke a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}.ke a:hover{border-color:var(--accent)}.ke span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+/* trang mục lục của lớp */
+.ml{max-width:820px;margin:0 auto;padding:30px 20px 70px}.ml h1{font-size:clamp(1.8rem,5vw,2.6rem)}.ml .dan{color:var(--muted);margin:12px 0 22px;max-width:62ch}
+.ml details{border-top:1px solid var(--line)}.ml summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:14px 0;font-weight:600;font-size:1.08rem;cursor:pointer;list-style:none}.ml h2{font-size:1.35rem;margin:26px 0 10px}.ml summary::-webkit-details-marker{display:none}.ml summary::after{content:'';flex:none;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;margin:0 4px 4px 0;transition:transform .15s}.ml details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}.ml summary:hover{color:var(--accent)}.ml summary span{flex:none;margin-left:auto;font-size:.88rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.ml ol{list-style:none;padding:0 0 16px;display:grid;gap:8px}.ml .chua{padding:6px 16px;color:var(--muted)}
+.ml .bai{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none}.ml .bai:hover{border-color:var(--accent)}.ml .bai b{font-weight:600}.ml .bai .tt{font-size:.9rem;color:var(--muted)}.ml .bai.xong .tt{color:var(--ok);font-weight:600}
+/* tiếp: phân số, góc, vectơ lấy từ head.html */
+@media(max-width:900px){:root{--dau:98px}.hub{--dau:56px}.lt,.cau{scroll-margin-top:calc(var(--dau) + 62px)}.dau{padding:0 16px}
+  .dau.bai{display:block;padding:0}.dau.bai .ten{display:none}.buoc{height:46px;max-width:none;padding:0 8px;gap:0}
+  .mucnut{display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:0 16px;border:0;background:none;font-weight:600;text-align:left}.mucnut span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mucnut::after{content:"Đổi bài";flex:none;font-size:.88rem;font-weight:600;color:var(--accent)}.mucnut[aria-expanded=true]::after{content:"Đóng"}
+  .khung{display:block;padding:0 16px}.ben{display:contents}main{padding:20px 0 70px}
+  .muc{display:none;position:fixed;z-index:9;top:calc(var(--dau) + 1px);left:0;right:0;max-height:calc(100dvh - var(--dau) - 1px);overflow:auto;overscroll-behavior:contain;padding:16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgb(0 0 0/.16);line-height:1.4;font-size:.95rem}.muc.mo-ra{display:block}.muc ol a{padding:11px 10px}
+  .trong{position:sticky;z-index:4;top:calc(var(--dau) + 1px);margin:0 -16px;padding:4px 12px;border-top:0;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:8px}
+  .trong h2{margin:0;flex:none;font-size:.88rem;color:var(--muted);font-family:var(--font-body)}.trong ol,.trong ol[data-cho=tu]{list-style:none;margin:0;padding:0;flex:1;display:flex;gap:0}.trong li{flex:1;max-width:52px}.trong li a,.trong ol[data-cho=tu] a{display:grid!important;grid-template-columns:minmax(0,1fr);place-items:center;height:44px;padding:0;background:none!important;text-decoration:none;color:var(--ink)}.trong li span{display:none}
+  .trong b,.trong ol[data-cho=tu] b{width:30px;height:30px;margin:0;font-size:.9rem}.trong [aria-current] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}.ben .trong [aria-current]{background:none!important}#tuDem{margin:0;font-size:.88rem;white-space:nowrap}#tuDem span{display:none}}
+@media(max-width:640px){.mp{grid-template-columns:minmax(0,1fr)}.buoc a{font-size:.9rem;gap:5px}.buoc a::before{width:7px;height:7px}.pa.c4{grid-template-columns:1fr 1fr}.pa.c2{grid-template-columns:1fr}.mp svg{max-width:max(250px,calc((100vh - var(--dau) - 330px)*.814))}
+  .cau .dt:has(th):has(tr>:nth-child(5)){display:grid;grid-auto-flow:column;justify-content:start}.cau .dt:has(th):has(tr>:nth-child(5)){grid-template-rows:repeat(5,auto)}.cau .dt:has(th):has(tr>:nth-child(6)){grid-template-rows:repeat(6,auto)}.cau .dt:has(th):has(tr>:nth-child(7)){grid-template-rows:repeat(7,auto)}.cau .dt:has(th):has(tr>:nth-child(8)){grid-template-rows:repeat(8,auto)}.cau .dt:has(th):has(tr>:nth-child(9)){grid-template-rows:repeat(9,auto)}.cau .dt:has(th):has(tr>:nth-child(10)){grid-template-rows:repeat(10,auto)}.cau .dt:has(th):has(tr>:nth-child(11)){grid-template-rows:repeat(11,auto)}.cau .dt:has(th):has(tr>:nth-child(12)){grid-template-rows:repeat(12,auto)}
+  .cau .dt:has(th):has(tr>:nth-child(5)) :is(thead,tbody,tr){display:contents}.cau .dt:has(th):has(tr>:nth-child(5)) :is(td,th){border-width:0 1px 1px 0!important;padding:5px 14px;display:block;white-space:nowrap}.cau .dt:has(th):has(tr>:nth-child(5)) tr>:first-child{border-top-width:1px!important;text-align:center}.cau .dt:has(th):has(tr>:nth-child(5))>:first-child>tr:first-child>*{border-left-width:1px!important}
+  .cau .dt:not(:has(th)) td{padding:6px 5px}.cau .dt:not(:has(th)):has(td:nth-child(10)) td{padding:6px 2px;min-width:30px;font-size:.92rem}
+  .cau{padding:14px}.haip{gap:8px}.diem{grid-template-columns:minmax(0,1fr)}.nho th{white-space:normal}}
+.nhac{align-self:center}
+.cs.c3>.br{font-size:3.6em;transform:scaleX(.66)}
+/* ngoặc của hệ có phân số cao hơn hệ thường */
+.cs:has(.fr)>.br{font-size:4.2em;transform:scaleX(.55)}
+/* tích phân cao hơn một dòng chữ: giãn các ý trong danh sách */
+.lt li:has(.ig),.lt p:has(.ig){line-height:2.1}.lt li:has(.ig)+li{margin-top:4px}
+.rt.cao{display:inline-flex;vertical-align:middle;align-items:stretch}.rt.cao>svg{width:.6em;height:auto;overflow:visible}.rt.cao path{fill:none;stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}.rt.cao>.ov{margin:0;padding:2px 2px 0}
+.fr>span:first-child:has(sub){padding-bottom:2px}
+</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header class="tren"><div class="dau"><a class="ten" href="../../khoa-hoc-tu-nhien.html">Xưởng đề Khoa học tự nhiên</a><a class="ve" href="../../khoa-hoc-tu-nhien.html?lop=7">Tạo đề</a></div></header>
+<main class="ml" id="mo"><h1>Học Khoa học tự nhiên 7 theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. Đủ 42 bài của cả năm, chọn chương để xem các bài. Muốn làm cả đề kiểm tra thì sang <a href="../../khoa-hoc-tu-nhien.html?lop=7">trang tạo đề Khoa học tự nhiên</a>.</p>
+<h2>Mở đầu và phần Hoá học</h2>
+<details><summary>Chương mở đầu. Phương pháp và kĩ năng học tập môn Khoa học tự nhiên<span>1 bài</span></summary><ol><li><a class="bai" href="bai-1.html" data-bai="1"><b>Bài 1. Phương pháp và kĩ năng học tập môn Khoa học tự nhiên</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương I. Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hoá học<span>3 bài</span></summary><ol><li><a class="bai" href="bai-2.html" data-bai="2"><b>Bài 2. Nguyên tử</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-3.html" data-bai="3"><b>Bài 3. Nguyên tố hoá học</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-4.html" data-bai="4"><b>Bài 4. Sơ lược về bảng tuần hoàn các nguyên tố hoá học</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương II. Phân tử. Liên kết hoá học<span>3 bài</span></summary><ol><li><a class="bai" href="bai-5.html" data-bai="5"><b>Bài 5. Phân tử – Đơn chất – Hợp chất</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-6.html" data-bai="6"><b>Bài 6. Giới thiệu về liên kết hoá học</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-7.html" data-bai="7"><b>Bài 7. Hoá trị và công thức hoá học</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<h2>Phần Vật lí</h2>
+<details><summary>Chương III. Tốc độ<span>4 bài</span></summary><ol><li><a class="bai" href="bai-8.html" data-bai="8"><b>Bài 8. Tốc độ chuyển động</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-9.html" data-bai="9"><b>Bài 9. Đo tốc độ</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-10.html" data-bai="10"><b>Bài 10. Đồ thị quãng đường – thời gian</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-11.html" data-bai="11"><b>Bài 11. Thảo luận về ảnh hưởng của tốc độ trong an toàn giao thông</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương IV. Âm thanh<span>3 bài</span></summary><ol><li><a class="bai" href="bai-12.html" data-bai="12"><b>Bài 12. Sóng âm</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-13.html" data-bai="13"><b>Bài 13. Độ to và độ cao của âm</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-14.html" data-bai="14"><b>Bài 14. Phản xạ âm, chống ô nhiễm tiếng ồn</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương V. Ánh sáng<span>3 bài</span></summary><ol><li><a class="bai" href="bai-15.html" data-bai="15"><b>Bài 15. Năng lượng ánh sáng. Tia sáng, vùng tối</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-16.html" data-bai="16"><b>Bài 16. Sự phản xạ ánh sáng</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-17.html" data-bai="17"><b>Bài 17. Ảnh của vật qua gương phẳng</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương VI. Từ<span>3 bài</span></summary><ol><li><a class="bai" href="bai-18.html" data-bai="18"><b>Bài 18. Nam châm</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-19.html" data-bai="19"><b>Bài 19. Từ trường</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-20.html" data-bai="20"><b>Bài 20. Chế tạo nam châm điện đơn giản</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<h2>Phần Sinh học</h2>
+<details><summary>Chương VII. Trao đổi chất và chuyển hoá năng lượng ở sinh vật (Bài 21 – 27)<span>7 bài</span></summary><ol><li><a class="bai" href="bai-21.html" data-bai="21"><b>Bài 21. Khái quát về trao đổi chất và chuyển hoá năng lượng</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-22.html" data-bai="22"><b>Bài 22. Quang hợp ở thực vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-23.html" data-bai="23"><b>Bài 23. Một số yếu tố ảnh hưởng đến quang hợp</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-24.html" data-bai="24"><b>Bài 24. Thực hành: Chứng minh quang hợp ở cây xanh</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-25.html" data-bai="25"><b>Bài 25. Hô hấp tế bào</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-26.html" data-bai="26"><b>Bài 26. Một số yếu tố ảnh hưởng đến hô hấp tế bào</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-27.html" data-bai="27"><b>Bài 27. Thực hành: Hô hấp ở thực vật</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương VII. Trao đổi chất và chuyển hoá năng lượng ở sinh vật (Bài 28 – 32)<span>5 bài</span></summary><ol><li><a class="bai" href="bai-28.html" data-bai="28"><b>Bài 28. Trao đổi khí ở sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-29.html" data-bai="29"><b>Bài 29. Vai trò của nước và chất dinh dưỡng đối với sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-30.html" data-bai="30"><b>Bài 30. Trao đổi nước và chất dinh dưỡng ở thực vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-31.html" data-bai="31"><b>Bài 31. Trao đổi nước và chất dinh dưỡng ở động vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-32.html" data-bai="32"><b>Bài 32. Thực hành: Chứng minh thân vận chuyển nước và lá thoát hơi nước</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương VIII. Cảm ứng ở sinh vật<span>3 bài</span></summary><ol><li><a class="bai" href="bai-33.html" data-bai="33"><b>Bài 33. Cảm ứng ở sinh vật và tập tính ở động vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-34.html" data-bai="34"><b>Bài 34. Vận dụng hiện tượng cảm ứng ở sinh vật vào thực tiễn</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-35.html" data-bai="35"><b>Bài 35. Thực hành: Cảm ứng ở sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương IX. Sinh trưởng và phát triển ở sinh vật<span>3 bài</span></summary><ol><li><a class="bai" href="bai-36.html" data-bai="36"><b>Bài 36. Khái quát về sinh trưởng và phát triển ở sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-37.html" data-bai="37"><b>Bài 37. Ứng dụng sinh trưởng và phát triển ở sinh vật vào thực tiễn</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-38.html" data-bai="38"><b>Bài 38. Thực hành: Quan sát, mô tả sự sinh trưởng và phát triển ở một số sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<details><summary>Chương X. Sinh sản ở sinh vật<span>4 bài</span></summary><ol><li><a class="bai" href="bai-39.html" data-bai="39"><b>Bài 39. Sinh sản vô tính ở sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-40.html" data-bai="40"><b>Bài 40. Sinh sản hữu tính ở sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-41.html" data-bai="41"><b>Bài 41. Một số yếu tố ảnh hưởng và điều hoà, điều khiển sinh sản ở sinh vật</b><span class="tt" data-tt>Chưa học</span></a></li><li><a class="bai" href="bai-42.html" data-bai="42"><b>Bài 42. Cơ thể sinh vật là một thể thống nhất</b><span class="tt" data-tt>Chưa học</span></a></li></ol></details>
+<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
+<script>{let M={};try{M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}}catch(e){}
+const N={"1":[3,3],"2":[3,3],"3":[3,2],"4":[3,3],"5":[3,2],"6":[3,3],"7":[3,2],"8":[3,3],"9":[3,2],"10":[3,2],"11":[3,2],"12":[3,3],"13":[3,2],"14":[3,2],"15":[3,2],"16":[3,2],"17":[3,2],"18":[3,2],"19":[3,2],"20":[3,2],"21":[3,2],"22":[3,2],"23":[3,2],"24":[3,1],"25":[3,2],"26":[3,2],"27":[3,1],"28":[3,2],"29":[3,2],"30":[3,2],"31":[3,2],"32":[3,1],"33":[3,2],"34":[3,1],"35":[3,1],"36":[3,2],"37":[3,1],"38":[3,2],"39":[3,2],"40":[3,2],"41":[3,1],"42":[3,1]};
+document.querySelectorAll('[data-bai]').forEach(a=>{const n=a.dataset.bai,T=M['khtn-7-'+n];if(!T)return;const dem=o=>Object.keys(o||{}).length,[l,d]=N[n],e=a.querySelector('[data-tt]'),x=[];
+  const ly=dem(T.ly),dg=dem(T.dang);if(ly)x.push(ly>=l?'xong lý thuyết':'lý thuyết '+ly+'/'+l);if(dg)x.push('đạt '+dg+'/'+d+' dạng');if(T.best!=null)x.push('điểm cao nhất '+String(T.best).replace('.',','));
+  if(x.length){a.closest('details').open=true;const s=x.join(' · ');e.textContent=s[0].toUpperCase()+s.slice(1);if(dg>=d&&T.best>=8)a.classList.add('xong')}});}</script>
+<script>window.goatcounter={path:function(p){return p.split('?')[0]}};{const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://xuongdetoan1.goatcounter.com/count';document.head.appendChild(s)}</script>
+</body></html>

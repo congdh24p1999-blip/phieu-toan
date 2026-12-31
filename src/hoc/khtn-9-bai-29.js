@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 29. Carbohydrate. Glucose và saccharose */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(29,{
+  moTa:'Carbohydrate, công thức và tính chất của glucose, saccharose: tráng bạc, lên men, thuỷ phân.',
+  mucTieu:['Nêu được công thức, trạng thái của glucose và saccharose.','Viết được phương trình tráng bạc, lên men, thuỷ phân.','Tính được lượng bạc, ethylic alcohol có hiệu suất.'],
+  lyThuyet:[
+    {t:'Carbohydrate',
+     h:'<p>Carbohydrate chứa C, H, O, thường có công thức chung C<sub>n</sub>(H<sub>2</sub>O)<sub>m</sub>. Các chất thường gặp:</p>'+y([['Glucose, fructose','C6H12O6'],['Saccharose','C12H22O11'],['Tinh bột, cellulose','(C6H10O5)<sub>n</sub>']])+'<p>Glucose có nhiều trong quả chín (nhất là nho), có trong máu người. Saccharose có nhiều trong mía, củ cải đường, thốt nốt.</p>',
+     hoi:{q:'Công thức phân tử của glucose là',o:['C12H22O11','C6H12O6','C2H6O','C6H10O5'],d:1,g:'Fructose cũng có công thức này nhưng cấu tạo khác.'}},
+    {t:'Tính chất của glucose',
+     h:'<ul><li><b>Phản ứng tráng bạc:</b> C6H12O6 + Ag2O ->{NH3} C6H12O7 + 2Ag (đun nhẹ, trong dung dịch NH3). Dùng nhận biết glucose, tráng ruột phích.</li><li><b>Lên men rượu:</b> C6H12O6 ->{men} 2C2H5OH + 2CO2.</li></ul>',
+     hoi:{q:'Thuốc thử nhận biết glucose là',o:['quỳ tím','dung dịch NaCl','dung dịch AgNO3 trong NH3','nước vôi trong'],d:2,g:'Có lớp bạc sáng bám vào thành ống nghiệm.'}},
+    {t:'Tính chất của saccharose, vai trò',
+     h:'<p>Saccharose không có phản ứng tráng bạc nhưng bị <b>thuỷ phân</b> khi đun với acid hoặc nhờ enzyme:</p>'+giua('C12H22O11 + H2O ->{acid} C6H12O6 + C6H12O6')+'<p>tạo glucose và fructose. Sau thuỷ phân, dung dịch có phản ứng tráng bạc.</p><p>Ăn quá nhiều đường dễ béo phì, sâu răng, tăng nguy cơ tiểu đường.</p>',
+     saiHay:'Cho saccharose tráng bạc trực tiếp. Phải thuỷ phân trước.',
+     hoi:{q:'Thuỷ phân saccharose thu được',o:['glucose và fructose','chỉ glucose','ethylic alcohol','tinh bột'],d:0,g:'Hai sản phẩm có cùng công thức phân tử.'}},
+  ],
+  nhoNhanh:[['Glucose','C6H12O6, 180 g/mol'],['Saccharose','C12H22O11, 342 g/mol'],['Tráng bạc','1 mol glucose cho 2 mol Ag'],['Lên men','1 mol glucose cho 2 mol cồn, 2 mol CO2'],['Thuỷ phân','Saccharose cho glucose và fructose']],
+  dang:[
+    {t:'Công thức, tính chất, nhận biết',ids:['ca','cb','ct','pb','nb','tn1','gt','dem','tn'],
+     nhan:'Hỏi công thức, phản ứng đặc trưng, cách phân biệt các dung dịch.',
+     cach:['Glucose: tráng bạc. Saccharose: không tráng bạc, bị thuỷ phân.','Có acetic acid: thử quỳ tím trước.'],
+     vd:{de:'Phân biệt dung dịch glucose và saccharose.',giai:['Đun nhẹ với AgNO3 trong NH3.','Có lớp bạc sáng là glucose.']},
+     sai:'Dùng vị ngọt để phân biệt. Không được nếm hoá chất.'},
+    {t:'Tính lượng bạc, sản phẩm lên men',ids:['kt','ag','nd','lm','lmh','so2'],
+     nhan:'Cho khối lượng glucose, bạc hoặc kết tủa CaCO3.',
+     cach:['Đổi glucose ra mol: chia 180.','Ag, cồn, CO2 đều gấp đôi số mol glucose.','Dẫn CO2 vào Ca(OH)2 dư: n(CO2) = n(CaCO3).'],
+     vd:{de:'18 g glucose tráng bạc hoàn toàn. Tính khối lượng Ag.',giai:['n(glucose) = 0,1 mol; n(Ag) = 0,2 mol.','m = 0,2 · 108 = 21,6 g.']},
+     sai:'Quên nhân 2 số mol bạc.'},
+    {t:'Tính về saccharose, hiệu suất',ids:['tp','mia'],
+     nhan:'Thuỷ phân saccharose hoặc ép mía lấy đường.',
+     cach:['1 mol saccharose (342 g) cho 1 mol glucose (180 g).','Nhân lần lượt phần trăm và hiệu suất.'],
+     vd:{de:'Ép 1 tấn mía chứa 12% saccharose, thu hồi 75%. Được bao nhiêu kg đường?',giai:['1 000 · 0,12 = 120 kg.','120 · 0,75 = 90 kg.']},
+     sai:'Tính cả fructose vào khối lượng glucose.'},
+  ],
+  giai:{kt:'Từ kết tủa suy ra số mol CO2 thực tế, so với lí thuyết.',ag:'1 mol glucose tạo 2 mol Ag.',nd:'Từ bạc suy ra số mol glucose.',lm:'1 mol glucose tạo 2 mol ethylic alcohol và 2 mol CO2.',lmh:'Tính theo lí thuyết rồi nhân hiệu suất.',tp:'1 mol saccharose tạo 1 mol glucose.',mia:'Đổi tấn ra kg, nhân lần lượt các phần trăm.'},
+},9);

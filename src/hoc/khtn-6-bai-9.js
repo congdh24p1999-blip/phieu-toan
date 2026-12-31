@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 9. Sự đa dạng của chất */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(9,{
+  moTa:'Chất có ở quanh ta, phân biệt vật thể với chất, vật thể tự nhiên với nhân tạo, tính chất vật lí với tính chất hoá học.',
+  mucTieu:['Phân biệt được vật thể và chất.','Xếp được vật thể tự nhiên, nhân tạo, vật sống, vật không sống.','Phân biệt được tính chất vật lí và tính chất hoá học.'],
+  lyThuyet:[
+    {t:'Vật thể và chất',
+     h:'<p><b>Vật thể</b> là những gì tồn tại quanh ta, có hình dạng, công dụng. <b>Chất</b> tạo nên vật thể.</p>'+y([['Vật thể tự nhiên','có sẵn trong tự nhiên: núi, sông, cây, con vật'],['Vật thể nhân tạo','do con người làm ra: bàn, ô tô, quyển vở']])+'<p>Lọ hoa (vật thể) làm bằng thuỷ tinh (chất). Một vật thể có thể gồm nhiều chất, một chất có trong nhiều vật thể.</p>',
+     saiHay:'Coi “dây đồng” là chất. Dây là vật thể, đồng mới là chất.',
+     hoi:{q:'Trong câu “Lốp xe làm bằng cao su”, từ chỉ chất là',o:['lốp','xe','cao su','lốp xe'],d:2,g:'Lốp xe là vật thể, cao su tạo nên lốp xe.'}},
+    {t:'Vật sống và vật không sống',
+     h:'<p>Vật sống trao đổi chất với môi trường, lớn lên, sinh sản: cây rêu, con gà, con người. Vật không sống thì không: viên đá, ô tô.</p>',
+     hoi:{q:'Vật nào vừa là vật thể tự nhiên vừa là vật không sống?',o:['Hòn đá cuội','Cây cam','Cái bút','Con cá'],d:0,g:'Cái bút là vật thể nhân tạo, hai vật còn lại là vật sống.'}},
+    {t:'Tính chất của chất',
+     h:bang(['Tính chất vật lí','Tính chất hoá học'],[['Không tạo thành chất mới','Có <b>chất mới</b> tạo thành'],['Thể, màu, mùi, vị, tính tan, dẫn điện, nhiệt độ sôi','Cháy, bị gỉ, bị phân huỷ'],['Đường tan trong nước, nước đá tan ở 0 °C','Đường cháy thành than, sắt bị gỉ']]),
+     hoi:{q:'Hiện tượng nào thể hiện tính chất hoá học?',o:['Nước đá tan','Than cháy tạo ra khí mới','Muối tan trong nước','Đồng dẫn điện'],d:1,g:'Than cháy tạo carbon dioxide, là chất khác.'}},
+  ],
+  nhoNhanh:[['Vật thể','Có hình dạng, công dụng'],['Chất','Tạo nên vật thể'],['Vật thể tự nhiên','Có sẵn trong tự nhiên'],['Vật thể nhân tạo','Con người làm ra'],['Tính chất vật lí','Không tạo chất mới'],['Tính chất hoá học','Tạo chất mới']],
+  dang:[
+    {t:'Vật thể, vật sống, chất',ids:['cq','tn','song','chv','nb','dem','cau'],
+     nhan:'Cho một dãy từ, hỏi từ nào chỉ chất, vật thể tự nhiên, vật sống.',
+     cach:['Hỏi “có hình dạng, công dụng riêng không?”: có thì là vật thể.','Hỏi “ai làm ra?”: con người làm thì là nhân tạo.','Hỏi “có lớn lên, sinh sản không?”: có thì là vật sống.'],
+     vd:{de:'Trong các từ: ấm nhôm, nhôm, nước, cái cốc, có mấy từ chỉ chất?',giai:['Ấm nhôm, cái cốc là vật thể.','Nhôm, nước là chất: 2 từ.']},
+     sai:'Cho cây cối là vật thể nhân tạo vì con người trồng.'},
+    {t:'Tính chất vật lí và tính chất hoá học',ids:['tch','vlh','tnb','pb','demt','mduong'],
+     nhan:'Cho đặc điểm hoặc hiện tượng, hỏi thuộc loại tính chất nào.',
+     cach:['Hỏi: có chất mới tạo thành không?','Có thì là tính chất hoá học, không thì là tính chất vật lí.'],
+     vd:{de:'“Nung đá vôi được vôi sống” là tính chất gì?',giai:['Vôi sống là chất mới, khác đá vôi.','Đó là tính chất hoá học.']},
+     sai:'Coi hoà tan là tính chất hoá học. Cô cạn nước đường vẫn thu lại được đường.'},
+    {t:'Tính lượng chất trong vật thể',ids:['thn','kem','hk'],
+     nhan:'Cho phần trăm hoặc tỉ lệ các chất, hỏi khối lượng một chất.',
+     cach:['Khối lượng chất = khối lượng vật · phần trăm : 100.','Cho “gấp mấy lần” thì chia thành số phần bằng nhau.'],
+     vd:{de:'Hộp sữa 180 mL, cứ 100 mL có 10 g đường. Cả hộp có bao nhiêu gam đường?',giai:['180 : 100 = 1,8.','1,8 · 10 = 18 g.']},
+     sai:'Chất này gấp 3 lần chất kia mà chia tổng cho 3. Phải chia cho 4 phần.'},
+  ],
+  giai:{tn:'Tìm vật có sẵn trong tự nhiên, không do con người làm ra. =>',song:'Tìm vật biết trao đổi chất, lớn lên, sinh sản. =>',chv:'Bỏ các từ chỉ đồ vật, cây cối, con vật. =>',vlh:'Xem hiện tượng nào có chất mới tạo thành. =>',thn:'Tính xem lượng sữa gấp mấy lần 100 mL.',kem:'Tính phần trăm của sữa trước.',hk:'Coi chromium là 1 phần thì sắt là số phần tương ứng.'},
+},6);

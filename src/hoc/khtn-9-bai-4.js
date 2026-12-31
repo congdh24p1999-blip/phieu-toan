@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 4. Công và công suất */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(4,{
+  moTa:'Công cơ học, công suất, công thức tính, đơn vị và các bài toán nâng vật, kéo vật, máy bơm.',
+  mucTieu:['Biết khi nào lực thực hiện công, tính được $A = F*s$.','Tính được công suất và so sánh hai máy.','Đổi được các đơn vị kJ, kW, HP.'],
+  lyThuyet:[
+    {t:'Công cơ học',
+     h:'<p>Lực tác dụng vào vật và làm vật <b>dịch chuyển</b> theo hướng của lực thì lực đó thực hiện công:</p>'+giua('$A = F*s$')+'<p>$F$ đo bằng N, $s$ là quãng đường dịch chuyển theo hướng của lực (m), $A$ đo bằng jun: 1 J = 1 N · 1 m.</p><p>Lực <b>vuông góc</b> với hướng dịch chuyển thì không thực hiện công. Đẩy tường mà tường không dịch chuyển thì cũng không có công.</p>',
+     saiHay:'Xách cặp đi ngang trên sàn mà cho rằng trọng lực thực hiện công. Trọng lực vuông góc với hướng đi nên không thực hiện công.',
+     hoi:{q:'Đẩy thùng hàng bằng lực 50 N đi 4 m theo hướng của lực. Công là',o:['12,5 J','54 J','200 J','20 J'],d:2,g:'$A$ = 50 · 4 = 200 J.'}},
+    {t:'Công suất',
+     h:'<p>Công suất cho biết tốc độ thực hiện công, bằng công thực hiện trong một giây:</p>'+giua('𝒫 $= [A|t]$')+'<p>Đơn vị là oát: 1 W = 1 J/s. 1 kW = 1 000 W; 1 HP (mã lực) = 746 W.</p>',
+     hoi:{q:'Máy A làm 600 J trong 10 s, máy B làm 800 J trong 20 s. Máy nào có công suất lớn hơn?',o:['Máy A','Máy B','Bằng nhau','Không so sánh được'],d:0,g:'A: 60 W; B: 40 W.'}},
+    {t:'Nâng vật lên cao',
+     h:'<p>Nâng đều vật lên theo phương thẳng đứng, lực nâng bằng trọng lượng: $F = P = 10*m$. Công nâng là $A = P*h$, đúng bằng thế năng vật nhận thêm.</p>',
+     hoi:{q:'Nâng đều vật 6 kg lên cao 2 m cần công',o:['12 J','120 J','60 J','30 J'],d:1,g:'$F$ = 60 N, $A$ = 60 · 2 = 120 J.'}},
+  ],
+  nhoNhanh:[['Công','$A = F*s$, đơn vị J'],['Lực vuông góc hướng đi','Không thực hiện công'],['Công suất','𝒫 $= A : t$, đơn vị W'],['1 HP','746 W'],['Nâng đều vật','$F = 10*m$']],
+  dang:[
+    {t:'Khi nào có công, đơn vị, công thức',ids:['cong','cs','ct','ctcs','co','khong','dv','dvcs','yn','doi','ss','d1'],
+     nhan:'Hỏi trường hợp có công cơ học, đơn vị, ý nghĩa của số oát, so sánh công suất.',
+     cach:['Kiểm tra hai điều: có lực và vật dịch chuyển không vuông góc với lực.','J, kJ là đơn vị công; W, kW, HP là đơn vị công suất.','So sánh công suất phải tính $A : t$ của từng máy.'],
+     vd:{de:'Lực sĩ giữ tạ đứng yên trên đầu. Lực giữ tạ có thực hiện công không?',giai:['Có lực nhưng tạ không dịch chuyển.','Lực giữ không thực hiện công.']},
+     sai:'Máy làm công nhiều hơn thì cho là công suất lớn hơn, quên xét thời gian.'},
+    {t:'Tính công, lực, quãng đường',ids:['a','nang','F','goc','dn'],
+     nhan:'Cho lực và quãng đường, hoặc nâng vật lên cao.',
+     cach:['Tìm lực: nâng đều thì $F = 10*m$.','Tính $A = F*s$ hoặc suy ra $F = A : s$.','Lực kéo xiên góc α: $A = F*s*cosα$ (phần đọc thêm).'],
+     vd:{de:'Kéo đều gàu nước 8 kg từ giếng sâu 5 m. Tính công.',giai:['$F$ = 10 · 8 = 80 N.','$A$ = 80 · 5 = 400 J.']},
+     sai:'Dùng khối lượng thay cho lực.'},
+    {t:'Tính công suất, thời gian, bài toán máy bơm',ids:['P','Pn','t','kj','hp','tim','bom','Fv','d2'],
+     nhan:'Có thời gian làm việc hoặc công suất ghi trên máy.',
+     cach:['Đổi phút ra giây, kW ra W.','Tính công, rồi chia cho thời gian.','Máy bơm: khối lượng nước bằng thể tích (m³) nhân 1 000.'],
+     vd:{de:'Máy bơm đưa 3 m³ nước lên cao 6 m trong 10 phút. Tính công suất có ích.',giai:['Khối lượng nước 3 000 kg, $P$ = 30 000 N.','$A$ = 30 000 · 6 = 180 000 J.','$t$ = 600 s, công suất = 180 000 : 600 = 300 W.']},
+     sai:'Để thời gian tính bằng phút khi chia ra oát.'},
+  ],
+  giai:{a:'Quãng đường đã theo hướng của lực nên nhân thẳng.',nang:'Nâng đều nên lực nâng bằng trọng lượng.',F:'Từ $A = F*s$ rút ra lực.',P:'Lấy công chia cho thời gian.',Pn:'Tính công nâng trước.',t:'Từ công thức công suất rút ra thời gian.',kj:'Đổi phút ra giây, công bằng công suất nhân thời gian.',hp:'Nhân với 746 W rồi đổi ra kW.',tim:'Tính công của tim trong 1 phút rồi chia cho 60 giây.',bom:'Tính trọng lượng nước, công nâng nước rồi chia cho thời gian.',Fv:'Đổi tốc độ ra m/s; xét công thực hiện trong 1 giây.',dn:'Bỏ qua ma sát thì công của lực đẩy chuyển hết thành động năng.'},
+},9);

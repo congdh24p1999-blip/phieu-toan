@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 17. Lực đẩy Archimedes */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(17,{
+  sim:'kh-noichim',
+  moTa:'Lực đẩy Archimedes, công thức tính, điều kiện vật nổi, vật chìm và ứng dụng.',
+  mucTieu:['Nêu được phương, chiều, độ lớn của lực đẩy Archimedes.','Xác định được khi nào vật nổi, vật chìm.','Tính được lực đẩy, thể tích phần chìm.'],
+  lyThuyet:[
+    {t:'Lực đẩy Archimedes',
+     h:'<p>Chất lỏng tác dụng lên vật nhúng trong nó một lực đẩy <b>thẳng đứng, hướng từ dưới lên</b>, độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ:</p>'+giua('$F_A = d*V$')+'<p>$d$: trọng lượng riêng của <b>chất lỏng</b>; $V$: thể tích <b>phần chìm</b> của vật.</p>',
+     saiHay:'Dùng trọng lượng riêng của vật thay cho của chất lỏng.',
+     hoi:{q:'Vật có thể tích 0,002 m³ chìm hẳn trong nước ($d$ = 10 000 N/m³) chịu lực đẩy',o:['2 N','200 N','0,2 N','20 N'],d:3,g:'10 000 · 0,002 = 20 N.'}},
+    {t:'Khi nào vật nổi, vật chìm?',
+     h:'<p>So trọng lượng riêng (hoặc khối lượng riêng) của vật đặc với chất lỏng:</p>'+y([['Vật lớn hơn chất lỏng','chìm xuống'],['Bằng nhau','lơ lửng'],['Vật nhỏ hơn chất lỏng','nổi lên']])+'<p>Khi vật nổi <b>đứng yên</b> trên mặt nước: $F_A = P$.</p>',
+     hoi:{q:'Khối gỗ nặng 5 N nổi yên trên mặt nước. Lực đẩy Archimedes bằng',o:['nhỏ hơn 5 N','5 N','lớn hơn 5 N','0 N'],d:1,g:'Hai lực cân bằng.'}},
+    {t:'Ứng dụng',
+     h:'<ul><li>Tàu thép nổi được vì rỗng, trọng lượng riêng trung bình nhỏ hơn nước.</li><li>Áo phao làm tăng thể tích nên tăng lực đẩy.</li><li>Nước biển có trọng lượng riêng lớn hơn nước sông nên dễ nổi hơn.</li><li>Đo lực đẩy: số chỉ lực kế ngoài không khí trừ số chỉ khi nhúng trong nước.</li></ul>',
+     hoi:{q:'Treo vật vào lực kế: ngoài không khí chỉ 5 N, trong nước chỉ 3 N. Lực đẩy Archimedes là',o:['2 N','8 N','3 N','5 N'],d:0,g:'5 − 3 = 2 N.'}},
+  ],
+  nhoNhanh:[['Lực đẩy Archimedes','$F_A = d*V$'],['$d$','Của chất lỏng'],['$V$','Phần chìm trong chất lỏng'],['Vật nổi đứng yên','$F_A = P$'],['Đo bằng lực kế','Số chỉ ngoài trừ số chỉ trong nước'],['Vật chìm','Khối lượng riêng lớn hơn chất lỏng']],
+  dang:[
+    {t:'Hiểu lực đẩy, vật nổi và vật chìm',ids:['fa','nc','ct','huong','gau','ca','trung','bien','sat','ss','bongs','dem','d1','d2','d3'],
+     nhan:'Hỏi chiều của lực, vật nổi hay chìm, lực đẩy nào lớn hơn.',
+     cach:['Cùng thể tích chìm: chất lỏng nào có $d$ lớn hơn thì lực đẩy lớn hơn.','Cùng chất lỏng, cùng thể tích chìm: lực đẩy bằng nhau, dù vật làm bằng gì.'],
+     vd:{de:'Quả cầu sắt và quả cầu nhôm cùng thể tích, cùng chìm hẳn trong nước. Lực đẩy nào lớn hơn?',giai:['Cùng $d$ của nước, cùng $V$.','Hai lực đẩy bằng nhau.']},
+     sai:'Nghĩ vật nặng hơn thì chịu lực đẩy lớn hơn.'},
+    {t:'Vật chìm hẳn: tính lực đẩy, thể tích, khối lượng riêng',ids:['F','Fcm','lk','V','Dv'],
+     nhan:'Cho thể tích vật hoặc số chỉ của lực kế.',
+     cach:['Đổi cm³ ra m³ (chia 1 000 000).','Tính $F_A = d*V$, hoặc lấy hiệu hai số chỉ lực kế.','Biết $F_A$ thì $V = [F_A|d]$.'],
+     vd:{de:'Vật chìm hẳn trong nước chịu lực đẩy 3 N. Tính thể tích.',giai:['$V$ = 3 : 10 000 = 0,0003 m³ = 300 cm³.']},
+     sai:'Đổi 500 cm³ thành 0,5 m³. Đúng là 0,0005 m³.'},
+    {t:'Vật nổi trên mặt chất lỏng',ids:['mot','noi','tau'],
+     nhan:'Có từ “nổi”, “phần chìm”, “phần ngập”.',
+     cach:['Chỉ tính thể tích <b>phần chìm</b>.','Vật đứng yên thì $F_A = P$.'],
+     vd:{de:'Vật nặng 8 N nổi trên nước. Tính thể tích phần chìm.',giai:['$F_A = P$ = 8 N.','$V$ = 8 : 10 000 = 0,0008 m³ = 800 cm³.']},
+     sai:'Dùng thể tích cả vật khi vật chỉ chìm một phần.'},
+  ],
+  giai:{F:'Vật chìm hẳn nên thể tích chất lỏng bị chiếm chỗ bằng thể tích vật.',Fcm:'Đổi cm³ ra m³ trước.',lk:'Lực đẩy bằng hiệu hai số chỉ của lực kế.',V:'Suy ra $V = [F_A|d]$ rồi đổi ra cm³.',mot:'Chỉ tính thể tích phần chìm.',noi:'Vật nổi đứng yên thì lực đẩy bằng trọng lượng.',Dv:'Từ lực đẩy tìm thể tích, từ số chỉ ngoài không khí tìm khối lượng.',tau:'Trọng lượng sà lan bằng lực đẩy lên phần ngập.'},
+},8);

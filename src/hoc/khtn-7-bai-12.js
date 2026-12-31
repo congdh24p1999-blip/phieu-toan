@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 7, Bài 12. Sóng âm */
+const {bai,y,bang,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(12,{
+  moTa:'Nguồn âm và dao động, sóng âm truyền trong chất rắn, lỏng, khí nhưng không truyền trong chân không.',
+  mucTieu:['Nhận ra bộ phận dao động phát ra âm.','Nêu được môi trường truyền âm.','Tính được quãng đường, thời gian truyền âm.'],
+  lyThuyet:[
+    {t:'Dao động và nguồn âm',
+     h:'<p>Chuyển động qua lại quanh một vị trí cân bằng gọi là <b>dao động</b>. Vật phát ra âm gọi là <b>nguồn âm</b>. Mọi nguồn âm đều dao động.</p>'+y([['Đàn ghi ta','dây đàn'],['Trống','mặt trống'],['Sáo','cột không khí trong ống sáo'],['Giọng nói','dây thanh'],['Loa','màng loa']]),
+     hoi:{q:'Khi đánh trống, vật dao động phát ra âm là',o:['dùi trống','giá đỡ','tay người','mặt trống'],d:3,g:'Đặt tay lên mặt trống sẽ thấy rung.'}},
+    {t:'Sóng âm',
+     h:'<p>Dao động của nguồn âm làm lớp không khí bên cạnh dao động theo, lớp này lại làm lớp kế tiếp dao động. Dao động lan truyền đi gọi là <b>sóng âm</b>.</p><p>Không khí chỉ nén, giãn tại chỗ, không bay từ nguồn đến tai.</p>',
+     saiHay:'Nghĩ rằng loa thổi không khí đến tai ta. Chỉ có dao động truyền đi.',
+     hoi:{q:'Sóng âm là',o:['luồng gió từ nguồn âm','sự lan truyền dao động trong môi trường','ánh sáng do vật phát ra','các hạt của nguồn âm bay ra'],d:1,g:'Dao động truyền đi, còn hạt chỉ dao động tại chỗ.'}},
+    {t:'Môi trường truyền âm',
+     h:'<p>Âm truyền được trong <b>chất rắn, chất lỏng, chất khí</b>, <b>không truyền được trong chân không</b>.</p>'+bang(['Môi trường','Tốc độ (m/s)'],[['Không khí','khoảng 340'],['Nước','khoảng 1 500'],['Thép','khoảng 6 000']])+'<p>Thường chất rắn truyền âm tốt hơn chất lỏng, chất lỏng tốt hơn chất khí.</p>'+giua('$s = v*t$'),
+     hoi:{q:'Thấy chớp, 3 s sau nghe sấm. Lấy tốc độ âm 340 m/s, nơi có sét cách',o:['1 020 m','113 m','340 m','3 400 m'],d:0,g:'340 · 3 = 1 020.'}},
+  ],
+  nhoNhanh:[['Nguồn âm','Vật phát ra âm, luôn dao động'],['Truyền được','Rắn, lỏng, khí'],['Không truyền được','Chân không'],['Nhanh nhất','Thường là chất rắn'],['Trong không khí','Khoảng 340 m/s'],['Sét cách bao xa','340 · số giây từ lúc thấy chớp']],
+  dang:[
+    {t:'Nguồn âm và dao động',ids:['da','ng','gi','sao','la','bp','dem2','d1','tn1'],
+     nhan:'Hỏi bộ phận nào dao động, vì sao vật phát ra âm.',
+     cach:['Tìm phần rung lên khi vật kêu.','Nhạc cụ thổi: cột không khí. Nhạc cụ dây: dây. Trống: mặt trống.'],
+     vd:{de:'Gõ thìa vào cốc nước, vật nào dao động?',giai:['Thành cốc và nước trong cốc dao động, phát ra âm.']},
+     sai:'Nhạc cụ thổi nào cũng chỉ là thân ống rung. Phần chính là cột không khí bên trong.'},
+    {t:'Sự truyền âm',ids:['tr','ck','vu','dat','cg','mt','dem1','d2'],
+     nhan:'Hỏi âm truyền được ở đâu, môi trường nào truyền tốt hơn.',
+     cach:['Chân không: không truyền.','So sánh: rắn tốt hơn lỏng, lỏng tốt hơn khí.'],
+     vd:{de:'Vì sao ở Mặt Trăng hai người không nói chuyện trực tiếp được?',giai:['Mặt Trăng gần như không có không khí.','Không có môi trường truyền âm.']},
+     sai:'Cho rằng chỉ không khí mới truyền được âm.'},
+    {t:'Tính quãng đường, thời gian truyền âm',ids:['set','tg','vt','ray','ss'],
+     nhan:'Cho tốc độ truyền âm và thời gian hoặc quãng đường.',
+     cach:['Dùng s = v · t.','Hai môi trường: tính thời gian từng môi trường rồi trừ nhau.'],
+     vd:{de:'Âm truyền trong nước 1 500 m/s. Bao lâu đi được 6 000 m?',giai:['t = 6 000 : 1 500 = 4 s.']},
+     sai:'Dùng tốc độ trong không khí cho âm truyền trong nước, trong thép.'},
+  ],
+  giai:{set:'Thời gian ánh sáng truyền rất nhỏ nên bỏ qua.',tg:'Lấy quãng đường chia tốc độ.',vt:'Lấy quãng đường chia thời gian.',ray:'Tính thời gian âm truyền qua không khí và qua thép.',ss:'Lấy quãng đường chia tốc độ.'},
+},7);

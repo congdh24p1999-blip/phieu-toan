@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 27. Acetic acid */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(27,{
+  moTa:'Cấu tạo, tính acid, phản ứng ester hoá, điều chế và ứng dụng của acetic acid trong giấm ăn.',
+  mucTieu:['Viết được công thức cấu tạo của acetic acid.','Viết được phương trình thể hiện tính acid và phản ứng ester hoá.','Tính được bài trung hoà, bài hiệu suất ester hoá.'],
+  lyThuyet:[
+    {t:'Cấu tạo, tính chất vật lí',
+     h:'<p>Công thức phân tử C2H4O2, cấu tạo <b>CH3–COOH</b>. Nhóm <b>–COOH</b> gây ra tính acid.</p><p>Là chất lỏng không màu, vị chua, tan vô hạn trong nước. Giấm ăn là dung dịch acetic acid nồng độ 2 – 5%.</p>',
+     hoi:{q:'Nhóm nguyên tử làm acetic acid có tính acid là',o:['–OH','–COOH','–CH3','–CHO'],d:1,g:'Nguyên tử H trong nhóm –COOH linh động.'}},
+    {t:'Tính acid',
+     h:'<p>Acetic acid là acid <b>yếu</b>, có đủ tính chất của acid:</p><ul><li>Làm quỳ tím hoá đỏ.</li><li>2CH3COOH + Mg -> (CH3COO)2Mg + H2.</li><li>2CH3COOH + CuO -> (CH3COO)2Cu + H2O.</li><li>CH3COOH + NaOH -> CH3COONa + H2O.</li><li>2CH3COOH + CaCO3 -> (CH3COO)2Ca + CO2 + H2O.</li></ul>',
+     hoi:{q:'Chất nào không tác dụng với acetic acid?',o:['CuO','NaOH','Zn','Cu'],d:3,g:'Đồng đứng sau H trong dãy hoạt động hoá học.'}},
+    {t:'Phản ứng ester hoá, điều chế',
+     h:giua('CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O')+'<p>Điều kiện: H2SO4 đặc, đun nóng. Sản phẩm <b>ethyl acetate</b> mùi thơm, ít tan và nhẹ hơn nước. Phản ứng xảy ra <b>không hoàn toàn</b> nên thường có hiệu suất.</p><p>Lên men giấm: C2H5OH + O2 ->{men} CH3COOH + H2O.</p>',
+     saiHay:'Tính lượng ester như phản ứng hoàn toàn, quên hiệu suất.',
+     hoi:{q:'Sản phẩm có mùi thơm của phản ứng ester hoá là',o:['ethyl acetate','sodium acetate','ethylene','nước'],d:0,g:'CH3COOC2H5 thuộc loại ester.'}},
+  ],
+  nhoNhanh:[['Công thức','CH3COOH, 60 g/mol'],['Giấm ăn','Dung dịch 2 – 5%'],['Phân biệt với cồn','Quỳ tím hoặc CaCO3'],['Ester hoá','H2SO4 đặc, đun nóng, thuận nghịch'],['Ethyl acetate','88 g/mol, mùi thơm']],
+  dang:[
+    {t:'Tính chất, hiện tượng, nhận biết',ids:['ac','pu','ct','sp','ht','nb','tn1','gt','dem','tn'],
+     nhan:'Hỏi chất nào phản ứng với acetic acid, hiện tượng, vai trò của H2SO4 đặc.',
+     cach:['Phản ứng với: kim loại trước H, oxide base, base, muối carbonate.','Không phản ứng với: Cu, Ag, NaCl, Na2SO4.','Có khí CO2 thoát ra: gặp muối carbonate.'],
+     vd:{de:'Nêu cách loại cặn CaCO3 trong ấm đun nước.',giai:['Ngâm ấm với giấm.','Acetic acid hoà tan CaCO3, sủi bọt CO2.']},
+     sai:'Cho rằng acetic acid tác dụng được với mọi kim loại.'},
+    {t:'Bài tính về tính acid',ids:['mg','naoh','ca','giam','haip','hh'],
+     nhan:'Cho khối lượng kim loại, muối carbonate, hoặc trung hoà bằng NaOH.',
+     cach:['Với kim loại hoá trị II hoặc CaCO3: cần 2 mol acid cho 1 mol.','Với NaOH: tỉ lệ 1 : 1.','Hỗn hợp với ethylic alcohol: chỉ acid tác dụng với NaOH; cả hai tác dụng với Na.'],
+     vd:{de:'Trung hoà 100 mL CH3COOH 0,5 M cần bao nhiêu mL NaOH 1 M?',giai:['n(acid) = 0,05 mol = n(NaOH).','V = 0,05 : 1 = 0,05 L = 50 mL.']},
+     sai:'Để thể tích là mL khi nhân với nồng độ mol.'},
+    {t:'Ester hoá, lên men giấm có hiệu suất',ids:['es','esh','men'],
+     nhan:'Có từ “hiệu suất” hoặc cho lượng ester thực tế.',
+     cach:['Tính lượng sản phẩm theo lí thuyết.','Biết hiệu suất: thực tế = lí thuyết · hiệu suất.','Hỏi hiệu suất: thực tế : lí thuyết · 100%.'],
+     vd:{de:'Cho 6 g acetic acid tác dụng với cồn dư, thu được 6,6 g ester. Tính hiệu suất.',giai:['n(acid) = 0,1 mol nên lí thuyết được 8,8 g ester.','6,6 : 8,8 · 100% = 75%.']},
+     sai:'Lấy khối lượng ester chia cho khối lượng acid.'},
+  ],
+  giai:{haip:'Phần 1 cho biết số mol acid; phần 2 cho biết tổng số mol acid và alcohol.',mg:'1 mol kim loại hoá trị II cho 1 mol H2.',naoh:'Phản ứng theo tỉ lệ 1 : 1.',ca:'1 mol CaCO3 cho 1 mol CO2.',giam:'Nhân khối lượng dung dịch với nồng độ phần trăm.',es:'Acid hết, alcohol dư nên tính theo acid.',esh:'Tính khối lượng ester theo lí thuyết trước.',men:'Đổi thể tích rượu ra khối lượng ethylic alcohol nguyên chất.'},
+},9);

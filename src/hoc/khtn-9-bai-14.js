@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 14. Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều */
+const {bai}=require('./ki-hieu-khtn.js');
+module.exports=bai(14,{
+  sim:'kh-camung',
+  moTa:'Hiện tượng cảm ứng điện từ, điều kiện có dòng điện cảm ứng và nguyên tắc tạo ra dòng điện xoay chiều.',
+  mucTieu:['Nêu được điều kiện xuất hiện dòng điện cảm ứng.','Giải thích được nguyên tắc tạo ra dòng điện xoay chiều.','Nêu được cấu tạo chính của máy phát điện xoay chiều.'],
+  lyThuyet:[
+    {t:'Hiện tượng cảm ứng điện từ',
+     h:'<p>Khi <b>số đường sức từ</b> xuyên qua tiết diện của cuộn dây dẫn <b>kín</b> thay đổi (tăng hoặc giảm) thì trong cuộn dây xuất hiện <b>dòng điện cảm ứng</b>.</p><ul><li>Đưa nam châm lại gần hoặc ra xa cuộn dây.</li><li>Quay nam châm trước cuộn dây hoặc quay cuộn dây trong từ trường.</li><li>Đóng, ngắt mạch nam châm điện đặt gần cuộn dây.</li></ul>',
+     saiHay:'Cho rằng cứ có nam châm trong cuộn dây là có dòng điện. Nam châm đứng yên thì số đường sức từ không đổi, không có dòng điện.',
+     hoi:{q:'Trường hợp nào có dòng điện cảm ứng?',o:['Nam châm nằm yên trong cuộn dây','Cuộn dây hở, nam châm chuyển động','Rút nam châm ra khỏi cuộn dây kín','Nam châm và cuộn dây đứng yên cạnh nhau'],d:2,g:'Rút ra thì số đường sức từ qua cuộn dây giảm.'}},
+    {t:'Chiều của dòng điện cảm ứng',
+     h:'<p>Số đường sức từ <b>đang tăng</b> chuyển sang <b>đang giảm</b> thì dòng điện cảm ứng đổi chiều. Đổi cực nam châm, dòng điện cũng đổi chiều. Vì vậy hai đèn LED mắc song song ngược cực sẽ <b>luân phiên sáng</b> khi nam châm lại gần rồi ra xa.</p>',
+     hoi:{q:'Đưa cực Bắc lại gần thì kim lệch phải. Đưa cực Bắc ra xa thì kim',o:['lệch trái','lệch phải','đứng yên ở số 0','lệch phải mạnh hơn'],d:0,g:'Đường sức từ đang tăng đổi thành đang giảm.'}},
+    {t:'Dòng điện xoay chiều',
+     h:'<p>Dòng điện có chiều luân phiên thay đổi gọi là dòng điện xoay chiều. Cho nam châm quay trước cuộn dây kín, hoặc cho cuộn dây kín quay trong từ trường, số đường sức từ qua cuộn dây luân phiên tăng, giảm nên sinh ra dòng điện xoay chiều.</p><p><b>Máy phát điện xoay chiều</b> gồm hai bộ phận chính: nam châm và cuộn dây dẫn; một bộ phận đứng yên, bộ phận kia quay. Điện lưới nước ta có tần số 50 Hz.</p>',
+     hoi:{q:'Hai bộ phận chính của máy phát điện xoay chiều là',o:['pin và cuộn dây','nam châm và cuộn dây','lõi sắt và pin','bóng đèn và nam châm'],d:1,g:'Nam châm tạo từ trường, cuộn dây sinh ra dòng điện.'}},
+  ],
+  nhoNhanh:[['Điều kiện','Số đường sức từ qua cuộn dây kín thay đổi'],['Đứng yên tương đối','Không có dòng điện'],['Tăng đổi thành giảm','Dòng điện đổi chiều'],['Máy phát điện','Nam châm và cuộn dây'],['50 Hz','Mỗi giây đổi chiều 100 lần']],
+  dang:[
+    {t:'Khi nào có dòng điện cảm ứng',ids:['cu','khong','tnkim','bop','hinh','d1'],
+     nhan:'Mô tả chuyển động của nam châm, cuộn dây rồi hỏi có dòng điện không.',
+     cach:['Cuộn dây có kín không?','Số đường sức từ xuyên qua nó có thay đổi không?','Đủ cả hai thì có dòng điện cảm ứng.'],
+     vd:{de:'Nam châm và vòng dây kín cùng chuyển động sang phải với tốc độ như nhau. Có dòng điện cảm ứng không?',giai:['Khoảng cách giữa chúng không đổi.','Số đường sức từ qua vòng dây không đổi nên không có dòng điện.']},
+     sai:'Chỉ nhìn thấy nam châm chuyển động là kết luận có dòng điện.'},
+    {t:'Chiều dòng điện, máy phát điện',ids:['xc','tnled','mp','ch','den','dao','d2','dem'],
+     nhan:'Hỏi kim điện kế lệch phía nào, đèn LED sáng ra sao, cấu tạo máy phát.',
+     cach:['Đổi cực hoặc đổi chiều chuyển động: dòng điện đổi chiều.','Đổi cả hai: chiều dòng điện như cũ.'],
+     vd:{de:'Đưa cực Bắc lại gần, kim lệch phải. Đưa cực Nam ra xa thì kim lệch phía nào?',giai:['Đổi cực: kim đổi phía. Đổi chiều chuyển động: đổi phía lần nữa.','Kim vẫn lệch phải.']},
+     sai:'Nhầm pin, ắc quy cho dòng điện xoay chiều.'},
+    {t:'Tần số và số lần đổi chiều',ids:['dc','f'],
+     nhan:'Cho tần số hoặc số lần đổi chiều trong một giây.',
+     cach:['Mỗi chu kì đổi chiều 2 lần.','Số lần trong 1 giây = 2 · tần số.'],
+     vd:{de:'Dòng điện 50 Hz đổi chiều bao nhiêu lần trong 2 giây?',giai:['1 giây: 2 · 50 = 100 lần.','2 giây: 200 lần.']},
+     sai:'Quên nhân 2.'},
+  ],
+  giai:{dc:'Mỗi chu kì dòng điện đổi chiều 2 lần.',f:'Số lần đổi chiều trong 1 giây gấp đôi tần số.'},
+},9);

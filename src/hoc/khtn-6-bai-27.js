@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 27. Vi khuẩn */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(27,{
+  moTa:'Hình dạng, cấu tạo của vi khuẩn; lợi ích, tác hại, các bệnh do vi khuẩn và cách phòng.',
+  mucTieu:['Nêu được hình dạng, cấu tạo của vi khuẩn.','Kể được vai trò và bệnh do vi khuẩn.','Nêu được cách phòng bệnh, dùng kháng sinh đúng.'],
+  lyThuyet:[
+    {t:'Hình dạng và cấu tạo',
+     h:'<p>Vi khuẩn là cơ thể <b>đơn bào, nhân sơ</b>, rất nhỏ. Có dạng hình que, hình cầu, hình xoắn.</p>'+y([['Thành tế bào, màng tế bào','bảo vệ, trao đổi chất'],['Tế bào chất','nơi diễn ra các hoạt động sống'],['Vùng nhân','chứa vật chất di truyền'],['Roi, lông (ở một số loài)','di chuyển, bám']]),
+     hoi:{q:'Vi khuẩn có tế bào',o:['nhân thực','không có màng','nhân sơ','có lục lạp'],d:2,g:'Vi khuẩn chưa có màng nhân.'}},
+    {t:'Lợi ích và tác hại',
+     h:y([['Có lợi','phân huỷ xác sinh vật; cố định đạm; làm sữa chua, dưa muối; giúp tiêu hoá'],['Có hại','gây bệnh; làm hỏng thức ăn']]),
+     saiHay:'Cho rằng vi khuẩn nào cũng có hại. Phần lớn vô hại hoặc có ích.',
+     hoi:{q:'Vi khuẩn lactic dùng để',o:['làm sữa chua','gây bệnh lao','làm bánh mì nở','sản xuất vaccine cúm'],d:0,g:'Chúng biến đường trong sữa thành lactic acid.'}},
+    {t:'Bệnh do vi khuẩn và cách phòng',
+     h:'<p><b>Bệnh:</b> tả, lao phổi, uốn ván, phong. (Cúm, sởi do virus; hắc lào do nấm.)</p><p><b>Phòng:</b> rửa tay, ăn chín uống sôi, giữ vệ sinh, tiêm vaccine. <b>Thuốc kháng sinh</b> diệt vi khuẩn nhưng phải dùng đúng loại, đúng liều, đủ ngày theo bác sĩ.</p>',
+     hoi:{q:'Bệnh nào do vi khuẩn gây ra?',o:['Cúm','Sởi','Hắc lào','Lao phổi'],d:3,g:'Hai bệnh đầu do virus, hắc lào do nấm.'}},
+  ],
+  nhoNhanh:[['Vi khuẩn','Đơn bào, nhân sơ'],['Hình dạng','Que, cầu, xoắn'],['Có lợi','Phân huỷ xác, làm sữa chua'],['Bệnh','Tả, lao, uốn ván, phong'],['Phòng bệnh','Rửa tay, ăn chín, tiêm vaccine'],['Kháng sinh','Dùng theo bác sĩ']],
+  dang:[
+    {t:'Cấu tạo, vai trò của vi khuẩn',ids:['vk','zg'],
+     nhan:'Hỏi hình dạng, thành phần cấu tạo, lợi ích.',
+     cach:['Nhớ hai từ khoá: đơn bào, nhân sơ.'],
+     vd:{de:'Roi của vi khuẩn dùng để làm gì?',giai:['Roi quẫy trong nước.','Giúp vi khuẩn di chuyển.']},
+     sai:'Nói vi khuẩn có nhân hoàn chỉnh.'},
+    {t:'Bệnh và cách phòng',ids:['bv','vd','ks'],
+     nhan:'Cho dãy bệnh, hỏi bệnh nào do vi khuẩn; cách phòng.',
+     cach:['Nhớ nhóm vi khuẩn: tả, lao, uốn ván, phong.','Loại các bệnh do virus (cúm, sởi, dại) và do nấm (hắc lào).'],
+     vd:{de:'Bị cảm cúm có nên tự mua kháng sinh uống không?',giai:['Cúm do virus, kháng sinh không có tác dụng.','Không nên.']},
+     sai:'Dừng thuốc kháng sinh ngay khi thấy đỡ.'},
+    {t:'Tính số vi khuẩn',ids:['ps'],
+     nhan:'Cho thời gian một lần phân đôi và tổng thời gian.',
+     cach:['Số lần phân đôi = tổng thời gian : thời gian mỗi lần.','Số vi khuẩn = 2 nhân với chính nó bấy nhiêu lần.'],
+     vd:{de:'Cứ 20 phút phân đôi một lần. Sau 1 giờ, 1 vi khuẩn thành mấy?',giai:['60 : 20 = 3 lần.','2 · 2 · 2 = 8 vi khuẩn.']},
+     sai:'Lấy số lần nhân 2.'},
+  ],
+  giai:{bv:'Loại các bệnh do virus và do nấm. =>',ps:'Tính số lần phân đôi trước, mỗi lần số vi khuẩn gấp đôi.'},
+},6);

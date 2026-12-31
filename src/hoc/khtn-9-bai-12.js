@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 9, Bài 12. Đoạn mạch nối tiếp, song song */
+const {bai,y}=require('./ki-hieu-khtn.js');
+module.exports=bai(12,{
+  sim:'kh-ntss',
+  moTa:'Cường độ dòng điện, hiệu điện thế, điện trở tương đương của đoạn mạch nối tiếp, song song và mạch hỗn hợp.',
+  mucTieu:['Nhận ra hai điện trở mắc nối tiếp hay song song.','Viết đúng hệ thức về $I$, $U$, $R$ của từng loại mạch.','Tính được mạch gồm hai, ba điện trở.'],
+  lyThuyet:[
+    {t:'Đoạn mạch nối tiếp',
+     h:'<p>Các điện trở nối đuôi nhau, dòng điện chỉ có <b>một đường đi</b>.</p>'+y([['Cường độ dòng điện','$I = I_1 = I_2$'],['Hiệu điện thế','$U = U_1 + U_2$'],['Điện trở tương đương','$R_{tđ} = R_1 + R_2$'],['Chia hiệu điện thế','$U_1 : U_2 = R_1 : R_2$']])+'<p>Một đèn hỏng thì cả mạch hở, các đèn khác cũng tắt.</p>',
+     hoi:{q:'Hai điện trở 10 Ω và 15 Ω nối tiếp có điện trở tương đương',o:['5 Ω','6 Ω','25 Ω','150 Ω'],d:2,g:'10 + 15 = 25 Ω.'}},
+    {t:'Đoạn mạch song song',
+     h:'<p>Các điện trở có chung hai đầu, dòng điện <b>chia nhánh</b>.</p>'+y([['Hiệu điện thế','$U = U_1 = U_2$'],['Cường độ dòng điện','$I = I_1 + I_2$'],['Điện trở tương đương','$[1|R_{tđ}] = [1|R_1] + [1|R_2]$, với hai điện trở: $R_{tđ} = [R_1*R_2|R_1 + R_2]$'],['Chia dòng điện','$I_1 : I_2 = R_2 : R_1$']])+'<p>$R_{tđ}$ luôn <b>nhỏ hơn</b> từng điện trở thành phần.</p>',
+     saiHay:'Tính ra 1 : $R_{tđ}$ rồi quên lấy nghịch đảo.',
+     hoi:{q:'Hai điện trở 6 Ω và 3 Ω song song có điện trở tương đương',o:['2 Ω','9 Ω','4,5 Ω','18 Ω'],d:0,g:'6 · 3 : (6 + 3) = 2 Ω.'}},
+    {t:'Mạch điện trong nhà',
+     h:'<p>Đồ dùng điện trong nhà mắc <b>song song</b> để mỗi thiết bị nhận đúng hiệu điện thế định mức 220 V và bật, tắt độc lập. Mắc thêm thiết bị thì điện trở tương đương giảm, dòng điện mạch chính <b>tăng</b>, dễ quá tải.</p>',
+     hoi:{q:'Cắm thêm một ấm điện vào ổ cắm nhiều lỗ đang dùng thì dòng điện ở dây chung',o:['giảm','tăng','không đổi','bằng 0'],d:1,g:'Thêm một nhánh song song nên dòng mạch chính tăng.'}},
+  ],
+  nhoNhanh:[['Nối tiếp','$I$ bằng nhau, $U$ cộng, $R$ cộng'],['Song song','$U$ bằng nhau, $I$ cộng'],['Hai điện trở song song','Tích chia tổng'],['$n$ điện trở $R$ giống nhau song song','$R : n$'],['Mạng điện gia đình','Mắc song song']],
+  dang:[
+    {t:'Nhận biết mạch, hệ thức',ids:['nt','ss','ctnt','ctss','tls','tln','nha','den','hinh','mot','sosanh'],
+     nhan:'Hỏi hệ thức đúng, vì sao mắc song song, điều gì xảy ra khi thêm điện trở hoặc hỏng một đèn.',
+     cach:['Lần theo dòng điện: một đường là nối tiếp, chia nhánh là song song.','Nối tiếp: điện trở lớn nhận hiệu điện thế lớn.','Song song: điện trở lớn có dòng điện nhỏ.'],
+     vd:{de:'$R_1$ = 10 Ω nối tiếp $R_2$ = 30 Ω. So sánh $U_1$ và $U_2$.',giai:['$I$ như nhau nên $U$ tỉ lệ với $R$.','$U_2 = 3*U_1$.']},
+     sai:'Mạch song song mà cho dòng điện qua các nhánh bằng nhau.'},
+    {t:'Bài toán mạch nối tiếp',ids:['rnt','Int','U1','R2','d1'],
+     nhan:'Các điện trở nối tiếp, cho hiệu điện thế hai đầu mạch.',
+     cach:['$R_{tđ}$ bằng tổng các điện trở.','$I = U : R_{tđ}$.','$U_1 = I*R_1$.'],
+     vd:{de:'10 Ω và 20 Ω nối tiếp vào 12 V. Tính $U_1$.',giai:['$R_{tđ}$ = 30 Ω, $I$ = 12 : 30 = 0,4 A.','$U_1$ = 0,4 · 10 = 4 V.']},
+     sai:'Lấy cả hiệu điện thế nguồn chia cho riêng $R_1$.'},
+    {t:'Bài toán mạch song song, mạch hỗn hợp',ids:['rss','nR','Iss','R2s','hh','d2'],
+     nhan:'Có các nhánh chung hai đầu, hoặc một điện trở nối tiếp với cụm song song.',
+     cach:['Song song: tính dòng từng nhánh $I_1 = U : R_1$, $I_2 = U : R_2$ rồi cộng.','Hỗn hợp: thay cụm song song bằng một điện trở tương đương, mạch thành nối tiếp.'],
+     vd:{de:'$R_1$ = 4 Ω nối tiếp với cụm ($R_2$ = 6 Ω song song $R_3$ = 12 Ω), $U$ = 16 V. Tính dòng qua $R_1$.',giai:['$R_{23}$ = 6 · 12 : 18 = 4 Ω.','$R_{tđ}$ = 4 + 4 = 8 Ω.','$I$ = 16 : 8 = 2 A.']},
+     sai:'Cộng luôn cả ba điện trở trong mạch hỗn hợp.'},
+  ],
+  giai:{rnt:'Nối tiếp nên cộng tất cả các điện trở.',rss:'Hai điện trở song song: tích chia tổng.',nR:'Các điện trở bằng nhau song song: lấy một điện trở chia số điện trở.',Int:'Hai điện trở nối tiếp: tính điện trở tương đương trước.',U1:'Tính dòng điện chung của mạch rồi nhân với $R_1$.',Iss:'Tính dòng điện từng nhánh rồi cộng.',R2:'Tính điện trở của cả mạch rồi trừ $R_1$.',R2s:'Tìm dòng điện qua nhánh $R_2$.',hh:'Gộp hai điện trở song song trước, rồi cộng với $R_1$.'},
+},9);

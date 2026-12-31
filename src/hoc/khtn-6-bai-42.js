@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 6, Bài 42. Biến dạng của lò xo */
+const {bai,y,bang,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(42,{
+  sim:'kh-loxo',
+  moTa:'Biến dạng của lò xo, độ dãn, độ dãn tỉ lệ với khối lượng vật treo và cách tính.',
+  mucTieu:['Nêu được đặc điểm biến dạng của lò xo.','Tính được độ dãn của lò xo.','Dùng được quan hệ tỉ lệ giữa độ dãn và khối lượng vật treo.'],
+  lyThuyet:[
+    {t:'Biến dạng của lò xo',
+     h:'<p>Kéo hoặc nén lò xo vừa phải thì nó đổi chiều dài, <b>thôi tác dụng lực thì trở lại như cũ</b>. Dây cao su, quả bóng cao su cũng có tính chất này.</p><p>Kéo quá mạnh thì lò xo bị hỏng, không trở lại chiều dài ban đầu.</p>',
+     hoi:{q:'Vật nào biến dạng giống lò xo?',o:['Đất nặn','Tờ giấy bị vò','Dây cao su','Viên phấn bị bẻ'],d:2,g:'Thả tay ra, dây cao su co lại như cũ.'}},
+    {t:'Độ dãn',
+     h:giua('$Δl = l − l_0$')+y([['$l_0$','chiều dài tự nhiên, lúc chưa treo vật'],['$l$','chiều dài khi treo vật']])+'<p>Bị nén thì độ nén bằng $l_0 − l$.</p>',
+     saiHay:'Lấy luôn chiều dài lúc treo vật làm độ dãn.',
+     hoi:{q:'Lò xo dài tự nhiên 12 cm, treo vật thì dài 15 cm. Độ dãn là',o:['3 cm','15 cm','27 cm','12 cm'],d:0,g:'15 − 12 = 3.'}},
+    {t:'Độ dãn tỉ lệ với khối lượng vật treo',
+     h:'<p>Lò xo treo thẳng đứng: khối lượng vật treo tăng bao nhiêu lần thì <b>độ dãn</b> tăng bấy nhiêu lần.</p>'+bang(['Khối lượng','Độ dãn','Chiều dài (l₀ = 10 cm)'],[['50 g','1 cm','11 cm'],['100 g','2 cm','12 cm'],['200 g','4 cm','14 cm']])+'<p>Chú ý: <b>chiều dài không tỉ lệ</b> với khối lượng. Ứng dụng: lực kế, cân lò xo, giảm xóc xe máy, kẹp quần áo.</p>',
+     hoi:{q:'Treo 40 g lò xo dãn 2 cm. Treo 120 g lò xo dãn',o:['2 cm','4 cm','8 cm','6 cm'],d:3,g:'120 gấp 3 lần 40 nên độ dãn gấp 3.'}},
+  ],
+  nhoNhanh:[['Độ dãn','Chiều dài lúc treo − chiều dài tự nhiên'],['Độ nén','Chiều dài tự nhiên − chiều dài lúc nén'],['Tỉ lệ thuận','Độ dãn và khối lượng vật treo'],['Kéo quá mạnh','Lò xo hỏng'],['Dãn ít hơn','Lò xo cứng hơn'],['Ứng dụng','Lực kế, cân, giảm xóc']],
+  dang:[
+    {t:'Đặc điểm, ứng dụng của lò xo',ids:['lx','dh','gg','kc','hon','hu','cu','dem1','d1'],
+     nhan:'Hỏi vật nào giống lò xo, lò xo nào cứng hơn, ứng dụng.',
+     cach:['Cùng một vật treo: lò xo dãn ít hơn thì cứng hơn.','Bỏ lực ra mà trở lại hình cũ thì giống lò xo.'],
+     vd:{de:'Treo cùng quả nặng, lò xo A dãn 2 cm, lò xo B dãn 6 cm. Lò xo nào mềm hơn?',giai:['B dãn nhiều hơn.','B mềm hơn.']},
+     sai:'Cho rằng lò xo dài hơn thì mềm hơn.'},
+    {t:'Tính độ dãn, độ nén',ids:['dgi','dan','tnh','nen','tn1'],
+     nhan:'Cho hai chiều dài hoặc hình vẽ có thước.',
+     cach:['Đọc chiều dài lúc chưa treo và lúc treo vật.','Lấy số lớn trừ số nhỏ.'],
+     vd:{de:'Lò xo 20 cm bị nén còn 17 cm. Độ nén là bao nhiêu?',giai:['20 − 17','= 3 cm.']},
+     sai:'Đọc thước ở đầu trên của lò xo khi thước không bắt đầu từ 0.'},
+    {t:'Dùng quan hệ tỉ lệ',ids:['tl','dai','kl','tu'],
+     nhan:'Cho độ dãn ứng với một khối lượng, hỏi khối lượng khác.',
+     cach:['Tính khối lượng gấp mấy lần rồi nhân độ dãn.','Muốn có chiều dài thì cộng thêm chiều dài tự nhiên.','Chưa biết chiều dài tự nhiên: lấy hiệu hai lần treo để biết mỗi gam dãn bao nhiêu.'],
+     vd:{de:'Lò xo dài tự nhiên 10 cm, treo 50 g dãn 1 cm. Treo 200 g thì dài bao nhiêu?',giai:['200 g gấp 4 lần 50 g: dãn 4 cm.','Dài 10 + 4 = 14 cm.']},
+     sai:'Nhân chiều dài lò xo theo tỉ lệ: 11 · 4 = 44 cm.'},
+  ],
+  giai:{dan:'Lấy chiều dài lúc treo vật trừ chiều dài tự nhiên.',tnh:'Đọc chiều dài lò xo trước và sau khi treo vật trên thước.',dai:'Tính độ dãn mới theo tỉ lệ rồi cộng chiều dài tự nhiên.',kl:'Độ dãn gấp mấy lần thì khối lượng gấp bấy nhiêu lần.',tu:'So hai lần treo để biết phần khối lượng thêm vào làm lò xo dãn bao nhiêu.',nen:'Lấy chiều dài tự nhiên trừ chiều dài lúc bị nén.'},
+},6);
