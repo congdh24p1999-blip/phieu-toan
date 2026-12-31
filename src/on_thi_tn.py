@@ -1,8 +1,9 @@
-"""Trang Ôn thi tốt nghiệp THPT cho học sinh, môn Toán (on-thi-tot-nghiep.html) và môn Vật lí (on-thi-tot-nghiep-vat-li.html), sitegen.py dựng.
+"""Trang Ôn thi tốt nghiệp THPT cho học sinh, môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html)
+và Hoá học (on-thi-tot-nghiep-hoa-hoc.html), sitegen.py dựng.
 
-Vòng ôn: làm đề thử (online.js) → điểm từng chủ đề (online.js ghi vào localStorage xdt-tn, Vật lí là xdt-tn-ly) → chủ đề nên ôn trước
+Vòng ôn: làm đề thử (online.js) → điểm từng chủ đề (online.js ghi vào localStorage xdt-tn, Vật lí là xdt-tn-ly, Hoá học là xdt-tn-hoa) → chủ đề nên ôn trước
 → bài học của chủ đề đó (hoc/toan-<lớp>/) → luyện câu của chủ đề → làm đề khác.
-Chủ đề và số câu theo BLUEPRINT['12tn'] trong core3.js, Vật lí ở cuối src/ly/ly-khung.js: tools/thu-on-thi.js so hai bên, lệch là báo lỗi.
+Chủ đề và số câu theo BLUEPRINT['12tn'] trong core3.js, Vật lí ở cuối src/ly/ly-khung.js, Hoá học ở cuối src/hoa/hoa-khung.js: tools/thu-on-thi.js so hai bên, lệch là báo lỗi.
 """
 import re
 
@@ -80,6 +81,7 @@ CSS = '''
 .phan summary{cursor:pointer;font-weight:600;min-height:46px;padding:11px 0}
 .phan summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .phan ul{margin:0 0 12px;padding-left:20px}
+@media (min-width:481px){.cd .kq br{display:none}}
 @media (max-width:480px){.ott{padding:14px}.ott .nut .btnlink{width:100%;justify-content:center;text-align:center}.cd>summary{padding:9px 12px}.cd .trong{padding:4px 12px 14px}}
 '''
 
@@ -96,33 +98,76 @@ LY_FNAME = 'on-thi-tot-nghiep-vat-li.html'
 LY_TITLE = 'Ôn thi tốt nghiệp THPT 2027 môn Vật lí: làm đề thử, biết chủ đề cần ôn'
 LY_DESC = 'Làm đề thử tốt nghiệp THPT môn Vật lí 50 phút chấm điểm ngay, xem điểm từng chủ đề, biết nên ôn chủ đề nào trước và mở đúng bài cần học.'
 LY_H1 = 'Ôn thi tốt nghiệp THPT môn Vật lí'
-# mã chủ đề: (tên, số câu trắc nghiệm, đúng sai, trả lời ngắn ít nhất, nhiều nhất, lớp, các bài). 103 và 104 thay nhau một câu trả lời ngắn.
+# mã chủ đề: (tên, số câu trắc nghiệm, đúng sai, trả lời ngắn, lớp, các bài); cặp (ít nhất, nhiều nhất) khi đề chọn một trong vài chủ đề.
 LY_CHU_DE = {
-    101: ('Vật lí nhiệt', 4, 1, 1, 1, 12, range(1, 8)),
-    102: ('Khí lí tưởng', 5, 1, 2, 2, 12, range(8, 14)),
-    103: ('Từ trường', 4, 1, 1, 2, 12, range(14, 21)),
-    104: ('Vật lí hạt nhân', 3, 1, 1, 2, 12, range(21, 26)),
-    105: ('Vật lí 11: dao động, sóng, điện trường, dòng điện', 1, 0, 0, 0, 11, range(1, 27)),
-    106: ('Vật lí 10: động học, động lực học, năng lượng', 1, 0, 0, 0, 10, [*range(4, 21), *range(23, 33)]),
+    101: ('Vật lí nhiệt', 4, 1, 1, 12, range(1, 8)),
+    102: ('Khí lí tưởng', 5, 1, 2, 12, range(8, 14)),
+    103: ('Từ trường', 4, 1, (1, 2), 12, range(14, 21)),
+    104: ('Vật lí hạt nhân', 3, 1, (1, 2), 12, range(21, 26)),
+    105: ('Vật lí 11: dao động, sóng, điện trường, dòng điện', 1, 0, 0, 11, range(1, 27)),
+    106: ('Vật lí 10: động học, động lực học, năng lượng', 1, 0, 0, 10, [*range(4, 21), *range(23, 33)]),
 }
-_ly_d = lambda x, n: x[1] * .25 + x[2] + n * .25
-_LY_LINK = 'vat-li.html?lam=1&amp;tu=1&amp;g=12&amp;k=tn&amp;s=chuan&amp;d=chuan&amp;c=101&amp;t=50&amp;sol=1'
-_LY_LUYEN = 'vat-li.html?lam=1&amp;tu=1&amp;tn=1&amp;m=ws&amp;g={g}&amp;les={les}&amp;n=10&amp;wk=mix&amp;d=chuan&amp;c=101&amp;luyen=1&amp;sol=1'
+LY = dict(ma='ly', ten='Vật lí', trang='vat-li.html', cd=LY_CHU_DE, muc_luc={
+        105: 'Cả phần này chỉ có 1 câu trắc nghiệm, nên ôn sau cùng.', 106: 'Cả phần này chỉ có 1 câu trắc nghiệm, nên ôn sau cùng.'},
+    dan='Bốn chương của lớp 12 chiếm 9,5/10 điểm.',
+    p1=['Mỗi câu 0,25 điểm, phần lớn là nhận biết, thông hiểu. Câu lí thuyết làm dưới nửa phút để dành giờ cho câu tính.',
+        'Đọc kĩ chữ “không”, “sai” trong câu hỏi. Câu tính thì đổi đơn vị trước: độ C ra kelvin, lít ra mét khối, xăngtimét vuông ra mét vuông.'],
+    p2=['Bốn ý dùng chung một tình huống, thường là thí nghiệm hoặc đồ thị. Đọc hình và số liệu một lần cho chắc rồi mới xét từng ý.',
+        'Ý sau có thể dùng kết quả của ý trước, nên ghi lại số đã tính, đừng làm tròn sớm.'],
+    p3='Xem đề hỏi theo đơn vị nào, hoặc hỏi x trong dạng x·10ⁿ, trước khi ghi.',
+    can_cu='Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2026.')
+
+# ---------- môn Hoá học ----------
+HOA_FNAME = 'on-thi-tot-nghiep-hoa-hoc.html'
+HOA_TITLE = 'Ôn thi tốt nghiệp THPT 2027 môn Hoá học: làm đề thử, biết chủ đề cần ôn'
+HOA_DESC = 'Làm đề thử tốt nghiệp THPT môn Hoá học 50 phút chấm điểm ngay, xem điểm từng chủ đề, biết nên ôn chủ đề nào trước và mở đúng bài cần học.'
+HOA_H1 = 'Ôn thi tốt nghiệp THPT môn Hoá học'
+HOA_CHU_DE = {
+    101: ('Ester, lipid, carbohydrate', 4, (0, 2), 1, 12, range(1, 8)),
+    102: ('Hợp chất chứa nitrogen, polymer', 4, (0, 2), 1, 12, range(8, 15)),
+    103: ('Pin điện và điện phân', 2, (0, 1), 1, 12, range(15, 18)),
+    104: ('Đại cương kim loại, nguyên tố nhóm IA, IIA', 3, (0, 2), 1, 12, range(18, 27)),
+    105: ('Kim loại chuyển tiếp dãy thứ nhất, phức chất', 2, (0, 1), 1, 12, range(27, 31)),
+    106: ('Hoá học 11: cân bằng hoá học, nitrogen, sulfur', 1, (0, 1), (0, 1), 11, range(1, 10)),
+    107: ('Hoá học 11: hữu cơ', 1, (0, 1), (0, 1), 11, range(10, 26)),
+    108: ('Hoá học 10: nguyên tử, liên kết, năng lượng, tốc độ phản ứng', 1, 0, (0, 1), 10, range(1, 24)),
+}
+HOA = dict(ma='hoa', ten='Hoá học', trang='hoa-hoc.html', cd=HOA_CHU_DE, muc_luc={
+        108: 'Cả phần này nhiều nhất 2 câu, 0,5 điểm, nên ôn sau cùng. Xem trước Bài 17 (enthalpy) và Bài 19 (tốc độ phản ứng).'},
+    dan='Năm chủ đề của lớp 12 chiếm 8 đến 9 trong 10 điểm. Câu đúng sai của mỗi đề rơi vào các chủ đề khác nhau nên điểm một chủ đề thay đổi theo đề.',
+    p1=['Mỗi câu 0,25 điểm, phần lớn là nhận biết, thông hiểu. Câu lí thuyết làm dưới nửa phút để dành giờ cho câu tính.',
+        'Đọc kĩ chữ “không”, “sai” trong câu hỏi. Gặp tên chất thì viết nhanh công thức ra nháp rồi mới chọn.'],
+    p2=['Bốn ý dùng chung một tình huống, thường là thí nghiệm, quy trình sản xuất hoặc bảng số liệu. Đọc dữ kiện một lần cho chắc rồi mới xét từng ý.',
+        'Viết phương trình và tính số mol trước, vì các ý sau hay dùng lại. Đừng làm tròn sớm.'],
+    p3='Bài có hiệu suất thì xem đề cho hiệu suất để tính lượng chất đầu hay lượng sản phẩm. Kiểm tra đơn vị đề hỏi (gam, kg, tấn, lít) trước khi ghi.',
+    can_cu='Cấu trúc 18 + 4 + 6 câu, 50 phút là cấu trúc đề thi từ năm 2025. Số câu mỗi chủ đề là ước lượng theo các bài nhận định đề thi năm 2025 và 2026, không phải ma trận chính thức.')
+
+_LINK_MON = '{trang}?lam=1&amp;tu=1&amp;g=12&amp;k=tn&amp;s=chuan&amp;d=chuan&amp;c=101&amp;t=50&amp;sol=1'
+_LUYEN_MON = '{trang}?lam=1&amp;tu=1&amp;tn=1&amp;m=ws&amp;g={g}&amp;les={les}&amp;n=10&amp;wk=mix&amp;d=chuan&amp;c=101&amp;luyen=1&amp;sol=1'
+_cap = lambda n: n if isinstance(n, tuple) else (n, n)
+_cau = lambda n, t: (lambda a, b: '' if not b else f'{a} {t}' if a == b else f'tối đa {b} {t}' if not a else f'{a} hoặc {b} {t}')(*_cap(n))
 
 def body_ly(js):
-    cd = ''
-    for c, x in LY_CHU_DE.items():
-        t, a, b, d1, d2, g, bai = x
+    return _mon_khac(js, LY)
+
+def body_hoa(js):
+    return _mon_khac(js, HOA)
+
+def _mon_khac(js, M):
+    """Trang của môn khác Toán: đề 18 + 4 + 6 câu, 50 phút; M là LY hoặc HOA ở trên."""
+    cd, link = '', _LINK_MON.format(trang=M['trang'])
+    for c, (t, a, b, d, g, bai) in M['cd'].items():
         ten = _bai(js, g)
-        cau = ' · '.join(y for y, n in ((f'{a} trắc nghiệm', a), (f'{b} đúng sai', b), (f'{d1} trả lời ngắn' if d1 == d2 else f'{d1} hoặc {d2} trả lời ngắn', d1)) if n)
-        t1, t2 = _ly_d(x, d1), _ly_d(x, d2)
-        if g == 12:
-            hoc = f'<h3>Vật lí {g}</h3><ul>' + ''.join(f'<li><a href="hoc/ly-{g}/bai-{n}.html" data-bai="ly-{g}-{n}"><span>Bài {n}. {ten[n]}</span><small></small></a></li>' for n in bai) + '</ul>'
+        cau = ' · '.join(filter(None, (_cau(a, 'trắc nghiệm'), _cau(b, 'đúng sai'), _cau(d, 'trả lời ngắn'))))
+        t1, t2 = (a * .25 + _cap(b)[i] + _cap(d)[i] * .25 for i in (0, 1))
+        if c in M['muc_luc']:
+            hoc = f'<p>{M["muc_luc"][c]} Mở từng bài, đọc mục <b>Nhớ nhanh trước khi kiểm tra</b> là đủ.</p><ul><li><a href="hoc/{M["ma"]}-{g}/"><span>Mục lục {M["ten"]} {g}</span><small>{len(ten)} bài</small></a></li></ul>'
         else:
-            hoc = f'<p>Cả phần này chỉ có 1 câu trắc nghiệm, nên ôn sau cùng. Mở từng bài, đọc mục <b>Nhớ nhanh trước khi kiểm tra</b> là đủ.</p><ul><li><a href="hoc/ly-{g}/"><span>Mục lục Vật lí {g}</span><small>{len(ten)} bài</small></a></li></ul>'
-        cd += (f'      <details class="cd" id="cd-{c}" data-cd="{c}" data-d="{t1:g}"><summary><span><b>{t}</b><small>{cau}</small></span><span class="kq">{so(t1) if t1 == t2 else so(t1) + " – " + so(t2)} điểm</span></summary>\n'
-               f'        <div class="trong">{hoc}<a class="btnlink" data-ma href="{_LY_LUYEN.format(g=g, les=".".join(map(str, bai)))}">Luyện 10 câu chủ đề này</a></div></details>\n')
-    assert sum(_ly_d(x, x[3]) for x in LY_CHU_DE.values()) + .25 == 10
+            hoc = f'<h3>{M["ten"]} {g}</h3><ul>' + ''.join(f'<li><a href="hoc/{M["ma"]}-{g}/bai-{n}.html" data-bai="{M["ma"]}-{g}-{n}"><span>Bài {n}. {ten[n]}</span><small></small></a></li>' for n in bai) + '</ul>'
+        cd += (f'      <details class="cd" id="cd-{c}" data-cd="{c}" data-d="{t1:g}"><summary><span><b>{t}</b><small>{cau}</small></span><span class="kq">{so(t1) if t1 == t2 else so(t1) + " – " + so(t2) + " <br>"}{" điểm" if t1 == t2 else "điểm"}</span></summary>\n'
+               f'        <div class="trong">{hoc}<a class="btnlink" data-ma href="{_LUYEN_MON.format(trang=M["trang"], g=g, les=".".join(map(str, bai)))}">Luyện 10 câu chủ đề này</a></div></details>\n')
+    li = lambda L: ''.join(f'\n        <li>{x}</li>' for x in L)
+    khac = ', '.join(f'<a href="{f}">môn {t}</a>' for t, f in (('Toán', FNAME), ('Vật lí', LY_FNAME), ('Hoá học', HOA_FNAME)) if t != M['ten'])
     return f'''
     <section class="ott" aria-labelledby="h-de-thu">
       <h2 id="h-de-thu">Làm đề thử</h2>
@@ -130,31 +175,27 @@ def body_ly(js):
       <fieldset class="muc"><legend>Mức độ</legend>
         <label><input type="radio" name="muc" value="co_ban"><span>Cơ bản</span></label><label><input type="radio" name="muc" value="chuan" checked><span>Chuẩn</span></label><label><input type="radio" name="muc" value="nang_cao"><span>Nâng cao</span></label>
       </fieldset>
-      <div class="nut"><a class="btnlink" id="lamDe" data-ma data-muc href="{_LY_LINK}">Bắt đầu làm đề thử</a><a class="btnlink alt" id="tungCau" data-ma data-muc href="{_LY_LINK.replace('&amp;t=50', '&amp;luyen=1')}">Làm từng câu, xem giải ngay</a></div>
+      <div class="nut"><a class="btnlink" id="lamDe" data-ma data-muc href="{link}">Bắt đầu làm đề thử</a><a class="btnlink alt" id="tungCau" data-ma data-muc href="{link.replace('&amp;t=50', '&amp;luyen=1')}">Làm từng câu, xem giải ngay</a></div>
       <p id="doDang" hidden></p>
     </section>
     <section class="ott" id="ket-qua" aria-labelledby="h-ket-qua" hidden></section>
     <section id="chu-de" aria-labelledby="h-chu-de">
       <h2 id="h-chu-de">Các chủ đề của đề thi</h2>
-      <p class="muted" id="cdDan">Bốn chương của lớp 12 chiếm 9,5/10 điểm. Bấm vào chủ đề để mở bài cần học.</p>
+      <p class="muted" id="cdDan">{M["dan"]} Bấm vào chủ đề để mở bài cần học.</p>
 {cd}    </section>
     <section class="phan" id="cach-lam" aria-labelledby="h-cach-lam">
       <h2 id="h-cach-lam">Cách làm từng phần</h2>
       <p class="muted">Làm sai không bị trừ điểm nên đừng bỏ trống câu nào. Thời gian dưới đây là gợi ý, em chỉnh theo sức mình.</p>
-      <details><summary>Phần I: 18 câu chọn một đáp án, 4,5 điểm, khoảng 15 phút</summary><ul>
-        <li>Mỗi câu 0,25 điểm, phần lớn là nhận biết, thông hiểu. Câu lí thuyết làm dưới nửa phút để dành giờ cho câu tính.</li>
-        <li>Đọc kĩ chữ “không”, “sai” trong câu hỏi. Câu tính thì đổi đơn vị trước: độ C ra kelvin, lít ra mét khối, xăngtimét vuông ra mét vuông.</li></ul></details>
+      <details><summary>Phần I: 18 câu chọn một đáp án, 4,5 điểm, khoảng 15 phút</summary><ul>{li(M["p1"])}</ul></details>
       <details><summary>Phần II: 4 câu đúng sai, 4 điểm, khoảng 18 phút</summary><ul>
-        <li>Trong mỗi câu, đúng 1 ý được 0,1 điểm, 2 ý 0,25, 3 ý 0,5, cả 4 ý 1 điểm. Sai một ý là mất nửa số điểm của câu.</li>
-        <li>Bốn ý dùng chung một tình huống, thường là thí nghiệm hoặc đồ thị. Đọc hình và số liệu một lần cho chắc rồi mới xét từng ý.</li>
-        <li>Ý sau có thể dùng kết quả của ý trước, nên ghi lại số đã tính, đừng làm tròn sớm.</li></ul></details>
+        <li>Trong mỗi câu, đúng 1 ý được 0,1 điểm, 2 ý 0,25, 3 ý 0,5, cả 4 ý 1 điểm. Sai một ý là mất nửa số điểm của câu.</li>{li(M["p2"])}</ul></details>
       <details><summary>Phần III: 6 câu trả lời ngắn, 1,5 điểm, khoảng 12 phút</summary><ul>
         <li>Mỗi câu 0,25 điểm, bằng một câu Phần I nhưng lâu hơn. Câu nào quá 3 phút chưa ra thì để lại.</li>
         <li>Đáp số không quá 4 kí tự, tính cả dấu trừ và dấu phẩy. Chỉ làm tròn ở bước cuối, đúng đến hàng mà đề yêu cầu.</li>
-        <li>Xem đề hỏi theo đơn vị nào, hoặc hỏi x trong dạng x·10ⁿ, trước khi ghi.</li></ul></details>
+        <li>{M["p3"]}</li></ul></details>
       <p>Còn 5 phút cuối: soát các câu đã đánh dấu, điền kín phiếu trả lời.</p>
     </section>
-    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="vat-li.html?lop=12&amp;ki=tn">tạo đề ôn thi tốt nghiệp môn Vật lí</a>. Ôn môn Toán: <a href="{FNAME}">trang ôn thi môn Toán</a>. Kết quả của em chỉ lưu trên máy này.</p>
+    <p class="note">{M["can_cu"]} Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="{M["trang"]}?lop=12&amp;ki=tn">tạo đề ôn thi tốt nghiệp môn {M["ten"]}</a>. Trang ôn thi các môn khác: {khac}. Kết quả của em chỉ lưu trên máy này.</p>
 '''
 
 def _toan(js):
@@ -201,7 +242,7 @@ def _toan(js):
         <li>Đọc lại đơn vị đề hỏi (triệu đồng, mét, phần trăm) trước khi ghi.</li></ul></details>
       <p>Còn 5 phút cuối: soát các câu đã đánh dấu, điền kín phiếu trả lời.</p>
     </section>
-    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Thi thêm Vật lí: <a href="{LY_FNAME}">trang ôn thi môn Vật lí</a>. Kết quả của em chỉ lưu trên máy này.</p>
+    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Trang ôn thi các môn khác: <a href="{LY_FNAME}">môn Vật lí</a>, <a href="{HOA_FNAME}">môn Hoá học</a>. Kết quả của em chỉ lưu trên máy này.</p>
 '''
 
 _JS = r"""<script>
@@ -210,6 +251,8 @@ _JS = r"""<script>
   if(!Array.isArray(L))L=[];if(!Array.isArray(G))G=[];
   var $=function(i){return document.getElementById(i)},so=function(x){return String(Math.round(x*100)/100).replace('.',',')},cds=[].slice.call(document.querySelectorAll('.cd'));
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  /* đề đã chấm đủ 10 điểm: số điểm một chủ đề lấy trung bình các đề này, vì có môn điểm của chủ đề thay đổi theo đề */
+  var tron=function(x){var t=0;for(var c in x.ch)t+=x.ch[c][1];return t>9.99};
   var diem=function(x){var g=0,t=0;for(var c in x.ch){g+=x.ch[c][0];t+=x.ch[c][1]}return so(g)+'/'+so(t)+' đ'},ngay=function(t){var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
   /* mỗi lần bấm là một mã đề mới, theo mức độ đang chọn */
   document.querySelectorAll('[data-ma]').forEach(function(a){a.addEventListener('click',function(){
@@ -228,7 +271,7 @@ _JS = r"""<script>
   if(L.length){
     var hut=[];
     cds.forEach(function(e){var c=e.dataset.cd,g=0,t=0;N.forEach(function(x){var v=(x.ch||{})[c];if(v){g+=v[0];t+=v[1]}});if(!t)return;
-      var r=g/t,du=N.filter(function(x){return x.nd===x.nt&&(x.ch||{})[c]})[0],d=du?du.ch[c][1]:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
+      var r=g/t,du=N.filter(tron),d=du.length?du.reduce(function(s,x){return s+((x.ch||{})[c]||[0,0])[1]},0)/du.length:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
       if(r<.8)hut.push({c:c,mat:(1-r)*d,ten:e.querySelector('b').textContent})});
     hut.sort(function(a,b){return b.mat-a.mat});var T=hut.slice(0,3);
     K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả @@SO@@ chủ đề. Thử tăng mức độ của đề, hoặc làm đủ @@PHUT@@ phút như thi thật.')+'</p>'
@@ -246,3 +289,4 @@ _JS = r"""<script>
 _dat = lambda ls, trang, so_cd, phut: _JS.replace('@@LS@@', ls).replace('@@TRANG@@', trang).replace('@@SO@@', so_cd).replace('@@PHUT@@', phut)
 JS = _dat('', './', 'mười', '90')
 LY_JS = _dat('-ly', 'vat-li.html', 'sáu', '50')
+HOA_JS = _dat('-hoa', 'hoa-hoc.html', 'tám', '50')

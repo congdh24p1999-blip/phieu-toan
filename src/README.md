@@ -172,11 +172,11 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 
 `tcmp.js` so sánh với bản trước: tạo `core_prev.js` từ `git show HEAD:index.html` (phần script trước `const LS_KEY=`) rồi chạy `node tcmp.js`.
 
-## Trang ôn thi tốt nghiệp môn Toán, Vật lí (`../on-thi-tot-nghiep.html`, `../on-thi-tot-nghiep-vat-li.html`)
+## Trang ôn thi tốt nghiệp môn Toán, Vật lí, Hoá học (`../on-thi-tot-nghiep.html`, `../on-thi-tot-nghiep-vat-li.html`, `../on-thi-tot-nghiep-hoa-hoc.html`)
 
 `on_thi_tn.py` (nội dung, kiểu, mã), `sitegen.py` dựng. Vòng ôn: làm đề thử → `online.js` (`qzTNLuu`) ghi điểm từng chủ đề vào localStorage `xdt-tn` (12 đề gần nhất; làm lại đúng đề cũ thì giữ kết quả lần đầu) → trang cộng 3 đề gần nhất làm từ nửa đề trở lên, gợi ý tối đa 3 chủ đề mất nhiều điểm nhất → bài học, luyện 10 câu chủ đề. Đổi số câu mỗi chủ đề ở `BLUEPRINT['12tn']` thì sửa `CHU_DE` trong `on_thi_tn.py`; `../tools/thu-on-thi.js` so hai bên, lệch là báo lỗi.
 
-Môn Vật lí: `LY_CHU_DE`, `body_ly` cùng file, khung ở cuối `ly/ly-khung.js`, kết quả lưu ở `xdt-tn-ly`; link luyện chủ đề có `tn=1` để quay lại trang ôn thi. Thêm môn: khai trang ở `QZ_ONTN` (`online.js`), thêm một mục vào `MON` của `thu-on-thi.js`. File này cũng thử nộp bài của mọi môn khác Toán: mã trong `online.js`, `ui.js` không được dùng hàm chỉ có trong ngân hàng Toán.
+Môn Vật lí, Hoá học: khai báo `LY`, `HOA` cùng file (dựng chung bằng `_mon_khac`), khung ở cuối `ly/ly-khung.js`, `hoa/hoa-khung.js`, kết quả lưu ở `xdt-tn-ly`, `xdt-tn-hoa`. Hoá học: câu đúng sai chọn một trong vài chủ đề nên điểm mỗi chủ đề thay đổi theo đề, trang lấy trung bình các đề đã làm. Hai môn này: link luyện chủ đề có `tn=1` để quay lại trang ôn thi. Thêm môn: khai trang ở `QZ_ONTN` (`online.js`), thêm một mục vào `MON` của `thu-on-thi.js`. File này cũng thử nộp bài của mọi môn khác Toán: mã trong `online.js`, `ui.js` không được dùng hàm chỉ có trong ngân hàng Toán.
 
 ## Trang bài học (`../hoc/`)
 
