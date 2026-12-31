@@ -292,9 +292,9 @@ ul.plain li{max-width:66ch}
         <li>Đọc lại đơn vị đề hỏi (triệu đồng, mét, phần trăm) trước khi ghi.</li></ul></details>
       <p>Còn 5 phút cuối: soát các câu đã đánh dấu, điền kín phiếu trả lời.</p>
     </section>
-    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Kết quả của em chỉ lưu trên máy này.</p>
+    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Thi thêm Vật lí: <a href="on-thi-tot-nghiep-vat-li.html">trang ôn thi môn Vật lí</a>. Kết quả của em chỉ lưu trên máy này.</p>
 
-    <p class="stamp">Cập nhật: 30/12/2026</p>
+    <p class="stamp">Cập nhật: 31/12/2026</p>
   </main>
 <!--SITEFOOT-->
 <footer class="sitefoot">
@@ -306,6 +306,7 @@ ul.plain li{max-width:66ch}
     <a href="khoa-hoc-tu-nhien.html">Đề Khoa học tự nhiên 6 – 9</a>
     <a href="./?tuluyen=1">Học sinh tự luyện</a>
     <a href="on-thi-tot-nghiep.html">Ôn thi tốt nghiệp môn Toán</a>
+    <a href="on-thi-tot-nghiep-vat-li.html">Ôn thi tốt nghiệp môn Vật lí</a>
     <a href="huong-dan.html">Hướng dẫn, hỏi đáp</a>
     <a href="gioi-thieu.html">Giới thiệu</a>
     <a href="can-cu.html">Căn cứ và phương pháp</a>
@@ -360,7 +361,7 @@ ul.plain li{max-width:66ch}
     var P=new URLSearchParams(a.getAttribute('href').split('?')[1]);P.set('c',String(100+Math.floor(Math.random()*900)));
     if(a.hasAttribute('data-muc'))P.set('d',document.querySelector('input[name=muc]:checked').value);
     a.setAttribute('href','./?'+P.toString());
-    try{window.goatcounter.count({path:'on-thi-tn/'+(a.id==='lamDe'?'de-thu':a.id==='tungCau'?'tung-cau':'chu-de-'+P.get('les')),title:'on-thi-tn',event:true})}catch(_){}
+    try{window.goatcounter.count({path:'on-thi-tn/'+(a.id==='lamDe'?'de-thu':a.id==='tungCau'?'tung-cau':'chu-de-'+(a.closest('[data-cd]')?a.closest('[data-cd]').dataset.cd:P.get('les'))),title:'on-thi-tn',event:true})}catch(_){}
   })});
   /* tiến độ bài học */
   document.querySelectorAll('[data-bai]').forEach(function(a){var T=H[a.dataset.bai];if(T)a.querySelector('small').textContent=T.best!=null?'Điểm cao nhất '+so(T.best):'Đang học'});
@@ -372,7 +373,7 @@ ul.plain li{max-width:66ch}
   if(L.length){
     var hut=[];
     cds.forEach(function(e){var c=e.dataset.cd,g=0,t=0;N.forEach(function(x){var v=(x.ch||{})[c];if(v){g+=v[0];t+=v[1]}});if(!t)return;
-      var r=g/t,d=+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
+      var r=g/t,du=N.filter(function(x){return x.nd===x.nt&&(x.ch||{})[c]})[0],d=du?du.ch[c][1]:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
       if(r<.8)hut.push({c:c,mat:(1-r)*d,ten:e.querySelector('b').textContent})});
     hut.sort(function(a,b){return b.mat-a.mat});var T=hut.slice(0,3);
     K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả mười chủ đề. Thử tăng mức độ của đề, hoặc làm đủ 90 phút như thi thật.')+'</p>'

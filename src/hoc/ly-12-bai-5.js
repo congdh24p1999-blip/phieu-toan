@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 12, Bài 5. Nhiệt nóng chảy riêng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(5,{
+  moTa:'Nhiệt nóng chảy riêng, công thức Q = λm, bài toán vừa đun nóng vừa nóng chảy, thí nghiệm đo với nước đá.',
+  mucTieu:['Hiểu ý nghĩa của nhiệt nóng chảy riêng.','Dùng được $Q = λm$.','Chia được bài toán thành từng giai đoạn: đun nóng, nóng chảy.','Biết cách đo nhiệt nóng chảy riêng của nước đá.'],
+  lyThuyet:[
+    {t:'Nhiệt nóng chảy riêng',
+     h:'<p><b>Nhiệt nóng chảy riêng</b> $λ$ của một chất là nhiệt lượng cần để 1 kg chất đó nóng chảy hoàn toàn <b>ở nhiệt độ nóng chảy</b>, đơn vị J/kg.</p><p style="text-align:center;font-size:1.1em">$Q = λm$</p><p>Nước đá: $λ$ ≈ 3,34 · 10⁵ J/kg.</p>',
+     saiHay:'Ghi đơn vị J/(kg·K). Khi nóng chảy nhiệt độ không đổi nên đơn vị không có K.',
+     hoi:{q:'Để 2 kg nước đá ở 0 °C tan hết cần khoảng',o:['3,34 · 10⁵ J','1,67 · 10⁵ J','8,4 · 10³ J','6,68 · 10⁵ J'],d:3,g:'3,34 · 10⁵ · 2 = 6,68 · 10⁵ J.'}},
+    {t:'Nóng chảy thu nhiệt, đông đặc toả nhiệt',
+     h:'<p>1 kg chất nóng chảy thu bao nhiêu nhiệt thì khi đông đặc toả ra <b>đúng bấy nhiêu</b>.</p><p>Nước đá làm lạnh cốc nước tốt hơn nước 0 °C cùng khối lượng, vì nước đá thu thêm nhiệt để tan.</p>',
+     hoi:{q:'Khi kim loại lỏng đông đặc trong khuôn đúc, kim loại',o:['thu nhiệt','toả nhiệt','không trao đổi nhiệt','tăng nhiệt độ'],d:1,g:'Đông đặc là quá trình ngược của nóng chảy nên toả nhiệt.'}},
+    {t:'Bài toán nhiều giai đoạn',
+     h:'<p>Nước đá ở nhiệt độ âm biến thành nước ấm, phải tính <b>từng giai đoạn</b> rồi cộng:</p><ol><li>Nước đá nóng lên đến 0 °C: $mc_{đ}ΔT$ với $c_{đ}$ = 2 100 J/(kg·K).</li><li>Nước đá tan ở 0 °C: $λm$.</li><li>Nước nóng lên: $mc_{n}ΔT$ với $c_{n}$ = 4 200 J/(kg·K).</li></ol>',
+     saiHay:'Dùng 4 200 J/(kg·K) cho cả nước đá.',
+     hoi:{q:'Nước đá ở −10 °C biến thành nước ở 0 °C. Các giai đoạn cần tính là',o:['nóng lên và tan','chỉ tan','chỉ nóng lên','tan rồi nước nóng lên'],d:0,g:'Nước đá phải nóng lên đến 0 °C rồi mới tan.'}},
+    {t:'Đo nhiệt nóng chảy riêng của nước đá',
+     h:'<p>Dùng dây nung công suất $P$ làm tan nước đá ở 0 °C trong thời gian $t$, cân khối lượng $m$ nước đá đã tan:</p><p style="text-align:center;font-size:1.1em">$λ = [Pt|m]$</p><p>Nước đá còn tự tan do nhận nhiệt của môi trường. Không trừ phần này thì $m$ lớn hơn thực tế do dây nung gây ra, $λ$ tính được sẽ <b>nhỏ hơn</b> giá trị thật.</p>',
+     hoi:{q:'Dây nung 50 W làm tan 30 g nước đá trong 200 s. λ đo được khoảng',o:['3,0 · 10⁵ J/kg','1,5 · 10⁵ J/kg','3,3 · 10⁵ J/kg','333 J/kg'],d:2,g:'50 · 200 : 0,03 ≈ 3,3 · 10⁵ J/kg.'}},
+  ],
+  nhoNhanh:[['Nóng chảy','$Q = λm$'],['Đơn vị của $λ$','J/kg'],['Khi đang tan','Nhiệt độ không đổi'],['Đông đặc','Toả nhiệt $λm$'],['Nhiều giai đoạn','Tính riêng rồi cộng'],['Đo bằng dây nung','$λ = [Pt|m]$']],
+  dang:[
+    {t:'Ý nghĩa, ứng dụng, thí nghiệm',ids:['l','ct','yn','dap','duc','tnd'],
+     nhan:'Hỏi khái niệm, đơn vị, giải thích hiện tượng, đại lượng cần đo.',
+     cach:['Câu nói về nhiệt nóng chảy riêng phải có đủ: 1 kg, nóng chảy hoàn toàn, ở nhiệt độ nóng chảy.','Nóng chảy thu nhiệt, đông đặc toả nhiệt.'],
+     vd:{de:'Nhiệt nóng chảy riêng của chì là 0,25 · 10⁵ J/kg. Nói rõ ý nghĩa.',giai:['Cần 0,25 · 10⁵ J để 1 kg chì đang ở nhiệt độ nóng chảy chảy hết thành chất lỏng.']},
+     sai:'Bỏ điều kiện "ở nhiệt độ nóng chảy".'},
+    {t:'Chỉ có quá trình nóng chảy',ids:['Q','m','la','tg','dthL'],
+     nhan:'Vật đã ở nhiệt độ nóng chảy, hoặc cho công suất và thời gian nung.',
+     cach:['Đổi gam ra kilôgam.','Dùng $Q = λm$; có công suất thì $Pt = λm$.','Có đồ thị theo nhiệt lượng: lấy hiệu nhiệt lượng ở hai đầu đoạn nằm ngang.'],
+     vd:{de:'Lò cung cấp 5 000 J mỗi giây cho 20 kg nhôm ở nhiệt độ nóng chảy, $λ$ = 4 · 10⁵ J/kg. Bao lâu thì chảy hết?',giai:['$Q$ = 4 · 10⁵ · 20 = 8 · 10⁶ J.','$t$ = 8 · 10⁶ : 5 000 = 1 600 s.']},
+     sai:'Trên đồ thị, lấy cả nhiệt lượng từ lúc bắt đầu nung.'},
+    {t:'Vừa nóng chảy vừa thay đổi nhiệt độ',ids:['nc','am','da','d1'],
+     nhan:'Nước đá ở nhiệt độ âm, hoặc nước đá tan rồi nóng lên, hoặc thả nước đá vào nước.',
+     cach:['Liệt kê các giai đoạn theo thứ tự nhiệt độ.','Tính từng phần, cùng đơn vị rồi cộng.','Thả nước đá vào nước: nước toả = nước đá tan + nước mới tan nóng lên.'],
+     vd:{de:'Tính nhiệt lượng để 0,5 kg nước đá ở 0 °C thành nước ở 40 °C.',giai:['Tan: 0,5 · 3,34 · 10⁵ = 167 kJ.','Nóng lên: 0,5 · 4 200 · 40 = 84 kJ.','Tổng: 251 kJ.']},
+     sai:'Quên phần nước vừa tan ra còn phải nóng lên đến nhiệt độ cuối.'},
+  ],
+  giai:{
+    Q:'Vật đã ở nhiệt độ nóng chảy nên chỉ cần tính nhiệt nóng chảy.',m:'Rút khối lượng từ công thức nhiệt nóng chảy.',la:'Nhiệt lượng dây nung toả ra dùng để làm tan nước đá. Đổi gam ra kilôgam.',nc:'Chia hai giai đoạn: tan ở 0 °C, rồi nước nóng lên.',am:'Chia hai giai đoạn: nước đá nóng lên đến 0 °C, rồi tan.',tg:'Tính nhiệt lượng cần để chảy hết, rồi chia cho nhiệt lượng cung cấp mỗi giây.',da:'Viết phương trình cân bằng nhiệt: nước ấm toả, nước đá thu để tan rồi nóng lên.',dthL:'Trong đoạn nằm ngang chất đang nóng chảy.',
+  },
+},12);

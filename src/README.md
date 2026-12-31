@@ -172,9 +172,11 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 
 `tcmp.js` so sánh với bản trước: tạo `core_prev.js` từ `git show HEAD:index.html` (phần script trước `const LS_KEY=`) rồi chạy `node tcmp.js`.
 
-## Trang ôn thi tốt nghiệp môn Toán (`../on-thi-tot-nghiep.html`)
+## Trang ôn thi tốt nghiệp môn Toán, Vật lí (`../on-thi-tot-nghiep.html`, `../on-thi-tot-nghiep-vat-li.html`)
 
 `on_thi_tn.py` (nội dung, kiểu, mã), `sitegen.py` dựng. Vòng ôn: làm đề thử → `online.js` (`qzTNLuu`) ghi điểm từng chủ đề vào localStorage `xdt-tn` (12 đề gần nhất; làm lại đúng đề cũ thì giữ kết quả lần đầu) → trang cộng 3 đề gần nhất làm từ nửa đề trở lên, gợi ý tối đa 3 chủ đề mất nhiều điểm nhất → bài học, luyện 10 câu chủ đề. Đổi số câu mỗi chủ đề ở `BLUEPRINT['12tn']` thì sửa `CHU_DE` trong `on_thi_tn.py`; `../tools/thu-on-thi.js` so hai bên, lệch là báo lỗi.
+
+Môn Vật lí: `LY_CHU_DE`, `body_ly` cùng file, khung ở cuối `ly/ly-khung.js`, kết quả lưu ở `xdt-tn-ly`; link luyện chủ đề có `tn=1` để quay lại trang ôn thi. Thêm môn: khai trang ở `QZ_ONTN` (`online.js`), thêm một mục vào `MON` của `thu-on-thi.js`. File này cũng thử nộp bài của mọi môn khác Toán: mã trong `online.js`, `ui.js` không được dùng hàm chỉ có trong ngân hàng Toán.
 
 ## Trang bài học (`../hoc/`)
 
@@ -187,7 +189,7 @@ node lv11.js 12gk1,12ck1          # tỉ lệ mức độ nhận thức theo đ�
 - **Mô phỏng hai thanh kéo:** khung chung `hoc/sim-chung.js`, chữ và khoảng kéo khai ở `KEO` (`ghep-hoc.js`); `dap` là lời giải các thử thách để `thu-hoc.js` bấm thử.
 - **Dạng chỉ dùng ở trang bài học:** `hoc/cau-toan-6.js`, `hoc/cau-toan-7.js`, `hoc/cau-toan-8.js`, `hoc/cau-toan-9.js`, `hoc/cau-toan-10.js`, `hoc/cau-toan-11.js`, `hoc/cau-toan-12.js`, không vào ngân hàng chung để đề, phiếu theo mã cũ không đổi. `themGiai(loại, mã, hàm)` trong file này thêm lời giải có số liệu cho dạng của ngân hàng, cũng chỉ ở trang bài học.
 - **Viết công thức nhanh (`hoc/ki-hieu.js`):** bọc cả bài bằng `bai({…})`, công thức viết giữa hai dấu `$`: `$3x^2y - [a|b]$`, `S_{xq}`, `*` là dấu nhân. Số mũ là một chữ đứng trước biến khác thì đặt trong ngoặc: `x^(n)y^6`. Mẫu: `hoc/toan-8-bai-5.js`.
-- **Vật lí (`hoc/ly-<lớp>-bai-<n>.js`, lớp ghi ở tham số thứ ba của `bai`, bỏ trống là 10):** `../tools/hoc-kho.js` lấy ngân hàng của từng môn (thêm môn, lớp ở đây). Công thức viết trong `$…$` theo `hoc/ki-hieu-ly.js`; hình gọi hàm vẽ của ngân hàng: `hinh:'@hinhNem("v₀","h","L")'`. Khoá của `giai` là mã ngắn của dạng (`ph` cho `l10-8-ph`, gồm cả các mức cùng dạng). Mô phỏng: chữ và khoảng kéo ở `hoc/sim-ly-khai.js`, hàm vẽ chung ở `hoc/sim-ly-chung.js`; mục có tham số cuối thì có nút Chạy. Lối vào: `TU_HOC_MON` (`tuluyen.js`) và `hoc` trong khai báo môn (`../tools/ghep-ly.js`).
+- **Vật lí (`hoc/ly-<lớp>-bai-<n>.js`, lớp ghi ở tham số thứ ba của `bai`, bỏ trống là 10):** `../tools/hoc-kho.js` lấy ngân hàng của từng môn (thêm môn, lớp ở đây). Công thức viết trong `$…$` theo `hoc/ki-hieu-ly.js`; hình gọi hàm vẽ của ngân hàng: `hinh:'@hinhNem("v₀","h","L")'`. Khoá của `giai` là mã ngắn của dạng (`ph` cho `l10-8-ph`, gồm cả các mức cùng dạng). Mô phỏng: chữ và khoảng kéo ở `hoc/sim-ly-khai.js`, hàm vẽ chung ở `hoc/sim-ly-chung.js`; mục có tham số cuối thì có nút Chạy. Lối vào: `TU_HOC_MON` (`tuluyen.js`) và `hoc` trong khai báo môn (`../tools/ghep-ly.js`). Trong danh sách dạng, `'mã!'` là chỉ lấy câu cơ bản; kí hiệu hạt nhân viết `hn(A,Z,X)`; phân số lồng dấu giá trị tuyệt đối phải viết `|[ΔΦ|Δt]|`.
 - **`'**'` trong `giai`:** chèn `sol` của ngân hàng, tách mỗi vế sau dấu chấm phẩy thành một bước, tự thêm bước làm tròn khi đáp số đã làm tròn.
 - **`'=>'` trong `giai`:** bước cuối ghi lại phương án đúng, dùng khi `sol` mới nêu quy tắc.
 - **`bo`:** mã dạng của ngân hàng cố ý không đưa vào bài (ví dụ cần kiến thức của bài sau); không khai thì công cụ báo còn thiếu.

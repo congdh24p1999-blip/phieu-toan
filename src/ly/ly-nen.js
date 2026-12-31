@@ -167,7 +167,7 @@ function hinhDayB(ra,phai,F){
 function hinhKhungB(a){
   let s='';for(const y of [24,60,96])s+=`<line x1="20" y1="${y}" x2="280" y2="${y}" stroke="#777" stroke-width="0.9"/>${muiT(276,y,0,4)}`;
   const g=-a*Math.PI/180,cx=140,cy=60,k=46,ux=Math.sin(g),uy=-Math.cos(g),R=v=>v.toFixed(1);
-  s+=`<line x1="${R(cx-k*ux)}" y1="${R(cy-k*uy)}" x2="${R(cx+k*ux)}" y2="${R(cy+k*uy)}" stroke="#000" stroke-width="4"/><line x1="${cx}" y1="${cy}" x2="${R(cx+52*Math.cos(g))}" y2="${R(cy+52*Math.sin(g))}" stroke="#000" stroke-width="1.5"/>${muiT(cx+53*Math.cos(g),cy+53*Math.sin(g),g,5)}<text x="${R(cx+62*Math.cos(g))}" y="${R(cy+62*Math.sin(g)+(a?-2:-7))}" font-size="12" font-style="italic">n</text><text x="284" y="28" font-size="12" font-style="italic">B</text>`;
+  s+=`<line x1="${R(cx-k*ux)}" y1="${R(cy-k*uy)}" x2="${R(cx+k*ux)}" y2="${R(cy+k*uy)}" stroke="#000" stroke-width="4"/><line x1="${cx}" y1="${cy}" x2="${R(cx+52*Math.cos(g))}" y2="${R(cy+52*Math.sin(g))}" stroke="#000" stroke-width="1.5"/>${muiT(cx+53*Math.cos(g),cy+53*Math.sin(g),g,5)}<text x="${R(cx+62*Math.cos(g)+(a>50?4:0))}" y="${R(Math.max(12,cy+62*Math.sin(g)+(a?-2:-7)))}" font-size="12" font-style="italic">n</text><text x="284" y="28" font-size="12" font-style="italic">B</text>`;
   if(a)s+=`<path d="M${cx+22},${cy} A22,22 0 0 0 ${R(cx+22*Math.cos(g))},${R(cy+22*Math.sin(g))}" fill="none" stroke="#000" stroke-width="1"/><text x="${R(cx+30*Math.cos(g/2))}" y="${R(cy+30*Math.sin(g/2)+4)}" font-size="11">${a}°</text>`;
   return svgH(310,122,'Khung dây phẳng trong từ trường đều',s);
 }

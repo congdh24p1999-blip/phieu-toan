@@ -29,7 +29,7 @@ const NHOM={
   'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-tu-luyen.js','node tools/thu-on-thi.js','node tools/thu-khtn.js'],
 };
 /* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều ba máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
-chia(3,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
+chia(4,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
 const CUNG_LUC={'giao-dien':2};
 
 const ten=process.argv[2],lenh=NHOM[ten];

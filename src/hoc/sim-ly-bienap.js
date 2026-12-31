@@ -1,0 +1,9 @@
+/* U2 = 220·N2/N1 */
+moPhong({a:1100,x:550,dap:[[1100,100],[550,1100],[1100,1100]],oa:v=>simSo(v,0)+' vòng',ox:v=>simSo(v,0)+' vòng',
+  ve(N,M){const U=220*M/N,c=(x,n,m)=>{const k=Math.max(2,Math.round(n/110)),b=Math.min(9,150/k);let s='';for(let i=0;i<k;i++){const y=125-(k-1)*b/2+i*b;s+=`<path d="M${x-22} ${(y+2).toFixed(1)}L${x+22} ${(y-2).toFixed(1)}" style="stroke:var(--${m});stroke-width:3.4;stroke-linecap:round"/>`}const y1=125-(k-1)*b/2,y2=125+(k-1)*b/2,d=x<175?-1:1;return s+lT(x+d*22,y1,x+d*62,y1,'t')+lT(x+d*22,y2,x+d*62,y2,'t')},W=v=>Math.min(300,v/880*300);
+    return{svg:`<path d="M90 30h170v190h-170zM122 62v126h106v-126z" fill-rule="evenodd" style="fill:var(--line);stroke:var(--muted);stroke-width:1.5"/>`+c(106,N,'accent')+c(244,M,'pen')
+        +`<text x="106" y="242" text-anchor="middle" style="fill:var(--accent);font-weight:700">sơ cấp</text><text x="244" y="242" text-anchor="middle" style="fill:var(--pen);font-weight:700">thứ cấp</text>`
+        +`<text x="14" y="272" style="fill:var(--accent);font-weight:700">U₁ = 220 V</text><rect x="14" y="279" width="${W(220)}" height="18" style="fill:var(--accent)"/><text x="14" y="322" style="fill:var(--pen);font-weight:700">U₂ ${xx(U)} ${simSo(U)} V</text><rect x="14" y="329" width="${Math.max(1,W(U)).toFixed(1)}" height="18" style="fill:var(--pen)"/>`
+        +lD(382,`U₂ : U₁ = N₂ : N₁ ${xx(M/N,3)} ${simSo(M/N,3)}`,'ink',16)+lD(408,`Khi có tải: I₂ = I₁ · N₁ : N₂ ${xx(N/M,2)} ${simSo(N/M,2)} · I₁`,'muted',14),
+      chu:M===N?'Hai cuộn bằng nhau: điện áp <b>không đổi</b>.':M>N?'Máy <b>tăng áp</b>: điện áp ra lớn hơn, đổi lại dòng điện ra nhỏ hơn.':'Máy <b>hạ áp</b>: điện áp ra nhỏ hơn, dòng điện ra lớn hơn. Tần số giữ nguyên.'}},
+  tt:[['Tạo ra điện áp 20 V.',(N,M)=>gan(220*M/N,20)],['Làm máy tăng áp lên gấp đôi.',(N,M)=>M===2*N],['Làm điện áp ra bằng điện áp vào.',(N,M)=>M===N]]});
