@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 11. Thực hành: Một số thí nghiệm về hệ tuần hoàn */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(11,{
+  moTa:'Đếm nhịp tim, đo huyết áp, thí nghiệm tính tự động và điều hoà hoạt động của tim ếch.',
+  mucTieu:['Nêu được cách đếm nhịp tim, đo huyết áp đúng.','Đánh giá được kết quả đo huyết áp.','Giải thích được thí nghiệm trên tim ếch.'],
+  lyThuyet:[
+    {t:'Đếm nhịp tim',
+     h:'<p>Đặt ba ngón tay lên động mạch cổ tay, đếm trong 1 phút, hoặc đếm 15 giây rồi nhân 4. Đếm lúc nghỉ, ngay sau vận động và sau khi nghỉ 5 phút để so sánh. Người tập thể thao thường xuyên có nhịp tim lúc nghỉ thấp và hồi phục nhanh.</p>',
+     hoi:{q:'Đếm được 18 nhịp trong 15 giây, nhịp tim là',o:['18','36','72','90'],d:2,g:'18 · 4 = 72 nhịp/phút.'}},
+    {t:'Đo huyết áp',
+     h:`<p>Nghỉ 5 – 10 phút trước khi đo, ngồi thẳng, vòng bít <b>ngang tim</b>, không nói chuyện. Muốn đo lại thì đợi khoảng 3 phút.</p>${y([['Bình thường','dưới 120/80 đến khoảng 130/85 mmHg'],['Huyết áp cao','từ 140/90 mmHg trở lên'],['Huyết áp thấp','huyết áp tâm thu dưới 90 mmHg']])}`,
+     saiHay:'Đo ngay sau khi leo cầu thang rồi kết luận bị cao huyết áp. Phải đo nhiều lần lúc nghỉ.',
+     hoi:{q:'Số lớn trong kết quả 120/80 mmHg là huyết áp',o:['tâm thu','tâm trương','trung bình','tĩnh mạch'],d:0,g:'Đo được khi tâm thất co.'}},
+    {t:'Tính tự động của tim ếch',
+     h:'<p>Cắt rời tim ếch, thả vào dung dịch sinh lí: tim <b>vẫn đập</b> nhịp nhàng một thời gian, vì hệ dẫn truyền tự phát xung.</p>',
+     hoi:{q:'Tim ếch cắt rời vẫn đập được nhờ',o:['não điều khiển','máu trong tim','dung dịch muối','hệ dẫn truyền tim'],d:3,g:'Đó là tính tự động của tim.'}},
+    {t:'Điều hoà hoạt động tim',
+     h:`${y([['Nhỏ adrenaline','tim đập nhanh, mạnh'],['Kích thích dây đối giao cảm','tim đập chậm, yếu'],['Kích thích dây giao cảm','tim đập nhanh, mạnh'],['Nhỏ acetylcholine','tim đập chậm']])}`,
+     hoi:{q:'Kích thích dây đối giao cảm thì nhịp tim',o:['tăng','giảm','không đổi','ngừng vĩnh viễn'],d:1,g:'Đối giao cảm làm tim chậm lại.'}},
+  ],
+  nhoNhanh:[['15 giây','Nhân 4'],['Cao huyết áp','Từ 140/90 mmHg'],['Vòng bít','Ngang tim'],['Adrenaline','Tim nhanh, mạnh'],['Đối giao cảm','Tim chậm, yếu']],
+  dang:[
+    {t:'Cách đo, đánh giá, thí nghiệm tim ếch',ids:['p','b','q1','q2','h1','d1'],
+     nhan:'Hỏi tư thế đo, ý nghĩa số đo, tác động của hoá chất và dây thần kinh.',
+     cach:['So với mốc 140/90.','Tăng nhịp: giao cảm, adrenaline. Giảm nhịp: đối giao cảm.'],
+     vd:{de:'Nhịp tim ếch bình thường 40, nhỏ một chất thì còn 25. Chất đó có thể là adrenaline không?',giai:['Adrenaline làm tim nhanh lên.','Nhịp giảm nên không phải adrenaline; có thể là acetylcholine.']},
+     sai:'Nhầm giao cảm với đối giao cảm.'},
+    {t:'Tính nhịp tim, mức hồi phục',ids:['n1','n2'],
+     nhan:'Cho số nhịp trong 15 giây, nhịp tim sau vận động và sau nghỉ.',
+     cach:['Nhân số nhịp trong 15 giây với 4.','Mức giảm mỗi phút = (nhịp ngay sau vận động − nhịp sau nghỉ) : số phút nghỉ.'],
+     vd:{de:'Sau chạy 130, sau nghỉ 5 phút 90. Mỗi phút giảm bao nhiêu?',giai:['(130 − 90) : 5 = 8 lần/phút.']},
+     sai:'Lấy nhịp lúc nghỉ ban đầu vào phép tính.'},
+  ],
+  giai:{n1:'Xem 1 phút (60 giây) gấp mấy lần thời gian đã đếm rồi nhân.',n2:'Lấy nhịp ngay sau vận động trừ nhịp sau khi nghỉ, chia cho số phút nghỉ.'},
+},11);

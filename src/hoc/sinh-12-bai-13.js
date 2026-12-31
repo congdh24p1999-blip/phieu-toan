@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 13. Di truyền học người và di truyền y học */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(13,{
+  moTa:'Phương pháp nghiên cứu di truyền người, bệnh di truyền, tư vấn, chẩn đoán trước sinh, liệu pháp gene.',
+  mucTieu:['Nêu được khó khăn, phương pháp nghiên cứu di truyền người.','Kể được một số bệnh di truyền và nguyên nhân.','Giải được bài phả hệ, tư vấn di truyền.','Nêu được biện pháp phòng, chữa bệnh.'],
+  lyThuyet:[
+    {t:'Nghiên cứu di truyền người',
+     h:'<p>Khó vì: chín sinh dục <b>muộn</b>, <b>ít con</b>, không thể lai theo ý muốn, lí do đạo đức. Phương pháp: <b>phả hệ</b>, trẻ đồng sinh, di truyền tế bào (karyotype), di truyền phân tử, nghiên cứu quần thể.</p>',
+     hoi:{q:'Theo dõi một tính trạng qua nhiều thế hệ của một gia đình là phương pháp',o:['di truyền tế bào','đồng sinh','phả hệ','lai phân tích'],d:2,g:'Kết quả vẽ thành sơ đồ phả hệ.'}},
+    {t:'Bệnh và hội chứng',
+     h:`${y([['Allele lặn trên NST thường','bạch tạng, phenylketone niệu (PKU), hồng cầu hình liềm'],['Allele trội trên NST thường','Huntington, tật thừa ngón'],['Allele lặn trên X','mù màu, máu khó đông'],['Đột biến NST','Down, Turner, Klinefelter, tiếng mèo kêu']])}<p>Người mắc PKU cần <b>ăn kiêng phenylalanine</b> từ sớm để không hại não.</p>`,
+     hoi:{q:'Lập karyotype phát hiện được',o:['hội chứng Down','bạch tạng','PKU','mù màu'],d:0,g:'Down do thừa một NST 21; các bệnh còn lại do đột biến gene.'}},
+    {t:'Phòng và chữa',
+     h:'<p><b>Tư vấn di truyền</b>: dựa vào phả hệ để tính nguy cơ. <b>Chẩn đoán trước sinh</b>: siêu âm, xét nghiệm máu mẹ, chọc dò dịch ối, sinh thiết tua nhau thai. <b>Sàng lọc sơ sinh</b>: lấy máu gót chân. <b>Liệu pháp gene</b>: đưa gene lành vào thay gene bệnh.</p>',
+     hoi:{q:'Liệu pháp gene là',o:['uống vitamin','ăn kiêng','xoá gene khỏi cơ thể','chữa bệnh bằng cách đưa gene lành vào tế bào'],d:3,g:'Thường dùng virus đã làm mất độc làm vector.'}},
+    {t:'Tính xác suất',
+     h:'<ol style="padding-left:20px"><li>Xác định bệnh lặn hay trội, trên NST thường hay X.</li><li>Tìm xác suất mang allele bệnh của bố, mẹ: anh chị em bình thường của người bệnh (bố mẹ bình thường) là <b>2/3 Aa</b>; người lấy từ quần thể cân bằng: Aa trong số người bình thường = 2q : (1 + q).</li><li>Con bệnh = tích hai xác suất · <b>1/4</b>.</li></ol>',
+     saiHay:'Lấy 1/2 cho người bình thường có em bệnh. Đã biết người đó không phải aa nên là 2/3.',
+     hoi:{q:'Vợ và chồng bình thường đều có em ruột bị bệnh lặn (bố mẹ hai bên bình thường). Xác suất con bệnh là',o:['1/4','1/9','4/9','1/16'],d:1,g:'2/3 · 2/3 · 1/4 = 1/9.'}},
+  ],
+  nhoNhanh:[['Bố mẹ lành, con bệnh','Bệnh lặn'],['Em bệnh, mình lành','2/3 Aa'],['Con bệnh','P(Aa) · P(Aa) · 1/4'],['Từ quần thể','2q : (1 + q)'],['Karyotype','Bệnh do NST'],['PKU','Ăn kiêng phenylalanine']],
+  dang:[
+    {t:'Bệnh, phương pháp, tư vấn',ids:['p','b','q1','q2','d2'],
+     nhan:'Hỏi nguyên nhân bệnh, biện pháp phát hiện, tình huống thai phụ lớn tuổi.',
+     cach:['Bất thường NST: karyotype. Đột biến gene: xét nghiệm DNA, sinh hoá.','Mẹ trên 35 tuổi: nguy cơ thai lệch bội tăng.'],
+     vd:{de:'Xét nghiệm sàng lọc cho nguy cơ cao, đã kết luận thai bệnh chưa?',giai:['Sàng lọc chỉ cho biết nguy cơ.','Cần chẩn đoán xác định bằng karyotype từ dịch ối.']},
+     sai:'Coi kết quả sàng lọc là kết luận cuối cùng.'},
+    {t:'Phả hệ, xác suất',ids:['n1','n2','d1'],
+     nhan:'Cho quan hệ gia đình hoặc tần số allele trong quần thể.',
+     cach:['Tính xác suất kiểu gene từng người.','Nhân các xác suất với tỉ lệ con bệnh của phép lai.'],
+     vd:{de:'Chồng bình thường có em bệnh, vợ mang allele bệnh. Xác suất con bệnh?',giai:['Chồng Aa: 2/3, vợ Aa: 1.','2/3 · 1 · 1/4 = 1/6.']},
+     sai:'Quên nhân 1/4 cuối cùng.'},
+  ],
+  giai:{n1:'Tìm xác suất mang allele bệnh của mỗi người rồi nhân với xác suất con nhận cả hai allele bệnh.',n2:'Trong quần thể cân bằng, tính tỉ lệ người dị hợp trong số người bình thường.'},
+},12);

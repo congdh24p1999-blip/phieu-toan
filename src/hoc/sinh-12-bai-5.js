@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 5. Công nghệ gene */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(5,{
+  moTa:'Công nghệ DNA tái tổ hợp, tạo sinh vật biến đổi gene, thành tựu và mặt trái.',
+  mucTieu:['Nêu được nguyên lí, các bước của công nghệ DNA tái tổ hợp.','Trình bày được cách tạo động vật, thực vật biến đổi gene.','Nêu được thành tựu, quan điểm về an toàn.','Tính được số đoạn DNA, số cá thể mang gene chuyển.'],
+  lyThuyet:[
+    {t:'DNA tái tổ hợp',
+     h:`${y([['Enzyme giới hạn','cắt DNA ở trình tự đặc hiệu, tạo đầu dính'],['Ligase','nối gene với vector'],['Vector','plasmid, virus: mang gene vào tế bào, tự nhân lên']])}<p>Các bước: <b>tách DNA → cắt, nối tạo DNA tái tổ hợp → chuyển vào tế bào nhận → chọn dòng tế bào mang gene</b> (nhờ gene đánh dấu, ví dụ gene kháng kháng sinh).</p>`,
+     hoi:{q:'Cắt gene và plasmid bằng cùng một enzyme giới hạn để',o:['tiết kiệm','diệt vi khuẩn','gene ngắn lại','tạo đầu dính bổ sung nhau'],d:3,g:'Đầu dính giống nhau mới bắt cặp và nối được.'}},
+    {t:'Sinh vật biến đổi gene',
+     h:`${y([['Vi khuẩn','sản xuất insulin, hormone sinh trưởng người'],['Thực vật','bông Bt kháng sâu, lúa vàng có β-carotene, đu đủ kháng virus'],['Động vật','vi tiêm gene vào nhân hợp tử rồi cấy vào con mẹ: dê, cừu cho sữa chứa protein người']])}`,
+     hoi:{q:'Tạo động vật chuyển gene thường dùng',o:['vi tiêm vào hợp tử','lai hữu tính','gây đột biến','nuôi cấy hạt phấn'],d:0,g:'Hợp tử mang gene thì mọi tế bào của con vật đều mang gene.'}},
+    {t:'Chọn dòng tế bào',
+     h:'<p>Plasmid có gene kháng ampicillin, vi khuẩn nhận mẫn cảm ampicillin. Nuôi trên môi trường có ampicillin: chỉ vi khuẩn <b>nhận plasmid</b> sống. Nhưng có cả vi khuẩn nhận plasmid không gắn gene nên cần kiểm tra thêm.</p>',
+     saiHay:'Kết luận mọi khuẩn lạc sống đều mang gene cần chuyển.',
+     hoi:{q:'Vi khuẩn không nhận plasmid trên môi trường có ampicillin sẽ',o:['mọc nhanh','chết','tạo insulin','phát sáng'],d:1,g:'Không có gene kháng.'}},
+    {t:'Lợi ích và lo ngại',
+     h:'<p>Lợi: năng suất, ít thuốc trừ sâu, thuốc chữa bệnh. Lo ngại: ảnh hưởng đa dạng sinh học, gene lan sang loài họ hàng, sâu kháng Bt, dị ứng, đạo đức sinh học. Cần ghi nhãn và đánh giá an toàn trước khi lưu hành.</p>',
+     hoi:{q:'Trồng bông Bt nhiều năm liền có thể dẫn tới',o:['đất hết nước','bông không ra hoa','sâu kháng Bt tăng dần','mất gene Bt ở bông'],d:2,g:'Chọn lọc giữ lại cá thể sâu có allele kháng.'}},
+  ],
+  nhoNhanh:[['Cắt','Enzyme giới hạn'],['Nối','Ligase'],['Vector','Plasmid, virus'],['Plasmid vòng','Số đoạn = số vị trí cắt'],['DNA thẳng','Số đoạn = số vị trí cắt + 1'],['Lúa vàng','β-carotene']],
+  dang:[
+    {t:'Quy trình, thành tựu, đánh giá',ids:['p','b','c','q1','q2','d1','d2'],
+     nhan:'Hỏi vai trò enzyme, thứ tự bước, tình huống cây chuyển gene.',
+     cach:['Kháng sâu, kháng virus, tổng hợp chất mới từ loài khác: chuyển gene.','Dolly: nhân bản vô tính, không phải chuyển gene.'],
+     vd:{de:'Vì sao dùng vi khuẩn E. coli để sản xuất insulin?',giai:['Sinh sản rất nhanh, dễ nuôi.','Mã di truyền phổ biến nên dịch mã đúng protein người.']},
+     sai:'Coi giống lúa lai F1 là sinh vật biến đổi gene.'},
+    {t:'Số đoạn cắt, số cá thể chuyển gene',ids:['n1','n2'],
+     nhan:'Cho số vị trí cắt; số hợp tử và các tỉ lệ.',
+     cach:['Vòng: số đoạn bằng số vị trí. Thẳng: cộng 1.','Nhân lần lượt các tỉ lệ thành công.'],
+     vd:{de:'DNA thẳng có 3 vị trí cắt cho mấy đoạn?',giai:['Mỗi vết cắt thêm một đoạn.','3 + 1 = 4 đoạn.']},
+     sai:'Dùng chung một công thức cho DNA vòng và thẳng.'},
+  ],
+  giai:{n1:'DNA dạng vòng cắt ở mấy vị trí thì được bấy nhiêu đoạn; dạng thẳng thì thêm 1.',n2:'Nhân số hợp tử với lần lượt các tỉ lệ.'},
+},12);

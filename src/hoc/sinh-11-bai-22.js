@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 22. Sinh trưởng và phát triển ở động vật */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(22,{
+  moTa:'Các giai đoạn phát triển, biến thái, hormone, yếu tố ảnh hưởng, tuổi dậy thì.',
+  mucTieu:['Phân biệt được phát triển không qua biến thái, biến thái hoàn toàn và không hoàn toàn.','Nêu được tác dụng của các hormone.','Vận dụng vào chăn nuôi, chăm sóc sức khoẻ.'],
+  lyThuyet:[
+    {t:'Các giai đoạn',
+     h:'<p><b>Giai đoạn phôi</b>: hợp tử → phân cắt (phôi dâu) → <b>phôi nang</b> → <b>phôi vị</b> → mầm cơ quan. <b>Giai đoạn hậu phôi</b>: từ khi sinh hoặc nở ra đến trưởng thành.</p>',
+     hoi:{q:'Giai đoạn ngay sau phôi nang là',o:['phôi vị','hợp tử','trưởng thành','phôi dâu'],d:0,g:'Phôi vị hình thành các lá phôi.'}},
+    {t:'Ba kiểu phát triển',
+     h:`${y([['Không qua biến thái','con non giống con trưởng thành: người, gà, cá, rắn'],['Biến thái không hoàn toàn','con non gần giống, lột xác nhiều lần: châu chấu, gián, cua, ve sầu'],['Biến thái hoàn toàn','con non rất khác: bướm, muỗi, ruồi, ong, ếch']])}`,
+     hoi:{q:'Động vật phát triển qua biến thái không hoàn toàn là',o:['gà','ruồi','ếch','châu chấu'],d:3,g:'Châu chấu non giống con lớn nhưng chưa có cánh đầy đủ.'}},
+    {t:'Hormone',
+     h:`${y([['GH (tuyến yên)','phân chia, lớn lên của tế bào, dài xương; trẻ thiếu: lùn, thừa: khổng lồ'],['Thyroxine (tuyến giáp)','chuyển hoá, phát triển não; ở lưỡng cư gây biến thái; thiếu iodine: chậm lớn, trí tuệ kém'],['Estrogen, testosterone','dậy thì, đặc điểm sinh dục thứ cấp'],['Ecdysone','côn trùng lột xác, sâu thành nhộng'],['Juvenile','ức chế sâu biến thành nhộng, bướm']])}`,
+     saiHay:'Cho rằng người lớn thiếu GH sẽ lùn đi. Lúc đó sụn đầu xương đã hoá xương nên chiều cao không đổi.',
+     hoi:{q:'Nòng nọc bị cắt tuyến giáp sẽ',o:['thành ếch sớm','chết ngay','thành ếch tí hon','không biến thành ếch'],d:3,g:'Không có thyroxine nên không biến thái.'}},
+    {t:'Yếu tố ảnh hưởng, tuổi dậy thì',
+     h:'<p>Di truyền, giới tính, <b>thức ăn</b>, nhiệt độ, ánh sáng. Trời lạnh, động vật biến nhiệt lớn chậm; động vật hằng nhiệt tốn thêm năng lượng để giữ ấm.</p><p>Dậy thì: nữ khoảng 8 – 13 tuổi, nam khoảng 9 – 14 tuổi. Cần ngủ đủ, ăn đủ chất, vệ sinh, vận động.</p>',
+     hoi:{q:'Mùa đông cho gia súc ăn nhiều hơn vì',o:['chúng ít tiêu hoá','thức ăn rẻ','tốn năng lượng giữ ấm','cần nhiều nước'],d:2,g:'Nếu không ăn thêm, chúng phải dùng chất dự trữ và gầy đi.'}},
+  ],
+  nhoNhanh:[['Hoàn toàn','Bướm, muỗi, ong, ếch'],['Không hoàn toàn','Châu chấu, gián, cua'],['GH','Dài xương'],['Thyroxine','Chuyển hoá, biến thái ếch'],['Ecdysone','Lột xác'],['Juvenile','Giữ dạng sâu non']],
+  dang:[
+    {t:'Kiểu phát triển, hormone',ids:['p','b','l','q1','q2'],
+     nhan:'Hỏi động vật thuộc kiểu nào, hormone gây hiện tượng gì.',
+     cach:['Con non giống mẹ: không biến thái. Có nhộng hoặc là nòng nọc: hoàn toàn. Lột xác lớn dần: không hoàn toàn.'],
+     vd:{de:'Người trưởng thành thừa GH bị gì?',giai:['Sụn đầu xương đã hoá xương nên không cao thêm.','Xương mặt, bàn tay, bàn chân to ra: bệnh to đầu xương chi.']},
+     sai:'Cho rằng thừa GH ở tuổi nào cũng thành khổng lồ.'},
+    {t:'Tính tăng trọng, đọc đồ thị chiều cao',ids:['n1','d1'],
+     nhan:'Cho tăng trọng mỗi ngày; đồ thị tốc độ cao lên của nam, nữ.',
+     cach:['Đổi g ra kg; cộng khối lượng ban đầu.','Đồ thị tốc độ: đỉnh là lúc lớn nhanh nhất, tốc độ giảm vẫn là đang cao thêm.'],
+     vd:{de:'Lợn 15 kg, mỗi ngày tăng 600 g. Sau 50 ngày nặng bao nhiêu?',giai:['50 · 0,6 = 30 kg.','15 + 30 = 45 kg.']},
+     sai:'Thấy tốc độ giảm thì nói chiều cao giảm.'},
+  ],
+  giai:{n1:'Đổi g ra kg rồi cộng khối lượng ban đầu.'},
+},11);

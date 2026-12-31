@@ -1,0 +1,12 @@
+{const K=['nguyên vẹn','cắt bỏ đỉnh','đỉnh chụp mũ kín','bọc kín phần gốc'];
+moPhong({a:0,x:0,dap:[[0,24],[1,24],[2,24],[3,24]],oa:v=>K[v],ox:v=>v+' giờ',
+  ve(a,t){const co=a===0||a===3,L=130+(a===1?0:t*1.1),g=co?t*2.1:0,x0=150,y0=262,R=g?L/(g*Math.PI/180):0,P=u=>{if(!g)return[x0,y0-L*u,0];const h=g*u*Math.PI/180;return[x0+R*(1-Math.cos(h)),y0-R*Math.sin(h),g*u]};let s=`<rect x="14" y="262" width="230" height="16" rx="4" style="fill:var(--line)"/>`,d='',e='',f='';
+    for(let i=0;i<=30;i++){const [x,y,h]=P(i/30),r=h*Math.PI/180,w=15;d+=(i?'L':'M')+(x-w*Math.cos(r)).toFixed(1)+' '+(y-w*Math.sin(r)).toFixed(1);f='L'+(x+w*Math.cos(r)).toFixed(1)+' '+(y+w*Math.sin(r)).toFixed(1)+f}
+    const [tx,ty,th]=P(1);const r=th*Math.PI/180;s+=`<path d="${d}${a===1?'':`Q${(tx+26*Math.sin(r)).toFixed(1)} ${(ty-26*Math.cos(r)).toFixed(1)} `+f.slice(1).split('L')[0]}${f}Z" style="fill:var(--ok);opacity:.75;stroke:var(--ink);stroke-width:2"/>`;
+    /* chấm auxin: dồn về phía tối (bên trái) khi đỉnh nhận được ánh sáng một phía */
+    if(a!==1)for(let i=0;i<18;i++){const u=.95-(i%9)*.085,tr=i<9,lech=co&&t>0,[x,y,h]=P(u),q=h*Math.PI/180,z=tr?-10:lech&&i%3?-4:9;s+=`<circle cx="${(x+z*Math.cos(q)).toFixed(1)}" cy="${(y+z*Math.sin(q)).toFixed(1)}" r="3" fill="var(--pen)"/>`}
+    if(a===2)s+=`<path d="M${tx-20} ${ty+18}V${ty-6}Q${tx} ${ty-40} ${tx+20} ${ty-6}V${ty+18}Z" style="fill:var(--ink)"/>`;if(a===3)s+=`<rect x="${x0-20}" y="206" width="40" height="56" rx="4" style="fill:var(--ink)"/>`;
+    for(let i=0;i<4;i++)s+=lM(338,70+i*46,46,180,'accent');s+=lC(306,50,'ánh sáng','accent')+(a!==1?`<circle cx="22" cy="40" r="4" fill="var(--pen)"/><text x="32" y="45">auxin</text>`:'');
+    return{svg:s+lD(312,`Bao lá mầm ${K[a]}`,'ink',16)+lD(342,t===0?'Chưa chiếu sáng':co?`Cong ${simSo(g,0)}° về phía sáng`:'Không cong',co&&t?'ok':'pen',19)+`<text x="14" y="370">Độ cong là số minh hoạ.</text>`,
+      chu:a===1?'Mất đỉnh là mất nơi <b>nhận kích thích</b> và nguồn auxin, bao lá mầm không cong và gần như không dài ra.':a===2?'Đỉnh không nhận được ánh sáng nên auxin phân bố đều, bao lá mầm chỉ mọc <b>thẳng</b>.':a===3?'Bọc phần gốc không ảnh hưởng: nơi nhận ánh sáng là <b>đỉnh</b>.':'Auxin dồn về <b>phía tối</b>, tế bào phía đó dài nhanh hơn nên cong về phía sáng.'}},
+  tt:[['Chiếu sáng một phía cây nguyên vẹn trong 24 giờ.',(a,t)=>a===0&&t===24],['Cắt bỏ đỉnh rồi chiếu sáng 24 giờ.',(a,t)=>a===1&&t===24],['Chụp mũ kín lên đỉnh rồi chiếu sáng 24 giờ.',(a,t)=>a===2&&t===24],['Tìm cách bọc mà cây vẫn cong.',(a,t)=>a===3&&t===24]]});}

@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 21. Thực hành: Bấm ngọn, tỉa cành; xử lí kích thích tố và tính tuổi cây */
+const {bai,giua}=require('./ki-hieu-sinh.js');
+module.exports=bai(21,{
+  moTa:'Bấm ngọn, tỉa cành, phun kích thích tố NAA, tính tuổi cây qua vòng gỗ.',
+  mucTieu:['Nêu được cơ sở và cách bấm ngọn, tỉa cành.','Pha được dung dịch kích thích tố theo ppm.','Tính được tuổi cây từ vòng gỗ.'],
+  lyThuyet:[
+    {t:'Bấm ngọn',
+     h:'<p>Cắt bỏ đỉnh ngọn để mất <b>ưu thế ngọn</b>, chồi bên phát triển, nhiều nhánh, nhiều hoa quả. Dùng cho bầu, bí, rau muống, chè, hoa cúc. Cắt ngay <b>phía trên một nách lá</b>.</p>',
+     hoi:{q:'Bấm ngọn cây chè để',o:['cây cao nhanh','giảm số lá','cây nhiều búp','rễ ngắn lại'],d:2,g:'Chồi bên mọc ra cho nhiều búp.'}},
+    {t:'Tỉa cành',
+     h:'<p>Cắt cành già, sâu bệnh, cành mọc trong tán để chất dinh dưỡng tập trung cho phần cần. Cây <b>lấy gỗ</b> (bạch đàn, xà cừ) thì tỉa cành bên, <b>không bấm ngọn</b> để thân cao, thẳng. Dùng kéo cắt cành sắc, vết cắt gọn.</p>',
+     saiHay:'Bấm ngọn cây lấy gỗ. Cây sẽ thấp và nhiều nhánh.',
+     hoi:{q:'Cây lấy gỗ cần',o:['tỉa cành bên, giữ ngọn','bấm ngọn sớm','tỉa hết lá','bấm ngọn và giữ cành bên'],d:0,g:'Giữ ưu thế ngọn để thân vươn cao.'}},
+    {t:'Xử lí kích thích tố',
+     h:`<p>NAA là một auxin nhân tạo, tăng tỉ lệ đậu quả ở nồng độ thích hợp. Chậu đối chứng phun <b>nước</b> cùng thể tích.</p>${giua('1 ppm = 1 mg chất tan trong 1 lít dung dịch')}`,
+     hoi:{q:'Chậu đối chứng trong thí nghiệm NAA nên',o:['không tưới','phun NAA đặc','để trong tối','phun nước cùng lượng'],d:3,g:'Chỉ khác nhau ở chỗ có NAA hay không.'}},
+    {t:'Tính tuổi cây',
+     h:'<p>Đếm số vòng gỗ hằng năm trên mặt cắt <b>sát gốc</b>: mỗi vòng (một phần sáng và một phần sẫm) là một năm. Vòng rộng: năm đó mưa thuận gió hoà; vòng hẹp: năm khô hạn.</p>',
+     hoi:{q:'Vòng gỗ hẹp cho biết năm đó',o:['mưa nhiều','điều kiện không thuận lợi','cây không lớn','cây ra hoa'],d:1,g:'Tầng sinh mạch phân chia ít.'}},
+  ],
+  nhoNhanh:[['Bấm ngọn','Lấy cành, hoa, quả, búp'],['Tỉa cành','Lấy gỗ, giữ ngọn'],['ppm','mg trong 1 lít'],['Vòng gỗ','1 vòng = 1 năm']],
+  dang:[
+    {t:'Cơ sở, thao tác, kết quả thí nghiệm',ids:['p','b','q1','q2','q3','h1','d1'],
+     nhan:'Hỏi nên bấm ngọn hay tỉa cành, biểu đồ số quả theo nồng độ.',
+     cach:['Xem thu hoạch phần nào của cây.','Biểu đồ: so với chậu phun nước; nồng độ có cột cao nhất là tốt nhất trong các mức đã thử.'],
+     vd:{de:'Không phun: 20 quả; 25 ppm: 28 quả; 100 ppm: 15 quả. Nhận xét gì?',giai:['25 ppm làm tăng 8 quả so với đối chứng.','100 ppm lại ít hơn đối chứng: nồng độ cao gây ức chế.']},
+     sai:'Kết luận nồng độ càng cao càng tốt.'},
+    {t:'Tính lượng NAA, tuổi cây',ids:['n1','n2'],
+     nhan:'Cho ppm và thể tích; cho số vòng gỗ.',
+     cach:['Đổi mL ra lít rồi nhân với số ppm.','Tuổi cây bằng số vòng gỗ.'],
+     vd:{de:'Pha 200 mL dung dịch 50 ppm cần bao nhiêu mg?',giai:['200 mL = 0,2 lít.','50 · 0,2 = 10 mg.']},
+     sai:'Nhân 50 với 200.'},
+  ],
+  giai:{n1:'Tuổi cây tính theo số vòng gỗ ở mặt cắt sát gốc.',n2:'Đổi mL ra lít rồi nhân với số mg trong 1 lít.'},
+},11);

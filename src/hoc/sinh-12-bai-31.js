@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 31. Sinh quyển, khu sinh học và chu trình sinh – địa – hoá */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(31,{
+  moTa:'Sinh quyển, các khu sinh học, chu trình nước, carbon, nitrogen và tác động của con người.',
+  mucTieu:['Nêu được khái niệm sinh quyển, đặc điểm các khu sinh học.','Trình bày được chu trình nước, carbon, nitrogen.','Giải thích được vai trò của các nhóm vi khuẩn.','Phân tích được số liệu trao đổi carbon.'],
+  lyThuyet:[
+    {t:'Sinh quyển và khu sinh học',
+     h:`<p>Sinh quyển: toàn bộ sinh vật và môi trường vô sinh trên Trái Đất.</p>${y([['Đồng rêu','rất lạnh, đất đóng băng, rêu, địa y'],['Rừng lá kim','lạnh, thông, tùng'],['Rừng rụng lá ôn đới','bốn mùa, cây rụng lá mùa đông'],['Rừng mưa nhiệt đới','nóng ẩm quanh năm, đa dạng nhất'],['Savan','mùa khô dài, cỏ cao, cây thưa'],['Hoang mạc','rất ít mưa, cây mọng nước']])}`,
+     hoi:{q:'Khu sinh học có đa dạng loài cao nhất trên cạn là',o:['savan','đồng rêu','rừng mưa nhiệt đới','rừng lá kim'],d:2,g:'Nhiệt, ẩm, ánh sáng đều dồi dào.'}},
+    {t:'Chu trình carbon',
+     h:'<p>CO2 vào quần xã nhờ <b>quang hợp</b>, trở lại khí quyển qua <b>hô hấp, phân giải, đốt nhiên liệu</b>. Đại dương hoà tan nhiều CO2 nên là bể chứa lớn. Một phần carbon lắng đọng thành than, dầu, đá vôi.</p>',
+     hoi:{q:'Carbon từ khí quyển vào sinh vật chủ yếu qua',o:['quang hợp','hô hấp','phân giải','đốt cháy'],d:0,g:'Sinh vật sản xuất lấy CO2.'}},
+    {t:'Chu trình nitrogen',
+     h:`${y([['Cố định đạm','N2 → NH4^+: <i>Rhizobium</i>, vi khuẩn lam'],['Amon hoá','chất hữu cơ → NH4^+'],['Nitrate hoá','NH4^+ → NO2^- → NO3^-'],['Phản nitrate hoá','NO3^- → N2, làm đất <b>mất đạm</b>, mạnh khi đất thiếu O2']])}`,
+     saiHay:'Nhầm nitrate hoá (cây được lợi) với phản nitrate hoá (mất đạm).',
+     hoi:{q:'Cày xới đất cho thoáng giúp giảm hoạt động của vi khuẩn',o:['cố định đạm','nitrate hoá','amon hoá','phản nitrate hoá'],d:3,g:'Vi khuẩn này hoạt động khi thiếu O2.'}},
+    {t:'Chu trình nước và tác động của con người',
+     h:'<p>Bốc hơi, thoát hơi nước → ngưng tụ → mưa → thấm, chảy ra sông, biển. Rừng giữ nước ngầm, chống xói mòn. Đốt nhiên liệu hoá thạch, phá rừng làm CO2 tăng, Trái Đất nóng lên.</p>',
+     hoi:{q:'Phá rừng làm nước ngầm',o:['tăng','giảm','không đổi','đóng băng'],d:1,g:'Nước chảy tràn thay vì thấm xuống đất.'}},
+  ],
+  nhoNhanh:[['Cố định đạm','N2 thành NH4^+'],['Nitrate hoá','NH4^+ thành NO3^-'],['Phản nitrate hoá','NO3^- thành N2'],['Phần trăm tăng','(sau − trước) : trước'],['Đa dạng nhất','Rừng mưa nhiệt đới']],
+  dang:[
+    {t:'Khu sinh học, chu trình',ids:['p','b','c','q1','q2','d2'],
+     nhan:'Hỏi đặc điểm khu sinh học, vai trò vi khuẩn.',
+     cach:['Viết chất trước và sau rồi gọi tên quá trình.'],
+     vd:{de:'Vì sao trồng luân canh cây họ Đậu?',giai:['Nốt sần có vi khuẩn cố định đạm.','Đất được bổ sung nitrogen, giảm phân bón.']},
+     sai:'Cho rằng cây hút trực tiếp N2.'},
+    {t:'Số liệu CO2',ids:['n1','d1'],
+     nhan:'Nồng độ CO2 hai thời điểm; bảng lượng carbon thải, hấp thụ.',
+     cach:['Phần trăm tăng tính trên giá trị ban đầu.','Bảng: tổng thải trừ tổng hấp thụ là lượng tích lại trong khí quyển.'],
+     vd:{de:'CO2 từ 300 lên 390 ppm. Tăng bao nhiêu phần trăm?',giai:['(390 − 300) : 300 = 30%.']},
+     sai:'Chia cho giá trị sau.'},
+  ],
+  giai:{n1:'Lấy phần tăng chia cho nồng độ ban đầu.'},
+},12);

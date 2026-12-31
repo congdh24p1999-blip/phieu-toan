@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 25. Sinh sản ở thực vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(25,{
+  moTa:'Sinh sản vô tính tự nhiên, nhân giống vô tính, sinh sản hữu tính ở thực vật có hoa.',
+  mucTieu:['Nêu được các hình thức sinh sản vô tính và cách nhân giống.','Trình bày được hình thành hạt phấn, túi phôi, thụ phấn, thụ tinh kép.','Tính được số giao tử, số NST ở các loại tế bào.'],
+  lyThuyet:[
+    {t:'Sinh sản vô tính ở thực vật',
+     h:`<p>Sinh sản bằng <b>bào tử</b> (rêu, dương xỉ) và <b>sinh dưỡng</b> (thân củ khoai tây, thân bò rau má, thân rễ cỏ gấu, lá thuốc bỏng).</p>${y([['Giâm','cắt đoạn thân, cành, lá cắm xuống đất'],['Chiết','cho cành ra rễ trên cây mẹ rồi mới cắt'],['Ghép','gắn cành hoặc mắt lên gốc cây khác'],['Nuôi cấy mô','từ mô nhỏ trong ống nghiệm, nhiều cây sạch bệnh']])}`,
+     hoi:{q:'Cách nhân nhanh nhiều cây sạch bệnh từ một mẩu mô là',o:['chiết','giâm','nuôi cấy mô','ghép'],d:2,g:'Dựa vào tính toàn năng của tế bào thực vật.'}},
+    {t:'Tạo hạt phấn và túi phôi',
+     h:`${bang(['','Hạt phấn','Túi phôi'],[['Nơi','bao phấn','noãn'],['Giảm phân','4 tiểu bào tử, <b>cả 4</b> phát triển','4 đại bào tử, chỉ <b>1</b> sống'],['Nguyên phân','1 lần','3 lần'],['Kết quả','tế bào ống phấn và tế bào sinh sản','7 tế bào, 8 nhân: trứng, 2 trợ bào, 3 đối cực, 1 tế bào trung tâm (2 nhân cực)']])}`,
+     hoi:{q:'Một tế bào mẹ trong noãn cho',o:['1 túi phôi','4 túi phôi','8 túi phôi','2 túi phôi'],d:0,g:'Ba trong bốn đại bào tử tiêu biến.'}},
+    {t:'Thụ phấn, thụ tinh kép',
+     h:`<p>Hạt phấn rơi lên đầu nhuỵ, nảy ống phấn mang <b>2 tinh tử</b>:</p>${y([['Tinh tử 1 + trứng (n + n)','hợp tử 2n → phôi'],['Tinh tử 2 + tế bào trung tâm (n + 2n)','nội nhũ <b>3n</b> nuôi phôi']])}<p>Thụ tinh kép chỉ có ở thực vật có hoa.</p>`,
+     saiHay:'Cho rằng hai tinh tử thụ tinh cho hai noãn. Cả hai cùng dùng cho một noãn.',
+     hoi:{q:'Bộ NST của nội nhũ là',o:['n','2n','4n','3n'],d:3,g:'Một tinh tử n và hai nhân cực n + n.'}},
+    {t:'Hạt và quả',
+     h:'<p>Noãn đã thụ tinh → <b>hạt</b>. Bầu nhuỵ → <b>quả</b>. Quả không qua thụ tinh là quả đơn tính (chuối, dưa hấu không hạt).</p>',
+     hoi:{q:'Quả được hình thành từ',o:['noãn','bầu nhuỵ','đầu nhuỵ','bao phấn'],d:1,g:'Noãn thành hạt, bầu thành quả.'}},
+  ],
+  nhoNhanh:[['Hạt phấn','4 từ mỗi tế bào mẹ'],['Túi phôi','1 từ mỗi tế bào mẹ'],['Hợp tử','2n'],['Nội nhũ','3n'],['Noãn','Hạt'],['Bầu','Quả']],
+  dang:[
+    {t:'Các hình thức sinh sản, nhân giống',ids:['p','b','c','q1','q2','d1'],
+     nhan:'Hỏi thao tác nhân giống, bộ phận phát triển thành gì, đặc điểm cây ghép.',
+     cach:['Cây ghép: quả mang đặc tính của <b>cành ghép</b>; gốc ghép cho sức chống chịu, bộ rễ.','Cây chiết, giâm giữ nguyên đặc tính cây mẹ, mau ra quả.'],
+     vd:{de:'Ghép cành cam ngọt lên gốc cam chua. Quả thu được là gì?',giai:['Kiểu gene của cành ghép không đổi.','Quả là cam ngọt.']},
+     sai:'Nghĩ quả lai giữa hai giống.'},
+    {t:'Tính hạt phấn, thụ tinh, số NST',ids:['n1','n2','n3'],
+     nhan:'Cho số tế bào mẹ, số hạt, hiệu suất thụ tinh hoặc bộ NST 2n.',
+     cach:['Hạt phấn = 4 · số tế bào mẹ.','Mỗi hạt cần một hạt phấn; số hạt phấn rơi = số hạt : hiệu suất.','Nội nhũ có 3n NST.'],
+     vd:{de:'Quả có 20 hạt, hiệu suất thụ tinh của hạt phấn 50%. Bao nhiêu hạt phấn đã rơi trên đầu nhuỵ?',giai:['20 hạt cần 20 hạt phấn thụ tinh.','20 : 50% = 40 hạt phấn.']},
+     sai:'Tính mỗi hạt cần 2 hạt phấn vì có thụ tinh kép.'},
+  ],
+  giai:{n1:'Cả bốn tiểu bào tử đều phát triển thành hạt phấn.',n2:'Mỗi hạt cần một hạt phấn; chia cho hiệu suất thụ tinh.',n3:'Nội nhũ có 3n nhiễm sắc thể.'},
+},11);

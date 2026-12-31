@@ -14,11 +14,15 @@ const CHUONG={'ly-10':{hk1:3,ds:[['I','Mở đầu',1,3],['II','Động học',4
   'ly-12':{hk1:2,ds:[['I','Vật lí nhiệt',1,7],['II','Khí lí tưởng',8,13],['III','Từ trường',14,20],['IV','Vật lí hạt nhân',21,25]]},
   'hoa-10':{hk1:4,ds:[['1','Cấu tạo nguyên tử',1,4],['2','Bảng tuần hoàn các nguyên tố hoá học và định luật tuần hoàn',5,9],['3','Liên kết hoá học',10,14],['4','Phản ứng oxi hoá – khử',15,16],['5','Năng lượng hoá học',17,18],['6','Tốc độ phản ứng',19,20],['7','Nguyên tố nhóm halogen',21,23]]},
   'hoa-11':{hk1:3,ds:[['1','Cân bằng hoá học',1,3],['2','Nitrogen – Sulfur',4,9],['3','Đại cương về hoá học hữu cơ',10,14],['4','Hydrocarbon',15,18],['5','Dẫn xuất halogen – Alcohol – Phenol',19,22],['6','Hợp chất carbonyl – Carboxylic acid',23,25]]},
-  'hoa-12':{hk1:5,ds:[['1','Ester – Lipid',1,3],['2','Carbohydrate',4,7],['3','Hợp chất chứa nitrogen',8,11],['4','Polymer',12,14],['5','Pin điện và điện phân',15,17],['6','Đại cương về kim loại',18,23],['7','Nguyên tố nhóm IA và nhóm IIA',24,26],['8','Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất',27,30]]}};
+  'hoa-12':{hk1:5,ds:[['1','Ester – Lipid',1,3],['2','Carbohydrate',4,7],['3','Hợp chất chứa nitrogen',8,11],['4','Polymer',12,14],['5','Pin điện và điện phân',15,17],['6','Đại cương về kim loại',18,23],['7','Nguyên tố nhóm IA và nhóm IIA',24,26],['8','Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất',27,30]]},
+  'sinh-10':{hk1:5,ds:[['mở đầu','Giới thiệu chương trình môn Sinh học và các cấp độ tổ chức của thế giới sống',1,3],['1','Thành phần hoá học của tế bào',4,6],['2','Cấu trúc tế bào',7,9],['3','Trao đổi chất qua màng và truyền tin tế bào',10,12],['4','Chuyển hoá năng lượng trong tế bào',13,15],['5','Chu kì tế bào và phân bào',16,19],['6','Sinh học vi sinh vật',20,23],['7','Virus',24,26]]},
+  'sinh-11':{hk1:1,ds:[['1','Trao đổi chất và chuyển hoá năng lượng ở sinh vật (Bài 1 – 7)',1,7],['1','Trao đổi chất và chuyển hoá năng lượng ở sinh vật (Bài 8 – 13)',8,13],['2','Cảm ứng ở sinh vật',14,18],['3','Sinh trưởng và phát triển ở sinh vật',19,23],['4','Sinh sản ở sinh vật',24,27],['5','Mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật và một số ngành nghề liên quan đến sinh học cơ thể',28,29]]},
+  'sinh-12':{hk1:4,ds:[['1','Di truyền phân tử',1,6],['2','Di truyền nhiễm sắc thể',7,14],['3','Mở rộng học thuyết di truyền nhiễm sắc thể',15,17],['4','Di truyền quần thể',18,18],['5','Bằng chứng và các học thuyết tiến hoá',19,22],['6','Môi trường và sinh thái học quần thể',23,25],['7','Sinh thái học quần xã',26,32],['8','Sinh thái học phục hồi, bảo tồn và phát triển bền vững',33,35]]}};
 const MON={
   toan:{ten:'Toán',xuong:'Xưởng đề Toán',core:'core.js',lop:[6,7,8,9,10,11,12],hk1:{6:5,7:5,8:5,9:5,10:5,11:5,12:3}},
   ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10,11,12],trang:'vat-li.html',ma:'l'},
   hoa:{ten:'Hoá học',xuong:'Xưởng đề Hoá học',core:'core-hoa.js',lop:[10,11,12],trang:'hoa-hoc.html',ma:'h'},
+  sinh:{ten:'Sinh học',xuong:'Xưởng đề Sinh học',core:'core-sinh.js',lop:[10,11,12],trang:'sinh-hoc.html',ma:'s',nen:['sinh-bai.js','sinh-nen.js','sinh-hinh.js']},
 };
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'],DA={};
 function kho(mon){
@@ -39,20 +43,20 @@ function chuan(B){
   const {T,ma}=kho(B.mon),P=`${ma}${B.lop}-${B.bai}-`,co=id=>LOAI.some(k=>T[k][id]);
   /* câu lí thuyết (đuôi d, s, ds) và câu cơ bản (kèm đuôi t) có thể trùng mã ngắn, như 'dl' ở Bài 16: lấy cả hai; gợi ý giải chỉ gắn vào câu cơ bản */
   let moHoa=0;const mo=(s0,g)=>{if(moHoa)return moHoa(s0,g);const s=s0.replace('!',''),id=/^[a-z]\d+-/.test(s)?s:P+s,lt=co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[],bt=co(id)||!lt.length?[id,...(T.nlc[id]&&T.tln[id+'t']&&!T.nlc[id+'t']?[id+'t']:[])]:[];return (g||s!==s0)&&bt.length?bt:[...lt,...bt]};
-    /* Hoá học: các dạng cùng gốc (câu lí thuyết d, s, ds; phân loại k, t; bài toán t) đi chung một mã ngắn; gợi ý giải chỉ gắn vào câu không phải lí thuyết */
-  if(B.mon==='hoa')moHoa=(s0,g)=>{const s=s0.replace('!',''),id=/^[a-z]\d+-/.test(s)?s:P+s,L=LOAI.flatMap(k=>Object.keys(T[k]).filter(x=>T[k][x].grp===id)),lt=new Set(co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[]);return L.length?[...new Set(g||s!==s0?L.filter(x=>!lt.has(x)):L)]:[id]};
+    /* Hoá học, Sinh học: các dạng cùng gốc (câu lí thuyết d, s, ds; phân loại k, t; bài toán t) đi chung một mã ngắn; gợi ý giải chỉ gắn vào câu không phải lí thuyết */
+  if(B.mon==='hoa'||B.mon==='sinh')moHoa=(s0,g)=>{const s=s0.replace('!',''),id=/^[a-z]\d+-/.test(s)?s:P+s,L=LOAI.flatMap(k=>Object.keys(T[k]).filter(x=>T[k][x].grp===id)),lt=new Set(co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[]);return L.length?[...new Set(g||s!==s0?L.filter(x=>!lt.has(x)):L)]:[id]};
   B.dang.forEach(d=>{d.ids=d.ids.flatMap(s=>mo(s))});
   const G={};for(const s in B.giai||{}){const g=B.giai[s],v=typeof g==='string'?[g,'**']:g;for(const id of mo(s,1))G[id]=v}
   B.giai=G;B.tuLuyen=B.tuLuyen||{so:8,nlc:4,ds:1,tln:3};B.daChuan=true;
   return B;
 }
-const REG=new Set(['NLC','DS','TLN','TL','reg','lreg','LT','HD','NX','BT','DB','DEM','TA']);
+const REG=new Set(['NLC','DS','TLN','TL','reg','lreg','LT','HD','NX','BT','DB','DEM','TA','KP','CH','PL','BG','CTL']);
 function lopKho(mon,lop){
-  const {ma,lop:L}=MON[mon],acorn=goi('acorn'),esbuild=goi('esbuild');
+  const {ma,lop:L,nen=[`${mon}-nen.js`]}=MON[mon],acorn=goi('acorn'),esbuild=goi('esbuild');
   /* lớp khác: bỏ phần đăng kí dạng và các khối riêng của file, chỉ giữ hàm, kí hiệu dùng chung */
   const bo=js=>{let o='',i=0;for(const n of acorn.parse(js,{ecmaVersion:'latest'}).body)if(n.type==='BlockStatement'||(n.type==='ExpressionStatement'&&n.expression.type==='CallExpression'&&REG.has(n.expression.callee.name))){o+=js.slice(i,n.start);i=n.end}return o+js.slice(i)};
   const f=g=>fs.readdirSync(path.join(SRC,mon)).filter(x=>new RegExp(`^${mon}${g}[a-z]\\.js$`).test(x)).sort().map(x=>rd(`${mon}/${x}`));
-  const js=[bo(rd('core1.js')),bo(rd('core2.js')),rd('mon-nen.js'),rd(`${mon}/${mon}-nen.js`),...(mon==='hoa'?L.filter(l=>l<lop):{11:[],12:[11]}[lop]||[11,12]).flatMap(f).map(bo),...f(lop),rd('figtidy.js'),doc(`hoc/cau-${mon}-${lop}.js`),'Object.assign(globalThis,{T,RNG,fmtAns,strip});'].join('\n');
+  const js=[bo(rd('core1.js')),bo(rd('core2.js')),rd('mon-nen.js'),...nen.map(x=>rd(`${mon}/${x}`)),...(mon!=='ly'?L.filter(l=>l<lop):{11:[],12:[11]}[lop]||[11,12]).flatMap(f).map(bo),...f(lop),rd('figtidy.js'),doc(`hoc/cau-${mon}-${lop}.js`),'Object.assign(globalThis,{T,RNG,fmtAns,strip});'].join('\n');
   if(!esbuild)return js;
   return`/*! © 2026 ${MON[mon].xuong} – bảo lưu mọi quyền. */\n`+esbuild.buildSync({stdin:{contents:js,loader:'js'},bundle:true,treeShaking:true,minify:true,write:false,format:'iife',charset:'utf8',target:'es2020',legalComments:'none'}).outputFiles[0].text;
 }

@@ -1,0 +1,9 @@
+/* đường cong minh hoạ: hô hấp R, cực đại P, bão hoà S (nghìn lux) */
+{const C=[['C3 ưa sáng','lúa',2,26,60],['C3 ưa bóng','lá lốt',1,10,20],['C4','ngô',2,42,100]],f=(a,x)=>{const [,,R,P,S]=C[a];return x>=S?P-R:P*(1-(1-x/S)**2)-R};
+moPhong({a:0,x:30,dap:[[0,2],[1,20],[2,100],[0,0]],oa:v=>C[v][0],ox:v=>v+' nghìn lux',
+  ve(a,x){const X=v=>44+v*2.8,Y=v=>200-v*3.6,v=f(a,x),[t,vd,R,P,S]=C[a];let s=lT(44,Y(-4),44,30,'t')+lT(44,Y(0),328,Y(0),'t')+[0,20,40].map(k=>`<text x="38" y="${Y(k)+4}" text-anchor="end">${k}</text>`+lT(44,Y(k),328,Y(k),'l')).join('')+[20,60,100].map(k=>`<text x="${X(k)}" y="232" text-anchor="middle">${k}</text>`).join('')+`<text x="50" y="26">CO₂ hấp thụ</text><text x="328" y="250" text-anchor="end">cường độ ánh sáng (nghìn lux)</text>`;
+    C.forEach((c,i)=>{s+=lDt(u=>f(i,u),0,100,X,Y,i===a?'c':'t',i===a?'':lK)+`<text x="326" y="${Y(f(i,100))-7}" text-anchor="end" style="${i===a?'fill:var(--accent);font-weight:700':''}">${c[1]}</text>`});
+    s+=`<circle cx="${X(x)}" cy="${Y(v).toFixed(1)}" r="7" fill="var(--pen)"/>`;const w=v<-.35?'Hô hấp mạnh hơn quang hợp':Math.abs(v)<=.35?'Điểm bù ánh sáng':x>=S?'Đã bão hoà ánh sáng':'Quang hợp mạnh hơn hô hấp';
+    return{svg:s+lD(290,`${t} (${vd})`,'accent',18)+lD(318,w,v<-.35?'pen':'ok',18)+lD(346,`CO₂ trao đổi: ${simSo(v)}; hô hấp: ${R}`,'ink',15)+lD(372,`Quang hợp thật: ${simSo(v+R)}`,'ink',15)+`<text x="14" y="400">Số liệu minh hoạ để so sánh ba nhóm cây.</text>`,
+      chu:v<-.35?'Lá đang thải CO₂. Cây sống lâu ở đây sẽ cạn chất dự trữ.':x>=S?'Tăng ánh sáng nữa quang hợp không tăng; muốn tăng phải thêm CO₂ hoặc nhiệt độ thích hợp.':'CO₂ hấp thụ đo được = quang hợp thật − hô hấp.'}},
+  tt:[['Tìm điểm bù ánh sáng của lúa.',(a,x)=>a===0&&Math.abs(f(0,x))<=.35],['Tìm mức ánh sáng thấp nhất làm cây ưa bóng bão hoà.',(a,x)=>a===1&&x===20],['Cho cây C4 quang hợp mạnh nhất.',(a,x)=>a===2&&x===100],['Che tối hẳn cây lúa.',(a,x)=>a===0&&x===0]]});}

@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 18. Tập tính ở động vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(18,{
+  moTa:'Tập tính bẩm sinh và học được, các dạng tập tính phổ biến, các hình thức học tập, pheromone và ứng dụng.',
+  mucTieu:['Phân biệt được tập tính bẩm sinh, học được.','Kể được các dạng tập tính phổ biến.','Nhận ra được các hình thức học tập.','Nêu được ứng dụng trong đời sống.'],
+  lyThuyet:[
+    {t:'Tập tính là gì',
+     h:`<p>Chuỗi phản ứng của động vật trả lời kích thích từ môi trường, giúp thích nghi và tồn tại.</p>${bang(['','Bẩm sinh','Học được'],[['Nguồn gốc','sinh ra đã có, di truyền','hình thành trong đời sống qua học tập'],['Tính chất','đặc trưng cho loài, bền','khác nhau giữa cá thể, thay đổi được'],['Ví dụ','nhện chăng tơ, ve sầu kêu','vẹt nói tiếng người, khỉ dùng gậy']])}`,
+     hoi:{q:'Tập tính bẩm sinh là',o:['chó làm xiếc','nhện chăng tơ','vẹt nói','chuột tránh bẫy từng gặp'],d:1,g:'Nhện mới nở đã biết chăng tơ, không cần học.'}},
+    {t:'Các dạng tập tính',
+     h:`${y([['Kiếm ăn','hổ rình mồi'],['Bảo vệ lãnh thổ','chó sói đánh dấu bằng nước tiểu'],['Sinh sản','công xoè đuôi, chim làm tổ'],['Di cư','chim én bay về phương nam, cá hồi về sông đẻ trứng'],['Xã hội','ong, kiến phân công; đàn có thứ bậc; vị tha']])}`,
+     hoi:{q:'Công đực xoè đuôi trước công cái là tập tính',o:['di cư','kiếm ăn','lãnh thổ','sinh sản'],d:3,g:'Đó là hành vi khoe mẽ, giao hoan.'}},
+    {t:'Các hình thức học tập',
+     h:`${y([['Quen nhờn','không trả lời kích thích lặp lại vô hại'],['In vết','con non đi theo vật chuyển động nhìn thấy đầu tiên'],['Học không gian','nhớ vị trí, đường đi'],['Điều kiện hoá đáp ứng','liên kết hai kích thích (chuông và thức ăn)'],['Điều kiện hoá hành động','thử và sai, thưởng hoặc phạt'],['Học xã hội','bắt chước, quan sát cá thể khác'],['Nhận thức, giải quyết vấn đề','tinh tinh xếp hộp lấy chuối']])}`,
+     saiHay:'Nhầm hai kiểu điều kiện hoá: đáp ứng là hai kích thích đi cùng nhau; hành động là hành vi của con vật dẫn tới thưởng, phạt.',
+     hoi:{q:'Chuột vô tình đạp cần có thức ăn, sau đó chủ động đạp cần là',o:['in vết','quen nhờn','điều kiện hoá hành động','học xã hội'],d:2,g:'Hành vi được thưởng nên lặp lại.'}},
+    {t:'Pheromone và ứng dụng',
+     h:'<p><b>Pheromone</b>: chất tiết ra môi trường, tác động lên cá thể <b>cùng loài</b> (bướm cái dẫn dụ bướm đực, kiến đánh dấu đường). Ứng dụng: bẫy côn trùng, dạy thú, dùng bù nhìn, gọi trâu bò về chuồng bằng kẻng.</p>',
+     hoi:{q:'Dùng kẻng gọi trâu về chuồng dựa trên',o:['tập tính học được','in vết','pheromone','tập tính di cư'],d:0,g:'Trâu đã được cho ăn khi nghe kẻng nhiều lần.'}},
+  ],
+  nhoNhanh:[['Bẩm sinh','Di truyền, đặc trưng loài'],['Học được','Qua học tập'],['Quen nhờn','Bỏ qua kích thích vô hại'],['In vết','Con non theo vật đầu tiên'],['Pheromone','Tác động cùng loài'],['Cơ sở của học được','Phản xạ có điều kiện']],
+  dang:[
+    {t:'Phân loại tập tính, hình thức học tập',ids:['p','b','c','l','q1','q2'],
+     nhan:'Cho hiện tượng, hỏi bẩm sinh hay học được, dạng nào.',
+     cach:['Loài nào cũng có, không cần học: bẩm sinh.','Có luyện tập, thưởng phạt: học được.','Từ khoá: lặp lại vô hại – quen nhờn; con non mới nở – in vết.'],
+     vd:{de:'Ngỗng con mới nở đi theo người nuôi. Hình thức học tập nào?',giai:['Con non đi theo vật chuyển động đầu tiên nhìn thấy.','Đó là in vết.']},
+     sai:'Coi di cư của chim là học được hoàn toàn. Di cư chủ yếu là bẩm sinh, có phần học được.'},
+    {t:'Số liệu mê cung',ids:['n1','d1'],
+     nhan:'Thời gian tìm thức ăn giảm qua các lần tập.',
+     cach:['Thời gian giảm chứng tỏ chuột ghi nhớ đường đi.','Mức giảm trung bình = (lần đầu − lần cuối) : số lần luyện tập tiếp theo.'],
+     vd:{de:'Từ 100 giây ở lần đầu còn 20 giây sau 8 lần tập tiếp. Mỗi lần giảm trung bình bao nhiêu?',giai:['(100 − 20) : 8 = 10 giây.']},
+     sai:'Kết luận tập tính này là bẩm sinh.'},
+  ],
+  giai:{n1:'Lấy mức giảm tổng cộng chia cho số lần luyện tập.'},
+},11);

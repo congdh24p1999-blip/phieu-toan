@@ -1,9 +1,9 @@
-"""Trang Ôn thi tốt nghiệp THPT cho học sinh, môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html)
-và Hoá học (on-thi-tot-nghiep-hoa-hoc.html), sitegen.py dựng.
+"""Trang Ôn thi tốt nghiệp THPT cho học sinh, môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html),
+Hoá học (on-thi-tot-nghiep-hoa-hoc.html) và Sinh học (on-thi-tot-nghiep-sinh-hoc.html), sitegen.py dựng.
 
-Vòng ôn: làm đề thử (online.js) → điểm từng chủ đề (online.js ghi vào localStorage xdt-tn, Vật lí là xdt-tn-ly, Hoá học là xdt-tn-hoa) → chủ đề nên ôn trước
+Vòng ôn: làm đề thử (online.js) → điểm từng chủ đề (online.js ghi vào localStorage xdt-tn, Vật lí là xdt-tn-ly, Hoá học là xdt-tn-hoa, Sinh học là xdt-tn-sinh) → chủ đề nên ôn trước
 → bài học của chủ đề đó (hoc/toan-<lớp>/) → luyện câu của chủ đề → làm đề khác.
-Chủ đề và số câu theo BLUEPRINT['12tn'] trong core3.js, Vật lí ở cuối src/ly/ly-khung.js, Hoá học ở cuối src/hoa/hoa-khung.js: tools/thu-on-thi.js so hai bên, lệch là báo lỗi.
+Chủ đề và số câu theo BLUEPRINT['12tn'] trong core3.js, Vật lí ở cuối src/ly/ly-khung.js, Hoá học ở cuối src/hoa/hoa-khung.js, Sinh học ở cuối src/sinh/sinh-khung.js: tools/thu-on-thi.js so hai bên, lệch là báo lỗi.
 """
 import re
 
@@ -142,6 +142,31 @@ HOA = dict(ma='hoa', ten='Hoá học', trang='hoa-hoc.html', cd=HOA_CHU_DE, muc_
     p3='Bài có hiệu suất thì xem đề cho hiệu suất để tính lượng chất đầu hay lượng sản phẩm. Kiểm tra đơn vị đề hỏi (gam, kg, tấn, lít) trước khi ghi.',
     can_cu='Cấu trúc 18 + 4 + 6 câu, 50 phút là cấu trúc đề thi từ năm 2025. Số câu mỗi chủ đề là ước lượng theo các bài nhận định đề thi năm 2025 và 2026, không phải ma trận chính thức.')
 
+# ---------- môn Sinh học ----------
+SINH_FNAME = 'on-thi-tot-nghiep-sinh-hoc.html'
+SINH_TITLE = 'Ôn thi tốt nghiệp THPT 2027 môn Sinh học: làm đề thử, biết chủ đề cần ôn'
+SINH_DESC = 'Làm đề thử tốt nghiệp THPT môn Sinh học 50 phút chấm điểm ngay, xem điểm từng chủ đề, biết nên ôn chủ đề nào trước và mở đúng bài cần học.'
+SINH_H1 = 'Ôn thi tốt nghiệp THPT môn Sinh học'
+SINH_CHU_DE = {
+    101: ('Di truyền phân tử', 3, (0, 1), 1, 12, range(1, 7)),
+    102: ('Nhiễm sắc thể và các quy luật di truyền', 4, (0, 2), 2, 12, range(7, 15)),
+    103: ('Di truyền ngoài nhân, gene và môi trường, di truyền quần thể', 1, (0, 1), 1, 12, range(15, 19)),
+    104: ('Tiến hoá', 3, (0, 1), 0, 12, range(19, 23)),
+    105: ('Môi trường và quần thể sinh vật', 2, (0, 1), 1, 12, range(23, 26)),
+    106: ('Quần xã, hệ sinh thái, bảo tồn', 2, (0, 1), 1, 12, range(26, 36)),
+    107: ('Sinh học 11: sinh học cơ thể', 2, (0, 1), 0, 11, range(1, 30)),
+    108: ('Sinh học 10: tế bào, vi sinh vật, virus', 1, (0, 1), 0, 10, range(1, 27)),
+}
+SINH = dict(ma='sinh', ten='Sinh học', trang='sinh-hoc.html', cd=SINH_CHU_DE, muc_luc={
+        107: 'Phần lớp 11 và lớp 10 cộng lại chỉ 1,75 điểm, nên ôn sau lớp 12.', 108: 'Phần lớp 11 và lớp 10 cộng lại chỉ 1,75 điểm, nên ôn sau lớp 12.'},
+    dan='Sáu chủ đề của lớp 12 chiếm 8,25/10 điểm. Câu đúng sai của mỗi đề rơi vào các chủ đề khác nhau nên điểm một chủ đề thay đổi theo đề.',
+    p1=['Mỗi câu 0,25 điểm, phần lớn là nhận biết, thông hiểu. Câu lí thuyết làm dưới nửa phút để dành giờ cho bài di truyền.',
+        'Đọc kĩ chữ “không”, “sai” trong câu hỏi. Các cặp hay nhầm: phiên mã và dịch mã, kiểu gene và kiểu hình, quần thể và quần xã.'],
+    p2=['Bốn ý dùng chung một tình huống, thường là thí nghiệm, đồ thị, bảng số liệu hoặc phả hệ. Đọc dữ kiện một lần cho chắc rồi mới xét từng ý.',
+        'Gặp phả hệ thì xét trội hay lặn, gene nằm trên NST thường hay NST X trước, ghi kiểu gene từng người ra nháp rồi mới trả lời.'],
+    p3='Bài xác suất, tần số allele: xem đề hỏi phần trăm hay số thập phân, tính trên tất cả đời con hay chỉ trong một nhóm kiểu hình.',
+    can_cu='Cấu trúc 18 + 4 + 6 câu, 50 phút là cấu trúc đề thi từ năm 2025. Số câu mỗi chủ đề là ước lượng theo các bài nhận định đề thi năm 2025 và 2026, không phải ma trận chính thức.')
+
 _LINK_MON = '{trang}?lam=1&amp;tu=1&amp;g=12&amp;k=tn&amp;s=chuan&amp;d=chuan&amp;c=101&amp;t=50&amp;sol=1'
 _LUYEN_MON = '{trang}?lam=1&amp;tu=1&amp;tn=1&amp;m=ws&amp;g={g}&amp;les={les}&amp;n=10&amp;wk=mix&amp;d=chuan&amp;c=101&amp;luyen=1&amp;sol=1'
 _cap = lambda n: n if isinstance(n, tuple) else (n, n)
@@ -153,8 +178,11 @@ def body_ly(js):
 def body_hoa(js):
     return _mon_khac(js, HOA)
 
+def body_sinh(js):
+    return _mon_khac(js, SINH)
+
 def _mon_khac(js, M):
-    """Trang của môn khác Toán: đề 18 + 4 + 6 câu, 50 phút; M là LY hoặc HOA ở trên."""
+    """Trang của môn khác Toán: đề 18 + 4 + 6 câu, 50 phút; M là LY, HOA hoặc SINH ở trên."""
     cd, link = '', _LINK_MON.format(trang=M['trang'])
     for c, (t, a, b, d, g, bai) in M['cd'].items():
         ten = _bai(js, g)
@@ -167,7 +195,7 @@ def _mon_khac(js, M):
         cd += (f'      <details class="cd" id="cd-{c}" data-cd="{c}" data-d="{t1:g}"><summary><span><b>{t}</b><small>{cau}</small></span><span class="kq">{so(t1) if t1 == t2 else so(t1) + " – " + so(t2) + " <br>"}{" điểm" if t1 == t2 else "điểm"}</span></summary>\n'
                f'        <div class="trong">{hoc}<a class="btnlink" data-ma href="{_LUYEN_MON.format(trang=M["trang"], g=g, les=".".join(map(str, bai)))}">Luyện 10 câu chủ đề này</a></div></details>\n')
     li = lambda L: ''.join(f'\n        <li>{x}</li>' for x in L)
-    khac = ', '.join(f'<a href="{f}">môn {t}</a>' for t, f in (('Toán', FNAME), ('Vật lí', LY_FNAME), ('Hoá học', HOA_FNAME)) if t != M['ten'])
+    khac = ', '.join(f'<a href="{f}">môn {t}</a>' for t, f in (('Toán', FNAME), ('Vật lí', LY_FNAME), ('Hoá học', HOA_FNAME), ('Sinh học', SINH_FNAME)) if t != M['ten'])
     return f'''
     <section class="ott" aria-labelledby="h-de-thu">
       <h2 id="h-de-thu">Làm đề thử</h2>
@@ -242,7 +270,7 @@ def _toan(js):
         <li>Đọc lại đơn vị đề hỏi (triệu đồng, mét, phần trăm) trước khi ghi.</li></ul></details>
       <p>Còn 5 phút cuối: soát các câu đã đánh dấu, điền kín phiếu trả lời.</p>
     </section>
-    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Trang ôn thi các môn khác: <a href="{LY_FNAME}">môn Vật lí</a>, <a href="{HOA_FNAME}">môn Hoá học</a>. Kết quả của em chỉ lưu trên máy này.</p>
+    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Trang ôn thi các môn khác: <a href="{LY_FNAME}">môn Vật lí</a>, <a href="{HOA_FNAME}">môn Hoá học</a>, <a href="{SINH_FNAME}">môn Sinh học</a>. Kết quả của em chỉ lưu trên máy này.</p>
 '''
 
 _JS = r"""<script>
@@ -290,3 +318,4 @@ _dat = lambda ls, trang, so_cd, phut: _JS.replace('@@LS@@', ls).replace('@@TRANG
 JS = _dat('', './', 'mười', '90')
 LY_JS = _dat('-ly', 'vat-li.html', 'sáu', '50')
 HOA_JS = _dat('-hoa', 'hoa-hoc.html', 'tám', '50')
+SINH_JS = _dat('-sinh', 'sinh-hoc.html', 'tám', '50')

@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 35. Dự án: Tìm hiểu thực trạng bảo tồn hệ sinh thái tại địa phương và đề xuất giải pháp bảo tồn */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(35,{
+  moTa:'Các bước thực hiện dự án khảo sát hệ sinh thái ở địa phương, xử lí số liệu, đề xuất giải pháp.',
+  mucTieu:['Lập được kế hoạch dự án.','Chọn được cách thu thập thông tin.','Xử lí số liệu và đề xuất giải pháp khả thi.'],
+  lyThuyet:[
+    {t:'Trình tự dự án',
+     h:'<p>Xác định <b>mục tiêu, địa điểm</b> → lập kế hoạch, phân công → <b>thu thập</b> số liệu → xử lí, phân tích → đề xuất giải pháp → <b>báo cáo</b>.</p>',
+     hoi:{q:'Việc làm trước tiên của dự án là',o:['xác định mục tiêu','viết báo cáo','đề xuất giải pháp','xử lí số liệu'],d:0,g:'Có mục tiêu mới biết cần thu số liệu gì.'}},
+    {t:'Thu thập thông tin',
+     h:`${y([['Quan sát thực địa','số loài, độ che phủ, rác thải'],['Phiếu hỏi, phỏng vấn','hiểu biết, thói quen của người dân'],['Đo đạc','nhiệt độ, pH, O2 hoà tan của nước'],['Tài liệu','số liệu diện tích qua các năm từ xã, kiểm lâm']])}`,
+     hoi:{q:'Để biết ý thức của người dân nên',o:['đo pH','đếm cây','dùng phiếu hỏi','chụp ảnh rừng'],d:2,g:'Ý thức chỉ biết được qua hỏi.'}},
+    {t:'Phân tích số liệu',
+     h:`${giua('Phần trăm mất = (ban đầu − hiện tại) : ban đầu · 100%')}<p>So sánh qua các năm, tìm nguyên nhân chính. O2 hoà tan giảm thường do ô nhiễm chất hữu cơ.</p>`,
+     saiHay:'Chia cho diện tích hiện tại thay vì diện tích ban đầu.',
+     hoi:{q:'Rừng từ 500 ha còn 400 ha, đã mất',o:['25%','20%','80%','10%'],d:1,g:'100 : 500.'}},
+    {t:'Đề xuất giải pháp',
+     h:'<p>Giải pháp phải <b>nhằm đúng nguyên nhân</b>, làm được ở địa phương, có người dân tham gia. Ví dụ dân phá rừng ngập mặn nuôi tôm: chuyển sang mô hình <b>tôm – rừng kết hợp</b>, giao rừng cho hộ quản lí.</p>',
+     hoi:{q:'Giải pháp khả thi khi dân sống nhờ rừng là',o:['cấm hết mọi hoạt động ngay','di dời cả xã','bỏ mặc','hỗ trợ sinh kế gắn với giữ rừng'],d:3,g:'Có thu nhập từ rừng thì người dân mới giữ rừng.'}},
+  ],
+  nhoNhanh:[['Bước 1','Mục tiêu, địa điểm'],['Ý thức người dân','Phiếu hỏi'],['Phần trăm mất','Chia cho giá trị ban đầu'],['Giải pháp','Đúng nguyên nhân, khả thi']],
+  dang:[
+    {t:'Kế hoạch, giải pháp, đọc số liệu',ids:['p','b','q1','q2','q3','d1'],
+     nhan:'Hỏi cách thu thập, thứ tự bước, bảng chỉ tiêu của hồ nước.',
+     cach:['Ghép mục tiêu với phương pháp.','Bảng: các chỉ tiêu cùng xấu đi thì tìm nguyên nhân chung.'],
+     vd:{de:'Hồ có O2 hoà tan giảm, số loài cá giảm. Nêu một giải pháp.',giai:['Nguyên nhân thường gặp: nước thải sinh hoạt.','Thu gom, xử lí nước thải trước khi đổ vào hồ.']},
+     sai:'Thả thêm cá khi nước còn ô nhiễm.'},
+    {t:'Tính phần trăm',ids:['n1','n2'],
+     nhan:'Số phiếu trả lời; diện tích hai thời điểm.',
+     cach:['Đọc kĩ hỏi phần “đã” hay “chưa”.','Phần mất chia cho giá trị ban đầu.'],
+     vd:{de:'80 phiếu, 60 người biết. Tỉ lệ chưa biết?',giai:['20 : 80 = 25%.']},
+     sai:'Trả lời tỉ lệ người đã biết.'},
+  ],
+  giai:{n1:'Tính số người chưa biết trước.',n2:'Lấy phần diện tích đã mất chia cho diện tích ban đầu.'},
+},12);

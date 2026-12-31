@@ -1,0 +1,36 @@
+/* Bài học: Sinh học 11, Bài 20. Sinh trưởng và phát triển ở thực vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(20,{
+  sim:'sinh-quangchuki',
+  moTa:'Mô phân sinh, sinh trưởng sơ cấp và thứ cấp, hormone thực vật, quang chu kì và sự ra hoa.',
+  mucTieu:['Phân biệt được sinh trưởng sơ cấp và thứ cấp.','Nêu được tác dụng của các nhóm hormone thực vật.','Giải thích được cây ngày ngắn, ngày dài, trung tính.','Vận dụng điều khiển ra hoa, quả chín.'],
+  lyThuyet:[
+    {t:'Mô phân sinh, hai kiểu sinh trưởng',
+     h:`${bang(['','Sơ cấp','Thứ cấp'],[['Mô phân sinh','đỉnh (và lóng ở cây Một lá mầm)','bên: tầng sinh mạch, tầng sinh bần'],['Kết quả','cây dài ra, cao lên','thân, rễ to ra'],['Có ở','mọi thực vật','cây thân gỗ Hai lá mầm']])}<p>Mỗi năm tầng sinh mạch tạo một <b>vòng gỗ</b> gồm phần sáng (mùa mưa) và phần sẫm (mùa khô).</p>`,
+     hoi:{q:'Cây lúa không to ra như cây xoan vì',o:['thiếu nước','không có mô phân sinh bên','không có rễ','không quang hợp'],d:1,g:'Lúa là cây Một lá mầm.'}},
+    {t:'Hormone thực vật',
+     h:`${y([['Auxin','kéo dài tế bào, ưu thế ngọn, kích thích ra rễ, tạo quả không hạt'],['Gibberellin','thân cao vọt, phá ngủ của hạt, chồi, tạo quả không hạt'],['Cytokinin','phân chia tế bào, chồi bên phát triển, chậm già'],['Ethylene','quả chín, rụng lá'],['Abscisic acid','ngủ của hạt, chồi, đóng khí khổng']])}<p>Ba nhóm đầu <b>kích thích</b>, hai nhóm sau <b>ức chế</b>. Tác dụng phụ thuộc nồng độ và tỉ lệ giữa các hormone.</p>`,
+     saiHay:'Phun càng nhiều auxin rễ càng ra nhiều. Nồng độ cao auxin lại ức chế, có thể diệt cây.',
+     hoi:{q:'Quả chín để cạnh quả xanh làm quả xanh mau chín nhờ',o:['auxin','cytokinin','abscisic acid','ethylene'],d:3,g:'Quả chín toả khí ethylene.'}},
+    {t:'Quang chu kì',
+     h:`<p>Sự ra hoa phụ thuộc độ dài ngày và <b>đêm</b>. Yếu tố quyết định là độ dài <b>đêm liên tục</b>, nhận biết nhờ phytochrome ở lá.</p>${y([['Cây ngày ngắn','ra hoa khi thời gian sáng <b>ngắn hơn</b> mức tới hạn: hoa cúc, đậu tương, cà phê chè'],['Cây ngày dài','ra hoa khi thời gian sáng <b>dài hơn</b> mức tới hạn: thanh long, lúa mì, rau bina'],['Cây trung tính','không phụ thuộc: cà chua, ngô, hướng dương']])}`,
+     hoi:{q:'Thắp đèn ban đêm cho thanh long mùa đông để',o:['kích thích ra hoa trái vụ','diệt sâu','sưởi ấm','quang hợp thay ban ngày'],d:0,g:'Thanh long là cây ngày dài, mùa đông ngày ngắn nên phải kéo dài thời gian sáng.'}},
+    {t:'Yếu tố môi trường và ứng dụng',
+     h:'<p>Nước, ánh sáng, nhiệt độ, khoáng ảnh hưởng tới sinh trưởng. Ứng dụng: xử lí chất kích thích ra rễ khi giâm cành, phá ngủ khoai tây bằng gibberellin, thắp đèn hoa cúc để <b>hoãn</b> ra hoa.</p>',
+     hoi:{q:'Thắp đèn ban đêm cho ruộng cúc để',o:['ra hoa sớm','rụng lá','hoãn ra hoa, cây cao thêm','kết hạt'],d:2,g:'Cúc là cây ngày ngắn, ngắt đêm dài thì chưa ra hoa.'}},
+  ],
+  nhoNhanh:[['Sơ cấp','Mô phân sinh đỉnh, dài ra'],['Thứ cấp','Tầng sinh mạch, to ra'],['Kích thích','Auxin, gibberellin, cytokinin'],['Ức chế','Ethylene, abscisic acid'],['Ngày ngắn','Sáng ít hơn tới hạn'],['Đường kính gỗ','2 · số vòng · bề rộng vòng']],
+  dang:[
+    {t:'Hormone, mô phân sinh',ids:['p','b','l','q1','q2'],
+     nhan:'Hỏi tác dụng, tên hormone cho một ứng dụng.',
+     cach:['Ra rễ: auxin. Cao thân, phá ngủ: gibberellin. Chồi bên: cytokinin. Chín quả: ethylene. Khô hạn, ngủ: abscisic acid.'],
+     vd:{de:'Ngắt ngọn rau muống thì mọc nhiều nhánh. Vì sao?',giai:['Mất đỉnh ngọn, auxin giảm, hết ưu thế ngọn.','Tỉ lệ cytokinin/auxin tăng nên chồi bên phát triển.']},
+     sai:'Nhầm ethylene là chất kích thích sinh trưởng.'},
+    {t:'Quang chu kì, tính giờ chiếu sáng, vòng gỗ',ids:['n1','n2','d1'],
+     nhan:'Cho độ dài ngày tới hạn, bảng ra hoa; hoặc số vòng gỗ.',
+     cach:['Cây ngày ngắn: muốn không ra hoa thì kéo thời gian sáng đến mức tới hạn trở lên.','Bảng: ra hoa ở mọi mức là cây trung tính.','Mỗi vòng gỗ dày ở cả hai phía của tâm nên đường kính nhân đôi.'],
+     vd:{de:'Cây chỉ ra hoa khi thời gian sáng từ 13 giờ trở lên. Đó là cây gì?',giai:['Cần ngày dài hơn mức tới hạn.','Là cây ngày dài.']},
+     sai:'Tính đường kính bằng số vòng nhân bề rộng, quên nhân 2.'},
+  ],
+  giai:{n1:'Thời gian chiếu sáng phải đạt mức tới hạn; lấy mức tới hạn trừ thời gian chiếu sáng tự nhiên.',n2:'Mỗi vòng gỗ góp bề rộng vào cả hai phía của tâm.'},
+},11);

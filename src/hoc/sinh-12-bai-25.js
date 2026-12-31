@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 25. Thực hành: Xác định một số đặc trưng của quần thể */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(25,{
+  moTa:'Ô tiêu chuẩn, phương pháp bắt đánh dấu thả bắt lại, tính mật độ, kích thước quần thể.',
+  mucTieu:['Chọn được phương pháp phù hợp với từng loài.','Đặt ô tiêu chuẩn đúng cách.','Tính được mật độ, kích thước, nhận xét kiểu phân bố.'],
+  lyThuyet:[
+    {t:'Chọn phương pháp',
+     h:`${y([['Ô tiêu chuẩn','sinh vật ít hoặc không di chuyển: cỏ, ốc bám, giun đất'],['Bắt, đánh dấu, thả, bắt lại','động vật di chuyển: cá, chuột, bướm'],['Đếm dấu vết','động vật khó gặp: phân, dấu chân, tổ']])}`,
+     hoi:{q:'Để biết số cá trong hồ nên dùng',o:['ô tiêu chuẩn','đếm hết','đánh dấu, bắt lại','đếm vết chân'],d:2,g:'Cá di chuyển và không thể đếm hết.'}},
+    {t:'Đặt ô tiêu chuẩn',
+     h:`<p>Đặt <b>ngẫu nhiên</b>, đủ <b>nhiều</b> ô, cùng kích thước.</p>${giua('Mật độ = tổng số cá thể : tổng diện tích các ô')}`,
+     saiHay:'Chỉ đặt ô ở chỗ cây mọc dày. Mật độ tính được sẽ cao hơn thực tế.',
+     hoi:{q:'Để kết quả đại diện nên',o:['chọn chỗ dễ đi','đặt một ô thật to ở góc','chọn chỗ có nhiều cây','đặt ngẫu nhiên nhiều ô'],d:3,g:'Giảm sai lệch do chọn chỗ và do ngẫu nhiên.'}},
+    {t:'Bắt, đánh dấu, thả, bắt lại',
+     h:`${giua('$N = [M * C|R]$')}<p>M: số đánh dấu lần 1; C: số bắt lần 2; R: số có dấu trong lần 2. Điều kiện: dấu không mất, không hại con vật, đủ thời gian trộn đều, không di nhập cư đáng kể.</p>`,
+     hoi:{q:'M = 20, C = 50, R = 5. N bằng',o:['200','100','250','125'],d:0,g:'20 · 50 : 5.'}},
+    {t:'Kiểu phân bố',
+     h:'<p>Số cá thể các ô <b>gần bằng nhau</b>: phân bố đều. <b>Chênh lệch lớn</b> (có ô 0, có ô rất nhiều): theo nhóm.</p>',
+     hoi:{q:'Bốn ô có 0; 15; 1; 12 cây. Kiểu phân bố là',o:['đều','theo nhóm','theo tầng','không có'],d:1,g:'Cây tập trung ở vài ô.'}},
+  ],
+  nhoNhanh:[['Ít di chuyển','Ô tiêu chuẩn'],['Di chuyển','Đánh dấu, bắt lại'],['N','M · C : R'],['Số cây cả bãi','Mật độ · diện tích'],['Các ô gần bằng nhau','Phân bố đều']],
+  dang:[
+    {t:'Chọn phương pháp, đánh giá kết quả',ids:['p','b','q1','q2','h1','h2','d1'],
+     nhan:'Hỏi cách làm phù hợp, sai số, so sánh hai loài trong các ô.',
+     cach:['Càng nhiều ô ngẫu nhiên càng đáng tin.','So trung bình (mật độ) và mức chênh lệch (phân bố).'],
+     vd:{de:'Vì sao ghi rõ ngày khảo sát?',giai:['Mật độ thay đổi theo mùa, theo năm.','Có thời gian mới so sánh được giữa các lần.']},
+     sai:'Chỉ dựa vào tổng số để kết luận kiểu phân bố.'},
+    {t:'Tính mật độ, ước tính số cá thể',ids:['n1','n2','n3'],
+     nhan:'Số cây trong các ô; số con đánh dấu.',
+     cach:['Mật độ = tổng cây : (số ô · diện tích một ô).','Cả bãi: nhân mật độ với diện tích bãi.'],
+     vd:{de:'8 ô 1 m^2 có 40 cây, bãi 300 m^2. Ước tính số cây.',giai:['40 : 8 = 5 cây/m^2.','5 · 300 = 1 500 cây.']},
+     sai:'Nhân tổng số cây với diện tích bãi.'},
+  ],
+  giai:{n1:'Tính trung bình số cây trong một ô, mỗi ô 1 m^2.',n2:'Tính mật độ rồi nhân với diện tích cả bãi.',n3:'N = M · C : R.'},
+},12);

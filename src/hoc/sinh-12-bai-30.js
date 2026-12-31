@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 30. Diễn thế sinh thái */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(30,{
+  moTa:'Diễn thế nguyên sinh, thứ sinh, nguyên nhân, xu hướng, sự ấm lên toàn cầu, phú dưỡng, sa mạc hoá.',
+  mucTieu:['Phân biệt được diễn thế nguyên sinh, thứ sinh.','Nêu được nguyên nhân, xu hướng biến đổi.','Đọc được bảng số loài, độ che phủ theo thời gian.'],
+  lyThuyet:[
+    {t:'Khái niệm',
+     h:'<p>Diễn thế: quá trình <b>biến đổi tuần tự</b> của quần xã qua các giai đoạn, song song với biến đổi của môi trường. Gồm giai đoạn đầu (quần xã <b>tiên phong</b>), giữa và cuối (quần xã <b>đỉnh cực</b>).</p>',
+     hoi:{q:'Quần xã xuất hiện đầu tiên trên đá trống là quần xã',o:['đỉnh cực','tiên phong','trung gian','suy thoái'],d:1,g:'Thường là địa y, vi khuẩn lam.'}},
+    {t:'Hai loại diễn thế',
+     h:`${bang(['','Nguyên sinh','Thứ sinh'],[['Khởi đầu','môi trường <b>chưa có</b> sinh vật','nơi <b>đã từng có</b> quần xã bị phá huỷ'],['Ví dụ','đảo núi lửa, bãi bồi mới','rừng cháy, nương rẫy bỏ hoang'],['Tốc độ','chậm','nhanh hơn vì đã có đất, hạt'],['Kết quả','quần xã đỉnh cực','có thể phục hồi hoặc suy thoái']])}`,
+     hoi:{q:'Rừng mọc lại trên nương bỏ hoang là',o:['diễn thế nguyên sinh','biến động số lượng','khống chế sinh học','diễn thế thứ sinh'],d:3,g:'Đất đã từng có quần xã.'}},
+    {t:'Nguyên nhân và xu hướng',
+     h:'<p>Bên <b>ngoài</b>: khí hậu, lũ, cháy, núi lửa, con người. Bên <b>trong</b>: cạnh tranh, loài ưu thế làm thay đổi môi trường (“tự đào huyệt chôn mình”).</p><p>Diễn thế nguyên sinh: số loài, sinh khối, độ phức tạp của lưới thức ăn <b>tăng</b>; tính ổn định tăng.</p>',
+     saiHay:'Cho rằng loài tiên phong tồn tại mãi. Chúng cải tạo môi trường rồi bị loài khác thay thế.',
+     hoi:{q:'Nguyên nhân bên trong của diễn thế là',o:['cháy rừng','lũ lụt','cạnh tranh giữa các loài','núi lửa phun'],d:2,g:'Do chính sinh vật trong quần xã.'}},
+    {t:'Hiện tượng do mất cân bằng',
+     h:`${y([['Ấm lên toàn cầu','CO2, CH4 tăng gây hiệu ứng nhà kính'],['Phú dưỡng','nước thừa N, P: tảo nở hoa, thiếu O2, cá chết'],['Sa mạc hoá','chặt phá rừng, chăn thả quá mức, hạn hán']])}`,
+     hoi:{q:'Hồ nhận nhiều nước thải chứa N, P sẽ bị',o:['phú dưỡng','sa mạc hoá','trong hơn','lạnh đi'],d:0,g:'Tảo phát triển ồ ạt rồi chết, vi khuẩn phân giải dùng hết O2.'}},
+  ],
+  nhoNhanh:[['Nguyên sinh','Từ nơi chưa có sinh vật'],['Thứ sinh','Từ nơi đã có quần xã'],['Trình tự','Địa y, rêu, cỏ, bụi, gỗ'],['Xu hướng','Số loài, sinh khối tăng'],['Phú dưỡng','Thừa N, P']],
+  dang:[
+    {t:'Loại diễn thế, trình tự, xu hướng',ids:['p','b','q1','q2','q3','d2'],
+     nhan:'Cho tình huống, hỏi loại diễn thế hoặc xếp thứ tự.',
+     cach:['Hỏi: trước đó đã có quần xã chưa?','Thứ tự chung: sinh vật nhỏ chịu khó trước, cây gỗ sau.'],
+     vd:{de:'Ao mới đào dần bị bồi thành đầm, rồi thành rừng. Loại diễn thế?',giai:['Khởi đầu gần như chưa có quần xã.','Diễn thế nguyên sinh ở môi trường nước.']},
+     sai:'Cho rằng diễn thế thứ sinh luôn dẫn tới rừng như cũ.'},
+    {t:'Tính thời gian, đọc bảng',ids:['n1','d1'],
+     nhan:'Số năm từng giai đoạn; bảng số loài, độ che phủ.',
+     cach:['Cộng các giai đoạn đến mốc đề hỏi.','Bảng: số loài tăng rồi ổn định cho thấy quần xã tới giai đoạn cuối.'],
+     vd:{de:'Cỏ 3 năm, bụi 8 năm, gỗ ưa sáng 30 năm rồi thành rừng nhiều tầng. Mất bao lâu?',giai:['3 + 8 + 30 = 41 năm.']},
+     sai:'Bỏ sót giai đoạn cỏ.'},
+  ],
+  giai:{n1:'Cộng thời gian các giai đoạn trước đó.'},
+},12);

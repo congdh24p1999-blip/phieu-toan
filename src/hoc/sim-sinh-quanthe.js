@@ -1,0 +1,8 @@
+{const r=.55,N0=10,J=t=>N0*Math.exp(r*t),S=(K,t)=>K/(1+(K/N0-1)*Math.exp(-r*t));
+moPhong({a:600,x:0,dap:[[600,7],[600,18],[400,18]],oa:v=>v+' con',ox:v=>v+' năm',
+  ve(K,t){const X=v=>44+v*14,Y=v=>214-v*.172,n=S(K,t),j=J(t),v=r*n*(1-n/K);let s=lTr(44,214,288,186,'năm','')+[0,500,1000].map(u=>lT(44,Y(u),328,Y(u),'l')+`<text x="38" y="${Y(u)+4}" text-anchor="end">${u}</text>`).join('')+[0,5,10,15,20].map(u=>`<text x="${X(u)}" y="230" text-anchor="middle">${u}</text>`).join('')+`<text x="50" y="26">số cá thể</text>`;
+    s+=lT(44,Y(K),328,Y(K),'d',lK)+`<text x="326" y="${Y(K)-6}" text-anchor="end" style="fill:var(--ok);font-weight:700">sức chứa K = ${K}</text>`+lT(44,Y(K/2),328,Y(K/2),'l',lK)+`<text x="326" y="${Y(K/2)+16}" text-anchor="end">K : 2</text>`+lDt(J,0,Math.log(1030/N0)/r,X,Y,'p',lK)+lDt(u=>S(K,u),0,20,X,Y)+`<circle cx="${X(t)}" cy="${Y(n).toFixed(1)}" r="7" fill="var(--pen)"/>`;
+    const gd=n<K*.25?'Tăng chậm vì còn ít cá thể':n<K*.75?'Tăng nhanh nhất quanh K : 2':n<K*.98?'Chậm lại vì thiếu nguồn sống':'Dừng quanh sức chứa';
+    return{svg:s+lD(276,`Có giới hạn (chữ S): ${simSo(n,0)} con`,'accent',17)+lD(302,`Không giới hạn (chữ J): ${j>1e5?'trên 100 000':simSo(j,0)} con`,'pen',15)+lD(330,`Tăng thêm khoảng ${simSo(v,0)} con/năm`,'ink',16)+lD(358,gd,'ok',16),
+      chu:'Môi trường có giới hạn: tốc độ tăng lớn nhất khi quần thể bằng <b>nửa sức chứa</b>. Khai thác thuỷ sản bền vững nên giữ quần thể quanh mức này.'}},
+  tt:[['Với K = 600, tìm năm quần thể tăng nhanh nhất.',(K,t)=>K===600&&t===7],['Với K = 600, tìm lúc quần thể gần như ngừng tăng.',(K,t)=>K===600&&S(K,t)>588],['Giảm sức chứa còn 400, xem quần thể dừng ở đâu.',(K,t)=>K===400&&S(K,t)>392]]});}

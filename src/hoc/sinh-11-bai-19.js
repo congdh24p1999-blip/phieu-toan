@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 19. Khái quát về sinh trưởng và phát triển ở sinh vật */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(19,{
+  moTa:'Khái niệm, dấu hiệu, mối quan hệ của sinh trưởng và phát triển, vòng đời, tuổi thọ và ứng dụng.',
+  mucTieu:['Phân biệt được sinh trưởng với phát triển.','Trình bày được mối quan hệ giữa hai quá trình.','Nêu được ứng dụng hiểu biết về vòng đời.','Tính được tốc độ sinh trưởng.'],
+  lyThuyet:[
+    {t:'Sinh trưởng và phát triển',
+     h:`${y([['Sinh trưởng','tăng <b>khối lượng, kích thước</b> do tăng số lượng, kích thước tế bào'],['Phát triển','toàn bộ biến đổi trong chu kì sống: <b>sinh trưởng, phân hoá tế bào, phát sinh hình thái</b>']])}<p>Sinh trưởng là một phần, là cơ sở của phát triển; phát triển làm thay đổi tốc độ sinh trưởng.</p>`,
+     hoi:{q:'Hạt nảy mầm thành cây con là',o:['chỉ sinh trưởng','không phải cả hai','phát triển','cảm ứng'],d:2,g:'Có cơ quan mới: rễ, thân, lá.'}},
+    {t:'Dấu hiệu nhận biết',
+     h:'<p>Cao thêm, nặng thêm, lá to ra: <b>sinh trưởng</b>. Mọc cơ quan mới, ra hoa, đổi hình dạng (nòng nọc thành ếch): <b>phát triển</b>.</p>',
+     hoi:{q:'Hiện tượng nào là sinh trưởng?',o:['Lợn con tăng 5 kg','Cây ra hoa','Nòng nọc mọc chân','Hạt hình thành phôi'],d:0,g:'Chỉ tăng khối lượng, không đổi chất.'}},
+    {t:'Vòng đời và tuổi thọ',
+     h:'<p><b>Vòng đời</b>: từ khi hình thành đến khi trưởng thành, sinh sản tạo thế hệ mới và chết. <b>Tuổi thọ</b>: thời gian sống của cá thể; phụ thuộc di truyền và môi trường.</p><p>Vòng đời muỗi: trứng → loăng quăng → nhộng → muỗi trưởng thành.</p>',
+     hoi:{q:'Diệt muỗi hiệu quả nhất ở giai đoạn ở dưới nước là',o:['muỗi đực','muỗi cái','muỗi mới bay','loăng quăng'],d:3,g:'Loăng quăng tập trung trong nước đọng, dễ diệt bằng cách đổ nước, thả cá.'}},
+    {t:'Ứng dụng',
+     h:'<ul><li>Thu hoạch rau ăn lá trước khi ra hoa; thu mía khi nhiều đường nhất.</li><li>Bón phân, chăm sóc đúng giai đoạn.</li><li>Diệt sâu hại ở giai đoạn yếu nhất trong vòng đời.</li><li>Chăm sóc trẻ phù hợp từng lứa tuổi.</li></ul>',
+     saiHay:'Đợi cải ra hoa mới thu lá. Lúc đó chất dinh dưỡng đã dồn cho hoa, lá già và xơ.',
+     hoi:{q:'Thời điểm thu cải ngọt lấy lá là',o:['sau khi ra quả','trước khi ra hoa','khi lá vàng','khi hạt chín'],d:1,g:'Lá còn non, nhiều chất dinh dưỡng.'}},
+  ],
+  nhoNhanh:[['Sinh trưởng','Tăng kích thước, khối lượng'],['Phát triển','Sinh trưởng, phân hoá, phát sinh hình thái'],['Muỗi','Trứng, loăng quăng, nhộng, trưởng thành'],['Tốc độ trung bình','(Cuối − đầu) : thời gian']],
+  dang:[
+    {t:'Phân biệt sinh trưởng, phát triển; vòng đời',ids:['p','b','l','q1','q2','q3'],
+     nhan:'Cho biến đổi, hỏi sinh trưởng hay phát triển.',
+     cach:['Chỉ thay đổi về số đo: sinh trưởng.','Có cơ quan mới hoặc chức năng mới: phát triển.'],
+     vd:{de:'Cây đậu nở hoa là sinh trưởng hay phát triển?',giai:['Xuất hiện cơ quan sinh sản mới.','Là phát triển.']},
+     sai:'Coi hai khái niệm là một.'},
+    {t:'Tính tốc độ, thời gian; đọc bảng chiều cao',ids:['n1','n2','d1'],
+     nhan:'Chiều cao theo ngày; thời gian các giai đoạn.',
+     cach:['Tính mức tăng từng khoảng rồi chia số ngày trong khoảng.','Khoảng có thương lớn nhất là lúc lớn nhanh nhất.'],
+     vd:{de:'Ngày 10 cao 8 cm, ngày 20 cao 33 cm. Tính tốc độ trong khoảng này.',giai:['(33 − 8) : 10 = 2,5 cm/ngày.']},
+     sai:'So mức tăng mà không chia số ngày khi các khoảng dài khác nhau.'},
+  ],
+  giai:{n1:'Lấy chiều cao cuối trừ chiều cao đầu, chia cho số ngày.',n2:'Cộng thời gian các giai đoạn trước khi trưởng thành.'},
+},11);

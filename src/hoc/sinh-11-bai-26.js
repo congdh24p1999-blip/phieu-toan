@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 26. Thực hành: Nhân giống vô tính và thụ phấn cho cây */
+const {bai}=require('./ki-hieu-sinh.js');
+module.exports=bai(26,{
+  moTa:'Giâm, chiết, ghép cành và thụ phấn cho cây: thao tác, cơ sở và đánh giá kết quả.',
+  mucTieu:['Thực hiện được các bước giâm, chiết, ghép.','Giải thích được cơ sở của từng thao tác.','Tính được tỉ lệ thành công, so sánh các cách xử lí.'],
+  lyThuyet:[
+    {t:'Giâm cành',
+     h:'<p>Chọn cành bánh tẻ, cắt đoạn 10 – 15 cm, <b>cắt vát 45°</b> để tăng diện tích hút nước, <b>tỉa bớt lá</b> để giảm thoát nước, nhúng chất kích thích ra rễ, cắm nghiêng vào giá thể ẩm, che nắng. Hợp với mía, sắn, dâu, khoai lang, hoa hồng.</p>',
+     hoi:{q:'Tỉa bớt lá cành giâm để',o:['tăng quang hợp','cành đẹp','nhanh ra hoa','giảm thoát hơi nước'],d:3,g:'Cành chưa có rễ nên hút nước rất kém.'}},
+    {t:'Chiết cành',
+     h:'<p>Khoanh bỏ một đoạn vỏ, <b>cạo sạch tầng sinh mạch</b> để vỏ không liền lại, bó đất ẩm, chờ ra rễ rồi cắt trồng. Chất hữu cơ từ lá xuống bị ứ ở mép trên nên rễ mọc ra ở đó.</p>',
+     hoi:{q:'Rễ của cành chiết mọc ra ở',o:['mép trên vết khoanh','ngọn cành','mép dưới vết khoanh','lá'],d:0,g:'Chất hữu cơ và auxin tích lại ở mép trên.'}},
+    {t:'Ghép',
+     h:'<p>Gốc ghép và cành ghép phải <b>cùng loài hoặc gần nhau</b>. Áp sát để <b>tầng sinh mạch trùng nhau</b>, buộc chặt để dòng nước, dinh dưỡng nối liền.</p>',
+     saiHay:'Để hở vết ghép. Tế bào khô, nhiễm khuẩn, không liền được.',
+     hoi:{q:'Buộc chặt cành ghép với gốc ghép để',o:['cây đứng thẳng','chống nắng','mô nhanh nối liền','lá không rụng'],d:2,g:'Tầng sinh mạch hai bên tiếp xúc thì mạch dẫn mới nối được.'}},
+    {t:'Thụ phấn cho cây',
+     h:'<p>Ngô: rung cờ hứng hạt phấn rồi rắc lên râu ngô. Bầu, bí: lấy hoa đực chấm nhị vào đầu nhuỵ hoa cái, làm vào <b>buổi sáng</b> khi hoa mới nở.</p>',
+     hoi:{q:'Thụ phấn bổ sung cho ngô giúp',o:['cây thấp đi','bắp nhiều hạt hơn','lá to hơn','không cần tưới'],d:1,g:'Mỗi hạt ngô cần một lần thụ phấn thành công.'}},
+  ],
+  nhoNhanh:[['Vết cắt','Vát 45°'],['Tỉa lá','Giảm thoát nước'],['Cạo tầng sinh mạch','Vỏ không liền'],['Ghép','Tầng sinh mạch áp sát'],['Thụ phấn','Buổi sáng, hoa mới nở']],
+  dang:[
+    {t:'Thao tác và cơ sở, so sánh nồng độ',ids:['p','b','q1','q2','q3','h1','d1'],
+     nhan:'Hỏi vì sao làm thao tác đó, bảng số cành ra rễ theo nồng độ NAA.',
+     cach:['Gắn thao tác với nước, dòng chất hữu cơ, tầng sinh mạch.','Bảng: so với nhóm không xử lí; nồng độ quá cao thì hiệu quả giảm.'],
+     vd:{de:'Khi nào cắt cành chiết đem trồng?',giai:['Khi rễ đã nhiều và chuyển từ trắng sang vàng hoặc nâu.','Lúc đó rễ đủ sức nuôi cành.']},
+     sai:'Cắt ngay khi mới thấy rễ trắng non.'},
+    {t:'Tính tỉ lệ thành công',ids:['n1'],
+     nhan:'Cho số cành giâm và số cành sống.',
+     cach:['Lấy số cành sống chia tổng số cành, nhân 100%.'],
+     vd:{de:'40 cành, sống 30. Tính tỉ lệ sống.',giai:['30 : 40 · 100% = 75%.']},
+     sai:'Lấy số cành chết.'},
+  ],
+  giai:{n1:'Lấy số cành sống chia cho tổng số cành.'},
+},11);

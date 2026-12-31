@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false            # một nhóm lỗi thì các nhóm khác vẫn chạy hết, để thấy đủ lỗi trong một lượt
       matrix:
-        nhom: [toan-dang-cau, toan-de, vat-li, hoa-hoc, sinh-hoc, khtn, giao-dien, trang-hoc-1, trang-hoc-2, trang-hoc-3, trang-hoc-4, trang-hoc-5]
+        nhom: [toan-dang-cau, toan-de, vat-li, hoa-hoc, sinh-hoc, khtn, giao-dien, trang-hoc-1, trang-hoc-2, trang-hoc-3, trang-hoc-4, trang-hoc-5, trang-hoc-6]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

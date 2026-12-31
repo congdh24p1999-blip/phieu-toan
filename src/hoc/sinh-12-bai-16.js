@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 16. Tương tác giữa kiểu gene với môi trường và thành tựu chọn giống */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(16,{
+  moTa:'Mức phản ứng, thường biến, quan hệ kiểu gene – môi trường – kiểu hình, thành tựu chọn giống.',
+  mucTieu:['Giải thích được quan hệ kiểu gene, môi trường, kiểu hình.','Nêu được khái niệm mức phản ứng, thường biến.','Trình bày được ưu thế lai, chọn giống bằng lai hữu tính.','Đọc được bảng năng suất theo mức phân bón.'],
+  lyThuyet:[
+    {t:'Kiểu gene và môi trường',
+     h:'<p>Bố mẹ không truyền cho con tính trạng có sẵn mà truyền <b>kiểu gene</b>. Kiểu gene quy định <b>khả năng phản ứng</b>, môi trường quyết định kiểu hình cụ thể trong giới hạn đó.</p><p>Ví dụ: hoa cẩm tú cầu đổi màu theo pH đất; thỏ Himalaya lông đen ở vùng da lạnh.</p>',
+     hoi:{q:'Thỏ Himalaya được chườm lạnh ở lưng, lông mọc lại màu',o:['trắng','đen','nâu','không mọc'],d:1,g:'Enzyme tạo sắc tố hoạt động ở nhiệt độ thấp.'}},
+    {t:'Thường biến, mức phản ứng',
+     h:`${y([['Thường biến (sự mềm dẻo kiểu hình)','kiểu hình thay đổi theo môi trường, kiểu gene <b>không đổi</b>, không di truyền'],['Mức phản ứng','tập hợp kiểu hình của <b>một kiểu gene</b> ở các môi trường khác nhau, do kiểu gene quy định nên di truyền']])}<p>Tính trạng số lượng (năng suất, khối lượng) có mức phản ứng rộng; chất lượng (tỉ lệ bơ trong sữa) hẹp.</p>`,
+     saiHay:'Cho rằng thường biến di truyền được. Chỉ mức phản ứng di truyền.',
+     hoi:{q:'Mức phản ứng do yếu tố nào quy định?',o:['Kiểu gene','Phân bón','Khí hậu','Kĩ thuật'],d:0,g:'Môi trường chỉ chọn điểm nào trong mức phản ứng được biểu hiện.'}},
+    {t:'Giống và kĩ thuật',
+     h:'<p>Giống quy định <b>giới hạn</b> năng suất; kĩ thuật quyết định năng suất <b>cụ thể</b>. Giống tốt trồng không đúng kĩ thuật cho năng suất thấp; kĩ thuật tốt không vượt được giới hạn của giống.</p>',
+     hoi:{q:'Muốn vượt giới hạn năng suất của giống cũ phải',o:['bón thêm phân','tưới thêm nước','trồng dày hơn','đổi giống mới'],d:3,g:'Giới hạn do kiểu gene quy định.'}},
+    {t:'Chọn giống bằng lai hữu tính',
+     h:`${y([['Biến dị tổ hợp','lai, rồi tự thụ phấn hoặc giao phối gần để chọn dòng thuần: các giống lúa'],['Ưu thế lai','F1 hơn bố mẹ về năng suất, chống chịu; <b>cao nhất ở F1</b>, giảm dần sau đó'],['Tự thụ n thế hệ từ Aa','còn (1/2)^n thể dị hợp']])}<p>Không giữ F1 làm giống vì đời sau phân li, dị hợp giảm.</p>`,
+     hoi:{q:'Hạt ngô lai F1 dùng để',o:['làm giống nhiều đời','lai trở lại','thu hoạch thương phẩm, không để giống','tạo dòng thuần ngay'],d:2,g:'F2 phân li, năng suất giảm.'}},
+  ],
+  nhoNhanh:[['Kiểu gene','Quy định mức phản ứng'],['Thường biến','Không di truyền'],['Giống','Giới hạn năng suất'],['Ưu thế lai','Cao nhất ở F1'],['Dị hợp sau n đời tự thụ','(1/2)^n']],
+  dang:[
+    {t:'Kiểu gene, môi trường, bảng năng suất giống',ids:['p','b','q1','q2','d1'],
+     nhan:'Hỏi ví dụ minh hoạ khái niệm nào; bảng năng suất theo mức phân bón.',
+     cach:['Bảng: hiệu năng suất cao nhất và thấp nhất càng lớn, mức phản ứng càng rộng.','Chọn giống theo điều kiện: đất nghèo dinh dưỡng chọn giống có năng suất cao nhất ở mức thấp.'],
+     vd:{de:'Giống X: 5 – 5,2 – 5,3; giống Y: 3 – 6 – 8 tấn/ha. Nơi thiếu phân nên trồng giống nào?',giai:['Ở mức phân thấp X cho 5 tấn, Y cho 3 tấn.','Chọn X.']},
+     sai:'Luôn chọn giống có năng suất tối đa cao nhất.'},
+    {t:'Tính ưu thế lai, tỉ lệ dị hợp',ids:['n1','n2'],
+     nhan:'Cho năng suất bố mẹ, F1; số thế hệ tự thụ.',
+     cach:['Ưu thế lai so với trung bình bố mẹ = F1 − (P1 + P2) : 2.','Dị hợp sau n thế hệ = ban đầu · (1/2)^n.'],
+     vd:{de:'Aa tự thụ 3 thế hệ, tỉ lệ dị hợp còn bao nhiêu?',giai:['(1/2)^3 = 1/8 = 12,5%.']},
+     sai:'Trừ năng suất của bố mẹ cao nhất khi đề hỏi so với trung bình.'},
+  ],
+  giai:{n1:'Tính trung bình của bố mẹ trước.',n2:'Mỗi thế hệ tự thụ phấn, tỉ lệ dị hợp giảm một nửa.'},
+},12);

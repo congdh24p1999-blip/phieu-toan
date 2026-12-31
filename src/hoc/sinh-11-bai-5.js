@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 5. Thực hành: Quang hợp ở thực vật */
+const {bai}=require('./ki-hieu-sinh.js');
+module.exports=bai(5,{
+  moTa:'Tách sắc tố lá, chứng minh quang hợp tạo tinh bột và thải O2, ảnh hưởng của ánh sáng đến số bọt khí.',
+  mucTieu:['Nêu được cách tách và nhận biết các sắc tố lá.','Giải thích được các bước thử tinh bột ở lá.','Phân tích được thí nghiệm đếm bọt khí của rong.'],
+  lyThuyet:[
+    {t:'Quan sát lục lạp và tách sắc tố',
+     h:'<p>Nghiền lá với ethanol hoặc acetone để hoà tan sắc tố, chấm lên giấy sắc kí. Các vạch từ trên xuống: <b>carotene</b> (vàng cam), <b>xanthophyll</b> (vàng), <b>diệp lục a</b> (xanh lục), <b>diệp lục b</b> (xanh vàng).</p>',
+     hoi:{q:'Dùng ethanol để tách diệp lục vì diệp lục',o:['tan trong dung môi hữu cơ','tan trong nước','nặng hơn nước','bay hơi'],d:0,g:'Diệp lục không tan trong nước.'}},
+    {t:'Quang hợp tạo tinh bột',
+     h:'<ol style="padding-left:20px"><li>Để cây trong tối 2 ngày: lá dùng <b>hết tinh bột cũ</b>.</li><li>Bịt một phần lá bằng giấy đen, đưa ra sáng 4 – 6 giờ.</li><li>Đun lá trong nước sôi, rồi trong cồn (<b>cách thuỷ</b>) để tẩy diệp lục.</li><li>Nhỏ iodine: phần được chiếu sáng có màu <b>xanh tím</b>.</li></ol>',
+     saiHay:'Đun cồn trực tiếp trên lửa. Cồn dễ cháy nên phải đun cách thuỷ.',
+     hoi:{q:'Để cây trong tối 2 ngày nhằm',o:['cây nghỉ','tăng diệp lục','loại hết tinh bột có sẵn trong lá','khí khổng mở'],d:2,g:'Nhờ vậy tinh bột thấy được là do quang hợp mới tạo ra.'}},
+    {t:'Quang hợp thải O2',
+     h:'<p>Úp ống nghiệm đầy nước lên cành rong đuôi chó, chiếu sáng. Khí tụ ở đáy ống; đưa que đóm còn tàn đỏ vào thì <b>bùng cháy</b>: đó là O2.</p>',
+     hoi:{q:'Que đóm tàn đỏ bùng cháy chứng tỏ khí đó là',o:['CO2','N2','hơi nước','O2'],d:3,g:'O2 duy trì sự cháy.'}},
+    {t:'Đếm bọt khí',
+     h:'<p>Số bọt khí trong một phút phản ánh <b>cường độ quang hợp</b>. Đèn càng gần, bọt càng nhiều (đến một mức). Nhiệt độ tăng quá cao, số bọt giảm vì enzyme bị ảnh hưởng.</p>',
+     hoi:{q:'Dời đèn ra xa, số bọt khí mỗi phút',o:['tăng','giảm','không đổi','bằng 0 ngay'],d:1,g:'Ánh sáng yếu hơn, quang hợp giảm.'}},
+  ],
+  nhoNhanh:[['Tẩy diệp lục','Cồn, đun cách thuỷ'],['Iodine','Xanh tím khi có tinh bột'],['Tàn đỏ bùng cháy','O2'],['Bọt khí nhiều','Quang hợp mạnh'],['Diệp lục a','Xanh lục; b: xanh vàng']],
+  dang:[
+    {t:'Thao tác, mục đích, giải thích',ids:['p','b','q1','q2','q3','h1'],
+     nhan:'Hỏi vì sao phải làm bước đó, hiện tượng cho biết điều gì.',
+     cach:['Iodine tìm tinh bột, tàn đỏ tìm O2, cồn tẩy diệp lục.','Phần lá bị bịt là đối chứng về ánh sáng.'],
+     vd:{de:'Lá bịt giấy đen ở giữa, nhỏ iodine thấy phần giữa không xanh tím. Kết luận gì?',giai:['Phần giữa không có ánh sáng nên không tạo tinh bột.','Quang hợp cần ánh sáng.']},
+     sai:'Kết luận phần bị bịt không có diệp lục.'},
+    {t:'Số liệu bọt khí',ids:['n1','d1'],
+     nhan:'Số bọt khí ở các khoảng cách đèn hoặc nhiệt độ.',
+     cach:['Tính hiệu số bọt mỗi phút rồi nhân với số phút.','Đồ thị: điểm cao nhất là nhiệt độ thích hợp nhất trong các mức đã đo.'],
+     vd:{de:'Cách đèn 10 cm có 30 bọt/phút, 30 cm có 12 bọt/phút. Sau 4 phút chênh nhau bao nhiêu?',giai:['(30 − 12) · 4 = 72 bọt.']},
+     sai:'Quên nhân với thời gian.'},
+  ],
+  giai:{n1:'Tính chênh lệch trong 1 phút rồi nhân với số phút.'},
+},11);

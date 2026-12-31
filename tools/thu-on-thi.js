@@ -1,4 +1,4 @@
-/* Thử trang Ôn thi tốt nghiệp môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html) và Hoá học (on-thi-tot-nghiep-hoa-hoc.html) bằng trình duyệt: node tools/thu-on-thi.js   (sau src/build.sh)
+/* Thử trang Ôn thi tốt nghiệp môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html), Hoá học (on-thi-tot-nghiep-hoa-hoc.html) và Sinh học (on-thi-tot-nghiep-sinh-hoc.html) bằng trình duyệt: node tools/thu-on-thi.js   (sau src/build.sh)
    Số câu mỗi chủ đề khớp khung đề; làm đề thử, nộp, điểm từng chủ đề cộng đúng bằng điểm bài; quay lại trang thì gợi ý đúng chủ đề
    mất nhiều điểm nhất; làm lại đề cũ không đổi kết quả. Ảnh ở src/out/on-thi/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs'),http=require('http');
@@ -15,7 +15,8 @@ const MON=[
   {ma:'toan',TRANG:'on-thi-tot-nghiep.html',ls:'',so:22,phut:90,ptln:.5,sai:[102,108],sai2:104,dau:'0,2',goiY:'#cd-102 mất 2 điểm,#cd-108 mất 0,25 điểm',kq:{102:'0/2',103:'1,75/1,75'},bai:'hoc/toan-12/bai-11.html',hoc:'toan-12-11',lam:'?'},
   {ma:'ly',TRANG:'on-thi-tot-nghiep-vat-li.html',ls:'-ly',so:28,phut:50,ptln:.25,sai:[102,105],sai2:101,dau:'0,2.75',goiY:'#cd-102 mất 2,75 điểm,#cd-105 mất 0,25 điểm',kq:{102:'0/2,75',101:'2,25/2,25'},bai:'hoc/ly-12/bai-8.html',hoc:'ly-12-8',lam:'vat-li.html?'},
   /* Hoá học: số điểm của chủ đề thay đổi theo đề nên không ghi sẵn dau, goiY, kq; tính từ chính đề đang làm */
-  {ma:'hoa',TRANG:'on-thi-tot-nghiep-hoa-hoc.html',ls:'-hoa',so:28,phut:50,ptln:.25,sai:[101,108],sai2:104,bai:'hoc/hoa-12/bai-1.html',hoc:'hoa-12-1',lam:'hoa-hoc.html?'}];
+  {ma:'hoa',TRANG:'on-thi-tot-nghiep-hoa-hoc.html',ls:'-hoa',so:28,phut:50,ptln:.25,sai:[101,108],sai2:104,bai:'hoc/hoa-12/bai-1.html',hoc:'hoa-12-1',lam:'hoa-hoc.html?'},
+  {ma:'sinh',TRANG:'on-thi-tot-nghiep-sinh-hoc.html',ls:'-sinh',so:28,phut:50,ptln:.25,sai:[102,108],sai2:104,bai:'hoc/sinh-12/bai-7.html',hoc:'sinh-12-7',lam:'sinh-hoc.html?'}];
 async function thu(br,U,M,ten,o){
   const TRANG=M.TRANG,[S1,S2]=M.sai;ten=M.ma+'-'+ten;
   const c=await br.newContext(o),p=await c.newPage(),loi=[];p.on('pageerror',e=>/ViewTransition/.test(e.message)||loi.push(e.message));p.setDefaultTimeout(15000);

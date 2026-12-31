@@ -1,6 +1,6 @@
 {
  "404.html": {
-  "h": "0231ba5fd16a9623",
+  "h": "f16862112bcf8cfe",
   "d": "2026-12-31"
  },
  "ban-phieu.html": {
@@ -757,6 +757,378 @@
  },
  "hoc/ly-12/bai-9.html": {
   "h": "6e6b64fa60808a93",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/": {
+  "h": "0b8dac2992f08959",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-1.html": {
+  "h": "f478d495f94d5ea9",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-10.html": {
+  "h": "68bd90b5372ca913",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-11.html": {
+  "h": "a3175ac05a99400d",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-12.html": {
+  "h": "380d183b9661ab24",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-13.html": {
+  "h": "1ae96dfb0ac35324",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-14.html": {
+  "h": "0852d2241977678d",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-15.html": {
+  "h": "c837fe9bd6781834",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-16.html": {
+  "h": "0ef51f8b8c2d7e68",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-17.html": {
+  "h": "e8f4852a212743f8",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-18.html": {
+  "h": "6b6e5d08bc276ad4",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-19.html": {
+  "h": "18d94afb490cd174",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-2.html": {
+  "h": "ba433e7b08bcf536",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-20.html": {
+  "h": "729d8b4437c41a0f",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-21.html": {
+  "h": "acd5e662d6024563",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-22.html": {
+  "h": "61f701d7d0709c03",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-23.html": {
+  "h": "bdcee7fde9e3e578",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-24.html": {
+  "h": "170fc6b581633b9b",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-25.html": {
+  "h": "99f7bc886a8d2c68",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-26.html": {
+  "h": "31bbcecba9215faf",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-3.html": {
+  "h": "95879ce680871332",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-4.html": {
+  "h": "46a511819fbbb54a",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-5.html": {
+  "h": "d6bfa308e7cb094d",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-6.html": {
+  "h": "87d29088b7055d4c",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-7.html": {
+  "h": "7e993e733ac04957",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-8.html": {
+  "h": "b9a6b8d15e50173f",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-10/bai-9.html": {
+  "h": "a51cdea60fe63f75",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/": {
+  "h": "1112cdf1dee5fadd",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-1.html": {
+  "h": "27512b81e6dafc5e",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-10.html": {
+  "h": "588e012c16f3d295",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-11.html": {
+  "h": "9e02124609c0458f",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-12.html": {
+  "h": "384f31db41fc286e",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-13.html": {
+  "h": "a912055429304d86",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-14.html": {
+  "h": "d56f6d562498a6ca",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-15.html": {
+  "h": "eef486ff53c53b60",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-16.html": {
+  "h": "0b67c2d8695078c2",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-17.html": {
+  "h": "49673d3f94b58ced",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-18.html": {
+  "h": "21dd4c7e55191dbd",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-19.html": {
+  "h": "1aed4cfc71e61541",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-2.html": {
+  "h": "68b5dae6f9dc2b04",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-20.html": {
+  "h": "32e62acf4c599586",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-21.html": {
+  "h": "5dc81f7bc9e9f085",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-22.html": {
+  "h": "eeceeeabc38c4885",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-23.html": {
+  "h": "1027663088e184fe",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-24.html": {
+  "h": "c1f55d70efd4bfb9",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-25.html": {
+  "h": "47385fd3c8046f8b",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-26.html": {
+  "h": "cafeef0c0edac062",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-27.html": {
+  "h": "8a040db851c5e5cd",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-28.html": {
+  "h": "5e046d06ab798cb1",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-29.html": {
+  "h": "e7d7f79b73cc4fe6",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-3.html": {
+  "h": "73537bb09e7f77c0",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-4.html": {
+  "h": "6b741119cb3f84eb",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-5.html": {
+  "h": "0810d7f9f69f6a7a",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-6.html": {
+  "h": "78fdf9b126c39ded",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-7.html": {
+  "h": "0820d4b33304ce31",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-8.html": {
+  "h": "42b497d2edda43c8",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-11/bai-9.html": {
+  "h": "ee6073b5d8777c4e",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/": {
+  "h": "24ea998928d5a56a",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-1.html": {
+  "h": "9784f0450e02a506",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-10.html": {
+  "h": "5b013912052bd785",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-11.html": {
+  "h": "8d723d117a3f0627",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-12.html": {
+  "h": "177cb7e7e6d1d465",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-13.html": {
+  "h": "10a5d8b35976aebe",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-14.html": {
+  "h": "bde31f9c9e2c8b32",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-15.html": {
+  "h": "24320d11270ee31d",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-16.html": {
+  "h": "b32e9eff09e2f61d",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-17.html": {
+  "h": "68632b78bbf56ef1",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-18.html": {
+  "h": "4f2819ef9600b10a",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-19.html": {
+  "h": "be91e3ff7a446b10",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-2.html": {
+  "h": "d808b5750259ce40",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-20.html": {
+  "h": "7d06af97f464ac8d",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-21.html": {
+  "h": "24b726c2aefba058",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-22.html": {
+  "h": "8f3882a8d8436359",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-23.html": {
+  "h": "6b977cbf8b311b2e",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-24.html": {
+  "h": "1436c9c522a87390",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-25.html": {
+  "h": "e068cfc35251f0ee",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-26.html": {
+  "h": "098aadf370a9057c",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-27.html": {
+  "h": "dc62906ee42381aa",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-28.html": {
+  "h": "2b37102c3bee54c5",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-29.html": {
+  "h": "6a9b65fee4595594",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-3.html": {
+  "h": "71cd56081c7609a1",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-30.html": {
+  "h": "fe67d76b72eafce5",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-31.html": {
+  "h": "afe542dd42807137",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-32.html": {
+  "h": "cbdcb6e01d19beb3",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-33.html": {
+  "h": "d6e0d908008c2e92",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-34.html": {
+  "h": "f0dbdd463ae19b9a",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-35.html": {
+  "h": "566321244c6abcef",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-4.html": {
+  "h": "e54bcd83b5c02fff",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-5.html": {
+  "h": "4459d998efe94fcf",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-6.html": {
+  "h": "94ec70d7aa184911",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-7.html": {
+  "h": "dc8eeb99bc62a637",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-8.html": {
+  "h": "7a104f256f0e6489",
+  "d": "2026-12-31"
+ },
+ "hoc/sinh-12/bai-9.html": {
+  "h": "37e8b30d82db44a5",
   "d": "2026-12-31"
  },
  "hoc/toan-10/": {
@@ -1712,7 +2084,7 @@
   "d": "2026-12-20"
  },
  "huong-dan.html": {
-  "h": "3292dcf232fb7ef9",
+  "h": "5ec9c2be44d801d8",
   "d": "2026-12-31"
  },
  "index.html": {
@@ -1720,23 +2092,27 @@
   "d": "2026-12-26"
  },
  "khoa-hoc-tu-nhien.html": {
-  "h": "c15cbdc2d4513494",
-  "d": "2026-12-26"
+  "h": "9b7459fe014f812c",
+  "d": "2026-12-31"
  },
  "ma-tran-dac-ta-7991.html": {
   "h": "ad0a6e11a4c63a7d",
   "d": "2026-12-24"
  },
  "on-thi-tot-nghiep-hoa-hoc.html": {
-  "h": "3b605573b7e08481",
+  "h": "f3e724895b23ca94",
+  "d": "2026-12-31"
+ },
+ "on-thi-tot-nghiep-sinh-hoc.html": {
+  "h": "13f371cf2d10b21e",
   "d": "2026-12-31"
  },
  "on-thi-tot-nghiep-vat-li.html": {
-  "h": "3c4e37906f2b110c",
+  "h": "35fec107a3a51ecc",
   "d": "2026-12-31"
  },
  "on-thi-tot-nghiep.html": {
-  "h": "d69b00a7d291a2df",
+  "h": "93d9975f29ad63c7",
   "d": "2026-12-31"
  },
  "phieu-khtn-7.html": {
@@ -1748,8 +2124,8 @@
   "d": "2026-12-26"
  },
  "sinh-hoc.html": {
-  "h": "aaa72f98df61c5d9",
-  "d": "2026-12-26"
+  "h": "f0e13a6df23183f8",
+  "d": "2026-12-31"
  },
  "tang-phieu.html": {
   "h": "6d3a5122d9eeb7fd",

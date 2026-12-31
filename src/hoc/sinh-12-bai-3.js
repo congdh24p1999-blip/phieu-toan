@@ -1,0 +1,36 @@
+/* Bài học: Sinh học 12, Bài 3. Điều hoà biểu hiện gene */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(3,{
+  sim:'sinh-operon',
+  moTa:'Cơ chế điều hoà operon lac, ý nghĩa của điều hoà biểu hiện gene, phân tích các chủng đột biến.',
+  mucTieu:['Nêu được các thành phần của operon lac.','Giải thích được hoạt động khi có và không có lactose.','Suy luận được hậu quả của đột biến ở từng vùng.','Nêu được ý nghĩa, ứng dụng của điều hoà biểu hiện gene.'],
+  lyThuyet:[
+    {t:'Cấu trúc operon lac',
+     h:`${y([['Gene điều hoà lacI','nằm <b>ngoài</b> operon, luôn tạo protein ức chế'],['Promoter (P)','nơi RNA polymerase bám, khởi đầu phiên mã'],['Operator (O)','nơi protein ức chế bám'],['lacZ, lacY, lacA','gene cấu trúc, mã hoá enzyme dùng lactose; phiên mã thành <b>một mRNA chung</b>']])}`,
+     hoi:{q:'Thành phần không thuộc operon lac là',o:['promoter','lacZ','operator','lacI'],d:3,g:'lacI có promoter riêng, chỉ sinh ra protein ức chế.'}},
+    {t:'Không có và có lactose',
+     h:`${bang(['','Không có lactose','Có lactose'],[['Protein ức chế','bám vào operator','bị <b>allolactose</b> làm đổi cấu hình, không bám được'],['RNA polymerase','bị chặn','bám promoter, phiên mã'],['Gene cấu trúc','không phiên mã','tạo mRNA, enzyme phân giải lactose']])}<p>Hết lactose, protein ức chế lại bám vào operator và phiên mã dừng.</p>`,
+     saiHay:'Nói lactose hoạt hoá gene lacI. Gene lacI luôn phiên mã, dù có hay không có lactose.',
+     hoi:{q:'Chất gắn vào protein ức chế làm nó rời operator là',o:['allolactose','glucose','mRNA','enzyme β-galactosidase'],d:0,g:'Allolactose được tạo ra từ lactose.'}},
+    {t:'Đột biến ở từng vùng',
+     h:`${bang(['Vùng hỏng','Không lactose','Có lactose'],[['lacI (không tạo được protein ức chế)','phiên mã','phiên mã'],['Operator (ức chế không bám được)','phiên mã','phiên mã'],['Promoter (RNA polymerase không bám)','không','không'],['lacZ','không phiên mã','phiên mã, enzyme lacZ hỏng']])}`,
+     hoi:{q:'Chủng không phiên mã các gene cấu trúc dù có lactose có thể hỏng',o:['lacI','operator','promoter','lacA'],d:2,g:'Không có chỗ cho RNA polymerase bám.'}},
+    {t:'Ý nghĩa',
+     h:'<p>Tế bào chỉ tạo sản phẩm <b>đúng lúc, đủ lượng</b> nên tiết kiệm vật chất, năng lượng, thích ứng với môi trường. Ở nhân thực, điều hoà giúp tế bào <b>biệt hoá</b> dù cùng hệ gene. Ứng dụng: thuốc ức chế gene bệnh, điều khiển vi khuẩn sản xuất protein.</p>',
+     hoi:{q:'Tế bào gan và tế bào thần kinh khác nhau chủ yếu vì',o:['có hệ gene khác nhau','biểu hiện các gene khác nhau','số NST khác nhau','mã di truyền khác nhau'],d:1,g:'Hệ gene như nhau, chỉ khác gene nào hoạt động.'}},
+  ],
+  nhoNhanh:[['P','RNA polymerase bám'],['O','Protein ức chế bám'],['lacI','Ngoài operon, luôn hoạt động'],['Có lactose','Gene cấu trúc phiên mã'],['Ba gene Z, Y, A','Số lần phiên mã bằng nhau'],['Phát hiện','Jacob và Monod']],
+  dang:[
+    {t:'Thành phần, cơ chế, ý nghĩa',ids:['p','b','q1','q2','q3','d2'],
+     nhan:'Hỏi vai trò từng vùng, diễn biến khi đổi môi trường.',
+     cach:['Xác định protein ức chế đang ở trạng thái nào.','Bám operator: ngừng phiên mã. Không bám được: phiên mã.'],
+     vd:{de:'Vì sao khi hết lactose lượng enzyme không giảm ngay về 0?',giai:['Phiên mã dừng ngay nhưng mRNA và enzyme đã có vẫn tồn tại một thời gian.','Chúng bị phân giải dần.']},
+     sai:'Cho rằng glucose là chất cảm ứng của operon lac.'},
+    {t:'Bảng chủng đột biến, số lần phiên mã',ids:['n1','d1'],
+     nhan:'Dấu + và − về mRNA ở hai môi trường; số lần phiên mã của operon.',
+     cach:['Luôn +: hỏng lacI hoặc operator. Luôn −: hỏng promoter (hoặc protein ức chế không gắn được allolactose).','Ba gene cấu trúc phiên mã cùng số lần với operon.'],
+     vd:{de:'Chủng có mRNA cả khi không có lactose. Đột biến ở đâu?',giai:['Không bị ức chế.','Hỏng gene lacI hoặc operator.']},
+     sai:'Kết luận chắc chắn chỉ hỏng operator. lacI hỏng cho kết quả giống vậy.'},
+  ],
+  giai:{n1:'Các gene cấu trúc trong một operon được phiên mã cùng số lần.'},
+},12);

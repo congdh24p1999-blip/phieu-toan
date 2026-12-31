@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 20. Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(20,{
+  moTa:'Quan sát, giả thuyết của Darwin, chọn lọc nhân tạo, chọn lọc tự nhiên, hình thành đặc điểm thích nghi, loài mới.',
+  mucTieu:['Nêu được các quan sát, suy luận của Darwin.','Giải thích được chọn lọc tự nhiên theo Darwin.','So sánh được chọn lọc tự nhiên với chọn lọc nhân tạo.'],
+  lyThuyet:[
+    {t:'Quan sát và suy luận',
+     h:`${y([['Quan sát 1','sinh nhiều con hơn số sống sót được'],['Quan sát 2','cá thể cùng loài khác nhau (<b>biến dị cá thể</b>), nhiều đặc điểm truyền cho con'],['Suy luận 1','có <b>đấu tranh sinh tồn</b>'],['Suy luận 2','cá thể có biến dị thích nghi hơn sống sót, sinh sản nhiều hơn: <b>chọn lọc tự nhiên</b>']])}`,
+     hoi:{q:'Theo Darwin, nguyên liệu của chọn lọc là',o:['thường biến','biến dị cá thể di truyền được','đột biến gene','biến dị do tập luyện'],d:1,g:'Darwin chưa biết khái niệm gene.'}},
+    {t:'Chọn lọc nhân tạo và tự nhiên',
+     h:`${bang(['','Nhân tạo','Tự nhiên'],[['Tác nhân','con người','môi trường'],['Kết quả','đặc điểm có lợi cho <b>người</b>','đặc điểm có lợi cho <b>sinh vật</b>'],['Tốc độ','nhanh hơn','chậm, hàng nghìn, triệu năm'],['Tạo ra','giống vật nuôi, cây trồng','loài mới']])}`,
+     hoi:{q:'Su hào, bắp cải, súp lơ có chung tổ tiên là cải dại nhờ',o:['chọn lọc nhân tạo theo các hướng khác nhau','chọn lọc tự nhiên','đột biến của con người','khí hậu'],d:0,g:'Người ta chọn phần thân, lá hay hoa.'}},
+    {t:'Giải thích đặc điểm thích nghi',
+     h:'<p>Hươu cổ dài: trong đàn <b>đã có sẵn</b> con cổ dài, con cổ ngắn; khi thức ăn trên cao, con cổ dài sống sót, sinh nhiều con hơn; qua nhiều thế hệ tỉ lệ cổ dài tăng.</p>',
+     saiHay:'Nói hươu vươn cổ nhiều nên cổ dài ra rồi truyền cho con. Đó là quan niệm của Lamarck.',
+     hoi:{q:'Sâu kháng thuốc tăng trong ruộng phun thuốc vì',o:['thuốc làm sâu tự thay đổi','sâu tập quen với thuốc','thuốc làm sâu lớn hơn','cá thể kháng thuốc có sẵn sống sót và sinh sản'],d:3,g:'Thuốc chỉ chọn lọc, không tạo ra biến dị theo ý muốn.'}},
+    {t:'Hình thành loài',
+     h:'<p>Các quần thể sống ở môi trường khác nhau, chọn lọc theo <b>nhiều hướng</b>, tích luỹ khác biệt thành loài mới. Ví dụ các loài chim sẻ ở quần đảo <b>Galápagos</b> có mỏ khác nhau theo thức ăn. Hạn chế: Darwin chưa giải thích được nguyên nhân phát sinh và cơ chế di truyền biến dị.</p>',
+     hoi:{q:'Các loài chim sẻ ở Galápagos khác nhau chủ yếu ở',o:['số chân','màu mắt','hình dạng mỏ','số cánh'],d:2,g:'Mỗi đảo có loại thức ăn chính khác nhau.'}},
+  ],
+  nhoNhanh:[['Nguyên liệu','Biến dị cá thể'],['Đấu tranh sinh tồn','Sinh nhiều hơn số sống được'],['Nhân tạo','Có lợi cho người'],['Tự nhiên','Có lợi cho sinh vật'],['Hạn chế','Chưa biết cơ chế di truyền']],
+  dang:[
+    {t:'Quan niệm của Darwin, giải thích thích nghi',ids:['p','b','q1','q2','q3','q4','d1'],
+     nhan:'Hỏi giải thích một đặc điểm theo Darwin, so sánh hai kiểu chọn lọc.',
+     cach:['Viết đủ ba ý: có sẵn biến dị, môi trường chọn lọc, sinh sản khác nhau.','Tránh các từ “để”, “nhằm”, “tập luyện” khi giải thích.'],
+     vd:{de:'Trên đảo nhiều gió, vì sao có nhiều côn trùng không cánh?',giai:['Con có cánh bay lên bị gió cuốn ra biển.','Con cánh tiêu giảm bám được trên đảo, sống sót và sinh sản nhiều hơn.']},
+     sai:'Nói côn trùng rụng cánh để tránh gió.'},
+    {t:'Tỉ lệ sống sót trong thí nghiệm bắt lại',ids:['n1','d2'],
+     nhan:'Số bướm thả, bắt lại ở hai loại rừng.',
+     cach:['Tỉ lệ bắt lại = số bắt lại : số thả.','Màu nào trùng nền thân cây có tỉ lệ bắt lại cao hơn.'],
+     vd:{de:'Thả 100 sáng, 100 sẫm; bắt lại 20 sáng, 45 sẫm. Môi trường thế nào?',giai:['Sẫm 45%, sáng 20%.','Thân cây sẫm màu nên bướm sẫm khó bị chim phát hiện.']},
+     sai:'Cho rằng bụi than làm bướm chuyển màu.'},
+  ],
+  giai:{n1:'Tỉ lệ bắt lại bằng số bắt lại chia cho số đã thả.'},
+},12);

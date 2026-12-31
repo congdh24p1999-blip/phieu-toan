@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 6. Thực hành: Tách chiết DNA */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(6,{
+  moTa:'Tách chiết DNA từ mẫu động vật, thực vật bằng nước rửa bát, nước ép dứa và ethanol lạnh.',
+  mucTieu:['Nêu được các bước tách chiết DNA.','Giải thích được vai trò của từng hoá chất.','Phân tích được nguyên nhân khi kết quả kém.'],
+  lyThuyet:[
+    {t:'Bốn bước',
+     h:'<p><b>Nghiền</b> mẫu (gan gà, chuối, dâu) → <b>phá màng</b> bằng nước rửa bát → <b>loại protein</b> bằng nước ép dứa → <b>kết tủa</b> DNA bằng ethanol lạnh, vớt sợi trắng.</p>',
+     hoi:{q:'Bước cuối cùng là',o:['nghiền mẫu','thêm nước rửa bát','kết tủa bằng ethanol lạnh','thêm nước dứa'],d:2,g:'DNA không tan trong ethanol nên nổi thành sợi.'}},
+    {t:'Vai trò từng chất',
+     h:`${y([['Nước rửa bát','hoà tan lipid, phá màng sinh chất và màng nhân'],['Nước ép dứa','có enzyme bromelain (protease) phân giải histone, enzyme khác'],['Ethanol lạnh','làm DNA kết tủa; lạnh để giảm tan và hạn chế enzyme phân huỷ DNA'],['Muối','trung hoà điện tích, giúp DNA kết tụ']])}`,
+     hoi:{q:'Nước ép dứa được dùng để',o:['phân giải protein','tạo mùi','kết tủa DNA','phá thành tế bào'],d:0,g:'DNA trong nhân quấn quanh histone, phải gỡ protein ra.'}},
+    {t:'Thao tác',
+     h:'<p>Rót ethanol <b>nhẹ theo thành ống</b> để tạo lớp nằm trên, không lắc mạnh vì DNA dễ đứt. Dùng đũa thuỷ tinh cuộn sợi trắng ở mặt phân cách.</p>',
+     saiHay:'Lắc mạnh sau khi thêm ethanol. DNA đứt vụn, khó cuộn.',
+     hoi:{q:'DNA thấy được ở',o:['đáy ống','trong lớp xác mẫu','khắp ống như nhau','mặt phân cách giữa dịch và ethanol'],d:3,g:'Nơi DNA gặp ethanol thì kết tủa.'}},
+    {t:'Đánh giá sản phẩm',
+     h:'<p>Chất thu được là DNA <b>thô</b>, còn lẫn RNA, protein. Kiểm tra bằng thuốc nhuộm DNA hoặc đo quang phổ ở bước sóng 260 nm.</p>',
+     hoi:{q:'Sợi trắng thu được là',o:['DNA tinh khiết','DNA thô còn lẫn chất khác','tinh bột','cellulose'],d:1,g:'Cách làm đơn giản nên chưa loại hết tạp chất.'}},
+  ],
+  nhoNhanh:[['Nước rửa bát','Phá màng'],['Nước dứa','Loại protein'],['Ethanol lạnh','Kết tủa DNA'],['Thứ tự','Nghiền, phá màng, loại protein, kết tủa'],['Sản phẩm','DNA thô']],
+  dang:[
+    {t:'Vai trò hoá chất, xử lí tình huống',ids:['p','b','q1','q2','q3','h1','h2','d1'],
+     nhan:'Hỏi vì sao thu được ít DNA, nhóm nào làm sai bước nào.',
+     cach:['Bỏ nước rửa bát: màng còn, ít DNA ra ngoài.','Bỏ nước dứa: DNA lẫn nhiều protein.','Ethanol không lạnh: kết tủa kém.'],
+     vd:{de:'Vì sao không nên dùng mẫu gan đã luộc?',giai:['Nhiệt làm protein đông lại bọc lấy DNA, DNA bị đứt gãy.','Thu được ít và khó cuộn.']},
+     sai:'Cho rằng nước rửa bát phân giải DNA.'},
+    {t:'Tính lượng DNA thu được',ids:['n1'],
+     nhan:'Cho khối lượng mẫu và khối lượng DNA.',
+     cach:['Lấy khối lượng DNA chia khối lượng mẫu.'],
+     vd:{de:'30 g mẫu cho 90 mg DNA thô. 1 g cho bao nhiêu?',giai:['90 : 30 = 3 mg.']},
+     sai:'Đổi nhầm mg và g.'},
+  ],
+  giai:{n1:'Lấy khối lượng DNA thô chia cho khối lượng mẫu.'},
+},12);

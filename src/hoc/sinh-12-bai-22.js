@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 22. Tiến hoá lớn và quá trình phát sinh chủng loại */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(22,{
+  moTa:'Tiến hoá lớn, cây phát sinh chủng loại, phát sinh sự sống, đại địa chất và nguồn gốc loài người.',
+  mucTieu:['Nêu được khái niệm tiến hoá lớn, đọc được cây phát sinh.','Trình bày được ba giai đoạn phát sinh sự sống.','Nêu được mốc chính trong lịch sử sinh giới, loài người.'],
+  lyThuyet:[
+    {t:'Tiến hoá lớn, cây phát sinh',
+     h:'<p>Tiến hoá lớn hình thành các đơn vị phân loại <b>trên loài</b>. Trên cây phát sinh, <b>điểm phân nhánh</b> là tổ tiên chung gần nhất; hai loài tách nhau càng <b>gần đây</b> thì họ hàng càng gần.</p>',
+     hoi:{q:'A và B tách nhau 3 triệu năm trước, A và C 12 triệu năm trước. Gần A hơn là',o:['B','C','như nhau','không biết được'],d:0,g:'Tổ tiên chung của A và B gần đây hơn.'}},
+    {t:'Phát sinh sự sống',
+     h:`${y([['Tiến hoá hoá học','chất vô cơ → chất hữu cơ đơn giản → đại phân tử (protein, RNA)'],['Tiến hoá tiền sinh học','đại phân tử trong màng lipid thành <b>protocell</b>'],['Tiến hoá sinh học','tế bào đầu tiên → sinh giới hiện nay']])}<p>Khí quyển nguyên thuỷ <b>không có O2</b> tự do. Miller và Urey tạo được amino acid từ CH4, NH3, H2, hơi nước nhờ phóng điện.</p>`,
+     saiHay:'Nói thí nghiệm Miller tạo ra tế bào. Nó chỉ tạo ra chất hữu cơ đơn giản.',
+     hoi:{q:'Khí hầu như không có trong khí quyển nguyên thuỷ là',o:['CH4','NH3','O2','hơi nước'],d:2,g:'O2 chỉ có nhiều sau khi có sinh vật quang hợp.'}},
+    {t:'Các mốc lịch sử',
+     h:`${y([['Khoảng 3,5 tỉ năm','sinh vật nhân sơ cổ nhất'],['Đại Cổ sinh','nhiều ngành động vật xuất hiện, thực vật và động vật lên cạn'],['Đại Trung sinh','bò sát khổng lồ, hạt trần; cuối đại khủng long tuyệt chủng'],['Đại Tân sinh','chim, thú, thực vật có hoa phát triển; xuất hiện loài người']])}`,
+     hoi:{q:'Khủng long phát triển mạnh ở đại',o:['Cổ sinh','Tân sinh','Nguyên sinh','Trung sinh'],d:3,g:'Kỉ Jura là thời kì cực thịnh.'}},
+    {t:'Nguồn gốc loài người',
+     h:'<p>Người và tinh tinh có <b>tổ tiên chung</b> khoảng 5 – 7 triệu năm trước. Trình tự: vượn người phương Nam → <i>Homo habilis</i> → <i>Homo erectus</i> → <i>Homo sapiens</i> (khoảng 200 000 – 300 000 năm trước, từ châu Phi). Xu hướng: đi thẳng bằng hai chân, <b>não to dần</b>, hàm nhỏ lại, dùng công cụ, ngôn ngữ.</p>',
+     hoi:{q:'Phát biểu đúng là',o:['người tiến hoá từ tinh tinh','người và tinh tinh có tổ tiên chung','người xuất hiện trước tinh tinh','người có nguồn gốc từ khỉ Capuchin'],d:1,g:'Hai loài tách ra từ một tổ tiên chung đã tuyệt chủng.'}},
+  ],
+  nhoNhanh:[['Tiến hoá hoá học','Vô cơ thành hữu cơ'],['Tiền sinh học','Protocell'],['Loài người','Đại Tân sinh'],['Bán rã','Còn lại (1/2)^n'],['Người – tinh tinh','Khác DNA ít nhất']],
+  dang:[
+    {t:'Phát sinh sự sống, loài người, thí nghiệm Miller',ids:['p','b','q1','q3','q4','d2'],
+     nhan:'Hỏi sự kiện thuộc giai đoạn nào, xu hướng tiến hoá.',
+     cach:['Chưa có màng: tiến hoá hoá học. Có protocell: tiền sinh học. Có tế bào: sinh học.'],
+     vd:{de:'Ngày nay chất hữu cơ có tự hình thành từ chất vô cơ ngoài cơ thể và tồn tại lâu không?',giai:['Khó: khí quyển có O2 oxi hoá chất hữu cơ.','Vi sinh vật cũng phân giải chúng ngay.']},
+     sai:'Cho rằng sự sống đang tự phát sinh hằng ngày.'},
+    {t:'Cây phát sinh, mức khác DNA, tuổi hoá thạch',ids:['q2','n1','d1'],
+     nhan:'Thời điểm phân nhánh, phần trăm DNA khác nhau, phần trăm 14C còn lại.',
+     cach:['Khác ít, tách gần đây: họ hàng gần.','Mỗi chu kì bán rã giảm một nửa: 50%, 25%, 12,5%.'],
+     vd:{de:'Mẫu còn 12,5% 14C. Đã qua mấy chu kì?',giai:['12,5% = (1/2)^3.','3 chu kì, khoảng 17 190 năm.']},
+     sai:'Tính 100 : 12,5 = 8 chu kì.'},
+  ],
+  giai:{n1:'Mỗi chu kì bán rã lượng carbon phóng xạ giảm một nửa.'},
+},12);

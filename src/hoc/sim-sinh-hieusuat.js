@@ -1,0 +1,7 @@
+moPhong({a:10,x:20000,dap:[[10,20000],[20,50000],[5,40000]],oa:v=>v+'%',ox:v=>simSo(v)+' kcal',
+  ve(h,E){const T=['cỏ','châu chấu','ếch','rắn'],M=['ok','accent','pen','ink'],V=[0,1,2,3].map(i=>E*(h/100)**i),W=[300,235*Math.sqrt(h/100),250*h/100,250*(h/100)**1.5];let s='';
+    V.forEach((v,i)=>{const y=196-i*48,w=Math.max(5,W[i]);s+=`<rect x="${(175-w/2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="42" rx="4" style="fill:var(--${M[i]});opacity:.85"/>`+(i?`<text x="${(175+w/2+10).toFixed(1)}" y="${y+18}" style="fill:var(--ink);font-weight:700">${T[i]} (cấp ${i+1})</text><text x="${(175+w/2+10).toFixed(1)}" y="${y+36}">${simSo(v)} kcal</text>`:`<text x="175" y="${y+26}" text-anchor="middle" style="fill:var(--surface);font-weight:700;font-size:15px">${T[0]} (cấp 1): ${simSo(v)} kcal</text>`)});
+    s+=lM(40,186,120,72,'muted')+`<text x="14" y="58" style="fill:var(--muted)">nhiệt mất đi</text>`;
+    return{svg:s+lD(276,`Mỗi bậc chỉ giữ lại ${h}% của bậc trước`,'accent',16)+lD(304,`Rắn nhận: ${simSo(V[3])} kcal`,'ink',17)+lD(332,`Từ cỏ đến rắn: ${simSo((h/100)**3*100,4)}%`,'ok',16)+`<text x="14" y="360">Bề rộng tháp vẽ thu gọn, không đúng tỉ lệ.</text>`,
+      chu:`Mất khoảng ${100-h}% qua mỗi bậc do hô hấp, chất thải, phần không ăn được. Vì vậy chuỗi thức ăn thường ngắn và động vật ăn thịt đầu bảng rất ít.`}},
+  tt:[['Hiệu suất 10%, cho rắn nhận 20 kcal.',(h,E)=>h===10&&E===20000],['Cho rắn nhận nhiều năng lượng nhất.',(h,E)=>h===20&&E===50000],['Hiệu suất 5%, cho ếch nhận 100 kcal.',(h,E)=>h===5&&E===40000]]});

@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 16. Thực hành: Cảm ứng ở thực vật */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(16,{
+  moTa:'Thí nghiệm hướng sáng, hướng trọng lực, hướng nước, hướng hoá, hướng tiếp xúc ở thực vật.',
+  mucTieu:['Bố trí được thí nghiệm chứng minh từng tính hướng.','Nhận ra được yếu tố thay đổi và đối chứng.','Giải thích được kết quả, xử lí khi kết quả không rõ.'],
+  lyThuyet:[
+    {t:'Hướng sáng',
+     h:'<p>Đặt cốc cây đậu trong <b>hộp kín có một lỗ ở mặt bên</b>, cốc kia để ngoài sáng. Sau vài ngày cây trong hộp cong về phía lỗ. Nếu chưa rõ thì để thêm ngày, chọn cây non đang lớn mạnh.</p>',
+     hoi:{q:'Hộp có một lỗ ở mặt bên để tạo ra',o:['bóng tối hoàn toàn','nhiệt độ cao','ánh sáng từ một phía','độ ẩm cao'],d:2,g:'Kích thích phải đến từ một hướng.'}},
+    {t:'Hướng trọng lực',
+     h:'<p>Dán hạt ngô hoặc đậu lên giấy thấm, <b>đổi hướng rốn hạt</b> (xuống, lên), giữ ẩm, đặt trong tối. Dù hạt nằm hướng nào, rễ vẫn cong xuống, thân cong lên.</p>',
+     hoi:{q:'Để trong tối nhằm',o:['loại ảnh hưởng của ánh sáng','hạt không nảy mầm','rễ mọc lên','giữ ấm'],d:0,g:'Chỉ còn trọng lực là yếu tố định hướng.'}},
+    {t:'Hướng nước, hướng hoá, hướng tiếp xúc',
+     h:`${y([['Hướng nước','gieo hạt trong khay thủng lỗ đặt <b>nghiêng</b>, giữ ẩm: rễ chui ra khỏi lỗ rồi quay lại phía mùn ẩm'],['Hướng hoá','đặt phân bón ở một phía cốc nhựa trong: rễ mọc lệch về phía phân'],['Hướng tiếp xúc','cắm cọc cạnh cây có tua cuốn: tua quấn quanh cọc']])}`,
+     saiHay:'Đặt phân bón quá nhiều ở một phía. Nồng độ cao gây độc, rễ lại tránh xa.',
+     hoi:{q:'Thí nghiệm hướng hoá dùng cốc nhựa trong để',o:['cây có đủ ánh sáng','rẻ tiền','giữ nước','quan sát được rễ'],d:3,g:'Rễ mọc sát thành cốc sẽ thấy được hướng.'}},
+    {t:'Báo cáo kết quả',
+     h:'<p>Dùng <b>nhiều cây</b>, ghi số cây có phản ứng rồi tính tỉ lệ. Ghi cả trường hợp không như dự đoán và nêu nguyên nhân có thể có.</p>',
+     hoi:{q:'25 cây có 20 cây cong về phía sáng. Tỉ lệ là',o:['20%','80%','75%','125%'],d:1,g:'20 : 25 = 0,8.'}},
+  ],
+  nhoNhanh:[['Hướng sáng','Hộp có một lỗ bên'],['Hướng trọng lực','Đổi hướng hạt, để trong tối'],['Hướng nước','Khay đặt nghiêng'],['Hướng hoá','Phân ở một phía cốc'],['Nhiều cây','Tính tỉ lệ']],
+  dang:[
+    {t:'Bố trí, giải thích thí nghiệm',ids:['p','b','q1','q2','q3','h1','h2','d1'],
+     nhan:'Hỏi cách bố trí chứng minh tính hướng nào, vì sao dùng dụng cụ đó.',
+     cach:['Tìm yếu tố chỉ có ở một phía: sáng, nước, phân, cọc.','Các yếu tố còn lại phải đều ở mọi phía.'],
+     vd:{de:'Đặt chậu cây nằm ngang trong phòng tối, sau vài ngày ngọn cong lên. Đây là thí nghiệm về tính hướng nào?',giai:['Không có ánh sáng nên không phải hướng sáng.','Ngọn cong ngược chiều trọng lực: hướng trọng lực âm.']},
+     sai:'Kết luận hướng sáng dù thí nghiệm làm trong tối.'},
+    {t:'Tính tỉ lệ cây phản ứng',ids:['n1'],
+     nhan:'Cho tổng số cây và số cây có phản ứng.',
+     cach:['Lấy số cây có phản ứng chia tổng số cây, nhân 100%.'],
+     vd:{de:'30 cây có 21 cây có rễ lệch về phía phân. Tính tỉ lệ.',giai:['21 : 30 · 100% = 70%.']},
+     sai:'Lấy số cây không phản ứng.'},
+  ],
+  giai:{n1:'Lấy số cây có phản ứng chia cho tổng số cây.'},
+},11);

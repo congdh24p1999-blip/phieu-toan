@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 34. Phát triển bền vững */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(34,{
+  moTa:'Phát triển bền vững, sử dụng tài nguyên, giảm ô nhiễm, bảo tồn đa dạng, dân số và giáo dục môi trường.',
+  mucTieu:['Nêu được khái niệm phát triển bền vững.','Phân loại được tài nguyên và cách dùng hợp lí.','Đề xuất được việc làm cụ thể để giảm tác động môi trường.','Đọc được số liệu khai thác tài nguyên.'],
+  lyThuyet:[
+    {t:'Khái niệm',
+     h:'<p>Đáp ứng nhu cầu <b>hiện tại</b> mà không làm tổn hại khả năng đáp ứng nhu cầu của <b>thế hệ sau</b>, hài hoà ba mặt: <b>kinh tế, xã hội, môi trường</b>.</p>',
+     hoi:{q:'Ba trụ cột của phát triển bền vững là',o:['kinh tế, quân sự, văn hoá','kinh tế, xã hội, môi trường','đất, nước, không khí','công, nông, thương nghiệp'],d:1,g:'Thiếu một mặt thì không bền vững.'}},
+    {t:'Tài nguyên',
+     h:`${y([['Không tái sinh','than, dầu mỏ, khoáng sản: dùng tiết kiệm, tìm nguồn thay thế'],['Tái sinh','rừng, đất, nước, sinh vật: khai thác không vượt mức phục hồi'],['Năng lượng vĩnh cửu','mặt trời, gió, thuỷ triều: nên tăng sử dụng']])}`,
+     saiHay:'Cho rằng tài nguyên tái sinh không bao giờ cạn. Khai thác quá mức thì vẫn mất.',
+     hoi:{q:'Tài nguyên không tái sinh là',o:['rừng','nước ngọt','đất','than đá'],d:3,g:'Than hình thành sau hàng triệu năm.'}},
+    {t:'Ô nhiễm và biện pháp',
+     h:'<p>Chất độc tích luỹ tăng dần theo chuỗi thức ăn. Biện pháp: giảm rác nhựa, phân loại rác, xử lí nước thải, năng lượng sạch, nông nghiệp hữu cơ, mô hình tuần hoàn (bò → biogas → phân bón → cỏ).</p>',
+     hoi:{q:'Thuỷ ngân tích luỹ nhiều nhất ở',o:['tảo','cá nhỏ','cá lớn ăn thịt cuối chuỗi','giáp xác nhỏ'],d:2,g:'Càng lên bậc cao nồng độ chất độc càng lớn.'}},
+    {t:'Khai thác bền vững',
+     h:'<p>Khai thác thấp hơn tốc độ tăng của quần thể, bỏ lại cá thể non, tránh mùa sinh sản, trồng bù. Dấu hiệu quá mức: <b>trữ lượng giảm liên tục</b>, sản lượng lúc đầu tăng rồi giảm theo.</p>',
+     hoi:{q:'Để khai thác cá bền vững nên',o:['dùng lưới mắt lớn, cấm đánh bắt mùa sinh sản','dùng mìn','đánh bắt quanh năm','dùng lưới mắt nhỏ'],d:0,g:'Cá con và cá bố mẹ được giữ lại.'}},
+  ],
+  nhoNhanh:[['Ba mặt','Kinh tế, xã hội, môi trường'],['Không tái sinh','Than, dầu, khoáng sản'],['Tái sinh','Rừng, đất, nước'],['Chất độc','Tăng dần theo chuỗi'],['CO2 giảm','kWh tiết kiệm · hệ số phát thải']],
+  dang:[
+    {t:'Tài nguyên, biện pháp, số liệu khai thác',ids:['p','b','l','q1','q2','d1','d2'],
+     nhan:'Hỏi loại tài nguyên, việc làm nào bền vững, bảng trữ lượng cá.',
+     cach:['Hỏi: thế hệ sau có còn dùng được không?','Bảng: trữ lượng giảm dù sản lượng còn cao là khai thác quá mức.'],
+     vd:{de:'Trữ lượng 800, 600, 400; sản lượng 150, 200, 160. Nên làm gì?',giai:['Trữ lượng giảm liên tục, sản lượng bắt đầu giảm.','Giảm khai thác, bảo vệ mùa sinh sản.']},
+     sai:'Thấy sản lượng tăng thì cho là nguồn lợi còn dồi dào.'},
+    {t:'Tính lượng giảm được',ids:['n1','n2'],
+     nhan:'Số túi nylon, số kWh, hệ số phát thải.',
+     cach:['Nhân số người, số lượng, số ngày.','Một năm có 12 tháng.'],
+     vd:{de:'Mỗi tháng tiết kiệm 10 kWh, 1 kWh thải 0,7 kg CO2. Một năm giảm bao nhiêu?',giai:['10 · 12 · 0,7 = 84 kg.']},
+     sai:'Quên nhân 12 tháng.'},
+  ],
+  giai:{n1:'Nhân số học sinh, số túi mỗi ngày và số ngày.',n2:'Tính số kWh cả năm rồi nhân với lượng CO2 của 1 kWh.'},
+},12);

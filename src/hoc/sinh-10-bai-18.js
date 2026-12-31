@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 18. Thực hành: Làm và quan sát tiêu bản quá trình nguyên phân và giảm phân */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(18,{
+  moTa:'Làm tiêu bản và quan sát các kì phân bào ở rễ hành, tế bào sinh tinh châu chấu; chỉ số phân bào.',
+  mucTieu:['Chọn được mẫu vật phù hợp để quan sát nguyên phân, giảm phân.','Nêu được mục đích của từng bước làm tiêu bản.','Tính được chỉ số phân bào và thời gian mỗi kì.'],
+  lyThuyet:[
+    {t:'Chọn mẫu vật',
+     h:'<ul><li>Nguyên phân: <b>đầu rễ hành</b>, vì mô phân sinh đỉnh phân chia liên tục.</li><li>Giảm phân: <b>tinh hoàn châu chấu đực</b>, bao phấn của hoa hành còn non.</li></ul>',
+     hoi:{q:'Mẫu nào không dùng để quan sát nguyên phân được?',o:['Đầu rễ hành','Chồi non','Mô phân sinh đỉnh rễ tỏi','Lá già'],d:3,g:'Tế bào lá già không còn phân chia.'}},
+    {t:'Các bước và mục đích',
+     h:`${y([['Dung dịch carnoy','cố định tế bào, giữ nguyên các kì'],['HCl','làm mềm, tách rời các tế bào'],['Thuốc nhuộm (carmine, orcein, giemsa)','nhuộm màu nhiễm sắc thể'],['Ép nhẹ lamen','dàn tế bào thành một lớp']])}`,
+     hoi:{q:'Dung dịch carnoy dùng để',o:['nhuộm màu','rửa mẫu','cố định tế bào','kích thích phân bào'],d:2,g:'Tế bào bị dừng ngay ở kì đang phân chia.'}},
+    {t:'Vì sao thấy nhiều tế bào ở kì trung gian',
+     h:'<p>Kì trung gian chiếm phần lớn thời gian của chu kì tế bào, nên tại một thời điểm phần lớn tế bào đang ở kì này. Coi số tế bào ở mỗi kì tỉ lệ với thời gian của kì đó.</p>',
+     saiHay:'Không thấy tế bào đang phân chia thì kết luận rễ không nguyên phân. Có thể đã cắt nhầm phần xa đầu rễ.',
+     hoi:{q:'Kì chiếm nhiều thời gian hơn thì trên tiêu bản số tế bào ở kì đó',o:['nhiều hơn','ít hơn','bằng nhau','bằng 0'],d:0,g:'Xác suất bắt gặp tỉ lệ với thời gian.'}},
+    {t:'Hai công thức',
+     h:giua('Chỉ số phân bào = số tế bào đang phân chia : tổng số tế bào · 100%')+giua('Thời gian một kì = số tế bào ở kì đó : tổng số tế bào · thời gian chu kì'),
+     hoi:{q:'200 tế bào có 30 tế bào đang phân chia. Chỉ số phân bào là',o:['30%','15%','6%','20%'],d:1,g:'30 : 200 = 15%.'}},
+  ],
+  nhoNhanh:[['Nguyên phân','Đầu rễ hành'],['Giảm phân','Tinh hoàn châu chấu, bao phấn non'],['Carnoy','Cố định'],['HCl','Làm mềm, tách tế bào'],['Chỉ số phân bào','Đang phân chia : tổng số']],
+  dang:[
+    {t:'Mẫu vật, hoá chất, sự cố',ids:['p','b','q1','q2','q3'],
+     nhan:'Hỏi mục đích của hoá chất, vì sao không thấy tế bào phân chia.',
+     cach:['Chỉ vùng mô phân sinh mới có nhiều tế bào phân chia.','Ghép: cố định – carnoy, làm mềm – HCl, nhìn rõ – thuốc nhuộm.'],
+     vd:{de:'Tiêu bản thấy các tế bào dài, không tế bào nào phân chia. Vì sao?',giai:['Tế bào dài thuộc vùng kéo dài của rễ.','Đã cắt mẫu quá xa đầu rễ.']},
+     sai:'Đổ lỗi cho thuốc nhuộm.'},
+    {t:'Chỉ số phân bào, thời gian các kì',ids:['n1','n2','d1'],
+     nhan:'Cho bảng đếm số tế bào ở từng kì.',
+     cach:['Đang phân chia = tổng các kì đầu, giữa, sau, cuối.','Tỉ lệ số tế bào ở một kì bằng tỉ lệ thời gian của kì đó.'],
+     vd:{de:'Chu kì 20 giờ, 100 tế bào có 10 tế bào ở kì đầu. Kì đầu dài bao lâu?',giai:['10 : 100 = 10%.','20 · 10% = 2 giờ.']},
+     sai:'Tính cả tế bào ở kì trung gian vào số đang phân chia.'},
+  ],
+  giai:{n1:'Lấy số tế bào đang phân chia chia cho tổng số tế bào.',n2:'Tỉ lệ tế bào ở kì đầu bằng tỉ lệ thời gian của kì đầu.'},
+},10);

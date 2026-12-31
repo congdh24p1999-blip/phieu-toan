@@ -5,7 +5,7 @@
    giai {mã dạng: các bước} cho dạng chưa có lời giải từng bước trong ngân hàng (xem src/hoc/buoc-giai.js); bo [mã dạng] của ngân hàng cố ý không đưa vào bài (cần kiến thức bài sau); pi [mã dạng] câu làm tròn có π, chấm đúng cả khi thay π ≈ 3,14; hinh là tên trong HINH hoặc HTML từ src/hoc/hinh.js,
    dang [{t, ids (mã dạng trong ngân hàng), thi? (số đề vào 10 có dạng này, xem THI), nhan, cach, vd{de,giai,hinh?}, sai}], tuLuyen {nlc,ds,tln}.
    Dạng câu chỉ dùng ở trang bài học: src/hoc/cau-<môn>-<lớp>.js. Trang mục lục của lớp: ../hoc/<môn>-<lớp>/index.html.
-   Môn nào cũng dùng được: khai môn trong hoc-kho.js. Vật lí: ki-hieu-ly.js (công thức), sim-ly-khai.js (chữ, khoảng kéo), sim-ly-chung.js (hàm vẽ).
+   Môn nào cũng dùng được: khai môn trong hoc-kho.js. Vật lí, Hoá học, Sinh học: ki-hieu-<môn>.js (công thức), sim-ly-khai.js (chữ, khoảng kéo), sim-ly-chung.js (hàm vẽ).
    Dừng dựng khi mã dạng không có, dạng không thuộc bài, hoặc có dạng chấm máy của riêng bài chưa xếp vào nhóm nào. */
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
 let acorn;try{acorn=require('acorn')}catch(e){acorn=require(require('child_process').execSync('npm root -g').toString().trim()+'/acorn')}
@@ -111,7 +111,7 @@ const KEO={
   tronxoay:['Quay đồ thị <i>y</i> = √<i>x</i> từ 0 đến <i>b</i> quanh trục <i>Ox</i>. Kéo mặt cắt màu đỏ, xem diện tích của nó và thể tích cả khối.','Khối tròn xoay sinh bởi đồ thị y = √x quay quanh trục Ox và một mặt cắt hình tròn','Khối kéo tới <i>b</i>','1,6,0.5','Mặt cắt tại <i>x</i>','0.5,6,0.5','Làm lại từ đầu'],
   matcau:['Kéo mặt phẳng (P) ra xa tâm I của mặt cầu. Khi nào (P) cắt, tiếp xúc, không chạm mặt cầu?','Mặt cầu tâm I và mặt phẳng (P) cách tâm một khoảng d','Bán kính <i>R</i>','5,10,1','Khoảng cách <i>d</i>','0,12,1','Làm lại từ đầu'],
   bayes:['Một xét nghiệm phát hiện đúng 90% người bệnh. Đổi tỉ lệ mắc bệnh và tỉ lệ báo nhầm, xem một người dương tính có khả năng mắc bệnh bao nhiêu.','Một nghìn ô vuông chia theo bệnh, khoẻ, dương tính, âm tính','Tỉ lệ mắc bệnh','1,50,1','Tỉ lệ báo nhầm','0.5,20,0.5','Làm lại từ đầu']};
-Object.assign(KEO,require('../src/hoc/sim-ly-khai.js'),require('../src/hoc/sim-hoa-khai.js'));
+Object.assign(KEO,require('../src/hoc/sim-ly-khai.js'),require('../src/hoc/sim-hoa-khai.js'),require('../src/hoc/sim-sinh-khai.js'));
 for(const k in KEO){const [d,t,a,ra,x,rx,n,chay]=KEO[k],th=(id,o,l,r)=>{const [p,q,s]=r.split(',');return`<label for="${id}"><span>${l}: <output id="${o}"></output></span><input type="range" id="${id}" min="${p}" max="${q}" step="${s}"></label>`};
   SIM[k]=`<p class="dan">${d}</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="${t}"></svg><div class="dk">
@@ -120,8 +120,9 @@ ${th('simX','oX',x,rx)}${chay?`<button type="button" class="nut phu" id="simChay
 <p class="tinh" id="simT" aria-live="polite"></p>
 <div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">${n}</button></div></div></div>`}
 /* hình của ngân hàng (nền trắng, nét đen) đổi sang màu của trang; hinh:'@hinhNem(…)' */
-const hinhNH=(mon,ma)=>`<div class="cong">${kho(mon).hinh(ma).replace(/#000/g,'currentColor').replace(/#fff/g,'var(--surface)').replace(/#(ddd|ccc|999|eee)/g,'var(--line)').replace('<svg','<svg fill="currentColor"')}</div>`;
-const simJS=k=>(KEO[k]?rd('hoc/sim-chung.js'):'')+(/^(ly|hoa)-/.test(k)?rd('hoc/sim-ly-chung.js'):'')+rd(`hoc/sim-${k}.js`),hinhTinh=(h,mon)=>!h?'':h[0]==='<'?h:h[0]==='@'?hinhNH(mon,h.slice(1)):HINH[h]();
+const mauSinh=(mon,h)=>mon==='sinh'?h.replace(/#(222|444)/g,'currentColor').replace(/#bbb/g,'var(--accent-soft)'):h;   /* hình môn Sinh học vẽ bằng nét #222 */
+const hinhNH=(mon,ma)=>`<div class="cong">${mauSinh(mon,kho(mon).hinh(ma)).replace(/#000/g,'currentColor').replace(/#fff/g,'var(--surface)').replace(/#(ddd|ccc|999|eee)/g,'var(--line)').replace('<svg','<svg fill="currentColor"')}</div>`;
+const simJS=k=>(KEO[k]?rd('hoc/sim-chung.js'):'')+(/^(ly|hoa|sinh)-/.test(k)?rd('hoc/sim-ly-chung.js'):'')+rd(`hoc/sim-${k}.js`),hinhTinh=(h,mon)=>!h?'':h[0]==='<'?h:h[0]==='@'?hinhNH(mon,h.slice(1)):HINH[h]();
 /* số đề vào 10 đã đếm: đọc bản chép lại trên huongnghiep.hocmai.vn (12/2026), mỗi đề đếm một lần cho một dạng */
 /* 29/12/2026: tạm không hiện vì mới đếm trên bản chép lại; so với đề gốc của Sở xong thì đổi HIEN_THI thành true */
 const HIEN_THI=false;
@@ -209,7 +210,7 @@ ${rd('hoc/hoc.css')}</style>
 <header class="tren"><div class="dau"><a class="ten" href="${XEM?'#mo':goc+(trang||'')}">${xuong}</a><a class="ve" href="${XEM?'#mo':goc+(trang?trang+'?lop='+lop:'?tuluyen=1')}">${trang?'Tạo đề':'Tự luyện'}</a></div></header>
 <main class="ml" id="mo"><h1>Học ${MONT} ${lop} theo từng bài</h1><p class="dan">Mỗi bài có lý thuyết trọng tâm, các dạng bài kèm cách giải và phần tự luyện chấm ngay. ${het?`Đủ ${co.size} bài của cả năm, chọn chương để xem các bài. Muốn làm cả đề kiểm tra thì sang ${TL}.`:`Đang có ${co.size} bài của ${doan}; các bài khác em vẫn luyện câu hỏi được ở ${TL}.`}</p>
 ${hai?[['I',chs.filter(c=>c<=h1)],['II',chs.filter(c=>c>h1)]].map(([k,cs])=>`<h2>Học kì ${k}</h2>\n${cs.map(cu).join('\n')}`).join('\n'):[...chs].sort((p,q)=>coCh.includes(q)-coCh.includes(p)||p-q).map(cu).join('\n')}
-${{'toan-12':1,'ly-12':1,'hoa-12':1}[K]&&!XEM?`<p class="dan">Ôn thi tốt nghiệp THPT: <a href="${goc}on-thi-tot-nghiep${{ly:'-vat-li',hoa:'-hoa-hoc'}[mon]||''}.html">làm đề thử, xem chủ đề nào cần học lại</a>.</p>\n`:''}<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
+${{'toan-12':1,'ly-12':1,'hoa-12':1,'sinh-12':1}[K]&&!XEM?`<p class="dan">Ôn thi tốt nghiệp THPT: <a href="${goc}on-thi-tot-nghiep${{ly:'-vat-li',hoa:'-hoa-hoc',sinh:'-sinh-hoc'}[mon]||''}.html">làm đề thử, xem chủ đề nào cần học lại</a>.</p>\n`:''}<p class="nho-chu">Kết quả học chỉ lưu trên máy này.</p></main>
 <script>{let M={};try{M=JSON.parse(localStorage.getItem('xdt-hoc')||'{}')||{}}catch(e){}
 const N=${JSON.stringify(Object.fromEntries(Object.entries(BAI).filter(([k])=>k.startsWith(K+'-')).map(([k,B])=>[B.bai,[B.lyThuyet.length,B.dang.length]])))};
 document.querySelectorAll('[data-bai]').forEach(a=>{const n=a.dataset.bai,T=M['${K}-'+n];if(!T)return;const dem=o=>Object.keys(o||{}).length,[l,d]=N[n],e=a.querySelector('[data-tt]'),x=[];

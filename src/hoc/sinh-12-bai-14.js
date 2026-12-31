@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 14. Thực hành: Quan sát một số dạng đột biến nhiễm sắc thể */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(14,{
+  moTa:'Quan sát tiêu bản đột biến NST, đếm số NST, nhận biết thể lệch bội, đa bội.',
+  mucTieu:['Nêu được các bước quan sát tiêu bản NST.','Đếm được số NST và xác định dạng đột biến.','Liên hệ được đa bội với kích thước tế bào.'],
+  lyThuyet:[
+    {t:'Quan sát tiêu bản',
+     h:'<p>Dùng vật kính 10× tìm tế bào có NST rõ, chuyển sang <b>40×</b> hoặc 100× (dầu soi kính) để đếm. NST đã <b>nhuộm màu</b> nên thấy rõ trên nền sáng.</p>',
+     hoi:{q:'Vật kính nên dùng đầu tiên để tìm tế bào là',o:['100×','40×','60×','10×'],d:3,g:'Vùng quan sát rộng, dễ tìm.'}},
+    {t:'Chọn kì quan sát',
+     h:'<p>Đếm ở <b>kì giữa</b>: NST co xoắn cực đại, tách rời nhau. Mỗi NST kép có <b>2 chromatid</b>, 1 tâm động.</p>',
+     hoi:{q:'46 NST kép có số chromatid là',o:['46','92','23','184'],d:1,g:'46 · 2.'}},
+    {t:'Kết luận từ số đếm',
+     h:`${y([['2n + 1, 2n − 1','lệch bội'],['3n, 4n','đa bội'],['Số NST không đổi','vẫn có thể có đột biến cấu trúc hoặc đột biến gene']])}<p>Đếm <b>nhiều tế bào</b> rồi lấy số gặp nhiều nhất, vì có tế bào bị vỡ mất NST.</p>`,
+     saiHay:'Đếm một tế bào rồi kết luận cho cả cơ thể.',
+     hoi:{q:'Cây có 2n = 20, đa số tế bào có 30 NST. Cây này là',o:['tam bội','thể ba','tứ bội','thể một'],d:0,g:'30 = 3 · 10.'}},
+    {t:'Dấu hiệu gián tiếp của đa bội',
+     h:'<p>Tế bào to, lá dày, khí khổng <b>to hơn</b> nhưng <b>thưa hơn</b> trên cùng diện tích. Muốn chắc phải đếm NST.</p>',
+     hoi:{q:'So với cây lưỡng bội, cây tứ bội có khí khổng',o:['nhỏ và dày hơn','giống hệt','to và thưa hơn','không có'],d:2,g:'Tế bào to ra nên số khí khổng trên một diện tích giảm.'}},
+  ],
+  nhoNhanh:[['Vật kính','10× tìm, 40× đếm'],['Kì giữa','Dễ đếm nhất'],['Chromatid','Số NST kép · 2'],['Đa bội','Tế bào to, khí khổng thưa'],['Đếm','Nhiều tế bào']],
+  dang:[
+    {t:'Thao tác, nhận xét, bảng đếm NST',ids:['p','b','q1','q2','q3','h1','h2','d1'],
+     nhan:'Hỏi mục đích thao tác, bảng số NST của các cây.',
+     cach:['Lấy số NST so với 2n: chênh 1 – 2 là lệch bội, chênh nguyên n là đa bội.'],
+     vd:{de:'2n = 16, có cây 17, cây 32. Mỗi cây là thể gì?',giai:['17 = 2n + 1: thể ba.','32 = 4n: tứ bội.']},
+     sai:'Gọi 2n + 1 là tam bội.'},
+    {t:'Tính số chromatid',ids:['n1'],
+     nhan:'Cho số NST kép ở kì giữa.',
+     cach:['Mỗi NST kép có 2 chromatid.'],
+     vd:{de:'Tế bào có 45 NST kép. Số chromatid?',giai:['45 · 2 = 90.']},
+     sai:'Nhân 4.'},
+  ],
+  giai:{n1:'Mỗi NST kép có 2 chromatid.'},
+},12);
