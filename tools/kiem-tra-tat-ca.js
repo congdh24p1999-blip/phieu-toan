@@ -21,7 +21,7 @@ const NHOM={
     'node tools/kiem-tra-tot-nghiep-mon.js 150',...de([6,7,8,9,10,11,12].map(bonKi))]),
   'hoa-hoc':mon('core-hoa.js',['node tools/kiem-tra-pham-vi.js 1',...chia(3,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hoa.js 40','node tools/kiem-tra-hop-ly.js 40',...[10,11,12].map(g=>`node tools/kiem-tra-hoc.js 400 hoa-${g}`),
     'node tools/kiem-tra-tot-nghiep-mon.js 150',...de([[6,7].map(kiMot).join(','),...[8,9,10,11,12].map(bonKi)])]),
-  'sinh-hoc':mon('core-sinh.js',['node tools/kiem-tra-pham-vi.js 1',...chia(2,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hop-ly.js 40',
+  'sinh-hoc':mon('core-sinh.js',['node tools/kiem-tra-pham-vi.js 1',...chia(2,'node tools/kiem-tra-mau.js 500'),'node tools/kiem-tra-dap-an.js 150','node tools/kiem-tra-hop-ly.js 40',...[10,11,12].map(g=>`node tools/kiem-tra-hoc.js 400 sinh-${g}`),
     'node tools/kiem-tra-tot-nghiep-mon.js 150',...de([6,7,8,9,10,11,12].map(bonKi))]),
   'khtn':mon('core-khtn.js',[...chia(3,'node tools/kiem-tra-mau.js 300'),'node tools/kiem-tra-dap-an.js 100',...[6,7,8,9].map(g=>`node tools/kiem-tra-khtn.js 1 ${g}`),'node tools/kiem-tra-hop-ly.js 30',
     ...['chuan','ds3'].map(c=>`node src/test.js 100 chuan ${[6,7,8,9].map(bonKi).join(',')} ${c}`)]),
@@ -29,7 +29,7 @@ const NHOM={
   'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-tu-luyen.js','node tools/thu-on-thi.js','node tools/thu-khtn.js'],
 };
 /* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều năm máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
-chia(5,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
+chia(6,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
 const CUNG_LUC={'giao-dien':2};
 
 const ten=process.argv[2],lenh=NHOM[ten];

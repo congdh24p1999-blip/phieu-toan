@@ -45,7 +45,7 @@ def ghi(fname, html):
     y, m, d = ngay(fname, html).split('-')
     (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
-FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('on-thi-tot-nghiep.html', 'Ôn thi tốt nghiệp môn Toán'), ('on-thi-tot-nghiep-vat-li.html', 'Ôn thi tốt nghiệp môn Vật lí'), ('on-thi-tot-nghiep-hoa-hoc.html', 'Ôn thi tốt nghiệp môn Hoá học'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
+FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('on-thi-tot-nghiep.html', 'Ôn thi tốt nghiệp môn Toán'), ('on-thi-tot-nghiep-vat-li.html', 'Ôn thi tốt nghiệp môn Vật lí'), ('on-thi-tot-nghiep-hoa-hoc.html', 'Ôn thi tốt nghiệp môn Hoá học'), ('on-thi-tot-nghiep-sinh-hoc.html', 'Ôn thi tốt nghiệp môn Sinh học'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
               ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('phieu-khtn-7.html', 'Phiếu học Khoa học tự nhiên 7'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
@@ -409,7 +409,7 @@ NOTFOUND = '''
     <p>Hoặc mở các trang hay dùng:</p>
     <ul class="plain">
       <li><a href="/phieu-toan/de-on-hk1.html">Đề ôn thi học kì I</a> và <a href="/phieu-toan/de-on-hk2.html">học kì II</a>, lớp 1 – 12, có đáp án</li>
-      <li><a href="/phieu-toan/on-thi-tot-nghiep.html">Ôn thi tốt nghiệp THPT môn Toán</a>, <a href="/phieu-toan/on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="/phieu-toan/on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>: làm đề thử, xem chủ đề cần ôn</li>
+      <li><a href="/phieu-toan/on-thi-tot-nghiep.html">Ôn thi tốt nghiệp THPT môn Toán</a>, <a href="/phieu-toan/on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="/phieu-toan/on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>, <a href="/phieu-toan/on-thi-tot-nghiep-sinh-hoc.html">môn Sinh học</a>: làm đề thử, xem chủ đề cần ôn</li>
       <li><a href="/phieu-toan/de-on-tn.html">Đề ôn thi tốt nghiệp THPT 2027</a>, có lời giải</li>
       <li><a href="/phieu-toan/de-on-vao-10.html">Đề ôn thi vào lớp 10 năm 2027</a>, có lời giải</li>
       <li><a href="/phieu-toan/ban-phieu.html">Phiếu ôn thi có lời giải</a> Toán 6 đến Toán 12</li>
@@ -450,7 +450,7 @@ GUIDE = f'''
 
     <section id="hoc-sinh" aria-labelledby="h-hoc-sinh">
       <h2 id="h-hoc-sinh">Học sinh tự luyện</h2>
-      <p>Vào <a href="./?tuluyen=1">Học sinh tự luyện</a>, chọn lớp. Toán lớp 6 đến 12 có trang học từng bài: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện máy chấm ngay. <a href="hoc/ly-10/">Vật lí 10</a>, <a href="hoc/ly-11/">11</a> và <a href="hoc/ly-12/">12</a>, <a href="hoc/hoa-10/">Hoá học 10</a>, <a href="hoc/hoa-11/">11</a> và <a href="hoc/hoa-12/">12</a> cũng có trang học từng bài. Lớp 12 có trang ôn thi tốt nghiệp <a href="on-thi-tot-nghiep.html">môn Toán</a>, <a href="on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>. Muốn tự tạo phiếu ôn hoặc làm đề kiểm tra (mọi lớp) thì chọn bài hoặc kì kiểm tra, chọn mức độ rồi bấm <i>Bắt đầu</i>. Mỗi lần bắt đầu là một bộ câu hỏi mới; lịch sử làm bài lưu trên máy của em.</p>
+      <p>Vào <a href="./?tuluyen=1">Học sinh tự luyện</a>, chọn lớp. Toán lớp 6 đến 12 có trang học từng bài: lý thuyết trọng tâm, các dạng bài và cách giải, câu tự luyện máy chấm ngay. <a href="hoc/ly-10/">Vật lí 10</a>, <a href="hoc/ly-11/">11</a> và <a href="hoc/ly-12/">12</a>, <a href="hoc/hoa-10/">Hoá học 10</a>, <a href="hoc/hoa-11/">11</a> và <a href="hoc/hoa-12/">12</a>, <a href="hoc/sinh-10/">Sinh học 10</a>, <a href="hoc/sinh-11/">11</a> và <a href="hoc/sinh-12/">12</a> cũng có trang học từng bài. Lớp 12 có trang ôn thi tốt nghiệp <a href="on-thi-tot-nghiep.html">môn Toán</a>, <a href="on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>, <a href="on-thi-tot-nghiep-sinh-hoc.html">môn Sinh học</a>. Muốn tự tạo phiếu ôn hoặc làm đề kiểm tra (mọi lớp) thì chọn bài hoặc kì kiểm tra, chọn mức độ rồi bấm <i>Bắt đầu</i>. Mỗi lần bắt đầu là một bộ câu hỏi mới; lịch sử làm bài lưu trên máy của em.</p>
     </section>
 
     <section id="hoi-dap" aria-labelledby="h-hoi-dap">
@@ -1265,6 +1265,8 @@ ghi(OT.LY_FNAME, page(OT.LY_FNAME, OT.LY_TITLE, OT.LY_DESC, OT.LY_H1, OT.LEAD, O
     og_img='og-vat-li.png', og_alt='Đề Vật lí của Xưởng đề Vật lí', cuoi=GC_ON + OT.LY_JS))
 ghi(OT.HOA_FNAME, page(OT.HOA_FNAME, OT.HOA_TITLE, OT.HOA_DESC, OT.HOA_H1, OT.LEAD, OT.body_hoa((ROOT / 'src' / 'hoa' / 'hoa-nen.js').read_text(encoding='utf8')), css=OT.CSS,
     og_img='og-hoa-hoc.png', og_alt='Đề Hoá học của Xưởng đề Hoá học', cuoi=GC_ON + OT.HOA_JS))
+ghi(OT.SINH_FNAME, page(OT.SINH_FNAME, OT.SINH_TITLE, OT.SINH_DESC, OT.SINH_H1, OT.LEAD, OT.body_sinh((ROOT / 'src' / 'sinh' / 'sinh-bai.js').read_text(encoding='utf8')), css=OT.CSS,
+    og_img='og-sinh-hoc.png', og_alt='Đề Sinh học của Xưởng đề Sinh học', cuoi=GC_ON + OT.SINH_JS))
 
 import bai_7991 as B7
 _b7 = page(B7.FNAME, B7.TITLE, B7.DESC, B7.H1, B7.LEAD, B7.body(), toc=B7.TOC, jsonld=B7.jsonld(BASE), css=B7.CSS)

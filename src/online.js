@@ -146,11 +146,11 @@ function qzHistPut(extra){
     localStorage.setItem('xdt-hist'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
   if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
-/* đề ôn thi tốt nghiệp Toán, Vật lí, Hoá học: điểm từng chủ đề của các đề gần nhất, trang on-thi-tot-nghiep.html (Vật lí: on-thi-tot-nghiep-vat-li.html, xdt-tn-ly; Hoá học: on-thi-tot-nghiep-hoa-hoc.html, xdt-tn-hoa) đọc để gợi ý nên ôn gì trước.
+/* đề ôn thi tốt nghiệp Toán, Vật lí, Hoá học, Sinh học: điểm từng chủ đề của các đề gần nhất, trang on-thi-tot-nghiep.html (Vật lí: on-thi-tot-nghiep-vat-li.html, xdt-tn-ly; Hoá học: on-thi-tot-nghiep-hoa-hoc.html, xdt-tn-hoa; Sinh học: on-thi-tot-nghiep-sinh-hoc.html, xdt-tn-sinh) đọc để gợi ý nên ôn gì trước.
    Làm lại đúng đề cũ thì giữ kết quả lần đầu, vì lần sau em đã biết đáp án. */
 /* làm tròn 2 chữ số; đặt riêng ở đây vì r2 chỉ có trong ngân hàng Toán */
 const qzR2=v=>Math.round(v*100)/100;
-const QZ_ONTN={'':'on-thi-tot-nghiep.html','-ly':'on-thi-tot-nghiep-vat-li.html','-hoa':'on-thi-tot-nghiep-hoa-hoc.html'}[MON.ls];
+const QZ_ONTN={'':'on-thi-tot-nghiep.html','-ly':'on-thi-tot-nghiep-vat-li.html','-hoa':'on-thi-tot-nghiep-hoa-hoc.html','-sinh':'on-thi-tot-nghiep-sinh-hoc.html'}[MON.ls];
 function qzTNLuu(S){
   const m=QZ.m;if(!m.deTN||QZ.view||!S.nDone)return;
   try{let L=JSON.parse(localStorage.getItem('xdt-tn'+MON.ls)||'[]');if(!Array.isArray(L))L=[];
