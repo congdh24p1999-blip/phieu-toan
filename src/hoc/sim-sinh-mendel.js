@@ -1,0 +1,10 @@
+{const K=['AaBb','AaBB','Aabb','aaBb','aabb','AABB'],gt=k=>[k[0]+k[2],k[0]+k[3],k[1]+k[2],k[1]+k[3]],kh=(g,h)=>[(g[0]+h[0]).includes('A'),(g[1]+h[1]).includes('B')];
+const dem=(a,x)=>{const n=[0,0,0,0];for(const g of gt(K[a]))for(const h of gt(K[x])){const [p,q]=kh(g,h);n[p?q?0:1:q?2:3]++}return n},uc=(a,b)=>b?uc(b,a%b):a,tl=n=>{const L=n.filter(v=>v),d=L.reduce(uc);return L.map(v=>v/d).join(' : ')};
+moPhong({a:1,x:0,dap:[[0,0],[0,4],[2,3],[5,4]],oa:v=>K[v],ox:v=>K[v],
+  ve(a,x){const G=gt(K[a]),H=gt(K[x]),w=62,x0=74,y0=46,M=['accent','ok','pen','muted'],T=['vàng, trơn','vàng, nhăn','xanh, trơn','xanh, nhăn'];let s='';
+    H.forEach((h,j)=>{s+=lC(x0+j*w+w/2,y0-8,h,'ink')});G.forEach((g,i)=>{s+=lC(x0-20,y0+i*46+28,g,'ink');H.forEach((h,j)=>{const [p,q]=kh(g,h),t=[...(g[0]+h[0])].sort().join('')+[...(g[1]+h[1])].sort().join('');s+=`<rect x="${x0+j*w+2}" y="${y0+i*46+2}" width="${w-4}" height="42" rx="6" style="fill:var(--${M[p?q?0:1:q?2:3]});opacity:.85"/><text x="${x0+j*w+w/2}" y="${y0+i*46+28}" text-anchor="middle" style="fill:var(--surface);font-weight:700;font-size:15px">${t}</text>`})});
+    s+=`<text x="14" y="38">giao tử</text>`;const n=dem(a,x);
+    s+=T.map((t,i)=>`<rect x="${14+(i%2)*165}" y="${244+(i>1?26:0)}" width="16" height="16" rx="3" style="fill:var(--${M[i]})"/><text x="${36+(i%2)*165}" y="${257+(i>1?26:0)}">${t}: ${n[i]}/16</text>`).join('');
+    return{svg:s+lD(318,`P: ${K[a]} × ${K[x]}`,'ink',18)+lD(348,`Tỉ lệ kiểu hình ${tl(n)}`,'accent',19)+`<text x="14" y="376">A: hạt vàng, a: hạt xanh; B: vỏ trơn, b: vỏ nhăn.</text><text x="14" y="394">Bảng luôn vẽ 4 giao tử mỗi bên, có thể trùng nhau.</text>`,
+      chu:'Mỗi ô là một hợp tử với xác suất 1/16. Hai cặp gene phân li độc lập nên tỉ lệ chung bằng tích tỉ lệ của từng cặp.'}},
+  tt:[['Tạo tỉ lệ 9 : 3 : 3 : 1.',(a,x)=>tl(dem(a,x))==='9 : 3 : 3 : 1'],['Lai phân tích cây dị hợp hai cặp gene.',(a,x)=>a===0&&x===4||a===4&&x===0],['Tạo tỉ lệ 1 : 1 : 1 : 1 mà không dùng cây AaBb.',(a,x)=>a===2&&x===3||a===3&&x===2],['Tạo đời con đồng loạt AaBb.',(a,x)=>a===5&&x===4||a===4&&x===5]]});}

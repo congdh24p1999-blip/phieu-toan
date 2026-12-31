@@ -1,0 +1,10 @@
+moPhong({a:20,x:0,dap:[[20,0],[20,3],[20,9],[20,15]],oa:v=>v+' phút',ox:v=>v+' giờ',
+  ve(g,t){const L0=3,Lm=9,t1=1,t2=t1+(Lm-L0)/Math.log10(2)*g/60,t3=t2+4,f=u=>u<t1?L0:u<t2?L0+(u-t1)*60/g*Math.log10(2):u<t3?Lm:Math.max(4,Lm-(u-t3)*.35),X=u=>44+u*11.6,Y=v=>220-(v-2)*24;
+    const P=t<t1?0:t<t2?1:t<=t3?2:3,T=['tiềm phát','luỹ thừa','cân bằng','suy vong'];let s=lTr(44,220,284,190,'giờ','');
+    s+=`<text x="50" y="28">số tế bào/mL</text>`+[3,5,7,9].map(v=>lT(44,Y(v),324,Y(v),'l')+`<text x="38" y="${Y(v)+4}" text-anchor="end">10${'⁰¹²³⁴⁵⁶⁷⁸⁹'[v]}</text>`).join('')+[0,4,8,12,16,20,24].map(v=>`<text x="${X(v)}" y="236" text-anchor="middle">${v}</text>`).join('');
+    const B=[0,t1,t2,t3,24];const A=B[P],Z=Math.min(24,B[P+1]);if(Z>A)s+=`<rect x="${X(A).toFixed(1)}" y="34" width="${(X(Z)-X(A)).toFixed(1)}" height="186" style="fill:var(--accent-soft)"/>`;
+    s+=lDt(f,0,24,X,Y,'c','',240)+`<circle cx="${X(t).toFixed(1)}" cy="${Y(f(t)).toFixed(1)}" r="7" fill="var(--pen)"/>`;
+    const n=P===1?Math.floor((t-t1)*60/g+1e-9):0;
+    return{svg:s+lD(284,`Pha ${T[P]}`,'accent',20)+lD(314,P===1?`Đã phân chia ${n} lần`:P===0?'Số tế bào chưa tăng':P===2?'Sinh ra bằng chết đi':'Chết đi nhiều hơn sinh ra',P===3?'pen':'ok',16)+lD(342,`Khoảng 10${[...String(Math.round(f(t)))].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')} tế bào/mL`,'ink',15)+`<text x="14" y="370">Trục đứng: mỗi vạch cách nhau 100 lần.</text>`,
+      chu:['Vi khuẩn thích nghi, tổng hợp enzyme, DNA chuẩn bị phân chia.',`Cứ ${g} phút số tế bào gấp đôi. Trên trục luỹ thừa, đồ thị là đoạn thẳng đi lên.`,'Dinh dưỡng cạn dần, chất độc tăng: tốc độ sinh bằng tốc độ chết.','Hết dinh dưỡng, chất độc nhiều nên số tế bào sống giảm.'][P]}},
+  tt:[['Tìm lúc vi khuẩn đang ở pha tiềm phát.',(g,t)=>t<1],['Tìm lúc vi khuẩn sinh trưởng nhanh nhất.',(g,t)=>t>=1&&t<1+6/Math.log10(2)*g/60],['Tìm lúc nên thu sinh khối (đầu pha cân bằng).',(g,t)=>{const u=1+6/Math.log10(2)*g/60;return t>=u&&t<=u+2.5}],['Tìm pha suy vong.',(g,t)=>t>5+6/Math.log10(2)*g/60]]});

@@ -1,1 +1,32 @@
-module.exports={};
+/* Lời khai các mô phỏng Sinh học dùng khung chung, cùng dạng với sim-ly-khai.js:
+   tên: [lời dẫn, mô tả hình, nhãn thanh 1, 'nhỏ nhất,lớn nhất,bước', nhãn thanh 2, 'nhỏ nhất,lớn nhất,bước', chữ nút làm lại, thanh tự chạy (có thì hiện nút Chạy)] */
+const L='Làm lại từ đầu';
+module.exports={
+  'sinh-dna':['Đổi tỉ lệ nucleotide loại A và tổng số nucleotide của một gene. Xem số G, số liên kết hydrogen, chiều dài thay đổi ra sao.','Mười cặp nucleotide với hai loại A–T, G–C','Tỉ lệ nucleotide loại A','10,40,5','Tổng số nucleotide','1000,3000,200',L],
+  'sinh-kichthuoc':['Coi tế bào là khối lập phương. Đổi cạnh, rồi chia nhỏ khối đó thành nhiều tế bào. So tỉ lệ diện tích trên thể tích.','Khối lập phương được chia thành nhiều khối nhỏ','Cạnh khối ban đầu','1,10,1','Mỗi cạnh chia thành','1,5,1',L],
+  'sinh-thamthau':['Đặt tế bào vào dung dịch muối có nồng độ khác nhau. Nước đi vào hay đi ra?','Tế bào trong dung dịch muối và hướng đi của nước','Tế bào','0,1,1','Nồng độ dung dịch','0,3,0.1',L],
+  'sinh-enzyme':['Đổi nhiệt độ và pH, xem amylase phân giải tinh bột nhanh hay chậm.','Đồ thị hoạt tính enzyme theo nhiệt độ và theo pH','Nhiệt độ','0,70,1','pH','1,12,0.5',L],
+  'sinh-nguyenphan':['Chọn bộ NST rồi cho tế bào đi qua các kì của nguyên phân. Đếm số NST, chromatid, tâm động ở mỗi kì.','Tế bào ở các kì của nguyên phân','Bộ NST','2,8,2','Kì','0,4,1',L,'simX'],
+  'sinh-giamphan':['Tế bào 2n = 4 mang kiểu gene AaBb. Đổi cách xếp hai cặp NST ở kì giữa I, xem giao tử tạo thành.','Tế bào ở các kì của giảm phân','Cách xếp ở kì giữa I','1,2,1','Kì','0,5,1',L,'simX'],
+  'sinh-sinhtruong':['Nuôi vi khuẩn trong bình kín, không thêm dinh dưỡng. Đổi thời gian thế hệ và theo dõi số tế bào qua bốn pha.','Đường cong sinh trưởng của quần thể vi khuẩn','Thời gian thế hệ','20,40,5','Thời gian nuôi','0,24,1',L,'simX'],
+  'sinh-virus':['Theo dõi năm giai đoạn nhân lên của phage và của virus có vỏ ngoài. Tìm chỗ khác nhau.','Virus nhân lên trong tế bào chủ','Virus','0,1,1','Giai đoạn','0,4,1',L,'simX'],
+  'sinh-khikhong':['Đổi ánh sáng và độ ẩm đất, xem khí khổng đóng hay mở.','Khí khổng với hai tế bào hạt đậu','Ánh sáng','0,10,1','Độ ẩm đất','10,100,10',L],
+  'sinh-quanghop':['Tăng dần ánh sáng, đo lượng CO₂ lá trao đổi với môi trường. So ba nhóm cây.','Đồ thị cường độ quang hợp theo ánh sáng của ba loài cây','Cây','0,2,1','Ánh sáng','0,100,2',L,'simX'],
+  'sinh-tim':['Kéo theo thời gian để xem các buồng tim co, dãn trong một chu kì. Đổi nhịp tim để xem chu kì dài hay ngắn.','Bốn buồng tim và thanh thời gian một chu kì tim','Nhịp tim','50,150,5','Thời điểm trong chu kì','0,95,5',L,'simX'],
+  'sinh-duonghuyet':['Theo dõi glucose máu sau một bữa ăn ở người khoẻ và người bệnh đái tháo đường.','Đồ thị nồng độ glucose máu theo thời gian sau bữa ăn','Người được đo','0,1,1','Thời gian sau khi ăn','0,240,10',L,'simX'],
+  'sinh-dienthe':['Kích thích một neuron rồi theo dõi điện thế màng. Kích thích phải đủ ngưỡng mới có điện thế hoạt động.','Đồ thị điện thế màng và hướng đi của ion qua màng','Độ mạnh kích thích','0,40,5','Thời gian','0,5,0.1',L,'simX'],
+  'sinh-huongsang':['Làm lại thí nghiệm của Darwin với bao lá mầm: chiếu sáng từ một phía rồi thay đổi phần đỉnh.','Bao lá mầm được chiếu sáng từ bên phải','Cách xử lí','0,3,1','Thời gian chiếu sáng','0,24,2',L,'simX'],
+  'sinh-quangchuki':['Đổi số giờ chiếu sáng mỗi ngày, xem cây nào ra hoa.','Thanh sáng tối 24 giờ và cây có hoa hoặc không','Cây','0,2,1','Thời gian chiếu sáng','8,16,0.5',L],
+  'sinh-kinhnguyet':['Theo dõi hormone và niêm mạc tử cung trong một chu kì 28 ngày.','Đồ thị hormone và độ dày niêm mạc tử cung','Trường hợp','0,1,1','Thời gian','1,28,1',L,'simX'],
+  'sinh-taiban':['Cho một phân tử DNA tái bản nhiều lần. Theo dõi hai mạch ban đầu nằm ở đâu.','Các phân tử DNA con qua từng lần tái bản','Số lần tái bản','0,5,1','Số nucleotide của gene','600,3000,300',L,'simA'],
+  'sinh-dichma':['Cho ribosome trượt trên mRNA. Sau đó thử từng dạng đột biến, xem chuỗi amino acid đổi thế nào.','Ribosome trượt trên mRNA và chuỗi polypeptide','mRNA','0,3,1','Codon ribosome đang đọc','1,6,1',L,'simX'],
+  'sinh-operon':['Thêm hoặc bớt lactose, đổi chủng vi khuẩn, xem các gene cấu trúc có phiên mã không.','Operon lac với protein ức chế và RNA polymerase','Lactose','0,1,1','Chủng E. coli','0,3,1',L],
+  'sinh-mendel':['Chọn kiểu gene của bố và mẹ, xem bảng tổ hợp giao tử và tỉ lệ kiểu hình ở đậu Hà Lan.','Bảng tổ hợp giao tử của phép lai hai cặp gene','Cây bố','0,5,1','Cây mẹ','0,5,1',L],
+  'sinh-lienketx':['Bệnh do allele lặn a nằm trên nhiễm sắc thể X. Đổi kiểu gene của mẹ và bố, xem con nào có thể bị bệnh.','Sơ đồ gia đình với kiểu gene của bố, mẹ và các con','Mẹ','0,2,1','Bố','0,1,1',L],
+  'sinh-hoanvi':['Đổi kiểu gene và tần số hoán vị, xem tỉ lệ bốn loại giao tử.','Trao đổi chéo giữa hai chromatid và tỉ lệ các loại giao tử','Kiểu gene','0,1,1','Tần số hoán vị','0,50,2',L],
+  'sinh-hardy':['Đổi tần số allele a của quần thể ngẫu phối, rồi cho tự thụ phấn qua nhiều thế hệ.','Tỉ lệ ba kiểu gene trong quần thể','Tần số allele a','0,1,0.05','Tự thụ phấn','0,5,1',L],
+  'sinh-chonloc':['Quần thể bắt đầu với tần số a bằng 0,5. Chọn một nhân tố rồi cho qua nhiều thế hệ.','Đồ thị tần số allele a qua các thế hệ và tỉ lệ kiểu gene','Nhân tố','0,4,1','Thế hệ','0,20,1',L,'simX'],
+  'sinh-gioihan':['Đổi nhiệt độ nước, xem cá sống khoẻ, chống chịu hay chết. So hai loài.','Đồ thị sinh trưởng của hai loài cá theo nhiệt độ','Loài cá','0,1,1','Nhiệt độ nước','0,50,1',L,'simX'],
+  'sinh-quanthe':['Thả 10 con vào một vùng mới. Đổi sức chứa của môi trường và theo dõi số lượng qua từng năm.','Đồ thị tăng trưởng của quần thể theo thời gian','Sức chứa của môi trường','200,1000,100','Thời gian','0,20,1',L,'simX'],
+  'sinh-hieusuat':['Chuỗi thức ăn: cỏ → châu chấu → ếch → rắn. Đổi hiệu suất sinh thái và năng lượng của cỏ.','Tháp năng lượng bốn bậc dinh dưỡng','Hiệu suất sinh thái','5,20,5','Năng lượng tích luỹ ở cỏ','10000,50000,5000',L],
+};

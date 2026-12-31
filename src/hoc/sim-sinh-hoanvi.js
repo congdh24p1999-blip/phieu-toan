@@ -1,0 +1,11 @@
+moPhong({a:0,x:20,dap:[[0,0],[0,20],[1,20],[0,50]],oa:v=>['AB/ab','Ab/aB'][v],ox:v=>v+'%',
+  ve(a,f){const LK=(100-f)/2,HV=f/2,g=[['AB',a?HV:LK,a],['ab',a?HV:LK,a],['Ab',a?LK:HV,!a],['aB',a?LK:HV,!a]],kx=132-f*1.1;let s='';
+    const c=(x,m1,m2,cat)=>cat?`<path d="M${x} 34V${kx}" style="stroke:var(--${m1});stroke-width:8;stroke-linecap:round"/><path d="M${x} ${kx}V166" style="stroke:var(--${m2});stroke-width:8;stroke-linecap:round"/>`:`<path d="M${x} 34V166" style="stroke:var(--${m1});stroke-width:8;stroke-linecap:round"/>`,co=f>0;
+    s+=c(70,'accent','accent')+c(92,'accent','pen',co)+c(140,'pen','accent',co)+c(162,'pen','pen');
+    const t=(x,y,k,b)=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:15px">${k}</text>`,b1=a?'b':'B',b2=a?'B':'b';
+    s+=t(52,48,'A')+t(52,166,b1)+t(180,48,'a')+t(180,166,b2)+(co?t(116,166,`${b2} ${b1}`):'')+(co?`<path d="M92 ${kx}H140" class="t" stroke-dasharray="4 4"/><text x="204" y="${kx+4}">trao đổi chéo</text>`:'<text x="204" y="100">không trao đổi</text>');
+    s+=`<text x="116" y="190" text-anchor="middle">bốn chromatid ở kì đầu I</text>`+g.map(([n,v,hv],i)=>{const y=218+i*24;return lC(32,y+5,n,'ink')+`<rect x="60" y="${y-8}" width="${Math.max(2,v*3.6).toFixed(1)}" height="17" rx="4" style="fill:var(--${hv?'pen':'accent'})"/><text x="${68+v*3.6}" y="${y+5}">${simSo(v)}%${v?hv?' (hoán vị)':' (liên kết)':''}</text>`}).join('');
+    const ab=g[1][1]/100,R=ab*ab*100;
+    return{svg:s+lD(330,`Kiểu gene ${a?'Ab/aB':'AB/ab'}, f = ${f}%`,'ink',17)+lD(358,f===50?'Như phân li độc lập: 1 : 1 : 1 : 1':f?'4 loại giao tử không bằng nhau':'Chỉ có 2 loại giao tử','accent',16)+lD(384,`Tự thụ: aabb = ${simSo(ab*100)}% · ${simSo(ab*100)}% = ${simSo(R,2)}%`,'ok',15)+`<text x="14" y="408">Khi tự thụ, coi hai giới hoán vị với tần số bằng nhau.</text>`,
+      chu:`Giao tử hoán vị mỗi loại f : 2, giao tử liên kết mỗi loại (100% − f) : 2. ${a?'Với Ab/aB, giao tử <b>AB và ab</b> mới là giao tử hoán vị.':'Hai gene càng xa nhau, f càng lớn, tối đa 50%.'}`}},
+  tt:[['Cho AB/ab liên kết hoàn toàn.',(a,f)=>!a&&!f],['Tạo giao tử AB chiếm 40%.',(a,f)=>!a&&f===20],['Tạo giao tử AB chỉ chiếm 10%.',(a,f)=>a===1&&f===20],['Làm 4 loại giao tử bằng nhau.',(a,f)=>f===50]]});

@@ -1,0 +1,10 @@
+moPhong({a:5,x:80,dap:[[10,90],[0,90],[10,20]],oa:v=>v+'/10',ox:v=>v+'%',
+  ve(a,n){const m=Math.min(a/10*.9+.03,Math.max(0,(n-25)/55),1),o=Math.max(0,m),w=3+o*30;let s='<rect x="14" y="30" width="322" height="200" rx="10" style="fill:var(--accent-soft)"/>';
+    const cy=130;s+=`<ellipse cx="175" cy="${cy}" rx="${w.toFixed(1)}" ry="62" style="fill:var(--ink);opacity:.8"/>`;
+    [-1,1].forEach(d=>{const u=34+o*14;s+=`<path d="M175 ${cy-72}Q${175+d*(w*1.9)} ${cy} 175 ${cy+72}C${175+d*(w+u+30)} ${cy+72} ${175+d*(w+u+30)} ${cy-72} 175 ${cy-72}Z" style="fill:var(--ok);stroke:var(--ink);stroke-width:2;opacity:.9"/>`;for(let i=0;i<4;i++)s+=`<circle cx="${(175+d*(w+u*.5+6)).toFixed(1)}" cy="${cy-36+i*24}" r="5" style="fill:var(--surface);opacity:.8"/>`});
+    const k=Math.round(o*5);for(let i=0;i<k;i++)s+=lM(168+i%2*14,cy-20-i*3,34+o*30,60+i*15,'accent','');if(o>.15)s+=lC(282,60,'hơi nước ra','accent')+lC(66,212,'CO₂ vào','pen')+lM(70,190,70,28,'pen');
+    const B=(y,t,v,m)=>`<text x="14" y="${y}">${t}</text><rect x="150" y="${y-13}" width="184" height="16" rx="8" style="fill:var(--line)"/><rect x="150" y="${y-13}" width="${Math.max(4,v*184).toFixed(1)}" height="16" rx="8" style="fill:var(--${m})"/>`;
+    s+=B(262,'Thoát hơi nước',o,'accent')+B(290,'CO₂ vào lá',o,'pen');const L=n<40;
+    return{svg:s+lD(328,o<.12?'Khí khổng đóng':o>.75?'Khí khổng mở rộng':'Khí khổng mở một phần',o<.12?'pen':'ok',19)+lD(356,L?'Tế bào hạt đậu mất nước':a<2?'Tối: tế bào hạt đậu ít nước':'Tế bào hạt đậu trương nước','ink',15)+`<text x="14" y="384">Độ mở là số minh hoạ, không phải số đo.</text>`,
+      chu:L?'Đất khô, <b>abscisic acid</b> tăng, K⁺ rời tế bào hạt đậu, nước ra theo nên khí khổng đóng. Cây giữ được nước nhưng thiếu CO₂.':a<2?'Trong tối phần lớn cây đóng khí khổng (trừ cây CAM).':'Ánh sáng làm tế bào hạt đậu tích K⁺, hút nước, <b>trương lên</b>, thành trong dày cong lại làm lỗ khí mở.'}},
+  tt:[['Làm khí khổng mở rộng nhất.',(a,n)=>a===10&&n>=80],['Đất đủ ẩm, làm khí khổng đóng.',(a,n)=>a===0&&n>=80],['Trời nắng mà khí khổng vẫn đóng.',(a,n)=>a>=8&&n<=30]]});

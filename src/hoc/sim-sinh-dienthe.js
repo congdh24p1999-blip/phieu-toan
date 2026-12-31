@@ -1,0 +1,11 @@
+moPhong({a:20,x:0,dap:[[20,0],[20,1.5],[20,2.6],[10,1.5]],oa:v=>v+' mV',ox:v=>simSo(v)+' ms',
+  ve(a,t){const q=a>=15,V=u=>{if(u<.5)return-70;if(!q)return-70+a*Math.exp(-(((u-1)/.35)**2));if(u<1)return-70+15*(u-.5)/.5;if(u<2)return-55+90*(1-Math.cos((u-1)*Math.PI))/2;if(u<3)return 35-115*(1-Math.cos((u-2)*Math.PI))/2;return-80+10*Math.min(1,(u-3)/1)},X=u=>50+u*55,Y=v=>140-v*1.1,v=V(t);
+    const k=!q?(t>=.6&&t<=1.5?5:0):t<.5||t>=4?0:t<1?4:t<2?1:t<3?2:3;let s=lTr(50,232,280,206,'ms','')+[-70,-55,0,35].map(u=>lT(50,Y(u),328,Y(u),u===-55?'p':'l',u===-55?lK:'')+`<text x="44" y="${Y(u)+4}" text-anchor="end">${u<0?'−'+-u:u}</text>`).join('')+[0,1,2,3,4,5].map(u=>`<text x="${X(u)}" y="248" text-anchor="middle">${u}</text>`).join('')+`<text x="326" y="${Y(-55)-6}" text-anchor="end" style="fill:var(--pen)">ngưỡng −55 mV</text><text x="58" y="26">điện thế màng (mV)</text>`;
+    s+=lDt(V,0,5,X,Y,'c','',250)+`<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="7" fill="var(--pen)"/>`;
+    /* màng tế bào và hướng đi của ion */
+    s+=`<path d="M14 300H336M14 314H336" style="stroke:var(--accent);stroke-width:4"/><text x="14" y="290">ngoài màng</text><text x="14" y="336">trong màng</text>`;
+    const I=(x,t,m,vao)=>vao?lM(x,280,54,-90,m)+lC(x+26,286,t,m):lM(x,334,54,90,m)+lC(x+26,340,t,m);if(k===1||k===4)s+=I(200,'Na⁺','pen',1);if(k===2||k===3)s+=I(200,'K⁺','ok',0);
+    const N=['Điện thế nghỉ','Khử cực, đảo cực','Tái phân cực','Tái phân cực quá mức','Kích thích đưa tới ngưỡng','Dưới ngưỡng, không có xung'][k];
+    return{svg:s+lD(366,N,k===5?'pen':'accent',18)+lD(392,`Điện thế: ${simSo(v,0)} mV`,'ink',15)+`<text x="14" y="414">Kích thích tính bằng mức làm màng bớt âm.</text>`,
+      chu:['Trong màng âm so với ngoài màng nhờ K⁺ đi ra và bơm Na⁺/K⁺.','Kênh Na⁺ mở, <b>Na⁺ đi vào</b> làm trong màng thành dương.','Kênh K⁺ mở, <b>K⁺ đi ra</b> làm trong màng âm trở lại.','K⁺ đi ra hơi nhiều, sau đó màng về điện thế nghỉ.','Đạt −55 mV thì kênh Na⁺ mở ồ ạt.','Chưa tới ngưỡng nên màng trở về điện thế nghỉ.'][k]+(q&&a>15?' Kích thích mạnh hơn ngưỡng không làm đỉnh cao hơn.':'')}},
+  tt:[['Xem màng ở điện thế nghỉ.',(a,t)=>t<.5],['Kích thích đủ mạnh, tìm lúc Na⁺ đi vào.',(a,t)=>a>=15&&t>=1&&t<2],['Tìm lúc K⁺ đi ra mạnh.',(a,t)=>a>=15&&t>=2&&t<3],['Kích thích mà không gây được điện thế hoạt động.',(a,t)=>a>0&&a<15&&t>=.6&&t<=1.5]]});
