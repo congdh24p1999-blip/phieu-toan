@@ -28,5 +28,5 @@ module.exports=bai(41,{
      vd:{de:'Gene có 3 000 liên kết hydrogen bị thay cặp G – C bằng A – T. Còn bao nhiêu?',giai:['3 000 − 3 + 2 = 2 999.']},
      sai:'Mất một cặp nucleotide mà chỉ trừ 1 nucleotide.'},
   ],
-  giai:{hd:'So số liên kết hydrogen của cặp mất đi với cặp thêm vào.',nu:'Mỗi cặp có 2 nucleotide.'},
+  giai:{hd:'Cặp A – T có 2 liên kết hydrogen, cặp G – C có 3.',nu:'Mỗi cặp có 2 nucleotide.'},
 },9);

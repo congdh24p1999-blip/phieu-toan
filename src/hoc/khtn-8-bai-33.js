@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 33. Máu và hệ tuần hoàn của cơ thể người */
+const {bai,y,bang}=require('./ki-hieu-khtn.js');
+module.exports=bai(33,{
+  sim:'sinh-tim',
+  moTa:'Thành phần máu, nhóm máu, truyền máu, miễn dịch, cấu tạo hệ tuần hoàn và cách bảo vệ tim mạch.',
+  mucTieu:['Nêu được chức năng từng thành phần của máu.','Xác định được nhóm máu có thể truyền cho nhau.','Nêu được hai vòng tuần hoàn và cách phòng bệnh tim mạch.'],
+  lyThuyet:[
+    {t:'Máu',
+     h:y([['Huyết tương','vận chuyển chất dinh dưỡng, chất thải, hormone'],['Hồng cầu','vận chuyển O2 và CO2'],['Bạch cầu','bảo vệ cơ thể, tạo <b>kháng thể</b>'],['Tiểu cầu','tham gia đông máu, cầm máu']])+'<p>Miễn dịch: kháng thể nhận ra và chống lại <b>kháng nguyên</b> tương ứng. Vaccine giúp cơ thể tạo miễn dịch chủ động trước khi mắc bệnh.</p>',
+     hoi:{q:'Tế bào máu tham gia cầm máu là',o:['bạch cầu','hồng cầu','tiểu cầu','tế bào da'],d:2,g:'Tiểu cầu giúp hình thành cục máu đông.'}},
+    {t:'Nhóm máu ABO và truyền máu',
+     h:bang(['Nhóm máu','Kháng nguyên trên hồng cầu','Kháng thể trong huyết tương'],[['A','A','kháng B'],['B','B','kháng A'],['AB','A và B','không có'],['O','không có','kháng A và kháng B']])+'<p>Nguyên tắc: kháng nguyên của người cho không gặp kháng thể tương ứng của người nhận. Nhóm <b>O</b> truyền được cho mọi nhóm, nhóm <b>AB</b> nhận được từ mọi nhóm; tốt nhất vẫn là truyền cùng nhóm.</p>',
+     hoi:{q:'Người nhóm máu A có thể nhận máu nhóm',o:['A và O','B và O','AB và A','chỉ nhóm AB'],d:0,g:'Người nhóm A có kháng thể kháng B nên không nhận máu có kháng nguyên B.'}},
+    {t:'Hệ tuần hoàn',
+     h:'<p>Gồm <b>tim</b> (4 ngăn) và <b>hệ mạch</b> (động mạch, tĩnh mạch, mao mạch).</p>'+y([['Vòng tuần hoàn phổi','tâm thất phải → phổi (nhận O2) → tâm nhĩ trái'],['Vòng tuần hoàn cơ thể','tâm thất trái → các cơ quan (trao O2) → tâm nhĩ phải']])+'<p>Bảo vệ: ăn bớt muối, bớt mỡ, tập thể dục, không hút thuốc, đo huyết áp định kì.</p>',
+     saiHay:'Cho rằng động mạch nào cũng chứa máu giàu oxygen. Động mạch phổi chứa máu nghèo oxygen.',
+     hoi:{q:'Nơi trao đổi chất giữa máu và tế bào là',o:['động mạch','tĩnh mạch','tim','mao mạch'],d:3,g:'Thành mao mạch rất mỏng.'}},
+  ],
+  nhoNhanh:[['Hồng cầu','Chở O2, CO2'],['Bạch cầu','Tạo kháng thể'],['Tiểu cầu','Đông máu'],['Nhóm O','Cho được mọi nhóm'],['Nhóm AB','Nhận được từ mọi nhóm'],['Mao mạch','Nơi trao đổi chất']],
+  dang:[
+    {t:'Thành phần máu, miễn dịch, sức khoẻ tim mạch',ids:['ma','tp','ud'],
+     nhan:'Hỏi chức năng, dấu hiệu bệnh, cách xử lí khi chảy máu.',
+     cach:['Hồng cầu chở, bạch cầu chống, tiểu cầu cầm máu.','Chảy máu động mạch: máu phun mạnh, đỏ tươi, phải ấn chặt và đưa đi cấp cứu.'],
+     vd:{de:'Người da xanh, mệt mỏi, hồng cầu thấp mắc bệnh gì?',giai:['Thiếu hồng cầu thì thiếu oxygen cho tế bào.','Bệnh thiếu máu.']},
+     sai:'Nhầm kháng nguyên với kháng thể.'},
+    {t:'Nhóm máu và truyền máu',ids:['nm','tm'],
+     nhan:'Hỏi nhóm máu theo kháng nguyên, ai truyền được cho ai.',
+     cach:['Nhìn kháng nguyên trên hồng cầu của người cho.','Nhìn kháng thể trong huyết tương của người nhận.','Không trùng cặp thì truyền được.'],
+     vd:{de:'Người nhóm B có truyền cho người nhóm A được không?',giai:['Người cho có kháng nguyên B, người nhận có kháng thể kháng B.','Không được.']},
+     sai:'Xét kháng thể của người cho.'},
+    {t:'Tính lượng máu, nhịp tim',ids:['hc','nt'],
+     nhan:'Cho cân nặng hoặc số nhịp đếm được.',
+     cach:['Lượng máu = số kg · số mL máu trên 1 kg, rồi đổi ra lít.','Nhịp mỗi phút = số nhịp đếm được · (60 : số giây).'],
+     vd:{de:'Đếm được 18 nhịp trong 15 giây. Nhịp tim là bao nhiêu?',giai:['60 : 15 = 4.','18 · 4 = 72 nhịp/phút.']},
+     sai:'Quên đổi mL ra L.'},
+  ],
+  giai:{hc:'Nhân số kg với lượng máu của 1 kg rồi đổi ra lít.',nt:'Một phút có 60 giây, tính xem gấp mấy lần khoảng thời gian đã đếm.'},
+},8);

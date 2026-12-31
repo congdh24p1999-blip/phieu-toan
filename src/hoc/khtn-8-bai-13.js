@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 13. Khối lượng riêng */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(13,{
+  moTa:'Khối lượng riêng, trọng lượng riêng, cách tính khối lượng, thể tích và nhận ra chất làm vật.',
+  mucTieu:['Nêu được khối lượng riêng là gì, viết được công thức và đơn vị.','Tính được một trong ba đại lượng khi biết hai đại lượng kia.','Dùng khối lượng riêng để so sánh, nhận ra chất.'],
+  lyThuyet:[
+    {t:'Khối lượng riêng',
+     h:'<p>Khối lượng riêng của một chất là <b>khối lượng của một đơn vị thể tích</b> chất đó:</p>'+giua('$D = [m|V]$')+'<p>Đơn vị: kg/m³, g/cm³, g/mL. Đổi đơn vị: <b>1 g/cm³ = 1 g/mL = 1 000 kg/m³</b>.</p><p>Vd: nước có $D$ = 1 000 kg/m³, nghĩa là 1 m³ nước nặng 1 000 kg.</p>',
+     hoi:{q:'Khối lượng riêng của sắt là 7,8 g/cm³. Đổi ra kg/m³ được',o:['7,8','780','7 800','78'],d:2,g:'Nhân với 1 000.'}},
+    {t:'Khối lượng riêng là đặc trưng của chất',
+     h:'<p>Cắt đôi một thanh sắt thì khối lượng và thể tích cùng giảm một nửa, còn khối lượng riêng <b>không đổi</b>. Vì vậy tính $D$ rồi tra bảng sẽ đoán được vật làm bằng chất gì.</p><p>Chất lỏng nào có khối lượng riêng nhỏ hơn thì nổi lên trên: dầu ăn nổi trên nước.</p>',
+     saiHay:'Nghĩ vật to thì khối lượng riêng lớn. Kích thước không ảnh hưởng tới khối lượng riêng.',
+     hoi:{q:'Cưa một khối gỗ thành hai phần bằng nhau. Khối lượng riêng của mỗi phần so với khối ban đầu',o:['như cũ','giảm một nửa','tăng gấp đôi','bằng 0'],d:0,g:'Vẫn là loại gỗ đó.'}},
+    {t:'Trọng lượng riêng',
+     h:'<p>Trọng lượng riêng là trọng lượng của một đơn vị thể tích: '+'$d = [P|V]$, đơn vị N/m³. Lấy $P = 10*m$ thì:</p>'+giua('$d = 10*D$')+'<p>Vd: nước có $D$ = 1 000 kg/m³ nên $d$ = 10 000 N/m³.</p>',
+     hoi:{q:'Nhôm có khối lượng riêng 2 700 kg/m³. Trọng lượng riêng của nhôm là',o:['270 N/m³','2 700 N/m³','270 000 N/m³','27 000 N/m³'],d:3,g:'Nhân với 10.'}},
+  ],
+  nhoNhanh:[['Khối lượng riêng','$D = [m|V]$'],['Tìm khối lượng','$m = D*V$'],['Tìm thể tích','$V = [m|D]$'],['Trọng lượng riêng','$d = 10*D$'],['1 g/cm³','1 000 kg/m³'],['1 L','0,001 m³ = 1 000 cm³']],
+  dang:[
+    {t:'Hiểu khối lượng riêng, so sánh các chất',ids:['klr','tlr','ct','dv','y','cat','nd','noi','tyso','chat','ss','ssV','d1','d2','d3'],
+     nhan:'Hỏi ý nghĩa, đơn vị, chất làm vật, so sánh khối lượng hoặc thể tích.',
+     cach:['Cùng thể tích: $D$ lớn thì nặng hơn.','Cùng khối lượng: $D$ lớn thì thể tích <b>nhỏ</b> hơn.','Tìm chất: tính $D$ rồi so với bảng.'],
+     vd:{de:'Vật đặc 270 g, thể tích 100 cm³. Vật làm bằng gì?',giai:['$D$ = 270 : 100 = 2,7 g/cm³.','Đó là nhôm.']},
+     sai:'Đảo ngược phép chia thành $[V|m]$.'},
+    {t:'Tính khối lượng riêng, khối lượng, thể tích',ids:['D','m','V','lit','hop','doi','P','be'],
+     nhan:'Cho hai trong ba đại lượng, hoặc cho kích thước hình hộp.',
+     cach:['Tính thể tích nếu đề cho kích thước.','Thống nhất đơn vị: g đi với cm³, kg đi với m³.','Thay vào công thức.'],
+     vd:{de:'Khối đá 20 cm × 10 cm × 5 cm, $D$ = 2,6 g/cm³. Tính khối lượng.',giai:['$V$ = 1 000 cm³.','$m$ = 2,6 · 1 000 = 2 600 g = 2,6 kg.']},
+     sai:'Lấy kg chia cho cm³ mà vẫn ghi đơn vị kg/m³.'},
+    {t:'Vật rỗng, hỗn hợp',ids:['rong','hon'],
+     nhan:'Có từ “rỗng”, “trộn”, “hỗn hợp”.',
+     cach:['Vật rỗng: thể tích phần rỗng = thể tích ngoài − thể tích chất.','Hỗn hợp: $D$ = tổng khối lượng : tổng thể tích.'],
+     vd:{de:'Quả cầu nhôm ($D$ = 2,7 g/cm³) nặng 270 g, thể tích ngoài 120 cm³. Phần rỗng bao nhiêu?',giai:['Thể tích nhôm: 270 : 2,7 = 100 cm³.','Phần rỗng: 120 − 100 = 20 cm³.']},
+     sai:'Lấy trung bình cộng hai khối lượng riêng khi trộn hai thể tích khác nhau.'},
+  ],
+  giai:{D:'Dùng công thức $D = [m|V]$.',m:'Từ công thức suy ra $m = D*V$.',V:'Từ công thức suy ra $V = [m|D]$.',lit:'Đổi lít ra m³ trước.',hop:'Tính thể tích hình hộp trước.',doi:'1 g/cm³ bằng 1 000 kg/m³.',P:'Tính khối lượng rồi nhân 10.',be:'Tính thể tích nước trong bể trước.',rong:'Tính thể tích phần kim loại trước.',hon:'Cộng khối lượng, cộng thể tích rồi chia.'},
+},8);

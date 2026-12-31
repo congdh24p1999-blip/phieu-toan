@@ -1,0 +1,14 @@
+/* Thang pH và chất chỉ thị: pH của mẫu lấy giá trị thường gặp */
+moPhong({a:3,x:0,dap:[[0,0],[7,1],[4,2]],oa:v=>['nước chanh','giấm ăn','nước cam','cà phê','nước cất','nước biển','nước xà phòng','nước vôi trong'][v],ox:v=>['quỳ tím','phenolphthalein','giấy pH'][v],
+  ve(k,c){const P=[2.4,2.9,3.7,5,7,8.1,9.5,12][k],T=['Nước chanh','Giấm ăn','Nước cam','Cà phê','Nước cất','Nước biển','Nước xà phòng','Nước vôi trong'][k],
+      M=['#c62828','#d84315','#ef6c00','#f59b00','#fbc02d','#dce04a','#9ccc65','#4caf50','#26a69a','#1e88b5','#1e5fb5','#3949ab','#5e35b1','#6a1b9a','#4a148c'],mp=M[Math.round(P)],
+      mt=P<7?'acid':P>7?'base':'trung tính',mau=c===2?mp:c?(P>=8.3?'#e85a9b':'#ffffff'):(P<5?'#d9534f':P>8?'#4a6fd0':'#a58ac2'),ten=c===2?`màu ứng với pH ≈ ${Math.round(P)}`:c?(P>=8.3?'chuyển hồng':'không màu'):(P<5?'chuyển đỏ':P>8?'chuyển xanh':'gần như không đổi màu'),X=v=>18+v*21;
+    let s='';M.forEach((m,i)=>{s+=`<rect x="${X(i)}" y="292" width="21" height="26" fill="${m}"/><text x="${X(i)+10.5}" y="338" text-anchor="middle"${i===7?' style="font-weight:700;fill:var(--ink)"':''}>${i}</text>`});
+    const px=X(P)+10.5;
+    s+=`<path d="M${px.toFixed(1)} 288l-8 -14h16z" fill="var(--pen)"/>`+lC(Math.min(300,Math.max(50,px)),266,'pH = '+simSo(P),'pen')+`<text x="18" y="360">acid</text><text x="175" y="360" text-anchor="middle">trung tính</text><text x="332" y="360" text-anchor="end">base</text>`;
+    s+=`<path d="M60 110H190V222Q190 236 176 236H74Q60 236 60 222Z" fill="${c===1?mau:'var(--accent-soft)'}" ${c===1&&P<8.3?'style="fill:var(--accent-soft)"':''}/><path class="t" style="stroke-width:3" d="M58 70V222Q58 238 74 238H176Q192 238 192 222V70"/>`;
+    if(c!==1)s+=`<rect x="112" y="40" width="26" height="150" fill="${c?'#f6c945':'#a58ac2'}" stroke="var(--ink)"/><rect x="112" y="110" width="26" height="80" fill="${mau}" stroke="var(--ink)"/>`;
+    else s+=`<path d="M118 20h14v34l-4 16h-6l-4 -16z" style="fill:var(--surface);stroke:var(--ink)"/><circle cx="125" cy="88" r="4" style="fill:var(--surface);stroke:var(--ink)"/>`;
+    return{svg:s+lC(270,120,T,'ink')+lC(270,150,['Quỳ tím','Phenolphthalein','Giấy pH'][c],'muted')+lC(270,176,ten.length>16?ten.replace(/ (?=pH|không)/,'§').split('§')[0]:ten,'accent')+(ten.length>16?lC(270,198,ten.replace(/ (?=pH|không)/,'§').split('§')[1]||'','accent'):'')+lD(392,`Môi trường ${mt}`,P<7?'pen':P>7?'ok':'ink',17),
+      chu:P===7?'Nước cất trung tính, không làm đổi màu quỳ tím và phenolphthalein.':c===1&&P<8.3?'Phenolphthalein chỉ chuyển hồng khi dung dịch có tính base đủ rõ. Không màu thì <b>chưa kết luận</b> được là acid.':P<7?'pH càng nhỏ, tính acid càng <b>mạnh</b>.':'pH càng lớn, tính base càng <b>mạnh</b>.'}},
+  tt:[['Tìm chất lỏng có tính acid mạnh nhất.',k=>k===0],['Làm phenolphthalein chuyển hồng.',(k,c)=>c===1&&k>5],['Tìm chất lỏng trung tính.',k=>k===4]]});

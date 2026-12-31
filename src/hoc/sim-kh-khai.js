@@ -9,4 +9,9 @@ module.exports={
   'kh-ntss':['Điện trở R₁ = 12 Ω và R₂ nối vào nguồn 12 V. Đổi cách mắc và đổi R₂, so sánh dòng điện, hiệu điện thế.','Mạch hai điện trở nối tiếp hoặc song song và các cột cường độ dòng điện','Cách mắc','0,1,1','Điện trở R₂','4,36,2',L,'simX'],
   'kh-camung':['Nam châm đi từ trái sang phải xuyên qua vòng dây kín. Xem kim điện kế và số đường sức từ qua vòng dây. Số đo chỉ có tính minh hoạ.','Nam châm, vòng dây nối điện kế và đồ thị số đường sức từ theo vị trí','Tốc độ nam châm','0,20,5','Vị trí nam châm','-15,15,1',L,'simX'],
   'kh-dayhd':['Chọn kim loại và dung dịch. Xem có phản ứng không rồi so vị trí của chúng trong dãy hoạt động hoá học.','Thanh kim loại nhúng trong cốc và dãy hoạt động hoá học','Kim loại','0,6,1','Nhúng vào','0,4,1',L],
+  /* Khoa học tự nhiên 8 */
+  'kh-nongdo':['Hoà tan muối ăn vào nước ở 25 °C. Độ tan của muối ăn là 36 g trong 100 g nước.','Cốc nước muối và thanh nồng độ phần trăm','Khối lượng muối','0,60,5','Khối lượng nước','50,200,5',L],
+  'kh-ph':['Chọn một chất lỏng quen thuộc rồi thử bằng chất chỉ thị. So màu với thang pH. Độ pH là giá trị thường gặp.','Cốc chất lỏng, chất chỉ thị và thang pH','Chất lỏng','0,7,1','Thử bằng','0,2,1',L],
+  'kh-noichim':['Thả vật đặc có thể tích 500 cm³ vào chất lỏng. Đổi khối lượng riêng của vật và đổi chất lỏng, so lực đẩy với trọng lượng.','Vật trong chất lỏng cùng trọng lực và lực đẩy Archimedes','Khối lượng riêng của vật','200,1500,100','Chất lỏng','0,3,1',L],
+  'kh-nonhiet':['Mỗi chất đều có 1 000 cm³ lúc đầu. Đun nóng rồi so phần thể tích tăng thêm. Coi độ tăng thể tích tỉ lệ với độ tăng nhiệt độ.','Cột so sánh độ nở vì nhiệt của sáu chất','Chất','0,5,1','Nhiệt độ tăng thêm','0,50,5',L,'simX'],
 };

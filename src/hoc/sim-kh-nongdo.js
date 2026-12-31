@@ -1,0 +1,10 @@
+/* Hoà tan muối ăn ở 25 °C: độ tan 36 g/100 g nước */
+moPhong({a:20,x:100,dap:[[20,80],[45,125],[60,50]],oa:v=>v+' g',ox:v=>v+' g',
+  ve(m,w){const max=.36*w,tan=Math.min(m,max),du=m-tan,C=tan/(tan+w)*100,H=w*.8,Y=250-H,s1=v=>(xx(v,1)==='='?'':'≈ ')+simSo(v,1);let hat='';
+    for(let i=0;i<Math.round(tan*1.5);i++)hat+=`<circle cx="${50+(i*53)%146}" cy="${(Y+10+(i*37)%Math.max(8,H-24)).toFixed(1)}" r="2.6" fill="var(--accent)"/>`;
+    return{svg:`<rect x="42" y="${Y}" width="162" height="${H}" style="fill:var(--accent-soft)"/>${hat}`+(du>0?`<path d="M${123-30-du*.9} 250L123 ${(250-8-du*.7).toFixed(1)}L${123+30+du*.9} 250Z" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>`:'')+`<path class="t" style="stroke-width:3" d="M40 70V252H206V70"/>`
+        +lC(278,96,'Đã tan','muted')+lC(278,120,s1(tan)+' g','accent')+lC(278,160,'Chưa tan','muted')+lC(278,184,s1(du)+' g',du>0?'pen':'muted')+lC(278,224,'Tan tối đa','muted')+lC(278,248,s1(max)+' g','ink')
+        +lD(292,`Dung dịch: ${simSo(tan,1)} + ${w} = ${simSo(tan+w,1)} g`,'ink',15)+lD(324,`C% = ${simSo(tan,1)} : ${simSo(tan+w,1)} · 100% ${xx(C,1)} ${simSo(C)}%`,'accent',15)+lD(360,du>0?'Dung dịch bão hoà, còn muối dưới đáy':gan(m,max)?'Dung dịch vừa bão hoà':'Dung dịch chưa bão hoà',du>0||gan(m,max)?'pen':'ok',16)
+        +`<rect x="14" y="380" width="322" height="14" rx="7" style="fill:var(--line)"/><rect x="14" y="380" width="${(C/30*322).toFixed(1)}" height="14" rx="7" style="fill:var(--accent)"/><text x="14" y="414">0%</text><text x="336" y="414" text-anchor="end">30%</text>`,
+      chu:du>0?'Nước đã hoà tan hết mức. Cho thêm muối thì nồng độ <b>không tăng</b> nữa, muối chỉ lắng xuống đáy.':'Thêm muối thì nồng độ tăng. Thêm nước thì nồng độ giảm, lượng muối đã tan <b>không đổi</b>.'}},
+  tt:[['Pha dung dịch muối ăn đúng 20%.',(m,w)=>m>0&&m<=.36*w&&gan(m/(m+w),.2)],['Pha dung dịch vừa đủ bão hoà, không còn muối dưới đáy.',(m,w)=>m>0&&gan(m,.36*w)],['Làm cho muối còn lại dưới đáy trên 40 g.',(m,w)=>m-.36*w>40]]});

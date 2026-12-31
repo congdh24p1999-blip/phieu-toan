@@ -1,0 +1,37 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 3. Mol và tỉ khối chất khí */
+const {bai,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(3,{
+  moTa:'Mol, khối lượng mol, thể tích mol của chất khí, tỉ khối và các phép đổi giữa chúng.',
+  mucTieu:['Nêu được mol và khối lượng mol.','Đổi qua lại giữa số mol, khối lượng, thể tích khí, số hạt.','Tính được tỉ khối và dùng tỉ khối để so sánh nặng nhẹ.'],
+  lyThuyet:[
+    {t:'Mol và khối lượng mol',
+     h:'<p><b>1 mol</b> chất chứa 6,022·10^23 hạt (nguyên tử hoặc phân tử). <b>Khối lượng mol M</b> là khối lượng của 1 mol, tính bằng g/mol, có số trị bằng khối lượng phân tử tính theo amu.</p>'+giua('n = m : M')+'<p>Vd: 1 mol H2O nặng 18 g; 9 g H2O là 0,5 mol.</p>',
+     hoi:{q:'8 g CuO (M = 80 g/mol) có số mol là',o:['640 mol','10 mol','0,1 mol','0,8 mol'],d:2,g:'n = 8 : 80 = 0,1 mol.'}},
+    {t:'Thể tích mol của chất khí',
+     h:'<p>Ở cùng nhiệt độ và áp suất, các khí có số mol bằng nhau thì thể tích bằng nhau. Ở <b>điều kiện chuẩn</b> (25 °C, 1 bar), 1 mol khí bất kì chiếm <b>24,79 L</b>.</p>'+giua('V = 24,79 · n'),
+     saiHay:'Dùng 24,79 L cho chất rắn, chất lỏng. Con số này chỉ dùng cho chất khí ở điều kiện chuẩn.',
+     hoi:{q:'0,2 mol khí oxygen ở điều kiện chuẩn chiếm',o:['4,958 L','6,4 L','24,79 L','0,2 L'],d:0,g:'V = 24,79 · 0,2 = 4,958 L.'}},
+    {t:'Tỉ khối chất khí',
+     h:'<p>Tỉ khối cho biết khí này nặng hơn hay nhẹ hơn khí kia bao nhiêu lần:</p>'+giua('d<sub>A/B</sub> = M<sub>A</sub> : M<sub>B</sub>')+'<p>So với không khí thì chia cho 29. Khí nhẹ hơn không khí: H2, CH4, NH3, N2. Khí nặng hơn: O2, CO2, Cl2, SO2. Khí CO2 thường tích tụ ở đáy giếng, đáy hang.</p>',
+     hoi:{q:'Khí nào nhẹ hơn không khí?',o:['CO2','O2','SO2','CH4'],d:3,g:'M của methane là 16, nhỏ hơn 29.'}},
+  ],
+  nhoNhanh:[['1 mol','6,022·10^23 hạt'],['Khối lượng','m = n · M'],['Thể tích khí (đkc)','V = 24,79 · n'],['Tỉ khối của A với B','M<sub>A</sub> : M<sub>B</sub>'],['So với không khí','M : 29'],['Điều kiện chuẩn','25 °C và 1 bar']],
+  dang:[
+    {t:'Khái niệm, so sánh nặng nhẹ',ids:['mol','nang','kn','vd','m1','nhieu','nh','sh','dem','nuoc','khi','cb'],
+     nhan:'Hỏi ý nghĩa mol, khối lượng mol, khí nào nặng hơn.',
+     cach:['Tính khối lượng mol của từng chất.','So với 29 để biết nặng hay nhẹ hơn không khí.','Cùng khối lượng, chất có M nhỏ thì nhiều mol, nhiều phân tử hơn.'],
+     vd:{de:'Cùng 10 g, khí O2 hay khí N2 có nhiều phân tử hơn?',giai:['M của N2 là 28, nhỏ hơn 32.','N2 có nhiều phân tử hơn.']},
+     sai:'Quên nhân chỉ số: O2 là 32 g/mol, không phải 16.'},
+    {t:'Đổi giữa số mol, khối lượng, thể tích, số hạt',ids:['n','m','tM','v','nv','vm','hat','hn','hh'],
+     nhan:'Cho một trong bốn đại lượng, hỏi đại lượng khác.',
+     cach:['Luôn đổi về <b>số mol</b> trước.','Từ số mol: nhân M ra khối lượng, nhân 24,79 ra thể tích khí, nhân 6,022·10^23 ra số hạt.'],
+     vd:{de:'Tính thể tích của 8 g khí O2 ở điều kiện chuẩn.',giai:['n = 8 : 32 = 0,25 mol.','V = 0,25 · 24,79 ≈ 6,2 L.']},
+     sai:'Lấy khối lượng nhân thẳng với 24,79.'},
+    {t:'Tỉ khối và hỗn hợp khí',ids:['tk','tkk','Mk','Mtb','hhm'],
+     nhan:'Có cụm từ “tỉ khối”, “so với khí”, hoặc hỗn hợp hai khí.',
+     cach:['Tỉ khối = M khí đang xét : M khí so sánh.','M của hỗn hợp = tổng khối lượng : tổng số mol.','Biết tỉ khối thì M = tỉ khối · M khí so sánh.'],
+     vd:{de:'Khí X có tỉ khối so với hydrogen là 22. Tính M của X.',giai:['M = 22 · 2 = 44 g/mol (có thể là CO2).']},
+     sai:'Lấy M của khí hydrogen là 1. Phân tử là H2 nên M = 2.'},
+  ],
+  giai:{nang:'So khối lượng mol của từng khí với 29. =>',n:'Tính khối lượng mol rồi chia.',m:'Tính khối lượng mol rồi nhân với số mol.',tM:'Khối lượng mol bằng khối lượng chia số mol.',v:'Nhân số mol với thể tích của 1 mol khí.',nv:'Chia thể tích cho thể tích của 1 mol khí.',vm:'Đổi thể tích ra số mol trước.',hat:'Nhân số mol với số hạt trong 1 mol.',hn:'Chia số hạt cho số hạt trong 1 mol.',tk:'Lấy hai khối lượng mol chia cho nhau.',tkk:'Lấy khối lượng mol của khí chia 29.',Mk:'Nhân tỉ khối với khối lượng mol của khí so sánh.',hh:'Cộng số mol hai khí trước.',Mtb:'Tính khối lượng của 1 mol hỗn hợp.',hhm:'Tính tổng số mol rồi lập phương trình theo khối lượng.'},
+},8);

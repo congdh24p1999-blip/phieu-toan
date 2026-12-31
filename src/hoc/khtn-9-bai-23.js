@@ -29,5 +29,5 @@ module.exports=bai(23,{
      vd:{de:'Đốt 0,1 mol propane C3H8. Tính thể tích CO2 (đkc).',giai:['n(CO2) = 3 · 0,1 = 0,3 mol.','V = 0,3 · 24,79 ≈ 7,44 L.']},
      sai:'Lấy nhiệt toả ra của 1 mol nhân thẳng với số gam.'},
   ],
-  giai:{sh:'Số nguyên tử H của alkane bằng 2 lần số C cộng 2.',v:'Đọc hệ số của khí cần tìm trong phương trình.',o2:'Chú ý hệ số đứng trước butane là 2.',q1:'Đổi khối lượng butane ra mol.',qg:'1 mol butane nặng 58 g.',gas:'Tỉ lệ thể tích khí cũng là tỉ lệ số mol.',tim:'Số nguyên tử C bằng số mol CO2 chia số mol alkane.'},
+  giai:{sh:'Số nguyên tử H của alkane bằng 2 lần số C cộng 2.',v:'Đọc hệ số của khí cần tìm trong phương trình.',o2:'Đọc hệ số của alkane và của O2 trong phương trình.',q1:'Đổi khối lượng alkane ra mol.',qg:'Chia nhiệt toả ra của 1 mol cho khối lượng 1 mol.',gas:'Tỉ lệ thể tích khí cũng là tỉ lệ số mol.',tim:'Số nguyên tử C bằng số mol CO2 chia số mol alkane.'},
 },9);

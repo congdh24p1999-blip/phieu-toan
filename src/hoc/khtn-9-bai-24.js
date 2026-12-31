@@ -28,5 +28,5 @@ module.exports=bai(24,{
      vd:{de:'Hỗn hợp 0,2 mol gồm CH4 và C2H4 phản ứng vừa đủ với 16 g Br2. Tính phần trăm thể tích C2H4.',giai:['n(Br2) = 16 : 160 = 0,1 mol nên n(C2H4) = 0,1 mol.','0,1 : 0,2 · 100% = 50%.']},
      sai:'Tính cả methane vào phản ứng với bromine.'},
   ],
-  giai:{brom:'1 mol ethylene cộng 1 mol bromine.',chay:'1 mol ethylene cần 3 mol O2, tạo 2 mol CO2.',hh:'Chỉ ethylene phản ứng với bromine.',pe:'Khối lượng polymer bằng khối lượng ethylene đã phản ứng.',n:'Mỗi mắt xích –CH2–CH2– có khối lượng 28 amu. =>',ruou:'28 phần khối lượng ethylene tạo 46 phần ethylic alcohol.'},
+  giai:{brom:'1 mol ethylene cộng 1 mol bromine.',chay:'1 mol ethylene cần 3 mol O2, tạo 2 mol CO2.',hh:'Chỉ ethylene phản ứng với bromine.',pe:'Khối lượng polymer bằng khối lượng ethylene đã phản ứng.',n:'Tính số mắt xích rồi đổi ra nghìn. =>',ruou:'28 phần khối lượng ethylene tạo 46 phần ethylic alcohol.'},
 },9);

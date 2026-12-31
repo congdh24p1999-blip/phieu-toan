@@ -1,0 +1,38 @@
+/* Bài học: Khoa học tự nhiên 8, Bài 9. Base. Thang pH */
+const {bai,y,giua}=require('./ki-hieu-khtn.js');
+module.exports=bai(9,{
+  sim:'kh-ph',
+  moTa:'Khái niệm base, kiềm, phản ứng trung hoà, thang pH và ý nghĩa của pH trong đời sống.',
+  mucTieu:['Phân biệt được base tan (kiềm) và base không tan.','Viết được phản ứng của base với acid.','Dùng được thang pH để xác định môi trường.'],
+  lyThuyet:[
+    {t:'Base là gì?',
+     h:'<p>Phân tử base có <b>nguyên tử kim loại liên kết với nhóm hydroxide (OH)</b>. Khi tan trong nước, base tạo ra ion OH–.</p>'+y([['Base tan (kiềm)','NaOH, KOH, Ba(OH)2; Ca(OH)2 ít tan'],['Base không tan','Cu(OH)2, Mg(OH)2, Fe(OH)2, Fe(OH)3']])+'<p>Tên gọi: tên kim loại (kèm hoá trị nếu có nhiều hoá trị) + hydroxide. Vd Fe(OH)3 là iron(III) hydroxide.</p>',
+     hoi:{q:'Base nào tan trong nước?',o:['KOH','Cu(OH)2','Fe(OH)3','Mg(OH)2'],d:0,g:'KOH là kiềm.'}},
+    {t:'Tính chất hoá học',
+     h:'<ul><li>Dung dịch kiềm làm <b>quỳ tím chuyển xanh</b>, làm phenolphthalein không màu chuyển <b>hồng</b>.</li><li>Tác dụng với acid tạo muối và nước, gọi là <b>phản ứng trung hoà</b>:</li></ul>'+giua('NaOH + HCl → NaCl + H2O')+giua('Mg(OH)2 + 2HCl → MgCl2 + 2H2O'),
+     hoi:{q:'Phản ứng giữa base và acid tạo thành',o:['muối và hydrogen','oxide và nước','muối và nước','chỉ có muối'],d:2,g:'H của acid kết hợp với OH của base thành nước.'}},
+    {t:'Thang pH',
+     h:y([['pH < 7','môi trường <b>acid</b>, pH càng nhỏ càng acid'],['pH = 7','trung tính, vd nước cất'],['pH > 7','môi trường <b>base</b>, pH càng lớn càng base']])+'<p>Đo nhanh bằng giấy pH, chính xác bằng máy đo pH. Máu người khoẻ mạnh có pH khoảng 7,35 – 7,45. Đất chua có pH thấp thì bón vôi để tăng pH.</p>',
+     saiHay:'Nghĩ pH lớn là acid mạnh. Thật ra ngược lại.',
+     hoi:{q:'Dung dịch có tính acid mạnh nhất là dung dịch có pH bằng',o:['7','5','12','1'],d:3,g:'pH càng nhỏ, tính acid càng mạnh.'}},
+  ],
+  nhoNhanh:[['Kiềm','Base tan: NaOH, KOH, Ba(OH)2'],['Quỳ tím gặp kiềm','Chuyển xanh'],['Phenolphthalein gặp kiềm','Chuyển hồng'],['Trung hoà','Base + acid → muối + nước'],['pH < 7; = 7; > 7','Acid; trung tính; base'],['Đất chua','Bón vôi']],
+  dang:[
+    {t:'Nhận biết base, tên gọi',ids:['ba','kiem','ten','th','nb','tnbz','hv','dem','tnth','naoh'],
+     nhan:'Hỏi base nào tan, tên gọi, sản phẩm với acid, màu chất chỉ thị.',
+     cach:['Nhớ nhóm kiềm: Na, K, Ba (Ca ít tan).','Số nhóm OH bằng hoá trị của kim loại.'],
+     vd:{de:'Gọi tên Cu(OH)2.',giai:['Copper có hai hoá trị nên phải ghi rõ: copper(II) hydroxide.']},
+     sai:'Cho rằng mọi base đều làm quỳ tím chuyển xanh. Base không tan thì không.'},
+    {t:'Thang pH',ids:['mt','phm','sxph','hinh','tt','phc'],
+     nhan:'Cho giá trị pH hoặc tên dung dịch, hỏi môi trường, sắp xếp.',
+     cach:['So với 7.','pH tăng dần: acid mạnh, acid yếu, trung tính, base.'],
+     vd:{de:'Đất có pH = 5 là chua hay kiềm? Xử lí thế nào?',giai:['5 < 7: đất chua.','Bón vôi để tăng pH.']},
+     sai:'Bón thêm phân có tính acid cho đất chua.'},
+    {t:'Tính theo phản ứng trung hoà',ids:['mm','tr','cn','voi','duAx','hhb','tinh'],
+     nhan:'Cho thể tích, nồng độ acid hoặc base.',
+     cach:['n = C<sub>M</sub> · V (lít).','NaOH với HCl theo tỉ lệ 1 : 1; Ca(OH)2 với HCl theo tỉ lệ 1 : 2; NaOH với H2SO4 theo tỉ lệ 2 : 1.','Có lượng hai chất thì xét chất hết.'],
+     vd:{de:'Trung hoà 100 mL HCl 0,2 M cần bao nhiêu mL NaOH 0,1 M?',giai:['n(HCl) = 0,02 mol = n(NaOH).','V = 0,02 : 0,1 = 0,2 L = 200 mL.']},
+     sai:'Coi H2SO4 chỉ cần 1 mol NaOH.'},
+  ],
+  giai:{kiem:'Chọn base của Na, K, Ba. =>',mt:'Chọn dung dịch base, bỏ dung dịch acid và chất trung tính. =>',hv:'Hoá trị kim loại bằng số nhóm OH.',phc:'So pH với 7: nhỏ hơn 7 là acid, lớn hơn 7 là base. =>',mm:'Số mol muối tính theo hệ số trong phương trình.',tr:'Phản ứng theo tỉ lệ 1 : 1.',cn:'Phản ứng theo tỉ lệ 1 : 1 nên hai số mol bằng nhau.',voi:'56 kg CaO cho 74 kg Ca(OH)2.',duAx:'So số mol hai chất, tính muối theo chất hết trước.',hhb:'1 mol H2SO4 cần 2 mol NaOH.'},
+},8);
