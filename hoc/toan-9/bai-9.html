@@ -644,9 +644,10 @@ function veTD(){
 /* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18; Vật lí: hoc-luyen/ly-10-bai9 */
 const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.mon==='toan'?'':HOC.mon+'-'}${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
+const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* chỉ có ở trang lớp 1, 2 (hoc/be.js) */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
-const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).catch(e=>{nap=null;throw e});
+const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
 const LOI='<p class="sai">Chưa tải được câu hỏi. Em kiểm tra mạng rồi bấm lại nhé.</p>';
 const daGap=new Set();
 function sinh(kind,id){
@@ -654,6 +655,8 @@ function sinh(kind,id){
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
   if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
+  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* lớp 1, 2: hình minh hoạ của câu */
+    const L=q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
 const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
@@ -671,18 +674,21 @@ const donVi=q=>q.unit?(/^[A-Za-zÀ-ỹ]/.test(q.unit)?' ':'')+q.unit:'';
 const ngh=h=>{let t='';return String(h).split(/(<[^>]+>)/).map(s=>{if(s[0]==='<'){t=s;return s}return t==='<i>'?s:s.replace(/(?<![\p{L}&])[xy](?!\p{L})/gu,'<i>$&</i>')}).join('')};
 function veCau(c,so){
   const q=c.q,k=c.xong,d=k?cham(c):0,tt=k?(d===1?'Đúng':d>0?`Đúng ${q.items.filter((x,i)=>c.a[i]===x.truth).length}/4 ý`:duLam(c)?'Chưa đúng':'Bỏ trống'):'';
-  let h=`<div class="so">${so}<span>${tt}</span></div><div>${q.stem}</div>`;
+  const tl=c.cua!=null,coH=q.be&&q.be.truoc,nd=DOC_?DOC_.nut('cau'):'';
+  let h=`<div class="so">${so}${nd}<span>${tt}</span></div><div class="de">${q.stem}</div>`;
+  if(coH)h+=tl&&!k&&!c.xem?'<div class="xemh"><button type="button" class="nut phu" data-xem>Xem hình gợi ý</button></div>':q.be.truoc;
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
   if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai"><b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;
 function theCau(c,so,nut){   /* thẻ câu hỏi, tự vẽ lại khi trả lời */
   c.ma='o'+(++dem);const el=document.createElement('section');el.className='cau';
   const ve=()=>{el.innerHTML=veCau(c,so);el.classList.toggle('d',c.xong&&cham(c)===1);el.classList.toggle('s',c.xong&&cham(c)<1);const i=$('input',el);if(i&&c.a!=null)i.value=c.a;if(nut){const n=nut(c,ve),g=$('.giai',el);g?g.before(n):el.append(n)}};   /* nút đứng trên lời giải để bấm tiếp không phải tìm nút */
-  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||c.xong)return;
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||c.xong||b.classList.contains('doc'))return;
+    if('xem' in b.dataset){c.xem=true;ve();return}
     const giu=s=>{ve();$(s,el)?.focus({preventScroll:true})};
     if(b.dataset.a){c.a=+b.dataset.a;giu(`[data-a="${b.dataset.a}"]`)}
     else if(b.dataset.j){c.a[+b.dataset.j]=b.dataset.v==='1';giu(`[data-j="${b.dataset.j}"][data-v="${b.dataset.v}"]`)}
@@ -691,6 +697,7 @@ function theCau(c,so,nut){   /* thẻ câu hỏi, tự vẽ lại khi trả lờ
   el.addEventListener('input',e=>{c.a=e.target.value;el.dispatchEvent(new Event('tra-loi',{bubbles:true}))});
   c.ve=ve;ve();return el;
 }
+if(DOC_)document.addEventListener('click',e=>{if(e.target.closest('.doc'))dem1('hoc-doc')},true);
 /* ---- câu hỏi nhanh trong phần lý thuyết ---- */
 $$('.hoi').forEach((h,i)=>h.addEventListener('click',e=>{const b=e.target.closest('.da button');if(!b)return;
   const j=[...b.parentNode.children].indexOf(b),D=HOC.hoi[i],kq=$('.kq',h);

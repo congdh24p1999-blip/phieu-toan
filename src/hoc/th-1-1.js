@@ -231,7 +231,7 @@ module.exports=lop(1,[
   ['Đếm ngày','n tuan con sau xqua xngay xtap','Mấy ngày nữa.',['Không đếm hôm nay, đếm từ ngày mai.'],['Hôm nay thứ Hai. 3 ngày nữa là?','Thứ Ba, thứ Tư, thứ Năm.','Thứ Năm.'],'Thứ Tư.']]},
 {n:36,m:['Thực hành xem lịch và giờ.'],
  l:[['Tờ lịch','Tờ lịch ghi thứ và ngày. Ngày mai: thêm 1.',['Hôm nay thứ Tư, ngày 11. Ngày mai là','thứ Năm, ngày 10 ¦ thứ Năm, ngày 12 ¦ thứ Ba, ngày 12',1,'Thêm một ngày.']],
- ['Tuần sau','Một tuần có 7 ngày. Thứ Hai tuần sau: thêm 7 ngày.',['Thứ Hai là ngày 2. Thứ Hai tuần sau là ngày','9 ¦ 3 ¦ 7',0,'2 + 7 = 9.'],{hinh:dh(8,0),sai:'Chỉ thêm 1 ngày.'}]],
+ ['Tuần sau','Một tuần có 7 ngày. Thứ Hai tuần sau: thêm 7 ngày.',['Thứ Hai là ngày 2. Thứ Hai tuần sau là ngày','9 ¦ 3 ¦ 7',0,'2 + 7 = 9.'],{sai:'Chỉ thêm 1 ngày.'}]],
  nho:[['Tuần sau','Thêm 7 ngày']],
  d:[['Lịch và giờ','thu gio lich tuan','Ngày nào, mấy giờ.',['Thêm 1 cho mỗi ngày, thêm 7 cho mỗi tuần.'],['Thứ Ba ngày 6. Thứ Năm cùng tuần ngày mấy?','Hơn 2 ngày: 6 + 2 = 8.','Ngày 8.'],'Ngày 7.'],
   ['Xem đồng hồ','34-*','Giờ đúng.',['Đọc kim ngắn.'],['Kim ngắn chỉ số 10, kim dài chỉ số 12.','10 giờ.'],'12 giờ.'],

@@ -5,7 +5,7 @@
 const path=require('path'),fs=require('fs');
 let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
 const [PI,PN]=(process.env.PHAN||'1/1').split('/').map(Number),phan=l=>l.filter((x,i)=>i%PN===PI-1);
-const HOC_=path.join(__dirname,'../hoc'),TRANG=phan(process.argv.length>2?process.argv.slice(2).map(f=>path.resolve(f)):fs.readdirSync(HOC_).flatMap(d=>fs.readdirSync(path.join(HOC_,d)).filter(f=>/^bai-/.test(f)).map(f=>path.join(HOC_,d,f)))),OUT=path.resolve(__dirname,'../src/out/hoc');
+const HOC_=path.join(__dirname,'../hoc'),TRANG=phan(process.argv.length>2?process.argv.slice(2).map(f=>path.resolve(f)):fs.readdirSync(HOC_).filter(d=>!/\./.test(d)).flatMap(d=>fs.readdirSync(path.join(HOC_,d)).filter(f=>/^bai-/.test(f)).map(f=>path.join(HOC_,d,f)))),OUT=path.resolve(__dirname,'../src/out/hoc');
 fs.mkdirSync(OUT,{recursive:true});
 const fails=[],fail=m=>{fails.push(m);console.log('  LỖI',m)};
 /* điền một câu trả lời bất kì */
