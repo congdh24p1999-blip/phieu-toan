@@ -31,5 +31,5 @@ module.exports=bai(11,{
      vd:{de:'Sau chạy 130, sau nghỉ 5 phút 90. Mỗi phút giảm bao nhiêu?',giai:['(130 − 90) : 5 = 8 lần/phút.']},
      sai:'Lấy nhịp lúc nghỉ ban đầu vào phép tính.'},
   ],
-  giai:{n1:'1 phút bằng 4 lần 15 giây.',n2:'Lấy nhịp ngay sau vận động trừ nhịp sau khi nghỉ, chia cho số phút nghỉ.'},
+  giai:{n1:'Xem 1 phút (60 giây) gấp mấy lần thời gian đã đếm rồi nhân.',n2:'Lấy nhịp ngay sau vận động trừ nhịp sau khi nghỉ, chia cho số phút nghỉ.'},
 },11);

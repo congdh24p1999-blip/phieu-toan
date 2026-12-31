@@ -40,5 +40,5 @@ module.exports=bai(16,{
      vd:{de:'Một tế bào ngô (2n = 20) nguyên phân 3 lần. Môi trường cung cấp bao nhiêu nhiễm sắc thể đơn?',giai:['$2^3$ = 8 tế bào con.','(8 − 1) · 20 = 140 nhiễm sắc thể đơn.']},
      sai:'Quên trừ 1.'},
   ],
-  giai:{n1:'Tính số tế bào con rồi nhân với 2n.',n2:'Số tâm động bằng số nhiễm sắc thể trong tế bào ở kì đang xét.',n3:'Mỗi lần nguyên phân, số tế bào tăng gấp đôi.',n4:'Lấy tổng nhiễm sắc thể ở các tế bào con trừ số có sẵn ban đầu.'},
+  giai:{n1:'Tính số tế bào con rồi nhân với 2n.',n2:'Số tâm động bằng số nhiễm sắc thể trong tế bào; mỗi nhiễm sắc thể kép có 2 chromatid.',n3:'Mỗi lần nguyên phân, số tế bào tăng gấp đôi.',n4:'Lấy tổng nhiễm sắc thể ở các tế bào con trừ số có sẵn ban đầu.'},
 },10);

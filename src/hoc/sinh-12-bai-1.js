@@ -42,5 +42,5 @@ module.exports=bai(1,{
      vd:{de:'Mạch 5′-ATGC-3′. Viết mạch bổ sung theo chiều 5′→3′.',giai:['Bổ sung: 3′-TACG-5′.','Đọc ngược: 5′-GCAT-3′.']},
      sai:'Giữ nguyên chiều của mạch gốc.'},
   ],
-  giai:{n1:'Tìm phần trăm G trước: %G = 50% − %A.',n2:'Cặp A–T có 2, cặp G–C có 3 liên kết hydrogen.',n3:'Số cặp nucleotide bằng chiều dài chia 0,34; tổng số nucleotide gấp đôi số cặp.',n4:'Mỗi phân tử DNA ban đầu để lại hai mạch cũ ở hai phân tử DNA con.',n5:'Số nucleotide cung cấp bằng số có trong gene nhân với số gene con trừ 1; T = A.',x1:'Thay A bằng T, G bằng C và ngược lại, viết ngược chiều.'},
+  giai:{n1:'Tìm phần trăm G trước: %G = 50% − %A.',n2:'Cặp A–T có 2, cặp G–C có 3 liên kết hydrogen.',n3:'Số cặp nucleotide bằng chiều dài chia 0,34; tổng số nucleotide gấp đôi số cặp.',n4:'Mỗi phân tử DNA ban đầu để lại hai mạch cũ ở hai phân tử DNA con.',n5:'Số nucleotide cung cấp bằng số có trong gene nhân với số gene con trừ 1; T = A.',x1:['Thay A bằng T, G bằng C và ngược lại; hai mạch có chiều ngược nhau.','**','=>']},
 },12);

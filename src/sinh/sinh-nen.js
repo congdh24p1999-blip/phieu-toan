@@ -14,6 +14,8 @@ let LY_G=6;
 const MA_MON='s',HK1_CUOI={6:30,7:33,8:37,9:41,10:15,11:13,12:18};
 const lNhom=b=>NHOM_S[LY_G].findIndex(x=>b<=x[0])+1;   /* trang Khoa học tự nhiên tính lại nhóm bài ở khtn-nen.js (khReg) */
 /* viết công thức hoá học có chỉ số dưới; F1, F2 thành F có chỉ số dưới; ^ là chỉ số trên: K^+, Ca^2+, X^A, I^{A} */
+/* số ở cuối phép tính: dấu ≈ chỉ khi có làm tròn */
+const ganS=(v,n)=>`${Math.abs(lam(v,n)-v)<1e-9?'=':'≈'} ${so(lam(v,n))}`;
 const cxS=s=>s.replace(/(?<![A-Za-z])(C6H12O6|H2O2|H2CO3|CO2|H2O|O2|N2O|N2|NH3|HNO3|H2S|SO2|CH4)\b|\b(HCO3|NO3|NH4|PO4|SO4)(?=\^)|\bF[1-4]\b/g,m=>m.replace(/(\d+)/g,'<sub>$1</sub>')).replace(/\^(?:\{([^}]*)\}|(\d?[+−-]|[A-Za-z0-9]))/g,(m,a,b)=>`<sup>${(a||b).replace('-','−')}</sup>`).replace(/->/g,'→');
 const VIET_CT=o=>{if(typeof o==='string')return o.split(/(<svg[\s\S]*?<\/svg>)/).map((p,i)=>i%2?p:cxS(p)).join('');if(Array.isArray(o))return o.map(VIET_CT);if(o&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype){for(const k in o)if(typeof o[k]!=='function'&&k!=='kind'&&k!=='unit')o[k]=VIET_CT(o[k])}return o};
 const chamS=s=>/[.?!…]$|<\/svg><\/div>$/.test(s)?s:s+'.',paS=(q,x)=>chamS(/\?$/.test(q)?hoa1(x):x);

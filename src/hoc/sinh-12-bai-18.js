@@ -37,5 +37,5 @@ module.exports=bai(18,{
      vd:{de:'0,2 AA : 0,8 Aa. Sau 2 thế hệ tự thụ, AA bằng bao nhiêu?',giai:['Aa = 0,8 : 4 = 0,2.','AA = 0,2 + (0,8 − 0,2) : 2 = 0,5.']},
      sai:'Cộng cả phần giảm vào một bên.'},
   ],
-  giai:{n1:'Allele cần tính có cả trong thể đồng hợp và một nửa ở thể dị hợp.',n2:'Dùng $p + q = 1$ và $2pq$.',n3:'Tỉ lệ người bệnh là $q^2$; lấy căn bậc hai để có q.',n4:'Tính phần dị hợp giảm đi, chia đôi cho hai kiểu gene đồng hợp.',n5:'Chỉ tính tần số allele trong nhóm sinh sản được.'},
+  giai:{n1:'Allele cần tính có cả trong thể đồng hợp và một nửa ở thể dị hợp.',n2:'Ở trạng thái cân bằng: AA chiếm $p^2$, Aa chiếm $2pq$, aa chiếm $q^2$, với $p + q = 1$.',n3:'Tỉ lệ người bệnh là $q^2$; lấy căn bậc hai để có q.',n4:'Tính phần dị hợp giảm đi, chia đôi cho hai kiểu gene đồng hợp.',n5:'Chỉ tính tần số allele trong nhóm sinh sản được.'},
 },12);

@@ -31,5 +31,5 @@ module.exports=bai(21,{
      vd:{de:'Pha 200 mL dung dịch 50 ppm cần bao nhiêu mg?',giai:['200 mL = 0,2 lít.','50 · 0,2 = 10 mg.']},
      sai:'Nhân 50 với 200.'},
   ],
-  giai:{n1:'Mỗi năm cây tạo một vòng gỗ.',n2:'Đổi mL ra lít rồi nhân với số mg trong 1 lít.'},
+  giai:{n1:'Tuổi cây tính theo số vòng gỗ ở mặt cắt sát gốc.',n2:'Đổi mL ra lít rồi nhân với số mg trong 1 lít.'},
 },11);

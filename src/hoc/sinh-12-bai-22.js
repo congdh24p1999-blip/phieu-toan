@@ -31,5 +31,5 @@ module.exports=bai(22,{
      vd:{de:'Mẫu còn 12,5% 14C. Đã qua mấy chu kì?',giai:['12,5% = (1/2)^3.','3 chu kì, khoảng 17 190 năm.']},
      sai:'Tính 100 : 12,5 = 8 chu kì.'},
   ],
-  giai:{n1:'Mỗi chu kì bán rã lượng 14C giảm một nửa.'},
+  giai:{n1:'Mỗi chu kì bán rã lượng carbon phóng xạ giảm một nửa.'},
 },12);

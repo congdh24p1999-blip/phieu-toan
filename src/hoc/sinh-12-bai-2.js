@@ -40,5 +40,5 @@ module.exports=bai(2,{
      vd:{de:'A : U = 1 : 1. Tính tỉ lệ codon có 2A và 1U.',giai:['Mỗi nucleotide có tỉ lệ 1/2; có 3 cách đặt U.','3 · 1/2 · 1/2 · 1/2 = 3/8.']},
      sai:'Quên nhân số cách sắp xếp.'},
   ],
-  giai:{n1:'Trừ codon kết thúc và amino acid mở đầu.',n2:'Mỗi vị trí của codon có thể là một trong các loại nucleotide đã cho.',n3:'Codon kết thúc không mã hoá amino acid; mỗi ribosome tạo một chuỗi.',n4:'Nhân tỉ lệ của ba nucleotide rồi nhân với số cách sắp xếp.',x1:'Mạch khuôn 3′→5′ cho mRNA 5′→3′; A khuôn khớp với U.'},
+  giai:{n1:'Trừ codon kết thúc và amino acid mở đầu.',n2:'Mỗi vị trí của codon có thể là một trong các loại nucleotide đã cho.',n3:'Codon kết thúc không mã hoá amino acid; mỗi ribosome tạo một chuỗi.',n4:'Nhân tỉ lệ của ba nucleotide rồi nhân với số cách sắp xếp.',x1:['Đọc mạch khuôn theo chiều 3′ → 5′, viết mRNA theo chiều 5′ → 3′.','**','=>']},
 },12);

@@ -35,5 +35,5 @@ module.exports=bai(17,{
      vd:{de:'Có 8 hợp tử, hiệu suất thụ tinh của tinh trùng 10%. Tìm số tế bào sinh tinh.',giai:['Số tinh trùng: 8 : 10% = 80.','Số tế bào sinh tinh: 80 : 4 = 20.']},
      sai:'Lấy số hợp tử nhân với hiệu suất.'},
   ],
-  giai:{n1:'Ở kì sau II, các chromatid của n nhiễm sắc thể kép tách nhau.',n2:'Nhớ tỉ lệ: 1 tế bào sinh tinh cho 4 tinh trùng, 1 tế bào sinh trứng cho 1 trứng và 3 thể cực.',n3:'Tìm số tinh trùng trước, rồi chia 4.'},
+  giai:{n1:'Xem kì đó thuộc giảm phân I hay II: sau giảm phân I, mỗi tế bào chỉ còn n nhiễm sắc thể kép.',n2:'Nhớ tỉ lệ: 1 tế bào sinh tinh cho 4 tinh trùng, 1 tế bào sinh trứng cho 1 trứng và 3 thể cực.',n3:'Tìm số tinh trùng trước, rồi chia 4.'},
 },10);
