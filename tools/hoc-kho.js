@@ -50,7 +50,8 @@ const LOAI=['nlc','ds','tln'];
 /* bài học lớp 1 – 5 (ki-hieu-th.js): mã dạng viết tắt, lời giải mặc định là lời giải của ngân hàng tách từng bước, câu nào chưa ghi đáp số thì thêm */
 function chuanTH(B){
   const {T}=kho('toan'),co=id=>LOAI.some(k=>T[k][id]),P=`th${B.lop}-`;
-  const mo=s=>{const id=[P+B.bai+'-'+s,P+B.bai+s,P+s].find(x=>co(x)||co(x+'t'));if(!id)throw new Error(`Toán ${B.lop} Bài ${B.bai}: không có dạng ${s}`);return [id,id+'t'].filter(co)};
+  const mo=s=>{const N=(s.match(/^(\d+)-\*$/)||[])[1];if(N)return[...new Set(LOAI.flatMap(k=>Object.keys(T[k]).filter(x=>new RegExp(`^${P}${N}(?!\\d)`).test(x)&&!T[k][x].ext&&(T[k][x].les||[]).includes(B.bai))))];   /* '10-*': mọi dạng của Bài 10 dùng được ở bài này */
+    const id=[P+B.bai+'-'+s,P+B.bai+s,P+s].find(x=>co(x)||co(x+'t'));if(!id)throw new Error(`Toán ${B.lop} Bài ${B.bai}: không có dạng ${s}`);return [id,id+'t'].filter(co)};
   B.dang.forEach(d=>{d.ids=[...new Set(d.ids.flatMap(mo))]});B.bo=B.bo.flatMap(mo);
   const G={};for(const id of B.dang.flatMap(d=>d.ids))if(!T.ds[id])G[id]=['#','=>?'];
   for(const s in B.goiY)for(const id of mo(s))G[id]=[B.goiY[s],...G[id]];B.giai=G;
