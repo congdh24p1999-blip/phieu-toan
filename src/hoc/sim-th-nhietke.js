@@ -1,0 +1,5 @@
+/* Nhiệt kế buổi sáng, buổi trưa */
+moPhong({a:20,x:28,dap:[[15,28],[24,30],[37,37]],oa:v=>v+' °C',ox:v=>v+' °C',
+  ve(a,b){const Y=v=>290-v*5,V=(x,v,m,t)=>{let s=`<rect x="${x-9}" y="72" width="18" height="226" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${x}" cy="306" r="17" fill="var(--${m})"/>`+`<rect x="${x-4}" y="${Y(v)}" width="8" height="${306-Y(v)}" fill="var(--${m})"/>`;for(let k=0;k<=40;k+=2)s+=tL(x+10,Y(k),x+(k%10?16:22),Y(k),'t')+(k%10?'':tT(x+36,Y(k)+5,k,''));return s+tT(x,345,t)+tT(x-42,Y(v)+5,v+' °C')};
+    return{svg:V(85,a,'accent','Buổi sáng')+V(255,b,'pen','Buổi trưa')+tT(175,40,'Nhiệt độ (°C)',''),chu:`Buổi sáng ${a} °C, buổi trưa ${b} °C.<br>${b>a?`Buổi trưa nóng hơn buổi sáng: ${b} − ${a} = <b>${b-a} °C</b>.`:b<a?`Buổi trưa lạnh hơn buổi sáng: ${a} − ${b} = <b>${a-b} °C</b>.`:'Nhiệt độ hai buổi bằng nhau.'}`}},
+  tt:[['Buổi sáng 15 °C.',a=>a===15],['Từ sáng đến trưa nhiệt độ tăng 6 °C.',(a,b)=>b-a===6],['Buổi trưa 37 °C, bằng nhiệt độ cơ thể người khoẻ mạnh.',(a,b)=>b===37]]});
