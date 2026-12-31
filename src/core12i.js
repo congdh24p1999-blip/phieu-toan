@@ -44,7 +44,7 @@ TLNT('tn-t-profit',101,'VD',r=>{
 TLNT('tn-t-bowl',102,'VD',r=>{
   for(;;){const k=r.int(2,8),h=r.int(5,12),half=r.chance(.4),hh=half?h/2:h,V=Math.PI*k*hh*hh/2,ans=Math.round(V);if(ans>=10000||Math.abs(V-Math.round(V))>.45)continue;
     return{kind:'tln',stem:`Mặt trong của một chiếc bát là mặt tròn xoay tạo thành khi quay phần parabol ${I('y')} = ${fr(`${I('x')}${sup(2)}`,k)} (0 ≤ ${I('y')} ≤ ${h}) quanh trục ${I('Oy')} (đơn vị: cm). Người ta đổ nước vào bát đến độ cao ${fmt(hh)} cm tính từ đáy. Tính thể tích nước trong bát (đơn vị: cm³, làm tròn kết quả đến hàng đơn vị).`,ans,unit:'cm³',
-      sol:`x² = ${k}y nên V = π∫₀^${fmt(hh)} ${k}y dy = ${fr(`${k}π`,2)}·${fmt(hh)}² ≈ ${ans} (cm³).`,chk:()=>true}}
+      sol:`x² = ${k}y nên V = π∫₀${sup(fmt(hh))} ${k}y dy = ${fr(`${k}π`,2)}·${fmt(hh)}² ≈ ${ans} (cm³).`,chk:()=>true}}
 });
 /* Phần III – khoảng cách giữa hai đường thẳng chéo nhau trong căn phòng hình hộp chữ nhật */
 TLNT('tn-t-room',104,'VD',r=>{
@@ -91,7 +91,7 @@ DST('tn-ds-flight',103,'VD',r=>{
     {t:`${I(['a','b','c'][xi])} = cos 60°.`,f:`${I(['a','b','c'][xi])} = cos 45°.`,why:`Toạ độ của vectơ đơn vị bằng côsin các góc tạo với ba trục.`},
     {t:`Đường thẳng ${I('AB')} có phương trình ${lineT}.`,f:`Đường thẳng ${I('AB')} có phương trình ${lineF}.`,why:`${vc(I('u'))} = (${perm.map(a=>a===60?fr(1,2):fr(rt(2),2)).join('; ')}) cùng phương với (${dirH.join('; ')}).`},
     {t:`β = ${beta}.`,f:`β = ${beta+1}.`,why:`∫₀² (βt + ${v0}) dt = 2β + ${2*v0} = ${D2} ⇒ β = ${beta}.`},
-    {t:`Sau ${T} giây vật đến điểm ${I('B')} có ${coordN}${sub('B')} > ${thr}.`.replace(`${coordN}${sub('B')}`,`${I(coordN)}${sub('B')}`),f:`Sau ${T} giây vật đến điểm ${I('B')} có ${I(coordN)}${sub('B')} ≤ ${thr}.`,why:`Quãng đường ${T} giây: ∫₀^${T} (${beta}t + ${v0}) dt = ${fmt(s)} m; ${coordN}${sub('B')} = ${A[xi]} + ${fmt(s)}·${fr(1,2)} = ${fmt(xB)}.`}],chk:()=>xB>thr&&comp.filter(Boolean).length===2});
+    {t:`Sau ${T} giây vật đến điểm ${I('B')} có ${coordN}${sub('B')} > ${thr}.`.replace(`${coordN}${sub('B')}`,`${I(coordN)}${sub('B')}`),f:`Sau ${T} giây vật đến điểm ${I('B')} có ${I(coordN)}${sub('B')} ≤ ${thr}.`,why:`Quãng đường ${T} giây: ∫₀${sup(T)} (${beta}t + ${v0}) dt = ${fmt(s)} m; ${coordN}${sub('B')} = ${A[xi]} + ${fmt(s)}·${fr(1,2)} = ${fmt(xB)}.`}],chk:()=>xB>thr&&comp.filter(Boolean).length===2});
 });
 /* Phần III – mật thư: ba bộ số theo thứ tự lập thành cấp số cộng */
 TLNT('tn-t-cipher',106,'VD',r=>{

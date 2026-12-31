@@ -230,7 +230,12 @@ body[data-view=quiz] .qzfoot{display:block}
 .sheet i{font-style:italic}
 .sheet sup{font-size:.7em;line-height:0}
 .sheet sub{font-size:.7em;line-height:0}
-.rt{white-space:nowrap}.rt>.ov{border-top:1px solid currentColor;padding:0 1px;margin-left:1px}
+/* dấu căn: vẽ một nét liền, móc và gạch ngang dính nhau, tự cao theo biểu thức (phân số, luỹ thừa). Chữ √ vẫn nằm trong trang (chép, đọc máy, xuất Word) nhưng để trong suốt.
+   Vẽ bằng viền chứ không bằng nền, vì trình duyệt bỏ nền khi in. */
+.rt{white-space:nowrap;-webkit-text-fill-color:transparent}
+.rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
+.rt>.ov::before{content:"";position:absolute;box-sizing:border-box;width:0;left:-.6em;top:calc(-1*max(1px,.065em));bottom:.04em;border-left:.8em solid currentColor;clip-path:polygon(0 65%,19% 53%,40% 82%,70% 0,100% 0,100% .06em,77% .06em,43% 100%,35% 100%,13% 61%,2.5% 68%)}
+.cb{margin-left:.08em}.cb>sup{position:relative;z-index:1;font-size:.55em;line-height:0;vertical-align:.62em;margin-right:-.5em}
 .lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
 .lm>small{font-size:.68em;margin-top:1px}
 .cs{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
@@ -294,7 +299,7 @@ body[data-view=quiz] .qzfoot{display:block}
 .hw.hn{--hr:9deg}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px;font-size:.95em}
 .fr.ng{margin-left:.25em}
-.ol{text-decoration:overline}
+.ol{display:inline-block;line-height:1;border-top:max(1px,.065em) solid currentColor}
 .ig{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin:0 1px}
 .ig>.is{font-size:2.1em;line-height:.9;font-style:normal;font-weight:300;display:inline-block;margin-right:1px}
 .ig>.ib{display:inline-flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-height:3em;font-size:.7em;line-height:1;margin:0 3px 0 1px;padding:0 0 1px}

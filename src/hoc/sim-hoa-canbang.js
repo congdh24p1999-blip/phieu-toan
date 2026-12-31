@@ -3,7 +3,7 @@
 moPhong({a:450,x:100,dap:[[450,300],[350,200],[550,50]],oa:v=>v+' °C',ox:v=>v+' bar',
   ve(t,p){const x=tl(t,p),pt=Math.round(100*x),B=230,W=60,s0=1-p/1000;let s='';
     /* bình có pit-tông hạ xuống khi tăng áp suất */
-    const y0=40+p*.28;s+=`<path class="t" d="M24 30V${B}H190V30"/><rect x="26" y="${(y0-12).toFixed(1)}" width="162" height="12" fill="var(--muted)"/>`+lM(107,y0-46,107,y0-16,'t','pen');
+    const y0=40+p*.28;s+=`<path class="t" d="M24 30V${B}H190V30"/><rect x="26" y="${(y0-12).toFixed(1)}" width="162" height="12" fill="var(--muted)"/>`+lM(107,Math.max(3,y0-46),y0-14-Math.max(3,y0-46),-90,'pen');
     const N=40,a=Math.round(N*x);for(let i=0;i<N;i++){const X=40+(i*.618034%1)*134,Y=y0+12+(i*.414214%1)*(B-y0-24),v=(i*7)%N<a,h=!v&&i%4!==0;s+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${v?7:h?4:6}" fill="var(--${v?'accent':h?'line':'muted'})"/>`}
     s+=`<rect x="230" y="30" width="${W}" height="200" fill="var(--line)"/><rect x="230" y="${(230-200*x).toFixed(1)}" width="${W}" height="${(200*x).toFixed(1)}" fill="var(--accent)"/><text class="n" x="${230+W/2}" y="${Math.min(222,230-200*x-6).toFixed(1)}" text-anchor="middle">${pt}%</text>`+lC(230+W/2,248,'NH₃','accent');
     s+=`<circle cx="30" cy="272" r="7" fill="var(--accent)"/><text x="43" y="277">NH₃</text><circle cx="100" cy="272" r="6" fill="var(--muted)"/><text x="112" y="277">N₂</text><circle cx="160" cy="272" r="4" fill="var(--line)"/><text x="170" y="277">H₂</text>`;

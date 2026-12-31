@@ -197,5 +197,7 @@ Môn Vật lí, Hoá học, Sinh học: khai báo `LY`, `HOA`, `SINH` cùng file
 - **`'=>'` trong `giai`:** bước cuối ghi lại phương án đúng, dùng khi `sol` mới nêu quy tắc.
 - **`bo`:** mã dạng của ngân hàng cố ý không đưa vào bài (ví dụ cần kiến thức của bài sau); không khai thì công cụ báo còn thiếu.
 - **`thi`:** số đề vào 10 có gặp dạng đó, đếm trên các đề ghi ở `THI` (`ghep-hoc.js`). Chưa đếm thì bỏ trống, không đoán. Đang tắt hiện (`HIEN_THI=false`) cho tới khi so được với đề gốc của Sở.
+- **Dấu căn:** cứ gõ `√(x + 1)`, `√12`, `√x`, `∛V`; `prettyMath` gọi `veCan` (`ui.js`) đổi thành `<span class="rt">√<span class="ov">…</span></span>`, căn bậc ba nằm trong `<span class="cb"><sup>3</sup>…</span>`. Nét căn vẽ bằng viền trong `head.html` để liền nét ở mọi cỡ màn hình và khi in; đừng vẽ thêm bằng `text-decoration`. Phần tĩnh của trang bài học được đổi lúc dựng (`canTrang` trong `tools/ghep-hoc.js`).
+- **Kí hiệu thô:** `kiem-tra-mau.js` báo lỗi khi câu sinh ra còn `$`, `^`, `_2`, `[a|b]`, `√{` chưa đổi.
 - **Bảng trong câu (`.dt`):** trên điện thoại, bảng có tiêu đề từ 5 cột tự xoay dọc (`hoc.css`). `thu-hoc.js` sinh 25 câu mỗi dạng ở khổ điện thoại, câu nào rộng hơn khung thì báo mã dạng.
 - **Kiểm tra:** `node ../tools/kiem-tra-hoc.js [số câu] [môn-lớp]` (câu hỏi, lời giải ra đúng đáp số; môn mới thì thêm lệnh vào nhóm của môn trong `kiem-tra-tat-ca.js`), `node ../tools/thu-hoc.js` (trình duyệt). Xem thử không cần ngân hàng trên mạng: `node ../tools/ghep-hoc.js --xem <thư mục>`.

@@ -12,7 +12,7 @@ module.exports=bai(7,{
      saiHay:'Cho mỗi nguyên tố chỉ có một hoá trị. Fe có hoá trị II hoặc III, S có II, IV, VI.',
      hoi:{q:'Trong Al2O3, hoá trị của Al là',o:['I','II','VI','III'],d:3,g:'2 · a = 3 · II nên a = III.'}},
     {t:'Lập công thức và phần trăm nguyên tố',
-     h:'<ol><li>Viết A<sub>x</sub>B<sub>y</sub>, ghi hoá trị ở trên.</li><li>Rút tỉ lệ x : y = b : a, tối giản.</li></ol><p>Mẹo: chéo hoá trị xuống làm chỉ số, rồi rút gọn. Al (III) và O (II) cho Al2O3.</p>'+giua('%A = [x · khối lượng nguyên tử A|khối lượng phân tử] · 100%'),
+     h:'<ol><li>Viết A<sub>x</sub>B<sub>y</sub>, ghi hoá trị ở trên.</li><li>Rút tỉ lệ x : y = b : a, tối giản.</li></ol><p>Mẹo: chéo hoá trị xuống làm chỉ số, rồi rút gọn. Al (III) và O (II) cho Al2O3.</p>'+giua('%A = $[x * khối lượng nguyên tử A|khối lượng phân tử]$ · 100%'),
      hoi:{q:'Ca (II) và O (II) tạo hợp chất có công thức',o:['Ca2O2','CaO','CaO2','Ca2O'],d:1,g:'Tỉ lệ 2 : 2 rút gọn thành 1 : 1.'}},
   ],
   nhoNhanh:[['H, O','Hoá trị I, II'],['Quy tắc hoá trị','x · a = y · b'],['Lập công thức','Chéo hoá trị xuống rồi rút gọn'],['Nhóm SO4, PO4','Hoá trị II, III'],['%A','Khối lượng A chia khối lượng phân tử'],['Tổng các phần trăm','Bằng 100%']],

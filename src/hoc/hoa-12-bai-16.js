@@ -16,7 +16,7 @@ module.exports=bai(16,{
      h:'<table class="nho"><tr><th scope="row">Sản xuất nhôm</th><td>điện phân nóng chảy Al2O3 có cryolite: 2Al2O3 -> 4Al + 3O2</td></tr><tr><th scope="row">Chlorine – kiềm</th><td>2NaCl + 2H2O ->{có màng ngăn} 2NaOH + H2 + Cl2</td></tr><tr><th scope="row">Tinh chế đồng</th><td>đồng thô làm anode, đồng tinh khiết bám ở cathode</td></tr><tr><th scope="row">Mạ điện</th><td>vật cần mạ làm cathode, kim loại mạ làm anode</td></tr></table>',
      hoi:{q:'Khi mạ bạc một chiếc thìa, chiếc thìa được nối với',o:['cực âm của nguồn','cực dương của nguồn','không cực nào','cả hai cực'],d:0,g:'Vật cần mạ là cathode, ion Ag^+ bị khử bám lên.'}},
     {t:'Định luật Faraday',
-     h:giua('n(e) = [It|F]')+giua('m = [M|n] · [It|F]')+'<p>$F$ = 96 500 C/mol, $I$ tính bằng ampe, $t$ bằng <b>giây</b>, $n$ là số electron trao đổi của một ion.</p>',
+     h:giua('$n_e = [It|F]$')+giua('$m = [M|n]*[It|F]$')+'<p>$F$ = 96 500 C/mol, $I$ tính bằng ampe, $t$ bằng <b>giây</b>, $n$ là số electron trao đổi của một ion.</p>',
      hoi:{q:'Dòng 2 A chạy trong 9 650 s thì số mol electron trao đổi là',o:['0,1','2','0,5','0,2'],d:3,g:'2 · 9 650 : 96 500 = 0,2 mol.'}},
   ],
   nhoNhanh:[['Cathode','Sự khử, cực âm'],['Anode','Sự oxi hoá, cực dương'],['Ion Na^+, Mg^2+, Al^3+','Không bị khử trong dung dịch'],['SO4^2-, NO3^-','Không bị oxi hoá'],['n(e)','It : 96 500'],['Vật cần mạ','Cathode']],

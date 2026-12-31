@@ -13,7 +13,7 @@ DST('tn-ds-solar',102,'VD',r=>{
     {t:`Điện năng tạo ra trong cả ngày (từ 6 giờ đến 18 giờ) là ${F(E)} kWh.`,f:`Điện năng tạo ra trong cả ngày (từ 6 giờ đến 18 giờ) là ${F(Pm*12)} kWh.`,why:`Đặt u = t − 6: ∫₀¹² ${fmt(a)}u(12 − u) du = ${fmt(a)}(6u² − u³/3)|₀¹² = ${fmt(a)}·288 = ${F(E)}.`},
     {t:`Thời gian công suất lớn hơn ${F(c)} kW kéo dài ${2*d} giờ.`,f:`Thời gian công suất lớn hơn ${F(c)} kW kéo dài ${2*d+2} giờ.`,why:`P(t) > ${F(c)} ⟺ (t − 6)(18 − t) > ${36-d*d} ⟺ (t − 12)² < ${d*d} ⟺ ${12-d} < t < ${12+d}.`},
     /* ET thường không viết gọn được (vd 0,2·64/3 = 4,2666…): ghi “xấp xỉ” thay vì “là 4,27” */
-    {t:`Điện năng tạo ra từ 6 giờ đến ${T} giờ ${AX(ET)} ${F(ET)} kWh.`,f:`Điện năng tạo ra từ 6 giờ đến ${T} giờ ${AX(a*u*(12-u)*u/2)} ${F(a*u*(12-u)*u/2)} kWh.`,why:`∫₀^${u} ${fmt(a)}(12u − u²) du = ${fmt(a)}(6·${u}² − ${u}³/3) ${Math.abs(Math.round(ET*100)/100-ET)>1e-9?'≈':'='} ${F(ET)}.`}],chk:()=>Math.abs(ET-a*u*(12-u)*u/2)>1e-6&&Math.abs(Pm*12-E)>1e-6});
+    {t:`Điện năng tạo ra từ 6 giờ đến ${T} giờ ${AX(ET)} ${F(ET)} kWh.`,f:`Điện năng tạo ra từ 6 giờ đến ${T} giờ ${AX(a*u*(12-u)*u/2)} ${F(a*u*(12-u)*u/2)} kWh.`,why:`∫₀${sup(u)} ${fmt(a)}(12u − u²) du = ${fmt(a)}(6·${u}² − ${u}³/3) ${Math.abs(Math.round(ET*100)/100-ET)>1e-9?'≈':'='} ${F(ET)}.`}],chk:()=>Math.abs(ET-a*u*(12-u)*u/2)>1e-6&&Math.abs(Pm*12-E)>1e-6});
 });
 
 /* Phần II – Oxyz: thiết bị bay theo đường tròn, khoảng cách nhỏ nhất, lớn nhất tới một điểm (đề 2026) */

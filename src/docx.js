@@ -47,6 +47,7 @@ const DOCX=(()=>{
     const tag=c.tagName.toLowerCase();
     if(has(c,'fr')){const [a,b]=c.children;return[...(has(c,'ng')?[mr('\u2009',f)]:[]),`<m:f><m:num>${mathOf(a,f).join('')}</m:num><m:den>${mathOf(b,f).join('')}</m:den></m:f>`]}
     if(has(c,'rt')){const ov=c.querySelector('.ov');return[`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/>${ME(mathOf(ov,f))}</m:rad>`]}
+    if(has(c,'cb')){const s=c.querySelector('sup'),ov=c.querySelector('.ov');if(s&&ov)return[`<m:rad><m:deg>${mathOf(s,f).join('')}</m:deg>${ME(mathOf(ov,f))}</m:rad>`]}
     if(has(c,'lm')){const sm=c.querySelector('small');return[`<m:limLow>${ME([mr('lim',{...f,i:false})])}<m:lim>${mathOf(sm,f).join('')}</m:lim></m:limLow>`]}
     if(has(c,'cs')){const rows=[...c.querySelectorAll('.rows>span')];return[`<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/></m:dPr><m:e><m:eqArr>${rows.map(rw=>ME(mathOf(rw,f))).join('')}</m:eqArr></m:e></m:d>`]}
     if(has(c,'hw'))return[`<m:acc><m:accPr><m:chr m:val="̂"/></m:accPr>${ME(mathOf(c,f))}</m:acc>`];
@@ -75,7 +76,7 @@ const DOCX=(()=>{
   /* phần tử đứng ngay trước một .ss (như <i>A</i><span class="ss">) thì gộp thành một công thức */
   const SKIP=new WeakSet();
   const ssMath=c=>{const nx=c.nextSibling;if(!isEl(c)||!has(nx,'ss'))return'';SKIP.add(nx);const f=fmtOf(c);return`<m:oMath>${ssXml(mathEl(c,f).join(''),nx,f)}</m:oMath>`};
-  const isMath=el=>has(el,'fr')||has(el,'rt')||has(el,'lm')||has(el,'cs')||has(el,'hw')||has(el,'vc')||has(el,'ig')||has(el,'ol');
+  const isMath=el=>has(el,'fr')||has(el,'rt')||has(el,'cb')||has(el,'lm')||has(el,'cs')||has(el,'hw')||has(el,'vc')||has(el,'ig')||has(el,'ol');
   /* ---------- Hình vẽ ---------- */
   let IMGS=[],imgMap=new Map();
   async function rasterize(svg){

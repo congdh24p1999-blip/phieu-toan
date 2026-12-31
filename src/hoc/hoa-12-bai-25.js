@@ -5,7 +5,7 @@ module.exports=bai(25,{
   mucTieu:['Nêu được xu hướng phản ứng với nước, độ tan của hydroxide, độ bền nhiệt của carbonate.','Phân loại được nước cứng và chọn cách làm mềm.','Giải được bài toán nung đá vôi, CO2 với Ca(OH)2, nước cứng.'],
   lyThuyet:[
     {t:'Đơn chất nhóm IIA',
-     h:'<p>Be, Mg, Ca, Sr, Ba: cấu hình ngoài cùng $ns^{2}$, số oxi hoá +2. Ca, Sr, Ba phản ứng mạnh với nước ở nhiệt độ thường, Mg phản ứng chậm, Be không phản ứng.</p><p>Màu ngọn lửa: Ca^2+ đỏ cam, Sr^2+ đỏ son, Ba^2+ lục.</p>',
+     h:'<p>Be, Mg, Ca, Sr, Ba: cấu hình ngoài cùng ns^{2}, số oxi hoá +2. Ca, Sr, Ba phản ứng mạnh với nước ở nhiệt độ thường, Mg phản ứng chậm, Be không phản ứng.</p><p>Màu ngọn lửa: Ca^2+ đỏ cam, Sr^2+ đỏ son, Ba^2+ lục.</p>',
      hoi:{q:'Ion làm ngọn lửa có màu lục là',o:['Ca^2+','Sr^2+','Na^+','Ba^2+'],d:3,g:'Ca đỏ cam, Sr đỏ son, Na vàng.'}},
     {t:'Hợp chất của calcium, xu hướng trong nhóm',
      h:'<table class="nho"><tr><th scope="row">CaO</th><td>vôi sống</td></tr><tr><th scope="row">Ca(OH)2</th><td>vôi tôi</td></tr><tr><th scope="row">CaCO3</th><td>đá vôi: CaCO3 ->{t°} CaO + CO2</td></tr><tr><th scope="row">CaSO4·2H2O</th><td>thạch cao sống</td></tr><tr><th scope="row">CaSO4·0,5H2O</th><td>thạch cao nung: nặn tượng, bó bột</td></tr></table><p>Từ Mg đến Ba: độ tan của hydroxide <b>tăng</b>, độ bền nhiệt của carbonate <b>tăng</b>, độ tan của sulfate <b>giảm</b>.</p>',
