@@ -33,5 +33,5 @@ module.exports=bai(20,{
      vd:{de:'100 tấn quặng chứa 80% Fe2O3, hiệu suất 90%. Tính khối lượng Fe.',giai:['80 · 112 : 160 = 56 tấn.','50,4 tấn.']},
      sai:'Quên 1 Fe2O3 có 2 Fe.'},
   ],
-  giai:{co:'Tính số mol oxide rồi suy ra số mol kim loại.',ox:'Khối lượng giảm chính là khối lượng O trong oxide bị khử.',gang:'160 g Fe2O3 chứa 112 g Fe.',zn:'97 g ZnS chứa 65 g Zn.',mg:'1 mol Cl2 ứng với 2 mol Na.'},
+  giai:{co:'Tính số mol oxide rồi suy ra số mol kim loại.',ox:'Khối lượng giảm chính là khối lượng O trong oxide bị khử.',gang:'160 g Fe2O3 chứa 112 g Fe.',zn:'97 g ZnS chứa 65 g Zn.',mg:'Số mol electron ở hai điện cực bằng nhau.'},
 },12);

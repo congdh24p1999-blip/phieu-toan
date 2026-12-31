@@ -44,5 +44,5 @@ module.exports=bai(21,{
      vd:{de:'2,3 g Na tác dụng hết với X2 tạo 5,85 g muối. Tìm X.',giai:['$n_{Na}$ = 0,1 mol = $n_X$.','$m_X$ = 5,85 − 2,3 = 3,55 g.','X = 3,55 : 0,1 = 35,5: chlorine.']},
      sai:'Lấy số mol X2 làm số mol nguyên tử X.'},
   ],
-  giai:{mm:'Đổi khối lượng kim loại ra mol, dùng tỉ lệ phương trình.',day:'2 mol NaBr tạo ra 1 mol Br2.',kt:'1 m³ = 1 000 L.',xk:'Khối lượng halogen bằng khối lượng muối trừ khối lượng kim loại.'},
+  giai:{mm:'Đổi khối lượng kim loại ra mol, dùng tỉ lệ phương trình.',day:'2 mol ion halide tạo ra 1 mol halogen.',kt:'1 m³ = 1 000 L.',xk:'Khối lượng halogen bằng khối lượng muối trừ khối lượng kim loại.'},
 },10);

@@ -42,5 +42,5 @@ module.exports=bai(5,{
      vd:{de:'Hỗn hợp N2 và H2 tỉ lệ mol 1 : 4 phản ứng, số mol khí giảm 10%. Tính hiệu suất.',giai:['Lấy 5 mol, giảm 0,5 mol, N2 phản ứng 0,25 mol.','H2 dư, hiệu suất 0,25 : 1 = 25%.']},
      sai:'Tính hiệu suất theo H2 dư.'},
   ],
-  giai:{nk:'Đếm số ion NH4^+ trong công thức muối.',dam:'Đếm số nguyên tử N trong công thức.',bon:'Tính khối lượng N có trong 1 mol phân.',kt:'1 mol AlCl3 cho 1 mol kết tủa.',ox:'Tính số mol NH3 phản ứng theo hiệu suất.',hstk:'Tìm tỉ lệ N2 và H2 từ khối lượng mol trung bình.'},
+  giai:{nk:'Đếm số ion NH4^+ trong công thức muối.',dam:'Đếm số nguyên tử N trong công thức.',bon:'Tính khối lượng N có trong 1 mol phân.',kt:'1 mol muối chloride cho 1 mol hydroxide kết tủa.',ox:'Tính số mol NH3 phản ứng theo hiệu suất.',hstk:'Tìm tỉ lệ N2 và H2 từ khối lượng mol trung bình.'},
 },11);

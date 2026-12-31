@@ -33,5 +33,5 @@ module.exports=bai(7,{
      vd:{de:'Oxide cao nhất của R là R2O5, R chiếm 43,66% khối lượng. Tìm R.',giai:['2R : 80 = 43,66 : 56,34.','2R = 62, R = 31: phosphorus.']},
      sai:'Quên nhân 2 cho R trong R2O5.'},
   ],
-  giai:{rh:'Lập tỉ số khối lượng của R trong oxide.',kl:'1 mol Na2O tạo ra 2 mol NaOH.',ht:['Tìm nhóm của nguyên tố.','*','=>']},
+  giai:{rh:'Lập tỉ số khối lượng của R trong oxide.',kl:'Viết phương trình oxide tác dụng với nước để có tỉ lệ số mol.',ht:['Tìm nhóm của nguyên tố.','*','=>']},
 },10);

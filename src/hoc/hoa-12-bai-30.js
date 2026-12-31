@@ -5,7 +5,7 @@ module.exports=bai(30,{
   mucTieu:['Viết được cấu hình electron nguyên tử, ion chuyển tiếp.','Phân tích được thành phần phức chất.','Giải được bài toán chuẩn độ thuốc tím và tạo phức.'],
   lyThuyet:[
     {t:'Bảng màu cần nhớ',
-     h:'<table class="nho"><tr><th scope="row">Fe(OH)2</th><td>trắng xanh, để ngoài không khí hoá nâu đỏ</td></tr><tr><th scope="row">Fe(OH)3</th><td>nâu đỏ</td></tr><tr><th scope="row">Cu(OH)2</th><td>xanh lam</td></tr><tr><th scope="row">[Cu(H2O)6]^{2+}</th><td>xanh</td></tr><tr><th scope="row">[Cu(NH3)4(H2O)2]^{2+}</th><td>xanh lam đậm</td></tr><tr><th scope="row">[CuCl4]^{2-}</th><td>vàng</td></tr><tr><th scope="row">MnO4^-</th><td>tím</td></tr></table>',
+     h:'<table class="nho"><tr><th scope="row">Fe(OH)2</th><td>trắng xanh, để ngoài không khí hoá nâu đỏ</td></tr><tr><th scope="row">Fe(OH)3</th><td>nâu đỏ</td></tr><tr><th scope="row">Cu(OH)2</th><td>xanh lam</td></tr><tr><th scope="row">[Cu(H2O)6]^{2+}</th><td>xanh</td></tr><tr><th scope="row">[Cu(NH3)4(H2O)2]^{2+}</th><td>xanh lam đậm</td></tr><tr><th scope="row">[CuCl4]^{2−}</th><td>vàng</td></tr><tr><th scope="row">MnO4^-</th><td>tím</td></tr></table>',
      hoi:{q:'Kết tủa màu trắng xanh hoá nâu đỏ trong không khí là',o:['Cu(OH)2','Fe(OH)3','Fe(OH)2','Al(OH)3'],d:2,g:'Fe(OH)2 bị oxygen oxi hoá thành Fe(OH)3.'}},
     {t:'Chuỗi phản ứng của Cu^2+',
      h:giua('CuSO4 khan (trắng) -> [Cu(H2O)6]^{2+} (xanh) -> Cu(OH)2 (xanh lam) -> [Cu(NH3)4(H2O)2]^{2+} (xanh lam đậm)')+'<p>Lần lượt thêm: nước, dung dịch NaOH, dung dịch NH3 dư.</p>',
@@ -25,7 +25,7 @@ module.exports=bai(30,{
     {t:'Phức chất',ids:['h12-28-tt','h12-28-pt2','h12-28-hh','h12-28-dt','h12-28-lk','h12-28-sl','h12-28-ox','h12-28-ds','h12-28-d2'],
      nhan:'Phân tích công thức phức chất.',
      cach:['Trong ngoặc vuông là cầu nội.','Cộng điện tích để kiểm tra.'],
-     vd:{de:'Viết công thức phức chất của Zn^2+ với 4 OH^-.',giai:['Điện tích: +2 − 4 = −2.','[Zn(OH)4]^{2-}.']},
+     vd:{de:'Viết công thức phức chất của Zn^2+ với 4 OH^-.',giai:['Điện tích: +2 − 4 = −2.','[Zn(OH)4]^{2−}.']},
      sai:'Viết điện tích là 2+.'},
     {t:'Phản ứng tạo phức, ứng dụng',ids:['h12-29-the','h12-29-mau','h12-29-sh','h12-29-tn1','h12-29-ud','h12-29-ds','h12-29-d2','h12-29-ni'],
      nhan:'Hỏi hiện tượng, vai trò.',

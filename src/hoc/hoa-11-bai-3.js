@@ -38,5 +38,5 @@ module.exports=bai(3,{
      vd:{de:'Chuẩn độ 10 mL NaOH cần 12 mL HCl 0,1 M. Tính nồng độ NaOH.',giai:['$C$ = 0,1 · 12 : 10.','$C$ = 0,12 M.']},
      sai:'Đảo ngược hai thể tích.'},
   ],
-  giai:{'h11-1-kcs':'Thay nồng độ lúc cân bằng vào biểu thức {KC}.','h11-1-kcn':'Tạo 2 mol HI cần 1 mol mỗi chất đầu.','h11-1-hs':'Tính số mol N2 phản ứng theo hiệu suất.','h11-1-cbn':'Đặt ẩn là nồng độ đã phản ứng.','h11-2-ph':'Nồng độ H^+ bằng nồng độ acid.','h11-2-phb':'Tính nồng độ OH^- trước.','h11-2-phh':'Mỗi phân tử base cho 2 ion OH^-.','h11-2-pl':'Xem thể tích tăng bao nhiêu lần.','h11-2-cd':'Số mol acid bằng số mol base.','h11-2-tron':'Tìm chất dư sau khi trộn.','h11-2-bt':'Tổng điện tích dương bằng tổng điện tích âm.'},
+  giai:{'h11-1-kcs':'Thay nồng độ lúc cân bằng vào biểu thức {KC}.','h11-1-kcn':'Tạo 2 mol HI cần 1 mol mỗi chất đầu.','h11-1-hs':'Tính số mol N2 phản ứng theo hiệu suất.','h11-1-cbn':'Đặt ẩn là nồng độ đã phản ứng.','h11-2-ph':'Nồng độ H^+ bằng nồng độ acid.','h11-2-pht':['**'],'h11-2-phb':'Tính nồng độ OH^- trước.','h11-2-phh':'Mỗi phân tử base cho 2 ion OH^-.','h11-2-pl':'Xem thể tích tăng bao nhiêu lần.','h11-2-cd':'Số mol acid bằng số mol base.','h11-2-tron':'Tìm chất dư sau khi trộn.','h11-2-bt':'Tổng điện tích dương bằng tổng điện tích âm.'},
 },11);

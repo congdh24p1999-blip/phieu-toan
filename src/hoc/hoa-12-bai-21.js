@@ -28,5 +28,5 @@ module.exports=bai(21,{
      vd:{de:'Đốt 5 g thép được 0,5 g CaCO3. Tính %C.',giai:['n(C) = 0,005 mol, m = 0,06 g.','1,2%.']},
      sai:'Tính cả Cu phản ứng với HCl.'},
   ],
-  giai:{zn:'Chỉ Zn phản ứng với HCl.',vang:'Vàng 18K chứa 18/24 khối lượng là vàng.',thep:'Cộng phần trăm hai kim loại rồi nhân khối lượng thép.',c:'Bảo toàn carbon: số mol C bằng số mol CaCO3.'},
+  giai:{zn:'Chỉ Zn phản ứng với HCl.',vang:'Vàng 24K là vàng nguyên chất, số K chia cho 24 ra phần vàng.',thep:'Cộng phần trăm hai kim loại rồi nhân khối lượng thép.',c:'Bảo toàn carbon: số mol C bằng số mol CaCO3.'},
 },12);

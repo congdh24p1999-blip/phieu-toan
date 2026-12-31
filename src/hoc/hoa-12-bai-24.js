@@ -41,5 +41,5 @@ module.exports=bai(24,{
      vd:{de:'Nung hoàn toàn 16,8 g NaHCO3. Tính khối lượng Na2CO3.',giai:['0,2 mol cho 0,1 mol Na2CO3.','10,6 g.']},
      sai:'Quên chia đôi số mol.'},
   ],
-  giai:{h2:'2 mol kim loại kiềm tạo 1 mol H2.',tim:'Số mol kim loại bằng hai lần số mol H2.',nhiet:'2 mol NaHCO3 tạo 1 mol Na2CO3.',co2:'1 mol Na2CO3 tạo 1 mol CO2.',naoh:'1 mol NaCl tạo 1 mol NaOH.',sol:'2 mol NaCl tạo 1 mol Na2CO3.',hh:'Mỗi mol muối đều tạo 1 mol CO2 với acid dư.'},
+  giai:{h2:'2 mol kim loại kiềm tạo 1 mol H2.',tim:'Số mol kim loại bằng hai lần số mol H2.',nhiet:'2 mol NaHCO3 tạo 1 mol Na2CO3.',co2:'1 mol muối tạo 1 mol CO2 với acid dư.',naoh:'1 mol NaCl tạo 1 mol NaOH.',sol:'2 mol NaCl tạo 1 mol Na2CO3.',hh:'Mỗi mol muối đều tạo 1 mol CO2 với acid dư.'},
 },12);

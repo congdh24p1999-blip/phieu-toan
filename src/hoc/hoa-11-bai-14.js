@@ -38,5 +38,5 @@ module.exports=bai(14,{
      vd:{de:'Đếm alcohol có công thức C4H10O.',giai:['Mạch 4 C: 2 vị trí –OH; mạch nhánh: 2 vị trí –OH.','Có 4 alcohol.']},
      sai:'Đếm trùng hai vị trí đối xứng.'},
   ],
-  giai:{'h11-11-kt':'Lấy hiệu hai độ tan rồi nhân với tỉ lệ nước.','h11-12-pc':'Tính phân tử khối trước.','h11-12-sc':'Số nguyên tử bằng phần trăm nhân phân tử khối, chia nguyên tử khối.','h11-12-chay':['Đổi khối lượng CO2, H2O ra số mol.','**','=>'],'h11-12-ob':'Tìm số C, số H trước rồi bảo toàn nguyên tố O.','h11-10-pt':'Bảo toàn C để tìm CO2, bảo toàn H để tìm H2O.','h11-13-sdp':['Viết lần lượt mạch không nhánh rồi mạch có nhánh.','*','=>'],'h11-13-sdr':['Đếm alcohol và ether.','*','=>'],'h11-13-dds':'Viết công thức chung của dãy đồng đẳng.'},
+  giai:{'h11-11-kt':'Lấy hiệu hai độ tan rồi nhân với tỉ lệ nước.','h11-12-pc':'Tính phân tử khối trước.','h11-12-sc':'Số nguyên tử bằng phần trăm nhân phân tử khối, chia nguyên tử khối.','h11-12-chay':['Đổi khối lượng CO2, H2O ra số mol.','**','=>'],'h11-12-ob':'Tìm số C, số H trước rồi bảo toàn nguyên tố O.','h11-10-pt':'Bảo toàn C để tìm CO2, bảo toàn H để tìm H2O.','h11-13-sdp':['Viết lần lượt mạch không nhánh rồi mạch có nhánh.','*','=>'],'h11-13-sdr':['Xét từng loại nhóm chức, từng vị trí của nhóm thế.','*','=>'],'h11-13-dds':'Viết công thức chung của dãy đồng đẳng.'},
 },11);

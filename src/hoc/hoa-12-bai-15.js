@@ -42,5 +42,5 @@ module.exports=bai(15,{
      vd:{de:'Pin Zn – Cu: thanh Zn giảm 6,5 g. Thanh Cu tăng bao nhiêu?',giai:['n(Zn) = 0,1 mol = n(Cu).','6,4 g.']},
      sai:'Cho rằng khối lượng giảm bằng khối lượng tăng.'},
   ],
-  giai:{E:'Lấy thế của cathode trừ thế của anode.',Ex:'Chuyển vế công thức sức điện động.',m:'Số mol electron nhường ở anode bằng số mol electron nhận ở cathode.',nt:'Các pin ghép nối tiếp thì cộng sức điện động.',h2:'Tính nhiệt lượng tương ứng rồi nhân hiệu suất.',tang:'Cu + 2Ag^+ tạo Cu^2+ + 2Ag.'},
+  giai:{E:'Lấy thế của cathode trừ thế của anode.',Ex:'Chuyển vế công thức sức điện động.',m:'Số mol electron nhường ở anode bằng số mol electron nhận ở cathode.',nt:'Các pin ghép nối tiếp thì cộng sức điện động.',h2:'Tính nhiệt lượng tương ứng rồi nhân hiệu suất.',tang:'Khối lượng thanh thay đổi bằng lượng kim loại bám vào trừ lượng kim loại tan ra.'},
 },12);

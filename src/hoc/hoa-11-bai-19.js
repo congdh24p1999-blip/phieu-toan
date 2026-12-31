@@ -36,5 +36,5 @@ module.exports=bai(19,{
      vd:{de:'Thuỷ phân hoàn toàn 10,9 g C2H5Br rồi cho tác dụng AgNO3 dư. Tính khối lượng AgBr.',giai:['n = 10,9 : 109 = 0,1 mol.','0,1 · 188 = 18,8 g.']},
      sai:'Quên phần bromoethane chưa thuỷ phân không tạo kết tủa.'},
   ],
-  giai:{dp:['Viết mạch carbon rồi đặt halogen vào từng vị trí khác nhau.','*','=>'],tph:'1 mol bromoethane tạo 1 mol ethanol.',agx:'Chỉ phần đã thuỷ phân mới cho ion Br^-.',tac:'1 mol 2-bromopropane tạo 1 mol propene.',pvc:'Tính khối lượng mol trước.'},
+  giai:{dp:['Viết mạch carbon rồi đặt halogen vào từng vị trí khác nhau.','*','=>'],tph:'1 mol dẫn xuất halogen tạo 1 mol alcohol.',agx:'Chỉ phần đã thuỷ phân mới cho ion Br^-.',tac:'1 mol 2-bromopropane tạo 1 mol propene.',pvc:'Tính khối lượng mol trước.'},
 },11);

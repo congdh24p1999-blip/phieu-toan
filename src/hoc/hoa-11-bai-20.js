@@ -41,5 +41,5 @@ module.exports=bai(20,{sim:'hoa-docon',
      vd:{de:'Lên men 90 g glucose, hiệu suất 80%. Tính khối lượng ethanol.',giai:['0,5 mol glucose cho 1 mol ethanol, tức 46 g.','46 · 80% = 36,8 g.']},
      sai:'Quên hệ số 2 của ethanol.'},
   ],
-  giai:{dp:['Viết mạch carbon rồi đặt nhóm –OH vào từng vị trí khác nhau.','*','=>'],na:'2 mol alcohol đơn chức tạo 1 mol H2.',con:'Tính thể tích ethanol nguyên chất trước.',men:'1 mol glucose tạo 2 mol ethanol.',chay:'Alcohol no cháy: số mol alcohol bằng hiệu số mol H2O và CO2.',ruo:'162 g tinh bột tạo 92 g ethanol.'},
+  giai:{dp:['Viết mạch carbon rồi đặt nhóm –OH vào từng vị trí khác nhau.','*','=>'],na:'Mỗi mol nhóm –OH tạo 0,5 mol H2.',con:'Tính thể tích ethanol nguyên chất trước.',men:'1 mol glucose tạo 2 mol ethanol.',chay:'Alcohol no cháy: số mol alcohol bằng hiệu số mol H2O và CO2.',ruo:'162 g tinh bột tạo 92 g ethanol.'},
 },11);

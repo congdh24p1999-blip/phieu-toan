@@ -36,5 +36,5 @@ module.exports=bai(13,{
      vd:{de:'Đếm đồng phân cấu tạo của C3H8O.',giai:['Alcohol: propan-1-ol, propan-2-ol. Ether: CH3–O–C2H5.','Có 3 đồng phân.']},
      sai:'Quên loại ether.'},
   ],
-  giai:{sdp:['Viết lần lượt mạch không nhánh rồi mạch có nhánh.','*','=>'],sdr:['Đếm alcohol và ether.','*','=>'],dds:'Viết công thức chung của dãy đồng đẳng.'},
+  giai:{sdp:['Viết lần lượt mạch không nhánh rồi mạch có nhánh.','*','=>'],sdr:['Xét từng loại nhóm chức, từng vị trí của nhóm thế.','*','=>'],dds:'Viết công thức chung của dãy đồng đẳng.'},
 },11);

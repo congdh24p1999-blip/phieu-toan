@@ -36,5 +36,5 @@ module.exports=bai(19,{
      vd:{de:'6,4 g Cu với H2SO4 đặc nóng dư tạo bao nhiêu mol SO2?',giai:['n(e) = 0,2 mol = 2n(SO2).','0,1 mol.']},
      sai:'Cho Fe trong Cl2 chỉ tạo FeCl2.'},
   ],
-  giai:{h2:'Số mol H2 bằng số mol kim loại nhân hoá trị rồi chia 2.',hh:'Lập hệ phương trình theo khối lượng và số mol H2.',muoi:'Khối lượng muối bằng khối lượng kim loại cộng khối lượng gốc sulfate.',tim:'Kim loại hoá trị II: số mol kim loại bằng số mol H2.',cl:'Sắt cháy trong chlorine tạo FeCl3.',so2:'Mỗi mol Cu nhường 2 mol electron, mỗi mol SO2 ứng với 2 mol electron.'},
+  giai:{h2:'Số mol H2 bằng số mol kim loại nhân hoá trị rồi chia 2.',hh:'Lập hệ phương trình theo khối lượng và số mol H2.',muoi:'Khối lượng muối bằng khối lượng kim loại cộng khối lượng gốc acid.',tim:'Kim loại hoá trị II: số mol kim loại bằng số mol H2.',cl:'Sắt cháy trong chlorine tạo FeCl3.',so2:'Mỗi mol Cu nhường 2 mol electron, mỗi mol SO2 ứng với 2 mol electron.'},
 },12);

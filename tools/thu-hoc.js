@@ -44,7 +44,7 @@ async function chay(b,tr,may,o,toi){
     await phan('mp');await p.screenshot({path:`${OUT}/${ten}-mp-trang.png`});
     const dat=(s,v)=>p.evaluate(([s,v])=>{const e=document.querySelector(s);e.value=v;e.dispatchEvent(new Event('input'))},[s,v]);
     const dap=await p.evaluate(()=>JSON.parse(document.querySelector('#sim').dataset.dap||'null')),giao=!dap&&await p.evaluate(()=>/giao điểm/.test(document.querySelector('#simT').textContent));
-    if(dap)for(const [a,x] of dap){await dat('#simA',a);await dat('#simX',x);if(await p.evaluate(()=>/undefined|NaN/.test(document.querySelector('.mp').innerHTML)))fail('mô phỏng có số lạ')}   /* khung chung: bấm theo lời giải của thử thách */
+    if(dap)for(const [a,x] of dap){await dat('#simA',a);await dat('#simX',x);if(await p.evaluate(()=>/undefined|NaN(?!O)/.test(document.querySelector('.mp').innerHTML)))fail('mô phỏng có số lạ')}   /* khung chung: bấm theo lời giải của thử thách */
     else if(giao){await dat('#simA',2);await dat('#simX',-1);await dat('#simX',-3)}
     else{await dat('#simA',-0.5);await dat('#simX',4);await dat('#simX',-4)}
     if(!await p.$('.buoc a[href="#mp"].xong'))fail('thử thách mô phỏng không ghi nhận');
@@ -60,7 +60,7 @@ async function chay(b,tr,may,o,toi){
     await p.click(`#dg${i} .bat`);await p.waitForSelector(`#dg${i} .cau`);
     for(let k=0;k<6;k++){
       await tra(await p.$(`#dg${i} .cau`));await p.click(`#dg${i} .cau .nut`);
-      const t=await p.innerText(`#dg${i} .cau`);if(!/Đúng|Chưa đúng/.test(t)||/undefined|NaN/.test(t))fail(`dạng ${i+1}: chấm lạ: ${t.slice(0,120)}`);
+      const t=await p.innerText(`#dg${i} .cau`);if(!/Đúng|Chưa đúng/.test(t)||/undefined|NaN(?!O)/.test(t))fail(`dạng ${i+1}: chấm lạ: ${t.slice(0,120)}`);
       if(k<5)await p.click(`#dg${i} .cau .nut`);
     }
   }

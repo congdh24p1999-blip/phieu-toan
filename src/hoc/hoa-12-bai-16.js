@@ -42,5 +42,5 @@ module.exports=bai(16,{
      vd:{de:'Thu được 6,4 g Cu ở cathode. Tính số mol O2 ở anode.',giai:['n(e) = 0,2 mol.','n(O2) = 0,05 mol.']},
      sai:'Cho n(O2) = n(Cu).'},
   ],
-  giai:{cu:'Tính số mol electron rồi chia cho 2.',t:'Tính số mol electron cần dùng rồi suy ra thời gian.',khi:'Số mol electron ở hai điện cực bằng nhau.',al:'2 mol Al2O3 tạo 4 mol Al.',cl:'1 mol Cl2 kèm theo 2 mol NaOH.',A:'Mỗi mol Al cần 3 mol electron.',ma:'Khối lượng lớp mạ bằng diện tích nhân độ dày nhân khối lượng riêng.'},
+  giai:{cu:'Tính số mol electron rồi chia cho 2.',t:'Tính số mol electron cần dùng rồi suy ra thời gian.',tt:['**'],khi:'Số mol electron ở hai điện cực bằng nhau.',al:'2 mol Al2O3 tạo 4 mol Al.',cl:'1 mol Cl2 kèm theo 2 mol NaOH.',A:'Mỗi mol Al cần 3 mol electron.',ma:'Khối lượng lớp mạ bằng diện tích nhân độ dày nhân khối lượng riêng.'},
 },12);

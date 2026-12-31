@@ -42,5 +42,5 @@ module.exports=bai(2,{sim:'hoa-chuando',
      vd:{de:'Trộn 50 mL HCl 0,3 M với 50 mL NaOH 0,1 M. Tính pH.',giai:['H^+: 15 mmol; OH^-: 5 mmol; H^+ dư 10 mmol.','[H^+] = 10 : 100 = 0,1 M, pH = 1.']},
      sai:'Quên thể tích đã tăng sau khi trộn.'},
   ],
-  giai:{ph:'Acid mạnh một nấc nên nồng độ H^+ bằng nồng độ acid.',phb:'Tính nồng độ OH^- trước, rồi đổi sang H^+.',phh:'Mỗi phân tử base cho 2 ion OH^-.',pl:'Xem thể tích tăng bao nhiêu lần.',cd:'Phản ứng vừa đủ: số mol acid bằng số mol base.',tron:'So sánh số mol H^+ và OH^- để tìm chất dư.',bt:'Dung dịch luôn trung hoà về điện.'},
+  giai:{ph:'Acid mạnh một nấc nên nồng độ H^+ bằng nồng độ acid.',pht:['**'],phb:'Tính nồng độ OH^- trước, rồi đổi sang H^+.',phh:'Mỗi phân tử base cho 2 ion OH^-.',pl:'Xem thể tích tăng bao nhiêu lần.',cd:'Phản ứng vừa đủ: số mol acid bằng số mol base.',tron:'So sánh số mol H^+ và OH^- để tìm chất dư.',bt:'Dung dịch luôn trung hoà về điện.'},
 },11);

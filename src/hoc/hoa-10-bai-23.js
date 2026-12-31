@@ -32,5 +32,5 @@ module.exports=bai(23,{
      vd:{de:'Cho 11,2 g Fe tác dụng hết với Cl2. Tính khối lượng muối.',giai:['$n_{Fe}$ = 0,2 mol, tạo 0,2 mol FeCl3.','$m$ = 0,2 · 162,5 = 32,5 g.']},
      sai:'Tính theo FeCl2.'},
   ],
-  giai:{'h10-21-mm':'Đổi khối lượng kim loại ra mol, dùng tỉ lệ phương trình.','h10-21-day':'2 mol NaBr tạo ra 1 mol Br2.','h10-21-xk':'Khối lượng halogen bằng khối lượng muối trừ khối lượng kim loại.','h10-22-h2':'Đổi khối lượng kim loại ra mol.','h10-22-ag':'1 mol ion halide tạo 1 mol kết tủa.','h10-22-hh':'Đặt số mol kim loại thứ nhất là x, của Al là y.','h10-22-gi':['1 mol Fe2O3 cần 6 mol HCl.','**','=>']},
+  giai:{'h10-21-mm':'Đổi khối lượng kim loại ra mol, dùng tỉ lệ phương trình.','h10-21-day':'2 mol ion halide tạo ra 1 mol halogen.','h10-21-xk':'Khối lượng halogen bằng khối lượng muối trừ khối lượng kim loại.','h10-22-h2':'Đổi khối lượng kim loại ra mol.','h10-22-ag':'1 mol ion halide tạo 1 mol kết tủa.','h10-22-hh':'Đặt số mol kim loại thứ nhất là x, của Al là y.','h10-22-gi':['1 mol Fe2O3 cần 6 mol HCl.','**','=>']},
 },10);
