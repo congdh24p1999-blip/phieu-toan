@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 3. Thực hành: Trao đổi nước và khoáng ở thực vật */
+const {bai}=require('./ki-hieu-sinh.js');
+module.exports=bai(3,{
+  moTa:'Thí nghiệm rễ hút nước, vận chuyển trong thân, thoát hơi nước ở lá, trồng cây trong dung dịch.',
+  mucTieu:['Nêu được mục đích và cách bố trí từng thí nghiệm.','Giải thích được kết quả với giấy cobalt chloride, dung dịch màu.','Tính được tốc độ hút nước có trừ đối chứng.'],
+  lyThuyet:[
+    {t:'Rễ hút nước',
+     h:'<p>Hai ống nghiệm chứa nước, phủ lớp dầu trên mặt để <b>nước không bay hơi</b>; một ống có cây, một ống không (đối chứng). Mực nước ở ống có cây giảm nhiều hơn vì rễ hút nước.</p>',
+     hoi:{q:'Lớp dầu trên mặt nước để',o:['nuôi cây','ngăn nước bay hơi','diệt khuẩn','tạo màu'],d:1,g:'Loại trừ một nguyên nhân khác làm nước giảm.'}},
+    {t:'Thân vận chuyển nước',
+     h:'<p>Cắm cành hoa trắng vào nước pha màu. Sau vài giờ cánh hoa nhuốm màu; cắt ngang cành thấy <b>mạch gỗ</b> bắt màu.</p>',
+     hoi:{q:'Trên lát cắt ngang, phần bắt màu là',o:['biểu bì','mạch rây','tuỷ','mạch gỗ'],d:3,g:'Nước đi trong mạch gỗ.'}},
+    {t:'Lá thoát hơi nước',
+     h:'<p>Giấy tẩm <b>cobalt chloride</b> khô màu xanh, gặp nước chuyển <b>hồng</b>. Áp giấy vào hai mặt lá: mặt dưới chuyển hồng nhanh hơn vì có <b>nhiều khí khổng</b> hơn.</p>',
+     saiHay:'Dùng tay trần cầm giấy cobalt chloride. Hơi ẩm ở tay làm giấy đổi màu trước khi thí nghiệm.',
+     hoi:{q:'Giấy cobalt chloride chuyển từ xanh sang hồng là do',o:['có CO2','có O2','có hơi nước','có ánh sáng'],d:2,g:'Muối cobalt ngậm nước có màu hồng.'}},
+    {t:'Bố trí so sánh công bằng',
+     h:'<p>Khi so sánh hai cây hoặc hai chế độ tưới: giữ giống nhau loài cây (nếu không phải yếu tố so sánh), tuổi, diện tích lá, ánh sáng, nhiệt độ, loại đất. Chỉ đổi đúng một yếu tố.</p>',
+     hoi:{q:'So tốc độ thoát hơi nước của hai loài cây cần',o:['cùng nhiệt độ, ánh sáng, tính trên cùng diện tích lá','một cây ngoài nắng, một cây trong bóng','lá to so với lá nhỏ','đo vào hai ngày khác nhau'],d:0,g:'Chỉ loài cây được khác nhau.'}},
+  ],
+  nhoNhanh:[['Lớp dầu','Chống bay hơi'],['Cobalt chloride','Khô: xanh; ẩm: hồng'],['Mặt dưới lá','Nhiều khí khổng'],['Dung dịch màu','Nhuộm mạch gỗ'],['Lượng cây hút','Trừ phần của đối chứng']],
+  dang:[
+    {t:'Mục đích thí nghiệm, giải thích kết quả',ids:['p','b','q1','q2','q3','h1','d1'],
+     nhan:'Hỏi thí nghiệm chứng minh điều gì, ống đối chứng để làm gì.',
+     cach:['Xem thí nghiệm theo dõi bộ phận nào: rễ (mực nước), thân (màu), lá (giấy cobalt).','Kết luận chỉ dựa vào yếu tố khác nhau giữa hai mẫu.'],
+     vd:{de:'Cây tưới 200 mL mỗi ngày hai lần lại vàng lá, thối rễ. Vì sao?',giai:['Đất úng, thiếu O2.','Rễ không hô hấp được, lông hút chết nên không hút được nước và khoáng.']},
+     sai:'Cho rằng tưới càng nhiều cây càng tốt.'},
+    {t:'Tính lượng nước cây hút',ids:['n1'],
+     nhan:'Có số liệu ở ống có cây và ống đối chứng.',
+     cach:['Trừ phần nước giảm ở ống đối chứng.','Chia cho số giờ.'],
+     vd:{de:'Sau 3 giờ, ống có cây giảm 10 mL, đối chứng giảm 1 mL. Mỗi giờ cây hút bao nhiêu?',giai:['10 − 1 = 9 mL.','9 : 3 = 3 mL.']},
+     sai:'Quên trừ đối chứng.'},
+  ],
+  giai:{n1:'Trừ lượng nước giảm ở ống đối chứng rồi chia cho thời gian.'},
+},11);

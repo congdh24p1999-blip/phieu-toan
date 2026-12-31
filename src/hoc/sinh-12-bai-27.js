@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 27. Thực hành: Tìm hiểu cấu trúc dinh dưỡng của quần xã trong tự nhiên */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(27,{
+  moTa:'Khảo sát thành phần loài, xây dựng chuỗi và lưới thức ăn của một quần xã trong tự nhiên.',
+  mucTieu:['Lập được danh mục loài theo nhóm dinh dưỡng.','Vẽ đúng chuỗi, lưới thức ăn.','Đếm được số chuỗi, xác định bậc dinh dưỡng.'],
+  lyThuyet:[
+    {t:'Khảo sát',
+     h:'<p>Chọn khu vực (vườn, ruộng, ao), quan sát trực tiếp và qua dấu vết, dùng <b>vợt, kính lúp, lưới vớt sinh vật nổi</b>. Quan sát ở nhiều thời điểm vì có loài hoạt động ban ngày, có loài ban đêm. Không bắt, giết sinh vật khi không cần.</p>',
+     hoi:{q:'Để thu sinh vật nổi trong ao dùng',o:['cuốc','bẫy sập','lưới vớt mắt nhỏ','kéo'],d:2,g:'Sinh vật nổi rất nhỏ.'}},
+    {t:'Ba nhóm dinh dưỡng',
+     h:`${y([['Sinh vật sản xuất','cây xanh, tảo'],['Sinh vật tiêu thụ','động vật ăn thực vật, ăn thịt'],['Sinh vật phân giải','nấm, vi khuẩn hoại sinh, giun đất']])}`,
+     hoi:{q:'Trong ruộng lúa, rầy nâu là',o:['sinh vật sản xuất','sinh vật phân giải','sinh vật tiêu thụ bậc 2','sinh vật tiêu thụ bậc 1'],d:3,g:'Rầy hút nhựa cây lúa.'}},
+    {t:'Vẽ chuỗi, lưới thức ăn',
+     h:'<p>Mũi tên đi từ <b>sinh vật bị ăn</b> đến <b>sinh vật ăn</b> (chiều dòng năng lượng). Chuỗi bắt đầu bằng sinh vật sản xuất hoặc mùn bã. Nhiều chuỗi có <b>mắt xích chung</b> tạo thành lưới.</p>'+giua('Lá cây → sâu → chim sâu → mèo'),
+     saiHay:'Vẽ ếch → châu chấu. Phải là châu chấu → ếch.',
+     hoi:{q:'Mũi tên A → B trong lưới thức ăn nghĩa là',o:['B ăn A','A ăn B','A và B cạnh tranh','A đẻ ra B'],d:0,g:'Năng lượng truyền từ A sang B.'}},
+    {t:'Đếm số chuỗi',
+     h:'<p>Đi từ sinh vật sản xuất theo mọi nhánh mũi tên đến mắt xích cuối. Cách nhanh: số chuỗi đến một mắt xích bằng <b>tổng</b> số chuỗi đến các mắt xích đi thẳng vào nó.</p>',
+     hoi:{q:'A → B → D, A → C → D, A → C → E. Số chuỗi là',o:['2','3','4','5'],d:1,g:'ABD, ACD, ACE.'}},
+  ],
+  nhoNhanh:[['Mũi tên','Từ bị ăn đến loài ăn'],['Mở đầu','Sinh vật sản xuất hoặc mùn bã'],['Mắt xích chung','Có ở nhiều chuỗi'],['Quan sát','Nhiều thời điểm']],
+  dang:[
+    {t:'Khảo sát, vẽ chuỗi',ids:['p','b','q1','q2','q3','h1','h2'],
+     nhan:'Hỏi nhóm dinh dưỡng, chuỗi đúng, sửa mũi tên.',
+     cach:['Kiểm tra đầu chuỗi là cây.','Kiểm tra từng cặp: loài sau có ăn loài trước không.'],
+     vd:{de:'Sửa chuỗi: mèo → chuột → ngô.',giai:['Mũi tên bị ngược.','Ngô → chuột → mèo.']},
+     sai:'Đưa sinh vật phân giải vào đầu mọi chuỗi.'},
+    {t:'Đếm chuỗi, phân tích lưới',ids:['n1','d1'],
+     nhan:'Hình lưới thức ăn các chữ cái.',
+     cach:['Ghi số chuỗi tới từng mắt xích, cộng dần.','Loài bị nhiều loài ăn hoặc ăn nhiều loài là mắt xích chung.'],
+     vd:{de:'A → B, A → C, B → D, C → D, D → E. Có mấy chuỗi?',giai:['Tới D có 2 đường.','E chỉ nhận từ D nên 2 chuỗi.']},
+     sai:'Bỏ sót nhánh hoặc đếm chuỗi chưa đi tới mắt xích cuối.'},
+  ],
+  giai:{n1:'Đi từ A theo từng nhánh đến mắt xích cuối, đếm mỗi đường một chuỗi.'},
+},12);

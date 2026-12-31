@@ -1,0 +1,38 @@
+/* Bài học: Sinh học 11, Bài 6. Hô hấp ở thực vật */
+const {bai,giua,bang}=require('./ki-hieu-sinh.js');
+module.exports=bai(6,{
+  moTa:'Vai trò của hô hấp, các con đường hô hấp, yếu tố ảnh hưởng, bảo quản nông sản, quan hệ với quang hợp.',
+  mucTieu:['Nêu được vai trò của hô hấp ở thực vật.','So sánh được hô hấp hiếu khí và lên men.','Giải thích được các cách bảo quản nông sản.','Trình bày được quan hệ giữa quang hợp và hô hấp.'],
+  lyThuyet:[
+    {t:'Hô hấp ở thực vật',
+     h:`${giua('C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP + nhiệt')}<p>Cây hô hấp <b>suốt ngày đêm</b>, ở mọi tế bào sống, mạnh nhất ở hạt nảy mầm, hoa đang nở, đỉnh sinh trưởng. Vai trò: tạo ATP, nhiệt và chất trung gian để tổng hợp chất khác.</p>`,
+     saiHay:'Cho rằng cây chỉ hô hấp vào ban đêm. Ban ngày cây vẫn hô hấp, nhưng quang hợp mạnh hơn che lấp.',
+     hoi:{q:'Bộ phận hô hấp mạnh nhất là',o:['hạt khô','hạt đang nảy mầm','lá già','thân gỗ'],d:1,g:'Hạt nảy mầm cần nhiều năng lượng để lớn.'}},
+    {t:'Hiếu khí và lên men',
+     h:`${bang(['','Hiếu khí','Lên men'],[['O2','cần','không cần'],['Nơi','tế bào chất và ti thể','tế bào chất'],['Sản phẩm','CO2, H2O','ethanol và CO2, hoặc lactate'],['ATP từ 1 glucose','khoảng 30 – 32','2']])}<p>Cây ngập úng, rễ thiếu O2 phải lên men, ethanol tích lại làm rễ chết.</p>`,
+     hoi:{q:'Rễ cây bị ngập lâu ngày chết vì',o:['quá nhiều O2','quá nhiều ATP','thừa ánh sáng','thiếu O2, lên men tạo chất độc'],d:3,g:'Lên men cho ít ATP và sinh ethanol.'}},
+    {t:'Yếu tố ảnh hưởng',
+     h:'<ul><li><b>Nhiệt độ</b>: tăng thì hô hấp tăng, tối ưu khoảng 30 – 35 °C.</li><li><b>Hàm lượng nước</b>: hạt khô hô hấp rất yếu.</li><li><b>O2</b> dưới 10%: hô hấp giảm; dưới 5%: chuyển sang lên men.</li><li><b>CO2</b> cao: ức chế hô hấp.</li></ul>',
+     hoi:{q:'Phơi khô thóc để',o:['giảm nước, hạ cường độ hô hấp','tăng O2','thóc nảy mầm','tăng CO2'],d:0,g:'Ít nước thì enzyme hoạt động yếu.'}},
+    {t:'Bảo quản nông sản',
+     h:'<p>Mục tiêu: giữ hô hấp ở mức <b>tối thiểu</b>, không phải bằng 0.</p><ul><li>Bảo quản <b>khô</b>: hạt.</li><li>Bảo quản <b>lạnh</b>: rau, củ, quả.</li><li><b>Khí quyển điều chỉnh</b>: tăng CO2 vừa phải, giảm O2.</li></ul>',
+     hoi:{q:'Rau xanh nên bảo quản bằng cách',o:['phơi khô','để nơi nắng','giữ lạnh vừa phải','ngâm nước nóng'],d:2,g:'Rau cần giữ nước nên không phơi được.'}},
+    {t:'Quan hệ quang hợp – hô hấp',
+     h:'<p>Sản phẩm của quá trình này là nguyên liệu của quá trình kia: quang hợp cho <b>chất hữu cơ, O2</b>; hô hấp cho <b>CO2, H2O</b> và ATP. Năng suất phụ thuộc phần quang hợp dư ra so với hô hấp.</p>',
+     hoi:{q:'Đóng kín phòng ngủ có nhiều cây ban đêm không tốt vì cây',o:['hút hết hơi nước','thải khí độc từ quang hợp','làm phòng lạnh','hô hấp lấy O2, thải CO2'],d:3,g:'Đêm không quang hợp nên chỉ còn hô hấp.'}},
+  ],
+  nhoNhanh:[['Hiếu khí','Khoảng 30 – 32 ATP'],['Lên men','2 ATP'],['Bảo quản hạt','Phơi khô'],['Rau quả','Giữ lạnh'],['Khí quyển','Tăng CO2, giảm O2'],['Khi ngập úng','Lên men, độc rễ']],
+  dang:[
+    {t:'Hô hấp, bảo quản nông sản',ids:['p','b','l','q1','q2','d1'],
+     nhan:'Hỏi đặc điểm của hai con đường, cơ sở của một cách bảo quản, so sánh khối lượng hao hụt.',
+     cach:['Xác định biện pháp tác động vào nước, nhiệt độ hay thành phần khí.','Hao hụt càng ít thì hô hấp càng yếu.'],
+     vd:{de:'Vì sao không để rau trong ngăn đá để hạn chế hô hấp?',giai:['Nước trong tế bào đóng băng, phá vỡ tế bào.','Rã đông rau nhũn, hỏng.']},
+     sai:'Cho rằng tăng CO2 càng cao càng tốt. CO2 quá cao làm nông sản lên men, hỏng.'},
+    {t:'Tính ATP, khối lượng O2',ids:['n1','n2'],
+     nhan:'Cho số phân tử hoặc khối lượng glucose.',
+     cach:['ATP: nhân với số ATP mỗi con đường tạo ra theo đề.','Khối lượng: đổi ra mol, dùng tỉ lệ 1 glucose : 6 O2, đổi lại ra gam.'],
+     vd:{de:'Phân giải 90 g glucose cần bao nhiêu gam O2?',giai:['90 : 180 = 0,5 mol glucose.','O2: 0,5 · 6 = 3 mol.','3 · 32 = 96 g.']},
+     sai:'Nhân thẳng khối lượng glucose với 6.'},
+  ],
+  giai:{n1:'Tính chênh lệch ATP của một glucose trước.',n2:'Đổi khối lượng glucose ra số mol trước.'},
+},11);

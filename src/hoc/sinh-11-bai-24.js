@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 24. Khái quát về sinh sản ở sinh vật */
+const {bai,giua,bang}=require('./ki-hieu-sinh.js');
+module.exports=bai(24,{
+  moTa:'Khái niệm, vai trò của sinh sản, sinh sản vô tính và hữu tính.',
+  mucTieu:['Nêu được dấu hiệu đặc trưng và vai trò của sinh sản.','Phân biệt được sinh sản vô tính với hữu tính.','Giải thích được ưu, nhược điểm của mỗi hình thức.'],
+  lyThuyet:[
+    {t:'Sinh sản là gì',
+     h:'<p>Quá trình tạo ra <b>cá thể mới</b>, giúp loài tồn tại liên tục. Dấu hiệu: có vật chất di truyền truyền lại, có hình thành cơ thể mới, có cơ chế điều hoà.</p>',
+     hoi:{q:'Sinh sản có vai trò chính là',o:['giúp cá thể sống mãi','tạo năng lượng','thải chất độc','duy trì nòi giống'],d:3,g:'Không sinh sản cá thể vẫn sống, nhưng loài sẽ mất.'}},
+    {t:'Vô tính và hữu tính',
+     h:`${bang(['','Vô tính','Hữu tính'],[['Giao tử, thụ tinh','không','có'],['Cơ sở tế bào','nguyên phân (hoặc phân đôi)','giảm phân, thụ tinh, nguyên phân'],['Con cái','giống nhau, giống mẹ','đa dạng, mang đặc điểm của cả bố và mẹ'],['Ví dụ','trùng giày phân đôi, thuỷ tức nảy chồi, cây mọc từ củ','cây mọc từ hạt, gà đẻ trứng']])}`,
+     hoi:{q:'Đặc điểm chỉ có ở sinh sản hữu tính là',o:['tạo cá thể mới','có nguyên phân','có sự kết hợp hai giao tử','truyền vật chất di truyền'],d:2,g:'Tinh trùng và trứng kết hợp thành hợp tử.'}},
+    {t:'Ưu và nhược điểm',
+     h:'<ul><li><b>Vô tính</b>: nhanh, một cá thể cũng sinh sản được; tốt khi môi trường <b>ổn định</b>. Nhược: con giống nhau nên dịch bệnh có thể gây hại hàng loạt.</li><li><b>Hữu tính</b>: con đa dạng, thích nghi khi môi trường <b>thay đổi</b>. Nhược: tốn thời gian, năng lượng, cần gặp bạn tình.</li></ul>',
+     saiHay:'Cho rằng sinh sản hữu tính luôn tốt hơn. Trong môi trường ổn định, vô tính tăng số lượng nhanh hơn.',
+     hoi:{q:'Môi trường thay đổi mạnh, quần thể có lợi thế là',o:['quần thể sinh sản hữu tính','quần thể sinh sản vô tính','cả hai như nhau','quần thể ít cá thể'],d:0,g:'Có nhiều kiểu gene khác nhau nên dễ có cá thể sống sót.'}},
+    {t:'Hợp tử',
+     h:`<p>Giao tử đực (n) kết hợp giao tử cái (n) tạo <b>hợp tử</b> (2n), hợp tử nguyên phân và phân hoá thành cơ thể mới.</p>${giua('Số tế bào sau k lần phân đôi: $2^k$')}`,
+     hoi:{q:'1 vi khuẩn phân đôi 4 lần cho',o:['8 tế bào','16 tế bào','4 tế bào','32 tế bào'],d:1,g:'2 · 2 · 2 · 2 = 16.'}},
+  ],
+  nhoNhanh:[['Vô tính','Không có thụ tinh, con giống mẹ'],['Hữu tính','Giao tử, thụ tinh, con đa dạng'],['Môi trường ổn định','Vô tính có lợi'],['Môi trường đổi','Hữu tính có lợi'],['k lần phân đôi','$2^k$ tế bào']],
+  dang:[
+    {t:'Phân biệt, so sánh hai hình thức',ids:['p','b','l','q1','q2','q3','d1'],
+     nhan:'Cho ví dụ hoặc tình huống dịch bệnh, hỏi hình thức sinh sản, lí do.',
+     cach:['Mọc từ thân, rễ, lá, củ, hoặc phân đôi, nảy chồi: vô tính.','Mọc từ hạt, có trứng và tinh trùng: hữu tính.','Chết hàng loạt vì bệnh: thường do các cá thể cùng kiểu gene.'],
+     vd:{de:'Khoai tây trồng bằng củ là hình thức nào?',giai:['Củ là phần thân của cây mẹ.','Không có thụ tinh nên là sinh sản vô tính.']},
+     sai:'Cho rằng thực vật chỉ sinh sản hữu tính.'},
+    {t:'Tính số tế bào',ids:['n1'],
+     nhan:'Cho thời gian mỗi lần phân đôi và tổng thời gian.',
+     cach:['Số lần phân đôi = tổng thời gian : thời gian một lần.','Số tế bào = số ban đầu · $2^k$.'],
+     vd:{de:'30 phút phân đôi một lần, từ 1 tế bào, sau 2 giờ có bao nhiêu?',giai:['120 : 30 = 4 lần.','$2^4 = 16$ tế bào.']},
+     sai:'Lấy số lần nhân 2.'},
+  ],
+  giai:{n1:'Tính số lần phân đôi trước, rồi lấy luỹ thừa của 2.'},
+},11);

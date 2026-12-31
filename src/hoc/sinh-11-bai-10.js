@@ -1,0 +1,36 @@
+/* Bài học: Sinh học 11, Bài 10. Tuần hoàn ở động vật */
+const {bai,giua,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(10,{
+  sim:'sinh-tim',
+  moTa:'Hệ tuần hoàn hở, kín, đơn, kép; chu kì tim, huyết áp, vận tốc máu, điều hoà và phòng bệnh tim mạch.',
+  mucTieu:['Phân biệt được các dạng hệ tuần hoàn.','Trình bày được chu kì tim, tính tự động của tim.','Giải thích được sự thay đổi huyết áp, vận tốc máu trong hệ mạch.','Tính được nhịp tim, lưu lượng tim.'],
+  lyThuyet:[
+    {t:'Các dạng hệ tuần hoàn',
+     h:`${y([['Hở','máu có đoạn chảy vào khoang cơ thể, áp lực thấp, chậm: côn trùng, trai, ốc'],['Kín','máu chảy trong mạch kín, áp lực cao, nhanh: giun đốt, mực, động vật có xương sống'],['Đơn (kín)','một vòng, tim 2 ngăn: cá'],['Kép (kín)','hai vòng: lưỡng cư, bò sát, chim, thú']])}`,
+     hoi:{q:'Động vật có hệ tuần hoàn hở là',o:['giun đất','mực ống','châu chấu','cá chép'],d:2,g:'Châu chấu là côn trùng.'}},
+    {t:'Tim và chu kì tim',
+     h:'<p>Tim đập được là nhờ <b>hệ dẫn truyền</b>: nút xoang nhĩ → nút nhĩ thất → bó His → mạng Purkinje. Vì vậy tim cắt rời vẫn đập một thời gian (tính tự động).</p><p>Chu kì tim người trưởng thành khoảng 0,8 giây: <b>tâm nhĩ co 0,1</b> → <b>tâm thất co 0,3</b> → <b>dãn chung 0,4</b>.</p>'+giua('Nhịp tim = 60 : thời gian một chu kì (giây)'),
+     saiHay:'Cho rằng tim làm việc không nghỉ. Trong 0,8 giây, tâm thất nghỉ 0,5 giây.',
+     hoi:{q:'Nơi tự phát xung điện của tim là',o:['nút xoang nhĩ','bó His','mạng Purkinje','nút nhĩ thất'],d:0,g:'Nút xoang nhĩ phát xung rồi truyền đi khắp tim.'}},
+    {t:'Huyết áp và vận tốc máu',
+     h:`${bang(['','Động mạch','Mao mạch','Tĩnh mạch'],[['Huyết áp','cao nhất','thấp','thấp nhất'],['Tổng tiết diện','nhỏ nhất','lớn nhất','lớn hơn động mạch chủ'],['Vận tốc máu','nhanh nhất','<b>chậm nhất</b>','tăng dần về tim']])}<p>Huyết áp giảm dần từ động mạch đến tĩnh mạch do ma sát. Vận tốc máu <b>tỉ lệ nghịch</b> với tổng tiết diện; máu chảy chậm ở mao mạch để kịp trao đổi chất.</p>`,
+     hoi:{q:'Máu chảy chậm nhất ở mao mạch vì',o:['huyết áp cao nhất','thành dày','có van','tổng tiết diện lớn nhất'],d:3,g:'Mỗi mao mạch nhỏ nhưng số lượng rất nhiều.'}},
+    {t:'Điều hoà và phòng bệnh',
+     h:'<p>Thần kinh giao cảm, adrenaline: tim đập <b>nhanh, mạnh</b>; đối giao cảm: tim đập <b>chậm, yếu</b>. Huyết áp tăng cao thì thụ thể áp lực báo về hành não để tim đập chậm lại, mạch dãn.</p><p>Phòng bệnh: ăn ít muối, ít mỡ động vật, không thuốc lá, tập thể dục đều, hạn chế rượu bia.</p>',
+     hoi:{q:'Người huyết áp cao nên hạn chế',o:['rau','muối','nước lọc','trái cây'],d:1,g:'Nhiều muối làm giữ nước, tăng thể tích máu.'}},
+  ],
+  nhoNhanh:[['Chu kì tim','Nhĩ co, thất co, dãn chung'],['Nhịp tim','60 : chu kì'],['Lưu lượng tim','Nhịp tim · thể tích mỗi lần co'],['Huyết áp','Cao nhất ở động mạch chủ'],['Vận tốc','Chậm nhất ở mao mạch'],['Tuần hoàn đơn','Cá']],
+  dang:[
+    {t:'Dạng hệ tuần hoàn, hoạt động của tim mạch',ids:['p','b','l','q1','q2','d1'],
+     nhan:'Hỏi động vật có hệ tuần hoàn nào, thứ tự các pha, đọc bảng huyết áp và vận tốc.',
+     cach:['Thứ tự pha: nhĩ co, thất co, dãn chung.','Bảng: huyết áp chỉ giảm dần; vận tốc giảm tới mao mạch rồi tăng lại.'],
+     vd:{de:'Ở tĩnh mạch chủ huyết áp gần bằng 0, vì sao máu vẫn về tim?',giai:['Tĩnh mạch có van ngăn máu chảy ngược.','Cơ xương co bóp ép tĩnh mạch, tim dãn và lồng ngực nở tạo sức hút.']},
+     sai:'Cho rằng huyết áp thấp thì máu chảy chậm nhất.'},
+    {t:'Nhịp tim, lưu lượng, thời gian nghỉ',ids:['n1','n2','n3'],
+     nhan:'Cho chu kì tim, nhịp tim, thể tích mỗi lần co.',
+     cach:['Lưu lượng = nhịp · thể tích mỗi lần.','Nhịp = 60 : chu kì.','Thời gian nghỉ của tâm thất mỗi chu kì = chu kì − thời gian tâm thất co.'],
+     vd:{de:'Chu kì tim 0,75 giây, mỗi lần tim đẩy 80 mL. Tính lưu lượng tim mỗi phút.',giai:['Nhịp tim: 60 : 0,75 = 80 lần/phút.','80 · 80 = 6 400 mL/phút.']},
+     sai:'Chỉ lấy pha dãn chung làm thời gian nghỉ của tâm thất.'},
+  ],
+  giai:{n1:'Nhân nhịp tim với lượng máu mỗi lần co.',n2:'Lấy 60 giây chia cho thời gian một chu kì.',n3:'Tìm số chu kì trong một phút và thời gian nghỉ trong mỗi chu kì.'},
+},11);

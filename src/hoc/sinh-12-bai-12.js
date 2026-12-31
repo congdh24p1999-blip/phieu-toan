@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 12. Đột biến nhiễm sắc thể */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(12,{
+  moTa:'Đột biến cấu trúc và số lượng NST: các dạng, cơ chế, hậu quả, vai trò và bài tập.',
+  mucTieu:['Phân biệt được bốn dạng đột biến cấu trúc.','Trình bày được cơ chế phát sinh lệch bội, đa bội.','Tính được số NST, tỉ lệ giao tử của thể tứ bội.','Nêu được vai trò trong tiến hoá, chọn giống, y học.'],
+  lyThuyet:[
+    {t:'Đột biến cấu trúc',
+     h:`${y([['Mất đoạn','giảm gene, thường nguy hiểm nhất: hội chứng tiếng mèo kêu (mất đoạn NST 5)'],['Lặp đoạn','tăng số bản sao gene; tạo điều kiện cho gene mới'],['Đảo đoạn','đoạn quay 180°, lượng gene không đổi, thay đổi vị trí'],['Chuyển đoạn','trao đổi giữa các NST không tương đồng hoặc đổi chỗ trong một NST; giảm khả năng sinh sản; ung thư máu ác tính']])}`,
+     hoi:{q:'ABCDE•FGH thành ABCFGH là',o:['đảo đoạn','lặp đoạn','chuyển đoạn','mất đoạn'],d:3,g:'Đoạn DE cùng tâm động đã mất; NST mất tâm động sẽ tiêu biến.'}},
+    {t:'Lệch bội',
+     h:`${bang(['Thể','Bộ NST','Ví dụ'],[['Một','2n − 1','Turner (XO)'],['Ba','2n + 1','Down (ba NST 21), Klinefelter (XXY)'],['Bốn','2n + 2',''],['Không','2n − 2','']])}<p>Cơ chế: một hoặc vài cặp NST <b>không phân li</b>, tạo giao tử n + 1, n − 1. Tuổi mẹ càng cao, nguy cơ con mắc Down càng lớn.</p>`,
+     hoi:{q:'Người mắc hội chứng Down có số NST là',o:['45','47','46','48'],d:1,g:'2n + 1 = 47.'}},
+    {t:'Đa bội',
+     h:`${y([['Tự đa bội','3n, 4n: bộ NST của <b>cùng một loài</b>. Thể 3n thường bất thụ, quả không hạt'],['Dị đa bội','bộ NST của <b>hai loài</b>: lai xa rồi đa bội hoá thành thể song nhị bội, hữu thụ']])}<p>Colchicine cản trở hình thành thoi phân bào nên tạo đa bội. Thể đa bội có tế bào to, cơ quan lớn, chống chịu tốt; phổ biến ở thực vật.</p>`,
+     saiHay:'Gọi thể 3 (2n + 1) là thể tam bội (3n).',
+     hoi:{q:'Dưa hấu không hạt thường là thể',o:['tam bội','ba','tứ bội','một'],d:0,g:'3n giảm phân không bình thường nên không có hạt.'}},
+    {t:'Giao tử của thể tứ bội',
+     h:`<p>Ở 4n, giao tử 2n nhận 2 trong 4 allele:</p>${y([['AAAa','1/2 AA : 1/2 Aa'],['AAaa','1/6 AA : 4/6 Aa : 1/6 aa'],['Aaaa','1/2 Aa : 1/2 aa']])}`,
+     hoi:{q:'AAaa tự thụ, tỉ lệ kiểu hình lặn là',o:['1/6','1/4','1/36','1/12'],d:2,g:'1/6 · 1/6.'}},
+  ],
+  nhoNhanh:[['Mất đoạn','Giảm gene'],['Đảo đoạn','Không đổi lượng gene'],['Thể ba','2n + 1'],['Tam bội','3n'],['Song nhị bội','2n loài A + 2n loài B'],['AAaa','1 : 4 : 1']],
+  dang:[
+    {t:'Nhận dạng, cơ chế, hậu quả',ids:['p','b','c','l','q1','d2'],
+     nhan:'So sánh trình tự NST trước và sau, ghép bệnh với dạng đột biến, biểu đồ tuổi mẹ.',
+     cach:['Đếm xem đoạn nào mất, lặp, đổi thứ tự.','Down, Turner, Klinefelter: lệch bội. Tiếng mèo kêu: mất đoạn.'],
+     vd:{de:'ABCDEF•GH thành ABEDCF•GH. Dạng nào?',giai:['Đoạn CDE quay thành EDC.','Đảo đoạn không chứa tâm động.']},
+     sai:'Nhầm đột biến gene với đột biến NST.'},
+    {t:'Tính số NST, số dạng, tỉ lệ kiểu hình',ids:['q2','n1','n2','n3','n4','d1'],
+     nhan:'Cho 2n, tên thể đột biến; phép lai tứ bội; lai xa.',
+     cach:['Số dạng thể ba đơn bằng số cặp n.','Song nhị bội: cộng 2n của hai loài.','Phép lai tứ bội: tính tỉ lệ giao tử aa mỗi bên, nhân ra tỉ lệ lặn, lấy 1 trừ.'],
+     vd:{de:'AAaa × Aaaa: tỉ lệ cây trội?',giai:['aa: 1/6 và 1/2, lặn 1/12.','Trội 11/12.']},
+     sai:'Lấy n của hai loài cộng lại rồi dừng. Đó mới là con lai bất thụ.'},
+  ],
+  giai:{n1:'Đọc tên thể đột biến để biết bộ NST so với 2n.',n2:'Tính tỉ lệ giao tử aa của mỗi bên, suy ra tỉ lệ quả vàng.',n3:'Mỗi dạng thể ba thừa NST ở một cặp khác nhau.',n4:'Thể song nhị bội mang cả hai bộ 2n.'},
+},12);

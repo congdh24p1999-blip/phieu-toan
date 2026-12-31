@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 12. Miễn dịch ở người và động vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(12,{
+  moTa:'Miễn dịch không đặc hiệu và đặc hiệu, dịch thể và tế bào, trí nhớ miễn dịch, vaccine, dị ứng, bệnh tự miễn.',
+  mucTieu:['Phân biệt được miễn dịch không đặc hiệu và đặc hiệu.','Trình bày được vai trò của tế bào B, T, kháng thể.','Giải thích được cơ sở của vaccine.','Nêu được dị ứng, tự miễn, suy giảm miễn dịch.'],
+  lyThuyet:[
+    {t:'Miễn dịch không đặc hiệu',
+     h:'<p>Có <b>từ khi sinh ra</b>, chống mọi mầm bệnh như nhau.</p><ul><li>Hàng rào ngoài: da, niêm mạc, nước mắt, dịch vị.</li><li>Bên trong: <b>thực bào</b>, <b>viêm</b>, <b>sốt</b>, protein chống mầm bệnh (interferon), tế bào giết tự nhiên.</li></ul><p>Viêm: tế bào mast tiết histamine → mạch dãn, tăng tính thấm → bạch cầu đến thực bào. Vì vậy chỗ viêm nóng, đỏ, sưng, đau.</p>',
+     hoi:{q:'Phản ứng nào là miễn dịch không đặc hiệu?',o:['Tạo kháng thể','Tế bào T độc','Thực bào','Tế bào nhớ'],d:2,g:'Thực bào không phân biệt loại mầm bệnh.'}},
+    {t:'Miễn dịch đặc hiệu',
+     h:`<p>Chỉ có ở động vật có xương sống, nhận diện từng <b>kháng nguyên</b>. Tế bào trình diện kháng nguyên hoạt hoá <b>tế bào T hỗ trợ</b>, tế bào này kích hoạt hai nhánh:</p>${bang(['','Dịch thể','Tế bào'],[['Tế bào chính','B → tương bào','T độc'],['Vũ khí','<b>kháng thể</b> trong máu, bạch huyết','perforin, enzyme làm tan tế bào nhiễm'],['Mục tiêu','mầm bệnh, độc tố ngoài tế bào','tế bào nhiễm virus, tế bào ung thư']])}`,
+     hoi:{q:'Tế bào tiết ra kháng thể là',o:['tương bào','T độc','đại thực bào','hồng cầu'],d:0,g:'Tế bào B được hoạt hoá, phân chia thành tương bào.'}},
+    {t:'Trí nhớ miễn dịch và vaccine',
+     h:'<p>Lần đầu gặp kháng nguyên: đáp ứng <b>chậm, yếu</b>, để lại <b>tế bào nhớ</b>. Lần sau: đáp ứng <b>nhanh, mạnh, kéo dài</b>. Vaccine chứa kháng nguyên không còn khả năng gây bệnh, tạo sẵn tế bào nhớ.</p>',
+     saiHay:'Coi tiêm vaccine là tiêm kháng thể. Tiêm kháng thể là huyết thanh, có tác dụng ngay nhưng ngắn.',
+     hoi:{q:'Người từng mắc thuỷ đậu hiếm khi mắc lại nhờ',o:['da dày hơn','virus yếu đi','uống thuốc','tế bào nhớ'],d:3,g:'Đáp ứng thứ phát tiêu diệt virus trước khi phát bệnh.'}},
+    {t:'Khi hệ miễn dịch trục trặc',
+     h:`${y([['Dị ứng','phản ứng quá mức với chất bình thường vô hại (phấn hoa, hải sản); nặng nhất là sốc phản vệ'],['Tự miễn','tấn công tế bào của chính mình (viêm khớp dạng thấp, tiểu đường type 1)'],['Suy giảm miễn dịch','HIV phá tế bào T hỗ trợ']])}`,
+     hoi:{q:'Hắt hơi khi hít phấn hoa là',o:['bệnh tự miễn','dị ứng','suy giảm miễn dịch','miễn dịch tế bào'],d:1,g:'Phấn hoa là dị nguyên.'}},
+  ],
+  nhoNhanh:[['Không đặc hiệu','Da, thực bào, viêm, sốt'],['Dịch thể','B, kháng thể'],['Qua tế bào','T độc'],['T hỗ trợ','Kích hoạt cả hai nhánh'],['Vaccine','Tạo tế bào nhớ'],['Lần hai','Nhanh, mạnh hơn']],
+  dang:[
+    {t:'Phân loại, vai trò các tế bào',ids:['p','b','l','q1','q2'],
+     nhan:'Hỏi thành phần thuộc loại miễn dịch nào, trình tự phản ứng viêm.',
+     cach:['Có từ “kháng thể, T, B, nhớ”: đặc hiệu. Da, viêm, sốt, thực bào: không đặc hiệu.','Viêm: tổn thương, histamine, dãn mạch, bạch cầu đến.'],
+     vd:{de:'Tế bào nhiễm virus bị tiêu diệt chủ yếu bằng cách nào?',giai:['Virus đã nằm trong tế bào, kháng thể không tới được.','Tế bào T độc làm tan tế bào nhiễm: miễn dịch tế bào.']},
+     sai:'Cho rằng T độc tiết kháng thể.'},
+    {t:'Vaccine, đồ thị kháng thể',ids:['n1','d1'],
+     nhan:'Tính số người có miễn dịch, so hai lần tiếp xúc kháng nguyên.',
+     cach:['Nhân lần lượt các tỉ lệ phần trăm.','Đồ thị: so thời gian bắt đầu tăng, độ cao đỉnh, thời gian duy trì của hai lần.'],
+     vd:{de:'500 trẻ, 80% được tiêm, 90% số đó có miễn dịch. Có bao nhiêu trẻ được bảo vệ?',giai:['500 · 80% = 400 trẻ được tiêm.','400 · 90% = 360 trẻ.']},
+     sai:'Cộng hai tỉ lệ.'},
+  ],
+  giai:{n1:'Nhân tổng số trẻ với hai tỉ lệ phần trăm.'},
+},11);

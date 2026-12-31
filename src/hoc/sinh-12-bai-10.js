@@ -1,0 +1,36 @@
+/* Bài học: Sinh học 12, Bài 10. Di truyền giới tính và di truyền liên kết với giới tính */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(10,{
+  sim:'sinh-lienketx',
+  moTa:'NST giới tính, cơ chế xác định giới tính, di truyền liên kết X, liên kết Y và bài tập phả hệ.',
+  mucTieu:['Nêu được các kiểu NST giới tính.','Trình bày được đặc điểm di truyền của gene trên X, trên Y.','Viết được sơ đồ lai liên kết giới tính.','Tính được xác suất sinh con bệnh.'],
+  lyThuyet:[
+    {t:'NST giới tính',
+     h:`${y([['XX cái, XY đực','người, thú, ruồi giấm'],['ZW cái, ZZ đực','chim, bướm, một số cá'],['XX cái, XO đực','châu chấu']])}<p>Trên X và Y có vùng <b>tương đồng</b> (gene thành cặp) và vùng <b>không tương đồng</b> (gene chỉ có ở một NST).</p>`,
+     hoi:{q:'Gà mái có cặp NST giới tính là',o:['XX','ZZ','ZW','XY'],d:2,g:'Ở chim, con cái là giới dị giao tử.'}},
+    {t:'Gene trên X, không có allele trên Y',
+     h:`<p>Con đực XY chỉ cần <b>một</b> allele lặn đã biểu hiện nên bệnh hay gặp ở nam. Đặc điểm: <b>lai thuận và lai nghịch cho kết quả khác nhau</b>, <b>di truyền chéo</b> (ông ngoại → mẹ → cháu trai).</p>${bang(['Phép lai','Con gái','Con trai'],[['X^AX^a × X^AY','100% bình thường','1/2 bệnh'],['X^aX^a × X^AY','100% bình thường, mang allele bệnh','100% bệnh'],['X^AX^a × X^aY','1/2 bệnh','1/2 bệnh']])}`,
+     saiHay:'Cho rằng con trai nhận allele bệnh trên X từ bố. Bố chỉ cho con trai NST Y.',
+     hoi:{q:'Con trai mù màu nhận allele bệnh từ',o:['bố','cả bố và mẹ','ông nội','mẹ'],d:3,g:'Con trai nhận X từ mẹ, Y từ bố.'}},
+    {t:'Gene trên Y',
+     h:'<p>Gene ở vùng không tương đồng của Y di truyền <b>thẳng</b>: bố truyền cho <b>tất cả con trai</b>, con gái không có.</p>',
+     hoi:{q:'Tật dính ngón do gene trên Y. Bố bị tật thì',o:['mọi con trai bị','mọi con gái bị','một nửa con trai bị','không con nào bị'],d:0,g:'Con trai luôn nhận Y của bố.'}},
+    {t:'Ứng dụng',
+     h:'<p>Phân biệt sớm giới tính ở vật nuôi (màu trứng tằm, lông gà con), điều khiển tỉ lệ đực cái; tư vấn di truyền các bệnh mù màu, máu khó đông.</p>',
+     hoi:{q:'Người mẹ mang allele máu khó đông, bố bình thường, nên tư vấn',o:['mọi con đều bệnh','mỗi con trai có xác suất bệnh 1/2','chỉ con gái bệnh','không con nào bệnh'],d:1,g:'Con trai nhận X^A hoặc X^a của mẹ.'}},
+  ],
+  nhoNhanh:[['Người','XX nữ, XY nam'],['Chim','ZZ trống, ZW mái'],['Trên X','Di truyền chéo'],['Trên Y','Di truyền thẳng'],['2 allele trên X','3 kiểu gene ở XX, 2 ở XY'],['Mẹ dị hợp','1/2 con trai bệnh']],
+  dang:[
+    {t:'Đặc điểm di truyền, dấu hiệu nhận biết',ids:['p','b','q1','q2','d2'],
+     nhan:'Hỏi gene nằm trên NST nào, kết quả một phép lai.',
+     cach:['Lai thuận khác lai nghịch, tính trạng phân bố không đều hai giới: gene trên X.','Chỉ có ở giới đực, bố truyền cho mọi con trai: gene trên Y.'],
+     vd:{de:'Ruồi cái mắt trắng × đực mắt đỏ, trội là đỏ. F1?',giai:['X^aX^a × X^AY.','Cái đều đỏ, đực đều trắng.']},
+     sai:'Kết luận gene trên X chỉ vì con trai bệnh nhiều hơn một lần.'},
+    {t:'Tính xác suất, số kiểu gene, phả hệ',ids:['n1','n2','n3','d1'],
+     nhan:'Cho kiểu gene bố mẹ; số allele trên X; sơ đồ phả hệ.',
+     cach:['Phân biệt “con trai bị bệnh” (tính trên mọi con) với “bệnh trong số con trai”.','k allele trên X: k(k + 1) : 2 kiểu gene ở XX, k kiểu ở XY.'],
+     vd:{de:'X^AX^a × X^AY: xác suất sinh một con trai bệnh?',giai:['Con trai 1/2, nhận X^a 1/2.','1/4 = 25%.']},
+     sai:'Trả lời 50% khi đề hỏi trên tổng số con.'},
+  ],
+  giai:{n1:'Viết sơ đồ lai với X và Y, đọc kĩ đề hỏi trên tổng số con hay trong số con trai.',n2:'Giới XX tính như gene trên NST thường, giới XY chỉ mang một allele.',n3:'Viết sơ đồ lai, lấy tỉ lệ tìm được nhân với tổng số con.'},
+},12);

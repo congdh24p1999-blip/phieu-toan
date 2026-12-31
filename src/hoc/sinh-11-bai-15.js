@@ -1,0 +1,36 @@
+/* Bài học: Sinh học 11, Bài 15. Cảm ứng ở thực vật */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(15,{
+  sim:'sinh-huongsang',
+  moTa:'Hướng động và ứng động ở thực vật, vai trò của auxin, ứng dụng trong trồng trọt.',
+  mucTieu:['Phân biệt được hướng động với ứng động.','Giải thích được hướng sáng, hướng trọng lực nhờ auxin.','Vận dụng được trong trồng trọt.'],
+  lyThuyet:[
+    {t:'Hướng động',
+     h:`<p>Phản ứng với kích thích từ <b>một hướng xác định</b>. Dương: hướng tới; âm: tránh xa.</p>${y([['Hướng sáng','ngọn dương, rễ âm'],['Hướng trọng lực','rễ dương, ngọn âm'],['Hướng hoá','rễ hướng tới chất dinh dưỡng, tránh chất độc'],['Hướng nước','rễ hướng tới nơi ẩm'],['Hướng tiếp xúc','tua cuốn quấn quanh giá thể']])}`,
+     hoi:{q:'Tua cuốn của cây bầu quấn quanh cọc là',o:['hướng nước','ứng động','hướng trọng lực','hướng tiếp xúc'],d:3,g:'Kích thích là sự va chạm với cọc.'}},
+    {t:'Vai trò của auxin trong hướng sáng',
+     h:'<p>Chiếu sáng một phía, auxin dồn về <b>phía tối</b>. Ở thân, auxin nhiều làm tế bào phía tối <b>dài nhanh hơn</b>, thân cong về phía sáng. Nơi nhận kích thích là <b>đỉnh</b> bao lá mầm hoặc đỉnh ngọn.</p>',
+     saiHay:'Nói auxin tập trung ở phía sáng làm cây cong về phía đó.',
+     hoi:{q:'Cắt bỏ đỉnh bao lá mầm rồi chiếu sáng một phía thì',o:['không cong','cong nhiều hơn','cong về phía tối','cong xuống đất'],d:0,g:'Đỉnh là nơi nhận kích thích và là nguồn auxin.'}},
+    {t:'Ứng động',
+     h:`<p>Phản ứng với kích thích <b>không định hướng</b>.</p>${y([['Ứng động sinh trưởng','do hai mặt cơ quan lớn không đều: hoa mười giờ, hoa tulip nở'],['Ứng động không sinh trưởng','do thay đổi sức trương nước: lá trinh nữ cụp, khí khổng đóng mở, cây bắt ruồi']])}`,
+     hoi:{q:'Lá trinh nữ cụp khi bị chạm là',o:['hướng tiếp xúc','ứng động sinh trưởng','ứng động không sinh trưởng','hướng sáng'],d:2,g:'Tế bào ở gốc cuống lá mất nước đột ngột, chạm phía nào lá cũng cụp như nhau.'}},
+    {t:'Ứng dụng',
+     h:'<ul><li>Làm giàn cho bầu, mướp (hướng tiếp xúc).</li><li>Bón phân quanh gốc theo tán để rễ lan rộng (hướng hoá).</li><li>Xoay chậu cảnh để cây mọc đều (hướng sáng).</li><li>Tưới rãnh quanh gốc để rễ ăn sâu, rộng (hướng nước).</li></ul>',
+     hoi:{q:'Xoay chậu cây cạnh cửa sổ mỗi tuần để',o:['đất tơi xốp','cây không mọc lệch về một phía','rễ hút nước tốt','diệt sâu'],d:1,g:'Ngọn cây luôn hướng về phía cửa sổ.'}},
+  ],
+  nhoNhanh:[['Hướng động','Kích thích một hướng'],['Ứng động','Kích thích không định hướng'],['Ngọn','Hướng sáng dương, trọng lực âm'],['Rễ','Hướng trọng lực dương, nước dương'],['Auxin','Dồn về phía tối'],['Trinh nữ','Ứng động không sinh trưởng']],
+  dang:[
+    {t:'Phân biệt các kiểu, ứng dụng',ids:['p','b','l','q1','q2','h1'],
+     nhan:'Cho hiện tượng hỏi hướng động hay ứng động, kiểu gì.',
+     cach:['Hướng phản ứng có phụ thuộc hướng kích thích không? Có: hướng động. Không: ứng động.','Gọi tên theo tác nhân: sáng, nước, hoá chất, trọng lực, tiếp xúc.'],
+     vd:{de:'Hoa bồ công anh nở lúc sáng, khép lúc tối là kiểu nào?',giai:['Ánh sáng ban ngày đến từ mọi phía, hoa nở không theo hướng nào.','Đó là ứng động (sinh trưởng).']},
+     sai:'Gọi lá trinh nữ cụp là hướng tiếp xúc.'},
+    {t:'Thí nghiệm bao lá mầm, tính độ chênh lệch',ids:['n1','d1'],
+     nhan:'Cây nguyên, cắt đỉnh, bọc đỉnh; hoặc tốc độ dài ra của hai mặt.',
+     cach:['Chỉ cây còn đỉnh và đỉnh nhận được ánh sáng mới cong.','Chênh lệch = hiệu tốc độ · số ngày.'],
+     vd:{de:'Mặt sáng dài 1 mm/ngày, mặt tối 4 mm/ngày. Sau 5 ngày chênh bao nhiêu?',giai:['(4 − 1) · 5 = 15 mm.']},
+     sai:'Cho rằng bọc phần gốc cũng làm cây không cong.'},
+  ],
+  giai:{n1:'Lấy hiệu độ dài thêm mỗi ngày của hai mặt nhân với số ngày.'},
+},11);

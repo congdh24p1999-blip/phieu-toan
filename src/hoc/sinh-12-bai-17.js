@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 17. Thực hành: Thí nghiệm về thường biến ở cây trồng */
+const {bai,giua}=require('./ki-hieu-sinh.js');
+module.exports=bai(17,{
+  moTa:'Bố trí thí nghiệm chứng minh thường biến ở cây trồng, xử lí số liệu, kết luận.',
+  mucTieu:['Bố trí được thí nghiệm thường biến.','Giải thích được vì sao phải dùng cành cùng một cây.','Xử lí được số liệu, rút ra kết luận đúng.'],
+  lyThuyet:[
+    {t:'Nguyên tắc',
+     h:'<p>Dùng các cành giâm từ <b>một cây mẹ</b> để <b>cùng kiểu gene</b>. Chỉ thay đổi <b>một</b> yếu tố môi trường (ánh sáng, phân, nước). Khác biệt kiểu hình là do môi trường.</p>',
+     hoi:{q:'Vì sao dùng cành từ một cây mẹ?',o:['Các cây có cùng kiểu gene','Dễ sống hơn','Rẻ hơn','Lá đẹp hơn'],d:0,g:'Loại trừ khác biệt do kiểu gene.'}},
+    {t:'Chọn cây, bố trí',
+     h:'<p>Cây dễ giâm, lớn nhanh: khoai lang, rau muống, dừa cạn, thài lài. Chia đều vào các chậu cùng loại đất, đánh dấu, chăm sóc như nhau. <b>Đối chứng</b> là nhóm ở điều kiện bình thường (ví dụ không bón thêm phân đạm).</p>',
+     hoi:{q:'Thí nghiệm về phân đạm, nhóm đối chứng là nhóm',o:['bón nhiều nhất','để trong tối','không bón thêm phân đạm','không tưới nước'],d:2,g:'Chỉ khác nhau về phân đạm.'}},
+    {t:'Đo và xử lí số liệu',
+     h:`${giua('Giá trị trung bình = tổng các giá trị : số cây')}<p>Tăng số cây, lặp lại nhiều chậu để <b>giảm sai số</b> khi các cây trong một nhóm chênh nhau nhiều.</p>`,
+     saiHay:'Chỉ trồng một cây mỗi điều kiện. Khác biệt có thể do ngẫu nhiên.',
+     hoi:{q:'Chiều cao 10, 12, 14 cm. Trung bình là',o:['11 cm','36 cm','14 cm','12 cm'],d:3,g:'36 : 3 = 12.'}},
+    {t:'Kết luận',
+     h:'<p>Cây trong bóng thân dài, lá nhạt màu so với cây ngoài sáng: đây là <b>thường biến</b>. Chuyển lại ra sáng, lá mới mọc sẽ xanh đậm.</p>',
+     hoi:{q:'Cây rau muống ở nơi râm thân dài, lá nhạt là do',o:['đột biến','thường biến','biến dị tổ hợp','lai giống'],d:1,g:'Kiểu gene như nhau, chỉ môi trường khác.'}},
+  ],
+  nhoNhanh:[['Cùng cây mẹ','Cùng kiểu gene'],['Đổi','Một yếu tố môi trường'],['Kết quả khác nhau','Do môi trường'],['Giảm sai số','Nhiều cây, lặp lại']],
+  dang:[
+    {t:'Bố trí, giải thích, đọc bảng',ids:['p','b','q1','q2','h1','h2','d1'],
+     nhan:'Hỏi mục đích thao tác, nhóm đối chứng, bảng chiều dài thân và diện tích lá.',
+     cach:['So từng chỉ tiêu giữa hai nhóm.','Quy về nguyên nhân là yếu tố duy nhất bị thay đổi.'],
+     vd:{de:'Hai nhóm vừa khác ánh sáng, vừa khác lượng nước. Kết luận được không?',giai:['Hai yếu tố cùng thay đổi.','Không biết khác biệt do yếu tố nào, cần làm lại.']},
+     sai:'Kết luận cây đã bị đột biến.'},
+    {t:'Tính giá trị trung bình',ids:['n1'],
+     nhan:'Cho số đo của từng cây.',
+     cach:['Cộng rồi chia cho số cây.'],
+     vd:{de:'Các cây cao 16; 18; 20; 22 cm. Trung bình?',giai:['76 : 4 = 19 cm.']},
+     sai:'Chia nhầm số cây.'},
+  ],
+  giai:{n1:'Cộng chiều cao rồi chia cho số cây.'},
+},12);

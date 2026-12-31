@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 7. Cấu trúc và chức năng của nhiễm sắc thể */
+const {bai,giua,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(7,{
+  moTa:'Cấu trúc siêu hiển vi, chức năng của NST, sự vận động của NST trong nguyên phân, giảm phân, thụ tinh.',
+  mucTieu:['Mô tả được các mức xoắn của NST.','Nêu được chức năng của NST, của tâm động, đầu mút.','Giải thích được sự truyền NST qua phân bào, thụ tinh.','Tính được số NST ở các kì, mức xoắn.'],
+  lyThuyet:[
+    {t:'Các mức xoắn',
+     h:`<p>DNA quấn quanh 8 phân tử histone (147 cặp nucleotide) thành <b>nucleosome</b>.</p>${giua('DNA (2 nm) -> sợi cơ bản (10 nm) -> sợi nhiễm sắc (30 nm) -> sợi siêu xoắn (300 nm) -> chromatid (700 nm)')}<p>Xoắn giúp thu gọn hàng nghìn lần để nằm trong nhân và phân li dễ dàng.</p>`,
+     hoi:{q:'Đơn vị cấu trúc cơ bản của NST là',o:['chromatid','nucleosome','tâm động','gene'],d:1,g:'Gồm DNA và 8 phân tử histone.'}},
+    {t:'Ba trình tự đặc biệt',
+     h:`${y([['Tâm động','nơi gắn thoi phân bào'],['Đầu mút','bảo vệ NST, giữ chúng không dính vào nhau'],['Trình tự khởi đầu tái bản','nơi bắt đầu nhân đôi DNA']])}`,
+     hoi:{q:'NST mất tâm động thì',o:['nhân đôi nhanh hơn','dính vào NST khác','không có gene','không di chuyển được về cực tế bào'],d:3,g:'Thoi phân bào không gắn được.'}},
+    {t:'Chức năng và bộ NST',
+     h:'<p>NST <b>mang gene</b> xếp theo hàng dọc ở các <b>locus</b>, truyền thông tin di truyền, điều hoà hoạt động gene qua mức xoắn. Mỗi loài có bộ NST đặc trưng về <b>số lượng, hình dạng, cấu trúc</b>; số lượng nhiều không có nghĩa là tiến hoá hơn.</p>',
+     saiHay:'Cho rằng loài nhiều NST thì tiến hoá cao hơn. Gà có 78, người có 46.',
+     hoi:{q:'Vị trí của một gene trên NST gọi là',o:['locus','allele','codon','exon'],d:0,g:'Hai allele của một gene nằm ở cùng locus trên hai NST tương đồng.'}},
+    {t:'NST trong phân bào và thụ tinh',
+     h:`${bang(['Kì','Nguyên phân','Giảm phân II'],[['Kì giữa','2n kép','n kép'],['Kì sau','4n đơn','2n đơn'],['Tế bào con','2n đơn','n đơn']])}<p>Nguyên phân giữ nguyên 2n, giảm phân tạo giao tử n, thụ tinh khôi phục 2n. Phân li độc lập và trao đổi chéo ở giảm phân tạo nhiều loại giao tử.</p>`,
+     hoi:{q:'Loài 2n = 20, một tế bào ở kì sau nguyên phân có',o:['20 NST kép','10 NST đơn','40 NST đơn','40 NST kép'],d:2,g:'Mỗi NST kép tách thành 2 NST đơn.'}},
+  ],
+  nhoNhanh:[['Nucleosome','147 cặp nucleotide, 8 histone'],['Tâm động','Gắn thoi phân bào'],['Đầu mút','Bảo vệ NST'],['Kì sau nguyên phân','4n đơn'],['Kì sau II','2n đơn'],['Mức xoắn','Chiều dài DNA : chiều dài NST']],
+  dang:[
+    {t:'Cấu trúc, chức năng, bộ NST',ids:['p','b','q1','q2','d1'],
+     nhan:'Hỏi thứ tự các mức xoắn, vai trò tâm động, so sánh các loài.',
+     cach:['Đường kính tăng dần: 10, 30, 300, 700 nm.','Karyotype phát hiện bất thường về số lượng và cấu trúc lớn, không phát hiện đột biến điểm.'],
+     vd:{de:'Lập karyotype có phát hiện được bệnh bạch tạng không?',giai:['Bạch tạng do đột biến gene.','Không thấy được dưới kính hiển vi nên không phát hiện được.']},
+     sai:'Cho rằng số NST quyết định mức tiến hoá.'},
+    {t:'Tính số NST, nucleotide, mức xoắn',ids:['n1','n2','n3','d2'],
+     nhan:'Cho số nucleosome, bộ NST và kì phân bào, chiều dài.',
+     cach:['m nucleosome có m − 1 đoạn nối.','Kép xếp một hàng: kì giữa nguyên phân (2n kép) hoặc giảm phân II (n kép).','Đổi cùng đơn vị trước khi chia.'],
+     vd:{de:'5 nucleosome, mỗi đoạn nối 50 cặp. Tính số cặp nucleotide.',giai:['5 · 147 = 735.','4 · 50 = 200.','Tổng 935 cặp.']},
+     sai:'Tính số đoạn nối bằng số nucleosome.'},
+  ],
+  giai:{n1:'Số đoạn nối ít hơn số nucleosome 1.',n2:'Xác định ở kì đó NST đơn hay kép, đã qua giảm phân I chưa.',n3:'Đổi về cùng đơn vị rồi chia.'},
+},12);

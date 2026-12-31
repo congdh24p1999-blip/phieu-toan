@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 14. Khái quát về cảm ứng ở sinh vật */
+const {bai,bang}=require('./ki-hieu-sinh.js');
+module.exports=bai(14,{
+  moTa:'Khái niệm cảm ứng, vai trò, cơ chế chung từ tiếp nhận kích thích đến đáp ứng ở thực vật và động vật.',
+  mucTieu:['Nêu được khái niệm và vai trò của cảm ứng.','Trình bày được các bước của cơ chế cảm ứng.','So sánh được cảm ứng ở thực vật và động vật.'],
+  lyThuyet:[
+    {t:'Cảm ứng là gì',
+     h:'<p>Cảm ứng là sự <b>thu nhận và trả lời kích thích</b> của môi trường, bảo đảm sinh vật tồn tại và phát triển. Ví dụ: ngọn cây vươn về phía sáng, tay rụt lại khi chạm vật nóng.</p>',
+     hoi:{q:'Hiện tượng nào là cảm ứng?',o:['Lá rung khi gió thổi','Cây hướng về phía sáng','Đá lăn xuống dốc','Nước bay hơi'],d:1,g:'Lá rung chỉ là do lực cơ học của gió.'}},
+    {t:'Các bước chung',
+     h:'<p><b>Thu nhận kích thích</b> (thụ thể) → <b>dẫn truyền</b> → <b>phân tích, tổng hợp</b> → <b>trả lời kích thích</b>.</p>',
+     hoi:{q:'Khi chạm vật nóng, bộ phận thu nhận kích thích là',o:['cơ tay','tuỷ sống','thụ thể ở da','dây thần kinh vận động'],d:2,g:'Cơ tay là bộ phận trả lời.'}},
+    {t:'Thực vật và động vật',
+     h:`${bang(['','Thực vật','Động vật có hệ thần kinh'],[['Tốc độ','thường chậm','nhanh'],['Dẫn truyền','hormone, dòng electron, tín hiệu hoá học','xung thần kinh'],['Trả lời','sinh trưởng, vận động trương nước','co cơ, tiết của tuyến'],['Đơn vị','chưa có phản xạ','<b>phản xạ</b> qua cung phản xạ']])}`,
+     saiHay:'Gọi phản ứng của thực vật là phản xạ. Phản xạ phải có hệ thần kinh.',
+     hoi:{q:'Phản xạ chỉ có ở',o:['động vật có hệ thần kinh','mọi sinh vật','thực vật','vi khuẩn'],d:0,g:'Phản xạ thực hiện qua cung phản xạ.'}},
+    {t:'Cung phản xạ',
+     h:'<p>Thụ thể → neuron cảm giác → <b>trung ương thần kinh</b> (tuỷ sống, não) → neuron vận động → cơ hoặc tuyến. Thời gian đáp ứng phụ thuộc chiều dài đường đi và tốc độ dẫn truyền.</p>',
+     hoi:{q:'Bộ phận xử lí thông tin trong phản xạ rụt tay là',o:['da tay','cơ tay','thụ thể','tuỷ sống'],d:3,g:'Tuỷ sống ra lệnh ngay, não biết sau.'}},
+  ],
+  nhoNhanh:[['Cảm ứng','Thu nhận và trả lời kích thích'],['Bốn bước','Thu nhận, dẫn truyền, xử lí, trả lời'],['Thực vật','Chậm, nhờ hormone'],['Động vật','Nhanh, nhờ thần kinh'],['Quãng đường','$s = v * t$, đổi ms ra giây']],
+  dang:[
+    {t:'Nhận biết, phân tích các bước của cảm ứng',ids:['p','b','c','q1','q2','q3','d1'],
+     nhan:'Cho hiện tượng, hỏi kích thích, bộ phận nào làm gì, thuộc nhóm nào.',
+     cach:['Xác định kích thích là gì.','Bộ phận nhận: da, mắt, đỉnh ngọn. Bộ phận trả lời: cơ, tuyến, vùng sinh trưởng.','Có hệ thần kinh thì là phản xạ.'],
+     vd:{de:'Trời lạnh, người nổi da gà. Nêu kích thích và bộ phận trả lời.',giai:['Kích thích: nhiệt độ thấp.','Trả lời: cơ dựng lông co lại.']},
+     sai:'Cho rằng thuỷ tức không cảm ứng vì chưa có não.'},
+    {t:'Tính quãng đường, thời gian truyền xung',ids:['n1'],
+     nhan:'Cho tốc độ (m/s) và thời gian (ms).',
+     cach:['Đổi ms ra giây: chia 1 000.','Quãng đường = tốc độ · thời gian, đổi m ra cm.'],
+     vd:{de:'Xung truyền 50 m/s trong 10 ms. Tính chiều dài dây thần kinh.',giai:['10 ms = 0,01 s.','50 · 0,01 = 0,5 m = 50 cm.']},
+     sai:'Nhân luôn với số ms.'},
+  ],
+  giai:{n1:'Đổi ms ra giây trước.'},
+},11);

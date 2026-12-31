@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 28. Hệ sinh thái */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(28,{
+  moTa:'Khái niệm, thành phần, các kiểu hệ sinh thái tự nhiên và nhân tạo.',
+  mucTieu:['Nêu được thành phần của hệ sinh thái.','Phân biệt được hệ sinh thái tự nhiên, nhân tạo.','Phân tích được ví dụ bể thuỷ sinh, ruộng lúa.'],
+  lyThuyet:[
+    {t:'Khái niệm, thành phần',
+     h:`<p>Hệ sinh thái = <b>quần xã + môi trường vô sinh</b>, có trao đổi chất và năng lượng, là hệ thống mở, tự điều chỉnh. Kích thước rất khác nhau: từ giọt nước ao đến cả Trái Đất.</p>${y([['Vô sinh','ánh sáng, nước, khí hậu, đất, xác hữu cơ'],['Hữu sinh','sinh vật sản xuất, tiêu thụ, phân giải']])}`,
+     hoi:{q:'Hệ sinh thái gồm',o:['quần xã và sinh cảnh','các cá thể cùng loài','chỉ động, thực vật','chỉ đất và nước'],d:0,g:'Sinh cảnh là phần vô sinh.'}},
+    {t:'Ba nhóm sinh vật',
+     h:'<p><b>Sản xuất</b>: cây, tảo, vi khuẩn lam. <b>Tiêu thụ</b>: động vật. <b>Phân giải</b>: nấm, vi khuẩn hoại sinh, trả lại chất vô cơ cho môi trường.</p>',
+     saiHay:'Xếp nấm vào sinh vật sản xuất. Nấm không quang hợp.',
+     hoi:{q:'Nếu thiếu sinh vật phân giải thì',o:['cây mọc tốt hơn','động vật tăng','năng lượng tăng','xác hữu cơ tồn đọng, đất nghèo khoáng'],d:3,g:'Không có quá trình trả khoáng về đất.'}},
+    {t:'Các kiểu hệ sinh thái',
+     h:`${bang(['','Tự nhiên','Nhân tạo'],[['Ví dụ','rừng, biển, sa mạc, rạn san hô','ruộng lúa, hồ nuôi tôm, thành phố'],['Đa dạng loài','cao','thấp'],['Ổn định','cao, tự điều chỉnh','kém, cần con người chăm sóc'],['Bổ sung vật chất, năng lượng','không cần','phân, nước, thức ăn'],['Năng suất kinh tế','thấp hơn','cao hơn']])}`,
+     hoi:{q:'Hệ sinh thái nhân tạo là',o:['rừng Cúc Phương','ruộng lúa','rạn san hô','sa mạc'],d:1,g:'Con người gieo trồng, bón phân.'}},
+    {t:'Bể thuỷ sinh kín',
+     h:'<p>Bể đặt gần cửa sổ có rong, ốc, tép, vi khuẩn: rong cho O2, thức ăn; động vật thải CO2, chất thải; vi khuẩn phân giải chất thải thành khoáng cho rong. Vẫn cần <b>ánh sáng</b> từ ngoài.</p>',
+     hoi:{q:'Bể kín tồn tại lâu vẫn phải nhận từ ngoài',o:['O2','thức ăn','ánh sáng','nước mới'],d:2,g:'Năng lượng không quay vòng.'}},
+  ],
+  nhoNhanh:[['Hệ sinh thái','Quần xã + sinh cảnh'],['Phân giải','Nấm, vi khuẩn hoại sinh'],['Nguồn năng lượng','Ánh sáng mặt trời'],['Nhân tạo','Ít loài, cần bổ sung'],['Tự nhiên','Đa dạng, ổn định']],
+  dang:[
+    {t:'Thành phần, so sánh kiểu hệ sinh thái',ids:['p','b','l','q1','q2','q3','d1','d2'],
+     nhan:'Hỏi vai trò sinh vật, hệ tự nhiên hay nhân tạo, tình huống bể thuỷ sinh.',
+     cach:['Tìm đủ ba nhóm sinh vật và nguồn năng lượng.','Có bổ sung vật chất, ít loài: nhân tạo.'],
+     vd:{de:'Che tối bể thuỷ sinh kín nhiều ngày thì sao?',giai:['Rong không quang hợp, thiếu O2 và thức ăn.','Động vật chết dần.']},
+     sai:'Cho rằng nhiều loài thì năng suất kinh tế cao hơn.'},
+    {t:'Đếm nhóm sinh vật',ids:['n1'],
+     nhan:'Danh sách sinh vật, hỏi số loài thuộc một nhóm.',
+     cach:['Đánh dấu SX, TT, PG cho từng sinh vật rồi đếm.'],
+     vd:{de:'Cỏ, bò, nấm, hổ, tảo: có mấy sinh vật sản xuất?',giai:['Cỏ, tảo.','2.']},
+     sai:'Đếm cả nấm vào nhóm tiêu thụ.'},
+  ],
+  giai:{n1:'Xếp từng sinh vật vào nhóm sản xuất, tiêu thụ hoặc phân giải rồi đếm.'},
+},12);

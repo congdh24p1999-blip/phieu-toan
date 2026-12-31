@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 33. Sinh thái học phục hồi và bảo tồn đa dạng sinh vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(33,{
+  moTa:'Sinh thái học phục hồi, cải tạo sinh học, bảo tồn đa dạng sinh vật tại chỗ và chuyển chỗ.',
+  mucTieu:['Nêu được khái niệm, phương pháp phục hồi sinh thái.','Phân biệt được bảo tồn tại chỗ, chuyển chỗ.','Đề xuất được biện pháp cho tình huống cụ thể.'],
+  lyThuyet:[
+    {t:'Sinh thái học phục hồi',
+     h:`${y([['Cải tạo sinh học','dùng sinh vật <b>loại bỏ chất độc</b>: vi khuẩn phân huỷ dầu, cây hút kim loại nặng'],['Làm giàu sinh học','dùng sinh vật <b>bổ sung chất cần thiết</b>: trồng cây họ Đậu tăng đạm cho đất'],['Khôi phục vật lí','trả lại dòng chảy, địa hình rồi trồng cây bản địa']])}`,
+     hoi:{q:'Dùng vi khuẩn phân huỷ dầu tràn là',o:['làm giàu sinh học','bảo tồn chuyển chỗ','cải tạo sinh học','khai thác'],d:2,g:'Loại bỏ chất ô nhiễm.'}},
+    {t:'Đa dạng sinh vật',
+     h:'<p>Ba mức: <b>gene, loài, hệ sinh thái</b>. Giá trị: lương thực, thuốc, điều hoà khí hậu, chống lũ, du lịch. Nguyên nhân suy giảm: <b>mất nơi ở</b>, khai thác quá mức, loài ngoại lai, ô nhiễm, biến đổi khí hậu.</p>',
+     hoi:{q:'Ba mức độ của đa dạng sinh vật là',o:['gene, loài, hệ sinh thái','cây, con, nấm','cá thể, quần thể, cơ thể','đất, nước, không khí'],d:0,g:'Từ mức phân tử đến mức hệ sinh thái.'}},
+    {t:'Bảo tồn tại chỗ và chuyển chỗ',
+     h:`${bang(['','Tại chỗ','Chuyển chỗ'],[['Ở đâu','nơi sống tự nhiên','ngoài nơi sống tự nhiên'],['Ví dụ','vườn quốc gia, khu bảo tồn, khu dự trữ sinh quyển','vườn thú, vườn thực vật, ngân hàng gene, trung tâm cứu hộ'],['Ưu điểm','giữ cả hệ sinh thái, loài tiếp tục tiến hoá','cứu loài sắp tuyệt chủng, nhân giống rồi thả lại']])}`,
+     saiHay:'Xếp vườn thực vật vào bảo tồn tại chỗ vì nó cũng ở trong nước.',
+     hoi:{q:'Hình thức bảo tồn tại chỗ là',o:['ngân hàng hạt giống','vườn quốc gia Cúc Phương','vườn thú Thủ Lệ','ngân hàng gene'],d:1,g:'Loài được giữ trong chính môi trường sống của nó.'}},
+    {t:'Ví dụ Cần Giờ',
+     h:'<p>Rừng ngập mặn Cần Giờ bị chất độc hoá học tàn phá, được trồng lại từ 1978, năm 2000 trở thành Khu dự trữ sinh quyển. Trồng cây bản địa, chọn loài hợp độ mặn, có người dân tham gia bảo vệ là điều kiện để phục hồi thành công.</p>',
+     hoi:{q:'Phục hồi rừng ngập mặn nên trồng',o:['cây nhập ngoại lớn nhanh','cỏ sân bóng','cây ăn quả','đước, bần, mắm bản địa'],d:3,g:'Loài bản địa hợp điều kiện và không gây xâm hại.'}},
+  ],
+  nhoNhanh:[['Loại chất độc','Cải tạo sinh học'],['Bổ sung chất','Làm giàu sinh học'],['Tại chỗ','Vườn quốc gia, khu bảo tồn'],['Chuyển chỗ','Vườn thú, ngân hàng gene'],['Ba mức đa dạng','Gene, loài, hệ sinh thái']],
+  dang:[
+    {t:'Phân loại biện pháp, tình huống',ids:['p','b','l','q1','q2','d1','d2'],
+     nhan:'Hỏi hình thức bảo tồn, biện pháp phù hợp, đọc số lượng cá thể theo năm.',
+     cach:['Còn ở nơi sống gốc: tại chỗ. Đưa đi nơi khác: chuyển chỗ.','Đồ thị: số lượng tăng chứng tỏ biện pháp có hiệu quả nhưng chưa chắc đã an toàn nếu vẫn còn ít.'],
+     vd:{de:'Loài chỉ còn 10 cá thể, rừng đang bị chặt. Nên làm gì trước?',giai:['Nguy cơ tuyệt chủng rất cao.','Chuyển chỗ để cứu và nhân giống, đồng thời khôi phục rừng để thả lại.']},
+     sai:'Cho rằng nuôi trong vườn thú là đủ.'},
+    {t:'Tính diện tích phục hồi',ids:['n1'],
+     nhan:'Tổng diện tích, phần trăm, số năm.',
+     cach:['Nhân phần trăm rồi chia số năm.'],
+     vd:{de:'300 ha, phục hồi 50% trong 5 năm. Mỗi năm bao nhiêu?',giai:['150 : 5 = 30 ha.']},
+     sai:'Lấy tổng diện tích chia số năm.'},
+  ],
+  giai:{n1:'Tính diện tích cần phục hồi rồi chia cho số năm.'},
+},12);

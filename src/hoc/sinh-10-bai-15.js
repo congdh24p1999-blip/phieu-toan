@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 15. Thực hành: Ảnh hưởng của một số yếu tố đến hoạt tính của enzyme */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(15,{
+  moTa:'Thí nghiệm kiểm tra ảnh hưởng của nhiệt độ, pH, chất ức chế đến hoạt tính của amylase, bromelain.',
+  mucTieu:['Mô tả được cách kiểm tra hoạt tính amylase bằng iodine.','Xác định được biến thay đổi, biến phải giữ nguyên.','Giải thích được kết quả ở các ống thí nghiệm.'],
+  lyThuyet:[
+    {t:'Nguyên tắc: tinh bột mất, màu xanh mất',
+     h:'<p>Amylase (nước bọt, mầm lúa) phân giải tinh bột. Tinh bột gặp <b>iodine</b> thì xanh tím. Vì vậy chỗ nào <b>không còn màu xanh tím</b> là enzyme đã phân giải hết tinh bột: enzyme hoạt động mạnh.</p>',
+     hoi:{q:'Vòng không màu quanh chỗ nhỏ dịch mầm lúa cho biết',o:['không có enzyme','tinh bột ở đó đã bị phân giải','iodine đã hết','tinh bột tăng lên'],d:1,g:'Hết tinh bột nên iodine không đổi màu.'}},
+    {t:'Ảnh hưởng của nhiệt độ và pH',
+     h:`${y([['Đun sôi','enzyme biến tính, mất hẳn hoạt tính'],['Nước đá','enzyme hoạt động rất chậm, ấm lên lại hoạt động'],['Thêm nước vôi trong hoặc acid mạnh','pH lệch xa tối ưu, hoạt tính giảm hoặc mất'],['Nhiệt độ phòng, pH trung tính','ống đối chứng']])}`,
+     saiHay:'Cho rằng nước đá cũng làm enzyme biến tính như nước sôi.',
+     hoi:{q:'Ống nào enzyme mất hoạt tính không hồi phục?',o:['Ống trong nước đá','Ống ở 37 °C','Ống đun sôi','Ống đối chứng'],d:2,g:'Nhiệt độ cao phá cấu trúc không gian của enzyme.'}},
+    {t:'Enzyme trong quả dứa',
+     h:'<p>Dứa tươi có <b>bromelain</b>, một protease phân giải protein. Vì thế gỏi dứa trộn thịt để lâu thì thịt nhũn; thạch gelatin trộn dứa tươi không đông, nhưng dứa đã đun chín thì đông bình thường.</p>',
+     hoi:{q:'Cơ chất của enzyme trong quả dứa là',o:['protein','tinh bột','lipid','sucrose'],d:0,g:'Bromelain là enzyme phân giải protein.'}},
+    {t:'Thí nghiệm công bằng',
+     h:'<p>Chỉ thay đổi <b>một</b> yếu tố (nhiệt độ hoặc pH). Các yếu tố còn lại giống nhau: thể tích và nồng độ enzyme, lượng cơ chất, thời gian phản ứng. Luôn có ống <b>đối chứng</b>.</p>',
+     hoi:{q:'Khảo sát ảnh hưởng của nhiệt độ thì phải giữ nguyên',o:['nhiệt độ','màu dung dịch','kết quả','pH và lượng enzyme'],d:3,g:'Nhiệt độ là yếu tố duy nhất được thay đổi.'}},
+  ],
+  nhoNhanh:[['Hết xanh tím','Tinh bột đã bị phân giải'],['Đun sôi','Biến tính, không hồi phục'],['Lạnh','Chậm, hồi phục được'],['Dứa','Bromelain phân giải protein'],['Tốc độ','Lượng cơ chất : thời gian']],
+  dang:[
+    {t:'Giải thích hiện tượng, bố trí thí nghiệm',ids:['p','q1','q2','q3','b','h1'],
+     nhan:'Hỏi vòng không màu là gì, ống này kiểm tra yếu tố nào, phải giữ giống nhau những gì.',
+     cach:['Xác định enzyme và cơ chất.','Tìm điểm khác giữa ống đang xét và ống đối chứng: đó là yếu tố cần kiểm tra.'],
+     vd:{de:'Ống dịch enzyme đun sôi rồi để nguội dùng để kiểm tra yếu tố nào?',giai:['Khác ống đối chứng ở chỗ đã bị đun sôi.','Yếu tố kiểm tra là nhiệt độ.']},
+     sai:'Đổi cùng lúc nhiệt độ và pH rồi kết luận.'},
+    {t:'Đọc số liệu, tính tốc độ',ids:['n1','d1'],
+     nhan:'Có lượng cơ chất và thời gian, hoặc bảng đường kính vòng không màu.',
+     cach:['Tốc độ = lượng cơ chất đã phân giải : thời gian.','Vòng không màu càng rộng thì hoạt tính càng mạnh.'],
+     vd:{de:'Enzyme phân giải 80 mg tinh bột trong 8 phút. Tính tốc độ trung bình.',giai:['80 : 8 = 10 mg/phút.']},
+     sai:'Đọc vòng rộng là enzyme yếu.'},
+  ],
+  giai:{n1:'Lấy lượng tinh bột chia cho thời gian.'},
+},10);

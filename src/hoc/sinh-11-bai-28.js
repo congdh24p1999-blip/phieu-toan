@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 28. Mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(28,{
+  moTa:'Cơ thể là hệ thống mở tự điều chỉnh; quan hệ giữa các quá trình sinh lí ở thực vật và động vật.',
+  mucTieu:['Giải thích được vì sao cơ thể là hệ thống mở, tự điều chỉnh.','Nêu được quan hệ giữa các quá trình sinh lí.','Phân tích được số liệu trước và sau vận động.'],
+  lyThuyet:[
+    {t:'Hệ thống mở, tự điều chỉnh',
+     h:'<p>Cơ thể luôn <b>trao đổi chất, năng lượng, thông tin</b> với môi trường nên là hệ thống mở; các cơ quan phối hợp giữ môi trường trong ổn định nên tự điều chỉnh.</p>',
+     hoi:{q:'Cơ thể là hệ thống mở vì',o:['có nhiều cơ quan','luôn lớn lên','trao đổi chất và năng lượng với môi trường','có tế bào'],d:2,g:'Lấy thức ăn, O2 và thải CO2, chất thải, nhiệt.'}},
+    {t:'Ở thực vật',
+     h:`${y([['Trao đổi nước – quang hợp','khí khổng mở để lấy CO2 thì nước thoát ra; nước là nguyên liệu quang hợp'],['Quang hợp – hô hấp','sản phẩm của quá trình này là nguyên liệu của quá trình kia'],['Hô hấp – hấp thụ khoáng','hô hấp rễ cho ATP để hút khoáng chủ động'],['Khoáng – quang hợp','N, Mg cần cho diệp lục']])}`,
+     hoi:{q:'Đất chặt, thiếu O2 làm cây hút khoáng kém vì',o:['rễ hô hấp yếu, thiếu ATP','lá quang hợp mạnh','khí khổng mở','đất quá ẩm'],d:0,g:'Hút khoáng chủ động cần ATP.'}},
+    {t:'Ở động vật',
+     h:'<p>Hệ tiêu hoá cho chất dinh dưỡng, hệ hô hấp cho O2, hệ <b>tuần hoàn</b> nối các hệ, hệ bài tiết thải chất độc, hệ <b>thần kinh, nội tiết</b> điều phối.</p><p>Vận động: cơ cần nhiều ATP → hô hấp tế bào tăng → CO2 trong máu tăng → nhịp thở, nhịp tim, thân nhiệt cùng tăng, mồ hôi thoát ra.</p>',
+     saiHay:'Cho rằng nhịp thở tăng khi vận động chủ yếu vì thiếu O2 trong máu. Tín hiệu chính là CO2, H^+ trong máu tăng.',
+     hoi:{q:'Hệ nào nối liền các hệ cơ quan trong việc vận chuyển chất?',o:['Tiêu hoá','Tuần hoàn','Hô hấp','Bài tiết'],d:1,g:'Máu mang O2, dinh dưỡng, hormone và chất thải.'}},
+    {t:'Ứng dụng',
+     h:'<p>Bón phân đi cùng tưới nước, xới đất. Ăn uống cân đối, tập luyện vừa sức vì một hệ cơ quan yếu sẽ kéo theo các hệ khác.</p>',
+     hoi:{q:'Người bệnh phổi nặng thường kéo theo',o:['xương dài ra','tiêu hoá tốt hơn','thận to ra','tim phải làm việc nhiều hơn'],d:3,g:'Tim phải đập nhiều hơn để bù lượng O2 thiếu.'}},
+  ],
+  nhoNhanh:[['Hệ thống mở','Trao đổi với môi trường'],['Vận động','Nhịp tim, nhịp thở, thân nhiệt tăng'],['Hút khoáng','Cần ATP từ hô hấp'],['Khí khổng','Lấy CO2 thì mất nước'],['Lưu lượng tim','Nhịp tim · thể tích mỗi lần']],
+  dang:[
+    {t:'Giải thích mối quan hệ, đọc số liệu vận động',ids:['p','b','q1','q2','q3','h1','h2','d1'],
+     nhan:'Hỏi vì sao hai quá trình cùng thay đổi, bảng chỉ số trước và sau khi chạy.',
+     cach:['Tìm chất hoặc năng lượng mà hai quá trình cùng dùng.','Bảng: các chỉ số tăng rồi trở về bình thường sau khi nghỉ, nhờ cơ chế điều hoà.'],
+     vd:{de:'Trời khô hạn, cây quang hợp giảm. Vì sao?',giai:['Thiếu nước, khí khổng đóng để giữ nước.','CO2 không vào được nên quang hợp giảm.']},
+     sai:'Giải thích từng quá trình riêng lẻ mà không nêu mối liên hệ.'},
+    {t:'Tính lưu lượng tim',ids:['n1'],
+     nhan:'Nhịp tim và thể tích mỗi lần co ở hai trạng thái.',
+     cach:['Tính lưu lượng mỗi trạng thái rồi trừ.'],
+     vd:{de:'Nghỉ: 70 lần · 80 mL; chạy: 120 lần · 100 mL. Tăng bao nhiêu?',giai:['5 600 mL và 12 000 mL.','Tăng 6 400 mL mỗi phút.']},
+     sai:'Lấy hiệu nhịp tim nhân hiệu thể tích.'},
+  ],
+  giai:{n1:'Tính lượng máu mỗi phút ở từng trạng thái rồi trừ.'},
+},11);

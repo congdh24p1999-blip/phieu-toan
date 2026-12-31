@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 19. Các bằng chứng tiến hoá */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(19,{
+  moTa:'Bằng chứng hoá thạch, giải phẫu so sánh, tế bào học, sinh học phân tử.',
+  mucTieu:['Phân loại được các bằng chứng tiến hoá.','Phân biệt được cơ quan tương đồng, tương tự, thoái hoá.','Dùng được số liệu phân tử để suy ra quan hệ họ hàng.'],
+  lyThuyet:[
+    {t:'Hoá thạch',
+     h:'<p>Di tích của sinh vật trong các lớp đất đá: bằng chứng <b>trực tiếp</b>. Cho biết thứ tự xuất hiện của loài và quan hệ họ hàng. Hoá thạch ở lớp đất sâu hơn thường cổ hơn.</p>',
+     hoi:{q:'Bằng chứng trực tiếp của tiến hoá là',o:['cơ quan tương đồng','mã di truyền','DNA','hoá thạch'],d:3,g:'Các bằng chứng còn lại là gián tiếp.'}},
+    {t:'Giải phẫu so sánh',
+     h:`${y([['Cơ quan tương đồng','<b>cùng nguồn gốc</b>, có thể khác chức năng: tay người – cánh dơi – vây cá voi; gai xương rồng – lá'],['Cơ quan tương tự','<b>khác nguồn gốc</b>, cùng chức năng: cánh bướm – cánh chim; mang cá – mang tôm'],['Cơ quan thoái hoá','cơ quan tương đồng bị tiêu giảm: xương cụt ở người']])}<p>Tương đồng phản ánh tiến hoá <b>phân li</b>; tương tự phản ánh tiến hoá <b>hội tụ</b>.</p>`,
+     saiHay:'Dựa vào chức năng giống nhau để kết luận tương đồng. Phải xét nguồn gốc.',
+     hoi:{q:'Cánh dơi và cánh bướm là cơ quan',o:['tương đồng','thoái hoá','tương tự','cùng nguồn gốc'],d:2,g:'Cánh dơi là chi trước, cánh bướm là phần mở rộng của vỏ ngực.'}},
+    {t:'Tế bào học, sinh học phân tử',
+     h:'<p>Mọi sinh vật cấu tạo từ <b>tế bào</b>, dùng chung <b>mã di truyền</b>, 20 loại amino acid. Trình tự DNA, amino acid càng <b>ít khác nhau</b>, quan hệ họ hàng càng <b>gần</b>.</p>',
+     hoi:{q:'Hai loài có trình tự protein khác nhau ít nhất thì',o:['họ hàng gần nhất','sống cùng nơi','cùng kích thước','không có tổ tiên chung'],d:0,g:'Chưa đủ thời gian tích luỹ nhiều khác biệt.'}},
+    {t:'Hội tụ hay phân li',
+     h:'<p>Cá mập, ngư long, cá heo cùng dạng thuôn nhưng khác lớp: môi trường nước giống nhau chọn lọc đặc điểm giống nhau (hội tụ).</p>',
+     hoi:{q:'Hai loài xa nhau về họ hàng nhưng giống nhau vì cùng môi trường là kết quả của',o:['tiến hoá phân li','tiến hoá hội tụ','trôi dạt','đột biến'],d:1,g:'Chọn lọc cùng hướng.'}},
+  ],
+  nhoNhanh:[['Hoá thạch','Trực tiếp'],['Tương đồng','Cùng nguồn gốc'],['Tương tự','Cùng chức năng, khác nguồn gốc'],['Ít khác biệt DNA','Họ hàng gần'],['Mã di truyền chung','Nguồn gốc chung']],
+  dang:[
+    {t:'Phân loại bằng chứng',ids:['p','b','l','q1','q2'],
+     nhan:'Cho cặp cơ quan hoặc ví dụ.',
+     cach:['Hỏi: phát triển từ cùng phần cơ thể của tổ tiên chung không?','Có: tương đồng. Không: tương tự.'],
+     vd:{de:'Gai hoa hồng và gai xương rồng?',giai:['Gai hoa hồng do biểu bì thân, gai xương rồng do lá.','Cơ quan tương tự.']},
+     sai:'Thấy cùng tên gọi thì cho là tương đồng.'},
+    {t:'Số liệu phân tử',ids:['n1','d1'],
+     nhan:'Số amino acid khác nhau, phần trăm DNA khác nhau.',
+     cach:['Nhân chiều dài với phần trăm khác nhau.','Xếp các loài theo số khác biệt tăng dần: từ gần đến xa.'],
+     vd:{de:'Khác người: loài M 2 amino acid, loài N 20. Loài nào gần người hơn?',giai:['M ít khác hơn.','M gần người hơn.']},
+     sai:'Cho rằng bằng 0 nghĩa là cùng một loài. Chỉ là giống nhau ở protein đó.'},
+  ],
+  giai:{n1:'Nhân chiều dài đoạn so sánh với phần trăm khác nhau.'},
+},12);

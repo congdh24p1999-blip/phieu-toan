@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 26. Thực hành: Điều tra một số bệnh do virus và tuyên truyền phòng chống bệnh */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(26,{
+  moTa:'Lập phiếu điều tra bệnh do virus, xử lí số liệu, thiết kế tài liệu tuyên truyền phòng bệnh.',
+  mucTieu:['Lập được kế hoạch và phiếu điều tra một bệnh do virus.','Nhận ra được sai sót khi chọn mẫu điều tra.','Tính được tỉ lệ mắc bệnh, đọc được biểu đồ.','Chọn được thông điệp tuyên truyền phù hợp.'],
+  lyThuyet:[
+    {t:'Các bước điều tra',
+     h:'<p>Chọn bệnh và địa điểm → lập phiếu câu hỏi → thu thập số liệu → xử lí, vẽ biểu đồ → viết báo cáo, đề xuất biện pháp → tuyên truyền.</p><p>Phiếu cần có: số người mắc, thời gian, triệu chứng, nơi ở, biện pháp đã dùng. Không hỏi thông tin <b>riêng tư không liên quan</b>.</p>',
+     hoi:{q:'Phiếu điều tra sốt xuất huyết không cần hỏi',o:['nơi chứa nước quanh nhà','thu nhập hằng tháng của gia đình','số người mắc bệnh','việc ngủ màn'],d:1,g:'Thông tin này không giúp tìm hiểu bệnh.'}},
+    {t:'Chọn mẫu đủ lớn, ngẫu nhiên',
+     h:'<p>Hỏi vài người trong nhà rồi kết luận cho cả xã là sai. Mẫu phải <b>đủ lớn, chọn ngẫu nhiên</b> và đại diện cho khu vực.</p>',
+     saiHay:'Dùng số liệu của mẫu nhỏ, không đại diện để kết luận chung.',
+     hoi:{q:'Để biết tỉ lệ mắc cúm của một trường, nên hỏi',o:['các bạn cùng bàn','chỉ lớp có nhiều người ốm','chỉ thầy cô','học sinh chọn ngẫu nhiên ở mọi khối'],d:3,g:'Mẫu như vậy đại diện cho cả trường.'}},
+    {t:'Tính tỉ lệ mắc bệnh',
+     h:giua('Tỉ lệ mắc = số người mắc bệnh : số người được điều tra · 100%')+'<p>So sánh các nơi phải dùng <b>tỉ lệ</b>, không dùng số ca, vì dân số khác nhau.</p>',
+     hoi:{q:'500 người có 15 người mắc bệnh. Tỉ lệ mắc là',o:['3%','15%','5%','30%'],d:0,g:'15 : 500 = 3%.'}},
+    {t:'Tuyên truyền đúng bệnh',
+     h:`${y([['Sốt xuất huyết','diệt muỗi, loăng quăng, đậy kín dụng cụ chứa nước, ngủ màn'],['Cúm','đeo khẩu trang, rửa tay, tiêm vaccine'],['Tay chân miệng','rửa tay, vệ sinh đồ chơi, ăn chín uống sôi'],['HIV','không dùng chung bơm kim tiêm, quan hệ tình dục an toàn'],['Dại','tiêm phòng cho chó mèo, tiêm vaccine ngay khi bị cắn']])}`,
+     hoi:{q:'Biện pháp đặc trưng nhất phòng sốt xuất huyết là',o:['đeo khẩu trang','ăn chín uống sôi','diệt muỗi và loăng quăng','cách li hoàn toàn'],d:2,g:'Muỗi vằn là vật trung gian truyền virus Dengue.'}},
+  ],
+  nhoNhanh:[['Mẫu điều tra','Đủ lớn, ngẫu nhiên'],['Tỉ lệ mắc','Số mắc : số điều tra'],['Sốt xuất huyết','Diệt muỗi, loăng quăng'],['Cúm','Khẩu trang, vaccine'],['Bệnh ở cây','Khảm thuốc lá, vàng lùn lúa']],
+  dang:[
+    {t:'Kế hoạch điều tra, biện pháp, tuyên truyền',ids:['p','b','q1','q2','q3','h1'],
+     nhan:'Hỏi nội dung phiếu, sai sót của nhóm điều tra, khẩu hiệu phù hợp.',
+     cach:['Xác định đường lây của bệnh rồi chọn biện pháp chặn đúng đường đó.','Kiểm tra mẫu có đủ lớn, có đại diện không.'],
+     vd:{de:'Khẩu hiệu “Không loăng quăng, không sốt xuất huyết” phù hợp vì sao?',giai:['Bệnh do muỗi vằn truyền, loăng quăng nở thành muỗi.','Diệt loăng quăng là cắt vật trung gian.']},
+     sai:'Dùng biện pháp chung chung không chặn đường lây của bệnh.'},
+    {t:'Xử lí số liệu',ids:['n1','d1'],
+     nhan:'Cho số người mắc, số điều tra, hoặc biểu đồ số ca theo tháng.',
+     cach:['Lấy số mắc chia tổng số điều tra.','Biểu đồ: đọc tháng cao nhất, so mức tăng giảm giữa hai tháng.'],
+     vd:{de:'Điều tra 250 người có 20 người mắc. Tính tỉ lệ.',giai:['20 : 250 = 0,08 = 8%.']},
+     sai:'So hai nơi bằng số ca thay vì tỉ lệ.'},
+  ],
+  giai:{n1:'Lấy số người mắc chia cho số người được điều tra.'},
+},10);

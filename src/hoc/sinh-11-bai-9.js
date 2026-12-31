@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 9. Hô hấp ở động vật */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(9,{
+  moTa:'Các hình thức trao đổi khí ở động vật, đặc điểm bề mặt trao đổi khí, thông khí phổi và phòng bệnh hô hấp.',
+  mucTieu:['Nêu được đặc điểm của bề mặt trao đổi khí.','Phân biệt được bốn hình thức trao đổi khí.','Giải thích được vì sao hô hấp ở cá, chim hiệu quả.','Tính được lượng khí trao đổi.'],
+  lyThuyet:[
+    {t:'Bề mặt trao đổi khí',
+     h:'<p>Phải <b>rộng, mỏng, ẩm ướt, có nhiều mao mạch</b> và có sự lưu thông khí để giữ chênh lệch nồng độ. O2 và CO2 đi qua bằng <b>khuếch tán</b>.</p>',
+     hoi:{q:'O2 đi từ phế nang vào máu bằng cách',o:['khuếch tán','vận chuyển chủ động','thực bào','thẩm thấu'],d:0,g:'O2 đi từ nơi nhiều đến nơi ít.'}},
+    {t:'Bốn hình thức',
+     h:`${y([['Qua bề mặt cơ thể','thuỷ tức, giun dẹp, giun đất'],['Qua ống khí','côn trùng: ống khí dẫn tới tận tế bào, không cần máu'],['Qua mang','cá, tôm, trai'],['Qua phổi','bò sát, chim, thú, người; ếch dùng cả da và phổi']])}`,
+     saiHay:'Cho rằng máu châu chấu chở O2. Châu chấu đưa O2 thẳng tới tế bào qua ống khí.',
+     hoi:{q:'Châu chấu trao đổi khí qua',o:['mang','phổi','da','hệ thống ống khí'],d:3,g:'Lỗ thở mở ra ở hai bên bụng.'}},
+    {t:'Vì sao cá và chim hô hấp hiệu quả',
+     h:'<ul><li><b>Cá xương</b>: dòng nước chảy một chiều liên tục qua mang, máu chảy <b>song song và ngược chiều</b> dòng nước.</li><li><b>Chim</b>: có túi khí nên cả khi hít vào và thở ra đều có khí giàu O2 đi qua phổi, không có khí cặn.</li></ul><p>Cá lên cạn: phiến mang dính vào nhau và khô nên không trao đổi khí được.</p>',
+     hoi:{q:'Động vật trao đổi khí hiệu quả nhất trên cạn là',o:['ếch','thú','chim','bò sát'],d:2,g:'Khí qua phổi chim liên tục, một chiều.'}},
+    {t:'Hô hấp ở người và phòng bệnh',
+     h:`<p>Đơn vị trao đổi khí là <b>phế nang</b> (hàng trăm triệu).</p>${giua('Khí đến phế nang mỗi phút = (khí mỗi nhịp − khí ở đường dẫn) · nhịp thở')}<p>Khói thuốc lá, bụi mịn làm liệt lông chuyển, hỏng phế nang, gây ung thư phổi. Luyện tập làm tăng dung tích sống.</p>`,
+     hoi:{q:'Thở sâu tốt hơn thở nông vì',o:['nhịp nhanh hơn','nhiều khí tới phế nang hơn','ít tốn O2','không cần cơ hoành'],d:1,g:'Phần khí nằm lại ở đường dẫn không đổi nên thở sâu có lợi hơn.'}},
+  ],
+  nhoNhanh:[['Bề mặt','Rộng, mỏng, ẩm, nhiều mao mạch'],['Ống khí','Côn trùng'],['Mang cá','Máu ngược chiều nước'],['Chim','Túi khí, không có khí cặn'],['Phế nang','Đơn vị trao đổi khí ở người']],
+  dang:[
+    {t:'Hình thức trao đổi khí, giải thích',ids:['p','b','q1','q2','q3','d1'],
+     nhan:'Hỏi động vật nào trao đổi khí bằng gì, giải thích cá lên cạn, bảng nhịp thở.',
+     cach:['Nhỏ, ẩm, sống nơi ẩm: qua da. Côn trùng: ống khí. Ở nước: mang. Trên cạn: phổi.','Vận động mạnh: cần nhiều O2, thải nhiều CO2 nên nhịp thở tăng.'],
+     vd:{de:'Vì sao giun đất chết khi da khô?',giai:['Giun đất trao đổi khí qua da ẩm.','Da khô thì O2 không hoà tan và khuếch tán vào được.']},
+     sai:'Cho rằng cá heo thở bằng mang. Cá heo là thú, thở bằng phổi.'},
+    {t:'Tính lượng khí',ids:['n1','n2'],
+     nhan:'Cho nhịp thở, lượng khí mỗi nhịp, phần trăm O2.',
+     cach:['Trừ phần khí không tới phế nang rồi nhân với nhịp thở.','O2 hấp thụ = lượng khí · hiệu phần trăm O2 hít vào và thở ra.'],
+     vd:{de:'Hít 8 lít/phút, O2 vào 21%, ra 17%. O2 hấp thụ mỗi phút?',giai:['21% − 17% = 4%.','8 · 4% = 0,32 lít = 320 mL.']},
+     sai:'Lấy 8 · 21%.'},
+  ],
+  giai:{n1:'Trừ phần khí nằm ở đường dẫn trong mỗi nhịp trước.',n2:'Lấy hiệu phần trăm O2 hít vào và thở ra.'},
+},11);

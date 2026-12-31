@@ -1,0 +1,36 @@
+/* Bài học: Sinh học 12, Bài 23. Môi trường và các nhân tố sinh thái */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(23,{
+  sim:'sinh-gioihan',
+  moTa:'Môi trường, nhân tố sinh thái, giới hạn sinh thái, ổ sinh thái, thích nghi, nhịp sinh học, tổng nhiệt hữu hiệu.',
+  mucTieu:['Phân loại được môi trường, nhân tố sinh thái.','Đọc được đồ thị giới hạn sinh thái.','Giải thích được đặc điểm thích nghi với ánh sáng, nhiệt độ.','Tính được khoảng thuận lợi, số ngày vòng đời.'],
+  lyThuyet:[
+    {t:'Môi trường và nhân tố sinh thái',
+     h:`<p>Môi trường: trên cạn, nước, đất, sinh vật.</p>${y([['Vô sinh','ánh sáng, nhiệt độ, độ ẩm, đất, gió'],['Hữu sinh','sinh vật khác, trong đó có <b>con người</b>']])}`,
+     hoi:{q:'Nhân tố hữu sinh là',o:['nhiệt độ','độ ẩm','vật ăn thịt','ánh sáng'],d:2,g:'Là quan hệ với sinh vật khác.'}},
+    {t:'Giới hạn sinh thái',
+     h:'<p>Khoảng giá trị của một nhân tố mà sinh vật <b>tồn tại</b> được. Trong đó có <b>khoảng thuận lợi</b> (sống tốt nhất) và hai <b>khoảng chống chịu</b>. Ngoài giới hạn trên, dưới sinh vật chết.</p><p>Loài có giới hạn rộng về nhiều nhân tố thường phân bố rộng.</p>',
+     hoi:{q:'Cá rô phi: 5,6 – 42 °C, cá chép: 2 – 44 °C. Loài có giới hạn rộng hơn là',o:['cá chép','cá rô phi','như nhau','không so được'],d:0,g:'42 °C so với 36,4 °C.'}},
+    {t:'Ổ sinh thái, quy luật tác động',
+     h:'<p><b>Ổ sinh thái</b>: tập hợp các giới hạn sinh thái cho phép loài tồn tại lâu dài; khác với <b>nơi ở</b> (chỗ cư trú). Hai loài trùng ổ sinh thái nhiều thì cạnh tranh mạnh.</p><p>Các nhân tố tác động <b>đồng thời, tổng hợp, không đồng đều</b>; nhân tố nào gần giới hạn nhất sẽ chi phối.</p>',
+     saiHay:'Đồng nhất ổ sinh thái với nơi ở. Nhiều loài chim ở cùng cây nhưng ăn ở tầng khác nhau.',
+     hoi:{q:'Hai loài chim cùng sống trên một cây nhưng ăn loại thức ăn khác nhau thì',o:['trùng ổ sinh thái','khác nơi ở','cạnh tranh gay gắt','cùng nơi ở, khác ổ sinh thái'],d:3,g:'Ổ sinh thái dinh dưỡng khác nhau.'}},
+    {t:'Thích nghi và nhịp sinh học',
+     h:`${y([['Cây ưa sáng','lá dày, nhỏ, xếp xiên, màu nhạt'],['Cây ưa bóng','lá mỏng, rộng, xanh đậm, xếp ngang'],['Thú vùng lạnh','to hơn, tai và đuôi nhỏ hơn, mỡ dày'],['Biến nhiệt','thân nhiệt theo môi trường'],['Hằng nhiệt','thân nhiệt ổn định, phân bố rộng hơn']])}${giua('Tổng nhiệt hữu hiệu = (nhiệt độ môi trường − ngưỡng nhiệt) · số ngày')}`,
+     hoi:{q:'Cáo Bắc Cực có tai nhỏ để',o:['nghe kém','giảm mất nhiệt','chạy nhanh','dễ ẩn nấp'],d:1,g:'Diện tích bề mặt nhỏ thì toả nhiệt ít.'}},
+  ],
+  nhoNhanh:[['Giới hạn','Từ giới hạn dưới đến giới hạn trên'],['Khoảng thuận lợi','Sống tốt nhất'],['Ổ sinh thái','Khác nơi ở'],['Con người','Nhân tố hữu sinh'],['Số ngày','Tổng nhiệt : (nhiệt độ − ngưỡng)']],
+  dang:[
+    {t:'Nhân tố sinh thái, thích nghi, đồ thị giới hạn',ids:['p','b','l','q1','q2','d1'],
+     nhan:'Hỏi loại nhân tố, đặc điểm thích nghi, so hai đường sinh trưởng theo nhiệt độ.',
+     cach:['Đồ thị: hai điểm chạm trục ngang là giới hạn dưới, giới hạn trên; đỉnh là giá trị tốt nhất.','So độ rộng: lấy giới hạn trên trừ giới hạn dưới.'],
+     vd:{de:'Loài X sống từ 10 đến 35 °C, loài Y từ 18 đến 30 °C. Loài nào dễ mở rộng vùng phân bố?',giai:['X rộng 25 °C, Y rộng 12 °C.','X chịu được nhiều vùng hơn.']},
+     sai:'Nhầm khoảng thuận lợi với giới hạn sinh thái.'},
+    {t:'Tính khoảng nhiệt, số ngày vòng đời',ids:['n1','n2'],
+     nhan:'Cho các mốc nhiệt độ; ngưỡng nhiệt, tổng nhiệt.',
+     cach:['Độ rộng = mốc trên − mốc dưới đúng khoảng đề hỏi.','Số ngày = tổng nhiệt : (nhiệt độ − ngưỡng).'],
+     vd:{de:'Ngưỡng 10 °C, tổng nhiệt 300 độ.ngày, môi trường 25 °C. Vòng đời bao nhiêu ngày?',giai:['300 : (25 − 10) = 20 ngày.']},
+     sai:'Chia cho 25 mà quên trừ ngưỡng nhiệt.'},
+  ],
+  giai:{n1:'Đọc kĩ đề hỏi khoảng thuận lợi hay giới hạn sinh thái.',n2:'Trừ ngưỡng nhiệt trước khi chia.'},
+},12);

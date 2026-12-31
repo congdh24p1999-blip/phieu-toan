@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 26. Quần xã sinh vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(26,{
+  moTa:'Khái niệm, đặc trưng của quần xã, quan hệ giữa các loài, ổ sinh thái, tác động của con người.',
+  mucTieu:['Nêu được các đặc trưng của quần xã.','Phân biệt được các mối quan hệ giữa hai loài.','Tính được độ phong phú tương đối, so sánh độ đa dạng.','Giải thích được loại trừ cạnh tranh, khống chế sinh học.'],
+  lyThuyet:[
+    {t:'Đặc trưng của quần xã',
+     h:`${y([['Độ đa dạng','số loài và độ đồng đều về số lượng giữa các loài'],['Loài ưu thế','số lượng, sinh khối lớn: thực vật có hạt trên cạn'],['Loài đặc trưng','chỉ có hoặc nhiều hẳn ở quần xã đó'],['Loài chủ chốt','ít nhưng điều khiển cấu trúc: vật ăn thịt đầu bảng'],['Cấu trúc không gian','phân tầng, phân vùng: giảm cạnh tranh, tăng khả năng sử dụng nguồn sống'],['Cấu trúc dinh dưỡng','sinh vật sản xuất, tiêu thụ, phân giải']])}`,
+     hoi:{q:'Phân tầng trong rừng nhiệt đới giúp',o:['cây cao bằng nhau','giảm số loài','tăng cạnh tranh','các loài dùng ánh sáng hiệu quả hơn'],d:3,g:'Mỗi tầng dùng một mức ánh sáng.'}},
+    {t:'Quan hệ giữa hai loài',
+     h:`${bang(['Quan hệ','Loài 1','Loài 2','Ví dụ'],[['Cộng sinh','+','+','vi khuẩn nốt sần – cây đậu (bắt buộc)'],['Hợp tác','+','+','chim sáo – trâu (không bắt buộc)'],['Hội sinh','+','0','phong lan bám cây gỗ'],['Cạnh tranh','−','−','lúa và cỏ dại'],['Kí sinh','+','−','tầm gửi, giun đũa'],['Ức chế – cảm nhiễm','0','−','tảo giáp tiết chất độc'],['Sinh vật ăn sinh vật','+','−','mèo – chuột']])}`,
+     saiHay:'Coi phong lan là kí sinh. Phong lan chỉ bám nhờ, tự quang hợp.',
+     hoi:{q:'Vi khuẩn sống trong nốt sần rễ đậu là',o:['kí sinh','cộng sinh','hội sinh','cạnh tranh'],d:1,g:'Vi khuẩn cho đạm, cây cho chất hữu cơ.'}},
+    {t:'Cạnh tranh và ổ sinh thái',
+     h:'<p>Hai loài trùng ổ sinh thái: loài yếu bị <b>loại trừ</b>, hoặc hai loài <b>phân li ổ sinh thái</b>. Nuôi ghép nhiều loài cá ăn ở các tầng nước khác nhau tận dụng hết thức ăn mà ít cạnh tranh.</p>',
+     hoi:{q:'Nuôi ghép cá mè trắng, trắm cỏ, trôi chung ao vì chúng',o:['ăn các loại thức ăn khác nhau','cộng sinh với nhau','cùng loài','đẻ cùng mùa'],d:0,g:'Ổ sinh thái dinh dưỡng khác nhau.'}},
+    {t:'Khống chế sinh học, tác động của con người',
+     h:'<p>Số lượng loài này bị loài khác giữ ở mức nhất định: dùng ong mắt đỏ, kiến vàng trừ sâu. Nhập <b>loài ngoại lai xâm hại</b> (ốc bươu vàng, cây mai dương) làm giảm đa dạng của quần xã.</p>',
+     hoi:{q:'Dùng ong mắt đỏ diệt sâu đục thân lúa là ứng dụng của',o:['cộng sinh','phân tầng','khống chế sinh học','diễn thế'],d:2,g:'Ong đẻ trứng vào trứng sâu.'}},
+  ],
+  nhoNhanh:[['+ +','Cộng sinh, hợp tác'],['+ 0','Hội sinh'],['− −','Cạnh tranh'],['+ −','Kí sinh, ăn thịt'],['Độ phong phú','Số cá thể loài : tổng số'],['Đa dạng','Nhiều loài và đồng đều']],
+  dang:[
+    {t:'Nhận biết quan hệ, đặc trưng',ids:['p','b','l','q1','q2'],
+     nhan:'Cho ví dụ hai loài.',
+     cach:['Ghi dấu +, −, 0 cho từng loài.','Hai dấu +: xem có bắt buộc sống cùng không.'],
+     vd:{de:'Cá ép bám cá mập, cá mập không lợi không hại. Quan hệ gì?',giai:['+ và 0.','Hội sinh.']},
+     sai:'Gọi mọi quan hệ cùng có lợi là cộng sinh.'},
+    {t:'Số liệu quần xã, nuôi chung hai loài',ids:['n1','d1','d2'],
+     nhan:'Bảng số cá thể từng loài, đồ thị nuôi chung.',
+     cach:['Độ phong phú tương đối = số cá thể loài : tổng · 100%.','Cùng số loài thì nơi có số lượng đồng đều hơn đa dạng hơn.','Nuôi chung: một loài giảm về 0 là loại trừ cạnh tranh.'],
+     vd:{de:'Khu 1: 25, 25, 25, 25; khu 2: 97, 1, 1, 1. Khu nào đa dạng hơn?',giai:['Đều có 4 loài, 100 cá thể.','Khu 1 đồng đều hơn nên đa dạng hơn.']},
+     sai:'Chỉ đếm số loài hoặc tổng số cá thể.'},
+  ],
+  giai:{n1:'Lấy số cá thể của loài chia cho tổng số cá thể.'},
+},12);

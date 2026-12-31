@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 7. Thực hành: Hô hấp ở thực vật */
+const {bai,giua}=require('./ki-hieu-sinh.js');
+module.exports=bai(7,{
+  moTa:'Thí nghiệm chứng minh hạt nảy mầm hô hấp thải CO2, hút O2 và toả nhiệt.',
+  mucTieu:['Mô tả được thí nghiệm phát hiện CO2, sự hút O2, sự toả nhiệt ở hạt.','Giải thích được vai trò của đối chứng.','Tính được cường độ hô hấp.'],
+  lyThuyet:[
+    {t:'Hạt thải CO2',
+     h:'<p>Đặt hạt nảy mầm và cốc <b>nước vôi trong</b> vào chuông kín. Sau khoảng 2 giờ, trên mặt cốc có <b>váng trắng</b> calcium carbonate (CaCO<sub>3</sub>): nước vôi vẩn đục vì có CO2.</p>',
+     hoi:{q:'Chất dùng để nhận biết CO2 là',o:['iodine','cồn','cobalt chloride','nước vôi trong'],d:3,g:'CO2 tạo kết tủa trắng với nước vôi trong.'}},
+    {t:'Hạt hút O2, toả nhiệt',
+     h:'<ul><li>Đưa nến đang cháy vào bình có hạt nảy mầm: nến <b>tắt</b> ngay vì O2 đã bị dùng.</li><li>Cắm nhiệt kế vào bình giữ nhiệt chứa hạt nảy mầm: nhiệt độ <b>tăng</b>.</li></ul>',
+     hoi:{q:'Nến tắt trong bình chứa hạt nảy mầm chứng tỏ',o:['hạt đã hút O2','hạt thải hơi nước','hạt quang hợp','bình bị lạnh'],d:0,g:'Không đủ O2 để duy trì sự cháy.'}},
+    {t:'Đối chứng',
+     h:'<p>Dùng bình có <b>hạt khô</b> hoặc hạt đã <b>luộc chín</b>. Hạt khô hô hấp rất yếu; hạt chín đã chết, enzyme biến tính nên không hô hấp. Cần thêm chuông không có hạt vì không khí vốn có một ít CO2.</p>',
+     saiHay:'Không đậy kín chuông. CO2 thoát ra ngoài nên nước vôi không đục.',
+     hoi:{q:'Hạt đã luộc chín dùng làm',o:['mẫu thí nghiệm chính','nguồn O2','mẫu đối chứng','chất nhận biết'],d:2,g:'Hạt chết không hô hấp.'}},
+    {t:'Cường độ hô hấp',
+     h:giua('Cường độ hô hấp = lượng CO2 : (khối lượng hạt · thời gian)'),
+     hoi:{q:'10 g hạt thải 4 mg CO2 trong 2 giờ. Mỗi giờ 10 g hạt thải',o:['8 mg','2 mg','4 mg','0,2 mg'],d:1,g:'4 : 2 = 2 mg.'}},
+  ],
+  nhoNhanh:[['CO2','Nước vôi trong vẩn đục'],['O2','Nến tắt'],['Nhiệt','Nhiệt kế tăng'],['Đối chứng','Hạt khô, hạt luộc chín'],['Cần','Đậy kín']],
+  dang:[
+    {t:'Giải thích thí nghiệm',ids:['p','b','q1','q2','q3','h1','d1'],
+     nhan:'Hỏi hiện tượng chứng tỏ điều gì, vì sao thí nghiệm không ra kết quả.',
+     cach:['Ghép: vẩn đục – CO2, nến tắt – hết O2, nhiệt kế tăng – toả nhiệt.','Kiểm tra bình kín chưa, hạt còn sống không.'],
+     vd:{de:'Ba bình: hạt nảy mầm, hạt khô, hạt luộc. Bình nào nước vôi đục nhất?',giai:['Hạt nảy mầm hô hấp mạnh nhất.','Bình đó nhiều CO2 nhất nên đục nhất.']},
+     sai:'Cho rằng hạt khô đã chết. Hạt khô vẫn sống, chỉ hô hấp rất yếu.'},
+    {t:'Tính cường độ hô hấp',ids:['n1'],
+     nhan:'Cho khối lượng hạt, lượng CO2, thời gian.',
+     cach:['Tính CO2 trong 1 giờ.','Quy về khối lượng hạt đề yêu cầu.'],
+     vd:{de:'50 g hạt thải 15 mg CO2 trong 3 giờ. Tính lượng CO2 100 g hạt thải trong 1 giờ.',giai:['1 giờ: 15 : 3 = 5 mg.','100 g gấp đôi 50 g: 10 mg.']},
+     sai:'Quên chia thời gian.'},
+  ],
+  giai:{n1:'Tính lượng CO2 trong 1 giờ, rồi quy về 100 g hạt.'},
+},11);

@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 23. Thực hành: Quan sát quá trình biến thái ở động vật */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(23,{
+  moTa:'Nuôi và quan sát biến thái của bướm, ếch; ứng dụng diệt sâu hại đúng giai đoạn.',
+  mucTieu:['Mô tả được đặc điểm từng giai đoạn trong vòng đời bướm, ếch.','Giải thích được vai trò của giai đoạn nhộng.','Chọn được thời điểm diệt sâu hại.'],
+  lyThuyet:[
+    {t:'Vòng đời của bướm',
+     h:`${y([['Trứng','nhỏ, đẻ trên lá cây là thức ăn của sâu'],['Sâu','ăn lá, lớn nhanh, lột xác nhiều lần; <b>gây hại nhất</b>'],['Nhộng','không ăn, không di chuyển; mô cũ tiêu biến, cơ quan mới hình thành'],['Bướm','có cánh, hút mật, giao phối, đẻ trứng']])}`,
+     hoi:{q:'Giai đoạn gây hại cây nhiều nhất là',o:['trứng','bướm','sâu','nhộng'],d:2,g:'Sâu ăn lá liên tục để tích luỹ chất.'}},
+    {t:'Vòng đời của ếch',
+     h:'<p>Trứng → nòng nọc (có đuôi, thở bằng <b>mang</b>, chưa có chân) → mọc <b>chân sau</b> → mọc <b>chân trước</b> → đuôi tiêu biến, thở bằng phổi và da → ếch con.</p>',
+     hoi:{q:'Chân xuất hiện trước ở nòng nọc là',o:['chân sau','chân trước','cả bốn chân cùng lúc','không mọc chân'],d:0,g:'Hai chân sau mọc trước, rồi mới tới hai chân trước.'}},
+    {t:'Biến thái có lợi gì',
+     h:'<p>Con non và con trưởng thành khác thức ăn, khác nơi ở nên <b>không cạnh tranh</b> nhau. Bướm trưởng thành còn giúp cây thụ phấn.</p>',
+     hoi:{q:'Sâu ăn lá, bướm hút mật giúp loài',o:['sống lâu mãi','không cần nước','giảm số trứng','giảm cạnh tranh thức ăn'],d:3,g:'Hai giai đoạn dùng hai nguồn thức ăn.'}},
+    {t:'Diệt sâu đúng lúc',
+     h:'<p>Diệt khi sâu <b>còn nhỏ</b> hoặc diệt trứng: chưa phá nhiều, vỏ mỏng, dễ thấm thuốc. Nhộng có vỏ cứng, không ăn nên thuốc ít tác dụng. Ưu tiên bắt tay, bẫy, thiên địch.</p>',
+     saiHay:'Phun thuốc khi thấy nhiều bướm. Bướm không ăn lá; nên tìm trứng và sâu non.',
+     hoi:{q:'Thời điểm phun thuốc hợp lí là',o:['khi đã hoá nhộng','khi sâu mới nở','khi bướm đang bay','sau khi thu hoạch'],d:1,g:'Sâu non mẫn cảm và chưa gây hại nhiều.'}},
+  ],
+  nhoNhanh:[['Bướm','Trứng, sâu, nhộng, bướm'],['Ếch','Chân sau mọc trước'],['Nhộng','Không ăn, thay cơ quan'],['Diệt sâu','Khi còn non'],['Nòng nọc','Thở bằng mang']],
+  dang:[
+    {t:'Đặc điểm giai đoạn, ứng dụng',ids:['p','b','q1','q2','q3','l','h1','d1'],
+     nhan:'Hỏi đặc điểm của giai đoạn, thứ tự biến đổi, thời điểm diệt sâu.',
+     cach:['Côn trùng có nhộng: bướm, ruồi, muỗi, ong, bọ cánh cứng. Không có: châu chấu, gián.','Sâu ăn và lớn; nhộng biến đổi; bướm sinh sản.'],
+     vd:{de:'Sâu nuôi trong hộp ngừng ăn, nằm yên. Có phải sâu chết?',giai:['Trước khi hoá nhộng sâu ngừng ăn.','Cần để yên, theo dõi vài ngày.']},
+     sai:'Cho rằng nhộng là giai đoạn nghỉ, không có thay đổi gì.'},
+    {t:'Tính thời gian vòng đời',ids:['n1'],
+     nhan:'Cho số ngày từng giai đoạn.',
+     cach:['Cộng thời gian trứng, sâu, nhộng.'],
+     vd:{de:'Trứng 4 ngày, sâu 15 ngày, nhộng 9 ngày. Sau bao lâu có bướm?',giai:['4 + 15 + 9 = 28 ngày.']},
+     sai:'Bỏ sót giai đoạn trứng.'},
+  ],
+  giai:{n1:'Cộng thời gian của ba giai đoạn trước khi thành bướm.'},
+},11);

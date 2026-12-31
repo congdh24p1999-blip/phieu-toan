@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 19. Công nghệ tế bào */
+const {bai,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(19,{
+  moTa:'Tính toàn năng của tế bào, nuôi cấy mô thực vật, nhân bản vô tính, tế bào gốc.',
+  mucTieu:['Giải thích được nguyên lí của công nghệ tế bào.','Kể được thành tựu công nghệ tế bào thực vật, động vật.','Phân tích được quy trình nhân bản cừu Dolly.'],
+  lyThuyet:[
+    {t:'Nguyên lí',
+     h:'<p>Công nghệ tế bào dựa vào <b>tính toàn năng</b> của tế bào (mang đủ hệ gene của loài) và khả năng <b>biệt hoá, phản biệt hoá</b>. Biệt hoá: tế bào non thành tế bào chuyên hoá. Phản biệt hoá: tế bào chuyên hoá trở lại trạng thái chưa biệt hoá.</p>',
+     hoi:{q:'Một tế bào lá phát triển được thành cây hoàn chỉnh nhờ',o:['tính toàn năng','đột biến','thụ tinh','giảm phân'],d:0,g:'Tế bào lá mang đủ hệ gene của cây.'}},
+    {t:'Công nghệ tế bào thực vật',
+     h:`${y([['Nuôi cấy mô, tế bào','nhân nhanh giống quý, sạch bệnh, đồng đều, giống cây mẹ'],['Lai tế bào sinh dưỡng','dung hợp tế bào trần của hai loài, tạo cây lai (cây pomato)'],['Nuôi cấy hạt phấn, noãn','cây đơn bội, lưỡng bội hoá thành dòng thuần']])}`,
+     hoi:{q:'Cần nhân nhanh hàng nghìn cây lan giống hệt nhau, nên dùng',o:['gieo hạt','thụ phấn chéo','nuôi cấy mô','gây đột biến'],d:2,g:'Các cây con được tạo ra bằng nguyên phân nên giống nhau.'}},
+    {t:'Nhân bản vô tính: cừu Dolly',
+     h:'<p>Lấy <b>nhân</b> tế bào tuyến vú của cừu A → đưa vào <b>trứng đã loại nhân</b> của cừu B → kích thích phát triển thành phôi → cấy vào tử cung cừu C → cừu con Dolly.</p><p>Dolly giống cừu <b>A</b> (cho nhân), vì hầu hết gene nằm trong nhân. Gene ti thể thì từ cừu B.</p>',
+     saiHay:'Chọn cừu mang thai hộ là cừu mà Dolly giống nhất.',
+     hoi:{q:'Dolly có kiểu hình giống cừu',o:['cho trứng','mang thai hộ','cả ba con','cho nhân tế bào tuyến vú'],d:3,g:'Nhân mang gần như toàn bộ hệ gene.'}},
+    {t:'Tế bào gốc, cấy truyền phôi, liệu pháp gene',
+     h:'<ul><li><b>Tế bào gốc</b> (phôi, trưởng thành, tế bào gốc cảm ứng) phân chia và biệt hoá thành nhiều loại tế bào, dùng để chữa bệnh máu, bỏng, thoái hoá khớp.</li><li><b>Cấy truyền phôi</b>: chia một phôi thành nhiều phôi, cấy vào nhiều con cái, tạo nhiều con giống nhau.</li><li><b>Liệu pháp gene</b>: thay gene bệnh bằng gene lành.</li></ul>',
+     hoi:{q:'Tế bào gốc quý trong y học vì',o:['không cần dinh dưỡng','có thể biệt hoá thành nhiều loại tế bào','không có nhân','không bao giờ chết'],d:1,g:'Nhờ vậy thay thế được tế bào hỏng.'}},
+  ],
+  nhoNhanh:[['Cơ sở','Tính toàn năng, biệt hoá, phản biệt hoá'],['Nuôi cấy mô','Cây con giống hệt cây mẹ'],['Dolly','Giống cừu cho nhân'],['Lai sinh dưỡng','Tế bào trần của hai loài'],['Đơn bội → lưỡng bội hoá','Dòng thuần']],
+  dang:[
+    {t:'Kĩ thuật và thành tựu',ids:['p','b','l','q1','q2','q3','d1'],
+     nhan:'Cho mục đích hỏi kĩ thuật, cho quy trình hỏi con sinh ra giống ai.',
+     cach:['Giống hệt mẹ, số lượng lớn: nuôi cấy mô. Dòng thuần: hạt phấn rồi lưỡng bội hoá. Mang gene hai loài: lai tế bào.','Nhân bản: giống con cho nhân.'],
+     vd:{de:'Cấy một phôi bò đã chia làm 4 vào 4 bò cái. Các bê con giống nhau không?',giai:['Bốn phôi từ cùng một hợp tử nên cùng kiểu gene nhân.','Các bê con cùng giới tính và rất giống nhau.']},
+     sai:'Cho rằng nuôi cấy mô tạo ra giống mới có gene mới.'},
+    {t:'Tính số chồi sau các lần cấy chuyển',ids:['n1'],
+     nhan:'Mỗi lần cấy, một chồi tạo ra một số chồi mới.',
+     cach:['Số chồi sau $k$ lần = số ban đầu · $m^k$, với $m$ là số chồi mới tạo từ một chồi.'],
+     vd:{de:'5 chồi, mỗi lần cấy 1 chồi cho 4 chồi. Sau 2 lần có bao nhiêu chồi?',giai:['5 · $4^2$ = 80 chồi.']},
+     sai:'Lấy 5 · 4 · 2.'},
+  ],
+  giai:{n1:'Mỗi lần cấy chuyển, số chồi được nhân lên với cùng một số.'},
+},10);

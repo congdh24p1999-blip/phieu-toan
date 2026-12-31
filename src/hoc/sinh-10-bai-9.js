@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 9. Thực hành: Quan sát tế bào */
+const {bai,giua}=require('./ki-hieu-sinh.js');
+module.exports=bai(9,{
+  moTa:'Làm tiêu bản và quan sát tế bào nhân sơ, nhân thực dưới kính hiển vi quang học.',
+  mucTieu:['Nêu được các bước làm tiêu bản tế bào.','Chọn đúng mẫu vật cho mục đích quan sát.','Tìm được nguyên nhân khi tiêu bản hỏng.','Ước lượng được kích thước tế bào.'],
+  lyThuyet:[
+    {t:'Tiêu bản vi khuẩn',
+     h:'<p>Dàn mỏng mẫu (nước dưa muối, sữa chua, bựa răng) trên lam kính → để khô, hơ nhẹ để <b>cố định</b> → <b>nhuộm</b> → rửa nước → để khô → soi kính, vật kính nhỏ trước, vật kính lớn sau.</p>',
+     hoi:{q:'Nước dưa muối thích hợp để quan sát',o:['nấm men bánh mì','biểu bì lá','vi khuẩn lactic','hồng cầu'],d:2,g:'Dưa chua nhờ vi khuẩn lactic lên men.'}},
+    {t:'Tiêu bản tế bào nhân thực',
+     h:'<ul><li>Vảy hành: tách một lớp biểu bì thật mỏng, nhuộm <b>iodine</b> thì nhân bắt màu đậm.</li><li>Tế bào niêm mạc miệng: dùng tăm bông quệt nhẹ, nhuộm <b>xanh methylene</b>.</li><li>Lá thài lài tía, rong mái chèo: thấy khí khổng, lục lạp mà không cần nhuộm.</li></ul>',
+     hoi:{q:'Trên tiêu bản vảy hành nhuộm iodine, dễ thấy nhất là',o:['nhân tế bào','ribosome','ti thể','lưới nội chất'],d:0,g:'Nhân bắt màu đậm; ribosome quá nhỏ so với khả năng của kính quang học.'}},
+    {t:'Tránh bọt khí và tránh khô mẫu',
+     h:'<p>Nhỏ một giọt nước trước khi đậy lamen để tế bào không bị khô và ánh sáng truyền qua đều. Hạ lamen <b>nghiêng từ từ</b> để đẩy không khí ra.</p><p>Vòng tròn viền đen đậm, bên trong trống là <b>bọt khí</b>, không phải tế bào.</p>',
+     saiHay:'Vẽ bọt khí vào báo cáo và gọi đó là tế bào.',
+     hoi:{q:'Để tránh bọt khí khi đậy lamen, cần',o:['ấn mạnh lamen','không nhỏ nước','hơ nóng lamen','hạ lamen nghiêng từ từ'],d:3,g:'Không khí thoát dần ra ở phía hở.'}},
+    {t:'Ước lượng kích thước',
+     h:`${giua('Chiều dài một tế bào = đường kính trường nhìn : số tế bào xếp theo đường kính')}<p>Đổi sang vật kính lớn hơn thì trường nhìn <b>hẹp lại</b>, thấy ít tế bào hơn nhưng rõ hơn. Vi khuẩn nhỏ hơn tế bào vảy hành khoảng vài chục đến hàng trăm lần.</p>`,
+     hoi:{q:'Trường nhìn 500 μm, đếm được 10 tế bào xếp sát theo đường kính. Mỗi tế bào dài',o:['5 μm','50 μm','500 μm','5 000 μm'],d:1,g:'500 : 10 = 50 μm.'}},
+  ],
+  nhoNhanh:[['Tiêu bản vi khuẩn','Dàn mỏng, cố định, nhuộm, rửa, soi'],['Vảy hành','Nhuộm iodine, thấy rõ nhân'],['Niêm mạc miệng','Nhuộm xanh methylene'],['Vòng viền đen','Bọt khí'],['Lamen','Hạ nghiêng từ từ']],
+  dang:[
+    {t:'Quy trình, mẫu vật, xử lí sự cố',ids:['th','mv','tt','sc','qs','ch'],
+     nhan:'Hỏi thứ tự bước, mục đích từng thao tác, nguyên nhân tiêu bản hỏng.',
+     cach:['Nhớ mục đích: cố định để tế bào dính vào lam, nhuộm để dễ thấy, nước để không khô.','Tế bào chồng nhiều lớp: mẫu quá dày. Vòng viền đen: bọt khí. Mờ: chưa chỉnh ốc.'],
+     vd:{de:'Vì sao phải bóc biểu bì vảy hành thật mỏng?',giai:['Ánh sáng phải xuyên qua được mẫu.','Một lớp tế bào thì hình không chồng lên nhau.']},
+     sai:'Soi ngay bằng vật kính lớn, khó tìm mẫu và dễ vỡ lam.'},
+    {t:'Ước lượng kích thước, so sánh tiêu bản',ids:['dem','ts'],
+     nhan:'Cho đường kính trường nhìn, số tế bào; hoặc so sánh hai tiêu bản cùng độ phóng đại.',
+     cach:['Chia đường kính trường nhìn cho số tế bào.','Cùng độ phóng đại, tế bào nào trông nhỏ hơn thì thật sự nhỏ hơn.'],
+     vd:{de:'Trường nhìn 600 μm có 12 tế bào xếp sát theo đường kính. Tính chiều dài một tế bào.',giai:['600 : 12 = 50 μm.']},
+     sai:'Nhân thay vì chia.'},
+  ],
+  giai:{dem:'Lấy đường kính trường nhìn chia cho số tế bào.'},
+},10);

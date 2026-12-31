@@ -1,0 +1,37 @@
+/* Bài học: Sinh học 10, Bài 8. Tế bào nhân thực */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(8,{
+  moTa:'Nhân, bào quan, màng sinh chất, khung xương tế bào, so sánh tế bào động vật và thực vật.',
+  mucTieu:['Nêu được chức năng của từng bào quan.','Phân biệt được bào quan một màng, hai màng, không màng.','So sánh được tế bào thực vật với tế bào động vật.','Mô tả được con đường tổng hợp và tiết protein.'],
+  lyThuyet:[
+    {t:'Nhân và ribosome',
+     h:'<p><b>Nhân</b> có hai lớp màng với nhiều lỗ nhỏ, chứa chất nhiễm sắc (DNA và protein) và hạch nhân. Nhân điều khiển mọi hoạt động của tế bào.</p><p><b>Ribosome</b> không có màng, gồm rRNA và protein, là nơi tổng hợp protein. Tế bào nhân thực có ribosome 80S ở tế bào chất, 70S trong ti thể và lục lạp.</p>',
+     hoi:{q:'Nơi tổng hợp protein là',o:['lysosome','ribosome','không bào','trung thể'],d:1,g:'Ribosome đọc mRNA để nối các amino acid.'}},
+    {t:'Bào quan một màng',
+     h:`${y([['Lưới nội chất hạt','có ribosome, tổng hợp protein tiết và protein màng'],['Lưới nội chất trơn','tổng hợp lipid, khử độc'],['Bộ máy Golgi','hoàn thiện, đóng gói, phân phối sản phẩm'],['Lysosome','chứa enzyme thuỷ phân, tiêu hoá nội bào'],['Không bào','dự trữ, tạo áp suất thẩm thấu; lớn ở tế bào thực vật'],['Peroxisome','phân giải H2O2, acid béo']])}`,
+     hoi:{q:'Bào quan đóng gói và phân phối protein là',o:['ti thể','lưới nội chất trơn','peroxisome','bộ máy Golgi'],d:3,g:'Protein từ lưới nội chất hạt được chuyển tới Golgi.'}},
+    {t:'Bào quan hai màng: ti thể, lục lạp',
+     h:`${bang(['','Ti thể','Lục lạp'],[['Có ở','tế bào động vật, thực vật, nấm','tế bào quang hợp'],['Cấu tạo','màng trong gấp thành mào, chất nền','thylakoid xếp thành grana, chất nền stroma'],['Chức năng','hô hấp tế bào, tạo ATP','quang hợp, tạo chất hữu cơ']])}<p>Cả hai có DNA vòng và ribosome 70S riêng nên tự tổng hợp được một số protein.</p>`,
+     saiHay:'Nghĩ rằng tế bào thực vật có lục lạp thì không cần ti thể. Tế bào thực vật có cả hai.',
+     hoi:{q:'Tế bào nào của người cần nhiều ti thể nhất?',o:['Hồng cầu','Biểu bì da','Cơ tim','Tế bào xương'],d:2,g:'Cơ tim co bóp liên tục nên cần rất nhiều ATP.'}},
+    {t:'Màng sinh chất',
+     h:'<p>Mô hình <b>khảm lỏng</b>: lớp kép phospholipid, các phân tử protein nằm xen kẽ và di chuyển được. Tế bào động vật có thêm cholesterol làm màng ổn định. <b>Glycoprotein</b> là dấu chuẩn giúp tế bào nhận biết nhau.</p><p>Chức năng: trao đổi chất có chọn lọc, thu nhận thông tin, ghép nối tế bào.</p>',
+     hoi:{q:'Tế bào miễn dịch nhận ra tế bào lạ nhờ',o:['glycoprotein trên màng','cholesterol','ribosome','DNA'],d:0,g:'Phần đường của glycoprotein nhô ra ngoài, đặc trưng cho từng loại tế bào.'}},
+    {t:'Tế bào thực vật và động vật',
+     h:`${bang(['','Thực vật','Động vật'],[['Thành cellulose','có','không'],['Lục lạp','có','không'],['Không bào trung tâm lớn','có','không'],['Trung thể','không (thực vật bậc cao)','có'],['Lysosome','hiếm','có']])}<p>Khung xương tế bào (vi ống, vi sợi, sợi trung gian) giữ hình dạng, neo giữ bào quan và giúp tế bào vận động.</p>`,
+     hoi:{q:'Cấu trúc có ở tế bào thực vật, không có ở tế bào động vật là',o:['ti thể','thành cellulose','ribosome','nhân'],d:1,g:'Tế bào động vật không có thành tế bào.'}},
+  ],
+  nhoNhanh:[['Hai màng','Nhân, ti thể, lục lạp'],['Không màng','Ribosome, trung thể'],['Tiết protein','Lưới nội chất hạt → Golgi → túi tiết → màng'],['Ti thể','Tạo ATP'],['Lysosome','Tiêu hoá nội bào'],['Màng','Mô hình khảm lỏng']],
+  dang:[
+    {t:'Chức năng, số lớp màng của bào quan',ids:['nt','cn','mk','tb','ma'],
+     nhan:'Ghép bào quan với chức năng; hỏi bào quan hai màng; loại tế bào nào nhiều bào quan nào.',
+     cach:['Hai màng: nhân, ti thể, lục lạp. Không màng: ribosome, trung thể. Còn lại một màng.','Tế bào cần năng lượng nhiều: ti thể. Tế bào tiết protein: lưới nội chất hạt. Tế bào thực bào: lysosome. Tế bào gan khử độc: lưới nội chất trơn.'],
+     vd:{de:'Bạch cầu thực bào có nhiều bào quan nào?',giai:['Bạch cầu nuốt vi khuẩn rồi phân huỷ bằng enzyme.','Enzyme thuỷ phân nằm trong lysosome.']},
+     sai:'Nhầm Golgi với lưới nội chất hạt.'},
+    {t:'So sánh tế bào, con đường tiết protein',ids:['tv','dd','ss','gt'],
+     nhan:'Nhận diện tế bào thực vật, động vật qua mô tả; theo dõi amino acid đánh dấu.',
+     cach:['Có thành cellulose, lục lạp, không bào lớn: thực vật. Có trung thể, nhiều lysosome: động vật.','Protein tiết đi theo thứ tự: lưới nội chất hạt, túi, Golgi, túi tiết, màng sinh chất.'],
+     vd:{de:'Sau khi vào tế bào tuyến tuỵ, amino acid đánh dấu xuất hiện lần lượt ở đâu?',giai:['Được nối thành protein ở lưới nội chất hạt.','Chuyển tới bộ máy Golgi.','Theo túi tiết ra ngoài tế bào.']},
+     sai:'Đặt Golgi trước lưới nội chất.'},
+  ],
+},10);

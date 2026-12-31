@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 23. Thực hành: Một số phương pháp nghiên cứu vi sinh vật, sản phẩm lên men */
+const {bai}=require('./ki-hieu-sinh.js');
+module.exports=bai(23,{
+  moTa:'Phân lập vi sinh vật, làm sữa chua, muối dưa, lên men rượu và giải thích các bước.',
+  mucTieu:['Nêu được các bước làm sữa chua, dưa muối và lí do của từng bước.','Phát hiện được sai sót khiến sản phẩm hỏng.','Tính được lượng nguyên liệu.'],
+  lyThuyet:[
+    {t:'Phân lập và nhuộm vi sinh vật',
+     h:'<p>Phân lập: lấy mẫu → pha loãng → trải lên đĩa thạch → ủ → chọn khuẩn lạc riêng rẽ. Mọi dụng cụ phải <b>vô trùng</b>, làm gần ngọn lửa đèn cồn để không nhiễm khuẩn lạ.</p>',
+     hoi:{q:'Phải pha loãng mẫu trước khi trải lên đĩa thạch để',o:['các khuẩn lạc mọc tách rời','diệt vi khuẩn','làm sạch thạch','tăng số vi khuẩn'],d:0,g:'Mẫu quá đặc thì khuẩn lạc mọc chồng lên nhau.'}},
+    {t:'Làm sữa chua',
+     h:'<ol style="padding-left:20px"><li>Tráng dụng cụ bằng <b>nước sôi</b>: diệt vi khuẩn lạ.</li><li>Pha sữa với nước ấm, để nguội còn khoảng <b>40 – 45 °C</b>.</li><li>Cho sữa chua giống vào, khuấy nhẹ: cung cấp vi khuẩn lactic.</li><li>Ủ ấm 6 – 8 giờ, sau đó để tủ lạnh: lạnh làm lên men chậm lại.</li></ol><p>Lactic acid làm pH giảm, protein sữa đông tụ nên sữa sánh lại.</p>',
+     saiHay:'Cho men giống vào lúc sữa còn rất nóng: vi khuẩn lactic chết, sữa không đông.',
+     hoi:{q:'Sữa chua sánh lại vì',o:['nước bay hơi','đường kết tinh','protein sữa đông tụ khi pH giảm','vi khuẩn chết'],d:2,g:'Lactic acid làm protein biến tính.'}},
+    {t:'Muối dưa',
+     h:'<p>Rau phơi héo, ngâm nước muối 5 – 6% có thêm chút đường, nén ngập nước và đậy kín để tạo điều kiện <b>kị khí</b>. Thêm ít nước dưa cũ để có sẵn vi khuẩn lactic và môi trường acid.</p>',
+     hoi:{q:'Phải nén dưa ngập nước để',o:['dưa có màu đẹp','tăng O2','muối tan','tạo điều kiện kị khí, hạn chế vi khuẩn gây thối'],d:3,g:'Phần nổi trên mặt tiếp xúc O2 dễ bị mốc.'}},
+    {t:'Lên men rượu',
+     h:'<p>Gạo nấu chín + <b>bánh men</b>: nấm mốc phân giải tinh bột thành đường, <b>nấm men</b> lên men đường thành ethanol và CO2 trong điều kiện kị khí.</p>',
+     hoi:{q:'Chuyển đường thành ethanol là việc của',o:['nấm mốc','nấm men','vi khuẩn lactic','vi khuẩn acetic'],d:1,g:'Nấm men lên men rượu khi không có O2.'}},
+  ],
+  nhoNhanh:[['Ủ sữa chua','40 – 45 °C, 6 – 8 giờ'],['Sữa quá nóng','Vi khuẩn giống chết'],['Dưa muối','Kị khí, vi khuẩn lactic'],['Rượu gạo','Nấm mốc rồi nấm men'],['Để tủ lạnh','Lên men chậm lại']],
+  dang:[
+    {t:'Mục đích từng bước, tìm sai sót',ids:['p','q1','q2','q3','b','h1','d1'],
+     nhan:'Hỏi vì sao làm như vậy, vì sao sản phẩm hỏng, đọc bảng pH theo thời gian.',
+     cach:['Bước nào liên quan nhiệt độ: xem vi khuẩn có sống và hoạt động tốt không.','Tráng nước sôi, đậy kín: chống vi khuẩn lạ.','pH càng giảm là lactic acid càng nhiều.'],
+     vd:{de:'Để sữa chua ngoài tủ lạnh thêm một ngày thì vị thế nào?',giai:['Vi khuẩn lactic tiếp tục lên men.','pH giảm thêm nên sữa chua chua gắt.']},
+     sai:'Cho rằng ủ càng nóng càng nhanh đông.'},
+    {t:'Tính lượng nguyên liệu',ids:['n1'],
+     nhan:'Cho tỉ lệ men giống và số lọ cần làm.',
+     cach:['Đổi số lọ ra số lít.','Nhân với lượng men cho một lít.'],
+     vd:{de:'1 lít sữa cần 80 g men, rót được 10 lọ. Làm 30 lọ cần bao nhiêu men?',giai:['30 : 10 = 3 lít.','3 · 80 = 240 g.']},
+     sai:'Nhân lượng men với số lọ.'},
+  ],
+  giai:{n1:'Tìm số lít hỗn hợp trước, rồi nhân với lượng men cho một lít.'},
+},10);

@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 15. Di truyền gene ngoài nhân */
+const {bai,bang}=require('./ki-hieu-sinh.js');
+module.exports=bai(15,{
+  moTa:'Gene trong ti thể, lục lạp, đặc điểm di truyền theo dòng mẹ, so sánh với gene trong nhân.',
+  mucTieu:['Nêu được đặc điểm của gene ngoài nhân.','Giải thích được di truyền theo dòng mẹ.','Phân biệt được với gene trên NST thường, NST X, Y.'],
+  lyThuyet:[
+    {t:'Gene ngoài nhân',
+     h:'<p>Có trong <b>ti thể, lục lạp</b>: DNA dạng <b>vòng</b>, mạch kép, trần, nhiều bản sao trong mỗi tế bào.</p>',
+     hoi:{q:'Gene ngoài nhân ở tế bào thực vật có trong',o:['ribosome','không bào','ti thể và lục lạp','lưới nội chất'],d:2,g:'Hai bào quan này có DNA riêng.'}},
+    {t:'Di truyền theo dòng mẹ',
+     h:'<p>Hợp tử nhận <b>tế bào chất hầu hết từ trứng</b>, nên con có kiểu hình <b>giống mẹ</b>. Lai thuận và lai nghịch cho kết quả <b>khác nhau</b>; không tuân theo tỉ lệ Mendel.</p>',
+     hoi:{q:'♀ lá trắng × ♂ lá xanh (gene lục lạp) cho đời con',o:['toàn lá trắng','toàn lá xanh','3 xanh : 1 trắng','1 : 1'],d:0,g:'Lục lạp của con lấy từ mẹ.'}},
+    {t:'Phân biệt với gene trong nhân',
+     h:`${bang(['','Lai thuận, nghịch','Kiểu hình đời con'],[['Gene trên NST thường','như nhau','theo Mendel'],['Gene trên X','khác nhau','khác nhau giữa hai giới'],['Gene trên Y','khác nhau','chỉ truyền cho giới XY'],['Gene tế bào chất','khác nhau','<b>cả đực và cái đều giống mẹ</b>']])}`,
+     saiHay:'Thấy lai thuận nghịch khác nhau thì kết luận ngay gene trên X. Phải xem kiểu hình hai giới có giống nhau không.',
+     hoi:{q:'Lai thuận nghịch khác nhau, con đực và con cái luôn giống mẹ. Gene nằm ở',o:['NST X','NST Y','NST thường','tế bào chất'],d:3,g:'Không có khác biệt giữa hai giới.'}},
+    {t:'Ứng dụng',
+     h:'<p>Bệnh ti thể ở người do mẹ truyền cho <b>tất cả các con</b>; bố bệnh thì không truyền. DNA ti thể dùng tìm huyết thống theo dòng mẹ, nghiên cứu nguồn gốc loài người. Trong chọn giống dùng dòng bất thụ đực tế bào chất.</p>',
+     hoi:{q:'Bố bị bệnh do gene ti thể, mẹ bình thường. Các con',o:['đều bệnh','đều bình thường','chỉ con trai bệnh','một nửa bệnh'],d:1,g:'Ti thể của bố hầu như không vào hợp tử.'}},
+  ],
+  nhoNhanh:[['Vị trí','Ti thể, lục lạp'],['DNA','Vòng, nhiều bản sao'],['Con','Giống mẹ'],['Lai thuận nghịch','Khác nhau'],['Bệnh ti thể','Mẹ truyền cho mọi con']],
+  dang:[
+    {t:'Nhận biết quy luật',ids:['p','b','l','q1','q2','d1'],
+     nhan:'Cho kết quả lai thuận nghịch, hỏi vị trí gene.',
+     cach:['So kết quả lai thuận và nghịch.','Con luôn giống mẹ ở cả hai giới: gene tế bào chất.'],
+     vd:{de:'Mẹ bình thường, bố bệnh ti thể sinh con gái. Con gái có truyền bệnh cho cháu không?',giai:['Con gái nhận ti thể của mẹ, bình thường.','Không có gene bệnh để truyền.']},
+     sai:'Cho rằng con bác-đô và con la khác nhau chỉ vì gene trên X.'},
+    {t:'Tính số cây theo màu lá',ids:['n1'],
+     nhan:'Cho nhiều phép lai thuận nghịch và số cây con.',
+     cach:['Kiểu hình đời con chép từ mẹ (♀).','Cộng số cây của các phép lai có mẹ mang kiểu hình đang hỏi.'],
+     vd:{de:'♀ xanh × ♂ trắng: 50 cây; ♀ trắng × ♂ xanh: 70 cây. Bao nhiêu cây lá xanh?',giai:['Chỉ phép lai đầu cho lá xanh.','50 cây.']},
+     sai:'Tính theo tỉ lệ 3 : 1.'},
+  ],
+  giai:{n1:'Đời con có màu lá giống cây mẹ.'},
+},12);

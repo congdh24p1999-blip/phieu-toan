@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 10, Bài 10. Trao đổi chất qua màng tế bào */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(10,{
+  sim:'sinh-thamthau',
+  moTa:'Khuếch tán, thẩm thấu, vận chuyển chủ động, nhập bào, xuất bào, dung dịch ưu trương và nhược trương.',
+  mucTieu:['Phân biệt được vận chuyển thụ động, chủ động, nhập bào và xuất bào.','Dự đoán được hình dạng tế bào trong dung dịch ưu trương, đẳng trương, nhược trương.','Giải thích được các hiện tượng muối dưa, ngâm rau, truyền dịch.'],
+  lyThuyet:[
+    {t:'Vận chuyển thụ động',
+     h:`<p>Chất đi từ nơi nồng độ <b>cao đến thấp</b>, <b>không tốn ATP</b>.</p>${y([['Khuếch tán đơn giản','qua lớp kép phospholipid: O2, CO2, chất nhỏ không phân cực, chất tan trong lipid'],['Khuếch tán tăng cường','qua protein vận chuyển: ion, glucose, amino acid'],['Thẩm thấu','nước đi từ nơi thế nước cao (loãng) đến nơi thế nước thấp (đặc), chủ yếu qua kênh aquaporin']])}`,
+     hoi:{q:'Chất nào khuếch tán trực tiếp qua lớp kép phospholipid?',o:['Glucose','Ion Na^+','O2','Protein'],d:2,g:'O2 nhỏ và không phân cực.'}},
+    {t:'Vận chuyển chủ động',
+     h:'<p>Chất đi <b>ngược chiều gradient nồng độ</b> (thấp đến cao), cần <b>protein bơm</b> và <b>ATP</b>. Ví dụ bơm Na^+/K^+ đưa 3 Na^+ ra ngoài, 2 K^+ vào trong.</p>',
+     saiHay:'Cho rằng cứ cần protein là vận chuyển chủ động. Khuếch tán tăng cường cũng cần protein nhưng không tốn ATP.',
+     hoi:{q:'Dấu hiệu chắc chắn của vận chuyển chủ động là',o:['tốn ATP, ngược chiều nồng độ','cần protein','đi qua lipid','xảy ra ở mọi chất'],d:0,g:'Hai dấu hiệu này đi cùng nhau.'}},
+    {t:'Ba loại dung dịch',
+     h:`${bang(['Dung dịch bên ngoài','Nước đi','Tế bào động vật','Tế bào thực vật'],[['Ưu trương (đặc hơn)','ra khỏi tế bào','nhăn lại','co nguyên sinh'],['Đẳng trương','ra vào bằng nhau','bình thường','mềm, không trương'],['Nhược trương (loãng hơn)','vào tế bào','trương lên, có thể vỡ','trương nước, không vỡ nhờ thành']])}`,
+     hoi:{q:'Cho hồng cầu vào nước cất thì',o:['hồng cầu nhăn lại','không thay đổi','co nguyên sinh','hồng cầu trương lên rồi vỡ'],d:3,g:'Nước cất nhược trương, nước vào mà hồng cầu không có thành tế bào.'}},
+    {t:'Nhập bào và xuất bào',
+     h:'<p>Dành cho phân tử lớn: màng biến dạng, tốn năng lượng.</p><ul><li><b>Thực bào</b>: nuốt chất rắn, tế bào (bạch cầu nuốt vi khuẩn).</li><li><b>Ẩm bào</b>: nuốt giọt dịch.</li><li><b>Xuất bào</b>: túi tiết hoà vào màng, đưa chất ra ngoài (tiết enzyme, hormone).</li></ul>',
+     hoi:{q:'Bạch cầu tiêu diệt vi khuẩn bằng cách',o:['thẩm thấu','thực bào','xuất bào','khuếch tán'],d:1,g:'Màng lõm vào bao lấy vi khuẩn.'}},
+  ],
+  nhoNhanh:[['Thụ động','Cao → thấp, không tốn ATP'],['Chủ động','Thấp → cao, tốn ATP'],['Ưu trương','Nước ra, tế bào co'],['Nhược trương','Nước vào, tế bào trương'],['Nước','Đi về phía dung dịch đặc hơn'],['Bơm Na^+/K^+','3 Na^+ ra, 2 K^+ vào']],
+  dang:[
+    {t:'Nhận biết hình thức vận chuyển',ids:['p','b','l','q3','d2'],
+     nhan:'Mô tả chất, chiều nồng độ, có tốn ATP không; hoặc đồ thị tốc độ hấp thụ.',
+     cach:['Phân tử lớn, màng biến dạng: nhập bào, xuất bào.','Ngược chiều nồng độ, tốn ATP: chủ động.','Cùng chiều nồng độ: tốc độ tăng đều mãi là khuếch tán đơn giản; tăng rồi dừng là khuếch tán tăng cường vì protein vận chuyển đã làm việc hết công suất.'],
+     vd:{de:'Rễ cây hấp thụ K^+ khi nồng độ K^+ trong đất thấp hơn trong rễ bằng cách nào?',giai:['Từ thấp đến cao là ngược chiều nồng độ.','Vậy phải vận chuyển chủ động, tốn ATP.']},
+     sai:'Quên giới hạn số protein vận chuyển khi đọc đồ thị.'},
+    {t:'Dự đoán, giải thích hiện tượng thẩm thấu',ids:['q1','q2','d1'],
+     nhan:'Muối dưa, ngâm rau, tế bào trong các cốc dung dịch khác nhau.',
+     cach:['So nồng độ chất tan bên ngoài với bên trong.','Nước đi về phía đặc hơn.','Tế bào thực vật có thành nên không vỡ.'],
+     vd:{de:'Rau sống hơi héo ngâm nước sạch thì tươi lại, vì sao?',giai:['Nước sạch loãng hơn dịch tế bào (nhược trương).','Nước đi vào, tế bào trương lên nên rau cứng, giòn.']},
+     sai:'Nói “muối đi vào làm tế bào teo”, trong khi nguyên nhân là nước đi ra.'},
+  ],
+},10);

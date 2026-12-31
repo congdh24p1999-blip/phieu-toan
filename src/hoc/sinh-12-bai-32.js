@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 12, Bài 32. Thực hành: Thiết kế một hệ sinh thái nhân tạo */
+const {bai,giua,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(32,{
+  moTa:'Thiết kế, làm bể thuỷ sinh hoặc hệ sinh thái trên cạn thu nhỏ, theo dõi và xử lí sự cố.',
+  mucTieu:['Chọn được thành phần sinh vật hợp lí cho hệ sinh thái nhân tạo.','Nêu được các bước làm bể thuỷ sinh.','Giải thích được nguyên nhân khi hệ mất cân bằng.'],
+  lyThuyet:[
+    {t:'Thành phần cần có',
+     h:`${y([['Sinh vật sản xuất','rong đuôi chó, bèo, tảo: cho O2 và thức ăn'],['Sinh vật tiêu thụ','cá nhỏ, tép, ốc'],['Sinh vật phân giải','vi khuẩn trong bùn đáy: xử lí chất thải'],['Vô sinh','nước, sỏi, bùn, <b>ánh sáng</b>']])}`,
+     hoi:{q:'Bể có tép, ốc, bùn đáy nhưng không có rong thì',o:['trong hơn','nhiều O2','tép sinh sản nhanh','tép chết vì thiếu O2'],d:3,g:'Không có sinh vật sản xuất.'}},
+    {t:'Các bước làm',
+     h:'<p>Rửa bể → rải <b>nền</b> (bùn, sỏi) → đổ nước nhẹ → trồng rong → để vài ngày cho nước ổn định → <b>thả động vật</b> → theo dõi, ghi chép.</p>',
+     hoi:{q:'Động vật nên được thả vào',o:['sau khi nước và rong đã ổn định','trước khi có nước','cùng lúc rải nền','trước khi trồng rong'],d:0,g:'Lúc đó mới đủ O2 và nước đã lắng.'}},
+    {t:'Vị trí và mật độ',
+     h:`<p>Đặt nơi sáng nhưng <b>tránh nắng gắt</b> trực tiếp: nước nóng, tảo bùng phát. Thả ít động vật.</p>${giua('Thể tích (lít) = dài · rộng · cao (cm) : 1 000')}`,
+     saiHay:'Thả thật nhiều cá cho đẹp. Cá thiếu O2, chất thải tích tụ, nước đục.',
+     hoi:{q:'Bể 50 × 20 × 30 cm nước chứa',o:['3 lít','300 lít','30 lít','100 lít'],d:2,g:'30 000 cm^3 = 30 lít.'}},
+    {t:'Xử lí sự cố',
+     h:'<p>Nước đục, mùi hôi, cá nổi đầu: thừa thức ăn hoặc quá nhiều cá, thiếu O2. Cách làm: <b>thay một phần nước</b>, vớt thức ăn thừa, giảm số cá, thêm rong.</p>',
+     hoi:{q:'Cá nổi đầu lên mặt nước là dấu hiệu',o:['nước quá lạnh','thiếu O2','thừa O2','cá sắp đẻ'],d:1,g:'Lớp nước mặt nhiều O2 hơn.'}},
+  ],
+  nhoNhanh:[['Rong','Cho O2'],['Vi khuẩn đáy','Phân giải chất thải'],['Tránh','Nắng gắt, thả dày'],['1 000 cm^3','1 lít'],['Nổi đầu','Thiếu O2']],
+  dang:[
+    {t:'Thiết kế, theo dõi, xử lí',ids:['p','b','q1','q2','q3','h1','h2','d1'],
+     nhan:'Hỏi vai trò thành phần, thứ tự bước, so sánh các bể.',
+     cach:['Bể nào thiếu nhóm nào thì suy ra hậu quả của nhóm đó.','Thí nghiệm ánh sáng: hai bể giống hệt, chỉ khác ánh sáng.'],
+     vd:{de:'Bể chỉ có rong, không có động vật, có tồn tại được không?',giai:['Rong vừa quang hợp vừa hô hấp, tự có CO2, O2.','Có vi khuẩn phân giải lá chết thì vẫn sống được khá lâu.']},
+     sai:'Thay toàn bộ nước một lúc. Sinh vật bị sốc và mất vi khuẩn có lợi.'},
+    {t:'Tính số cá',ids:['n1'],
+     nhan:'Kích thước bể, lượng nước mỗi con cần.',
+     cach:['Tính thể tích ra lít.','Chia cho số lít mỗi con, làm tròn xuống.'],
+     vd:{de:'Bể 50 × 30 × 20 cm, mỗi cá 4 lít. Tối đa mấy con?',giai:['30 000 cm^3 = 30 lít.','30 : 4 = 7,5: tối đa 7 con.']},
+     sai:'Làm tròn lên.'},
+  ],
+  giai:{n1:'Đổi thể tích nước ra lít, chia cho số lít mỗi con cần.'},
+},12);

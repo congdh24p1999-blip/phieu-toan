@@ -1,0 +1,35 @@
+/* Bài học: Sinh học 11, Bài 8. Dinh dưỡng và tiêu hoá ở động vật */
+const {bai,bang,y}=require('./ki-hieu-sinh.js');
+module.exports=bai(8,{
+  moTa:'Các giai đoạn dinh dưỡng, tiêu hoá nội bào và ngoại bào, tiêu hoá ở người, chế độ ăn và bệnh tiêu hoá.',
+  mucTieu:['Phân biệt được các hình thức tiêu hoá ở động vật.','Trình bày được tiêu hoá ở từng phần của ống tiêu hoá người.','Tính được năng lượng khẩu phần.','Vận dụng để ăn uống hợp lí, phòng bệnh.'],
+  lyThuyet:[
+    {t:'Bốn giai đoạn dinh dưỡng',
+     h:'<p><b>Lấy thức ăn</b> → <b>tiêu hoá</b> → <b>hấp thu</b> → <b>đồng hoá</b>, cuối cùng thải chất cặn bã. Kiểu lấy thức ăn: ăn lọc (trai), ăn hút (muỗi), ăn thức ăn rắn (phần lớn động vật).</p>',
+     hoi:{q:'Giai đoạn chất dinh dưỡng đi từ ruột vào máu là',o:['tiêu hoá','hấp thu','đồng hoá','thải bã'],d:1,g:'Chất đã được cắt nhỏ mới hấp thu được.'}},
+    {t:'Ba kiểu tiêu hoá',
+     h:`${bang(['Động vật','Cơ quan','Kiểu'],[['Trùng giày, bọt biển','chưa có','nội bào'],['Thuỷ tức, sứa, giun dẹp','túi tiêu hoá (một lỗ)','ngoại bào và nội bào'],['Giun đất, côn trùng, động vật có xương sống','ống tiêu hoá (miệng và hậu môn)','ngoại bào']])}<p>Ống tiêu hoá ưu việt vì thức ăn đi <b>một chiều</b>, không lẫn với chất thải, mỗi phần chuyên hoá một việc.</p>`,
+     hoi:{q:'Động vật nào có túi tiêu hoá?',o:['Giun đất','Châu chấu','Ếch','Thuỷ tức'],d:3,g:'Thuỷ tức chỉ có một lỗ vừa là miệng vừa thải bã.'}},
+    {t:'Tiêu hoá ở người',
+     h:`${y([['Miệng','nhai (cơ học); amylase biến đổi một phần tinh bột chín'],['Dạ dày','co bóp; HCl và pepsin phân giải protein'],['Ruột non','dịch tuỵ, dịch mật, dịch ruột: tiêu hoá <b>hoàn toàn</b>; lông ruột <b>hấp thu</b>'],['Ruột già','hấp thu nước, tạo phân']])}`,
+     saiHay:'Coi mật là enzyme. Mật chỉ nhũ tương hoá lipid để lipase dễ tác động.',
+     hoi:{q:'Hấp thu chất dinh dưỡng chủ yếu ở',o:['ruột non','dạ dày','miệng','ruột già'],d:0,g:'Lông ruột và vi nhung mao làm tăng diện tích rất nhiều lần.'}},
+    {t:'Ăn uống hợp lí',
+     h:'<p>Cần đủ carbohydrate, protein, lipid, vitamin, khoáng, chất xơ, nước; <b>cân bằng</b> giữa năng lượng ăn vào và tiêu hao. Thừa gây béo phì, tim mạch; thiếu gây suy dinh dưỡng. Ăn chín, uống sôi, ăn chậm nhai kĩ để tránh bệnh tiêu hoá.</p>',
+     hoi:{q:'Người cắt túi mật nên hạn chế',o:['rau xanh','cơm','mỡ','nước'],d:2,g:'Thiếu mật dự trữ nên tiêu hoá lipid kém.'}},
+  ],
+  nhoNhanh:[['Túi tiêu hoá','Thuỷ tức, giun dẹp'],['Ống tiêu hoá','Một chiều, chuyên hoá'],['Mật','Nhũ tương hoá lipid'],['Ruột non','Tiêu hoá, hấp thu chính'],['1 g lipid','9 kcal'],['1 g carbohydrate, protein','4 kcal']],
+  dang:[
+    {t:'Hình thức tiêu hoá, tiêu hoá ở người, dinh dưỡng',ids:['p','b','l','q1','q2','d1'],
+     nhan:'Hỏi cơ quan tiêu hoá của động vật, biến đổi ở từng phần, so sánh hai suất ăn.',
+     cach:['Một lỗ: túi. Hai lỗ: ống. Đơn bào: không có cơ quan.','Suất ăn: xem có đủ nhóm chất, nhiều rau hay nhiều chất béo, đường.'],
+     vd:{de:'Hai suất ăn cùng năng lượng, suất nào tốt hơn: có rau, thịt nạc hay gà rán, nước ngọt?',giai:['Cùng năng lượng chưa đủ, phải xem thành phần.','Suất có rau, thịt nạc đủ chất xơ, vitamin, ít đường và mỡ nên tốt hơn.']},
+     sai:'Chỉ so tổng năng lượng.'},
+    {t:'Năng lượng khẩu phần',ids:['n1'],
+     nhan:'Cho khối lượng ba nhóm chất.',
+     cach:['4 kcal cho 1 g carbohydrate hoặc protein, 9 kcal cho 1 g lipid.','Cộng các kết quả.'],
+     vd:{de:'300 g carbohydrate, 80 g protein, 50 g lipid cho bao nhiêu kcal?',giai:['4 · (300 + 80) = 1 520.','9 · 50 = 450.','Tổng 1 970 kcal.']},
+     sai:'Đảo số 4 và 9.'},
+  ],
+  giai:{n1:'Nhân carbohydrate, protein với 4, lipid với 9 rồi cộng.'},
+},11);
