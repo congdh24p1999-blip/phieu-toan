@@ -1,0 +1,9 @@
+{const KH=' H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca'.split(' '),KHI={2:'He',10:'Ne',18:'Ar'},DT=q=>!q?'':(Math.abs(q)>1?'²³'[Math.abs(q)-2]:'')+(q>0?'⁺':'⁻');
+const lop=e=>{const o=[];for(const m of [2,8,8,8]){if(e<=0)break;o.push(Math.min(m,e));e-=m}return o};
+moPhong({a:11,x:0,dap:[[11,-1],[8,2],[13,-3]],ox:v=>v>0?'+'+v:String(v).replace('-','−'),
+  ve(Z,d){const e=Z+d,q=-d,L=lop(e),cx=175,cy=165,kh=KHI[e];let s='';
+    L.forEach((n,i)=>{const R=48+i*34,ng=i===L.length-1;s+=`<circle class="l" cx="${cx}" cy="${cy}" r="${R}"/>`;for(let k=0;k<n;k++){const [c,t]=simD(90+360*k/n+i*17);s+=`<circle cx="${(cx+R*c).toFixed(1)}" cy="${(cy+R*t).toFixed(1)}" r="6" fill="var(--${ng?(kh?'ok':'pen'):'accent'})"/>`}});
+    s+=`<circle cx="${cx}" cy="${cy}" r="26" fill="var(--accent-soft)"/><text class="n" x="${cx}" y="${cy+6}" text-anchor="middle">+${Z}</text><text x="306" y="40" text-anchor="middle" style="font-size:32px;font-weight:700;fill:var(--ink)">${KH[Z]}${DT(q)}</text>`;
+    return{svg:s+lD(352,`${Z} proton, ${e} electron`,'ink',16)+lD(378,`Điện tích: ${Z} − ${e} = ${q>0?'+':''}${String(q).replace('-','−')}`,'accent',16)+lD(406,kh?`Cấu hình electron giống ${kh}`:e?`Lớp ngoài cùng: ${L[L.length-1]} electron`:'Không còn electron nào',kh?'ok':'pen',16),
+      chu:!d?`Nguyên tử ${KH[Z]} trung hoà. ${kh?'Lớp ngoài cùng đã bền vững.':'Thử bớt hoặc thêm electron để lớp ngoài cùng giống khí hiếm.'}`:kh?`<b>${d<0?`Nhường ${-d}`:`Nhận ${d}`} electron</b> thì thành ion ${KH[Z]}${DT(q)} bền vững, giống ${kh}.`:`Chưa giống khí hiếm nên ${KH[Z]}${DT(q)} không phải ion thường gặp.`}},
+  tt:[['Làm cho sodium (11 proton) có cấu hình electron giống Ne.',(Z,d)=>Z===11&&d===-1],['Làm cho oxygen (8 proton) có cấu hình electron giống Ne.',(Z,d)=>Z===8&&d===2],['Tạo ion aluminium bền vững (13 proton).',(Z,d)=>Z===13&&d===-3]]});}

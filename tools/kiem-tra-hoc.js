@@ -11,19 +11,21 @@ const CHU=new Set(['l11-26-Udo','m8m-10-concept','m8m-11-sign','m8l-13-sign','m8
   'k1-angfam','k1-sign','h4-trap-gd','h4-cheo','h4-gt-par','h4-trap-gt','k11x-13-cond','k11z-13-prop','k11z-13-prism','k11x-14-prop','k11z-14-keep','k11z-14-point','k11x-14-draw','k11z-14-shape','k11z-14-hex','k5-qn','k5-contfn','k11z-17-disc','k11z-17-sqrt','m11-6-root','k11y-2-sumprod','m11-6-domain2','k11p-20-dom','m11-6-mono','m11l-22-def','m11z-7-perpprop','m11l-23-cond','m11l-23-mid','m11-7-perp-lines','m11y-7-foot','m11z-8-indep','k1-domshift','k11p-3-osc','m11l-31-defn','m11l-31-vel','m11-9-tfun','m11-9-table','m11-9-eq','m11-9-quot','m11-9-composite','k1-eqbasic','k2-recur','k2-csc-list','k2-csc-d','k2-csc-un']),
   KHONG=new Set(['l12-23-N','l11-10-ss','l11-10-sst','l11-15-ss','l11-15-sst','l11-26-ssd','l11-26-ssdt','l11-18-lech','l11-20-ss','l11-24-I','m6g-32-sym','k6-9-sign','k6-9-digit','t6f-7-pow','t6f-16-dart','t6f-2-candy','m7i-28-check','m8-7-line2pts','t8m-8-fast','k12-1-rat','k12q-12-const','k12-14-on','k12-14-cross','k12-14-dist','t12-6-dot','k12-8-len','k12n5-8-pt','m12q-9-q1','t12-9-q','k12-9-dq','t12-9-dq','k12-3-bbt','k9-1-which','k9p-1-axis','h9-1-tinh','h9-1-he','k9-2-count','t10i-10-G','k10-11-dot','k10-20-dist','t10-21-R','k10-10-len','h10-21-dk','m11n5-3-max','t11y-9-deflim','t11l-31-avg','t11l-31-yint','m11-9-tangent','t3-med','t11y-9-quart','t11p-9-q1','t3-mode']);   /* số 0 trong đề là cố ý: 3x + 0y = 9 */
 let loi=0,dang=0;const dem={},bao=m=>{loi++;const k=m.split(/[ :]/)[0];if((dem[k]=(dem[k]||0)+1)<=2)console.log('LỖI',m)};
-for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.test(f)&&f.startsWith(LOC))){const B=chuan(require(path.join(SRC,'hoc',f))),{T,RNG,fmtAns}=kho(B.mon),LY=B.mon!=='toan';
+for(const f of fs.readdirSync(path.join(SRC,'hoc')).filter(f=>/-bai-\d+\.js$/.test(f)&&f.startsWith(LOC))){const B=chuan(require(path.join(SRC,'hoc',f))),{T,RNG,fmtAns}=kho(B.mon),LY=B.mon!=='toan',HOA=B.mon==='hoa';
   for(const id of B.dang.flatMap(d=>d.ids)){const k=['nlc','ds','tln'].find(k=>T[k][id]),t=T[k]&&T[k][id];if(!t){bao(`${f}: không có ${id}`);continue}dang++;
     const de=new Set();
     for(let i=0;i<N;i++){let q;try{q=t.gen(new RNG(`h${i}`))}catch(e){bao(`${id}: ${e.message}`);break}
       de.add(q.stem+JSON.stringify(q.items||q.opts||''));
       if(q.chk&&!q.chk())bao(`${id} #${i}: chk sai: ${chu(q.stem)}`);
-      if(k==='nlc'&&new Set(q.opts.map(KHONG.has(id)?chu:gon)).size<4)bao(`${id} #${i}: phương án trùng`);
+      if(k==='nlc'&&new Set(q.opts.map(o=>/<svg/.test(o)?o:KHONG.has(id)?chu(o):gon(o))).size<4)bao(`${id} #${i}: phương án trùng`);
       if(k==='tln'&&!Number.isFinite(q.ans))bao(`${id} #${i}: đáp số lạ`);
       if(k==='ds')continue;
-      q.giai=buocGiai(q,(B.giai||{})[id]);if(!q.giai){if(LY&&k==='nlc'&&!T.tln[id+'t'])break;if(LY&&/<br>1\. /.test(q.stem))break;bao(`${id}: thiếu giai`);break}   /* môn khác Toán: câu lí thuyết dùng sol sẵn có */
+      q.giai=buocGiai(q,(B.giai||{})[id]);if(!q.giai){if(LY&&k==='nlc'&&!T.tln[id+'t'])break;if(LY&&/<br>1\. /.test(q.stem))break;if(HOA&&/ nào sau đây |^Cho các .* Có bao nhiêu /.test(chu(q.stem)))break;   /* Hoá học: câu phân loại, đếm chất */bao(`${id}: thiếu giai`);break}   /* môn khác Toán: câu lí thuyết dùng sol sẵn có */
       const g=q.giai.map(chu),all=chu(q.stem)+' '+g.join(' ');
-      if(/undefined|NaN|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(KHONG.has(id)?'':all.replace(/> 0|= 0|− 0(?= =)/g,'').replace(LY?/− 0(?=\))/g:/$^/,'')))bao(`${id} #${i}: chữ lạ: ${all.slice(0,400)}`);
-      const a=k==='tln'?fmtAns(q.ans):chu(q.opts[q.ans]).replace(/ (nghìn đồng|km|cm[²³]?|m|N)$/,'');
+      if(/undefined|NaN(?!O)|Infinity|null|[+−] ?0(?![,\d])(?!:)|--|−−|[+−] [+−]|(?<![\d,])1[xm](?![a-zà-ỹ])/.test(KHONG.has(id)?'':all.replace(/> 0|= 0|− 0(?= =)/g,'').replace(LY?/− 0(?=\))/g:/$^/,'').replace(HOA?/(?<=[A-Za-z\d₀-₉])[+−] (?=\+ )/g:/$^/,' ')))   /* Hoá học: điện tích ion đứng trước dấu cộng, vd RCOO− + Ca2+ */
+        bao(`${id} #${i}: chữ lạ: ${all.slice(0,400)}`);
+      if(HOA&&k==='nlc'&&!T.tln[id+'t'])continue;   /* đáp án là chữ, công thức: xem bằng mắt */
+      const a=k==='tln'?fmtAns(q.ans):HOA?chu(q.opts[q.ans]).match(/^[+−]?[\d,\s]*/)[0]:chu(q.opts[q.ans]).replace(/ (nghìn đồng|km|cm[²³]?|m|N)$/,'');
       if(!CHU.has(id)&&!gon(g.join(' ')).includes(gon(a)))bao(`${id} #${i}: lời giải không ra đáp số ${a}: ${g[g.length-1]}`);
     }
     if(t.hoc&&de.size<Math.min(N,60)/2)bao(`${id}: chỉ có ${de.size} đề khác nhau`);

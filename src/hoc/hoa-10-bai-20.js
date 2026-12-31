@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 10, Bài 20. Ôn tập chương 6 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(20,{
+  moTa:'Ôn lại tốc độ phản ứng: cách tính, đồ thị, các yếu tố ảnh hưởng.',
+  mucTieu:['Tính được tốc độ theo ba cách: định nghĩa, tác dụng khối lượng, Van’t Hoff.','Đọc được đồ thị tốc độ.','Giải thích được tình huống thực tế.'],
+  lyThuyet:[
+    {t:'Ba câu hỏi tính toán',
+     h:'<ul><li>Cho nồng độ ở hai thời điểm: tốc độ trung bình.</li><li>Cho nồng độ thay đổi mấy lần: định luật tác dụng khối lượng.</li><li>Cho hai nhiệt độ: hệ số Van’t Hoff.</li></ul>',
+     hoi:{q:'Đề cho "ở 30 °C mất 9 phút, ở 50 °C mất 1 phút". Hệ số $γ$ là',o:['3','9','4,5','2'],d:0,g:'Tốc độ tăng 9 lần sau 2 lần tăng 10 °C: $γ$² = 9.'}},
+    {t:'Đọc đồ thị',
+     h:'<p>Đường càng dốc, phản ứng càng nhanh. Đường nằm ngang: phản ứng đã xong. Đầu phản ứng dốc nhất vì nồng độ lớn nhất.</p>',
+     saiHay:'Cho rằng đường có đích cao hơn là phản ứng nhanh hơn. Đích cho biết <b>lượng</b> sản phẩm, độ dốc mới cho biết <b>tốc độ</b>.',
+     hoi:{q:'Hai đường thể tích khí cùng đích, đường (1) dốc hơn. Kết luận đúng là',o:['(1) tạo nhiều khí hơn','(2) nhanh hơn','(1) nhanh hơn, lượng khí bằng nhau','hai phản ứng như nhau'],d:2,g:'Cùng đích là cùng lượng khí.'}},
+    {t:'Yếu tố nào làm đổi hằng số $k$',
+     h:'<p>Nhiệt độ và chất xúc tác làm đổi $k$. Nồng độ, áp suất làm đổi $v$ nhưng không đổi $k$.</p>',
+     hoi:{q:'Tăng nồng độ chất đầu thì hằng số tốc độ $k$',o:['tăng','giảm','tăng gấp đôi','không đổi'],d:3,g:'$k$ không phụ thuộc nồng độ.'}},
+  ],
+  nhoNhanh:[['Tốc độ trung bình','Chia cho thời gian và hệ số'],['Phản ứng đơn giản','Số mũ là hệ số'],['Van’t Hoff','$γ$ mũ số lần 10 °C'],['Đồ thị','Độ dốc là tốc độ'],['Xúc tác','Không đổi lượng sản phẩm']],
+  dang:[
+    {t:'Tốc độ trung bình và đồ thị',ids:['h10-19-vtb','h10-19-dtc','h10-19-dtn','h10-19-dtk','h10-19-dtx'],
+     nhan:'Có số liệu nồng độ theo thời gian.',
+     cach:['Đọc hai giá trị nồng độ.','Chia cho thời gian và hệ số.'],
+     vd:{de:'N2 + 3H2 -> 2NH3. Sau 50 s nồng độ NH3 tăng 0,1 M. Tính tốc độ trung bình.',giai:['$v̄$ = 0,1 : (2 · 50) = 0,001 M/s.']},
+     sai:'Thêm dấu trừ khi tính theo sản phẩm.'},
+    {t:'Tốc độ theo nồng độ, theo nhiệt độ',ids:['h10-19-bt','h10-19-nd','h10-19-k','h10-19-vh','h10-19-gam','h10-19-tg','h10-19-ds'],
+     nhan:'Hỏi tốc độ tăng mấy lần.',
+     cach:['Đổi nồng độ: dùng số mũ là hệ số.','Đổi nhiệt độ: dùng $γ$.'],
+     vd:{de:'Phản ứng khí đơn giản A + 2B -> C. Nén bình còn một nửa thể tích, tốc độ tăng mấy lần?',giai:['Nồng độ mỗi chất tăng 2 lần.','2 · 2² = 8 lần.']},
+     sai:'Chỉ nhân 2 vì thể tích giảm 2 lần.'},
+    {t:'Giải thích các yếu tố',ids:['h10-19-yto','h10-19-tnt','h10-19-tnx','h10-19-tn1','h10-19-yt'],
+     nhan:'Tình huống thực tế hoặc thí nghiệm.',
+     cach:['Tìm điều khác nhau giữa hai trường hợp.','Gọi đúng tên yếu tố.'],
+     vd:{de:'Củi chẻ nhỏ cháy nhanh hơn củi to do yếu tố nào?',giai:['Diện tích bề mặt tiếp xúc với không khí lớn hơn.']},
+     sai:'Trả lời "nồng độ" cho mọi trường hợp.'},
+  ],
+  giai:{'h10-19-vtb':'Lấy độ giảm nồng độ chia cho thời gian và hệ số.','h10-19-vh':'Đếm xem nhiệt độ tăng mấy lần 10 °C.','h10-19-gam':'Đếm xem nhiệt độ tăng mấy lần 10 °C.','h10-19-nd':'Viết biểu thức định luật tác dụng khối lượng.','h10-19-k':'Thay số vào biểu thức định luật tác dụng khối lượng.','h10-19-tg':'Tốc độ tăng bao nhiêu lần thì thời gian giảm bấy nhiêu lần.','h10-19-dtc':'Đọc nồng độ ở hai thời điểm.','h10-19-dtn':'Dóng theo đường lưới.'},
+},10);

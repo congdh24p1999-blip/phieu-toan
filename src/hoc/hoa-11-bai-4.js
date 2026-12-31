@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 11, Bài 4. Nitrogen */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(4,{
+  moTa:'Trạng thái tự nhiên, cấu tạo phân tử, tính chất hoá học và ứng dụng của nitrogen.',
+  mucTieu:['Giải thích được vì sao nitrogen kém hoạt động ở nhiệt độ thường.','Viết được phản ứng thể hiện tính oxi hoá, tính khử của nitrogen.','Nêu được ứng dụng của khí nitrogen và nitrogen lỏng.','Giải được bài toán hiệu suất tổng hợp ammonia.'],
+  lyThuyet:[
+    {t:'Cấu tạo và tính chất vật lí',
+     h:'<p>Nitrogen: Z = 7, ô 7, chu kì 2, nhóm VA. Trong phân tử N2, hai nguyên tử liên kết bằng <b>liên kết ba</b> N≡N (1 σ và 2 π), năng lượng liên kết rất lớn, 945 kJ/mol.</p><p>N2 là khí không màu, không mùi, rất ít tan trong nước, chiếm khoảng 78% thể tích không khí, không duy trì sự cháy và sự hô hấp.</p>',
+     hoi:{q:'Nitrogen kém hoạt động ở nhiệt độ thường vì',o:['phân tử khối nhỏ','ít tan trong nước','có nhiều trong không khí','có liên kết ba rất bền'],d:3,g:'Phải cung cấp nhiều năng lượng mới phá được liên kết ba.'}},
+    {t:'Tính chất hoá học',
+     h:'<p>Ở nhiệt độ cao N2 hoạt động hơn, vừa có tính oxi hoá vừa có tính khử.</p><table class="nho"><tr><th scope="row">Tính oxi hoá</th><td>N2 + 3H2 <-> 2NH3 (nhiệt độ, áp suất, xúc tác Fe); N từ 0 xuống −3</td></tr><tr><th scope="row">Tính khử</th><td>N2 + O2 <-> 2NO (trên 3 000 °C hoặc có tia lửa điện); N từ 0 lên +2</td></tr></table>',
+     saiHay:'Cho rằng N2 tác dụng với O2 dễ dàng ở nhiệt độ thường. Nếu vậy không khí đã không còn bền.',
+     hoi:{q:'Trong N2 + 3H2 <-> 2NH3, N2 là',o:['chất oxi hoá','chất khử','chất xúc tác','chất tạo môi trường'],d:0,g:'Số oxi hoá của N giảm từ 0 xuống −3.'}},
+    {t:'Đạm trong nước mưa, ứng dụng',
+     h:'<p>Khi có sấm sét: N2 -> NO -> NO2 -> HNO3 -> NO3^-. Mưa dông vì thế cung cấp thêm đạm cho đất.</p><p>Ứng dụng: tổng hợp ammonia để làm phân đạm; tạo khí trơ khi đóng gói thực phẩm, chống cháy nổ; nitrogen lỏng (−196 °C) bảo quản mẫu sinh học.</p>',
+     hoi:{q:'Bơm khí N2 vào túi khoai tây chiên để',o:['tăng vị ngon','thay không khí, chống ôi hoá','làm chín thực phẩm','diệt côn trùng'],d:1,g:'N2 trơ, không oxi hoá dầu mỡ như O2.'}},
+  ],
+  nhoNhanh:[['N2','Liên kết ba, trơ ở nhiệt độ thường'],['Với H2','N2 là chất oxi hoá'],['Với O2','N2 là chất khử, tạo NO'],['Sấm sét','N2 -> NO -> NO2 -> HNO3'],['Tổng hợp NH3','1 mol N2 phản ứng làm giảm 2 mol khí']],
+  dang:[
+    {t:'Cấu tạo, tính chất, ứng dụng',ids:['n','ud','ct','tt','ds','dem'],
+     nhan:'Câu nhận biết về liên kết ba, trạng thái tự nhiên, công dụng.',
+     cach:['Nhớ gốc: liên kết ba bền nên N2 trơ ở nhiệt độ thường.','Ứng dụng của khí N2 dựa vào tính trơ, của N2 lỏng dựa vào nhiệt độ rất thấp.'],
+     vd:{de:'Vì sao không dùng N2 để dập đám cháy magnesium?',giai:['Ở nhiệt độ cao Mg tác dụng với N2: 3Mg + N2 -> Mg3N2.','N2 lúc này không còn trơ.']},
+     sai:'Cho rằng N2 hoàn toàn không phản ứng với chất nào.'},
+    {t:'Số oxi hoá và vai trò của nitrogen',ids:['soh','vt'],
+     nhan:'Cho hợp chất hoặc phương trình.',
+     cach:['Tổng số oxi hoá trong phân tử bằng 0, trong ion bằng điện tích ion.','Số oxi hoá giảm là chất oxi hoá, tăng là chất khử.'],
+     vd:{de:'Số oxi hoá của N trong NO3^-?',giai:['$x$ + 3 · (−2) = −1.','$x$ = +5.']},
+     sai:'Quên điện tích của ion.'},
+    {t:'Tính toán với nitrogen',ids:['hs','kk','nh','hh'],
+     nhan:'Có hiệu suất, thể tích không khí, nhiệt phản ứng hoặc số mol khí sau phản ứng.',
+     cach:['Viết phương trình, tính theo hệ số.','Hiệu suất: nhân lượng ban đầu với H.','Hỗn hợp sau phản ứng: số mol khí giảm bằng 2 lần số mol N2 đã phản ứng.'],
+     vd:{de:'Nung 1 mol N2 và 4 mol H2, sau phản ứng có 4,4 mol khí. Tính hiệu suất.',giai:['Khí giảm 0,6 mol, N2 phản ứng 0,3 mol.','H2 dư nên tính theo N2: 0,3 : 1 = 30%.']},
+     sai:'Tính hiệu suất theo chất dư.'},
+  ],
+  giai:{hs:'1 mol N2 phản ứng tạo 2 mol NH3.',kk:'Lấy phần trăm nhân với thể tích không khí.',nh:'Phương trình tạo 2 mol NO, chia theo số mol NO cần tạo.',hh:'Cứ 1 mol N2 phản ứng thì số mol khí giảm 2 mol.'},
+},11);

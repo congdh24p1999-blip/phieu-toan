@@ -197,6 +197,32 @@ function hinhVo(z,L=lopE(z),nhan){
   return svgH(2*c,2*c,'Mô hình nguyên tử theo Bo',s);
 }
 const hinhO=(z,kh,ten,m)=>svgH(110,92,'Ô nguyên tố',`<rect x="8" y="6" width="94" height="80" fill="#fff" stroke="#000" stroke-width="1.4"/>`+tx_(16,22,z,12,'start')+tx_(55,45,kh,22)+tx_(55,62,ten,11)+tx_(55,79,m,11));
+/* A: [kí hiệu, x, y]; B: [i, j, số cặp dùng chung]; R: cặp electron riêng [nguyên tử, hướng] (L, R, U, D) */
+const LW={
+  HCl:{A:[['H',0,0],['Cl',1,0]],B:[[0,1,1]],R:[[1,'U'],[1,'D'],[1,'R']]},
+  HF:{A:[['H',0,0],['F',1,0]],B:[[0,1,1]],R:[[1,'U'],[1,'D'],[1,'R']]},
+  Cl2:{A:[['Cl',0,0],['Cl',1,0]],B:[[0,1,1]],R:[[0,'U'],[0,'D'],[0,'L'],[1,'U'],[1,'D'],[1,'R']]},
+  O2:{A:[['O',0,0],['O',1,0]],B:[[0,1,2]],R:[[0,'U'],[0,'D'],[1,'U'],[1,'D']]},
+  N2:{A:[['N',0,0],['N',1,0]],B:[[0,1,3]],R:[[0,'L'],[1,'R']]},
+  H2O:{A:[['O',1,0],['H',0,0],['H',2,0]],B:[[0,1,1],[0,2,1]],R:[[0,'U'],[0,'D']]},
+  H2S:{A:[['S',1,0],['H',0,0],['H',2,0]],B:[[0,1,1],[0,2,1]],R:[[0,'U'],[0,'D']]},
+  NH3:{A:[['N',1,0],['H',0,0],['H',2,0],['H',1,1]],B:[[0,1,1],[0,2,1],[0,3,1]],R:[[0,'U']]},
+  CH4:{A:[['C',1,1],['H',0,1],['H',2,1],['H',1,0],['H',1,2]],B:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],R:[]},
+  CO2:{A:[['C',1,0],['O',0,0],['O',2,0]],B:[[0,1,2],[0,2,2]],R:[[1,'U'],[1,'D'],[2,'U'],[2,'D']]},
+  HCN:{A:[['C',1,0],['H',0,0],['N',2,0]],B:[[0,1,1],[0,2,3]],R:[[2,'R']]},
+  C2H2:{A:[['C',1,0],['C',2,0],['H',0,0],['H',3,0]],B:[[0,1,3],[0,2,1],[1,3,1]],R:[]}
+};
+/* ve = 0: công thức electron (cặp dùng chung là hai chấm); ve = 1: công thức Lewis (cặp dùng chung là gạch nối) */
+function hinhLewis(m,ve,ten){
+  const o=44,mx=Math.max(...m.A.map(a=>a[1])),my=Math.max(...m.A.map(a=>a[2])),X=v=>28+v*o,Y=v=>28+v*o,ch=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#000"/>`;let s='';
+  for(const [i,j,b] of m.B){const p=[X(m.A[i][1]),Y(m.A[i][2])],q=[X(m.A[j][1]),Y(m.A[j][2])],ng=p[1]===q[1],cx=(p[0]+q[0])/2,cy=(p[1]+q[1])/2;
+    for(let k=0;k<b;k++){const d=(k-(b-1)/2)*(ve?5:6);
+      if(ve)s+=ng?ln_(cx-9,cy+d,cx+9,cy+d,1.4):ln_(cx+d,cy-9,cx+d,cy+9,1.4);
+      else s+=ng?ch(cx+d,cy-3.2)+ch(cx+d,cy+3.2):ch(cx-3.2,cy+d)+ch(cx+3.2,cy+d)}}
+  for(const [i,h] of m.R){const x=X(m.A[i][1]),y=Y(m.A[i][2]);s+=h==='U'||h==='D'?ch(x-3.2,y+(h==='U'?-13:13))+ch(x+3.2,y+(h==='U'?-13:13)):ch(x+(h==='L'?-14:14),y-3.2)+ch(x+(h==='L'?-14:14),y+3.2)}
+  for(const [t,x,y] of m.A)s+=tx_(X(x),Y(y)+5,t,15);
+  return svgH(56+mx*o,56+my*o,ten||(ve?'Công thức Lewis':'Công thức electron'),s);
+}
 /* D: {z: chữ ghi trong ô}; các ô khác để trống */
 function hinhBang(D){
   const w=34,h=24,x0=40,y0=22;let s='';for(let i=1;i<=8;i++)s+=tx_(x0+(i-.5)*w,15,LAMA[i]+'A',10);

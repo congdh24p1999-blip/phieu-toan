@@ -1,0 +1,38 @@
+/* Bài học: Hoá học 12, Bài 22. Sự ăn mòn kim loại */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(22,{
+  sim:'hoa-anmon',
+  moTa:'Ăn mòn hoá học, ăn mòn điện hoá và các cách chống ăn mòn kim loại.',
+  mucTieu:['Phân biệt được ăn mòn hoá học và ăn mòn điện hoá.','Viết được quá trình ở các điện cực khi sắt bị ăn mòn.','Đề xuất được cách bảo vệ kim loại.','Giải được bài toán khối lượng kim loại bị ăn mòn.'],
+  lyThuyet:[
+    {t:'Hai loại ăn mòn',
+     h:'<table class="nho"><tr><th scope="row">Ăn mòn hoá học</th><td>kim loại phản ứng trực tiếp với chất oxi hoá (khí O2, hơi nước ở nhiệt độ cao, Cl2), <b>không</b> tạo pin</td></tr><tr><th scope="row">Ăn mòn điện hoá</th><td>tạo thành <b>pin điện</b>; electron đi từ kim loại này sang chỗ khác</td></tr></table><p>Ba điều kiện của ăn mòn điện hoá: hai điện cực khác chất, tiếp xúc điện với nhau, cùng tiếp xúc với dung dịch chất điện li.</p>',
+     hoi:{q:'Trường hợp xảy ra ăn mòn điện hoá là',o:['đốt dây sắt trong oxygen','sắt nguyên chất trong HCl','thép để trong không khí ẩm','nhôm trong khí chlorine'],d:2,g:'Fe và C trong thép là hai điện cực, màng nước là chất điện li.'}},
+    {t:'Thép gỉ trong không khí ẩm',
+     h:'<table class="nho"><tr><th scope="row">Anode (Fe)</th><td>Fe -> Fe^2+ + 2e</td></tr><tr><th scope="row">Cathode (C)</th><td>O2 + 2H2O + 4e -> 4OH^-</td></tr><tr><th scope="row">Gỉ sắt</th><td>Fe^2+ tiếp tục bị oxi hoá thành Fe2O3·$n$H2O màu nâu đỏ</td></tr></table>',
+     saiHay:'Cho rằng carbon là anode. Kim loại có tính khử mạnh hơn mới là anode và bị ăn mòn.',
+     hoi:{q:'Khi thép gỉ, ở anode xảy ra quá trình',o:['Fe bị oxi hoá thành Fe^2+','O2 bị khử','C bị oxi hoá','H2O bị khử'],d:0,g:'Anode là nơi xảy ra sự oxi hoá.'}},
+    {t:'Chống ăn mòn',
+     h:'<ul><li><b>Phủ bề mặt</b>: sơn, dầu mỡ, men, mạ kim loại khác.</li><li><b>Điện hoá</b>: nối với kim loại có tính khử <b>mạnh hơn</b>, kim loại này bị ăn mòn thay. Gắn khối Zn vào vỏ tàu biển bằng thép.</li></ul><p>Bị xước: sắt tráng kẽm vẫn được kẽm bảo vệ, sắt tráng thiếc thì sắt bị ăn mòn nhanh hơn.</p>',
+     hoi:{q:'Để bảo vệ thép có thể nối thép với',o:['Cu','Zn','Ag','Sn'],d:1,g:'Zn có tính khử mạnh hơn Fe.'}},
+  ],
+  nhoNhanh:[['Ăn mòn điện hoá','Có pin điện'],['Bị ăn mòn trước','Kim loại khử mạnh hơn (anode)'],['Gỉ sắt','Fe2O3·$n$H2O'],['Bảo vệ thép','Gắn Zn, Mg'],['Tôn','Sắt tráng kẽm'],['Sắt tây','Sắt tráng thiếc']],
+  dang:[
+    {t:'Phân biệt, điều kiện, quá trình',ids:['am','dh','hs','cap','ds','dem'],
+     nhan:'Hỏi loại ăn mòn, kim loại bị ăn mòn trước.',
+     cach:['Kiểm tra ba điều kiện của ăn mòn điện hoá.','So tính khử hai kim loại.'],
+     vd:{de:'Cặp Fe – Sn để trong không khí ẩm, kim loại nào bị ăn mòn trước?',giai:['Fe có tính khử mạnh hơn Sn.','Fe là anode, bị ăn mòn trước.']},
+     sai:'Chọn kim loại có thế điện cực lớn hơn.'},
+    {t:'Thí nghiệm, chống ăn mòn',ids:['tn1','ud','d2'],
+     nhan:'Đinh sắt quấn dây kim loại, tôn và sắt tây bị xước.',
+     cach:['Kim loại quấn thêm khử mạnh hơn Fe: Fe được bảo vệ.','Khử yếu hơn: Fe bị ăn mòn nhanh.'],
+     vd:{de:'Vì sao nên lau khô dao sau khi dùng?',giai:['Loại bỏ màng nước là dung dịch chất điện li.','Không còn điều kiện để ăn mòn điện hoá.']},
+     sai:'Cho rằng quấn dây đồng bảo vệ được sắt.'},
+    {t:'Tính toán',ids:['mat','zn','h2'],
+     nhan:'Khối lượng gỉ, khối lượng kẽm bị ăn mòn theo dòng điện.',
+     cach:['112 g Fe tạo 160 g Fe2O3.','Có I, t: dùng định luật Faraday.'],
+     vd:{de:'Có 5,6 g Fe bị ăn mòn hết thành Fe2O3. Tính khối lượng Fe2O3.',giai:['5,6 · 160 : 112.','8 g.']},
+     sai:'Quên đổi ngày ra giây.'},
+  ],
+  giai:{mat:'112 g Fe tạo 160 g Fe2O3.',zn:'Dùng định luật Faraday để tính lượng kẽm.',h2:'Bảo toàn electron: số mol H2 bằng số mol Zn.'},
+},12);

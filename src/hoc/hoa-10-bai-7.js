@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 10, Bài 7. Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì */
+const {bai,giua}=require('./ki-hieu-hoa.js');
+module.exports=bai(7,{
+  moTa:'Oxide và hydroxide ứng với hoá trị cao nhất của các nguyên tố nhóm A, xu hướng biến đổi tính acid, tính base trong chu kì.',
+  mucTieu:['Viết được công thức oxide, hydroxide cao nhất theo số thứ tự nhóm.','Sắp xếp được tính acid, tính base trong một chu kì.','Tìm được nguyên tố từ phần trăm khối lượng trong oxide.'],
+  lyThuyet:[
+    {t:'Oxide và hydroxide của chu kì 3',
+     h:'<table class="nho"><tr><th scope="row">IA</th><td>Na2O, NaOH: base mạnh</td></tr><tr><th scope="row">IIA</th><td>MgO, Mg(OH)2: base yếu</td></tr><tr><th scope="row">IIIA</th><td>Al2O3, Al(OH)3: lưỡng tính</td></tr><tr><th scope="row">IVA</th><td>SiO2, H2SiO3: acid rất yếu</td></tr><tr><th scope="row">VA</th><td>P2O5, H3PO4: acid trung bình</td></tr><tr><th scope="row">VIA</th><td>SO3, H2SO4: acid mạnh</td></tr><tr><th scope="row">VIIA</th><td>Cl2O7, HClO4: acid rất mạnh</td></tr></table>',
+     hoi:{q:'Hydroxide nào có tính lưỡng tính?',o:['NaOH','Mg(OH)2','Al(OH)3','H2SO4'],d:2,g:'Al(OH)3 tác dụng được cả với acid và base mạnh.'}},
+    {t:'Công thức theo số thứ tự nhóm',
+     h:'<p>Hoá trị cao nhất với oxygen bằng <b>số thứ tự nhóm A</b> (trừ F, O và một vài trường hợp). Từ nhóm IA đến VIIA, oxide cao nhất lần lượt là:</p>'+giua('R2O, RO, R2O3, RO2, R2O5, RO3, R2O7'),
+     hoi:{q:'Nguyên tố R ở nhóm VA. Oxide cao nhất là',o:['R2O5','RO5','R5O2','R2O3'],d:0,g:'Hoá trị V với oxygen: R2O5.'}},
+    {t:'Xu hướng trong một chu kì',
+     h:'<p>Theo chiều tăng điện tích hạt nhân, tính <b>base</b> của oxide và hydroxide <b>giảm</b>, tính <b>acid tăng</b>.</p><p>Kiểm chứng: Na2O tan trong nước làm quỳ tím xanh; HNO3 đẩy được CO2 ra khỏi muối Na2CO3, chứng tỏ HNO3 mạnh hơn H2CO3.</p>',
+     saiHay:'Dùng quy luật này cho HF, HCl, HBr, HI. Đó là hợp chất với hydrogen, không phải hydroxide.',
+     hoi:{q:'Tính acid mạnh nhất là',o:['H3PO4','H2SiO3','H2SO4','HClO4'],d:3,g:'Cl đứng cuối dãy trong chu kì 3.'}},
+  ],
+  nhoNhanh:[['Hoá trị cao nhất với O','Số thứ tự nhóm A'],['Trong chu kì','Base giảm, acid tăng'],['Lưỡng tính','Al2O3, Al(OH)3'],['Basic oxide','Của kim loại nhóm IA, IIA'],['Acidic oxide','Của phi kim: SO3, P2O5, Cl2O7']],
+  dang:[
+    {t:'Phân loại oxide, hydroxide',ids:['od','bo','ac','tn','dem','ds'],
+     nhan:'Hỏi chất nào là basic oxide, chất nào có tính acid, hiện tượng với quỳ tím.',
+     cach:['Kim loại nhóm IA, IIA: oxide và hydroxide có tính base (Be là ngoại lệ, lưỡng tính).','Phi kim: oxide cao nhất và hydroxide tương ứng có tính acid.','Aluminium: lưỡng tính.'],
+     vd:{de:'Cho P2O5 vào nước rồi nhúng quỳ tím. Quỳ tím đổi màu thế nào?',giai:['P2O5 + 3H2O -> 2H3PO4.','Dung dịch có tính acid nên quỳ tím hoá đỏ.']},
+     sai:'Xếp Al2O3 vào basic oxide vì Al là kim loại.'},
+    {t:'Công thức, thứ tự tính acid – base',ids:['ct','ht','sx','mt'],
+     nhan:'Cho nhóm hoặc cấu hình electron, hỏi công thức; hoặc sắp xếp các hydroxide.',
+     cach:['Số electron lớp ngoài cùng cho nhóm, nhóm cho hoá trị cao nhất.','Viết công thức theo hoá trị.','Xếp theo vị trí: càng về cuối chu kì tính acid càng mạnh.'],
+     vd:{de:'X có cấu hình electron 1s^{2}2s^{2}2p^{6}3s^{2}3p^{4}. Viết oxide và hydroxide cao nhất.',giai:['Lớp ngoài cùng 6 electron: nhóm VIA, X là S.','SO3 và H2SO4.']},
+     sai:'Lấy số electron ở phân lớp cuối (4) làm hoá trị.'},
+    {t:'Bài toán tìm nguyên tố, tính nồng độ',ids:['rh','kl'],
+     nhan:'Cho phần trăm khối lượng của R trong oxide; hoặc cho khối lượng oxide hoà vào nước.',
+     cach:['Viết công thức oxide theo nhóm, ví dụ RO3.','Lập tỉ số khối lượng: $[R|R + 48]$ = %R (với R2O5 là $[2R|2R + 80]$).','Bài hoà tan: viết phương trình, tính số mol, chia cho thể tích.'],
+     vd:{de:'Oxide cao nhất của R là R2O5, R chiếm 43,66% khối lượng. Tìm R.',giai:['2R : 80 = 43,66 : 56,34.','2R = 62, R = 31: phosphorus.']},
+     sai:'Quên nhân 2 cho R trong R2O5.'},
+  ],
+  giai:{rh:'Lập tỉ số khối lượng của R trong oxide.',kl:'Viết phương trình oxide tác dụng với nước để có tỉ lệ số mol.',ht:['Tìm nhóm của nguyên tố.','*','=>']},
+},10);

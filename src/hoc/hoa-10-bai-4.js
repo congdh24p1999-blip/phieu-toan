@@ -1,0 +1,37 @@
+/* Bài học: Hoá học 10, Bài 4. Ôn tập chương 1 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(4,{
+  moTa:'Ôn lại thành phần nguyên tử, kí hiệu, đồng vị, cấu hình electron qua các câu tổng hợp của chương 1.',
+  mucTieu:['Nối được các đại lượng: số hạt, số khối, cấu hình electron.','Làm nhanh bài toán số hạt và đồng vị.','Viết được cấu hình electron và nhận xét về nguyên tố.'],
+  lyThuyet:[
+    {t:'Một nguyên tử, ba cách mô tả',
+     h:'<p>Biết $Z$ và $A$ là biết gần như mọi thứ về nguyên tử: số proton và electron bằng $Z$, số neutron bằng $A - Z$, cấu hình electron suy ra từ $Z$.</p><p>Ví dụ {31,15,P}: 15 p, 15 e, 16 n; cấu hình 1s^{2}2s^{2}2p^{6}3s^{2}3p^{3}; lớp ngoài cùng 5 electron, là phi kim.</p>',
+     hoi:{q:'Nguyên tử {24,12,Mg} có',o:['12 p, 24 n','24 p, 12 e','12 p, 12 n','36 hạt mang điện'],d:2,g:'$N$ = 24 − 12 = 12.'}},
+    {t:'Hai bài toán hay gặp nhất',
+     h:'<ul><li><b>Số hạt:</b> $2Z + N$ là tổng, $2Z - N$ là hiệu hạt mang điện và không mang điện.</li><li><b>Đồng vị:</b> $Ā = [A_1x + A_2(100 - x)|100]$.</li></ul>',
+     saiHay:'Nhầm "hạt mang điện trong hạt nhân" (chỉ proton) với "hạt mang điện trong nguyên tử" (proton và electron).',
+     hoi:{q:'Nguyên tử có tổng số hạt 34, hiệu hạt mang điện và không mang điện là 10. Số proton là',o:['12','11','17','22'],d:1,g:'4$Z$ = 34 + 10 = 44, $Z$ = 11.'}},
+    {t:'Đọc cấu hình electron',
+     h:'<p>Từ cấu hình electron đọc được: $Z$ (tổng số mũ), số lớp ($n$ lớn nhất), số electron lớp ngoài cùng, số electron độc thân. Chương sau sẽ dùng các số này để tìm vị trí trong bảng tuần hoàn.</p>',
+     hoi:{q:'Cấu hình 1s^{2}2s^{2}2p^{6}3s^{1} cho biết nguyên tử có',o:['3 lớp electron, 1 electron lớp ngoài cùng','1 lớp electron','11 electron lớp ngoài cùng','3 electron độc thân'],d:0,g:'$n$ lớn nhất là 3 và lớp đó có 1 electron.'}},
+  ],
+  nhoNhanh:[['$Z$','Số p = số e = tổng số mũ của cấu hình'],['$A$','$Z + N$'],['Tổng số hạt','$2Z + N$'],['Đồng vị','Cùng $Z$, khác $A$'],['Thứ tự điền','1s 2s 2p 3s 3p 4s 3d 4p']],
+  dang:[
+    {t:'Số hạt và kí hiệu nguyên tử',ids:['h10-1-zn','h10-1-nhan','h10-2-kh','h10-2-doc','h10-2-sk','h10-1-ds'],
+     nhan:'Cho tổng và hiệu số hạt, hoặc cho kí hiệu nguyên tử.',
+     cach:['Lập hệ theo $Z$ và $N$.','Đổi qua lại giữa số hạt và kí hiệu bằng $A = Z + N$.'],
+     vd:{de:'Nguyên tử X có tổng số hạt 52, số neutron nhiều hơn số proton 1 hạt. Viết kí hiệu nguyên tử.',giai:['$2Z + N$ = 52 và $N = Z + 1$ nên 3$Z$ = 51, $Z$ = 17.','$N$ = 18, $A$ = 35: {35,17,Cl}.']},
+     sai:'Tìm được $Z$, $N$ nhưng viết ngược vị trí hai số trong kí hiệu.'},
+    {t:'Đồng vị, nguyên tử khối trung bình',ids:['h10-2-tb','h10-2-pt','h10-2-a2','h10-2-ds'],
+     nhan:'Có hai số khối và phần trăm số nguyên tử.',
+     cach:['Viết công thức trung bình, thay các số đã biết.','Còn một ẩn thì giải phương trình bậc nhất.'],
+     vd:{de:'Ag có {107,47,Ag} chiếm 52%, còn lại là đồng vị có số khối 109. Tính nguyên tử khối trung bình.',giai:['(107 · 52 + 109 · 48) : 100 = 107,96.']},
+     sai:'Lấy 109 nhân 52.'},
+    {t:'Cấu hình electron và loại nguyên tố',ids:['h10-3-ch','h10-3-tc36','h10-3-tc','h10-3-dt','h10-3-tim','h10-3-hai'],
+     nhan:'Cho $Z$ hoặc cho dữ kiện về phân lớp.',
+     cach:['Điền theo thứ tự năng lượng, viết lại theo lớp.','Xét lớp ngoài cùng để biết loại nguyên tố, xét ô orbital để đếm electron độc thân.'],
+     vd:{de:'Viết cấu hình electron của Ni ($Z$ = 28).',giai:['Điền: …3p^{6}4s^{2}3d^{8}.','Viết: 1s^{2}2s^{2}2p^{6}3s^{2}3p^{6}3d^{8}4s^{2}.']},
+     sai:'Quên xét hai trường hợp đặc biệt Cr và Cu.'},
+  ],
+  giai:{'h10-1-zn':'Đặt số proton là Z, số neutron là N.','h10-1-nhan':'Đặt số proton là Z, số neutron là N.','h10-2-sk':'Trừ proton và electron để ra số neutron.','h10-2-tb':'Đồng vị còn lại chiếm phần còn thiếu của 100%.','h10-2-pt':'Hai đồng vị cộng lại là 100%.','h10-2-a2':'Đồng vị thứ hai chiếm phần còn lại của 100%.','h10-3-dt':'Viết cấu hình electron rồi xếp vào ô orbital.','h10-3-tim':'Điền đầy 2p (6 electron) rồi mới tới 3p.'},
+},10);

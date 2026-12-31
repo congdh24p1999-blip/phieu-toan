@@ -1,0 +1,10 @@
+/* bán kính (pm): M. S. Silberberg, nguồn SGK dùng ở Hình 6.2; độ âm điện Pauling như Bảng 6.2 */
+{const D={2:[['Li',152,.98],['Be',112,1.57],['B',85,2.04],['C',77,2.55],['N',75,3.04],['O',73,3.44],['F',72,3.98]],3:[['Na',186,.93],['Mg',160,1.31],['Al',143,1.61],['Si',118,1.9],['P',110,2.19],['S',103,2.58],['Cl',100,3.16]],4:[['K',227,.82],['Ca',197,1],['Ga',135,1.81],['Ge',122,2.01],['As',120,2.18],['Se',119,2.55],['Br',114,2.96]]},LM=['','I','II','III','IV','V','VI','VII'];
+moPhong({a:3,x:1,dap:[[2,7],[4,1],[3,4]],oa:v=>v,ox:v=>LM[v]+'A',
+  ve(c,g){let s='';for(let j=1;j<=7;j++)s+=`<text x="${34+(j-1)*46.5}" y="16" text-anchor="middle" style="fill:var(--${j===g?'accent':'muted'})">${LM[j]}A</text>`;
+    for(const k of [2,3,4])D[k].forEach(([t,r],j)=>{const x=34+j*46.5,y=50+(k-2)*64,ch=k===c&&j===g-1;s+=`<circle cx="${x}" cy="${y}" r="${(r*.125).toFixed(1)}" style="fill:var(--${ch?'accent':'line'})"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-weight:700;font-size:14px;fill:var(--${ch?'surface':'ink'})">${t}</text>`});
+    const [t,r,x]=D[c][g-1],L=D[c],B=330,X=j=>50+j*44;s+=lTr(30,B,300,96,'','')+`<text x="38" y="230">độ âm điện, chu kì ${c}</text>`;
+    L.forEach(([k,,v],j)=>{const h=v*20;s+=`<rect x="${X(j)-13}" y="${(B-h).toFixed(1)}" width="26" height="${h.toFixed(1)}" style="fill:var(--${j===g-1?'accent':'line'})"/><text x="${X(j)}" y="${B+16}" text-anchor="middle">${k}</text>`});
+    return{svg:s+lD(378,`${t}: bán kính ${r} pm`,'ink',17)+lD(404,`Độ âm điện ${simSo(x,2)}`,'accent',17),
+      chu:g===1?'Đầu chu kì: nguyên tử <b>lớn nhất</b>, dễ nhường electron, tính kim loại mạnh nhất chu kì.':g===7?'Cuối dãy: nguyên tử <b>nhỏ nhất</b>, hút electron mạnh nhất, tính phi kim mạnh nhất chu kì.':'Đi sang phải: bán kính giảm, độ âm điện tăng. Đi xuống dưới: bán kính tăng, độ âm điện nhìn chung giảm.'}},
+  tt:[['Tìm nguyên tố có độ âm điện lớn nhất.',(c,g)=>c===2&&g===7],['Tìm nguyên tử lớn nhất trong hình.',(c,g)=>c===4&&g===1],['Tìm nguyên tố chu kì 3 có độ âm điện 1,9.',(c,g)=>c===3&&g===4]]});}

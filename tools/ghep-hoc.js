@@ -111,7 +111,7 @@ const KEO={
   tronxoay:['Quay đồ thị <i>y</i> = √<i>x</i> từ 0 đến <i>b</i> quanh trục <i>Ox</i>. Kéo mặt cắt màu đỏ, xem diện tích của nó và thể tích cả khối.','Khối tròn xoay sinh bởi đồ thị y = √x quay quanh trục Ox và một mặt cắt hình tròn','Khối kéo tới <i>b</i>','1,6,0.5','Mặt cắt tại <i>x</i>','0.5,6,0.5','Làm lại từ đầu'],
   matcau:['Kéo mặt phẳng (P) ra xa tâm I của mặt cầu. Khi nào (P) cắt, tiếp xúc, không chạm mặt cầu?','Mặt cầu tâm I và mặt phẳng (P) cách tâm một khoảng d','Bán kính <i>R</i>','5,10,1','Khoảng cách <i>d</i>','0,12,1','Làm lại từ đầu'],
   bayes:['Một xét nghiệm phát hiện đúng 90% người bệnh. Đổi tỉ lệ mắc bệnh và tỉ lệ báo nhầm, xem một người dương tính có khả năng mắc bệnh bao nhiêu.','Một nghìn ô vuông chia theo bệnh, khoẻ, dương tính, âm tính','Tỉ lệ mắc bệnh','1,50,1','Tỉ lệ báo nhầm','0.5,20,0.5','Làm lại từ đầu']};
-Object.assign(KEO,require('../src/hoc/sim-ly-khai.js'));
+Object.assign(KEO,require('../src/hoc/sim-ly-khai.js'),require('../src/hoc/sim-hoa-khai.js'));
 for(const k in KEO){const [d,t,a,ra,x,rx,n,chay]=KEO[k],th=(id,o,l,r)=>{const [p,q,s]=r.split(',');return`<label for="${id}"><span>${l}: <output id="${o}"></output></span><input type="range" id="${id}" min="${p}" max="${q}" step="${s}"></label>`};
   SIM[k]=`<p class="dan">${d}</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="${t}"></svg><div class="dk">
@@ -120,8 +120,8 @@ ${th('simX','oX',x,rx)}${chay?`<button type="button" class="nut phu" id="simChay
 <p class="tinh" id="simT" aria-live="polite"></p>
 <div class="tt"><b>Thử thách</b><ol id="simTT"></ol><button type="button" class="nut phu" id="simMoi">${n}</button></div></div></div>`}
 /* hình của ngân hàng (nền trắng, nét đen) đổi sang màu của trang; hinh:'@hinhNem(…)' */
-const hinhNH=(mon,ma)=>`<div class="cong">${kho(mon).hinh(ma).replace(/#000/g,'currentColor').replace(/#fff/g,'var(--surface)').replace(/#(ddd|ccc|999)/g,'var(--line)').replace('<svg','<svg fill="currentColor"')}</div>`;
-const simJS=k=>(KEO[k]?rd('hoc/sim-chung.js'):'')+(k.startsWith('ly-')?rd('hoc/sim-ly-chung.js'):'')+rd(`hoc/sim-${k}.js`),hinhTinh=(h,mon)=>!h?'':h[0]==='<'?h:h[0]==='@'?hinhNH(mon,h.slice(1)):HINH[h]();
+const hinhNH=(mon,ma)=>`<div class="cong">${kho(mon).hinh(ma).replace(/#000/g,'currentColor').replace(/#fff/g,'var(--surface)').replace(/#(ddd|ccc|999|eee)/g,'var(--line)').replace('<svg','<svg fill="currentColor"')}</div>`;
+const simJS=k=>(KEO[k]?rd('hoc/sim-chung.js'):'')+(/^(ly|hoa)-/.test(k)?rd('hoc/sim-ly-chung.js'):'')+rd(`hoc/sim-${k}.js`),hinhTinh=(h,mon)=>!h?'':h[0]==='<'?h:h[0]==='@'?hinhNH(mon,h.slice(1)):HINH[h]();
 /* số đề vào 10 đã đếm: đọc bản chép lại trên huongnghiep.hocmai.vn (12/2026), mỗi đề đếm một lần cho một dạng */
 /* 29/12/2026: tạm không hiện vì mới đếm trên bản chép lại; so với đề gốc của Sở xong thì đổi HIEN_THI thành true */
 const HIEN_THI=false;

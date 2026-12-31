@@ -1,0 +1,36 @@
+/* Bài học: Hoá học 12, Bài 14. Ôn tập chương 4 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(14,{
+  moTa:'Ôn lại polymer và vật liệu polymer: phân loại, điều chế, phản ứng và bài toán hiệu suất.',
+  mucTieu:['Phân loại được polymer theo nguồn gốc và cách điều chế.','Nhận ra được loại phản ứng của polymer.','Giải được bài toán độ polymer hoá, hiệu suất.'],
+  lyThuyet:[
+    {t:'Bảng tổng hợp',
+     h:'<table class="nho"><tr><th scope="row">Trùng hợp</th><td>PE, PP, PS, PVC, PMMA, nitron, cao su buna, buna-S, buna-N</td></tr><tr><th scope="row">Trùng ngưng</th><td>nylon-6,6, PET, PPF, poly(urea-formaldehyde)</td></tr><tr><th scope="row">Capron</th><td>từ caprolactam (trùng hợp mở vòng) hoặc 6-aminohexanoic acid (trùng ngưng)</td></tr></table>',
+     hoi:{q:'Tơ nitron được điều chế bằng phản ứng',o:['trùng ngưng','lưu hoá','thuỷ phân','trùng hợp'],d:3,g:'Monomer acrylonitrile CH2=CH–CN có liên kết đôi.'}},
+    {t:'Polymer bị thuỷ phân',
+     h:'<p>Mạch chính có nhóm –CO–NH–, –COO– hoặc liên kết glycoside thì bị thuỷ phân: nylon, len, tơ tằm, PET, tinh bột, cellulose. Mạch chính toàn C như PE, PVC thì không.</p>',
+     hoi:{q:'Polymer có mạch chính bị thuỷ phân là',o:['PE','PET','PVC','PS'],d:1,g:'PET là polyester, có nhóm –COO– trong mạch.'}},
+    {t:'Khối lượng mắt xích hay dùng',
+     h:'<table class="nho"><tr><th scope="row">PE 28</th><td>PP 42; PVC 62,5; PS 104</td></tr><tr><th scope="row">Buna 54</th><td>isoprene 68; nitron 53</td></tr><tr><th scope="row">Capron 113</th><td>nylon-6,6 226; tinh bột, cellulose 162</td></tr></table>',
+     hoi:{q:'Khối lượng một mắt xích PVC là',o:['28','54','62,5','104'],d:2,g:'–CH2–CHCl–: 24 + 3 + 35,5.'}},
+  ],
+  nhoNhanh:[['Trùng hợp','Có liên kết đôi'],['Trùng ngưng','Hai nhóm chức, tách nước'],['–CO–NH–','Kém bền với acid, kiềm'],['PVC','62,5'],['Capron','113'],['Nylon-6,6','226']],
+  dang:[
+    {t:'Phân loại, monomer, ứng dụng',ids:['h12-12-th','h12-12-tn0','h12-12-mo','h12-12-mx','h12-12-ud','h12-13-tth','h12-13-ce','h12-13-cs','h12-13-mo','h12-13-ud'],
+     nhan:'Cho tên polymer, vật liệu.',
+     cach:['Hỏi nguồn gốc trước, rồi cách điều chế.','Viết mắt xích, suy ra monomer.'],
+     vd:{de:'Trong PE, nylon-6,6, PET, PVC, chất nào điều chế bằng trùng ngưng?',giai:['Nylon-6,6 và PET có nhóm chức trong mạch.','Hai chất.']},
+     sai:'Xếp PET vào trùng hợp.'},
+    {t:'Phản ứng, tính chất',ids:['h12-12-pu','h12-12-ds','h12-12-dem','h12-13-tn1','h12-13-gt','h12-13-ds','h12-13-d2','h12-13-dem'],
+     nhan:'Hỏi cắt mạch, giữ mạch, tăng mạch; giải thích thực tế.',
+     cach:['Nhìn mạch chính có đổi không.','Có –CO–NH– hoặc –COO– thì bị thuỷ phân.'],
+     vd:{de:'Đun nylon-6,6 với acid xảy ra phản ứng loại gì?',giai:['Liên kết –CO–NH– bị thuỷ phân.','Cắt mạch.']},
+     sai:'Cho rằng PE cũng bị thuỷ phân.'},
+    {t:'Bài toán',ids:['h12-12-n','h12-12-sx','h12-12-et','h12-12-ny','h12-12-pvc','h12-12-s','h12-12-d2','h12-13-buna','h12-13-nit','h12-13-capn','h12-13-bus'],
+     nhan:'Số mắt xích, hiệu suất, tỉ lệ mắt xích.',
+     cach:['$n$ = M(polymer) : M(mắt xích).','Tính nguyên liệu thì chia hiệu suất.'],
+     vd:{de:'Cần bao nhiêu kg vinyl chloride để sản xuất 1 000 kg PVC, hiệu suất 80%?',giai:['1 000 : 80%.','1 250 kg.']},
+     sai:'Nhân với 80%.'},
+  ],
+  giai:{'h12-12-n':'Chia phân tử khối của polymer cho khối lượng mắt xích.','h12-12-sx':'Trùng hợp không tạo sản phẩm phụ.','h12-12-et':'Tính số mol mắt xích rồi chia hiệu suất.','h12-12-ny':'1 mol mắt xích cần 1 mol adipic acid.','h12-12-pvc':'Viết công thức đoạn mạch gồm k mắt xích sau phản ứng.','h12-12-s':'Mỗi cầu nối –S–S– thay thế 2 nguyên tử H trong k mắt xích.','h12-13-buna':'Mỗi mắt xích –C4H6– cần 2 phân tử ethanol.','h12-13-nit':'Trùng hợp không tạo sản phẩm phụ.','h12-13-capn':'Chia phân tử khối cho khối lượng một mắt xích.','h12-13-bus':'Tính số mol mắt xích buta-1,3-diene.'},
+},12);

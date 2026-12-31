@@ -1,0 +1,36 @@
+/* Bài học: Hoá học 10, Bài 16. Ôn tập chương 4 */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(16,{
+  moTa:'Ôn lại số oxi hoá, vai trò các chất, thăng bằng electron và bảo toàn electron.',
+  mucTieu:['Xác định nhanh số oxi hoá và vai trò các chất.','Cân bằng được các phản ứng thường gặp.','Dùng được bảo toàn electron.'],
+  lyThuyet:[
+    {t:'Một phản ứng, bốn câu hỏi',
+     h:'<p>Với Fe + CuSO4 -> FeSO4 + Cu:</p><ul><li>Số oxi hoá thay đổi: Fe từ 0 lên +2, Cu từ +2 xuống 0.</li><li>Chất khử: Fe. Chất oxi hoá: CuSO4.</li><li>Quá trình oxi hoá: Fe -> Fe^2+ + 2e. Quá trình khử: Cu^2+ + 2e -> Cu.</li><li>1 mol Fe nhường 2 mol electron.</li></ul>',
+     hoi:{q:'Quá trình khử trong phản ứng trên là',o:['Fe -> Fe^2+ + 2e','Cu^2+ + 2e -> Cu','Cu -> Cu^2+ + 2e','Fe^2+ + 2e -> Fe'],d:1,g:'Quá trình khử là quá trình nhận electron.'}},
+    {t:'Số electron của các chất hay gặp',
+     h:'<table class="nho"><tr><th scope="row">Nhường</th><td>Na 1; Mg, Zn, Cu 2; Al 3; Fe 2 (với HCl, H2SO4 loãng, CuSO4), 3 (với HNO3 dư, H2SO4 đặc nóng dư, Cl2)</td></tr><tr><th scope="row">Nhận</th><td>O2 4; Cl2 2; 2H^+ 2 (tạo H2); HNO3 tạo NO 3, tạo NO2 1; H2SO4 đặc tạo SO2 2</td></tr></table>',
+     hoi:{q:'Fe tác dụng với dung dịch HCl nhường mấy electron?',o:['1','3','8','2'],d:3,g:'Tạo FeCl2.'}},
+    {t:'Oxi hoá – khử quanh ta',
+     h:'<p>Đốt nhiên liệu, sắt bị gỉ, pin phát điện, quang hợp, luyện kim đều là quá trình oxi hoá – khử. Nung vôi, vôi tôi, trung hoà acid thì không.</p>',
+     hoi:{q:'Quá trình nào không phải oxi hoá – khử?',o:['Nung đá vôi','Đốt than','Sắt bị gỉ','Quang hợp'],d:0,g:'CaCO3 -> CaO + CO2: không nguyên tố nào đổi số oxi hoá.'}},
+  ],
+  nhoNhanh:[['Khử cho, o nhận','Tăng số oxi hoá: chất khử'],['Tổng electron','Nhường = nhận'],['Tìm nhanh','Có đơn chất là oxi hoá – khử'],['Tính khí','$V = n · 24,79$ (L)']],
+  dang:[
+    {t:'Số oxi hoá, vai trò các chất',ids:['h10-15-sox','h10-15-max','h10-15-vai','h10-15-pu','h10-15-qt'],
+     nhan:'Hỏi số oxi hoá, chất khử, chất oxi hoá.',
+     cach:['Ghi số oxi hoá hai vế.','So tăng, giảm.'],
+     vd:{de:'Trong 2H2S + SO2 -> 3S + 2H2O, chất khử là chất nào?',giai:['S trong H2S từ −2 lên 0: tăng.','H2S là chất khử, SO2 là chất oxi hoá.']},
+     sai:'Trả lời "S là chất khử" vì thấy S ở sản phẩm.'},
+    {t:'Cân bằng phản ứng',ids:['h10-15-hs','h10-15-hc','h10-15-ne','h10-15-ds'],
+     nhan:'Cho sơ đồ phản ứng.',
+     cach:['Lập quá trình nhường, nhận; nhân chéo.','Cân bằng các nguyên tố còn lại, kiểm tra O.'],
+     vd:{de:'Cân bằng: Fe2O3 + CO --> Fe + CO2.',giai:['2Fe từ +3 về 0: nhận 6 electron. C từ +2 lên +4: nhường 2 electron.','Fe2O3 + 3CO -> 2Fe + 3CO2.']},
+     sai:'Quên nhân 2 vì phân tử Fe2O3 có 2 nguyên tử Fe.'},
+    {t:'Bảo toàn electron',ids:['h10-15-kl','h10-15-hno'],
+     nhan:'Kim loại tan trong acid, có khí thoát ra.',
+     cach:['Viết $n_M · a = n_{khí} · b$.'],
+     vd:{de:'2,7 g Al tan hết trong HCl. Tính thể tích H2 (điều kiện chuẩn).',giai:['$n_{Al}$ = 0,1 mol, nhường 0,3 mol electron.','$n_{H2}$ = 0,3 : 2 = 0,15 mol.','$V$ = 0,15 · 24,79 ≈ 3,72 L.']},
+     sai:'Lấy số mol H2 bằng số mol Al.'},
+  ],
+  giai:{'h10-15-hs':'Nhân hệ số để electron nhường bằng electron nhận, rồi cân bằng các nguyên tố còn lại.','h10-15-hc':'Cân bằng electron trước, sau đó đếm N ở cả muối và khí.','h10-15-ne':'Tìm độ thay đổi số oxi hoá, nhân với số nguyên tử trong phân tử.','h10-15-kl':'Số mol electron kim loại nhường bằng số mol electron H⁺ nhận.','h10-15-hno':'Dùng bảo toàn electron.'},
+},10);

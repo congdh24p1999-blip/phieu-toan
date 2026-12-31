@@ -1,0 +1,13 @@
+{const K=[['Mg',-2.356,'²⁺'],['Al',-1.676,'³⁺'],['Zn',-.762,'²⁺'],['Fe',-.44,'²⁺'],['Ni',-.257,'²⁺'],['Sn',-.137,'²⁺'],['Cu',.34,'²⁺'],['Ag',.799,'⁺']],E=v=>(v<0?'−':'+')+simSo(Math.abs(v),3),cap=(a,b,p,q)=>K[Math.min(a,b)][0]===p&&K[Math.max(a,b)][0]===q;
+moPhong({a:2,x:3,dap:[[2,6],[0,7],[6,7]],oa:v=>K[v][0],ox:v=>K[v][0],
+  ve(a,b){const A=K[a],B=K[b],bang=a===b,tr=A[1]<B[1],e=Math.abs(A[1]-B[1]);let s='';
+    s+=`<path class="t" d="M82 118V58H140M210 58H268V118"/><circle cx="175" cy="58" r="35" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text x="175" y="55" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${simSo(e,3)}</text><text x="175" y="74" text-anchor="middle">V</text>`;
+    if(!bang)s+=lM(tr?88:262,44,44,tr?0:180,'pen')+`<text x="${tr?82:268}" y="30" text-anchor="middle" style="fill:var(--pen);font-weight:700">electron</text>`;
+    [[82,A,tr],[268,B,!tr]].forEach(([x,k,an],i)=>{const w=bang?22:an?15:30;
+      s+=`<rect x="${x-54}" y="168" width="108" height="86" style="fill:var(--accent-soft)"/><path class="t" d="M${x-54} 144V254H${x+54}V144"/><rect x="${x-w/2}" y="110" width="${w}" height="118" rx="2" style="fill:var(--${bang?'muted':an?'pen':'ok'})"/><text class="n" x="${i?x+20:x-20}" y="138" text-anchor="${i?'start':'end'}">${k[0]}</text><text x="${x}" y="246" text-anchor="middle">${k[0]}${k[2]} 1 M</text>`;
+      s+=`<text x="${x}" y="274" text-anchor="middle" style="font-weight:700;fill:var(--${bang?'muted':an?'pen':'ok'})">${bang?'':an?'cực âm (anode)':'cực dương (cathode)'}</text>`});
+    s+=`<path d="M112 206V128Q112 118 122 118H228Q238 118 238 128V206" style="fill:none;stroke:var(--line);stroke-width:13"/><text x="175" y="142" text-anchor="middle">cầu muối</text>`;
+    const an=tr?A:B,ca=tr?B:A,ne=k=>k[2]==='⁺'?'':k[2][0]==='³'?'3':'2';
+    return{svg:s+(bang?lD(320,'Hai điện cực giống nhau','muted',17)+lD(348,'Sức điện động chuẩn = 0 V','ink',16):lD(306,`Anode: ${an[0]} → ${an[0]}${an[2]} + ${ne(an)}e`,'pen',16)+lD(332,`Cathode: ${ca[0]}${ca[2]} + ${ne(ca)}e → ${ca[0]}`,'ok',16)+lD(362,`E° = ${E(ca[1])} − (${E(an[1])})`,'ink',16)+lD(390,`= ${simSo(e,3)} V`,'accent',19)),
+      chu:bang?'Không có chênh lệch thế điện cực nên <b>không có dòng điện</b>. Chọn hai kim loại khác nhau.':`${an[0]} có thế điện cực chuẩn nhỏ hơn (${E(an[1])} V) nên là <b>cực âm</b>, tan dần. ${ca[0]} bám thêm vào cực dương.`}},
+  tt:[['Lắp pin có sức điện động chuẩn 1,102 V.',(a,b)=>cap(a,b,'Zn','Cu')],['Lắp pin có sức điện động chuẩn lớn nhất.',(a,b)=>cap(a,b,'Mg','Ag')],['Lắp pin trong đó đồng (Cu) là cực âm.',(a,b)=>cap(a,b,'Cu','Ag')]]});}

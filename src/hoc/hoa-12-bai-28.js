@@ -1,0 +1,36 @@
+/* Bài học: Hoá học 12, Bài 28. Sơ lược về phức chất */
+const {bai}=require('./ki-hieu-hoa.js');
+module.exports=bai(28,{
+  sim:'hoa-phucchat',
+  moTa:'Nguyên tử trung tâm, phối tử, liên kết cho – nhận, dạng hình học và phức chất aqua.',
+  mucTieu:['Xác định được nguyên tử trung tâm, phối tử, điện tích của phức chất.','Nêu được dạng hình học phổ biến.','Giải thích được sự hình thành liên kết trong phức chất.'],
+  lyThuyet:[
+    {t:'Thành phần của phức chất',
+     h:'<table class="nho"><tr><th scope="row">Nguyên tử trung tâm (M)</th><td>cation hoặc nguyên tử kim loại, có orbital trống</td></tr><tr><th scope="row">Phối tử (L)</th><td>anion hoặc phân tử còn <b>cặp electron chưa liên kết</b>: NH3, H2O, Cl^-, OH^-, CN^-</td></tr><tr><th scope="row">Cầu nội</th><td>phần trong dấu ngoặc vuông</td></tr><tr><th scope="row">Cầu ngoại</th><td>phần ngoài ngoặc vuông</td></tr></table><p>Ví dụ [Cu(NH3)4](OH)2: trung tâm Cu^2+, 4 phối tử NH3, cầu ngoại OH^-.</p>',
+     hoi:{q:'Phối tử trong [Co(NH3)6]Cl3 là',o:['Co^3+','Cl^-','NH3','N'],d:2,g:'Cl^- ở cầu ngoại.'}},
+    {t:'Điện tích và số oxi hoá',
+     h:'<p>Điện tích của phức chất bằng <b>tổng điện tích</b> của nguyên tử trung tâm và các phối tử.</p><p>[Fe(CN)6]^{4−}: $x$ + 6 · (−1) = −4 nên $x$ = +2.</p>',
+     saiHay:'Gán điện tích −1 cho NH3, H2O. Đây là phân tử trung hoà.',
+     hoi:{q:'Điện tích của phức chất tạo bởi Cu^2+ và 4 Cl^- là',o:['2−','2+','4−','0'],d:0,g:'+2 − 4 = −2.'}},
+    {t:'Liên kết và dạng hình học',
+     h:'<p>Phối tử <b>cho cặp electron</b> chưa liên kết vào orbital trống của nguyên tử trung tâm: liên kết cho – nhận.</p><table class="nho"><tr><th scope="row">6 phối tử</th><td>bát diện: [Cu(H2O)6]^{2+}, [CoF6]^{3−}</td></tr><tr><th scope="row">4 phối tử</th><td>tứ diện: [Zn(OH)4]^{2−}, [CuCl4]^{2−}; hoặc vuông phẳng: [PtCl4]^{2−}, [Pt(NH3)2Cl2]</td></tr></table>',
+     hoi:{q:'Phức chất có 6 phối tử thường có dạng',o:['tứ diện','vuông phẳng','đường thẳng','bát diện'],d:3,g:'Sáu phối tử ở sáu đỉnh của hình bát diện.'}},
+    {t:'Phức chất aqua',
+     h:'<p>Trong dung dịch, ion kim loại chuyển tiếp thường tạo <b>phức chất aqua</b>, đa số dạng [M(H2O)6]^{n+}. CuSO4 khan màu trắng, tan vào nước thành dung dịch xanh do tạo [Cu(H2O)6]^{2+}.</p>',
+     hoi:{q:'Màu xanh của dung dịch CuSO4 là của',o:['ion SO4^2-','[Cu(H2O)6]^{2+}','CuSO4 khan','phân tử nước'],d:1,g:'Phức chất aqua của Cu^2+.'}},
+  ],
+  nhoNhanh:[['Trung tâm','Có orbital trống'],['Phối tử','Có cặp electron chưa liên kết'],['Liên kết','Cho – nhận'],['6 phối tử','Bát diện'],['4 phối tử','Tứ diện hoặc vuông phẳng'],['NH3, H2O','Điện tích 0']],
+  dang:[
+    {t:'Thành phần, liên kết, hình học',ids:['pc','pt','tt','pt2','hh','nb','lk','sl','ds','d2','dem'],
+     nhan:'Cho công thức phức chất, hỏi từng thành phần.',
+     cach:['Đọc trong ngoặc vuông: kim loại là trung tâm, phần sau là phối tử.','Đếm phối tử để suy ra hình học.'],
+     vd:{de:'[Ag(NH3)2]^+ có mấy phối tử?',giai:['Phối tử NH3, chỉ số 2.','2 phối tử.']},
+     sai:'Tính cả ion ở cầu ngoại là phối tử.'},
+    {t:'Điện tích, số oxi hoá, tính toán',ids:['dt','ox','pm','ngam'],
+     nhan:'Hỏi công thức phức chất, số oxi hoá, phần trăm khối lượng.',
+     cach:['Tổng điện tích = trung tâm + phối tử.','Phần trăm: M(nguyên tố) : M(phức chất).'],
+     vd:{de:'Số oxi hoá của Pt trong [PtCl4]^{2−}?',giai:['$x$ − 4 = −2.','+2.']},
+     sai:'Quên nhân số phối tử.'},
+  ],
+  giai:{ox:'Tổng điện tích của nguyên tử trung tâm và phối tử bằng điện tích của phức chất.',pm:'Chia nguyên tử khối kim loại cho phân tử khối của phức chất.',ngam:'Khối lượng giảm là khối lượng nước kết tinh thoát ra.',sl:'Đếm phối tử nằm trong dấu ngoặc vuông.'},
+},12);
