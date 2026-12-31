@@ -1,0 +1,10 @@
+/* Số phân hạch ở thế hệ n: 100·kⁿ */
+moPhong({a:1.4,x:4,dap:[[1,5],[.6,10],[2,4]],oa:v=>simSo(v),ox:v=>v,
+  ve(k,n){const f=i=>100*k**i,X=46,B=330,w=26,ky=.13,sau=20+(2-k)/1.5*66;let s='',g='';
+    for(let i=0;i<4;i++)g+=`<rect x="${62+i*66}" y="30" width="20" height="100" rx="3" style="fill:var(--ok)"/>`;for(let i=0;i<3;i++)g+=`<rect x="${98+i*66}" y="16" width="14" height="${sau.toFixed(1)}" rx="3" style="fill:var(--ink)"/>`;
+    for(const v of [500,1000])s+=lT(X,B-v*ky,X+11*w,B-v*ky)+`<text x="${X-6}" y="${B-v*ky+4}" text-anchor="end">${simSo(v,0)}</text>`;
+    for(let i=0;i<=10;i++){const v=f(i),h=Math.min(1150,v)*ky,x=X+5+i*w;s+=`<text x="${x+9}" y="${B+16}" text-anchor="middle">${i}</text>`;if(i<=n)s+=`<rect x="${x}" y="${(B-h).toFixed(1)}" width="18" height="${Math.max(1,h).toFixed(1)}" style="fill:var(--${i===n?'pen':'accent'})"/>`+(v>1150?`<path d="M${x} ${B-h}l9 -9l9 9z" style="fill:var(--${i===n?'pen':'accent'})"/>`:'')}
+    return{svg:`<rect x="40" y="24" width="270" height="112" rx="10" class="t"/>`+g+`<text x="40" y="153" style="fill:var(--ok);font-weight:700">thanh nhiên liệu</text><text x="310" y="153" text-anchor="end" style="fill:var(--ink);font-weight:700">thanh điều khiển</text>`
+        +s+lTr(X,B,11*w+4,1080*ky,'thế hệ','')+`<text x="${X+8}" y="${B-1230*ky}">số phân hạch</text>`+lD(384,`Thế hệ ${n}: 100 · ${simSo(k)}^${n}`.replace(/\^(\d+)/,(m,e)=>[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))+` ${xx(f(n),0)} ${simSo(f(n),0).replace(/\B(?=(\d{3})+$)/g,' ')} phân hạch`,'pen',16)+lD(410,k<1?'Phản ứng tắt dần':k===1?'Phản ứng duy trì ổn định':'Phản ứng tăng rất nhanh','ink',16),
+      chu:k<1?'k < 1: mỗi thế hệ ít phân hạch hơn, lò <b>tắt dần</b>.':k===1?'k = 1: số phân hạch không đổi, công suất <b>ổn định</b>. Nhà máy điện hạt nhân giữ lò ở trạng thái này.':'k > 1: số phân hạch tăng theo cấp số nhân. Phải đưa thanh điều khiển <b>vào sâu hơn</b> để hấp thụ bớt neutron.'}},
+  tt:[['Giữ lò chạy ổn định qua ít nhất 5 thế hệ.',(k,n)=>k===1&&n>=5],['Làm phản ứng gần như tắt: còn dưới 10 phân hạch.',(k,n)=>100*k**n<10],['Làm số phân hạch vượt 1 000.',(k,n)=>100*k**n>1000]]});

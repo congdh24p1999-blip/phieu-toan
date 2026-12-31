@@ -1,0 +1,10 @@
+/* Dây thẳng vuông góc màn hình; I > 0 hướng ra: đường sức ngược chiều kim đồng hồ */
+moPhong({a:3,x:30,dap:[[3,90],[-3,0],[0,0]],oa:v=>simSo(v,0)+' A',ox:v=>v+'°',
+  ve(I,g){const X=175,Y=165,r=100,[c,s]=simD(g),kx=X+r*c,ky=Y+r*s,h=I?g+(I>0?90:-90):90,[u,v]=simD(h),w=Math.abs(I);let d='';
+    if(I)for(const R of [40,68,100,138]){d+=`<circle cx="${X}" cy="${Y}" r="${R}" style="fill:none;stroke:var(--accent);stroke-width:${(.6+w*.45*40/R).toFixed(2)}"/>`;for(const a of [45,225]){const [p,q]=simD(a);d+=lM(X+R*p-7*simD(a+(I>0?90:-90))[0],Y+R*q-7*simD(a+(I>0?90:-90))[1],14,a+(I>0?90:-90),'accent')}}
+    const N=(e,m)=>`<path d="M${(kx+e*27*u).toFixed(1)} ${(ky+e*27*v).toFixed(1)}L${(kx-7*v).toFixed(1)} ${(ky+7*u).toFixed(1)}L${(kx+7*v).toFixed(1)} ${(ky-7*u).toFixed(1)}Z" style="fill:var(--${m})"/>`,chi=[['sang phải',0],['lên trên',90],['sang trái',180],['xuống dưới',270]].find(z=>z[1]===(h+360)%360);
+    return{svg:d+`<circle cx="${X}" cy="${Y}" r="15" class="t" style="fill:var(--surface);stroke-width:2.4"/>`+(I>0?`<circle cx="${X}" cy="${Y}" r="5" fill="var(--ink)"/>`:I<0?`<path d="M${X-9} ${Y-9}l18 18M${X-9} ${Y+9}l18 -18" style="stroke:var(--ink);stroke-width:3"/>`:'')
+        +`<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="31" class="t" style="fill:var(--surface)"/>`+N(1,'pen')+N(-1,'muted')
+        +lD(352,I?`Dòng điện hướng ${I>0?'ra khỏi':'vào trong'} màn hình`:'Không có dòng điện','ink',16)+lD(380,I?`Đường sức ${I>0?'ngược':'cùng'} chiều kim đồng hồ`:'Kim chỉ hướng Bắc của Trái Đất','accent',16)+(chi&&I?lD(406,`Cực Bắc của kim chỉ ${chi[0]}`,'pen',16):''),
+      chu:I?'Nắm tay phải: ngón cái theo dòng điện, bốn ngón khum theo đường sức. Kim luôn nằm dọc <b>tiếp tuyến</b> của đường sức. Càng gần dây từ trường càng mạnh.':'Ngắt dòng điện thì từ trường của dây <b>mất</b>, kim trở về hướng Bắc – Nam (ở đây coi phía trên là Bắc).'}},
+  tt:[['Đặt kim ngay phía trên dây (90°) và làm cực Bắc của kim chỉ sang trái.',(I,g)=>I>0&&g===90],['Đặt kim bên phải dây (0°) và làm cực Bắc của kim chỉ xuống dưới.',(I,g)=>I<0&&g===0],['Làm mất từ trường của dây dẫn.',I=>I===0]]});

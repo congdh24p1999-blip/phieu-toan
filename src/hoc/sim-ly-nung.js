@@ -1,0 +1,9 @@
+/* Đun 0,1 kg nước đá từ −20 °C: 4,2 kJ tới 0 °C, 33,4 kJ để tan, 42 kJ tới 100 °C, 226 kJ để hoá hơi */
+moPhong({a:100,x:1,dap:[[100,3],[400,8],[100,6.25]],oa:v=>v+' W',ox:v=>simSo(v,2)+' phút',
+  ve(P,t){const X=46,k=27,Y=v=>300-(v+20)*1.45,q=z=>P*z*60/1000,T=Q=>Q<4.2?-20+Q/.21:Q<37.6?0:Q<79.6?(Q-37.6)/.42:100,Q=q(t),tan=Math.min(1,Math.max(0,(Q-4.2)/33.4)),hoi=Math.max(0,(Q-79.6)/226),W=322,r=(1-tan)*W,h=hoi*W,l=W-r-h,B=(x,w,m,o)=>w>.5?`<rect x="${x.toFixed(1)}" y="34" width="${w.toFixed(1)}" height="28" style="fill:var(--${m});opacity:${o}"/>`:'';let g='';
+    for(const v of [0,50,100])g+=lT(X,Y(v),X+10*k,Y(v))+`<text x="${X-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;for(let i=2;i<=10;i+=2)g+=`<text x="${X+i*k}" y="316" text-anchor="middle">${i}</text>`;
+    return{svg:`<text x="14" y="22">Khối lượng nước đá, nước, hơi nước:</text>`+B(14,r,'accent',1)+B(14+r,l,'accent',.45)+B(14+r+l,h,'muted',.45)+`<text x="14" y="80">Nước đá ${simSo((1-tan)*100,0)} g · Nước ${simSo((tan-hoi)*100,0)} g · Hơi ${simSo(hoi*100,0)} g</text>`
+        +g+lTr(X,300,10*k+8,186,'t (phút)','Nhiệt độ (°C)')+lDt(z=>T(q(z)),0,10,z=>X+z*k,Y,'l','',200)+lDt(z=>T(q(z)),0,Math.max(t,.01),z=>X+z*k,Y,'c','',200)+`<circle cx="${(X+t*k).toFixed(1)}" cy="${Y(T(Q)).toFixed(1)}" r="6.5" fill="var(--pen)"/>`
+        +lD(362,`Nhiệt lượng đã nhận: ${simSo(Q)} kJ`,'ink',16)+lD(390,`Nhiệt độ: ${simSo(T(Q))} °C`,'pen',16),
+      chu:Q<4.2?'Nước đá đang <b>nóng lên</b>, chưa tan.':Q<37.6?'Đang <b>nóng chảy</b>: vẫn nhận nhiệt nhưng nhiệt độ giữ ở 0 °C.':Q<79.6?'Đã tan hết, nước đang <b>nóng lên</b>.':'Đang <b>sôi</b>: vẫn nhận nhiệt nhưng nhiệt độ giữ ở 100 °C.'}},
+  tt:[['Dừng ở lúc có cả nước đá và nước lỏng.',(P,t)=>P*t*.06>4.3&&P*t*.06<37.4],['Đun tới khi nước sôi.',(P,t)=>P*t*.06>80],['Với công suất 100 W, tìm lúc nước đá vừa tan gần hết (còn dưới 1 g).',(P,t)=>P===100&&t===6.25]]});

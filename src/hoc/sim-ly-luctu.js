@@ -1,0 +1,11 @@
+/* F = BIl·sinθ với B = 0,5 T, l = 0,2 m: F = 0,1·I·sinθ; B sang phải, dây hợp B góc θ thì lực vuông góc màn hình */
+moPhong({a:3,x:60,dap:[[4,30],[-5,90],[3,0]],oa:v=>simSo(v,0)+' A',ox:v=>v+'°',
+  ve(I,g){const F=.1*I*Math.sin(g*Math.PI/180),f=Math.abs(F),X=165,Y=108,[c,s]=simD(g),L=78,k=8+f*36,Z=f>1e-9,x0=44,B=330,kx=1.55,ky=130;let n='';
+    for(let i=0;i<6;i++)n+=lT(20,28+i*32,322,28+i*32,'l')+lM(290,28+i*32,30,0,'muted');for(const v of [90,180])n+=`<text x="${x0+v*kx}" y="${B+16}" text-anchor="middle">${v}°</text>`;for(const v of [.25,.5])n+=lT(x0,B-v*ky,x0+180*kx,B-v*ky)+`<text x="${x0-5}" y="${B-v*ky+4}" text-anchor="end">${simSo(v,2)}</text>`;
+    const e=I<0?-1:1;
+    return{svg:n+lC(328,20,'B','muted','end')+lT(X-L*c,Y-L*s,X+L*c,Y+L*s,'c','style="stroke-width:6"')+(I?lM(X+e*30*c,Y+e*30*s,30,I>0?g:g+180,'ok','I',20):'')+(g>0&&g<180?`<path class="t" d="${simCung(X,Y,34,0,g)}"/>`:'')
+        +(Z?`<circle cx="${X}" cy="${Y}" r="${k.toFixed(1)}" style="fill:var(--surface);stroke:var(--pen);stroke-width:3"/>`+(F<0?`<circle cx="${X}" cy="${Y}" r="${(k/3).toFixed(1)}" fill="var(--pen)"/>`:`<path d="M${(X-k*.68).toFixed(1)} ${(Y-k*.68).toFixed(1)}l${(k*1.36).toFixed(1)} ${(k*1.36).toFixed(1)}M${(X-k*.68).toFixed(1)} ${(Y+k*.68).toFixed(1)}l${(k*1.36).toFixed(1)} ${(-k*1.36).toFixed(1)}" style="stroke:var(--pen);stroke-width:3"/>`):'')
+        +lTr(x0,B,180*kx+12,.55*ky,'góc θ','F (N)')+lDt(v=>.1*Math.abs(I)*Math.sin(v*Math.PI/180),0,180,v=>x0+v*kx,v=>B-v*ky)+`<circle cx="${(x0+g*kx).toFixed(1)}" cy="${(B-f*ky).toFixed(1)}" r="7" fill="var(--pen)"/>`
+        +lD(388,`F = 0,5 · ${Math.abs(I)} · 0,2 · sin${g}° ${xx(f,3)} ${simSo(f,3)} N`,'pen',16)+lD(413,!Z?'Lực từ bằng 0':`Lực hướng ${F>0?'vào trong':'ra khỏi'} màn hình`,'ink',16),
+      chu:!I?'Không có dòng điện thì không có lực từ.':g%180===0?'Dây <b>song song</b> với đường sức: lực từ bằng 0 dù có dòng điện.':g===90?'Dây <b>vuông góc</b> với đường sức: lực từ lớn nhất.':'Dùng bàn tay trái: đường sức vào lòng bàn tay, bốn ngón theo dòng điện, ngón cái chỉ lực. Lực vuông góc với cả dây và đường sức.'}},
+  tt:[['Với dòng điện 4 A, chọn góc để lực từ bằng 0,2 N.',(I,g)=>Math.abs(I)===4&&(g===30||g===150)],['Làm lực từ lớn nhất và hướng ra khỏi màn hình.',(I,g)=>I===-5&&g===90],['Có dòng điện mà lực từ vẫn bằng 0.',(I,g)=>I!==0&&g%180===0]]});

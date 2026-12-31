@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 12, Bài 7. Bài tập về vật lí nhiệt */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(7,{
+  moTa:'Tổng hợp chương Vật lí nhiệt: hiệu suất đun, nhiều giai đoạn chuyển thể, cân bằng nhiệt có nước đá, đọc đồ thị.',
+  mucTieu:['Chọn đúng công thức cho từng giai đoạn.','Viết được phương trình cân bằng nhiệt khi có chuyển thể.','Tính được hiệu suất, công suất, thời gian đun.','Dùng được đồ thị để so sánh nhiệt lượng.'],
+  lyThuyet:[
+    {t:'Ba công thức, dùng lúc nào',
+     h:'<table class="nho"><tr><th scope="row">Nhiệt độ thay đổi</th><td>$Q = mcΔT$</td></tr><tr><th scope="row">Đang nóng chảy, đông đặc</th><td>$Q = λm$</td></tr><tr><th scope="row">Đang sôi, ngưng tụ</th><td>$Q = Lm$</td></tr></table><p>Vẽ nhanh một trục nhiệt độ, đánh dấu 0 °C và 100 °C. Đi qua mốc nào thì cộng thêm nhiệt chuyển thể ở mốc đó.</p>',
+     saiHay:'Dùng $mcΔT$ cho cả đoạn đi qua 0 °C mà không cộng nhiệt nóng chảy.',
+     hoi:{q:'Nước đá ở −5 °C biến thành hơi ở 100 °C cần tính mấy phần nhiệt lượng?',o:['2','3','4','5'],d:2,g:'Nước đá nóng lên, tan, nước nóng lên, hoá hơi: 4 phần.'}},
+    {t:'Hiệu suất và công suất',
+     h:'<p style="text-align:center;font-size:1.1em">$H = [Q_{có ích}|Pt]$</p><p>$Q_{có ích}$ là nhiệt lượng nước nhận được, $Pt$ là điện năng tiêu thụ. Hiệu suất luôn nhỏ hơn 100%.</p><p>Bình năng lượng mặt trời: công suất có ích = năng lượng mỗi mét vuông nhận trong 1 s × diện tích × hiệu suất.</p>',
+     hoi:{q:'Ấm tiêu thụ 400 kJ, nước nhận 320 kJ. Hiệu suất là',o:['80%','125%','20%','72%'],d:0,g:'320 : 400 = 0,8.'}},
+    {t:'Cân bằng nhiệt khi có nước đá',
+     h:'<p>Thả nước đá 0 °C vào nước ấm, nhiệt độ cuối $t$ > 0 °C:</p><p style="text-align:center;font-size:1.1em">$m_{n}c(t_1 - t) = λm_{đ} + m_{đ}ct$</p><p>Vế phải có hai phần: tan ra và nóng lên từ 0 °C đến $t$.</p>',
+     hoi:{q:'Vế phải của phương trình trên thiếu phần nào nếu chỉ viết λm?',o:['nước toả nhiệt','nước vừa tan nóng lên đến t','nhiệt hoá hơi','nước đá nóng lên từ nhiệt độ âm'],d:1,g:'Nước vừa tan ở 0 °C còn phải nóng lên đến nhiệt độ cuối.'}},
+    {t:'Đọc đồ thị đun đều',
+     h:'<p>Bếp cung cấp nhiệt đều thì nhiệt lượng tỉ lệ với <b>thời gian</b>. Giai đoạn nào dài hơn trên trục thời gian thì cần nhiều nhiệt hơn.</p><p>Đoạn dốc hơn ứng với nhiệt dung riêng nhỏ hơn (cùng khối lượng).</p>',
+     hinh:'@dtNung([20,60,100,2,8,12])',
+     hoi:{q:'Trên đồ thị, nhiệt lượng để chất nóng chảy gấp mấy lần nhiệt lượng để chất rắn nóng lên đến nhiệt độ nóng chảy?',o:['4 lần','2 lần','1,5 lần','3 lần'],d:3,g:'Nóng chảy 6 phút, nóng lên 2 phút: gấp 3 lần.'}},
+  ],
+  nhoNhanh:[['Đổi nhiệt độ','$mcΔT$'],['Nóng chảy','$λm$'],['Hoá hơi','$Lm$'],['Hiệu suất','$H = [Q_{có ích}|Pt]$'],['Định luật I','$ΔU = A + Q$'],['Hệ kín cách nhiệt','$Q$ toả = $Q$ thu']],
+  dang:[
+    {t:'Hiệu suất, công suất, thời gian đun',ids:['hs','cd','mt'],
+     nhan:'Cho công suất, thời gian, khối lượng nước, độ tăng nhiệt độ.',
+     cach:['Tính nhiệt lượng nước nhận $mcΔT$.','Tính năng lượng cung cấp $Pt$, thời gian bằng giây.','Chia hai số để ra hiệu suất, hoặc rút đại lượng cần tìm.'],
+     vd:{de:'Ấm 1 200 W đun 1 kg nước từ 25 °C đến 100 °C hết 350 s. Tính hiệu suất.',giai:['Có ích: 4 200 · 75 = 315 000 J.','Tiêu thụ: 1 200 · 350 = 420 000 J.','$H$ = 315 000 : 420 000 = 75%.']},
+     sai:'Lấy điện năng chia cho nhiệt lượng có ích, ra số lớn hơn 1.'},
+    {t:'Nhiều giai đoạn, cân bằng nhiệt có chuyển thể',ids:['ck','dh','d1','d2'],
+     nhan:'Có nước đá, có hơi nước, hoặc trộn các lượng nước.',
+     cach:['Vẽ trục nhiệt độ, ghi các mốc 0 °C, 100 °C.','Tính từng phần rồi cộng.','Hỏi khối lượng nước đá: đặt $m$ làm nhân tử chung ở vế thu nhiệt.'],
+     vd:{de:'Cần bao nhiêu nước đá 0 °C để làm 0,4 kg nước từ 30 °C xuống 10 °C?',giai:['Nước toả: 0,4 · 4 200 · 20 = 33 600 J.','Mỗi kilôgam nước đá thu: 334 000 + 4 200 · 10 = 376 000 J.','$m$ = 33 600 : 376 000 ≈ 0,089 kg.']},
+     sai:'Chỉ chia cho nhiệt nóng chảy riêng, quên phần nước tan nóng lên.'},
+    {t:'Nội năng qua nhiều quá trình, lí thuyết, đồ thị',ids:['th','xl','dtc'],
+     nhan:'Khí trải qua hai quá trình liên tiếp; hỏi phát biểu đúng sai; đọc đồ thị.',
+     cach:['Tính $ΔU$ từng quá trình rồi cộng.','Thể tích không đổi thì công bằng 0.','Khi chuyển thể: nhiệt độ không đổi nhưng nội năng vẫn thay đổi.'],
+     vd:{de:'Khí nhận công 300 J, toả nhiệt 100 J, sau đó nhận thêm nhiệt 50 J ở thể tích không đổi. Tính độ biến thiên nội năng.',giai:['Quá trình đầu: 300 − 100 = 200 J.','Quá trình sau: 50 J.','Tổng: tăng 250 J.']},
+     sai:'Cho rằng nhiệt độ không đổi thì nội năng không đổi, kể cả khi chất đang nóng chảy.'},
+  ],
+  giai:{
+    hs:'Hiệu suất bằng nhiệt lượng có ích chia cho điện năng tiêu thụ.',dh:'Nước trà toả nhiệt; nước đá thu nhiệt để tan rồi nóng lên.',cd:'Công suất bằng nhiệt lượng chia cho thời gian.',mt:'Tính công suất có ích trước, rồi tính thời gian và đổi ra giờ.',ck:'Bốn giai đoạn: nước đá nóng lên, tan, nước nóng lên, hoá hơi.',xl:'Tính từng quá trình rồi cộng.',dtc:['Thời gian càng dài thì nhiệt lượng nhận được càng lớn.','**','=>'],
+  },
+},12);

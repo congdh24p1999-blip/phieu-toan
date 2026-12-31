@@ -13,7 +13,7 @@ const TU_V10=[['chuan','Trắc nghiệm + tự luận','Khung đề có trắc n
 /* lớp đã có đủ trang bài học (../hoc/toan-<lớp>/, dựng bằng tools/ghep-hoc.js): chương cuối của học kì I */
 const TU_HOC={6:5,7:5,8:5,9:5,10:5,11:5,12:3};
 /* môn khác đã có trang học từng bài: [tên môn, thư mục] */
-const TU_HOC_MON={10:[['Vật lí 10','hoc/ly-10/']],11:[['Vật lí 11','hoc/ly-11/']]};
+const TU_HOC_MON={10:[['Vật lí 10','hoc/ly-10/']],11:[['Vật lí 11','hoc/ly-11/']],12:[['Vật lí 12','hoc/ly-12/']]};
 let TU={};
 function tuLoad(){let o={};try{o=JSON.parse(localStorage.getItem(TU_KEY)||'{}')||{}}catch(e){}
   TU=Object.assign({g:9,what:'bai',les:{},n:10,d:'chuan',mode:'luyen',tl:'tln',k:'gk1',s:'chuan'},o);
@@ -93,7 +93,7 @@ function tuRender(){
       <p class="qzsmall muted">Mỗi lần bấm Bắt đầu là một bộ câu hỏi mới. Bài làm và lịch sử chỉ lưu trên máy này.</p>
       ${g===9||g===12?`<p class="qzsmall">Muốn có thêm phiếu in ra giấy, có lời giải chi tiết? Xem <a href="ban-phieu.html#toan-${g}">phiếu ôn thi ${g===9?'vào lớp 10':'tốt nghiệp THPT'} có lời giải</a>.</p>`:''}`;
   const ngay=`<p class="qznote goiy">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>`;
-  const onTN=g===12?`<p class="qznote goiy">Ôn thi tốt nghiệp THPT: <a href="on-thi-tot-nghiep.html"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`:'';
+  const onTN=g===12?`<p class="qznote goiy">Ôn thi tốt nghiệp THPT: <a href="on-thi-tot-nghiep.html"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại. Môn Vật lí: <a href="on-thi-tot-nghiep-vat-li.html">trang ôn thi Vật lí</a>.</p>`:'';
   const monKhac=(TU_HOC_MON[g]||[]).map(([t,h])=>`<p class="qznote goiy">Học môn khác: <a href="${h}"><b>${t} theo từng bài</b></a>, có mô phỏng và câu tự luyện chấm ngay.</p>`).join('');
   root.innerHTML=`<div class="qzwrap tuwrap">
     ${tuBar()}

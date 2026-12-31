@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 12, Bài 13. Bài tập về khí lí tưởng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(13,{
+  moTa:'Tổng hợp chương Khí lí tưởng: chọn định luật, chu trình, bình khí nén bơm bóng, khí thoát ra, ống có cột thuỷ ngân.',
+  mucTieu:['Chọn đúng định luật cho từng quá trình.','Xử lí được bài có lượng khí thay đổi.','Đọc và phân tích được chu trình trên đồ thị.'],
+  lyThuyet:[
+    {t:'Chọn công thức',
+     h:'<table class="nho"><tr><th scope="row">$T$ không đổi</th><td>$p_1V_1 = p_2V_2$</td></tr><tr><th scope="row">$p$ không đổi</th><td>$[V_1|T_1] = [V_2|T_2]$</td></tr><tr><th scope="row">$V$ không đổi</th><td>$[p_1|T_1] = [p_2|T_2]$</td></tr><tr><th scope="row">Cả ba đều đổi</th><td>$[p_1V_1|T_1] = [p_2V_2|T_2]$</td></tr><tr><th scope="row">Lượng khí đổi, hoặc hỏi khối lượng</th><td>$pV = nRT$</td></tr></table>',
+     hoi:{q:'Một phần khí thoát khỏi bình. Công thức dùng được là',o:['định luật Boyle','định luật Charles','pV = nRT cho từng lúc','pV/T không đổi'],d:2,g:'Lượng khí thay đổi nên phải viết riêng cho trước và sau.'}},
+    {t:'Lượng khí thay đổi',
+     h:'<ul><li><b>Khí thoát ra, bình cứng:</b> $[p_2|p_1] = [n_2|n_1]*[T_2|T_1]$. Thoát 40% thì $n_2$ = 0,6$n_1$.</li><li><b>Bình khí nén bơm bóng:</b> khi ngừng, bình vẫn <b>còn khí</b> ở áp suất bằng áp suất bóng: $pV = p′(V + NV_b)$.</li></ul>',
+     saiHay:'Cho rằng bơm hết sạch khí trong bình.',
+     hoi:{q:'Bình cứng, nhiệt độ không đổi, thoát ra 1/4 lượng khí. Áp suất còn',o:['3/4 lúc đầu','1/4 lúc đầu','4/3 lúc đầu','không đổi'],d:0,g:'Số mol còn 3/4 nên áp suất còn 3/4.'}},
+    {t:'Khí bị giam bởi cột thuỷ ngân',
+     h:'<p>Ống một đầu kín, cột thuỷ ngân dài $h$, áp suất khí quyển $p_0$ (đơn vị cmHg):</p><ul><li>Miệng ống ở trên: $p = p_0 + h$.</li><li>Nằm ngang: $p = p_0$.</li><li>Miệng ống ở dưới: $p = p_0 - h$.</li></ul><p>Tiết diện đều nên thay thể tích bằng chiều dài cột khí.</p>',
+     hoi:{q:'p₀ = 76 cmHg, cột thuỷ ngân 4 cm, miệng ống ở trên. Áp suất khí trong ống là',o:['72 cmHg','76 cmHg','19 cmHg','80 cmHg'],d:3,g:'Khí đỡ cả khí quyển và cột thuỷ ngân: 76 + 4 = 80 cmHg.'}},
+    {t:'Chu trình trên đồ thị p – V',
+     h:'<p>Xét từng đoạn: nằm ngang là đẳng áp, thẳng đứng là đẳng tích, hypebol là đẳng nhiệt.</p><p>Nhiệt độ lớn hơn ở điểm có <b>tích</b> $pV$ lớn hơn. Khí nở ra (sang phải) thì thực hiện công, co lại thì nhận công.</p>',
+     hinh:"@dtQT({xm:6.5,ym:3.4,giong:true,nx:'V (lít)',ny:'p (atm)',L:[{p:[[2,3],[6,3]],mui:1},{p:[[6,3],[6,1]],mui:1},{f:v=>6/v,a:6,b:2,mui:1}],diem:[[2,3,'1',-6,-8],[6,3,'2',7,-4],[6,1,'3',7,-2]],tx:[[2,'2'],[6,'6']],ty:[[1,'1'],[3,'3']]})",
+     hoi:{q:'Trên hình, trạng thái có nhiệt độ cao nhất là',o:['trạng thái 1','trạng thái 2','trạng thái 3','ba trạng thái như nhau'],d:1,g:'Tích pV lần lượt là 6; 18; 6, lớn nhất ở trạng thái 2.'}},
+  ],
+  nhoNhanh:[['Lượng khí không đổi','$[pV|T]$ = hằng số'],['Lượng khí đổi','$pV = nRT$ cho từng lúc'],['Bơm bóng từ bình','$pV = p′(V + NV_b)$'],['Miệng ống ở trên','$p = p_0 + h$'],['Miệng ống ở dưới','$p = p_0 - h$'],['Nhiệt độ cao','Tích $pV$ lớn']],
+  dang:[
+    {t:'Lượng khí thay đổi, khối lượng khí',ids:['thoat','btt','bongb','d2'],
+     nhan:'Khí thoát ra, bơm bóng từ bình khí nén, hỏi khối lượng khí.',
+     cach:['Khí thoát: viết $pV = nRT$ trước và sau, chia hai vế.','Bơm bóng: gộp bình và mọi quả bóng ở lúc cuối.','Khối lượng: $m = [pVM|RT]$, đơn vị SI.'],
+     vd:{de:'Bình 20 lít, 61 atm bơm bóng 3 lít ở 1 atm, nhiệt độ không đổi. Bơm được nhiều nhất mấy quả?',giai:['61 · 20 = 1 · (20 + 3$N$).','3$N$ = 1 200, $N$ = 400 quả.']},
+     sai:'Lấy 61 · 20 : 3 vì quên phần khí còn lại trong bình.'},
+    {t:'Nhiều quá trình, bóng thám không, ống thuỷ ngân',ids:['hai','ong','cao'],
+     nhan:'Khí qua hai quá trình liên tiếp, hoặc chuyển từ nơi này sang nơi khác.',
+     cach:['Ghi $p$, $V$, $T$ của từng trạng thái.','Có thể đi thẳng từ trạng thái đầu tới trạng thái cuối bằng $[pV|T]$ = hằng số.'],
+     vd:{de:'Khí 1 atm, 2 lít, 300 K được đun đẳng tích đến 2 atm rồi giãn đẳng áp đến 5 lít. Tính nhiệt độ cuối.',giai:['$T$ = 300 · (2 · 5) : (1 · 2) = 1 500 K.']},
+     sai:'Dùng chiều dài cột thuỷ ngân làm chiều dài cột khí.'},
+    {t:'Đồ thị, chu trình',ids:['ds','ct','ssT','d1'],
+     nhan:'Cho đường khép kín hoặc hai điểm trong hệ $p$ – $V$, $p$ – $T$, $V$ – $T$.',
+     cach:['Gọi tên từng quá trình.','Tính tích $pV$ ở mỗi điểm để so nhiệt độ.'],
+     vd:{de:'A(1 lít; 4 atm), B(4 lít; 3 atm). Tính $[T_B|T_A]$.',giai:['$pV$ ở A: 4; ở B: 12.','Tỉ số nhiệt độ: 12 : 4 = 3.']},
+     sai:'So nhiệt độ chỉ bằng áp suất, không nhìn thể tích.'},
+  ],
+  giai:{
+    thoat:'Thể tích bình không đổi, lượng khí giảm. Đổi nhiệt độ ra kelvin.',btt:'Dùng phương trình Clapeyron với đơn vị SI.',bongb:'Khi ngừng bơm, trong bình vẫn còn khí.',hai:'Tính lần lượt từng quá trình.',ong:'Tìm áp suất khí ở hai tư thế rồi dùng định luật Boyle.',cao:'Đổi nhiệt độ ra kelvin rồi dùng phương trình trạng thái.',ssT:'Tính tích pV ở mỗi trạng thái.',ct:['*','=>'],
+  },
+},12);

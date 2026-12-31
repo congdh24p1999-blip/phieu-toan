@@ -1,0 +1,42 @@
+/* Bài học: Vật lí 12, Bài 25. Bài tập về vật lí hạt nhân */
+const {bai,hn}=require('./ki-hieu-ly.js');
+module.exports=bai(25,{
+  moTa:'Tổng hợp chương Vật lí hạt nhân: tỉ số hạt con và hạt mẹ, chuỗi phóng xạ, khối lượng hạt con, năng lượng phản ứng, độ bền vững.',
+  mucTieu:['Lập được tỉ số hạt nhân con và mẹ theo thời gian.','Đếm được số lần phóng xạ α, β⁻ trong chuỗi.','Tính được khối lượng chất tạo thành.','Tính được năng lượng toả ra từ năng lượng liên kết.'],
+  lyThuyet:[
+    {t:'Tỉ số hạt nhân con và hạt nhân mẹ',
+     h:'<p>Mỗi hạt nhân mẹ phân rã tạo một hạt nhân con. Ban đầu chỉ có hạt nhân mẹ thì sau thời gian $t$:</p><p style="text-align:center;font-size:1.1em">$[N_{con}|N_{mẹ}] = 2^(t/T) - 1$</p><table class="nho"><tr><th scope="row">$t = T$</th><td>1</td></tr><tr><th scope="row">$t = 2T$</th><td>3</td></tr><tr><th scope="row">$t = 3T$</th><td>7</td></tr></table>',
+     saiHay:'Tỉ số bằng 3 mà kết luận $t = 3T$. Đúng là $2^(t/T)$ = 4 nên $t = 2T$.',
+     hoi:{q:'Tỉ số số hạt nhân con và mẹ là 15. Thời gian đã qua là',o:['15T','4T','3T','16T'],d:1,g:'2 mũ (t/T) = 16 nên t = 4T.'}},
+    {t:'Khối lượng hạt nhân con',
+     h:'<p>Số hạt con bằng số hạt mẹ đã phân rã, nhưng khối lượng mỗi hạt khác nhau:</p><p style="text-align:center;font-size:1.1em">$m_{con} = Δm_{mẹ}*[A_{con}|A_{mẹ}]$</p><p>$Δm_{mẹ} = m_0(1 - 2^(-t/T))$ là khối lượng chất mẹ đã phân rã. Trong phóng xạ β, số khối không đổi nên hai khối lượng bằng nhau.</p>',
+     hoi:{q:'21 g polonium-210 phân rã hết thành chì-206. Khối lượng chì là',o:['21 g','4 g','0,4 g','20,6 g'],d:3,g:'21 · 206 : 210 = 20,6 g.'}},
+    {t:'Chuỗi phóng xạ',
+     h:'<p>Gọi $x$ là số lần phóng xạ α, $y$ là số lần phóng xạ β⁻:</p><ol><li>Số khối chỉ giảm do α: $x = [A_{đầu} - A_{cuối}|4]$.</li><li>Điện tích: $Z_{đầu} = Z_{cuối} + 2x - y$.</li></ol>',
+     hoi:{q:'Từ A = 232, Z = 90 đến A = 228, Z = 90 có số lần α và β⁻ là',o:['1 và 0','2 và 1','1 và 2','4 và 2'],d:2,g:'x = 4 : 4 = 1; 90 = 90 + 2 − y nên y = 2.'}},
+    {t:'Năng lượng phản ứng tính từ năng lượng liên kết',
+     h:'<p style="text-align:center;font-size:1.1em">$Q = E_{lk sau} - E_{lk trước}$</p><p>Proton và neutron riêng lẻ có năng lượng liên kết bằng 0. Nếu đề cho năng lượng liên kết <b>riêng</b> thì nhân với số khối trước.</p><p>So với cách dùng khối lượng: khối lượng lấy <b>trước trừ sau</b>, năng lượng liên kết lấy <b>sau trừ trước</b>.</p>',
+     hoi:{q:'Tổng năng lượng liên kết trước phản ứng 10 MeV, sau phản ứng 27 MeV. Phản ứng',o:['toả 17 MeV','thu 17 MeV','toả 37 MeV','thu 37 MeV'],d:0,g:'27 − 10 = 17 MeV, dương nên toả năng lượng.'}},
+  ],
+  nhoNhanh:[['Con : mẹ','$2^(t/T) - 1$'],['Khối lượng con','$Δm_{mẹ}*[A_{con}|A_{mẹ}]$'],['Số lần α','$ΔA$ chia 4'],['Năng lượng','$E_{lk sau} - E_{lk trước}$'],['Thời gian','$t = T*log_2[N_0|N]$'],['Độ bền','Năng lượng liên kết riêng']],
+  dang:[
+    {t:'Thời gian, tỉ số, khối lượng tạo thành',ids:['tis','tH','mPb','d1'],
+     nhan:'Cho tỉ số hạt con và hạt mẹ, phần trăm còn lại, hoặc hỏi khối lượng chất con.',
+     cach:['Đổi dữ kiện thành phần còn lại $2^(-t/T)$.','Số không đẹp thì dùng lôgarit: $t = T*log_2[N_0|N]$.','Khối lượng con: nhân tỉ số số khối.'],
+     vd:{de:'Chất có $T$ = 10 ngày còn 20% so với ban đầu. Đã qua bao lâu?',giai:['$2^(t/T)$ = 5.','$t$ = 10 · log₂5 ≈ 23,2 ngày.']},
+     sai:'Lấy khối lượng con bằng khối lượng mẹ đã phân rã trong phóng xạ α.'},
+    {t:'Chuỗi phóng xạ',ids:['anp','beta'],
+     nhan:'Một hạt nhân qua nhiều lần α, β⁻ thành hạt nhân khác.',
+     cach:['Dùng số khối tìm số lần α trước.','Thay vào bảo toàn điện tích tìm số lần β⁻.'],
+     vd:{de:''+hn(238,92,'U')+' thành '+hn(206,82,'Pb')+' sau chuỗi α, β⁻. Tìm số lần mỗi loại.',giai:['$x$ = (238 − 206) : 4 = 8.','92 = 82 + 16 − $y$ nên $y$ = 6.']},
+     sai:'Tính số lần β⁻ từ số khối. Phóng xạ β⁻ không đổi số khối.'},
+    {t:'Năng lượng phản ứng, độ bền, lí thuyết',ids:['tt','Qlk','nhiet','so2','d2'],
+     nhan:'Cho năng lượng liên kết hoặc khối lượng; hỏi năng lượng khi tạo thành một lượng chất.',
+     cach:['Năng lượng liên kết: sau trừ trước.','Lượng chất: tính số hạt nhân rồi nhân năng lượng mỗi phản ứng, đổi MeV ra J.','So độ bền: chia cho số khối.'],
+     vd:{de:'X: 160 MeV, $A$ = 20. Y: 170 MeV, $A$ = 22. Hạt nhân nào bền hơn?',giai:['X: 8 MeV/nucleon. Y: khoảng 7,7 MeV/nucleon.','X bền hơn.']},
+     sai:'So năng lượng liên kết mà không chia cho số khối.'},
+  ],
+  giai:{
+    tis:'Biểu diễn tỉ số hạt con và hạt mẹ theo thời gian.',anp:'Chỉ phóng xạ α làm số khối thay đổi.',beta:'Tìm số lần phóng xạ α trước, rồi dùng bảo toàn điện tích.',Qlk:'Lấy tổng năng lượng liên kết sau trừ trước, proton hay neutron riêng lẻ có năng lượng liên kết bằng 0.',nhiet:'Mỗi phản ứng tạo một hạt nhân helium.',mPb:'Tính khối lượng polonium đã phân rã, rồi nhân tỉ số số khối.',tH:'Viết phần còn lại theo định luật phóng xạ rồi lấy lôgarit.',so2:['Tính năng lượng liên kết riêng của mỗi hạt nhân.','*','=>'],
+  },
+},12);

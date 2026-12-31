@@ -2,6 +2,7 @@
    kho(mon): {T, RNG, fmtAns, LESSON_TITLES, WS_CH_NAMES, dsBai(lop), tenCh(lop, c), hk1(lop), hinh(mã vẽ)} của môn; mỗi môn chạy trong một ngữ cảnh riêng.
    chuan(B): viết đủ những chỗ file bài môn khác Toán được viết tắt:
      - mã dạng ngắn: 'v' ở Vật lí 10, Bài 9 là l10-9-v và câu trả lời ngắn cùng số liệu l10-9-vt; 'dn' là cả ba câu lí thuyết l10-9-dnd, dns, dnds
+     - 'c!' là chỉ câu cơ bản l12-4-c, không kèm câu lí thuyết cùng mã l12-4-cd, cs, cds
      - giai: {v: 'gợi ý'} là gợi ý rồi tới lời giải sẵn có, tách mỗi phép tính một bước; dùng cho cả hai mã
    lopKho(mon, lop): mã nguồn ngân hàng rút gọn của một lớp (chỉ dạng của lớp đó và các hàm nó cần), để điện thoại không phải tải cả môn. */
 const fs=require('fs'),path=require('path'),vm=require('vm');
@@ -9,10 +10,11 @@ const SRC=path.join(__dirname,'../src'),rd=f=>fs.readFileSync(path.join(SRC,f),'
 const goi=t=>{for(const p of [t,'/opt/npm-tools/node_modules/'+t])try{return require(p)}catch(e){}try{return require(require('child_process').execSync('npm root -g').toString().trim()+'/'+t)}catch(e){return null}};
 /* chương đúng như SGK (ngân hàng chia nhỏ chương để đề phủ đều bài): [số chương, tên, bài đầu, bài cuối]; hk1: số nhóm đầu thuộc học kì I */
 const CHUONG={'ly-10':{hk1:3,ds:[['I','Mở đầu',1,3],['II','Động học',4,12],['III','Động lực học (Bài 13 – 20)',13,20],['III','Động lực học (Bài 21 – 22)',21,22],['IV','Năng lượng, công, công suất',23,27],['V','Động lượng',28,30],['VI','Chuyển động tròn đều',31,32],['VII','Biến dạng của vật rắn. Áp suất chất lỏng',33,34]]},
-  'ly-11':{hk1:2,ds:[['I','Dao động',1,7],['II','Sóng',8,15],['III','Điện trường',16,21],['IV','Dòng điện. Mạch điện',22,26]]}};
+  'ly-11':{hk1:2,ds:[['I','Dao động',1,7],['II','Sóng',8,15],['III','Điện trường',16,21],['IV','Dòng điện. Mạch điện',22,26]]},
+  'ly-12':{hk1:2,ds:[['I','Vật lí nhiệt',1,7],['II','Khí lí tưởng',8,13],['III','Từ trường',14,20],['IV','Vật lí hạt nhân',21,25]]}};
 const MON={
   toan:{ten:'Toán',xuong:'Xưởng đề Toán',core:'core.js',lop:[6,7,8,9,10,11,12],hk1:{6:5,7:5,8:5,9:5,10:5,11:5,12:3}},
-  ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10,11],trang:'vat-li.html',ma:'l'},
+  ly:{ten:'Vật lí',xuong:'Xưởng đề Vật lí',core:'core-ly.js',lop:[10,11,12],trang:'vat-li.html',ma:'l'},
 };
 const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X'],DA={};
 function kho(mon){
@@ -32,7 +34,7 @@ function chuan(B){
   if(B.mon==='toan'||B.daChuan)return B;
   const {T,ma}=kho(B.mon),P=`${ma}${B.lop}-${B.bai}-`,co=id=>LOAI.some(k=>T[k][id]);
   /* câu lí thuyết (đuôi d, s, ds) và câu cơ bản (kèm đuôi t) có thể trùng mã ngắn, như 'dl' ở Bài 16: lấy cả hai; gợi ý giải chỉ gắn vào câu cơ bản */
-  const mo=(s,g)=>{const id=/^[a-z]\d+-/.test(s)?s:P+s,lt=co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[],bt=co(id)||!lt.length?[id,...(T.nlc[id]&&T.tln[id+'t']?[id+'t']:[])]:[];return g&&bt.length?bt:[...lt,...bt]};
+  const mo=(s0,g)=>{const s=s0.replace('!',''),id=/^[a-z]\d+-/.test(s)?s:P+s,lt=co(id+'d')&&co(id+'ds')?[id+'d',id+'s',id+'ds']:[],bt=co(id)||!lt.length?[id,...(T.nlc[id]&&T.tln[id+'t']&&!T.nlc[id+'t']?[id+'t']:[])]:[];return (g||s!==s0)&&bt.length?bt:[...lt,...bt]};
   B.dang.forEach(d=>{d.ids=d.ids.flatMap(s=>mo(s))});
   const G={};for(const s in B.giai||{}){const g=B.giai[s],v=typeof g==='string'?[g,'**']:g;for(const id of mo(s,1))G[id]=v}
   B.giai=G;B.tuLuyen=B.tuLuyen||{so:8,nlc:4,ds:1,tln:3};B.daChuan=true;

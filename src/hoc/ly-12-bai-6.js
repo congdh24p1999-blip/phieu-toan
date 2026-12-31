@@ -1,0 +1,43 @@
+/* Bài học: Vật lí 12, Bài 6. Nhiệt hoá hơi riêng */
+const {bai}=require('./ki-hieu-ly.js');
+module.exports=bai(6,{
+  moTa:'Nhiệt hoá hơi riêng, công thức Q = Lm, bài toán đun sôi rồi hoá hơi, hơi nước ngưng tụ, thí nghiệm đo.',
+  mucTieu:['Hiểu ý nghĩa của nhiệt hoá hơi riêng.','Dùng được $Q = Lm$.','Tính được nhiệt lượng đun nước từ nhiệt độ thường đến khi hoá hơi.','Biết cách đo nhiệt hoá hơi riêng của nước.'],
+  lyThuyet:[
+    {t:'Nhiệt hoá hơi riêng',
+     h:'<p><b>Nhiệt hoá hơi riêng</b> $L$ của một chất lỏng là nhiệt lượng cần để 1 kg chất lỏng đó hoá hơi hoàn toàn <b>ở nhiệt độ sôi</b>, đơn vị J/kg.</p><p style="text-align:center;font-size:1.1em">$Q = Lm$</p><p>Nước ở 100 °C: $L$ ≈ 2,26 · 10⁶ J/kg, lớn gấp gần 7 lần nhiệt nóng chảy riêng của nước đá.</p>',
+     hoi:{q:'Nhiệt lượng để 100 g nước ở 100 °C hoá hơi hết là',o:['226 kJ','22,6 kJ','2 260 kJ','42 kJ'],d:0,g:'2,26 · 10⁶ · 0,1 = 2,26 · 10⁵ J = 226 kJ.'}},
+    {t:'Khi sôi, khi ngưng tụ',
+     h:'<ul><li>Trong lúc sôi ở áp suất không đổi, nhiệt độ <b>không đổi</b> dù vẫn đun.</li><li>1 kg hơi ngưng tụ toả ra đúng nhiệt lượng $L$. Vì vậy bỏng hơi nước 100 °C nặng hơn bỏng nước sôi.</li><li>Máy lạnh: chất làm lạnh hoá hơi ở dàn trong nhà (thu nhiệt), ngưng tụ ở dàn ngoài trời (toả nhiệt).</li></ul>',
+     saiHay:'Vặn bếp to hơn khi nước đã sôi để nước nóng hơn. Nước chỉ cạn nhanh hơn.',
+     hoi:{q:'Khi nước đang sôi mà tăng công suất bếp thì',o:['nhiệt độ nước tăng','nhiệt độ nước giảm','nước hoá hơi nhanh hơn','nước ngừng hoá hơi'],d:2,g:'Nhiệt độ sôi không đổi, nhiệt nhận thêm làm hoá hơi nhanh hơn.'}},
+    {t:'Đun từ nhiệt độ thường rồi hoá hơi',
+     h:'<ol><li>Đun đến 100 °C: $mc(100 - t_0)$, tính cho <b>toàn bộ</b> nước.</li><li>Hoá hơi: $Lm′$, chỉ tính cho <b>phần nước hoá hơi</b> $m′$.</li></ol><p>Hơi nước dẫn vào nước lạnh: hơi toả nhiệt khi ngưng tụ, rồi phần nước do hơi tạo thành tiếp tục nguội đi.</p>',
+     saiHay:'Nhân $L$ với toàn bộ khối lượng nước trong khi chỉ một phần hoá hơi.',
+     hoi:{q:'Đun 2 kg nước đến sôi rồi đun tiếp cho 0,5 kg hoá hơi. Phần nhiệt hoá hơi là',o:['4 520 kJ','3 390 kJ','565 kJ','1 130 kJ'],d:3,g:'Chỉ 0,5 kg hoá hơi: 2 260 · 0,5 = 1 130 kJ.'}},
+    {t:'Đo nhiệt hoá hơi riêng của nước',
+     h:'<p>Đặt ấm điện trên cân, chờ nước <b>sôi ổn định</b> rồi mới đo. Trong thời gian $t$ khối lượng giảm $Δm$:</p><p style="text-align:center;font-size:1.1em">$L = [Pt|Δm]$</p><p>Một phần nhiệt thoát ra môi trường nên giá trị đo được thường <b>lớn hơn</b> giá trị thật.</p>',
+     hoi:{q:'Ấm 1 200 W đang sôi, sau 100 s khối lượng giảm 50 g. L đo được là',o:['6 · 10⁴ J/kg','2,4 · 10⁶ J/kg','2,26 · 10⁶ J/kg','2,4 · 10³ J/kg'],d:1,g:'1 200 · 100 : 0,05 = 2,4 · 10⁶ J/kg.'}},
+  ],
+  nhoNhanh:[['Hoá hơi ở nhiệt độ sôi','$Q = Lm$'],['Nước','$L$ ≈ 2,26 · 10⁶ J/kg'],['Đang sôi','Nhiệt độ không đổi'],['Ngưng tụ','Toả nhiệt $Lm$'],['Đun rồi hoá hơi','$mcΔT + Lm′$'],['Đo bằng ấm và cân','$L = [Pt|Δm]$']],
+  dang:[
+    {t:'Ý nghĩa, ứng dụng, thí nghiệm',ids:['l','ct','bong','yn','lanh','tnd','ssl'],
+     nhan:'Hỏi khái niệm, giải thích hiện tượng, cách làm thí nghiệm.',
+     cach:['Đủ ba ý: 1 kg, hoá hơi hoàn toàn, ở nhiệt độ sôi.','Hoá hơi thu nhiệt, ngưng tụ toả nhiệt.'],
+     vd:{de:'Vì sao khi đo nhiệt hoá hơi riêng phải chờ nước sôi ổn định?',giai:['Lúc chưa sôi, nhiệt lượng còn dùng để làm nước nóng lên.','Khi sôi ổn định, nhiệt lượng cung cấp dùng để hoá hơi nước nên $Pt = LΔm$.']},
+     sai:'Cho rằng nhiệt hoá hơi riêng phụ thuộc khối lượng chất lỏng.'},
+    {t:'Chất lỏng đang ở nhiệt độ sôi',ids:['Q','m','tnL','tg','bay'],
+     nhan:'Đề nói "ở nhiệt độ sôi", "đang sôi", hoặc cho công suất và khối lượng giảm.',
+     cach:['Đổi gam ra kilôgam.','Dùng $Q = Lm$ hoặc $Pt = Lm$.'],
+     vd:{de:'Ấm 1 130 W đang sôi. Bao lâu thì 100 g nước hoá hơi, không hao phí?',giai:['$Q$ = 2,26 · 10⁶ · 0,1 = 226 000 J.','$t$ = 226 000 : 1 130 = 200 s.']},
+     sai:'Quên đổi gam ra kilôgam, kết quả lớn gấp 1 000 lần.'},
+    {t:'Đun nóng rồi hoá hơi, hơi nước ngưng tụ',ids:['ca','ph','d1'],
+     nhan:'Nước ở nhiệt độ thường được đun thành hơi, hoặc dẫn hơi nước vào nước.',
+     cach:['Tách thành: làm nóng đến 100 °C, rồi hoá hơi phần đề yêu cầu.','Hơi vào nước: $Lm_1 + m_1c(100 - t) = m_2c(t - t_2)$.'],
+     vd:{de:'Đun 1 kg nước từ 20 °C đến khi hoá hơi hết. Tính nhiệt lượng cần.',giai:['Đun nóng: 1 · 4 200 · 80 = 336 kJ.','Hoá hơi: 2 260 kJ.','Tổng: 2 596 kJ.']},
+     sai:'Quên phần nước do hơi ngưng tụ còn toả nhiệt khi nguội từ 100 °C.'},
+  ],
+  giai:{
+    Q:'Chất lỏng đã ở nhiệt độ sôi. Đổi gam ra kilôgam.',m:'Rút khối lượng từ công thức nhiệt hoá hơi, đổi ra gam.',tnL:'Nhiệt lượng ấm cung cấp dùng để hoá hơi phần nước bị giảm.',ca:'Chia hai giai đoạn: đun đến 100 °C, rồi hoá hơi.',tg:'Nhiệt lượng cần để hoá hơi bằng công suất nhân thời gian.',ph:'Hơi nước ngưng tụ rồi nguội đi; nước trong bình thu nhiệt.',bay:['Tính riêng hai nhiệt lượng rồi lấy tỉ số.','**','=>'],
+  },
+},12);
