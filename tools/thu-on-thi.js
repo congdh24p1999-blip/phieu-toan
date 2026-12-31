@@ -1,4 +1,4 @@
-/* Thử trang Ôn thi tốt nghiệp môn Toán (on-thi-tot-nghiep.html) và Vật lí (on-thi-tot-nghiep-vat-li.html) bằng trình duyệt: node tools/thu-on-thi.js   (sau src/build.sh)
+/* Thử trang Ôn thi tốt nghiệp môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html) và Hoá học (on-thi-tot-nghiep-hoa-hoc.html) bằng trình duyệt: node tools/thu-on-thi.js   (sau src/build.sh)
    Số câu mỗi chủ đề khớp khung đề; làm đề thử, nộp, điểm từng chủ đề cộng đúng bằng điểm bài; quay lại trang thì gợi ý đúng chủ đề
    mất nhiều điểm nhất; làm lại đề cũ không đổi kết quả. Ảnh ở src/out/on-thi/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs'),http=require('http');
@@ -13,7 +13,9 @@ const may=http.createServer((q,r)=>{
 /* sai: hai chủ đề làm sai ở đề đầu; goiY: gợi ý phải ra; sai2: chủ đề làm sai thêm ở đề thứ hai (cùng sai[0]) */
 const MON=[
   {ma:'toan',TRANG:'on-thi-tot-nghiep.html',ls:'',so:22,phut:90,ptln:.5,sai:[102,108],sai2:104,dau:'0,2',goiY:'#cd-102 mất 2 điểm,#cd-108 mất 0,25 điểm',kq:{102:'0/2',103:'1,75/1,75'},bai:'hoc/toan-12/bai-11.html',hoc:'toan-12-11',lam:'?'},
-  {ma:'ly',TRANG:'on-thi-tot-nghiep-vat-li.html',ls:'-ly',so:28,phut:50,ptln:.25,sai:[102,105],sai2:101,dau:'0,2.75',goiY:'#cd-102 mất 2,75 điểm,#cd-105 mất 0,25 điểm',kq:{102:'0/2,75',101:'2,25/2,25'},bai:'hoc/ly-12/bai-8.html',hoc:'ly-12-8',lam:'vat-li.html?'}];
+  {ma:'ly',TRANG:'on-thi-tot-nghiep-vat-li.html',ls:'-ly',so:28,phut:50,ptln:.25,sai:[102,105],sai2:101,dau:'0,2.75',goiY:'#cd-102 mất 2,75 điểm,#cd-105 mất 0,25 điểm',kq:{102:'0/2,75',101:'2,25/2,25'},bai:'hoc/ly-12/bai-8.html',hoc:'ly-12-8',lam:'vat-li.html?'},
+  /* Hoá học: số điểm của chủ đề thay đổi theo đề nên không ghi sẵn dau, goiY, kq; tính từ chính đề đang làm */
+  {ma:'hoa',TRANG:'on-thi-tot-nghiep-hoa-hoc.html',ls:'-hoa',so:28,phut:50,ptln:.25,sai:[101,108],sai2:104,bai:'hoc/hoa-12/bai-1.html',hoc:'hoa-12-1',lam:'hoa-hoc.html?'}];
 async function thu(br,U,M,ten,o){
   const TRANG=M.TRANG,[S1,S2]=M.sai;ten=M.ma+'-'+ten;
   const c=await br.newContext(o),p=await c.newPage(),loi=[];p.on('pageerror',e=>/ViewTransition/.test(e.message)||loi.push(e.message));p.setDefaultTimeout(15000);
@@ -25,7 +27,7 @@ async function thu(br,U,M,ten,o){
   /* làm đề đang mở: sai hết các câu của chủ đề trong `sai`, đúng các câu còn lại, rồi nộp */
   const lam=async sai=>{await vao();return p.evaluate(sai=>{
     QZ.m.items.forEach((it,i)=>{const s=sai.includes(it.q.ch);QZ.s.ans[i]=it.kind==='nlc'?(s?(it.q.ans+1)%4:it.q.ans):it.kind==='ds'?it.q.items.map(x=>s?!x.truth:x.truth):s?'':fmtAns(it.q.ans)});
-    qzSave();qzSubmit(true);return{sc:qzScore().sc10,ma:QZ.m.info.code}},sai)};
+    qzSave();qzSubmit(true);const tong={};QZ.m.items.forEach(it=>tong[it.q.ch]=(tong[it.q.ch]||0)+it.pts);return{sc:qzScore().sc10,ma:QZ.m.info.code,tong}},sai)};
   const kq=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)||'[]'),'xdt-tn'+M.ls);
 
   /* lần đầu vào trang */
@@ -40,20 +42,23 @@ async function thu(br,U,M,ten,o){
   /* đề thử mức Nâng cao, làm sai hết chủ đề 102 và 108 */
   await mo();await p.click('.muc label:has(input[value=nang_cao])');await p.click('#lamDe');await p.waitForSelector('#qzGo');
   const Q=new URL(p.url()).searchParams;dung(Q.get('d')==='nang_cao'&&Q.get('k')==='tn'&&Q.get('t')===String(M.phut),'đường dẫn đề thử sai: '+p.url());
-  const bp=await p.evaluate(()=>{const b=BLUEPRINT['12tn'],o={};for(const c of b.chapters){const n=k=>b[k].filter(x=>x===c).length,m=b.tln.filter(x=>Array.isArray(x)&&x.includes(c)).length;o[c]=[n('nlc'),n('ds'),n('tln'),m]}return o});
+  const bp=await p.evaluate(()=>{const b=BLUEPRINT['12tn'],o={};for(const c of b.chapters){const n=k=>b[k].filter(x=>x===c).length,m=k=>b[k].filter(x=>Array.isArray(x)&&x.includes(c)).length;o[c]=[n('nlc'),n('ds'),n('tln'),m('tln'),m('ds')]}return o});
   dung(cd.length===Object.keys(bp).length,'thiếu chủ đề');
-  for(const x of cd){const[a,b,d,m]=bp[x.c]||[],cau=[[a,'trắc nghiệm'],[b,'đúng sai'],[m?`${d} hoặc ${d+m}`:d,'trả lời ngắn']].filter(y=>y[0]).map(y=>y.join(' ')).join(' · ');
+  for(const x of cd){const[a,b,d,m,mb]=bp[x.c]||[],kh=(n,m)=>!m?n:n?`${n} hoặc ${n+m}`:`tối đa ${m}`,cau=[[a,'trắc nghiệm'],[kh(b,mb),'đúng sai'],[kh(d,m),'trả lời ngắn']].filter(y=>y[0]).map(y=>y.join(' ')).join(' · ');
     dung(x.cau===cau&&x.d===a*.25+b+d*M.ptln,`chủ đề ${x.c}: trang ghi “${x.cau}”, khung đề là “${cau}”`)}
   dung(await p.getAttribute('.qzback','href')===TRANG,'nút quay lại không về trang ôn thi');
-  const b1=await lam(M.sai);await p.waitForSelector('.qztbl.cd');await tran('trang kết quả');await anh('3-ket-qua');
+  const b1=await lam(M.sai),vn=x=>String(Math.round(x*100)/100).replace('.',',');
+  const DAU=M.dau||'0,'+b1.tong[S1],GOI=M.goiY||M.sai.map(c=>`#cd-${c} mất ${vn(b1.tong[c])} điểm`).join(),KQ=M.kq||{[S1]:'0/'+vn(b1.tong[S1]),[M.sai2]:vn(b1.tong[M.sai2])+'/'+vn(b1.tong[M.sai2])};
+  dung(Math.abs(Object.values(b1.tong).reduce((a,x)=>a+x,0)-10)<1e-9,'điểm các chủ đề không cộng thành 10');
+  await p.waitForSelector('.qztbl.cd');await tran('trang kết quả');await anh('3-ket-qua');
   const dg=await p.$$eval('.qztbl.cd tbody tr',l=>l.map(r=>({h:r.querySelector('a').getAttribute('href'),d:r.cells[1].textContent.split('/').map(x=>+x.replace(',','.'))})));
-  dung(dg.length===cd.length&&dg[0].h===TRANG+'#cd-'+S1&&dg[0].d.join()===M.dau,'bảng điểm chủ đề sai: '+JSON.stringify(dg[0]));
+  dung(dg.length===cd.length&&dg[0].h===TRANG+'#cd-'+S1&&dg[0].d.join()===DAU,'bảng điểm chủ đề sai: '+JSON.stringify(dg[0]));
   const cong=k=>Math.round(dg.reduce((a,x)=>a+x.d[k],0)*100)/100;dung(cong(0)===b1.sc&&cong(1)===10,`điểm chủ đề cộng lại ${cong(0)}/${cong(1)}, bài được ${b1.sc}`);
   await p.click('.qztbl.cd tbody tr:first-child a');await p.waitForSelector(`#cd-${S1}[open]`);
   dung(await p.isVisible(`#cd-${S1} a[href="${M.bai}"]`),'bấm chủ đề mà không thấy bài học');
   const truoc=()=>p.$$eval('.truoc a',l=>l.map(a=>a.getAttribute('href')+' '+a.querySelector('small').textContent));
-  dung((await truoc()).join()===M.goiY,'gợi ý sai: '+(await truoc()).join());
-  for(const c in M.kq){const k=await p.textContent(`#cd-${c} .kq`);dung(k===M.kq[c],`điểm bên phải chủ đề ${c} sai: ${k}`)}
+  dung((await truoc()).join()===GOI,'gợi ý sai: '+(await truoc()).join());
+  for(const c in KQ){const k=await p.textContent(`#cd-${c} .kq`);dung(k===KQ[c],`điểm bên phải chủ đề ${c} sai: ${k}`)}
 
   /* làm lại đúng đề đó thì giữ kết quả lần đầu; đề khác thì cộng thêm */
   const L1=await kq();await p.goto(U+(M.lam.slice(0,-1))+L1[0].q);await p.waitForSelector('#qzRedo');await p.click('#qzRedo');await p.waitForSelector('#qzSubmit');

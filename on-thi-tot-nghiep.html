@@ -195,6 +195,7 @@ ul.plain li{max-width:66ch}
 .phan summary{cursor:pointer;font-weight:600;min-height:46px;padding:11px 0}
 .phan summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .phan ul{margin:0 0 12px;padding-left:20px}
+@media (min-width:481px){.cd .kq br{display:none}}
 @media (max-width:480px){.ott{padding:14px}.ott .nut .btnlink{width:100%;justify-content:center;text-align:center}.cd>summary{padding:9px 12px}.cd .trong{padding:4px 12px 14px}}
 </style>
 <style id="sitefoot-css">
@@ -292,7 +293,7 @@ ul.plain li{max-width:66ch}
         <li>Đọc lại đơn vị đề hỏi (triệu đồng, mét, phần trăm) trước khi ghi.</li></ul></details>
       <p>Còn 5 phút cuối: soát các câu đã đánh dấu, điền kín phiếu trả lời.</p>
     </section>
-    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Thi thêm Vật lí: <a href="on-thi-tot-nghiep-vat-li.html">trang ôn thi môn Vật lí</a>. Kết quả của em chỉ lưu trên máy này.</p>
+    <p class="note">Đề thử và số câu mỗi chủ đề dựng theo đề thi chính thức năm 2025, 2026. Nếu Bộ Giáo dục và Đào tạo đổi cấu trúc cho năm 2027, trang sẽ cập nhật. Cần đề in ra giấy: <a href="de-on-tn.html">15 đề ôn thi tốt nghiệp có lời giải</a>. Trang ôn thi các môn khác: <a href="on-thi-tot-nghiep-vat-li.html">môn Vật lí</a>, <a href="on-thi-tot-nghiep-hoa-hoc.html">môn Hoá học</a>. Kết quả của em chỉ lưu trên máy này.</p>
 
     <p class="stamp">Cập nhật: 31/12/2026</p>
   </main>
@@ -307,6 +308,7 @@ ul.plain li{max-width:66ch}
     <a href="./?tuluyen=1">Học sinh tự luyện</a>
     <a href="on-thi-tot-nghiep.html">Ôn thi tốt nghiệp môn Toán</a>
     <a href="on-thi-tot-nghiep-vat-li.html">Ôn thi tốt nghiệp môn Vật lí</a>
+    <a href="on-thi-tot-nghiep-hoa-hoc.html">Ôn thi tốt nghiệp môn Hoá học</a>
     <a href="huong-dan.html">Hướng dẫn, hỏi đáp</a>
     <a href="gioi-thieu.html">Giới thiệu</a>
     <a href="can-cu.html">Căn cứ và phương pháp</a>
@@ -355,6 +357,8 @@ ul.plain li{max-width:66ch}
   if(!Array.isArray(L))L=[];if(!Array.isArray(G))G=[];
   var $=function(i){return document.getElementById(i)},so=function(x){return String(Math.round(x*100)/100).replace('.',',')},cds=[].slice.call(document.querySelectorAll('.cd'));
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  /* đề đã chấm đủ 10 điểm: số điểm một chủ đề lấy trung bình các đề này, vì có môn điểm của chủ đề thay đổi theo đề */
+  var tron=function(x){var t=0;for(var c in x.ch)t+=x.ch[c][1];return t>9.99};
   var diem=function(x){var g=0,t=0;for(var c in x.ch){g+=x.ch[c][0];t+=x.ch[c][1]}return so(g)+'/'+so(t)+' đ'},ngay=function(t){var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
   /* mỗi lần bấm là một mã đề mới, theo mức độ đang chọn */
   document.querySelectorAll('[data-ma]').forEach(function(a){a.addEventListener('click',function(){
@@ -373,7 +377,7 @@ ul.plain li{max-width:66ch}
   if(L.length){
     var hut=[];
     cds.forEach(function(e){var c=e.dataset.cd,g=0,t=0;N.forEach(function(x){var v=(x.ch||{})[c];if(v){g+=v[0];t+=v[1]}});if(!t)return;
-      var r=g/t,du=N.filter(function(x){return x.nd===x.nt&&(x.ch||{})[c]})[0],d=du?du.ch[c][1]:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
+      var r=g/t,du=N.filter(tron),d=du.length?du.reduce(function(s,x){return s+((x.ch||{})[c]||[0,0])[1]},0)/du.length:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
       if(r<.8)hut.push({c:c,mat:(1-r)*d,ten:e.querySelector('b').textContent})});
     hut.sort(function(a,b){return b.mat-a.mat});var T=hut.slice(0,3);
     K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả mười chủ đề. Thử tăng mức độ của đề, hoặc làm đủ 90 phút như thi thật.')+'</p>'
