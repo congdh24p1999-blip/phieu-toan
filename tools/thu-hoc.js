@@ -97,7 +97,7 @@ async function mucLuc(b,f){
 }
 (async()=>{
   const b=await pw.chromium.launch(),viec=TRANG.flatMap(t=>[()=>chay(b,t,'may-tinh',{viewport:{width:1280,height:850}}),()=>chay(b,t,'dien-thoai',{viewport:{width:390,height:844},hasTouch:true,isMobile:true},true)]);
-  if(process.argv.length<=2)for(const d of phan(fs.readdirSync(HOC_)))viec.push(()=>mucLuc(b,path.join(HOC_,d,'index.html')));
+  if(process.argv.length<=2)for(const d of phan(fs.readdirSync(HOC_).filter(d=>!/\./.test(d))))viec.push(()=>mucLuc(b,path.join(HOC_,d,'index.html')));
   const tho=async()=>{while(viec.length)await viec.shift()()};await Promise.all([tho(),tho(),tho()]);
   await b.close();console.log(fails.length?`${fails.length} lỗi`:`trang bài học: ${TRANG.length} trang, đạt`);process.exit(fails.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1)});
