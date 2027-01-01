@@ -124,7 +124,7 @@ module.exports=lop(1,[
   ['Cộng, trừ','12-*','Ô trống, nhiều phép tính.',['Nhìn kĩ dấu.'],['6 + 2 - 5 = ?','6 + 2 = 8; 8 - 5 = 3.'],'13.']]},
 {n:19,m:['Ôn hình phẳng, hình khối, vị trí.'],
  l:[['Hình phẳng','Vuông, tròn, tam giác, chữ nhật.',['Hình nào không có cạnh?','hình vuông ¦ hình tròn ¦ hình tam giác',1,'Hình tròn cong đều.'],{hinh}],
- ['Hình khối','Lập phương, hộp chữ nhật.',['Viên gạch có dạng','khối lập phương ¦ hình tròn ¦ khối hộp chữ nhật',2,'Dài hơn khối lập phương.'],{sai:'Lẫn hình vuông với khối lập phương.'}]],
+ ['Hình khối','Lập phương, hộp chữ nhật.',['Viên gạch có dạng','khối lập phương ¦ hình tròn ¦ khối hộp chữ nhật',2,'Viên gạch không vuông đều các mặt như khối lập phương.'],{sai:'Lẫn hình vuông với khối lập phương.'}]],
  nho:[['Hình vuông','4 cạnh bằng nhau']],
  d:[['Hình phẳng','7-* 8-que 8-que2 8-que3 8-luoi 8-ghep 8-tg','Gọi tên, đếm, xếp.',['Đếm số cạnh.'],['Xếp 1 hình vuông, 1 hình tam giác rời nhau cần mấy que?','4 + 3 = 7 (que).'],'4 que.'],
   ['Hình khối','14-*','Nhận biết, đếm.',['Đếm từng cột.'],['Bao diêm có dạng khối gì?','Khối hộp chữ nhật.'],'Khối lập phương.'],
@@ -269,5 +269,5 @@ module.exports=lop(1,[
  nho:[['1 chục','10'],['1 tuần','7 ngày']],
  d:[['So sánh','22-*','Dấu, thứ tự.',['So số chục trước.'],['Xếp từ lớn đến bé: 23, 32, 30.','32, 30, 23.'],'23, 30, 32.'],
   ['Cộng, trừ','29-* 30-* 31-* 32-*','Phạm vi 100.',['Thẳng cột.'],['Tính 46 + 53.','99.'],'Viết 89.'],
-  ['Đo độ dài, giờ, ngày','26-* 34-* 35-*','cm, đồng hồ, tuần.',['Đọc kĩ câu hỏi.'],['Từ thứ Hai đến thứ Tư tuần này là thêm mấy ngày?','Thứ Ba, thứ Tư: 2 ngày.'],'3 ngày.']]},
+  ['Đo độ dài, giờ, ngày','26-* 34-* 35-*','cm, đồng hồ, tuần.',['Đọc kĩ câu hỏi.'],['Hôm nay là thứ Hai. Còn mấy ngày nữa đến thứ Tư tuần này?','Thứ Ba, thứ Tư: 2 ngày.'],'3 ngày.']]},
 ]);

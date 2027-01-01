@@ -109,8 +109,8 @@ main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9re
 .tln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:600}
 .tln input{width:140px;min-height:46px;padding:8px 12px;border:1.5px solid #b9c0ca;border-radius:9px;background:#fff;color:#111;font-size:1.05rem}
 .tln button{min-width:46px;min-height:46px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111}
-.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
-.giai{margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
+.lg{margin-top:4px}.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
+.giai{--surface:#fffdf8;--line:#e2d9c8;--accent:#95530b;--pen:#c2382b;--ok:#1b7350;margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
 .cau .nut.phu{border-color:#95530b;color:#95530b}
 .diem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;padding:20px 22px;border-radius:14px;background:var(--accent-soft);margin-top:14px}
 .diem .to{font:600 3.1rem/1 var(--font-display);color:var(--accent)}.diem .to small{font-size:1.2rem}
@@ -151,7 +151,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 /* lớp 1 – 5: đặt tính, hình xếp cạnh nhau; lớp 1 – 2 chữ to hơn */
 .tinhdoc,.chiadoc pre{font:600 1.15rem/1.45 ui-monospace,Consolas,Menlo,monospace;margin:0}.tinhdoc{width:fit-content;margin:12px auto;text-align:left}.tinhdoc u,.chiadoc u{text-decoration:none;display:inline-block;border-bottom:1.6px solid currentColor}
 .chiadoc{display:flex;width:fit-content;margin:12px auto}.chiadoc pre+pre{border-left:1.6px solid currentColor;padding-left:10px;margin-left:10px}
-.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong{flex:1 1 130px}
+.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong,.canhnhau .cochu{flex:1 1 130px}
+.chuh{text-align:center;font-weight:700;margin:2px 0 10px}.giua .gt{margin:0 auto;width:auto}
 .nho-tuoi main{font-size:1.15rem}.nho-tuoi .cau{font-size:1.18rem}
 .rt{white-space:nowrap;-webkit-text-fill-color:transparent}
 .rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
@@ -197,7 +198,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <main>
 <section class="phan" id="ly"><div class="mo"><p class="cap">Toán 5 · Chủ đề 5 · Bài 26</p><h1>Hình thang. Diện tích hình thang</h1><ul><li>Nhận biết được hình thang, hình thang vuông.</li><li>Tính được diện tích hình thang.</li></ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
 <div class="lt" id="ly0"><h3>1. Hình thang</h3><b>Hình thang</b> có một cặp cạnh đối diện song song. Hai cạnh song song là hai <b>đáy</b> (AB là đáy bé, DC là đáy lớn), hai cạnh kia là cạnh bên. AH là đường cao.<div class="cong" style="max-width:240px"><svg viewBox="0 0 240 146" role="img" aria-label="Hình thang ABCD, đường cao AH"><path d="M73,26L26,120" stroke="currentColor" stroke-width="1.8"/><path d="M167,26L214,120" stroke="currentColor" stroke-width="1.8"/><path d="M73,26L167,26" stroke="var(--accent)" stroke-width="2.6"/><path d="M26,120L214,120" stroke="var(--accent)" stroke-width="2.6"/><path d="M73,26L73,120" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M73 109l11 0l0 11" fill="none" stroke="var(--pen)" stroke-width="1.6"/><circle cx="73" cy="26" r="3" fill="currentColor"/><text x="62.4" y="20.4" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >A</text><circle cx="167" cy="26" r="3" fill="currentColor"/><text x="177.6" y="20.4" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >B</text><circle cx="214" cy="120" r="3" fill="currentColor"/><text x="227.4" y="131.7" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >C</text><circle cx="26" cy="120" r="3" fill="currentColor"/><text x="12.6" y="131.7" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >D</text><circle cx="73" cy="120" r="3" fill="currentColor"/><text x="73" y="141" text-anchor="middle" fill="currentColor" font-size="15" paint-order="stroke" stroke="var(--bg)" stroke-width="4" font-style="italic" font-family="Times New Roman,serif" font-weight="700" >H</text></svg></div><div class="hoi"><p><b>Hỏi nhanh.</b> Hình thang có một cạnh bên vuông góc với hai đáy gọi là</p><div class="da"><button type="button">hình thang vuông</button><button type="button">hình thoi</button><button type="button">hình tam giác</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt" id="ly1"><h3>2. Diện tích hình thang</h3><p style="text-align:center;font-size:1.15em"><b>S = (a + b) × h : 2</b></p><p>Lấy tổng độ dài hai đáy nhân với chiều cao (cùng đơn vị đo) rồi chia cho 2.</p><div class="sai"><b>Hay sai:</b> Lấy 6 × 4 × 5. Hai đáy phải cộng, không nhân.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Hai đáy 6 cm và 4 cm, chiều cao 5 cm. Diện tích là</p><div class="da"><button type="button">50 cm²</button><button type="button">25 cm²</button><button type="button">120 cm²</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly1"><h3>2. Diện tích hình thang</h3><p style="text-align:center;font-size:1.15em"><b>S = (a + b) × h : 2</b></p><p>Lấy tổng độ dài hai đáy nhân với chiều cao (cùng đơn vị đo) rồi chia cho 2.</p><div class="cochu"><div class="cong" style="max-width:380px"><svg viewBox="0 0 330 140" role="img" aria-label="Hai hình thang bằng nhau ghép thành hình bình hành"><path d="M60 20L140 20L180 104L20 104Z" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><path d="M140 20L300 20L260 104L180 104Z" fill="var(--ok)" fill-opacity=".2" stroke="var(--ok)" stroke-width="2.4" stroke-linejoin="round"/><text x="100" y="14" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">a</text><text x="100" y="126" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">b</text><text x="220" y="14" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">b</text><text x="220" y="126" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">a</text><path d="M60 20L60 104" fill="none" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/><text x="72" y="68" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700" style="fill:var(--pen)">h</text></svg></div><p class="chuh">Hai hình thang ghép thành hình bình hành đáy a + b</p></div><div class="sai"><b>Hay sai:</b> Lấy 6 × 4 × 5. Hai đáy phải cộng, không nhân.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Hai đáy 6&nbsp;cm và 4&nbsp;cm, chiều cao 5&nbsp;cm. Diện tích là</p><div class="da"><button type="button">50&nbsp;cm²</button><button type="button">25&nbsp;cm²</button><button type="button">120&nbsp;cm²</button></div><p class="kq" role="status"></p></div></div>
 <div class="lt" id="ly2"><h3>3. Nhớ nhanh trước khi kiểm tra</h3><table class="nho"><tr><th scope="row">Diện tích</th><td>(Đáy lớn + đáy bé) × chiều cao : 2</td></tr><tr><th scope="row">Chiều cao</th><td>Diện tích × 2 : tổng hai đáy</td></tr><tr><th scope="row">Tổng hai đáy</th><td>Diện tích × 2 : chiều cao</td></tr></table></div><div class="tiep"><a class="nut" href="#mp">Tiếp: Mô phỏng</a></div></section>
 <section class="phan" id="mp"><h2>Mô phỏng</h2><p class="dan">Ghép thêm một hình thang y hệt, lộn ngược. Hai hình tạo thành hình có đáy bằng tổng hai đáy.</p>
 <div class="mp"><svg id="sim" viewBox="0 0 350 430" role="img" aria-label="Hai hình thang bằng nhau ghép lại"></svg><div class="dk">
@@ -208,22 +209,31 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="dg" aria-label="Các dạng bài và cách giải">
 <div class="dg" id="dg0"><h2>Dạng 1. Tính diện tích hình thang</h2><p class="mucdo">Nhận biết, thông hiểu</p><div class="ruot">
 <div><h3>Nhận ra dạng này</h3><p>Cho hai đáy và chiều cao.</p></div><div><h3>Cách giải</h3><ol><li>Cộng hai đáy.</li><li>Nhân với chiều cao.</li><li>Chia cho 2.</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>Hình thang có hai đáy 12 dm, 8 dm, chiều cao 7 dm.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>12 + 8 = 20 (dm).</li><li>20 × 7 : 2 = 70 (dm²).</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Hình thang có hai đáy 12&nbsp;dm, 8&nbsp;dm, chiều cao 7&nbsp;dm.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>12 + 8 = 20 (dm).</li><li>20 × 7 : 2 = 70 (dm²).</li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Quên chia 2.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg1">Tiếp: Dạng 2</a></div></div>
 <div class="dg" id="dg1"><h2>Dạng 2. Tìm chiều cao</h2><p class="mucdo">Vận dụng</p><div class="ruot">
 <div><h3>Nhận ra dạng này</h3><p>Cho diện tích và tổng hai đáy.</p></div><div><h3>Cách giải</h3><ol><li>Nhân diện tích với 2.</li><li>Chia cho tổng hai đáy.</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>Diện tích 45 cm², tổng hai đáy 15 cm.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>45 × 2 = 90.</li><li>90 : 15 = 6 (cm).</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Diện tích 45&nbsp;cm², tổng hai đáy 15&nbsp;cm.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>45 × 2 = 90.</li><li>90 : 15 = 6 (cm).<div class="canhnhau"><pre class="tinhdoc" role="img" aria-label="Đặt tính 45 × 2 = 90">  45
+× <u> 2</u>
+  90</pre><div class="chiadoc" role="img" aria-label="Đặt tính 90 : 15 = 6"><pre>90
+ 0</pre><pre><u>15 </u>
+6</pre></div></div></li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Lấy 45 : 15.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg0">Dạng 1</a><a class="nut phu" href="#dg2">Tiếp: Dạng 3</a></div></div>
 <div class="dg" id="dg2"><h2>Dạng 3. Bài toán thửa ruộng</h2><p class="mucdo">Thông hiểu, vận dụng</p><div class="ruot">
-<div><h3>Nhận ra dạng này</h3><p>Thửa ruộng hình thang, thu hoạch thóc.</p></div><div><h3>Cách giải</h3><ol><li>Tìm đủ hai đáy và chiều cao.</li><li>Tính diện tích.</li><li>Thóc: xem gấp mấy lần 100 m².</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>Ruộng có hai đáy 80 m, 60 m, cao 30 m. Cứ 100 m² thu 65 kg thóc.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Diện tích: (80 + 60) × 30 : 2 = 2&nbsp;100 (m²).</li><li>2&nbsp;100 : 100 = 21 (lần).</li><li>Thu được: 65 × 21 = 1&nbsp;365 (kg).</li></ol></div>
+<div><h3>Nhận ra dạng này</h3><p>Thửa ruộng hình thang, thu hoạch thóc.</p></div><div><h3>Cách giải</h3><ol><li>Tìm đủ hai đáy và chiều cao.</li><li>Tính diện tích.</li><li>Thóc: xem gấp mấy lần 100&nbsp;m².</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Ruộng có hai đáy 80&nbsp;m, 60&nbsp;m, cao 30&nbsp;m. Cứ 100&nbsp;m² thu 65&nbsp;kg thóc.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Diện tích: (80 + 60) × 30 : 2 = 2&nbsp;100 (m²).</li><li>2&nbsp;100 : 100 = 21 (lần).</li><li>Thu được: 65 × 21 = 1&nbsp;365 (kg).<pre class="tinhdoc" role="img" aria-label="Đặt tính 65 × 21 = 1365">    65
+× <u>  21</u>
+    65
+  <u>130 </u>
+  1365</pre></li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Lấy diện tích nhân thẳng với 65.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg1">Dạng 2</a><a class="nut phu" href="#tu">Tiếp: Tự luyện cả bài</a></div></div></section>
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-25.html"><span>Bài trước</span>Bài 25. Hình tam giác. Diện tích hình tam giác</a><a href="bai-27.html"><span>Bài tiếp theo</span>Bài 27. Đường tròn. Chu vi và diện tích hình tròn</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 5</a></nav></section>
 </main></div>
+<script src="../ve.js?v=5c5a3672"></script>
 <script>const HOC={"mon":"toan","lop":5,"bai":26,"kho":["../../mon/toan.js?v=4245e12d","../../lop/5.js?v=21adb138"],"hoi":[{"d":0,"g":"Đó là hình thang vuông, cạnh bên ấy cũng là đường cao."},{"d":1,"g":"(6 + 4) × 5 : 2 = 25 (cm²)."}],"dang":[["th5-26-dt","th5-26-dtt","th5-26-hinh","th5-26-hinht","th5-26-tp","th5-26-tpt","th5-26-dd"],["th5-26-cao","th5-26-caot"],["th5-26-tong","th5-26-tongt","th5-26-lua","th5-26-luat"]],"tenDang":["Tính diện tích hình thang","Tìm chiều cao","Bài toán thửa ruộng"],"tu":{"so":8,"nlc":5,"ds":0,"tln":3},"giai":{"th5-26-dt":["#","=>?"],"th5-26-dtt":["#","=>?"],"th5-26-hinh":["#","=>?"],"th5-26-hinht":["#","=>?"],"th5-26-tp":["#","=>?"],"th5-26-tpt":["#","=>?"],"th5-26-dd":["#","=>?"],"th5-26-cao":["#","=>?"],"th5-26-caot":["#","=>?"],"th5-26-tong":["#","=>?"],"th5-26-tongt":["#","=>?"],"th5-26-lua":["#","=>?"],"th5-26-luat":["#","=>?"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
@@ -302,10 +312,10 @@ function veTD(){
 /* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18; Vật lí: hoc-luyen/ly-10-bai9 */
 const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.mon==='toan'?'':HOC.mon+'-'}${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
-const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* chỉ có ở trang lớp 1, 2 (hoc/be.js) */
+const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* BE: Toán lớp 1, 2 (hoc/be.js) và lớp 3 – 5 (hoc/ve.js, chỉ có BE.hinh); DOC: lớp 1, 2 */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
-const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
+const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&BE_.ic&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
 const LOI='<p class="sai">Chưa tải được câu hỏi. Em kiểm tra mạng rồi bấm lại nhé.</p>';
 const daGap=new Set();
 function sinh(kind,id){
@@ -313,8 +323,8 @@ function sinh(kind,id){
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
   if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
-  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* lớp 1, 2: hình minh hoạ của câu */
-    const L=q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
+  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* Toán lớp 1 – 5: hình minh hoạ của câu */
+    const L=BE_.bieuTuong&&q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
 const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
@@ -337,8 +347,8 @@ function veCau(c,so){
   if(coH)h+=tl&&!k&&!c.xem?'<div class="xemh"><button type="button" class="nut phu" data-xem>Xem hình gợi ý</button></div>':q.be.truoc;
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
-  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k||HOC.mon==='toan'&&HOC.lop<=5?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:`<div class="lg">${ngh(q.sol)}</div>`}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;

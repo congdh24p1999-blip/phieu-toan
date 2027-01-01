@@ -109,8 +109,8 @@ main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9re
 .tln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:600}
 .tln input{width:140px;min-height:46px;padding:8px 12px;border:1.5px solid #b9c0ca;border-radius:9px;background:#fff;color:#111;font-size:1.05rem}
 .tln button{min-width:46px;min-height:46px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111}
-.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
-.giai{margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
+.lg{margin-top:4px}.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
+.giai{--surface:#fffdf8;--line:#e2d9c8;--accent:#95530b;--pen:#c2382b;--ok:#1b7350;margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
 .cau .nut.phu{border-color:#95530b;color:#95530b}
 .diem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;padding:20px 22px;border-radius:14px;background:var(--accent-soft);margin-top:14px}
 .diem .to{font:600 3.1rem/1 var(--font-display);color:var(--accent)}.diem .to small{font-size:1.2rem}
@@ -151,7 +151,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 /* lớp 1 – 5: đặt tính, hình xếp cạnh nhau; lớp 1 – 2 chữ to hơn */
 .tinhdoc,.chiadoc pre{font:600 1.15rem/1.45 ui-monospace,Consolas,Menlo,monospace;margin:0}.tinhdoc{width:fit-content;margin:12px auto;text-align:left}.tinhdoc u,.chiadoc u{text-decoration:none;display:inline-block;border-bottom:1.6px solid currentColor}
 .chiadoc{display:flex;width:fit-content;margin:12px auto}.chiadoc pre+pre{border-left:1.6px solid currentColor;padding-left:10px;margin-left:10px}
-.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong{flex:1 1 130px}
+.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong,.canhnhau .cochu{flex:1 1 130px}
+.chuh{text-align:center;font-weight:700;margin:2px 0 10px}.giua .gt{margin:0 auto;width:auto}
 .nho-tuoi main{font-size:1.15rem}.nho-tuoi .cau{font-size:1.18rem}
 .rt{white-space:nowrap;-webkit-text-fill-color:transparent}
 .rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
@@ -197,7 +198,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <main>
 <section class="phan" id="ly"><div class="mo"><p class="cap">Toán 4 · Chủ đề 5 · Bài 26</p><h1>Luyện tập chung</h1><ul><li>Ôn cộng, trừ, tính thuận tiện, tìm hai số khi biết tổng và hiệu.</li></ul></div><h2>Lý thuyết trọng tâm</h2><p class="dan">Đọc từng ý rồi trả lời một câu hỏi nhanh để chắc là đã hiểu.</p>
 <div class="lt" id="ly0"><h3>1. Tìm số chưa biết</h3><div class="cuon"><table class="gt"><tr><th>Cần tìm</th><th>Cách tính</th></tr><tr><th>Số hạng</th><td>tổng − số hạng kia</td></tr><tr><th>Số bị trừ</th><td>hiệu + số trừ</td></tr><tr><th>Số trừ</th><td>số bị trừ − hiệu</td></tr></table></div><div class="hoi"><p><b>Hỏi nhanh.</b> 500 - □ = 120. Số cần tìm là</p><div class="da"><button type="button">620</button><button type="button">380</button><button type="button">420</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt" id="ly1"><h3>2. Tổng và hiệu</h3><p>Tìm chữ “tổng”, “tất cả”, “nửa chu vi”; tìm chữ “hiệu”, “hơn”, “kém”.</p><div class="sai"><b>Hay sai:</b> Lấy 100 − 20 = 80 rồi kết luận.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Hai kho có 100 tấn, kho A ít hơn kho B 20 tấn. Kho A có</p><div class="da"><button type="button">60 tấn</button><button type="button">80 tấn</button><button type="button">40 tấn</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly1"><h3>2. Tổng và hiệu</h3><p>Tìm chữ “tổng”, “tất cả”, “nửa chu vi”; tìm chữ “hiệu”, “hơn”, “kém”.</p><div class="cong" style="max-width:400px"><svg viewBox="0 0 400 112" role="img" aria-label="Sơ đồ đoạn thẳng"><text x="70" y="39" text-anchor="middle" fill="currentColor" font-size="14" style="text-anchor:end">Kho B</text><path d="M78 34H278" stroke="var(--accent)" stroke-width="2.4"/><path d="M78 28v12" stroke="var(--accent)" stroke-width="2"/><path d="M118 28v12" stroke="var(--accent)" stroke-width="2"/><path d="M158 28v12" stroke="var(--accent)" stroke-width="2"/><path d="M198 28v12" stroke="var(--accent)" stroke-width="2"/><path d="M238 28v12" stroke="var(--accent)" stroke-width="2"/><path d="M278 28v12" stroke="var(--accent)" stroke-width="2"/><text x="70" y="89" text-anchor="middle" fill="currentColor" font-size="14" style="text-anchor:end">Kho A</text><path d="M78 84H238" stroke="var(--accent)" stroke-width="2.4"/><path d="M78 78v12" stroke="var(--accent)" stroke-width="2"/><path d="M118 78v12" stroke="var(--accent)" stroke-width="2"/><path d="M158 78v12" stroke="var(--accent)" stroke-width="2"/><path d="M198 78v12" stroke="var(--accent)" stroke-width="2"/><path d="M238 78v12" stroke="var(--accent)" stroke-width="2"/><path d="M241 84H275" stroke="var(--pen)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="258" y="102" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700" style="fill:var(--pen)">20 tấn</text><path d="M288 26q9 0 9 9V54q0 6 8 6q-8 0 -8 6V83q0 9 -9 9" fill="none" stroke="var(--pen)" stroke-width="1.8"/><text x="310" y="65" fill="var(--pen)" font-size="14" font-weight="700">100 tấn</text></svg></div><div class="sai"><b>Hay sai:</b> Lấy 100 − 20 = 80 rồi kết luận.</div><div class="hoi"><p><b>Hỏi nhanh.</b> Hai kho có 100&nbsp;tấn, kho A ít hơn kho B 20&nbsp;tấn. Kho A có</p><div class="da"><button type="button">60&nbsp;tấn</button><button type="button">80&nbsp;tấn</button><button type="button">40&nbsp;tấn</button></div><p class="kq" role="status"></p></div></div>
 <div class="lt" id="ly2"><h3>3. Nhớ nhanh trước khi kiểm tra</h3><table class="nho"><tr><th scope="row">Số bé</th><td>(Tổng − hiệu) : 2</td></tr><tr><th scope="row">Tròn trăm</th><td>Ghép cặp</td></tr><tr><th scope="row">Thử lại</th><td>Phép tính ngược</td></tr></table></div><div class="tiep"><a class="nut" href="#dg">Tiếp: Dạng bài</a></div></section>
 
 <section class="phan" id="dg" aria-label="Các dạng bài và cách giải">
@@ -208,7 +209,9 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <div class="tiep"><a class="nut phu" href="#dg1">Tiếp: Dạng 2</a></div></div>
 <div class="dg" id="dg1"><h2>Dạng 2. Tính chất phép cộng</h2><p class="mucdo">Nhận biết, thông hiểu, vận dụng</p><div class="ruot">
 <div><h3>Nhận ra dạng này</h3><p>Tính thuận tiện.</p></div><div><h3>Cách giải</h3><ol><li>Ghép cặp tròn.</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>Tính 1&nbsp;250 + 830 + 750.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>(1&nbsp;250 + 750) + 830 = 2&nbsp;000 + 830 = 2&nbsp;830.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Tính 1&nbsp;250 + 830 + 750.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>(1&nbsp;250 + 750) + 830 = 2&nbsp;000 + 830 = 2&nbsp;830.<pre class="tinhdoc" role="img" aria-label="Đặt tính 2000 + 830 = 2830">  2000
++ <u> 830</u>
+  2830</pre></li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Không ghép cặp.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg0">Dạng 1</a><a class="nut phu" href="#dg2">Tiếp: Dạng 3</a></div></div>
 <div class="dg" id="dg2"><h2>Dạng 3. Tổng và hiệu</h2><p class="mucdo">Nhận biết, thông hiểu, vận dụng</p><div class="ruot">
@@ -219,6 +222,7 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-25.html"><span>Bài trước</span>Bài 25. Tìm hai số biết tổng và hiệu của hai số đó</a><a href="bai-27.html"><span>Bài tiếp theo</span>Bài 27. Hai đường thẳng vuông góc</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 4</a></nav></section>
 </main></div>
+<script src="../ve.js?v=5c5a3672"></script>
 <script>const HOC={"mon":"toan","lop":4,"bai":26,"kho":["../../mon/toan.js?v=4245e12d","../../lop/4.js?v=fb98d200"],"hoi":[{"d":1,"g":"500 − 120 = 380."},{"d":2,"g":"(100 − 20) : 2 = 40."}],"dang":[["th4-22-kq","th4-22-o1","th4-22-max","th4-22-bang","th4-22-pt","th4-22-gd","th4-22-cung","th4-22-dempt","th4-22-nham","th4-22-hai","th4-22-bieu","th4-22-ds","th4-22-ss","th4-22-o","th4-22-lv","th4-22-chuoi","th4-22-demptt","th4-22-nhamt","th4-22-hait","th4-22-bieut","th4-23-kq","th4-23-o1","th4-23-max","th4-23-bang","th4-23-pt","th4-23-gd","th4-23-cung","th4-23-dempt","th4-23-nham","th4-23-ba","th4-23-ds","th4-23-ss","th4-23-o","th4-23-lv","th4-23-chuoi","th4-23-demptt","th4-23-nhamt","th4-23-bat"],["th4-24-gh","th4-24-kh","th4-24-ten","th4-24-nhanh","th4-24-bon","th4-24-ss","th4-24-bt","th4-24-xbs","th4-24-ght","th4-24-kht","th4-24-nhanht","th4-24-bont","th4-24-btt","th4-24-xbst"],["th4-25-be","th4-25-ct","th4-25-bt","th4-25-tuoi","th4-25-hcn","th4-25-tb","th4-25-xlien","th4-25-bet","th4-25-btt","th4-25-tuoit","th4-25-hcnt","th4-25-tbt","th4-25-xlient"]],"tenDang":["Cộng, trừ","Tính chất phép cộng","Tổng và hiệu"],"tu":{"so":8,"nlc":4,"ds":1,"tln":3},"giai":{"th4-22-kq":["#","=>?"],"th4-22-o1":["#","=>?"],"th4-22-max":["#","=>?"],"th4-22-bang":["#","=>?"],"th4-22-pt":["#","=>?"],"th4-22-gd":["#","=>?"],"th4-22-cung":["#","=>?"],"th4-22-dempt":["#","=>?"],"th4-22-nham":["#","=>?"],"th4-22-hai":["#","=>?"],"th4-22-bieu":["#","=>?"],"th4-22-o":["#","=>?"],"th4-22-lv":["#","=>?"],"th4-22-chuoi":["#","=>?"],"th4-22-demptt":["#","=>?"],"th4-22-nhamt":["#","=>?"],"th4-22-hait":["#","=>?"],"th4-22-bieut":["#","=>?"],"th4-23-kq":["#","=>?"],"th4-23-o1":["#","=>?"],"th4-23-max":["#","=>?"],"th4-23-bang":["#","=>?"],"th4-23-pt":["#","=>?"],"th4-23-gd":["#","=>?"],"th4-23-cung":["#","=>?"],"th4-23-dempt":["#","=>?"],"th4-23-nham":["#","=>?"],"th4-23-ba":["#","=>?"],"th4-23-o":["#","=>?"],"th4-23-lv":["#","=>?"],"th4-23-chuoi":["#","=>?"],"th4-23-demptt":["#","=>?"],"th4-23-nhamt":["#","=>?"],"th4-23-bat":["#","=>?"],"th4-24-gh":["#","=>?"],"th4-24-kh":["#","=>?"],"th4-24-ten":["#","=>?"],"th4-24-nhanh":["#","=>?"],"th4-24-bon":["#","=>?"],"th4-24-ss":["#","=>?"],"th4-24-bt":["#","=>?"],"th4-24-xbs":["#","=>?"],"th4-24-ght":["#","=>?"],"th4-24-kht":["#","=>?"],"th4-24-nhanht":["#","=>?"],"th4-24-bont":["#","=>?"],"th4-24-btt":["#","=>?"],"th4-24-xbst":["#","=>?"],"th4-25-be":["#","=>?"],"th4-25-ct":["#","=>?"],"th4-25-bt":["#","=>?"],"th4-25-tuoi":["#","=>?"],"th4-25-hcn":["#","=>?"],"th4-25-tb":["#","=>?"],"th4-25-xlien":["#","=>?"],"th4-25-bet":["#","=>?"],"th4-25-btt":["#","=>?"],"th4-25-tuoit":["#","=>?"],"th4-25-hcnt":["#","=>?"],"th4-25-tbt":["#","=>?"],"th4-25-xlient":["#","=>?"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
@@ -297,10 +301,10 @@ function veTD(){
 /* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18; Vật lí: hoc-luyen/ly-10-bai9 */
 const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.mon==='toan'?'':HOC.mon+'-'}${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
-const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* chỉ có ở trang lớp 1, 2 (hoc/be.js) */
+const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* BE: Toán lớp 1, 2 (hoc/be.js) và lớp 3 – 5 (hoc/ve.js, chỉ có BE.hinh); DOC: lớp 1, 2 */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
-const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
+const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&BE_.ic&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
 const LOI='<p class="sai">Chưa tải được câu hỏi. Em kiểm tra mạng rồi bấm lại nhé.</p>';
 const daGap=new Set();
 function sinh(kind,id){
@@ -308,8 +312,8 @@ function sinh(kind,id){
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
   if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
-  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* lớp 1, 2: hình minh hoạ của câu */
-    const L=q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
+  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* Toán lớp 1 – 5: hình minh hoạ của câu */
+    const L=BE_.bieuTuong&&q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
 const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
@@ -332,8 +336,8 @@ function veCau(c,so){
   if(coH)h+=tl&&!k&&!c.xem?'<div class="xemh"><button type="button" class="nut phu" data-xem>Xem hình gợi ý</button></div>':q.be.truoc;
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
-  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k||HOC.mon==='toan'&&HOC.lop<=5?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:`<div class="lg">${ngh(q.sol)}</div>`}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;
