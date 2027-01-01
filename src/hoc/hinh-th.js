@@ -1,12 +1,20 @@
 /* Hình tĩnh cho trang bài học lớp 1 – 5, dùng màu của trang nên hợp cả nền sáng lẫn tối. Hình phẳng có cạnh, đường cao: dùng thêm hinh.js. */
 const F=v=>+v.toFixed(1),bao=(w,h,ten,s,rong=w)=>`<div class="cong" style="max-width:${rong}px"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ten}">${s}</svg></div>`;
 const T=(x,y,s,o='',c=14)=>`<text x="${F(x)}" y="${F(y)}" text-anchor="middle" fill="currentColor" font-size="${c}" ${o}>${s}</text>`;
+/* chữ có phân số a/b thì viết tử trên, mẫu dưới; neo 'start' | 'middle' */
+const PS=(x,y,s,o='',c=14,neo='middle')=>{
+  s=String(s);if(!/\d\/\d/.test(s))return`<text x="${F(x)}" y="${F(y)}" text-anchor="${neo}" fill="currentColor" font-size="${c}" ${o}>${s}</text>`;
+  const L=s.split(/\s+/).map(t=>{const m=t.match(/^(\(?)(\d+)\/(\d+)([);,:]?)$/);return m?{m,w:Math.max(m[2].length,m[3].length)*c*.56+3,p:m[1].length*c*.36,q:m[4].length*c*.36}:{t,w:t.replace(/&[a-z]+;/g,'x').length*c*.56}}),kc=c*.34,W=L.reduce((a,v)=>a+v.w+(v.p||0)+(v.q||0)+kc,-kc);let X=neo==='middle'?x-W/2:x,r='';
+  const v1=(a,b,t,k=c)=>`<text x="${F(a)}" y="${F(b)}" text-anchor="middle" fill="currentColor" font-size="${F(k)}" ${o}>${t}</text>`;
+  for(const v of L){if(v.m){if(v.p)r+=v1(X+v.p/2,y,'(');X+=v.p;r+=v1(X+v.w/2,y-c*.52,v.m[2],c*.92)+v1(X+v.w/2,y+c*.66,v.m[3],c*.92)+`<rect x="${F(X)}" y="${F(y-c*.38)}" width="${F(v.w)}" height="1.4" fill="currentColor" ${o}/>`;X+=v.w;if(v.q)r+=v1(X+v.q/2,y,v.m[4]);X+=v.q+kc}else{r+=v1(X+v.w/2,y,v.t);X+=v.w+kc}}
+  return r;
+};
 const N=n=>{const [a,b]=String(n).replace('.',',').split(',');return a.length>3?a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:''):String(n).replace('.',',')};
 /* tia số từ a đến b, mỗi vạch cách nhau k; dam {giá trị: 'chữ ở trên'}; nhay [[từ, đến, 'chữ']] cung nhảy; chu: giá trị nào ghi số (mặc định mọi vạch) */
 function tia(a,b,k,o={}){
   const W=380,n=Math.round((b-a)/k),X=v=>24+(v-a)*(W-56)/(b-a),y=o.nhay?66:40;let s=`<path d="M10 ${y}H${W-10}" stroke="currentColor" stroke-width="1.6"/><path d="M${W-4} ${y}l-9 -4v8z" fill="currentColor"/>`;
   for(let i=0;i<=n;i++){const v=+(a+i*k).toFixed(4),g=!o.chu||o.chu.includes(v);s+=`<path d="M${F(X(v))} ${y-(g?6:4)}v${g?12:8}" stroke="currentColor"/>`+(g?T(X(v),y+23,N(v),'',n>10?12:14):'')}
-  for(const v in o.dam||{})s+=`<circle cx="${F(X(+v))}" cy="${y}" r="5" fill="var(--accent)"/>`+(o.dam[v]?`<text x="${F(X(+v))}" y="${y-12}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="700">${o.dam[v]}</text>`:'');
+  for(const v in o.dam||{})s+=`<circle cx="${F(X(+v))}" cy="${y}" r="5" fill="var(--accent)"/>`+(o.dam[v]?PS(X(+v),/\d\/\d/.test(o.dam[v])?y-21:y-12,o.dam[v],'font-weight="700" style="fill:var(--accent)"'):'');
   for(const [p,q,t] of o.nhay||[]){const x=X(p),z=X(q),h=Math.min(34,Math.abs(z-x)*.5+8),d=Math.sign(z-x);s+=`<path d="M${F(x)} ${y-3}Q${F((x+z)/2)} ${F(y-3-h*1.6)} ${F(z)} ${y-5}" fill="none" stroke="var(--pen)" stroke-width="2"/><path d="M${F(z)} ${y-3}l${-9*d} -5l${4*d} -4z" fill="var(--pen)"/><text x="${F((x+z)/2)}" y="${F(y-6-h)}" text-anchor="middle" fill="var(--pen)" font-size="13" font-weight="700">${t||''}</text>`}
   return bao(W,y+32,'Tia số',s);
 }
@@ -22,7 +30,7 @@ function sd(H,o={}){
   return bao(400,h+28,'Sơ đồ đoạn thẳng',s);
 }
 /* băng giấy phân số: P [[số phần tô, số phần chia, 'chữ']] */
-const bg=(P,ten='Băng giấy biểu diễn phân số')=>bao(340,P.length*46+6,ten,P.map(([a,b,c],i)=>{const y=4+i*46,w=250/b;let s='';for(let j=0;j<b;j++)s+=`<rect x="${F(4+j*w)}" y="${y}" width="${F(w)}" height="34" fill="${j<a?'var(--accent)':'var(--surface)'}" fill-opacity="${j<a?.5:1}" stroke="currentColor" stroke-width="1.2"/>`;return s+`<text x="268" y="${y+23}" fill="currentColor" font-size="15" font-weight="700">${c||a+'/'+b}</text>`}).join(''));
+const bg=(P,ten='Băng giấy biểu diễn phân số')=>bao(340,P.length*46+6,ten,P.map(([a,b,c],i)=>{const y=4+i*46,w=250/b;let s='';for(let j=0;j<b;j++)s+=`<rect x="${F(4+j*w)}" y="${y}" width="${F(w)}" height="34" fill="${j<a?'var(--accent)':'var(--surface)'}" fill-opacity="${j<a?.5:1}" stroke="currentColor" stroke-width="1.2"/>`;return s+PS(268,y+23,c||a+'/'+b,'font-weight="700"',15,'start')}).join(''));
 /* lưới m hàng × n cột tô k ô đầu theo cột (mặc định 10 × 10 = 100 ô) */
 const luoi=(k,m=10,n=10,o={})=>{const z=o.z||(n>12?14:20);let s='';for(let i=0;i<m*n;i++){const c=o.hang?i%n:Math.floor(i/m),r=o.hang?Math.floor(i/n):i%m;s+=`<rect x="${2+c*z}" y="${2+r*z}" width="${z}" height="${z}" fill="${i<k?'var(--accent)':'var(--surface)'}" fill-opacity="${i<k?.5:1}" stroke="currentColor" stroke-width=".9"/>`}return bao(n*z+4,m*z+4,`Lưới ${m*n} ô, tô ${k} ô`,s)};
 /* bảng nhỏ: hàng đầu là tiêu đề */
@@ -66,5 +74,5 @@ const khoiLP=(a,b,c,ten)=>{const z=26,d=12,W=a*z+b*d+8,H=c*z+b*d+8,X=(i,k)=>4+i*
   for(let k=0;k<b;k++)for(let j=0;j<c;j++)o([[X(a,k),Y(j,k)],[X(a,k+1),Y(j,k+1)],[X(a,k+1),Y(j+1,k+1)],[X(a,k),Y(j+1,k)]],.6);
   return bao(W,H,ten||`Khối hộp ${a} × ${b} × ${c} khối lập phương nhỏ`,s,Math.min(300,W*1.3))};
 /* hình hộp chữ nhật có ghi ba kích thước */
-const hopKT=(a,b,c)=>bao(290,176,`Hình hộp chữ nhật ${a}, ${b}, ${c}`,'<path d="M20 60H200V150H20ZM20 60L70 20H250L200 60M250 20V110L200 150" fill="var(--accent)" fill-opacity=".12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 150L70 110H250M70 110V20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/>'+T(110,170,a,'font-weight="700"')+T(244,146,b,'font-weight="700"')+T(272,70,c,'font-weight="700"'),320);
-module.exports={khoiLP,hopKT,tia,sd,bg,luoi,bang,dt,chia,dh,canh,vat,que,o10,mang,nhom,tach,N,bao,T};
+const hopKT=(a,b,c)=>bao(304,176,`Hình hộp chữ nhật ${a}, ${b}, ${c}`,'<path d="M20 60H200V150H20ZM20 60L70 20H250L200 60ZM200 60L250 20V110L200 150Z" fill="var(--accent)" fill-opacity=".12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 150L70 110H250M70 110V20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/>'+T(110,170,a,'font-weight="700"')+T(244,146,b,'font-weight="700"')+T(Math.max(272,256+String(c).length*4.6),70,c,'font-weight="700"'),320);
+module.exports={PS,khoiLP,hopKT,tia,sd,bg,luoi,bang,dt,chia,dh,canh,vat,que,o10,mang,nhom,tach,N,bao,T};

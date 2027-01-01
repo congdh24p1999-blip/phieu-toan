@@ -109,8 +109,8 @@ main{max-width:800px;padding:26px 0 90px}.mo h1{font-size:clamp(1.9rem,5vw,2.9re
 .tln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:600}
 .tln input{width:140px;min-height:46px;padding:8px 12px;border:1.5px solid #b9c0ca;border-radius:9px;background:#fff;color:#111;font-size:1.05rem}
 .tln button{min-width:46px;min-height:46px;border:1.5px solid #c9ced6;border-radius:9px;background:#fff;color:#111}
-.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
-.giai{margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
+.lg{margin-top:4px}.giai ol{margin:4px 0 0;padding-left:22px}.giai li+li{margin-top:4px}.giai a{color:#95530b}
+.giai{--surface:#fffdf8;--line:#e2d9c8;--accent:#95530b;--pen:#c2382b;--ok:#1b7350;margin-top:12px;padding:11px 14px;background:#f4f1ea;border-radius:10px;color:#222}
 .cau .nut.phu{border-color:#95530b;color:#95530b}
 .diem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;padding:20px 22px;border-radius:14px;background:var(--accent-soft);margin-top:14px}
 .diem .to{font:600 3.1rem/1 var(--font-display);color:var(--accent)}.diem .to small{font-size:1.2rem}
@@ -151,7 +151,8 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
 /* lớp 1 – 5: đặt tính, hình xếp cạnh nhau; lớp 1 – 2 chữ to hơn */
 .tinhdoc,.chiadoc pre{font:600 1.15rem/1.45 ui-monospace,Consolas,Menlo,monospace;margin:0}.tinhdoc{width:fit-content;margin:12px auto;text-align:left}.tinhdoc u,.chiadoc u{text-decoration:none;display:inline-block;border-bottom:1.6px solid currentColor}
 .chiadoc{display:flex;width:fit-content;margin:12px auto}.chiadoc pre+pre{border-left:1.6px solid currentColor;padding-left:10px;margin-left:10px}
-.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong{flex:1 1 130px}
+.canhnhau{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}.canhnhau .cong,.canhnhau .cochu{flex:1 1 130px}
+.chuh{text-align:center;font-weight:700;margin:2px 0 10px}.giua .gt{margin:0 auto;width:auto}
 .nho-tuoi main{font-size:1.15rem}.nho-tuoi .cau{font-size:1.18rem}
 .rt{white-space:nowrap;-webkit-text-fill-color:transparent}
 .rt>.ov{position:relative;display:inline-block;line-height:1.15;margin-left:.08em;padding:.07em .1em 0 .06em;border-top:max(1px,.065em) solid currentColor;-webkit-text-fill-color:currentcolor}
@@ -201,29 +202,44 @@ sub{line-height:0;font-size:.72em}.gap{color:var(--ok)}.lt>ol{padding-left:22px}
    24
     0</pre><pre><u>4    </u>
 2,16</pre></div><div class="hoi"><p><b>Hỏi nhanh.</b> 9,6 : 3 bằng</p><div class="da"><button type="button">32</button><button type="button">3,2</button><button type="button">0,32</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt" id="ly1"><h3>2. Chia tiếp khi còn dư</h3><p>Chia số tự nhiên mà còn dư thì viết dấu phẩy vào thương, thêm chữ số 0 vào số dư rồi chia tiếp: 7 : 4 = 1,75.</p><div class="sai"><b>Hay sai:</b> Ghi số dư ngay sau dấu phẩy: 5 : 2 = 2,1.</div><div class="hoi"><p><b>Hỏi nhanh.</b> 5 : 2 viết dưới dạng số thập phân là</p><div class="da"><button type="button">2,1</button><button type="button">0,25</button><button type="button">2,5</button></div><p class="kq" role="status"></p></div></div>
-<div class="lt" id="ly2"><h3>3. Chia cho số thập phân</h3><p>Chuyển dấu phẩy ở <b>cả hai số</b> sang phải cùng số chữ số để số chia thành số tự nhiên: 7,2 : 0,3 = 72 : 3 = 24.</p><div class="hoi"><p><b>Hỏi nhanh.</b> 4,5 : 0,15 bằng phép chia nào?</p><div class="da"><button type="button">450 : 15</button><button type="button">45 : 15</button><button type="button">4,5 : 15</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly1"><h3>2. Chia tiếp khi còn dư</h3><p>Chia số tự nhiên mà còn dư thì viết dấu phẩy vào thương, thêm chữ số 0 vào số dư rồi chia tiếp: 7 : 4 = 1,75.</p><div class="chiadoc" role="img" aria-label="Đặt tính 7 : 4 = 1,75"><pre>7
+30
+ 20
+  0</pre><pre><u>4    </u>
+1,75</pre></div><div class="sai"><b>Hay sai:</b> Ghi số dư ngay sau dấu phẩy: 5 : 2 = 2,1.</div><div class="hoi"><p><b>Hỏi nhanh.</b> 5 : 2 viết dưới dạng số thập phân là</p><div class="da"><button type="button">2,1</button><button type="button">0,25</button><button type="button">2,5</button></div><p class="kq" role="status"></p></div></div>
+<div class="lt" id="ly2"><h3>3. Chia cho số thập phân</h3><p>Chuyển dấu phẩy ở <b>cả hai số</b> sang phải cùng số chữ số để số chia thành số tự nhiên: 7,2 : 0,3 = 72 : 3 = 24.</p><div class="cong" style="max-width:366.91200000000003px"><svg viewBox="0 0 330.6 68" role="img" aria-label="Sơ đồ: 7,2 : 0,3, 72 : 3, 24"><rect x="3" y="30" width="93.4" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="49.7" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">7,2 : 0,3</text><path d="M100.4 47H188" fill="none" stroke="var(--pen)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 0L-9 -4.5V4.5Z" transform="translate(193 47) rotate(0)" fill="var(--pen)"/><text x="146.2" y="39" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" style="fill:var(--pen)">× 10 cả hai</text><rect x="196" y="30" width="67.6" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="229.8" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">72 : 3</text><text x="276.6" y="53" text-anchor="middle" fill="currentColor" font-size="19" font-weight="700" style="fill:var(--pen)">=</text><rect x="289.6" y="30" width="38" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="308.6" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">24</text></svg></div><div class="hoi"><p><b>Hỏi nhanh.</b> 4,5 : 0,15 bằng phép chia nào?</p><div class="da"><button type="button">450 : 15</button><button type="button">45 : 15</button><button type="button">4,5 : 15</button></div><p class="kq" role="status"></p></div></div>
 <div class="lt" id="ly3"><h3>4. Nhớ nhanh trước khi kiểm tra</h3><table class="nho"><tr><th scope="row">Dấu phẩy ở thương</th><td>Viết trước khi hạ phần thập phân</td></tr><tr><th scope="row">Còn dư</th><td>Thêm chữ số 0 rồi chia tiếp</td></tr><tr><th scope="row">Số chia có dấu phẩy</th><td>Chuyển dấu phẩy cả hai số</td></tr><tr><th scope="row">Số bị chia</th><td>Thương × số chia</td></tr></table></div><div class="tiep"><a class="nut" href="#dg">Tiếp: Dạng bài</a></div></section>
 
 <section class="phan" id="dg" aria-label="Các dạng bài và cách giải">
 <div class="dg" id="dg0"><h2>Dạng 1. Chia số thập phân</h2><p class="mucdo">Nhận biết, thông hiểu</p><div class="ruot">
 <div><h3>Nhận ra dạng này</h3><p>Đặt tính, tính thương.</p></div><div><h3>Cách giải</h3><ol><li>Làm cho số chia thành số tự nhiên.</li><li>Chia từ trái sang phải, nhớ dấu phẩy ở thương.</li><li>Thử lại bằng phép nhân.</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>Tính 15,48 : 1,2.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Chuyển dấu phẩy một chữ số: 154,8 : 12.</li><li>154,8 : 12 = 12,9.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>Tính 15,48 : 1,2.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Chuyển dấu phẩy một chữ số: 154,8 : 12.</li><li>154,8 : 12 = 12,9.<div class="chiadoc" role="img" aria-label="Đặt tính 154,8 : 12 = 12,9"><pre>154,8
+ 34
+ 10 8
+    0</pre><pre><u>12   </u>
+12,9</pre></div></li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Chỉ chuyển dấu phẩy ở số chia.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg1">Tiếp: Dạng 2</a></div></div>
 <div class="dg" id="dg1"><h2>Dạng 2. Tìm số bị chia</h2><p class="mucdo">Thông hiểu</p><div class="ruot">
 <div><h3>Nhận ra dạng này</h3><p>Có ô trống ở phép chia.</p></div><div><h3>Cách giải</h3><ol><li>Số bị chia = thương × số chia.</li><li>Số chia = số bị chia : thương.</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>□ : 0,5 = 8,4.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>□ = 8,4 × 0,5.</li><li>□ = 4,2.</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>□ : 0,5 = 8,4.</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>□ = 8,4 × 0,5.</li><li>□ = 4,2.<div class="cong" style="max-width:153.21600000000004px"><svg viewBox="0 0 139.8 80" role="img" aria-label="Sơ đồ: □, 8,4"><rect x="3" y="30" width="38" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="22" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">□</text><path d="M45 39H87" fill="none" stroke="var(--pen)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 0L-9 -4.5V4.5Z" transform="translate(92 39) rotate(0)" fill="var(--pen)"/><text x="68" y="31" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" style="fill:var(--pen)">: 0,5</text><path d="M91 55H49" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 0L-9 -4.5V4.5Z" transform="translate(44 55) rotate(180)" fill="var(--ok)"/><text x="68" y="73" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" style="fill:var(--ok)">× 0,5</text><rect x="95" y="30" width="41.8" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="115.9" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">8,4</text></svg></div></li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Lấy 8,4 : 0,5.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg0">Dạng 1</a><a class="nut phu" href="#dg2">Tiếp: Dạng 3</a></div></div>
 <div class="dg" id="dg2"><h2>Dạng 3. Bài toán có lời văn</h2><p class="mucdo">Thông hiểu, vận dụng</p><div class="ruot">
 <div><h3>Nhận ra dạng này</h3><p>Chia đều, rót đều, tìm cạnh khi biết diện tích.</p></div><div><h3>Cách giải</h3><ol><li>Chia để tìm một phần hoặc số phần.</li><li>Bài rút về đơn vị: chia rồi nhân.</li></ol></div>
-<div class="vd"><h3>Ví dụ mẫu</h3><p>5 chai như nhau chứa 3,75 l nước mắm. 8 chai chứa bao nhiêu lít?</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Mỗi chai: 3,75 : 5 = 0,75 (l).</li><li>8 chai: 0,75 × 8 = 6 (l).</li></ol></div>
+<div class="vd"><h3>Ví dụ mẫu</h3><p>5 chai như nhau chứa 3,75&nbsp;l nước mắm. 8 chai chứa bao nhiêu lít?</p><div class="hang" hidden><button type="button" class="nut phu mo-buoc">Xem bước giải đầu tiên</button></div><ol class="bg"><li>Mỗi chai: 3,75 : 5 = 0,75 (l).</li><li>8 chai: 0,75 × 8 = 6 (l).<div class="cong" style="max-width:257.37600000000003px"><svg viewBox="0 0 232.8 68" role="img" aria-label="Sơ đồ: 3,75, 0,75, 6"><rect x="3" y="30" width="50.4" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="28.2" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">3,75</text><path d="M57.4 47H89.4" fill="none" stroke="var(--pen)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 0L-9 -4.5V4.5Z" transform="translate(94.4 47) rotate(0)" fill="var(--pen)"/><text x="75.4" y="39" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" style="fill:var(--pen)">: 5</text><rect x="97.4" y="30" width="50.4" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="122.6" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">0,75</text><path d="M151.8 47H183.8" fill="none" stroke="var(--pen)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 0L-9 -4.5V4.5Z" transform="translate(188.8 47) rotate(0)" fill="var(--pen)"/><text x="169.8" y="39" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700" style="fill:var(--pen)">× 8</text><rect x="191.8" y="30" width="38" height="34" rx="8" fill="var(--surface)" fill-opacity="1" stroke="var(--accent)" stroke-width="1.7"/><text x="210.8" y="52" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">6</text></svg></div><div class="canhnhau"><div class="chiadoc" role="img" aria-label="Đặt tính 3,75 : 5 = 0,75"><pre>3,75
+3 7
+  25
+   0</pre><pre><u>5    </u>
+0,75</pre></div><pre class="tinhdoc" role="img" aria-label="Đặt tính 0,75 × 8 = 6,00">  0,75
+× <u>   8</u>
+  6,00</pre></div></li></ol></div>
 <div class="sai" style="margin:0"><b>Hay sai:</b> Lấy 3,75 × 8.</div><div><h3>Luyện dạng này</h3><p>Trả lời đúng hai câu liền là đạt.</p><div class="hang"><button type="button" class="nut bat">Lấy câu để luyện</button></div><div class="luyen"></div></div></div>
 <div class="tiep"><a class="nut phu" href="#dg1">Dạng 2</a><a class="nut phu" href="#tu">Tiếp: Tự luyện cả bài</a></div></div></section>
 <section class="phan" id="tu"><h2>Tự luyện và chấm điểm</h2><p class="dan">8 câu trải đều các dạng của bài. Nộp bài là có điểm và lời giải từng câu; mỗi lần đặt lại là một bộ câu mới.</p><button type="button" class="nut" id="tuBat">Bắt đầu làm bài</button><div id="tuBox"></div>
 <nav class="ke" aria-label="Bài trước, bài sau"><a href="bai-21.html"><span>Bài trước</span>Bài 21. Phép nhân số thập phân</a><a href="bai-23.html"><span>Bài tiếp theo</span>Bài 23. Nhân, chia số thập phân với 10; 100; 1&nbsp;000; … hoặc với 0,1; 0,01; 0,001; …</a><a href="./"><span>Tất cả các bài</span>Mục lục Toán 5</a></nav></section>
 </main></div>
+<script src="../ve.js?v=5c5a3672"></script>
 <script>const HOC={"mon":"toan","lop":5,"bai":22,"kho":["../../mon/toan.js?v=4245e12d","../../lop/5.js?v=21adb138"],"hoi":[{"d":1,"g":"9 : 3 = 3, viết dấu phẩy, 6 : 3 = 2."},{"d":2,"g":"5 : 2 = 2 (dư 1); thêm 0 được 10; 10 : 2 = 5."},{"d":0,"g":"Số chia có 2 chữ số sau dấu phẩy nên chuyển cả hai số 2 chữ số."}],"dang":[["th5-22-kq","th5-22-kqt","th5-22-tn","th5-22-tnt","th5-22-max","th5-22-dempt","th5-22-demptt","th5-22-sst","th5-22-bieu","th5-22-bieut"],["th5-22-tp","th5-22-tpt"],["th5-22-bt","th5-22-btt","th5-22-bt2","th5-22-bt2t","th5-22-can","th5-22-cant"]],"tenDang":["Chia số thập phân","Tìm số bị chia","Bài toán có lời văn"],"tu":{"so":8,"nlc":5,"ds":0,"tln":3},"giai":{"th5-22-kq":["#","=>?"],"th5-22-kqt":["#","=>?"],"th5-22-tn":["#","=>?"],"th5-22-tnt":["#","=>?"],"th5-22-max":["#","=>?"],"th5-22-dempt":["#","=>?"],"th5-22-demptt":["#","=>?"],"th5-22-sst":["#","=>?"],"th5-22-bieu":["#","=>?"],"th5-22-bieut":["#","=>?"],"th5-22-tp":["#","=>?"],"th5-22-tpt":["#","=>?"],"th5-22-bt":["#","=>?"],"th5-22-btt":["#","=>?"],"th5-22-bt2":["#","=>?"],"th5-22-bt2t":["#","=>?"],"th5-22-can":["#","=>?"],"th5-22-cant":["#","=>?"]}};
 function qzNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');
@@ -302,10 +318,10 @@ function veTD(){
 /* đếm lượt (GoatCounter, không cookie, không gửi bài làm): hoc-luyen/9-bai18, hoc-nop/9-bai18, hoc-doi-cau/9-bai18; Vật lí: hoc-luyen/ly-10-bai9 */
 const daDem=new Set(),dem1=n=>{if(daDem.has(n))return;daDem.add(n);try{window.goatcounter.count({path:`${n}/${HOC.mon==='toan'?'':HOC.mon+'-'}${HOC.lop}-bai${HOC.bai}`,title:n,event:true})}catch(e){}};
 /* ---- tải ngân hàng câu hỏi ---- */
-const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* chỉ có ở trang lớp 1, 2 (hoc/be.js) */
+const BE_=typeof BE==='object'?BE:null,DOC_=typeof DOC==='object'?DOC:null;   /* BE: Toán lớp 1, 2 (hoc/be.js) và lớp 3 – 5 (hoc/ve.js, chỉ có BE.hinh); DOC: lớp 1, 2 */
 let nap=null;
 const taiJS=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error(u));document.head.append(s)});
-const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
+const napKho=()=>nap=nap||HOC.kho.reduce((p,u)=>p.then(()=>taiJS(u)),Promise.resolve()).then(themCau).then(()=>{if(BE_&&BE_.ic&&typeof thIco==='function')thIco=(k,x,y)=>BE_.ic(k,x,y,30)}).catch(e=>{nap=null;throw e});
 const LOI='<p class="sai">Chưa tải được câu hỏi. Em kiểm tra mạng rồi bấm lại nhé.</p>';
 const daGap=new Set();
 function sinh(kind,id){
@@ -313,8 +329,8 @@ function sinh(kind,id){
   for(let k=0;k<12;k++){q=t.gen(new RNG(`hoc|${id}|${Math.random()}`));if(!daGap.has(q.stem+JSON.stringify(q.opts||q.items||'')))break}
   if(HOC.giai)q.giai=buocGiai(q,HOC.giai[id]);
   daGap.add(q.stem+JSON.stringify(q.opts||q.items||''));
-  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* lớp 1, 2: hình minh hoạ của câu */
-    const L=q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
+  if(BE_)try{q.be=BE_.hinh({de:q.stem,giai:q.giai||[q.sol],lop:HOC.lop,bai:HOC.bai,ma:id,dap:q.opts?q.opts[q.ans]:q.ans});   /* Toán lớp 1 – 5: hình minh hoạ của câu */
+    const L=BE_.bieuTuong&&q.opts&&!/<svg/.test(q.stem+q.opts)?q.opts.map(o=>BE_.bieuTuong(BE_.chu(o))):[];if(L.length&&L.every(Boolean)&&new Set(L).size>1)q.opts=q.opts.map((o,i)=>BE_.nho(L[i])+o)}catch(e){}
   return{kind,id,q,lv:t.lv,a:kind==='ds'?[]:null,xong:false};
 }
 const loai=id=>['nlc','ds','tln'].find(k=>T[k][id]);
@@ -337,8 +353,8 @@ function veCau(c,so){
   if(coH)h+=tl&&!k&&!c.xem?'<div class="xemh"><button type="button" class="nut phu" data-xem>Xem hình gợi ý</button></div>':q.be.truoc;
   if(c.kind==='nlc')h+=`<div class="pa ${optClass(q.opts)}">${q.opts.map((o,j)=>`<button type="button" data-a="${j}" aria-pressed="${c.a===j}" class="${k?(j===q.ans?'key':c.a===j?'wr':''):c.a===j?'on':''}"${k?' disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>`;
   if(c.kind==='ds')h+=q.items.map((x,j)=>`<div class="y"><div><b>${'abcd'[j]})</b> ${x.text}</div><div class="dsn">${[true,false].map(v=>`<button type="button" data-j="${j}" data-v="${v?1:0}" aria-pressed="${c.a[j]===v}" class="${c.a[j]===v?'on ':''}${k&&x.truth===v?'key':''}"${k?' disabled':''}>${v?'Đúng':'Sai'}</button>`).join('')}</div>${k?`<div class="ly">${ngh(x.why)}</div>`:''}</div>`).join('');
-  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
-  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:ngh(q.sol)}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
+  if(c.kind==='tln')h+=`<div class="tln"><label for="${c.ma}">Đáp số</label><input id="${c.ma}" type="text" inputmode="decimal" autocomplete="off"${k?' disabled':''}>${q.unit?`<span>${donVi(q).trim()}</span>`:''}${k||HOC.mon==='toan'&&HOC.lop<=5?'':'<button type="button" data-dau aria-label="Đổi dấu đáp số">±</button>'}</div>`;
+  if(k&&c.kind!=='ds')h+=`<div class="giai">${DOC_?DOC_.nut('giai'):''}<b>Lời giải.</b> ${c.kind==='tln'?`Đáp số: <b>${fmtAns(q.ans)}${donVi(q)}</b>. `:`Chọn <b>${'ABCD'[q.ans]}</b>. `}${q.giai?`<ol>${q.giai.map(g=>`<li>${ngh(g)}</li>`).join('')}</ol>`:`<div class="lg">${ngh(q.sol)}</div>`}${q.be?q.be.sau:''}${HOC.pi&&HOC.pi.includes(c.id)?'<p>Thay π ≈ 3,14 thì kết quả lệch một chút, máy vẫn tính đúng.</p>':''}${c.cua!=null&&d<1?`<p><a href="#dg${c.cua}">Xem cách giải dạng này</a></p>`:''}</div>`;
   return prettyMath(h).replace(/\((\d+)\)(?=²|<sup>)/g,'$1');   /* (2)² viết gọn thành 2² */
 }
 let dem=0;
