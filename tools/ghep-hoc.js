@@ -239,6 +239,12 @@ document.querySelectorAll('[data-bai]').forEach(a=>{const n=a.dataset.bai,T=M['$
   if(x.length){a.closest('details').open=true;const s=x.join(' · ');e.textContent=s[0].toUpperCase()+s.slice(1);if(dg>=d&&T.best>=8)a.classList.add('xong')}});}</script>
 ${DEM}</body></html>
 `;}
+/* mục lục rút gọn của các môn khác Toán cho trang Tự luyện (src/tuluyen.js): hoc/muc-luc.json. Toán đã có tên bài trong ngân hàng của trang */
+function mucLucGon(){
+  const R={};for(const K in CO){const [mon,l]=K.split('-'),lop=+l;if(mon==='toan')continue;
+    const {dsBai,tenCh,hk1Lop,nhomLop}=kho(mon),co=new Set(CO[K]),L=dsBai(lop).filter(b=>co.has(b.n));
+    R[K]={hk1:hk1Lop(lop),nhom:nhomLop(lop),ch:Array.from({length:Math.max(...L.map(b=>b.ch))},(_,i)=>{const c=tenCh(lop,i+1);return[c.so,c.ten]}),bai:L.map(b=>[b.n,b.ch,b.title])}}
+  return JSON.stringify(R)}
 /* giữ dấu trừ với phân số, số có dấu cách hàng nghìn và "x = 2" trên cùng một dòng (chỉ phần chữ, không đụng mã) */
 const lien=h=>gocMu(h).replace(/−(<span class="fr"><span>(?:(?!<span).)*?<\/span><span>(?:(?!<span).)*?<\/span><\/span>)/g,'<span class="lien">−$1</span>').replace(/(\d) (?=\d{3}(?!\d))/g,'$1&nbsp;').replace(/(<\/i>|<\/sub>|<\/sup>|′) ([=≠>]) (?=−?\d)/g,'$1&nbsp;$2&nbsp;');
 /* Toán lớp 1 – 5: số và đơn vị không rời nhau khi xuống dòng */
@@ -249,6 +255,7 @@ const BAI={},CO={};
 for(const [,B] of dsHoc()){const K=`${B.mon}-${B.lop}`;BAI[`${K}-${B.bai}`]=B;(CO[K]=CO[K]||[]).push(B.bai)}
 const ghi=(K,ten,h)=>{const ra=XEM?path.join(XEM,ten):path.join(GOC,'hoc',K,ten);fs.mkdirSync(path.dirname(ra),{recursive:true});fs.writeFileSync(ra,h);console.log('bài học',path.relative(GOC,ra),Math.round(h.length/1024)+' KB')};
 if(CO['toan-1']){if(XEM)fs.writeFileSync(path.join(XEM,'be.js'),beJS());else ghi('.','be.js',beJS())}
+if(!XEM)ghi('.','muc-luc.json',mucLucGon());
 if(CO['toan-3']){if(XEM)fs.writeFileSync(path.join(XEM,'ve.js'),veJS());else ghi('.','ve.js',veJS())}
 /* môn khác Toán: ngân hàng rút gọn của lớp nằm cạnh các bài (hoc/<môn>-<lớp>/kho.js), ghi trước để lấy số phiên bản */
 for(const K in CO){const [m,l]=K.split('-');if(m!=='toan'&&K.startsWith(LOC))ghi(K,'kho.js',lopKho(m,+l))}

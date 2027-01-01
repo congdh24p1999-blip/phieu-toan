@@ -12,6 +12,8 @@
       localStorage.setItem(k,JSON.stringify(o))}catch(_){}
   });
   if(!MON.ls)return;
+  /* link Tự luyện ở trang tạo đề môn khác: mở đúng môn, đúng lớp đang chọn */
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="tuluyen=1"]');if(a)a.href=`./?tuluyen=1&mon=${MON_MD}&lop=${+new URLSearchParams(location.search).get('g')||state.grade}`},true);
   $1('#gradeSeg').innerHTML=MON.lop.map(g=>`<label><input type="radio" name="grade" value="${g}">${g}</label>`).join('');
   $1('#gradeSeg').insertAdjacentHTML('afterend','<p class="hint" id="gradeHint"></p>');
   $1('#termSeg').parentElement.insertAdjacentHTML('afterend',`<div class="field only-exam" id="pvField" role="group" aria-labelledby="pvLbl">${MON.oPhamVi}</div>`);
