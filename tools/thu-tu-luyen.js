@@ -1,5 +1,6 @@
 /* Thử trang Tự luyện (?tuluyen=1) bằng trình duyệt: node tools/thu-tu-luyen.js   (sau src/build.sh)
    Lớp có trang bài học: học từng bài là phần chính, tiến độ và nút học tiếp đúng, khung tạo phiếu gập sẵn mà vẫn dùng được.
+   Môn khác Toán (Khoa học tự nhiên 6 – 9; Vật lí, Hoá học, Sinh học 10 – 12): hàng chọn môn, mục lục đủ bài, nhớ môn, link từ trang tạo đề của môn.
    Lớp khác: chọn bài, tạo phiếu như cũ. Ảnh ở src/out/tu-luyen/. Thoát mã 1 nếu có lỗi. */
 const path=require('path'),fs=require('fs'),http=require('http');
 let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
@@ -25,7 +26,7 @@ async function thu(br,U,ten,o){
     await lop(g);await tran('lớp '+g);const co=!!HOC[g];
     if(!!await p.$('.tuhoc')!==co)fail(`${ten} lớp ${g}: phần học từng bài ${co?'thiếu':'thừa'}`);
     if(await p.isVisible('#tuGo')===co)fail(`${ten} lớp ${g}: khung tạo phiếu ${co?'phải gập sẵn':'phải hiện sẵn'}`);
-    for(const m of ['ly','hoa','sinh','khtn'])for(const l of m==='khtn'?[6,7,8,9]:[10,11,12])if(!!await p.$(`a[href="hoc/${m}-${l}/"]`)!==(g===l))fail(`${ten} lớp ${g}: lối vào trang học ${m}-${l} ${g===l?'thiếu':'thừa'}`);
+    {const co=(await p.$$eval('input[name=mon]',l=>l.map(e=>e.value))).join(),can=g<6?'':g<10?'toan,khtn':'toan,ly,hoa,sinh';if(co!==can)fail(`${ten} lớp ${g}: hàng chọn môn là "${co}", cần "${can}"`)}
     if(co){
       const L=await p.$$eval('.tuhoc li a',l=>l.map(a=>a.getAttribute('href')));
       if(L.length!==HOC[g])fail(`${ten} lớp ${g}: ${L.length} bài, cần ${HOC[g]}`);
@@ -33,6 +34,28 @@ async function thu(br,U,ten,o){
       if(await p.$$eval('.tuhoc details[open]',l=>l.length)!==1)fail(`${ten} lớp ${g}: cần mở sẵn đúng một chương`);
       if(await p.$('.tutiep'))fail(`${ten} lớp ${g}: chưa học bài nào mà có nút học tiếp`)}
     if(g>7)await p.screenshot({path:`${OUT}/${ten}-lop-${g}.png`,fullPage:true})}
+  /* môn khác Toán: đủ bài như thư mục hoc/, tiến độ riêng từng môn, đổi lớp giữ môn, tải lại vẫn nhớ */
+  const chonMon=async m=>{await p.evaluate(m=>{const e=document.querySelector(`input[name=mon][value="${m}"]`);e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))},m);await p.waitForSelector(m==='toan'?'#tuGo':'.tuhoc li a[href^="hoc/'+m+'-"]',{state:'attached'})};
+  const doiLop=async(g,m)=>{await p.evaluate(g=>{const e=document.querySelector(`input[name=g][value="${g}"]`);e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))},g);await p.waitForSelector(`.tuhoc li a[href^="hoc/${m}-${g}/"]`,{state:'attached'})};
+  const TEN={ly:'Vật lí',hoa:'Hoá học',sinh:'Sinh học',khtn:'Khoa học tự nhiên'};
+  for(const [m,cac] of [['khtn',[6,7,8,9]],['ly',[10,11,12]],['hoa',[10,11,12]],['sinh',[10,11,12]]]){
+    await lop(cac[0]);await chonMon(m);
+    for(const g of cac){if(g!==cac[0])await doiLop(g,m);await tran(`${m} ${g}`);
+      const L=await p.$$eval('.tuhoc li a',l=>l.map(a=>a.getAttribute('href'))),can=fs.readdirSync(path.join(GOC,`hoc/${m}-${g}`)).filter(f=>/^bai-/.test(f)).map(f=>`hoc/${m}-${g}/${f}`);
+      if([...L].sort().join()!==can.sort().join())fail(`${ten} ${m} ${g}: ${L.length} bài, cần ${can.length}`);
+      if(await p.$$eval('.tuhoc details[open]',l=>l.length)!==1)fail(`${ten} ${m} ${g}: cần mở sẵn đúng một chương`);
+      if(await chu('#tuHocH')!==`Học ${TEN[m]} ${g} theo từng bài`||await p.$('#tuGo'))fail(`${ten} ${m} ${g}: sai phần học từng bài`);
+      if(!!await p.$('.tuwrap a[href^="on-thi-tot-nghiep"]')!==(g===12))fail(`${ten} ${m} ${g}: lối vào ôn thi tốt nghiệp`)}
+    await p.screenshot({path:`${OUT}/${ten}-${m}.png`,fullPage:true});await chonMon('toan')}
+  await lop(10);await chonMon('hoa');await p.goto(U+'?tuluyen=1');await p.waitForSelector('.tuhoc');if(!/Hoá học 10/.test(await chu('#tuHocH')))fail(ten+': tải lại không nhớ môn Hoá học');
+  await p.evaluate(()=>{const e=document.querySelector('input[name=g][value="3"]');e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))});await p.waitForSelector('#tuGo',{state:'attached'});if(!/Toán 3/.test(await chu('#tuHocH')))fail(ten+': lớp 3 phải về Toán');
+  await doiLop(8,'khtn');
+  await p.goto(U+'?mon=ly&lop=11');await p.waitForSelector('.sitefoot a[href*="tuluyen=1"]');await p.click('.tcnav a[href*="tuluyen=1"]');await p.waitForSelector('.tuhoc');if(!/Vật lí 11/.test(await chu('#tuHocH'))||!/\?tuluyen=1$/.test(p.url()))fail(ten+': bấm Tự luyện ở trang Vật lí 11 không mở Vật lí 11');
+  await p.evaluate(()=>localStorage.setItem('xdt-hoc',JSON.stringify({'ly-11-2':{best:9}})));await p.reload();await p.waitForSelector('.tuhoc');if(!/Học bài kế: Bài 3\./.test(await chu('.tutiep')))fail(ten+': Vật lí 11 không gợi ý Bài 3');
+  await p.evaluate(()=>localStorage.removeItem('xdt-hoc'));await chonMon('toan');
+  /* mất mạng khi tải mục lục: có lối vào trang học của môn */
+  await p.route('**/hoc/muc-luc.json',r=>r.abort());await p.reload();await p.waitForSelector('#tuGo',{state:'attached'});await p.evaluate(()=>{const e=document.querySelector('input[name=mon][value="sinh"]');e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))});
+  await p.waitForSelector('.qzcard a[href="hoc/sinh-11/"]');await p.unroute('**/hoc/muc-luc.json');await chonMon('toan');
   /* học một phần Bài 2, rồi nắm chắc Bài 5: tiến độ và nút học tiếp */
   await lop(10);await p.evaluate(()=>document.querySelectorAll('.tuhoc details').forEach(d=>d.open=true));
   await p.click('.tuhoc li a[href$="/bai-2.html"]');await p.waitForSelector('.hoi');
@@ -53,6 +76,6 @@ async function thu(br,U,ten,o){
 }
 may.listen(0,async()=>{
   const U=`http://localhost:${may.address().port}/`,br=await pw.chromium.launch();
-  await thu(br,U,'may-tinh',{viewport:{width:1280,height:900}});
-  await thu(br,U,'dien-thoai',{viewport:{width:360,height:780},isMobile:true,hasTouch:true});
+  await Promise.all([thu(br,U,'may-tinh',{viewport:{width:1280,height:900}}),
+    thu(br,U,'dien-thoai',{viewport:{width:360,height:780},isMobile:true,hasTouch:true})]);
   await br.close();may.close();console.log(fails.length?`${fails.length} lỗi`:'Trang Tự luyện: không có lỗi');process.exit(fails.length?1:0)});

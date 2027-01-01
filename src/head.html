@@ -479,6 +479,7 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
 .tuf{margin:16px 0 0}
 .tul{display:block;font-weight:700;font-size:.92rem;margin:0 0 6px}
 .tuseg label{padding:9px 6px;font-size:.92rem}
+.tuseg:has([name=mon]) label{flex:1 1 auto}
 .tucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .tucard{position:relative;display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--bg)}
 .tucard input{position:absolute;opacity:0;pointer-events:none}
@@ -845,4 +846,4 @@ body[data-view=quiz] .app,body[data-view=quiz] .bugtoast{display:none!important}
     </div>
   </div>
   <div id="qz" class="qz" hidden></div>
-  <footer class="qzfoot noprint"><span class="chi-toan"><a href="./?tuluyen=1">Tự luyện</a> · </span><a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
+  <footer class="qzfoot noprint"><a href="./?tuluyen=1">Tự luyện</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="quyen-rieng-tu.html">Quyền riêng tư</a></footer>
