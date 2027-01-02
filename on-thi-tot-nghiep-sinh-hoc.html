@@ -301,6 +301,7 @@ ul.plain li{max-width:66ch}
     <a href="sinh-hoc.html">Đề Sinh học 6 – 12</a>
     <a href="khoa-hoc-tu-nhien.html">Đề Khoa học tự nhiên 6 – 9</a>
     <a href="./?tuluyen=1">Học sinh tự luyện</a>
+    <a href="on-thi-vao-10.html">Ôn thi vào lớp 10 môn Toán</a>
     <a href="on-thi-tot-nghiep.html">Ôn thi tốt nghiệp môn Toán</a>
     <a href="on-thi-tot-nghiep-vat-li.html">Ôn thi tốt nghiệp môn Vật lí</a>
     <a href="on-thi-tot-nghiep-hoa-hoc.html">Ôn thi tốt nghiệp môn Hoá học</a>
@@ -376,9 +377,9 @@ ul.plain li{max-width:66ch}
       var r=g/t,du=N.filter(tron),d=du.length?du.reduce(function(s,x){return s+((x.ch||{})[c]||[0,0])[1]},0)/du.length:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
       if(r<.8)hut.push({c:c,mat:(1-r)*d,ten:e.querySelector('b').textContent})});
     hut.sort(function(a,b){return b.mat-a.mat});var T=hut.slice(0,3);
-    K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả tám chủ đề. Thử tăng mức độ của đề, hoặc làm đủ 50 phút như thi thật.')+'</p>'
+    K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length&&L[0].u?'Đề em vừa làm còn '+L[0].u+' câu tự luận chưa tự chấm nên chưa biết chủ đề nào yếu.':!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả tám chủ đề. Thử tăng mức độ của đề, hoặc làm đủ 50 phút như thi thật.')+(L[0].u?' Mở đề mã '+esc(L[0].c)+' ở dưới, bấm Xem kết quả rồi đánh dấu các bước em làm đúng để tính cả phần tự luận.':'')+'</p>'
       +(T.length?'<ol class="truoc">'+T.map(function(x){return'<li><a href="#cd-'+x.c+'"><span>'+x.ten+'</span><small>mất '+so(x.mat)+' điểm</small></a></li>'}).join('')+'</ol>':'')
-      +'<details class="gd"'+(N.length>1?' open':'')+'><summary>Các đề đã làm</summary><ul class="gan">'+L.slice(0,5).map(function(x){return'<li><a href="sinh-hoc.html'+esc(x.q)+'"><span>Đề mã '+esc(x.c)+'</span><small>'+ngay(x.at)+(x.p?' · làm từng câu '+x.nd+'/'+x.nt:'')+'</small></a><b>'+(x.nd<x.nt?diem(x):so(x.sc)+'/10')+'</b></li>'}).join('')+'</ul></details>';
+      +'<details class="gd"'+(N.length>1||L[0].u?' open':'')+'><summary>Các đề đã làm</summary><ul class="gan">'+L.slice(0,5).map(function(x){return'<li><a href="sinh-hoc.html'+esc(x.q)+'"><span>Đề mã '+esc(x.c)+'</span><small>'+ngay(x.at)+(x.p?' · làm từng câu '+(x.nd+(x.u||0))+'/'+x.nt:'')+(x.u?' · chưa tự chấm '+x.u+' câu tự luận':'')+'</small></a><b>'+(x.u&&!Object.keys(x.ch).length?'–':x.nd<x.nt?diem(x):so(x.sc)+'/10')+'</b></li>'}).join('')+'</ul></details>';
     K.hidden=false;
     if(N.length)$('cdDan').textContent='Số bên phải là điểm em được trên số điểm của chủ đề trong một đề, tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+'. Bấm vào chủ đề để mở bài cần học.';
   }

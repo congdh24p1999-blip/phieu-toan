@@ -90,6 +90,7 @@ function tuDau(g,mon){
       ${chu?`<p class="qzsmall muted">${chu}</p>`:''}`;
 }
 function tuOnTN(mon){return`<p class="qznote goiy">Ôn thi tốt nghiệp THPT môn ${TU_TEN[mon]}: <a href="${TU_ON[mon]}"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`}
+const tuOnV10=()=>`<p class="qznote goiy">Ôn thi vào lớp 10 môn Toán: <a href="on-thi-vao-10.html"><b>làm đề thử theo kiểu đề của tỉnh em, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`;
 /* môn khác Toán: mục lục học từng bài; đề kiểm tra thì sang trang tạo đề của môn */
 function tuRenderMon(g,mon,root){
   const con=()=>TU.g===g&&tuMon(g)===mon,ve=giua=>{root.innerHTML=`<div class="qzwrap tuwrap">
@@ -130,7 +131,7 @@ function tuRender(){
       <p class="qzsmall muted">Mỗi lần bấm Bắt đầu là một bộ câu hỏi mới. Bài làm và lịch sử chỉ lưu trên máy này.</p>
       ${g===9||g===12?`<p class="qzsmall">Muốn có thêm phiếu in ra giấy, có lời giải chi tiết? Xem <a href="ban-phieu.html#toan-${g}">phiếu ôn thi ${g===9?'vào lớp 10':'tốt nghiệp THPT'} có lời giải</a>.</p>`:''}`;
   const ngay=`<p class="qznote goiy">Chưa biết luyện gì? Làm <a href="?moingay=${g}"><b>5 câu Toán hôm nay</b></a> của lớp ${g}: mỗi ngày một bộ 5 câu mới, ôn lại các bài đã học.</p>`;
-  const onTN=g===12?tuOnTN('toan'):'';
+  const onTN=g===12?tuOnTN('toan'):g===9?tuOnV10():'';
   root.innerHTML=`<div class="qzwrap tuwrap">
     ${tuBar()}
     <div class="qzcard">
