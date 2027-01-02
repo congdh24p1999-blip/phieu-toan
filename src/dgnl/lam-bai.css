@@ -69,6 +69,7 @@ body.co-tren .sheet{padding-top:0}
 .pa .kqd{border-color:var(--ok);border-width:2px}
 .pa .kqs{border-color:var(--warn-ink);border-style:dashed}
 .pa em{font-style:normal;font-size:.84rem;font-weight:600;flex:none}
+@media(max-width:480px){.pa label:has(em){flex-wrap:wrap}.pa em{flex-basis:100%;padding-left:2px}}
 .pa .kqd em{color:var(--ok)}.pa .kqs em{color:var(--warn-ink)}
 .y-ds{display:grid;gap:8px;margin-top:12px}
 .y-ds>div{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
@@ -79,6 +80,8 @@ body.co-tren .sheet{padding-top:0}
 .y-ds .ds span{display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-weight:600}
 .y-ds .ds input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .y-ds .ds input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.pa li,.y-ds>div{min-width:0}.pa,.y-ds{grid-template-columns:minmax(0,1fr)}
+.vs,.giai p{overflow-x:auto;overflow-y:hidden;padding-block:3px}
 .vs{width:100%;margin:4px 0 0;font-size:.96rem;color:var(--ink)}
 .vs b.d{color:var(--ok)}.vs b.s{color:var(--warn-ink)}
 .dien{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}
