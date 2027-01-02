@@ -54,7 +54,7 @@ function qzBuild(P){
     const used=new Set(items.map(it=>it.q.id));
     w.tl.forEach((q,i)=>addTL(q,i,pool2,used,1));
     chName=WS_CH_NAMES[g]||{};
-    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':'Phiếu bài tập '+monL(g).ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
+    info={title:wsIsTN(les)?'Phiếu ôn thi tốt nghiệp THPT':g===9&&!MON.ls&&P.get('tn')==='1'?'Luyện chủ đề thi vào lớp 10':'Phiếu bài tập '+monL(g).ten+' '+g,sub:wsTitleLes(g,les),code,ws:true,base:code};
     const md=(P.get('md')||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);
     if(md)info={...info,title:'5 câu Toán mỗi ngày',sub:`Toán ${g} · ngày ${+md[3]}/${+md[2]}/${md[1]}`};
   }else{
@@ -80,7 +80,7 @@ function qzBuild(P){
   const mdOk=/^\d{4}-\d\d-\d\d$/.test(P.get('md')||'')?P.get('md'):'';
   const tag=`${MON.ev}${practice?'luyen':'kt'}-${g}-${mdOk?'moingay':P.get('m')==='ws'?'phieu':(P.get('k')||'gk1')}${keepTL?'-tlg':''}${gm?'-sheet':''}${P.get('tu')==='1'?'-tu':''}`;
   return{md:mdOk,g,items,base:items.map(it=>it.q),info,chName,tlOrig,time,sol:practice||P.get('sol')!=='0',key,keepTL,practice,tn4,gs:gm?gm[0]:'',tu:P.get('tu')==='1',tag,vi:VI,
-    onTN:!!QZ_ONTN&&(MON.ls&&P.get('m')==='ws'?P.get('tn')==='1':g===12&&(P.get('m')==='ws'?wsIsTN((P.get('les')||'').split('.').map(Number)):P.get('k')==='tn')),deTN:!!QZ_ONTN&&g===12&&P.get('m')!=='ws'&&P.get('k')==='tn'};
+    onTN:qzOn(P,g),deTN:P.get('m')!=='ws'&&!!qzOn(P,g)};
 }
 /* câu khác cùng dạng (chế độ luyện tập): sinh lại từ đúng dạng câu đó với hạt giống mới */
 function qzCanRegen(it){return !!(T[it.kind]&&T[it.kind][it.q.id])}
@@ -146,18 +146,29 @@ function qzHistPut(extra){
     localStorage.setItem('xdt-hist'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
   if(QZ.m.md&&typeof mnSave==='function')mnSave(QZ.m.md,QZ.m.g,{done:extra.done?1:0,got:extra.got,nd:extra.nd,nt:extra.nt,at:Date.now()});
 }
-/* đề ôn thi tốt nghiệp Toán, Vật lí, Hoá học, Sinh học: điểm từng chủ đề của các đề gần nhất, trang on-thi-tot-nghiep.html (Vật lí: on-thi-tot-nghiep-vat-li.html, xdt-tn-ly; Hoá học: on-thi-tot-nghiep-hoa-hoc.html, xdt-tn-hoa; Sinh học: on-thi-tot-nghiep-sinh-hoc.html, xdt-tn-sinh) đọc để gợi ý nên ôn gì trước.
+/* đề ôn thi tốt nghiệp (lớp 12) và đề ôn thi vào lớp 10: điểm từng chủ đề của các đề gần nhất, lưu ở `luu`; trang ôn thi `trang` đọc để gợi ý nên ôn gì trước.
    Làm lại đúng đề cũ thì giữ kết quả lần đầu, vì lần sau em đã biết đáp án. */
 /* làm tròn 2 chữ số; đặt riêng ở đây vì r2 chỉ có trong ngân hàng Toán */
 const qzR2=v=>Math.round(v*100)/100;
 const QZ_ONTN={'':'on-thi-tot-nghiep.html','-ly':'on-thi-tot-nghiep-vat-li.html','-hoa':'on-thi-tot-nghiep-hoa-hoc.html','-sinh':'on-thi-tot-nghiep-sinh-hoc.html'}[MON.ls];
+/* vào lớp 10: gộp chương 8 vào 7 (thống kê và xác suất), chương 9 vào 5 (bài hình đường tròn dùng cả hai chương); tên chủ đề như CHU_DE trong on_thi_v10.py */
+const QZ_ONV10={trang:'on-thi-vao-10.html',luu:'xdt-v10',ten:'Ôn thi vào lớp 10',gom:{8:7,9:5},cd:{1:'Hệ hai phương trình bậc nhất hai ẩn',2:'Phương trình, bất phương trình bậc nhất',3:'Căn bậc hai, rút gọn biểu thức',4:'Hệ thức lượng trong tam giác vuông',5:'Đường tròn, tứ giác nội tiếp',6:'Hàm số y = ax², phương trình bậc hai, Viète',7:'Thống kê và xác suất',10:'Hình trụ, hình nón, hình cầu'}};
+/* trang ôn thi của bài này: lớp 12 ôn tốt nghiệp, Toán 9 ôn vào lớp 10; bài khác thì null. Phiếu luyện chủ đề mang tn=1 (Toán 12 nhận theo mã chủ đề trên 100) */
+function qzOn(P,g){
+  const ws=P.get('m')==='ws';
+  if(!MON.ls&&g===9)return(ws?P.get('tn')==='1':P.get('k')==='tn')?QZ_ONV10:null;
+  const co=MON.ls&&ws?P.get('tn')==='1':g===12&&(ws?wsIsTN((P.get('les')||'').split('.').map(Number)):P.get('k')==='tn');
+  return QZ_ONTN&&co?{trang:QZ_ONTN,luu:'xdt-tn'+MON.ls,ten:'Ôn thi tốt nghiệp'}:null;
+}
 function qzTNLuu(S){
   const m=QZ.m;if(!m.deTN||QZ.view||!S.nDone)return;
-  try{let L=JSON.parse(localStorage.getItem('xdt-tn'+MON.ls)||'[]');if(!Array.isArray(L))L=[];
+  try{let L=JSON.parse(localStorage.getItem(m.onTN.luu)||'[]');if(!Array.isArray(L))L=[];
     const cu=L.find(x=>x.k===m.key);if(cu&&cu.s!==QZ.s.start)return;
-    const ch={};Object.entries(qzTheoCh(S)).forEach(([c,v])=>{ch[c]=[qzR2(v.got),qzR2(v.tot)]});
-    const x={k:m.key,s:QZ.s.start,at:QZ.s.end||Date.now(),q:location.search,c:m.info.code,p:m.practice?1:0,nd:S.nDone,nt:m.items.length,sc:S.sc10,ch};
-    L=cu?L.map(y=>y===cu?x:y):[x,...L];localStorage.setItem('xdt-tn'+MON.ls,JSON.stringify(L.slice(0,12)))}catch(e){}
+    /* câu tự luận làm ra giấy mà chưa tự chấm bước nào: chưa biết điểm nên chưa tính vào chủ đề (u = số câu như vậy) */
+    const u=Object.values(QZ.s.tick||{}).some(t=>Object.keys(t).length)?0:m.items.filter((it,i)=>it.kind==='tl'&&S.gr[i]).length;
+    const ch={};Object.entries(qzTheoCd(S,!!u)).forEach(([c,v])=>{ch[c]=[qzR2(v.got),qzR2(v.tot)]});
+    const x={k:m.key,s:QZ.s.start,at:QZ.s.end||Date.now(),q:location.search,c:m.info.code,p:m.practice?1:0,nd:S.nDone-u,nt:m.items.length,sc:S.sc10,ch};if(u)x.u=u;
+    L=cu?L.map(y=>y===cu?x:y):[x,...L];localStorage.setItem(m.onTN.luu,JSON.stringify(L.slice(0,12)))}catch(e){}
 }
 function qzHistDone(){const S=qzScore();qzTNLuu(S);qzHistPut({done:1,sc:S.ungraded||!S.tot?null:S.sc10,got:qzR2(S.got),tot:S.tot,nd:S.nDone,nt:QZ.m.items.length})}
 
@@ -382,11 +393,13 @@ function qzKeyTxt(it){
 }
 function qzChLabel(c){const nm=QZ.m.chName&&QZ.m.chName[c];return c>100||QZ.m.g<=5?`Chủ đề ${c>100?c-100:c}${nm?'. '+nm:''}`:`Chương ${ROM10[c]||c}${nm?'. '+nm:''}`}
 function qzTheoCh(S){const o={};QZ.m.items.forEach((it,i)=>{if(!S.gr[i])return;const c=it.q.ch;(o[c]=o[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;o[c].tot+=it.pts;o[c].n++});return o}
-/* đề ôn thi tốt nghiệp: điểm cả mười chủ đề, mất nhiều điểm xếp trước, bấm vào là tới các bài cần học */
+/* như qzTheoCh nhưng theo chủ đề của trang ôn thi: gộp chương theo onTN.gom; boTL: bỏ câu tự luận chưa tự chấm */
+function qzTheoCd(S,boTL){const o={},gom=QZ.m.onTN.gom||{};QZ.m.items.forEach((it,i)=>{if(!S.gr[i]||boTL&&it.kind==='tl')return;const c=gom[it.q.ch]||it.q.ch;(o[c]=o[c]||{got:0,tot:0,n:0}).got+=S.res[i].got;o[c].tot+=it.pts;o[c].n++});return o}
+/* đề ôn thi: điểm cả các chủ đề, mất nhiều điểm xếp trước, bấm vào là tới các bài cần học */
 function qzCdHTML(byCh){
-  const ten=c=>esc(String(QZ.m.chName[c]||'').replace(/ \(lớp [^)]*\)/g,'')),L=Object.entries(byCh).map(([c,v])=>({c:+c,...v,mat:v.tot-v.got})).sort((a,b)=>b.mat-a.mat||a.c-b.c);
-  return`<h2 class="qzh2">Điểm từng chủ đề</h2><table class="qztbl cd"><thead><tr><th scope="col">Chủ đề</th><th scope="col">Điểm</th></tr></thead><tbody>${L.map(x=>`<tr><td>${QZ.view?ten(x.c):`<a href="${QZ_ONTN}#cd-${x.c}">${ten(x.c)}</a>`}</td><td>${pts(qzR2(x.got))}/${pts(x.tot)}</td></tr>`).join('')}</tbody></table>
-    ${QZ.view?'':`<p class="qzsmall noprint">Chủ đề mất nhiều điểm xếp trên. Bấm vào tên để mở các bài cần học, hoặc <a href="${QZ_ONTN}"><b>xem nên ôn gì trước</b></a>.</p>`}`;
+  const ON=QZ.m.onTN,ten=c=>esc((ON.cd||{})[c]||String(QZ.m.chName[c]||'').replace(/ \(lớp [^)]*\)/g,'')),L=Object.entries(byCh).map(([c,v])=>({c:+c,...v,mat:v.tot-v.got})).sort((a,b)=>b.mat-a.mat||a.c-b.c);
+  return`<h2 class="qzh2">Điểm từng chủ đề</h2><table class="qztbl cd"><thead><tr><th scope="col">Chủ đề</th><th scope="col">Điểm</th></tr></thead><tbody>${L.map(x=>`<tr><td>${QZ.view?ten(x.c):`<a href="${ON.trang}#cd-${x.c}">${ten(x.c)}</a>`}</td><td>${pts(qzR2(x.got))}/${pts(x.tot)}</td></tr>`).join('')}</tbody></table>
+    ${QZ.view?'':`<p class="qzsmall noprint">Chủ đề mất nhiều điểm xếp trên. Bấm vào tên để mở các bài cần học, hoặc <a href="${ON.trang}"><b>xem nên ôn gì trước</b></a>.</p>`}`;
 }
 function qzScoreBoxHTML(){
   const m=QZ.m,S=qzScore(),parts=qzPartsOf(m.items);
@@ -401,10 +414,10 @@ function qzScoreBoxHTML(){
   const nAutoD=m.items.filter((it,i)=>it.kind!=='tl'&&S.done[i]).length;
   return big+`<p class="qzsmall">${nAutoD?`Đúng hoàn toàn ${nOKa}/${nAutoD} câu chấm tự động · `:''}Đạt ${pts(qzR2(S.got))}/${pts(S.tot)} điểm${m.practice?' của các câu đã làm':''}${S.self>0||m.items.some(it=>it.kind==='tl')&&m.sol?`, trong đó tự luận tự chấm ${pts(qzR2(S.self))} điểm`:''}.</p>
     <table class="qztbl"><thead><tr><th scope="col">Phần</th><th scope="col">Số câu</th><th scope="col">Điểm</th></tr></thead><tbody>${parts.map((p,pi)=>{const ix=p.idx.filter(i=>S.done[i]),g=ix.reduce((a,i)=>a+S.res[i].got,0),t=ix.reduce((a,i)=>a+m.items[i].pts,0);return`<tr><td>${QZ_ROM[pi]}. ${qzPartTitle(p)[0]}</td><td>${m.practice?`${ix.length}/${p.idx.length}`:p.idx.length}</td><td>${p.k==='tlg'&&!m.sol?'thầy cô chấm':ix.length?`${pts(qzR2(g))}/${pts(t)}`:'chưa làm'}</td></tr>`}).join('')}</tbody></table>
-    ${m.deTN?qzCdHTML(byCh):weak.length?`<h2 class="qzh2">Nội dung cần ôn lại</h2><ul class="qzweak">${weak.map(x=>`<li>${esc(qzChLabel(x.c))}: đạt ${Math.round(x.r*100)}% số điểm (${x.n} câu)</li>`).join('')}</ul>`:`<p class="qzgood">Em làm tốt đều các chương trong bài này.</p>`}`;
+    ${m.deTN?qzCdHTML(qzTheoCd(S)):weak.length?`<h2 class="qzh2">Nội dung cần ôn lại</h2><ul class="qzweak">${weak.map(x=>`<li>${esc(qzChLabel(x.c))}: đạt ${Math.round(x.r*100)}% số điểm (${x.n} câu)</li>`).join('')}</ul>`:`<p class="qzgood">Em làm tốt đều các chương trong bài này.</p>`}`;
 }
 function qzScoreBoxRender(){const b=document.getElementById('qzScoreBox');if(b)b.innerHTML=qzScoreBoxHTML()}
-const qzBack=k=>!QZ.m.tu?'':QZ.m.onTN?`<a class="qzback${k}" href="${QZ_ONTN}">← Ôn thi tốt nghiệp</a>`:`<a class="qzback${k}" href="?tuluyen=1">← Chọn bài khác</a>`;
+const qzBack=k=>!QZ.m.tu?'':QZ.m.onTN?`<a class="qzback${k}" href="${QZ.m.onTN.trang}">← ${QZ.m.onTN.ten}</a>`:`<a class="qzback${k}" href="?tuluyen=1">← Chọn bài khác</a>`;
 function qzResultView(){
   const m=QZ.m,used=Math.round(((QZ.s.end||Date.now())-QZ.s.start)/60000),hasTLg=m.items.some(it=>it.kind==='tl');
   let h=`<div class="qzwrap">${qzBack(' noprint')}<div class="qzcard qzres">
