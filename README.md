@@ -24,6 +24,7 @@ Dùng ngay: https://congdh24p1999-blip.github.io/phieu-toan/
 - `vat-li.html?lop=11&ki=gk1&bk=1-6`: đề Vật lí, Hoá học, Sinh học chỉ lấy câu từ Bài 1 đến Bài 6
 - `khoa-hoc-tu-nhien.html?lop=7&ki=ck1`: đề Khoa học tự nhiên lớp 6 – 9 gồm cả Lí, Hoá, Sinh trong một đề 90 phút; chọn dạy song song, nối tiếp hoặc tự chọn bài từng phân môn (`bk=L8-14.H1-4.S21-33`)
 - `vat-li.html?lop=12&ki=tn`, `hoa-hoc.html?lop=12&ki=tn`, `sinh-hoc.html?lop=12&ki=tn`: đề ôn thi tốt nghiệp THPT (18 + 4 + 6 câu, 50 phút); khung chủ đề ở `src/ly/ly-khung.js`, `src/hoa/hoa-khung.js`, `src/sinh/sinh-khung.js`, mức độ ở `src/mon-tot-nghiep.js`
+- `toan-tien-lop-1.html`: Toán tiền lớp 1 cho bé 5 tuổi, 30 bài có trò chơi chạm tay, đọc to và phiếu tô, nối, đếm hình (PDF ở `phieu-tien-lop-1/`, nguồn ở `src/be5/`).
 - `tu-luyen.html`: đường dẫn ngắn tới trang Tự luyện (`index.html?tuluyen=1`).
 - `huong-dan-thu-diem.html`: hướng dẫn từng bước tạo bảng Google Sheet nhận kết quả (bản mã cơ bản, `src/thu-diem-co-ban.gs`).
 - `ma-tran-dac-ta-7991.html`: bài viết về ma trận, bản đặc tả theo Công văn 7991, kèm ví dụ Toán 8 (nội dung ở `src/bai_7991.py`).

@@ -20,4 +20,6 @@ node minify.mjs ../sinh-hoc.html
 node minify.mjs ../khoa-hoc-tu-nhien.html
 # trang bài học ../hoc/<môn>-<lớp>/ (lý thuyết, dạng bài, tự luyện) từ hoc/*.js
 node ../tools/ghep-hoc.js
+# trang Toán tiền lớp 1 cho bé 5 tuổi (../toan-tien-lop-1.html) từ be5/
+node ../tools/ghep-be5.js
 wc -c ../index.html ../vat-li.html ../hoa-hoc.html ../sinh-hoc.html ../khoa-hoc-tu-nhien.html ../mon/*.js

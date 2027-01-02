@@ -45,7 +45,7 @@ def ghi(fname, html):
     y, m, d = ngay(fname, html).split('-')
     (ROOT / fname).write_text(html.replace('@@NGAY@@', f'{d}/{m}/{y}'), encoding='utf8')
 
-FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('on-thi-vao-10.html', 'Ôn thi vào lớp 10 môn Toán'), ('on-thi-tot-nghiep.html', 'Ôn thi tốt nghiệp môn Toán'), ('on-thi-tot-nghiep-vat-li.html', 'Ôn thi tốt nghiệp môn Vật lí'), ('on-thi-tot-nghiep-hoa-hoc.html', 'Ôn thi tốt nghiệp môn Hoá học'), ('on-thi-tot-nghiep-sinh-hoc.html', 'Ôn thi tốt nghiệp môn Sinh học'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
+FOOT_LINKS = [('./', 'Tạo đề'), ('vat-li.html', 'Đề Vật lí 6 – 12'), ('hoa-hoc.html', 'Đề Hoá học 6 – 12'), ('sinh-hoc.html', 'Đề Sinh học 6 – 12'), ('khoa-hoc-tu-nhien.html', 'Đề Khoa học tự nhiên 6 – 9'), ('./?tuluyen=1', 'Học sinh tự luyện'), ('on-thi-vao-10.html', 'Ôn thi vào lớp 10 môn Toán'), ('on-thi-tot-nghiep.html', 'Ôn thi tốt nghiệp môn Toán'), ('on-thi-tot-nghiep-vat-li.html', 'Ôn thi tốt nghiệp môn Vật lí'), ('on-thi-tot-nghiep-hoa-hoc.html', 'Ôn thi tốt nghiệp môn Hoá học'), ('on-thi-tot-nghiep-sinh-hoc.html', 'Ôn thi tốt nghiệp môn Sinh học'), ('toan-tien-lop-1.html', 'Toán tiền lớp 1 (bé 5 tuổi)'), ('huong-dan.html', 'Hướng dẫn, hỏi đáp'), ('gioi-thieu.html', 'Giới thiệu'),
               ('can-cu.html', 'Căn cứ và phương pháp'), ('de-on-hk1.html', 'Đề ôn thi học kì I'), ('de-on-hk2.html', 'Đề ôn thi học kì II'), ('de-on-tn.html', 'Đề ôn thi tốt nghiệp'), ('de-on-vao-10.html', 'Đề ôn thi vào lớp 10'), ('phieu-khtn-7.html', 'Phiếu học Khoa học tự nhiên 7'), ('ban-phieu.html', 'Phiếu ôn thi có lời giải'), ('tang-phieu.html', 'Nhận phiếu tặng qua Zalo'), ('huong-dan-thu-diem.html', 'Thu điểm về Google Sheet'),
               ('quyen-rieng-tu.html', 'Quyền riêng tư'), ('gioi-thieu.html#lien-he', 'Liên hệ, góp ý'),
               ('can-cu.html#nhat-ky', 'Nhật ký cập nhật')]
@@ -1389,9 +1389,11 @@ for q in sorted((ROOT / 'src' / 'hoc').glob('th-*-*.js')):   # tiểu học: m�
     for n, t in re.findall(r'(?ms)^\{n:(\d+),(.*?)(?=^\{n:|^\]\);)', q.read_text(encoding='utf8')):
         ngay(f'hoc/{k}/bai-{n}.html', t)
         HOC.append((k, int(n)))
+# trang Toán tiền lớp 1 do tools/ghep-be5.js dựng (chạy sau file này): tính ngày theo nội dung nguồn
+ngay('toan-tien-lop-1.html', ''.join((ROOT / 'src/be5' / f).read_text(encoding='utf8') for f in ('bai.js', 'cau.js', 'phieu.js', 'trang.js')))
 for k in sorted({k for k, _ in HOC}):
     ngay(f'hoc/{k}/', ' '.join(str(n) for kk, n in HOC if kk == k))
-urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'),
+urls = [('', 'index.html'), ('vat-li.html', 'vat-li.html'), ('hoa-hoc.html', 'hoa-hoc.html'), ('sinh-hoc.html', 'sinh-hoc.html'), ('khoa-hoc-tu-nhien.html', 'khoa-hoc-tu-nhien.html'), ('huong-dan.html', 'huong-dan.html'), ('gioi-thieu.html', 'gioi-thieu.html'), ('toan-tien-lop-1.html', 'toan-tien-lop-1.html'),
         ('can-cu.html', 'can-cu.html'), ('de-on-hk1.html', 'de-on-hk1.html'), ('de-on-hk2.html', 'de-on-hk2.html'), ('de-on-tn.html', 'de-on-tn.html'), (OT.FNAME, OT.FNAME), (OT.LY_FNAME, OT.LY_FNAME), (OV.FNAME, OV.FNAME), ('de-on-vao-10.html', 'de-on-vao-10.html'),
         ('phieu-khtn-7.html', 'phieu-khtn-7.html'), ('ban-phieu.html', 'ban-phieu.html'), ('tang-phieu.html', 'tang-phieu.html'), ('huong-dan-thu-diem.html', 'huong-dan-thu-diem.html'),
         ('thu-diem-email.html', 'thu-diem-email.html'), (B7.FNAME, B7.FNAME), ('quyen-rieng-tu.html', 'quyen-rieng-tu.html')] + [(hk2_trang(g), hk2_trang(g)) for g in HK2_G] + [(f, f) for k in sorted({k for k, _ in HOC}) for f in [f'hoc/{k}/'] + [f'hoc/{k}/bai-{n}.html' for kk, n in sorted(HOC) if kk == k]]
