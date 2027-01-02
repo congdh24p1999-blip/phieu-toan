@@ -7,18 +7,17 @@
 .cau-truc{width:100%;border-collapse:collapse;margin:12px 0}
 .cau-truc th,.cau-truc td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;white-space:normal}
 .cau-truc thead th{border-top:0;color:var(--muted);font-size:.86rem;font-weight:600}
-.cau-truc .co{color:var(--ok);font-weight:600}
 .cau-truc .ko{color:var(--warn-ink);font-weight:600}
 .thieu{border-left:3px solid var(--warn-ink);padding:2px 0 2px 12px;margin:12px 0}
 .de{list-style:none;margin:10px 0 0;padding:0}
 .de>li{border-top:1px solid var(--line);padding:12px 0;margin:0}
 .de>li:last-child{border-bottom:1px solid var(--line)}
 .de h3{margin:0 0 2px;font-size:1.05rem}
-.de .hang{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:6px}
+.de .hang{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:6px}
 .de .hang>span{line-height:1.35}
 .de .hang small{display:block;color:var(--muted);font-size:.86rem}
 .de .hang small.kq{color:var(--ok);font-weight:600}
-.de .nut{display:flex;gap:8px}
+.de .nut{flex:none}
 .de .nut a{margin:0;min-height:44px;display:inline-flex;align-items:center;padding:6px 16px}
 .de details{margin-top:4px}
 .de summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--accent);font-weight:600;font-size:.94rem}
@@ -26,7 +25,7 @@
 .de .rieng a{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 14px;text-decoration:none;font-weight:600}
 /* ---- làm bài ---- */
 body.dang-lam .gt,body.dang-lam .sitefoot,body.dang-lam .stamp,body.dang-lam .sheet>h1,body.dang-lam .sheet>.lead{display:none}
-body.dang-lam .sheet{padding-top:0}
+body.co-tren .sheet{padding-top:0}
 #lam .tren{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin:0 -18px 14px;padding:8px 18px;display:flex;align-items:center;gap:8px 12px}
 #lam .tren b{flex:1;line-height:1.25;font-size:.98rem;min-width:0}
 #lam .tren b small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
@@ -108,7 +107,7 @@ body.dang-lam .sheet{padding-top:0}
 .cd-kq .n{font-variant-numeric:tabular-nums;font-weight:600}
 .on{margin:6px 0 0;padding-left:20px}
 .on li{margin:4px 0}
-.on a{display:inline-block;padding:8px 0}
+.on a{display:block;padding:8px 0 0}
 .hoi{border:1px solid var(--accent);border-radius:12px;background:var(--bg);padding:12px 16px;margin:0 0 14px}
 .hoi p{margin:0 0 10px}
 .hoi .di{margin:0!important}
@@ -127,9 +126,10 @@ body.dang-lam .sheet{padding-top:0}
 .bd .b1{fill:color-mix(in srgb,var(--accent) 62%,var(--bg))}
 .bd .b2{fill:color-mix(in srgb,var(--accent) 34%,var(--bg))}
 .bd .b3{fill:color-mix(in srgb,var(--accent) 12%,var(--bg));stroke:var(--accent)}
-.bd text.tb0,.bd text.tb1{fill:var(--bg);font-weight:600}
+.bd text.tb0{fill:var(--bg);font-weight:600}
 /* ---- in đề ---- */
 .in{display:none}
+.in p{max-width:none}
 .in .ci{break-inside:avoid;margin:0 0 9pt}
 .in .pi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2pt 14pt;margin:3pt 0 0}
 .in .pi.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.in .pi.c1{grid-template-columns:minmax(0,1fr)}
@@ -137,7 +137,7 @@ body.dang-lam .sheet{padding-top:0}
 .in .nl{border:1px solid #000;border-radius:0;break-inside:avoid;padding:6pt 10pt;margin:8pt 0}
 .in .oi{display:inline-block;min-width:56pt;border-bottom:1px dotted #000}
 .in .the{display:block;border:0;background:none;padding:0;margin:3pt 0 0}
-.in .the span{display:inline-block;border:1px solid #000;padding:1pt 8pt;margin:2pt 6pt 2pt 0}
+.in .the>span{display:inline-block;border:1px solid #000;padding:1pt 8pt;margin:2pt 6pt 2pt 0}
 @media (min-width:900px){
   body.dang-lam .wrap{max-width:1120px}
   body.dang-lam .sheet{max-width:none}
@@ -146,7 +146,7 @@ body.dang-lam .sheet{padding-top:0}
   #lam .so{grid-template-columns:repeat(5,1fr)}
 }
 @media (max-width:899px){#lam .khung.hai .bang{order:-1}}
-@media (max-width:480px){.de .hang{align-items:flex-start;flex-direction:column}.de .nut,.de .nut a{width:100%;justify-content:center}.cau-truc th,.cau-truc td{padding:8px 6px;font-size:.92rem}#lam .di button{flex:1}#lam .di .gian{display:none}.ky button small{display:none}}
+@media (max-width:480px){.cau-truc th,.cau-truc td{padding:8px 6px;font-size:.92rem}#lam .di button{flex:1}#lam .di .gian{display:none}.ky button small{display:none}.cau table.dt{font-size:.88rem}.cau table.dt th,.cau table.dt td{padding:4px 5px}}
 @media print{
   body.co-in .wrap>*:not(main),body.co-in main>*:not(#lam),body.co-in #lam>*:not(.in){display:none!important}
   body.co-in .in{display:block;color:#000;font:11pt/1.4 "Times New Roman",serif}

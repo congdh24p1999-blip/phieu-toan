@@ -25,9 +25,8 @@
     return{xong:!!t&&q.a.every((_,i)=>t[i]!=null),co:!!t&&t.some(x=>x!=null),dung:!!t&&bang(q.a.map((_,i)=>t[i]),q.a)}}
 
   /* ---- làm bài ---- */
-  let E,P,CAU,MA,S,DH=null,xem=false,nham=0,loc=false;
+  let E,P,CAU,MA,S,DH=null,xem=false,nham=0;
   const HD={mot:'Chọn một phương án',nhieu:'Chọn mọi phương án đúng',ds:'Chọn đúng hoặc sai cho từng ý',dien:'Điền đáp số',keo:'Chạm vào thẻ để đưa vào ô trống, chạm vào ô để lấy thẻ ra'};
-  const ve_=document.createElement('a');
   async function mo(ma,phan,mon,inDe){
     document.body.classList.add('dang-lam');LAM.hidden=false;LAM.innerHTML='<p role="status">Đang mở đề…</p>';
     try{const r=await fetch(`dgnl/${ma}.json?v=${LAM.dataset.v}`);if(!r.ok)throw 0;E=await r.json()}catch(e){LAM.innerHTML='<p role="alert">Chưa mở được đề. Em kiểm tra mạng rồi tải lại trang, hoặc <a href="danh-gia-nang-luc.html">chọn đề khác</a>.</p>';return}
@@ -36,7 +35,7 @@
     P={...P,ten,phut,mon};if(inDe)return veIn(true);
     const cu=doc().bai[MA];S=cu&&cu.t&&cu.t.length===CAU.length?cu:{t:CAU.map(()=>null),co:[],con:phut*60,i:0};
     if(cu){chay();return}
-    LAM.innerHTML=`<p><a href="danh-gia-nang-luc.html#${E.ky}">Về danh sách đề</a></p><h1>${E.ngan} đề ${E.so}: ${ten}</h1><p>${CAU.length} câu, ${phut} phút. ${ghiChu()}</p><p>Hết giờ máy tự nộp bài. Đóng trang giữa chừng thì bài làm và số phút còn lại vẫn được giữ trên máy này.</p>${cuMon('hoa')?NTK:''}<div class="di"><button class="chinh" id="bd">Bắt đầu làm bài</button><button id="inDe">In đề ra giấy</button></div>`;
+    LAM.innerHTML=`<p><a href="danh-gia-nang-luc.html#${E.ky}">Về danh sách đề</a></p><h1>${E.ngan} đề ${E.so}: ${ten}</h1><p>${CAU.length} câu, ${phut} phút. ${ghiChu()}</p><p>Hết giờ máy tự nộp bài. Đóng trang giữa chừng thì bài làm và số phút còn lại vẫn được giữ trên máy này.</p>${cuMon('hoa')?NTK:''}<div class="di"><button class="chinh" id="bd">Bắt đầu</button><button id="inDe">In đề ra giấy</button></div>`;
     $('#bd').onclick=()=>{dem(MA+'/bat-dau');chay()};$('#inDe').onclick=()=>veIn()}
   const cuMon=m=>CAU.some(q=>q.c===m);
   const NTK='<p class="chu">Câu Hoá học cho nguyên tử khối: H = 1; C = 12; N = 14; O = 16; Na = 23; Mg = 24; Al = 27; P = 31; S = 32; Cl = 35,5; K = 39; Ca = 40; Cr = 52; Mn = 55; Fe = 56; Cu = 64; Zn = 65; Br = 80; Ag = 108; I = 127; Ba = 137.</p>';
@@ -44,7 +43,7 @@
   const luu=()=>{if(!xem)ghi(x=>{x.bai[MA]=S})};
   const gio=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
   function chay(){
-    xem=false;nham=0;luu();LAM.innerHTML=`<div class="tren"><b>${E.ngan} đề ${E.so}<small>${P.ten}</small></b><span class="gio" role="timer" aria-label="Thời gian còn lại"></span><button class="chinh" id="nop">Nộp bài</button></div><div id="hoi"></div><div class="khung hai"><div class="cau" id="cau"></div><details class="bang" open><summary>Bảng câu hỏi</summary><div class="so"></div><p class="chu" id="dem"></p></details></div>`;
+    xem=false;nham=0;luu();document.body.classList.add('co-tren');LAM.innerHTML=`<div class="tren"><b>${E.ngan} đề ${E.so}<small>${P.ten}</small></b><span class="gio" role="timer" aria-label="Thời gian còn lại"></span><button class="chinh" id="nop">Nộp bài</button></div><div id="hoi"></div><div class="khung hai"><div class="cau" id="cau"></div><details class="bang" open><summary>Bảng câu hỏi</summary><div class="so"></div><p class="chu" id="dem"></p></details></div>`;
     if(innerWidth<900)$('.bang').open=false;
     $('#nop').onclick=hoiNop;clearInterval(DH);let moc=Date.now();const tich=()=>{const n=Math.floor((Date.now()-moc)/1000);if(n>0){moc+=n*1000;S.con=Math.max(0,S.con-n)}const g=$('.gio');if(!g)return clearInterval(DH);g.textContent=gio(S.con);g.classList.toggle('gap',S.con<300);if(S.con%5===0)luu();if(S.con<=0)nop(true)};
     tich();DH=setInterval(tich,1000);ve()}
@@ -63,10 +62,10 @@
       h+=`<ul class="pa">${q.p.map((p,j)=>`<li><label class="${co(j)?'chon ':''}${xem?(D(j)?'kqd':co(j)?'kqs':''):''}"><input type="${nh?'checkbox':'radio'}" name="pa" value="${j}" ${co(j)?'checked':''} ${xem?'disabled':''}><b>${LT[j]}</b><span class="nd">${PM(p)}</span>${xem?D(j)?`<em>${co(j)||!k.xong?'Đúng':'Đáp án đúng'}</em>`:co(j)?'<em>Em chọn</em>':'':''}</label>${xem&&nh?`<p class="vs">${PM(q.g[j])}</p>`:''}</li>`).join('')}</ul>`}
     if(q.k==='ds')h+=`<div class="y-ds">${q.p.map((p,j)=>`<div><span class="nd">${LT[j].toLowerCase()}) ${PM(p)}</span>${xem?'':`<span class="ds" role="radiogroup" aria-label="Ý ${LT[j].toLowerCase()}">${[[true,'Đúng'],[false,'Sai']].map(([v,n])=>`<label><input type="radio" name="y${j}" value="${+v}" ${t&&t[j]===v?'checked':''}><span>${n}</span></label>`).join('')}</span>`}${xem?`<p class="vs"><b class="${t&&t[j]===q.a[j]?'d':'s'}">${q.a[j]?'Đúng':'Sai'}</b>${t&&t[j]!=null?t[j]===q.a[j]?', em chọn đúng. ':', em chọn nhầm. ':', em chưa chọn. '}${PM(q.g[j])}</p>`:''}</div>`).join('')}</div>`;
     if(q.k==='dien')h+=`<div class="dien"><input id="dien" type="text" autocomplete="off" inputmode="text" aria-label="Đáp số" value="${String(t||'').replace(/"/g,'&quot;')}" ${xem?'disabled':''}>${q.dv?`<span>${q.dv}</span>`:''}<small>${xem?'':'Ví dụ: 2,5 hoặc −3 hoặc 1/4'}</small></div>${xem?`<p class="vs"><b class="${k.dung?'d':'s'}">${k.dung?'Đúng':k.xong?'Chưa đúng':'Em chưa làm'}.</b> Đáp số: ${vn(q.a)}${q.dv?' '+q.dv:''}${q.sai?` (chấp nhận lệch ${vn(q.sai)})`:''}</p>`:''}`;
-    if(q.k==='keo'){const T=t||[];h+=`<div class="de-cau">${oTrong(q,T,j=>`<button type="button" class="o${T[j]!=null?' co':''}${!xem&&j===nham&&T[j]==null?' nham':''}${xem?T[j]===q.a[j]?' kqd':' kqs':''}" data-o="${j}" ${xem?'disabled':''} aria-label="Ô trống ${j+1}">${T[j]!=null?PM(q.p[T[j]]):'&nbsp;'}</button>`)}</div>`+(xem?`<p class="vs"><b class="${k.dung?'d':'s'}">${k.dung?'Đúng':k.co?'Chưa đúng':'Em chưa làm'}.</b> Đáp án lần lượt: ${q.a.map(x=>PM(q.p[x])).join('; ')}</p>`:`<div class="the">${q.p.map((p,j)=>`<button type="button" draggable="true" data-t="${j}" class="${T.includes(j)?'het':''}">${PM(p)}</button>`).join('')}</div>`)}
+    if(q.k==='keo'){const T=t||[];h+=`<div class="de-cau">${oTrong(q,T,j=>`<button type="button" class="o${T[j]!=null?' co':''}${!xem&&j===nham&&T[j]==null?' nham':''}${xem?T[j]===q.a[j]?' kqd':' kqs':''}" data-o="${j}" ${xem?'disabled':''} aria-label="Ô trống ${j+1}"><span>${T[j]!=null?PM(q.p[T[j]]):'&nbsp;'}</span></button>`)}</div>`+(xem?`<p class="vs"><b class="${k.dung?'d':'s'}">${k.dung?'Đúng':k.co?'Chưa đúng':'Em chưa làm'}.</b> Đáp án lần lượt: ${q.a.map(x=>PM(q.p[x])).join('; ')}</p>`:`<div class="the">${q.p.map((p,j)=>`<button type="button" draggable="true" data-t="${j}" class="${T.includes(j)?'het':''}">${PM(p)}</button>`).join('')}</div>`)}
     if(xem&&!Array.isArray(q.g))h+=`<div class="giai"><p><b>Lời giải.</b> ${PM(q.g)}</p></div>`;
     if(xem&&q.h)h+=`<p><a href="hoc/${q.h}.html">Học lại: ${E.bai[q.h]}</a></p>`;
-    h+=`<div class="di"><button id="tr" ${i?'':'disabled'}>Câu trước</button><button class="chinh" id="sau" ${i<CAU.length-1?'':'disabled'}>Câu sau</button><span class="gian"></span>${xem?'':`<button id="co_" aria-pressed="${S.co.includes(i)}">${S.co.includes(i)?'Bỏ đánh dấu':'Đánh dấu xem lại'}</button>`}</div>`;
+    h+=`<div class="di"><button id="tr" ${i?'':'disabled'}>Câu trước</button><button class="chinh" id="sau" ${i<CAU.length-1?'':'disabled'}>Câu sau</button><span class="gian"></span>${xem?'':`<button id="co_" aria-pressed="${S.co.includes(i)}">${S.co.includes(i)?'Bỏ đánh dấu':'Đánh dấu'}</button>`}</div>`;
     C.innerHTML=h;bangSo();
     $('#tr').onclick=()=>{S.i--;nham=0;ve(1)};$('#sau').onclick=()=>{S.i++;nham=0;ve(1)};
     if(!xem){$('#co_').onclick=()=>{S.co=S.co.includes(i)?S.co.filter(x=>x!==i):[...S.co,i];luu();ve()};gan(q,i,C)}
@@ -86,8 +85,8 @@
   function ketQua(d,het){
     const n=CAU.length,nhom={};CAU.forEach((q,i)=>{const x=nhom[q.c]=nhom[q.c]||{n:0,d:0};x.n++;x.d+=cham(q,S.t[i]).dung});
     const on={};CAU.forEach((q,i)=>{if(q.h&&!cham(q,S.t[i]).dung)on[q.h]=(on[q.h]||0)+1});const L=Object.entries(on).sort((a,b)=>b[1]-a[1]).slice(0,6);
-    const y={hsa:`Phần này của đề thật cũng tính 1 điểm mỗi câu. Đây là ${P.ten.toLowerCase()===P.ten?'':'một phần của bài thi, '}chưa phải điểm cả bài 150 điểm.`,vact:'Điểm thi thật không tính bằng số câu đúng mà theo độ khó của từng câu (IRT), nên trang không quy ra thang 1200.',tsa:'Điểm thi thật tính theo độ khó của từng câu (IRT), nên trang không quy ra thang 100. Câu nhiều ý phải đúng hết mới được tính.'}[E.ky];
-    LAM.innerHTML=`<p><a href="danh-gia-nang-luc.html#${E.ky}">Về danh sách đề</a></p><h1>${E.ngan} đề ${E.so}: ${P.ten}</h1>${het?'<p role="status">Hết giờ, máy đã nộp bài.</p>':''}<div class="diem"><b>${d}/${n}</b><span>câu đúng, làm trong ${Math.max(1,Math.round(S.da/60))} phút</span></div><p class="chu">${y}</p>
+    const y={hsa:'Đề thật cũng tính 1 điểm mỗi câu đúng. Bài thi đủ ba phần là 150 điểm, đây mới là một phần.',vact:'Điểm thi thật không tính bằng số câu đúng mà theo độ khó của từng câu (IRT), nên trang không quy ra thang 1200.',tsa:'Điểm thi thật tính theo độ khó của từng câu (IRT), nên trang không quy ra thang 100. Câu nhiều ý phải đúng hết mới được tính.'}[E.ky];
+    document.body.classList.remove('co-tren');LAM.innerHTML=`<p><a href="danh-gia-nang-luc.html#${E.ky}">Về danh sách đề</a></p><h1>${E.ngan} đề ${E.so}: ${P.ten}</h1>${het?'<p role="status">Hết giờ, máy đã nộp bài.</p>':''}<div class="diem"><b>${d}/${n}</b><span>câu đúng, làm trong ${Math.max(1,Math.round(S.da/60))} phút</span></div><p class="chu">${y}</p>
       <section><h2>Kết quả từng chủ đề</h2><ul class="cd-kq">${Object.entries(nhom).sort((a,b)=>a[1].d/a[1].n-b[1].d/b[1].n).map(([c,x])=>`<li><span>${CD[c]}</span><span class="n">${x.d}/${x.n}</span><span class="th"><i style="width:${Math.round(x.d/x.n*100)}%"></i></span></li>`).join('')}</ul></section>
       ${L.length?`<section><h2>Bài nên học lại trước</h2><ul class="on">${L.map(([h,c])=>`<li><a href="hoc/${h}.html">${E.bai[h]}</a> <span class="chu">(sai ${c} câu)</span></li>`).join('')}</ul></section>`:''}
       <section id="xemlai"><h2>Xem lại từng câu</h2><div class="khung hai"><div class="cau" id="cau"></div><details class="bang" open><summary>Bảng câu hỏi</summary><div class="so"></div><p class="chu" id="dem"></p></details></div></section>

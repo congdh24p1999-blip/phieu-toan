@@ -106,7 +106,7 @@ ${MON.ghiMx?MON.ghiMx(e)+`
       <p class="qzsub">Chọn lớp, chọn môn rồi học, luyện ngay trên điện thoại hoặc máy tính. Có lời giải từng câu, không cần tài khoản.</p>
       <div class="tuf"><span class="tul">Lớp</span>${tuSeg("g",[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>[i,String(i)]),t)}</div>
       ${e.length>1?`<div class="tuf"><span class="tul">Môn</span>${tuSeg("mon",e.map(i=>[i,TU_TEN[i]]),n)}</div>`:""}
-      ${s?`<p class="qzsmall muted">${s}</p>`:""}`}function tuOnTN(t){return`<p class="qznote goiy">Ôn thi tốt nghiệp THPT môn ${TU_TEN[t]}: <a href="${TU_ON[t]}"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`}const tuOnV10=()=>'<p class="qznote goiy">Ôn thi vào lớp 10 môn Toán: <a href="on-thi-vao-10.html"><b>làm đề thử theo kiểu đề của tỉnh em, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>';function tuRenderMon(t,n,e){const s=()=>TU.g===t&&tuMon(t)===n,i=c=>{e.innerHTML=`<div class="qzwrap tuwrap">
+      ${s?`<p class="qzsmall muted">${s}</p>`:""}`}function tuOnTN(t){return`<p class="qznote goiy">Ôn thi tốt nghiệp THPT môn ${TU_TEN[t]}: <a href="${TU_ON[t]}"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại. Thi HSA, V-ACT, TSA: <a href="danh-gia-nang-luc.html"><b>đề đánh giá năng lực, tư duy</b></a>.</p>`}const tuOnV10=()=>'<p class="qznote goiy">Ôn thi vào lớp 10 môn Toán: <a href="on-thi-vao-10.html"><b>làm đề thử theo kiểu đề của tỉnh em, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>';function tuRenderMon(t,n,e){const s=()=>TU.g===t&&tuMon(t)===n,i=c=>{e.innerHTML=`<div class="qzwrap tuwrap">
     ${tuBar()}
     <div class="qzcard">
       ${tuDau(t,n)}
