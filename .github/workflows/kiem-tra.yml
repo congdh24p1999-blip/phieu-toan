@@ -67,6 +67,7 @@ jobs:
           cp -r lop _site/
           cp -r mon _site/
           cp -r hoc _site/
+          cp -r dgnl _site/
           cp -r de-on-hk1 _site/
           cp -r de-on-hk2 _site/
           cp -r de-on-tn _site/

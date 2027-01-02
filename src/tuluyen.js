@@ -90,7 +90,7 @@ function tuDau(g,mon){
       ${chu?`<p class="qzsmall muted">${chu}</p>`:''}
       ${g===1?'<p class="qznote goiy">Bé 5 tuổi, chưa vào lớp 1? Sang <a href="toan-tien-lop-1.html"><b>Toán tiền lớp 1</b></a>: bé chạm tay đếm, tô, nối, có phiếu in.</p>':''}`;
 }
-function tuOnTN(mon){return`<p class="qznote goiy">Ôn thi tốt nghiệp THPT môn ${TU_TEN[mon]}: <a href="${TU_ON[mon]}"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`}
+function tuOnTN(mon){return`<p class="qznote goiy">Ôn thi tốt nghiệp THPT môn ${TU_TEN[mon]}: <a href="${TU_ON[mon]}"><b>làm đề thử, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại. Thi HSA, V-ACT, TSA: <a href="danh-gia-nang-luc.html"><b>đề đánh giá năng lực, tư duy</b></a>.</p>`}
 const tuOnV10=()=>`<p class="qznote goiy">Ôn thi vào lớp 10 môn Toán: <a href="on-thi-vao-10.html"><b>làm đề thử theo kiểu đề của tỉnh em, xem điểm từng chủ đề</b></a> và mở đúng bài cần học lại.</p>`;
 /* môn khác Toán: mục lục học từng bài; đề kiểm tra thì sang trang tạo đề của môn */
 function tuRenderMon(g,mon,root){
