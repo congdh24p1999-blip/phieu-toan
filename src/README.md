@@ -208,3 +208,13 @@ Môn Vật lí, Hoá học, Sinh học: khai báo `LY`, `HOA`, `SINH` cùng file
 - **Kí hiệu thô:** `kiem-tra-mau.js` báo lỗi khi câu sinh ra còn `$`, `^`, `_2`, `[a|b]`, `√{` chưa đổi.
 - **Bảng trong câu (`.dt`):** trên điện thoại, bảng có tiêu đề từ 5 cột tự xoay dọc (`hoc.css`). `thu-hoc.js` sinh 25 câu mỗi dạng ở khổ điện thoại, câu nào rộng hơn khung thì báo mã dạng.
 - **Kiểm tra:** `node ../tools/kiem-tra-hoc.js [số câu] [môn-lớp]` (câu hỏi, lời giải ra đúng đáp số; môn mới thì thêm lệnh vào nhóm của môn trong `kiem-tra-tat-ca.js`), `node ../tools/thu-hoc.js` (trình duyệt). Xem thử không cần ngân hàng trên mạng: `node ../tools/ghep-hoc.js --xem <thư mục>`.
+
+## Toán tiền lớp 1 cho bé 5 tuổi (`../toan-tien-lop-1.html`, `../phieu-tien-lop-1/`)
+
+Nguồn ở `be5/`, không dùng chung ngân hàng dạng câu của các lớp: câu hỏi là hình để đếm, nối, tô, xếp, chia nhóm.
+
+- `bai.js`: 7 chủ đề, 30 bài. Mỗi bài có `xem` (hình và lời đọc), `choi` (trò chơi: tên, hàm sinh câu kèm tham số, số câu), `phieu` (hai trang, mỗi trang là danh sách khối), `nha` (việc làm cùng bố mẹ).
+- `cau.js`: hàm sinh câu cho trò chơi; `phieu.js`: các khối của phiếu A4; `ve.js`: hàm vẽ, nét chữ số (`NET`), tên đồ vật (`VAT`); `bieu-tuong-5.js`: biểu tượng Fluent Emoji (MIT) thêm vào bộ của lớp 1, 2; `trang.js`, `be5.css`: phần bấm và giao diện.
+- Dựng trang: `node tools/ghep-be5.js` (đã nằm trong `build.sh`). Đổi phiếu, bài hoặc hình thì chạy thêm `node tools/xuat-phieu-be5.js` để xuất lại PDF (thêm số bài để chỉ xuất vài bài), rồi `python3 tools/og-anh.py be5` nếu muốn làm lại ảnh xem trước.
+- Giới hạn nội dung: số trong phạm vi 10, không phép tính, không dấu +, −, =, <, >, không bắt viết chữ số (Chương trình Giáo dục mầm non 5 – 6 tuổi; trường mầm non không dạy trước chương trình lớp 1).
+- Kiểm tra: `node tools/thu-be5.js` (sinh 200 câu mỗi trò, chơi hết mọi trò trên điện thoại hẹp, đếm trang in).

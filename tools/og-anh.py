@@ -106,6 +106,11 @@ if __name__ == '__main__':
     if sys.argv[1:2] == ['mon']:
         ve_mon(pathlib.Path(sys.argv[2]))
         sys.exit()
+    if sys.argv[1:2] == ['be5']:
+        with tempfile.TemporaryDirectory() as tmp:
+            ve('og-toan-tien-lop-1.png', 'Toán tiền lớp 1 cho bé 5 tuổi', 'Bé chạm tay đếm, tô, nối; máy đọc to câu hỏi', ['30 bài', '60 trang phiếu in', 'Miễn phí'],
+               [pdf_trang1(ROOT / 'phieu-tien-lop-1' / f, tmp) for f in ('bai-05.pdf', 'bai-18.pdf')])
+        sys.exit()
     wp = lambda n: Image.open(ROOT / 'ban-phieu' / f'{n}-trang1.webp').convert('RGB')
     with tempfile.TemporaryDirectory() as tmp:
         ve('og-ban-phieu.png', 'Phiếu ôn thi Toán có lời giải chi tiết',

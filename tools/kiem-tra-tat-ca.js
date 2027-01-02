@@ -26,7 +26,7 @@ const NHOM={
   'khtn':mon('core-khtn.js',[...chia(3,'node tools/kiem-tra-mau.js 300'),'node tools/kiem-tra-dap-an.js 100',...[6,7,8,9].map(g=>`node tools/kiem-tra-hoc.js 400 khtn-${g}`),...[6,7,8,9].map(g=>`node tools/kiem-tra-khtn.js 1 ${g}`),'node tools/kiem-tra-hop-ly.js 30',
     ...['chuan','ds3'].map(c=>`node src/test.js 100 chuan ${[6,7,8,9].map(bonKi).join(',')} ${c}`)]),
   /* mở trang bằng trình duyệt thật: để riêng một nhóm, mỗi lúc hai trình duyệt, vì các bài thử chờ theo thời gian nên máy bận quá dễ báo lỗi nhầm */
-  'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-tu-luyen.js','node tools/thu-be.js','node tools/thu-ve.js','node tools/thu-on-thi.js','node tools/thu-on-thi-v10.js','node tools/thu-khtn.js'],
+  'giao-dien':['node tools/thu-giao-dien.js','node tools/thu-de-doc.js','node tools/thu-vat-li.js','node tools/thu-hoa-hoc.js',...['6,7','8,9','10,11','12'].map(l=>`node tools/thu-sinh-hoc.js ${l}`),'node tools/thu-chon-mon.js','node tools/thu-tu-luyen.js','node tools/thu-be.js','node tools/thu-be5.js','node tools/thu-ve.js','node tools/thu-on-thi.js','node tools/thu-on-thi-v10.js','node tools/thu-khtn.js'],
 };
 /* trang bài học: mấy trăm trang mở bằng trình duyệt, chia đều mười hai máy (thêm máy: tăng số này và thêm tên nhóm vào kiem-tra.yml) */
 chia(12,'node tools/thu-hoc.js').forEach((l,i)=>NHOM[`trang-hoc-${i+1}`]=[l]);
