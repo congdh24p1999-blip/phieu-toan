@@ -33,6 +33,7 @@ async function thu(br,U,ten,o){
       for(const h of L)if(!fs.existsSync(path.join(GOC,h)))fail('thiếu trang '+h);
       if(await p.$$eval('.tuhoc details[open]',l=>l.length)!==1)fail(`${ten} lớp ${g}: cần mở sẵn đúng một chương`);
       if(await p.$('.tutiep'))fail(`${ten} lớp ${g}: chưa học bài nào mà có nút học tiếp`)}
+    if(!!await p.$('.tuwrap a[href="on-thi-vao-10.html"]')!==(g===9))fail(`${ten} lớp ${g}: lối vào ôn thi vào lớp 10`);
     if(g>7)await p.screenshot({path:`${OUT}/${ten}-lop-${g}.png`,fullPage:true})}
   /* môn khác Toán: đủ bài như thư mục hoc/, tiến độ riêng từng môn, đổi lớp giữ môn, tải lại vẫn nhớ */
   const chonMon=async m=>{await p.evaluate(m=>{const e=document.querySelector(`input[name=mon][value="${m}"]`);e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))},m);await p.waitForSelector(m==='toan'?'#tuGo':'.tuhoc li a[href^="hoc/'+m+'-"]',{state:'attached'})};

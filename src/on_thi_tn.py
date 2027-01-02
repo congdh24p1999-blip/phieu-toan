@@ -1,4 +1,4 @@
-"""Trang Ôn thi tốt nghiệp THPT cho học sinh, môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html),
+"""Trang Ôn thi tốt nghiệp THPT cho học sinh (ôn thi vào lớp 10: on_thi_v10.py, dùng lại CSS và _JS ở đây), môn Toán (on-thi-tot-nghiep.html), Vật lí (on-thi-tot-nghiep-vat-li.html),
 Hoá học (on-thi-tot-nghiep-hoa-hoc.html) và Sinh học (on-thi-tot-nghiep-sinh-hoc.html), sitegen.py dựng.
 
 Vòng ôn: làm đề thử (online.js) → điểm từng chủ đề (online.js ghi vào localStorage xdt-tn, Vật lí là xdt-tn-ly, Hoá học là xdt-tn-hoa, Sinh học là xdt-tn-sinh) → chủ đề nên ôn trước
@@ -275,7 +275,7 @@ def _toan(js):
 
 _JS = r"""<script>
 (function(){
-  var doc=function(k,m){try{return JSON.parse(localStorage.getItem(k)||'')||m}catch(e){return m}},L=doc('xdt-tn@@LS@@',[]),H=doc('xdt-hoc',{}),G=doc('xdt-hist@@LS@@',[]);
+  var doc=function(k,m){try{return JSON.parse(localStorage.getItem(k)||'')||m}catch(e){return m}},L=doc('@@LUU@@',[]),H=doc('xdt-hoc',{}),G=doc('xdt-hist@@LS@@',[]);
   if(!Array.isArray(L))L=[];if(!Array.isArray(G))G=[];
   var $=function(i){return document.getElementById(i)},so=function(x){return String(Math.round(x*100)/100).replace('.',',')},cds=[].slice.call(document.querySelectorAll('.cd'));
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -287,12 +287,12 @@ _JS = r"""<script>
     var P=new URLSearchParams(a.getAttribute('href').split('?')[1]);P.set('c',String(100+Math.floor(Math.random()*900)));
     if(a.hasAttribute('data-muc'))P.set('d',document.querySelector('input[name=muc]:checked').value);
     a.setAttribute('href','@@TRANG@@?'+P.toString());
-    try{window.goatcounter.count({path:'on-thi-tn@@LS@@/'+(a.id==='lamDe'?'de-thu':a.id==='tungCau'?'tung-cau':'chu-de-'+(a.closest('[data-cd]')?a.closest('[data-cd]').dataset.cd:P.get('les'))),title:'on-thi-tn',event:true})}catch(_){}
+    try{window.goatcounter.count({path:'@@SK@@@@LS@@/'+(a.id==='lamDe'?'de-thu':a.id==='tungCau'?'tung-cau':'chu-de-'+(a.closest('[data-cd]')?a.closest('[data-cd]').dataset.cd:P.get('les'))),title:'@@SK@@',event:true})}catch(_){}
   })});
   /* tiến độ bài học */
   document.querySelectorAll('[data-bai]').forEach(function(a){var T=H[a.dataset.bai];if(T)a.querySelector('small').textContent=T.best!=null?'Điểm cao nhất '+so(T.best):'Đang học'});
   /* đề đang làm dở */
-  var dd=G.filter(function(x){return x&&!x.done&&/[?&]k=tn(&|$)/.test(x.q)&&/[?&]g=12(&|$)/.test(x.q)})[0];
+  var dd=G.filter(function(x){return x&&!x.done&&/[?&]k=tn(&|$)/.test(x.q)&&/[?&]g=@@LOP@@(&|$)/.test(x.q)})[0];
   if(dd){$('doDang').innerHTML='Em đang làm dở đề mã '+esc(dd.c)+'. <a href="@@TRANG@@'+esc(dd.q)+'">Làm tiếp</a>';$('doDang').hidden=false}
   /* cộng ba đề gần nhất: mỗi đề chỉ có 1 đến 4 câu một chủ đề nên một đề chưa đủ để kết luận; lượt làm dở quá nửa đề thì không tính */
   var N=L.filter(function(x){return x.nd*2>=x.nt}).slice(0,3),K=$('ket-qua');
@@ -302,9 +302,9 @@ _JS = r"""<script>
       var r=g/t,du=N.filter(tron),d=du.length?du.reduce(function(s,x){return s+((x.ch||{})[c]||[0,0])[1]},0)/du.length:+e.dataset.d,k=e.querySelector('.kq');k.textContent=so(r*d)+'/'+so(d);k.classList.add(r<.5?'yeu':r>=.8?'chac':'vua');
       if(r<.8)hut.push({c:c,mat:(1-r)*d,ten:e.querySelector('b').textContent})});
     hut.sort(function(a,b){return b.mat-a.mat});var T=hut.slice(0,3);
-    K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả @@SO@@ chủ đề. Thử tăng mức độ của đề, hoặc làm đủ @@PHUT@@ phút như thi thật.')+'</p>'
+    K.innerHTML='<h2 id="h-ket-qua">Nên ôn trước</h2><p>'+(!N.length&&L[0].u?'Đề em vừa làm còn '+L[0].u+' câu tự luận chưa tự chấm nên chưa biết chủ đề nào yếu.':!N.length?'Em mới làm dưới nửa đề nên chưa đủ để biết chủ đề nào yếu. Làm hết một đề rồi xem lại ở đây.':T.length?'Tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+', đây là '+(T.length>1?'các chủ đề':'chủ đề')+' em mất nhiều điểm nhất.'+(N.length<2?' Làm thêm một, hai đề nữa thì kết luận chắc hơn.':''):'Em đang nắm chắc cả @@SO@@ chủ đề. Thử tăng mức độ của đề, hoặc làm đủ @@PHUT@@ phút như thi thật.')+(L[0].u?' Mở đề mã '+esc(L[0].c)+' ở dưới, bấm Xem kết quả rồi đánh dấu các bước em làm đúng để tính cả phần tự luận.':'')+'</p>'
       +(T.length?'<ol class="truoc">'+T.map(function(x){return'<li><a href="#cd-'+x.c+'"><span>'+x.ten+'</span><small>mất '+so(x.mat)+' điểm</small></a></li>'}).join('')+'</ol>':'')
-      +'<details class="gd"'+(N.length>1?' open':'')+'><summary>Các đề đã làm</summary><ul class="gan">'+L.slice(0,5).map(function(x){return'<li><a href="@@TRANG@@'+esc(x.q)+'"><span>Đề mã '+esc(x.c)+'</span><small>'+ngay(x.at)+(x.p?' · làm từng câu '+x.nd+'/'+x.nt:'')+'</small></a><b>'+(x.nd<x.nt?diem(x):so(x.sc)+'/10')+'</b></li>'}).join('')+'</ul></details>';
+      +'<details class="gd"'+(N.length>1||L[0].u?' open':'')+'><summary>Các đề đã làm</summary><ul class="gan">'+L.slice(0,5).map(function(x){return'<li><a href="@@TRANG@@'+esc(x.q)+'"><span>Đề mã '+esc(x.c)+'</span><small>'+ngay(x.at)+(x.p?' · làm từng câu '+(x.nd+(x.u||0))+'/'+x.nt:'')+(x.u?' · chưa tự chấm '+x.u+' câu tự luận':'')+'</small></a><b>'+(x.u&&!Object.keys(x.ch).length?'–':x.nd<x.nt?diem(x):so(x.sc)+'/10')+'</b></li>'}).join('')+'</ul></details>';
     K.hidden=false;
     if(N.length)$('cdDan').textContent='Số bên phải là điểm em được trên số điểm của chủ đề trong một đề, tính theo '+(N.length>1?N.length+' đề gần nhất':'đề em vừa làm')+'. Bấm vào chủ đề để mở bài cần học.';
   }
@@ -314,7 +314,7 @@ _JS = r"""<script>
 })();
 </script>
 """
-_dat = lambda ls, trang, so_cd, phut: _JS.replace('@@LS@@', ls).replace('@@TRANG@@', trang).replace('@@SO@@', so_cd).replace('@@PHUT@@', phut)
+_dat = lambda ls, trang, so_cd, phut, luu=None, lop='12', sk='on-thi-tn': _JS.replace('@@LUU@@', luu or 'xdt-tn' + ls).replace('@@LOP@@', lop).replace('@@SK@@', sk).replace('@@LS@@', ls).replace('@@TRANG@@', trang).replace('@@SO@@', so_cd).replace('@@PHUT@@', phut)
 JS = _dat('', './', 'mười', '90')
 LY_JS = _dat('-ly', 'vat-li.html', 'sáu', '50')
 HOA_JS = _dat('-hoa', 'hoa-hoc.html', 'tám', '50')
