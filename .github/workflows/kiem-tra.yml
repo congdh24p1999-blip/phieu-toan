@@ -74,6 +74,7 @@ jobs:
           cp -r de-on-vao-10 _site/
           cp -r ban-phieu _site/
           cp -r phieu-khtn-7 _site/
+          cp -r phieu-tien-lop-1 _site/
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.mode == 'workflow'
         with: { path: _site }
